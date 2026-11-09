@@ -214,6 +214,7 @@ function Resource({ page }) {
   const [title, subtitle, cards] = resources[page] || resources['so-docs']
   const ac = page === 'ac-docs'
   return <main className="wrap"><PageTitle title={title} subtitle={subtitle} label={ac ? 'ANIMACRAFT' : 'SOULIDITY'} />
+    {(page === 'guide' || page === 'roles') && <External to="./journeys/index.html">18 role journeys</External>}
     <div className="home-paths">{cards.map(([title,subtitle,to]) => <Tile key={title} title={title} subtitle={subtitle} to={to} icon={BookOpen} />)}</div>
     {page === 'roles' && <section className="panel stack">
       <h2>What can change</h2>
