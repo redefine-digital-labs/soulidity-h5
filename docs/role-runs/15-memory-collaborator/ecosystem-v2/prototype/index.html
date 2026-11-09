@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="soulidity">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>角色 15 · 内容委托和代理接续</title>
+  <link rel="stylesheet" href="assets/h5-theme.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script src="scenarios.js" defer></script>
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <header class="proto-header">
+    <div class="header-inner">
+      <div class="brand"><img src="assets/soulidity.svg" alt=""><strong>Soulidity</strong></div>
+      <span id="wallet" class="wallet-button"></span>
+    </div>
+  </header>
+  <div class="demo-bar"><div><strong>角色 15 · 交互原型</strong><span>演示交互与生产依据分开标注</span><a href="../journey.md">旅程文档</a></div></div>
+  <main class="wrap" id="main-content">
+    <section class="panel stack" aria-label="选择旅程">
+      <label class="field" for="case-select"><span>细分情境</span><select id="case-select"></select></label>
+      <div class="row"><span id="basis" class="proto-tag"></span><span id="route" class="muted"></span></div>
+      <div id="object" class="row object-card">
+        <img src="assets/oc-wayfinder.png" alt="TINY Wayfinder 原封面">
+        <div><strong>TINY Wayfinder</strong><p class="muted"><code>SOUL-WAYFINDER</code> · 演示对象</p></div>
+      </div>
+      <nav id="steps" class="product-tabs" aria-label="本情境画面"></nav>
+    </section>
+    <section id="scene" class="panel stack" aria-live="polite" aria-labelledby="scene-title"></section>
+    <p class="muted" id="acceptance"></p>
+  </main>
+</body>
+</html>

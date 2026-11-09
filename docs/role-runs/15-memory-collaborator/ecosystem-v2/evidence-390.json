@@ -1,0 +1,251 @@
+{
+  "width": 390,
+  "browser": "156.0.8078.80",
+  "origin": "http://127.0.0.1:8915/",
+  "entry": "journeys/index.html#15-memory-collaborator",
+  "appHash": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+  "entryHash": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+  "checks": [
+    {
+      "name": "Role viewer evidence available",
+      "checks": [
+        {
+          "step": "grant",
+          "kind": "target",
+          "file": "p01-owner-access.png",
+          "status": 200
+        },
+        {
+          "step": "grant-review",
+          "kind": "target",
+          "file": "p02-grant-review.png",
+          "status": 200
+        },
+        {
+          "step": "handoff",
+          "kind": "target",
+          "file": "p03-grant-receipt-and-handoff.png",
+          "status": 200
+        },
+        {
+          "step": "compose",
+          "kind": "target",
+          "file": "p04-buyer-compose.png",
+          "status": 200
+        },
+        {
+          "step": "append",
+          "kind": "target",
+          "file": "p05-append-review.png",
+          "status": 200
+        },
+        {
+          "step": "receipt",
+          "kind": "target",
+          "file": "p06-append-receipt.png",
+          "status": 200
+        },
+        {
+          "step": "readback",
+          "kind": "target",
+          "file": "p07-owner-readback.png",
+          "status": 200
+        },
+        {
+          "step": "revoked",
+          "kind": "target",
+          "file": "p08-append-blocked.png",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Owner authorizes append only",
+      "grant": "REQ-00101",
+      "owner": "creator",
+      "actor": "creator",
+      "epoch": 0,
+      "marketPrice": 12,
+      "initialMemoryCount": 1,
+      "balances": {
+        "creator": 99.98,
+        "player": 100,
+        "nft": 100,
+        "buyer": 100
+      }
+    },
+    {
+      "name": "Append only writes one entry, without reading or paying the holder",
+      "append": "REQ-00103",
+      "actor": "buyer",
+      "receipt": {
+        "ref": "REQ-00103/1/1",
+        "actor": "buyer",
+        "action": "Append memory",
+        "kind": "memory",
+        "amount": 0.02,
+        "at": "2026-11-09T20:34:14.880Z",
+        "requestId": "REQ-00103",
+        "asset": "SOUL-WAYFINDER"
+      },
+      "newMemoryId": "MEMORY-00104",
+      "balances": {
+        "creator": 99.98,
+        "player": 100,
+        "nft": 100,
+        "buyer": 99.98
+      },
+      "memoryRead": "Restricted",
+      "foundingUnchanged": true
+    },
+    {
+      "name": "Grant and append receipts both open Memory in the current wallet",
+      "grantWallet": "Maker Creator",
+      "appendWallet": "Market Buyer",
+      "route": "/so/soul/SOUL-WAYFINDER/memory"
+    },
+    {
+      "name": "Same Soul, holder reads both entries after reload",
+      "route": "/so/soul/SOUL-WAYFINDER/memory",
+      "memoryCount": 2
+    },
+    {
+      "name": "Revocation blocks new and saved writes; holder keeps the history",
+      "revoke": "REQ-00106",
+      "staleRequest": "REQ-00105",
+      "staleStatus": "failed",
+      "error": "The append-memory grant has expired or changed.",
+      "noExtraBuyerCharge": true,
+      "balances": {
+        "creator": 99.96,
+        "player": 100,
+        "nft": 100,
+        "buyer": 99.98
+      },
+      "memoryCount": 2
+    }
+  ],
+  "gaps": [
+    {
+      "name": "grant review",
+      "result": {
+        "soulId": true,
+        "recipientAddress": true,
+        "scope": true,
+        "readPolicy": false,
+        "expiry": true,
+        "fee": true
+      }
+    },
+    {
+      "name": "grant receipt",
+      "result": {
+        "soulId": true,
+        "recipientAddress": false,
+        "scope": false,
+        "copyLink": false,
+        "openMemory": true,
+        "confirmed": true
+      }
+    },
+    {
+      "name": "composer",
+      "result": {
+        "active": true,
+        "locked": true,
+        "fee": false
+      }
+    },
+    {
+      "name": "append review",
+      "result": {
+        "soulId": true,
+        "preview": true,
+        "fee": true
+      }
+    },
+    {
+      "name": "revoked",
+      "result": {
+        "inactive": false,
+        "contact": false,
+        "locked": true
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "name": "00-role-entry",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "01-owner-grant-form",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "02a-grant-review",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "02b-grant-receipt",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "02-owner-grant-active",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "02c-buyer-access",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "03-buyer-compose",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "04-buyer-append-review",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "05-buyer-append-receipt",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "06-owner-memory-readback",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "07-buyer-memory-after-revoke",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    },
+    {
+      "name": "08-buyer-stale-request-rejected",
+      "inner": 390,
+      "document": 390,
+      "scroll": 390
+    }
+  ],
+  "errors": []
+}

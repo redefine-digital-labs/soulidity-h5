@@ -1,0 +1,203 @@
+{
+  "origin": "http://127.0.0.1:8916/prototype/",
+  "tested": [
+    {
+      "id": "C03.01",
+      "steps": 4
+    },
+    {
+      "id": "C03.02",
+      "steps": 3
+    },
+    {
+      "id": "C03.03",
+      "steps": 4
+    },
+    {
+      "id": "C03.04",
+      "steps": 4
+    },
+    {
+      "id": "C03.05",
+      "steps": 4
+    },
+    {
+      "id": "C03.06",
+      "steps": 3
+    },
+    {
+      "id": "C05.01",
+      "steps": 5
+    },
+    {
+      "id": "C05.02",
+      "steps": 5
+    },
+    {
+      "id": "C05.03",
+      "steps": 4
+    },
+    {
+      "id": "C05.04",
+      "steps": 6
+    },
+    {
+      "id": "C05.05",
+      "steps": 5
+    },
+    {
+      "id": "C05.06",
+      "steps": 3
+    },
+    {
+      "id": "C06.01",
+      "steps": 7
+    },
+    {
+      "id": "C06.02",
+      "steps": 4
+    },
+    {
+      "id": "C06.03",
+      "steps": 6
+    },
+    {
+      "id": "C06.04",
+      "steps": 8
+    },
+    {
+      "id": "C06.05",
+      "steps": 5
+    },
+    {
+      "id": "C09.01",
+      "steps": 5
+    },
+    {
+      "id": "C09.02",
+      "steps": 4
+    },
+    {
+      "id": "C09.03",
+      "steps": 4
+    },
+    {
+      "id": "C09.04",
+      "steps": 6
+    },
+    {
+      "id": "C09.05",
+      "steps": 2
+    },
+    {
+      "id": "C09.06",
+      "steps": 3
+    },
+    {
+      "id": "C09.07",
+      "steps": 2
+    },
+    {
+      "id": "C11.01",
+      "steps": 3
+    },
+    {
+      "id": "C11.02",
+      "steps": 4
+    },
+    {
+      "id": "C11.03",
+      "steps": 2
+    },
+    {
+      "id": "C11.04",
+      "steps": 3
+    },
+    {
+      "id": "C11.05",
+      "steps": 3
+    },
+    {
+      "id": "C11.06",
+      "steps": 4
+    },
+    {
+      "id": "C11.07",
+      "steps": 3
+    },
+    {
+      "id": "C11.08",
+      "steps": 4
+    },
+    {
+      "id": "C11.09",
+      "steps": 2
+    },
+    {
+      "id": "X07.01",
+      "steps": 3
+    },
+    {
+      "id": "X07.02",
+      "steps": 3
+    },
+    {
+      "id": "X07.03",
+      "steps": 4
+    },
+    {
+      "id": "X07.04",
+      "steps": 4
+    }
+  ],
+  "captures": [
+    {
+      "id": "C03.01",
+      "step": 3,
+      "width": 1440,
+      "file": "design-grant-handoff.png"
+    },
+    {
+      "id": "C06.02",
+      "step": 2,
+      "width": 390,
+      "file": "design-revoke-one-scope.png"
+    },
+    {
+      "id": "C09.04",
+      "step": 2,
+      "width": 1440,
+      "file": "design-stale-epoch.png"
+    },
+    {
+      "id": "C11.04",
+      "step": 1,
+      "width": 1440,
+      "file": "design-agent-log.png"
+    },
+    {
+      "id": "C11.06",
+      "step": 4,
+      "width": 390,
+      "file": "design-agent-exit.png"
+    },
+    {
+      "id": "X07.03",
+      "step": 3,
+      "width": 390,
+      "file": "design-unlink-after-revoke.png"
+    },
+    {
+      "id": "C05.01",
+      "step": 2,
+      "width": 320,
+      "file": "design-append-review-320.png"
+    }
+  ],
+  "branchChecks": [
+    "draft preview",
+    "cancel and resume",
+    "query original unknown"
+  ],
+  "errors": []
+}

@@ -1,0 +1,19 @@
+.proto-header {border-bottom:1px solid var(--ui-border);background:var(--ui-surface)}
+.proto-header .header-inner {display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.proto-header .wallet-button {white-space:normal;text-align:right}
+.proto-header .brand {display:inline-flex;align-items:center}
+.proto-header .brand img {width:28px;height:28px}
+.proto-tag {border:1px solid var(--ui-border);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--ui-tech-text)}
+.object-card {padding:8px 0;overflow-wrap:anywhere}
+.object-card img {width:68px;height:68px;object-fit:cover;border-radius:8px}
+#steps {display:flex;gap:2px;border-bottom:1px solid var(--ui-border);scrollbar-width:thin}
+#steps a {font-size:13px;color:var(--ui-muted);padding:8px 12px;flex:none}
+#steps a[aria-current] {border-bottom:2px solid var(--ui-action);color:var(--ui-action-label);font-weight:700}
+#scene-title {font-size:clamp(22px,3vw,32px);line-height:1.2;overflow-wrap:anywhere}
+#scene .meta {width:100%}
+#scene a.ui-button {text-decoration:none}
+#route {overflow-wrap:anywhere}
+#acceptance {font-size:13px}
+#scene textarea {min-height:104px}
+#scene pre {white-space:pre-wrap;overflow-wrap:anywhere}
+#scene .check {display:flex}
