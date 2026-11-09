@@ -4,16 +4,16 @@
 
 | 交接对象 | 值 |
 | --- | --- |
-| 构建 Git | `3a35aa6d51c170312cb1fcd59a67ee9c47151392` · `codex/journey-prototype-h5` |
+| 构建 Git | `4aac8ebc79d5251982fc1fe3673a9713ce14a68d` · `codex/journey-prototype-h5` |
 | 复验入口 | [冻结包本地预览](http://127.0.0.1:8758/journeys/index.html) · 原始产品入口为同源根目录 |
 | `app.js` SHA-256 | `2616f6ba14842e3ff2a88be18d0e42f54344214e4b25273abbdb856fbddcba16` |
 | `theme.css` SHA-256 | `5d6a3eff0f99c62d626590ca358fa11565839be574debbec1ef57f0969427ff3` |
 | `journeys/index.html` SHA-256 | `2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb` |
 | `journeys/catalog.json` SHA-256 | `a2b53b5c21039ae7962ce8c3b611cb617201ec029f077b95e8a6026a435e7a9e` |
-| `journeys/manifest.json` SHA-256 | `2ae5abe1479e7fc3915a72d0ec46ed2aa97fed38b38b6bb745a2ea63d0968ea8` |
-| 预览归档 SHA-256 | `42ef4adf282f3f4b01bca768d20fc57cd020d0a7b5dc30be49e566b6bfcf1d83` |
+| `journeys/manifest.json` SHA-256 | `dcf8c8cbc0b3c3be619ee9118c3a8dda4afc88c4fcb1add51833edfeea5af1fc` |
+| 预览归档 SHA-256 | `cf58814a8a810772df2219c6ce84b60daaf26324f4d9d30acb0d295acae7525c` |
 
-[预览归档](../../outputs/h5-18-candidate/soulidity-h5-preview.tar.gz) · [18 角色实跑 JSON](../../outputs/h5-18-candidate/evidence/logs/product-journeys.json) · [候选清单](../../outputs/h5-18-candidate/manifest.json) · [入口数据](../../src/journey-scenes.json)
+[预览归档](../../outputs/h5-18-candidate/soulidity-h5-preview.tar.gz) · [18 角色实跑 JSON](../../outputs/h5-18-candidate/evidence/logs/product-journeys.json) · [候选清单](../../outputs/h5-18-candidate/manifest.json) · [入口数据](../../src/journey-scenes.json) · [导航实跑 JSON](../../outputs/h5-18-candidate/evidence/logs/entry-checks.json)
 
 ## 18 个入口和读回结果
 
@@ -68,4 +68,4 @@ PREVIEW_URL=http://127.0.0.1:8758/ node qa/equipment-game-browser.mjs
 AUDIT_ROUND=4 PREVIEW_URL=http://127.0.0.1:8758/ node qa/conflict-browser.mjs
 ```
 
-第一轮包括 18 条角色主线、16 项模型检查和 37 项既有浏览器回归。独立入口任务应在记录相同 `app.js`、入口和清单指纹后，按真实控件验证 05 → 06、08 → 04、18 → 09、15 与 16 的钱包及权限交接。若修复导致静态指纹变化，需生成新候选并重新登记。
+第一轮包括 18 条角色主线、16 项模型检查和 37 项既有浏览器回归，以及导航的 141 步、22 个交接链接和 47 个可达 H5 路由。独立入口任务应在记录相同 `app.js`、入口和清单指纹后，按真实控件验证 05 → 06、08 → 04、18 → 09、15 与 16 的钱包及权限交接。若修复导致静态指纹变化，需生成新候选并重新登记。
