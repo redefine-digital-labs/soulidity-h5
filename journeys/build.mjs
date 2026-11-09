@@ -7,7 +7,8 @@ import { imageLabels, roles, verification } from './catalog.mjs'
 const source = dirname(fileURLToPath(import.meta.url))
 const root = resolve(source, '..')
 const evidenceRoot = 'docs/role-runs'
-const version = '1.0.0'
+const version = '1.0.1'
+const auditRoot = evidenceRoot + '/integrated-round-2'
 
 const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const validRoute = /^\/(?:requests|(?:so|ac)(?:\/[\w-]+)+)$/
@@ -91,6 +92,25 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
     const startWallet = scenario?.walletName ?? launchWallets[role.id] ?? role.wallet
     readyRoles.push({ ...role, report, steps, startWallet, launchScene: scenario?.id })
   }
+  const appSha256 = digest(await readFile(join(dist, 'app.js')))
+  const freeze = await maybeRead(join(root, auditRoot, 'freeze.json'))
+  const audit = freeze && JSON.parse(freeze)
+  let verificationReport
+  if (audit?.fingerprints.app === appSha256 &&
+      audit.fingerprints.theme === digest(await readFile(join(dist, 'theme.css')))) {
+    const result = JSON.parse(await readFile(join(root, auditRoot, 'product-round-2.json'), 'utf8'))
+    const passed = new Set(result.results.flatMap(group => group.roles)
+      .filter(role => role.status === 'pass').map(role => role.id))
+    assert(result.commit === audit.commit && result.fingerprints.app === appSha256 &&
+      result.fingerprints.theme === audit.fingerprints.theme &&
+      roles.every(role => passed.has(role.id)), 'Second-round verification record is incomplete')
+    addFile('audit.html', 'journeys/audit.html')
+    for (const file of await readdir(join(root, auditRoot))) {
+      if (safeEvidenceExtension.has(extname(file))) addEvidence(auditRoot + '/' + file)
+    }
+    verificationReport = './audit.html'
+  }
+
   await Promise.all([...packageFiles.values()].map(file => access(file)))
 
   await rm(destination, { recursive: true, force: true })
@@ -100,7 +120,12 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
     await mkdir(dirname(path), { recursive: true })
     await copyFile(input, path)
   }
-  const catalog = { roles: readyRoles, verification, imageLabels }
+  const catalog = {
+    roles: readyRoles,
+    verification: verificationReport ? '第二轮复验通过' : verification,
+    verificationReport,
+    imageLabels,
+  }
   await writeFile(join(destination, 'catalog.json'), json(catalog))
 
   const paths = await readdir(destination, { recursive: true, withFileTypes: true })
@@ -109,7 +134,6 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
     const bytes = await readFile(join(destination, path))
     return { path, bytes: bytes.length, sha256: digest(bytes) }
   }))
-  const appSha256 = digest(await readFile(join(dist, 'app.js')))
   const manifest = {
     version,
     mount: '/journeys/index.html',

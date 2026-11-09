@@ -96,3 +96,21 @@ footer { padding-block: 15px 28px; font-size: .8rem; }
 #load-error { padding: 15px; }
 .start-wallet { margin-top: 7px; font-size: .78rem; color: var(--muted); }
 .arrival { margin-top: 9px; padding: 6px 9px; border-left: 2px solid #9b79dc; background: #241a3d; font-size: .82rem; }
+
+.audit-report { max-width: 1050px; padding-block: 24px 34px; }
+.audit-report h1 { font-size: clamp(1.55rem, 3.5vw, 2.25rem); margin-bottom: 12px; }
+.audit-report h2 { margin-top: 24px; }
+.audit-report p, .audit-report ul { margin-block: 10px; }
+.audit-report table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.audit-report th, .audit-report td { padding: 8px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.audit-report th { color: var(--accent); }
+.audit-report td code, .audit-report p code { overflow-wrap: anywhere; }
+.audit-report li + li { margin-top: 8px; }
+@media (max-width: 620px) {
+  .audit-report th, .audit-report td { padding: 6px; }
+  .audit-report .role-results thead { position: absolute; clip-path: inset(50%); }
+  .audit-report .role-results tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--line); padding-block: 5px; }
+  .audit-report .role-results td { border: 0; }
+  .audit-report .role-results td:first-child { font-weight: 680; }
+  .audit-report .role-results td:nth-child(n+3) { grid-column: 1 / -1; }
+}

@@ -35,7 +35,13 @@ function setPager(id, role, step, origin) {
 async function start() {
   const response = await fetch('./catalog.json')
   if (!response.ok) throw new Error('Failed to load catalog')
-  const { roles, verification, imageLabels } = await response.json()
+  const { roles, verification, verificationReport, imageLabels } = await response.json()
+  el('verification-label').textContent = verification
+  if (verificationReport) {
+    const link = el('verification-report')
+    link.href = verificationReport
+    link.hidden = false
+  }
   const byRole = new Map(roles.map(role => [role.id, role]))
   roleSelect.replaceChildren(...roles.map(role => option(role.id, role.id.slice(0, 2) + ' · ' + role.name)))
   el('role-count').textContent = roles.length + ' 个角色'
@@ -62,7 +68,6 @@ async function start() {
     el('role-kicker').textContent = '角色 ' + role.id.slice(0, 2) + ' / ' + roles.length
     el('role-title').textContent = role.name
     el('goal').textContent = role.goal
-    el('verification').textContent = verification
     el('start-wallet').textContent = role.launchScene
       ? '场景起点 · ' + role.startWallet
       : '起点请手动切换 · ' + role.startWallet

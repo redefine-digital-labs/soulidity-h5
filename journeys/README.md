@@ -9,7 +9,7 @@
 ## 同一 H5 包
 
 - `dist/journeys/index.html`、`styles.css`、`viewer.js` 和 `catalog.json` 是运行入口所需文件。
-- `dist/journeys/evidence/` 保存报告和画面。历史实跑与目标设计分别标注。
+- `dist/journeys/evidence/` 保存报告和画面。历史实跑与目标设计分别标注。产品和主题的指纹与第二轮记录匹配时，入口显示「第二轮复验通过」并附同源 `audit.html`。
 - `dist/journeys/manifest.json` 包含入口版本、H5 构建和目录数据的 SHA-256、每个挂载文件的大小与哈希。
 - `node qa/journey-entry.mjs` 默认检查端口 8877，可用 `JOURNEY_URL` 指定当前预览。输出各角色、步骤、交接、H5 路由和手机截图。候选产品的第二轮业务操作见 [独立复验](../docs/role-runs/integrated-audit-round-2.md)。
 

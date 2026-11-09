@@ -22,7 +22,7 @@ export const imageLabels = {
   baseline: 'v1.4 历史实跑截图',
   pending: '画面待补',
 }
-export const verification = '全站候选版第二轮待验。目标画面与 v1.4 历史实跑可在角色报告中对照。'
+export const verification = '目标画面与 v1.4 历史实跑可在角色报告中对照。'
 
 export const roles = [
   role('01-visitor', '已连接钱包的访客', '/so/market', buyer,

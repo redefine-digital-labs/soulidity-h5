@@ -41,7 +41,7 @@
 
 - 入口的 18 个场景起点、141 屏及图片、22 处交接、47 条唯一 H5 链接都在浏览器打开。交接使用源步骤的提示和同一浏览器账本，跨角色继续使用刚确认的对象。复核了 Product → Maker → Product 控制者 → 收件钱包，Pack → Maker → Player，卖家 → 买家 → 同一衣柜，持有人 → 追加协作者／独立读者，以及 Collection 发行者 → Right 持有人。入口末屏逐角色检查 320px、390px，产品结果按场景留存 320px 或 390px 实拍，检查页宽没有横向溢出。 [桌面入口](integrated-round-2/entry-desktop.png) · [320px 交接入口](integrated-round-2/entry-mobile-320.png) · [390px 交接入口](integrated-round-2/entry-mobile-390.png)
 - Soulidity 桌面导航顺序是 Market、Community、My Souls、+ New、Docs。Animacraft 是 Templates、Creator Studio、Docs。对照原 v1.4 提交，`dist/assets` 原素材无 Git 差异。Maker 与 Pack 继续使用 Parts、画布和原素材，封面继续使用原裁切控件。 [导航记录](integrated-round-2/brand-and-navigation.json) · [Soulidity 手机菜单](integrated-round-2/navigation-soulidity-320.png) · [Animacraft Maker](integrated-round-2/navigation-animacraft-1440.png)
-- 角色起点在 H5 演示账本选择对应钱包，具体步骤和交接沿用当前账本。动态资产通过刚生成的回执或钱包定位。历史报告保留各自审计环境和目标设计。站内入口与候选业务实跑使用同源链接。入口的待验提示保留冻结时的原文，最终复验状态见本记录。
+- 角色起点在 H5 演示账本选择对应钱包，具体步骤和交接沿用当前账本。动态资产通过刚生成的回执或钱包定位。历史报告保留各自审计环境和目标设计。站内入口与候选业务实跑使用同源链接。更新后的总入口直接链接本记录。上表的入口文件指纹记录本轮实际复验的冻结包。
 
 ## 冻结包修订与复跑
 

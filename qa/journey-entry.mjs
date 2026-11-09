@@ -28,6 +28,29 @@ try {
   }
   const catalog = await loadJSON('catalog.json')
   const manifest = await loadJSON('manifest.json')
+  const audit = catalog.verificationReport ? new URL(catalog.verificationReport, entry) : null
+  const verificationLabel = page.locator('#verification-label')
+  const displayedVerification = await verificationLabel.count() ? verificationLabel : page.locator('#verification')
+  assert.equal(await displayedVerification.textContent(), catalog.verification)
+  assert.equal(await page.locator('#verification-report').isVisible(), Boolean(audit))
+  const auditLinks = new Set()
+  if (audit) {
+    assert.equal(catalog.verification, '第二轮复验通过')
+    assert.equal(audit.origin, entry.origin)
+    await page.getByRole('link', { name: '查看验收记录' }).click()
+    await page.waitForURL(audit.href)
+    await page.getByRole('heading', { name: '全站 H5 · 第二轮独立复验' }).waitFor()
+    assert.equal(await page.locator('.role-results tbody tr').count(), 18)
+    for (const href of await page.locator('main a').evaluateAll(links => links.map(link => link.href))) {
+      const url = new URL(href)
+      assert.equal(url.origin, entry.origin)
+      auditLinks.add(url.href)
+    }
+    const statuses = await Promise.all([...auditLinks].map(async url => (await page.request.head(url)).status()))
+    assert(statuses.every(status => status === 200), 'Audit record contains a broken link')
+    await page.goBack()
+    await page.locator('#viewer').waitFor()
+  }
   const product = await desktop.newPage()
   product.on('pageerror', error => pageErrors.push(error.message))
   const app = await product.request.get(new URL('app.js', base).href)
@@ -122,8 +145,19 @@ try {
   await product.goto(guideUrl.href)
   const guideLink = product.getByRole('link', { name: '18 role journeys' })
   assert.equal(new URL(await guideLink.getAttribute('href'), guideUrl).href, entry.href)
-  await product.goto(new URL('#/so/market', base).href)
-  assert.ok(await product.locator('header').getByRole('link', { name: 'Market', exact: true }).count())
+  const productNavigation = {}
+  for (const [brand, route, names] of [
+    ['Soulidity', '/so/market', ['Market', 'Community', 'My Souls', '+ New', 'Docs']],
+    ['Animacraft', '/ac/templates', ['Templates', 'Creator Studio', 'Docs']],
+  ]) {
+    await product.goto(new URL('#' + route, base).href)
+    const nav = product.getByRole('navigation', { name: brand + ' sections' })
+    await nav.waitFor()
+    const visibleOrder = (await nav.locator('a, button').filter({ visible: true }).allTextContents())
+      .map(label => label.trim()).filter(Boolean)
+    assert.deepEqual(visibleOrder, names)
+    productNavigation[brand] = visibleOrder
+  }
   const originalState = await product.evaluate(key => localStorage.getItem(key), storageKey)
   const [stepPage] = await Promise.all([
     desktop.waitForEvent('page'),
@@ -184,7 +218,30 @@ try {
     await mobilePage.locator('#handoffs a').click()
     await mobilePage.waitForURL(url => url.hash === '#15-memory-collaborator/compose?from=15-memory-collaborator/handoff')
     await mobilePage.waitForFunction(() => document.getElementById('wallet').textContent === 'Market Buyer')
-    mobile.push({ width, checked, screenshots: ['entry-mobile-' + width + '.png'] })
+    const screenshots = ['entry-mobile-' + width + '.png']
+    if (audit) {
+      await mobilePage.getByRole('link', { name: '查看验收记录' }).click()
+      await mobilePage.waitForURL(audit.href)
+      assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth), width)
+      const file = 'audit-mobile-' + width + '.png'
+      await mobilePage.screenshot({ path: resolve(output, file), fullPage: true })
+      screenshots.push(file)
+      await mobilePage.getByRole('link', { name: '返回用户旅程' }).click()
+      await mobilePage.waitForURL(entry.href)
+    }
+    await mobilePage.goto(new URL('#/so/market', base).href)
+    await mobilePage.getByRole('button', { name: 'Open menu' }).click()
+    const menu = mobilePage.locator('header').getByRole('link', { name: 'Market', exact: true }).locator('..')
+    const soulidity = await menu.getByRole('link').allTextContents()
+    assert.deepEqual(soulidity, ['Market', 'Community', 'My Souls', 'Create Soul', 'Create Collection', 'Import Soul', 'Expand to Soul', 'Docs'])
+    assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth), width)
+    await mobilePage.goto(new URL('#/ac/templates', base).href)
+    const nav = mobilePage.getByRole('navigation', { name: 'Animacraft sections' })
+    await nav.waitFor()
+    const animacraft = await nav.getByRole('link').allTextContents()
+    assert.deepEqual(animacraft, productNavigation.Animacraft)
+    assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth), width)
+    mobile.push({ width, checked, screenshots, productNavigation: { soulidity, animacraft } })
     await phone.close()
   }
   assert.deepEqual(pageErrors, [])
@@ -192,7 +249,7 @@ try {
     mount: entry.pathname, version: manifest.version, appSha256: manifest.appSha256,
     catalogSha256: manifest.catalogSha256, sceneLaunches: manifest.sceneLaunches,
     roleCount: roles.length, stepCount: roles.reduce((sum, role) => sum + role.scenes.length, 0),
-    routes: [...links.values()], handoffs, roles, mobile, pageErrors,
+    routes: [...links.values()], handoffs, roles, mobile, productNavigation, auditLinks: [...auditLinks], pageErrors,
   }
   await writeFile(resolve(output, 'entry-checks.json'), JSON.stringify(result, null, 2) + '\n')
   console.log(JSON.stringify({ roles: roles.length, steps: result.stepCount, handoffs: handoffs.length, h5Routes: links.size, output }))
