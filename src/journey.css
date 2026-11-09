@@ -422,6 +422,10 @@ details > summary { font-weight: 750; padding-block: 5px; }
   .header-inner .brand-mark { width: 24px; height: 24px; }
 }
 @media(max-width:350px) {
+  .soulidity-nav-row { grid-template-columns: auto minmax(0,1fr); gap: 8px; padding-inline: 12px; }
+  .soulidity-nav-actions { min-width: 0; gap: 6px; }
+  .soulidity-nav-actions .wallet-button { white-space: normal; text-align: start; }
+  .soulidity-nav-actions .wallet-button svg { flex-shrink: 0; }
   .header-inner .brand strong { font-size: 14px; }
   .header-inner .brand-mark { width: 22px; height: 22px; }
 }
