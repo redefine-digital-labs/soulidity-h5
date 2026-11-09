@@ -1,0 +1,661 @@
+{
+  "origin": "http://127.0.0.1:8759/",
+  "commit": "e272e25c77d5982c87e3b03c18e0b6afb172f670",
+  "fingerprints": {
+    "app": "5bbd450ddd3c977b6ca2c5f067bf6ee0f89761112d4d7368f0c985441151b687",
+    "theme": "5d6a3eff0f99c62d626590ca358fa11565839be574debbec1ef57f0969427ff3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "a2b53b5c21039ae7962ce8c3b611cb617201ec029f077b95e8a6026a435e7a9e",
+    "manifest": "be435864623d35bb57416e10404a556b59e6b8da4fec249d9d54a1a71b688f70"
+  },
+  "browser": "156.0.8078.80",
+  "results": [
+    {
+      "roles": [
+        {
+          "id": "01-visitor",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-WAYFINDER",
+            "edition": 1
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "01-visitor",
+          "url": "#/so/wardrobe/SOUL-WAYFINDER",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "01-visitor-same-wayfinder-permanent-desktop.png",
+            "01-visitor-same-wayfinder-permanent-320.png"
+          ]
+        }
+      ],
+      "handoffs": [],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "03-maker",
+          "status": "pass",
+          "readback": {
+            "maker": "MAKER-TINY",
+            "release": 2,
+            "oldRelease": 1
+          }
+        },
+        {
+          "id": "04-player",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-00107",
+            "pass": "PASS-00105",
+            "v2Soul": "SOUL-00103"
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "03-maker",
+          "url": "#/request/REQ-00101",
+          "wallet": "Maker Creator",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "03-maker-v2-publish-receipt-desktop.png",
+            "03-maker-v2-publish-receipt-390.png"
+          ]
+        },
+        {
+          "id": "03-maker",
+          "url": "#/ac/player/MAKER-TINY/v2",
+          "wallet": "Maker Creator",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "03-maker-wallet-switch-in-pinned-license-desktop.png",
+            "03-maker-wallet-switch-in-pinned-license-320.png"
+          ]
+        },
+        {
+          "id": "03-maker",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "03-maker-old-v1-after-v2-desktop.png",
+            "03-maker-old-v1-after-v2-390.png"
+          ]
+        },
+        {
+          "id": "04-player",
+          "url": "#/so/wardrobe/SOUL-00107",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "04-player-v1-pack-oc-in-wardrobe-desktop.png",
+            "04-player-v1-pack-oc-in-wardrobe-390.png"
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#03-maker/receipt",
+          "to": "#04-player/license?from=03-maker/receipt",
+          "wallet": "OC Owner"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "02-uploader",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-00102",
+            "revision": 2
+          }
+        },
+        {
+          "id": "10-oc-grow",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-00102",
+            "loadouts": [
+              "R2 Amber in use",
+              "R2 Teal patrol"
+            ]
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "02-uploader",
+          "url": "#/so/wardrobe/SOUL-00102",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "02-uploader-same-soul-replacement-desktop.png",
+            "02-uploader-same-soul-replacement-390.png"
+          ]
+        },
+        {
+          "id": "10-oc-grow",
+          "url": "#/so/wardrobe/SOUL-00102",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "10-oc-grow-private-look-reapplied-desktop.png",
+            "10-oc-grow-private-look-reapplied-390.png"
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#02-uploader/equipped",
+          "to": "#10-oc-grow/wardrobe?from=02-uploader/equipped",
+          "wallet": "OC Owner"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "08-pack-author",
+          "status": "pass",
+          "readback": {
+            "pack": "PACK-00102",
+            "pass": "PASS-00105",
+            "soul": "SOUL-00107"
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "08-pack-author",
+          "url": "#/so/wardrobe/SOUL-00107",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "08-pack-author-authored-style-on-new-soul-desktop.png",
+            "08-pack-author-authored-style-on-new-soul-390.png"
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#08-pack-author/pending",
+          "to": "#06-reviewer/pack?from=08-pack-author/pending",
+          "wallet": "Maker Creator"
+        },
+        {
+          "from": "#06-reviewer/pack",
+          "to": "#08-pack-author/offer?from=06-reviewer/pack",
+          "wallet": "Market Buyer"
+        },
+        {
+          "from": "#08-pack-author/offer",
+          "to": "#04-player/pack-style?from=08-pack-author/offer",
+          "wallet": "Market Buyer"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "05-item-author",
+          "status": "pass",
+          "readback": {
+            "product": "PRODUCT-00102",
+            "item": "ITEM-00105",
+            "issuer": "buyer",
+            "recipient": "player"
+          }
+        },
+        {
+          "id": "07-wearer",
+          "status": "pass",
+          "readback": {
+            "item": "ITEM-00105",
+            "soul": "SOUL-DEMO-TINY",
+            "slot": "gear"
+          }
+        },
+        {
+          "id": "06-reviewer",
+          "status": "pass",
+          "readback": {
+            "product": "PRODUCT-00102",
+            "item": "ITEM-00105",
+            "result": "certified, issued, revoked, removed and retained"
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "06-reviewer",
+          "url": "#/ac/product/PRODUCT-00102",
+          "wallet": "Maker Creator",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "06-reviewer-certified-product-desktop.png",
+            "06-reviewer-certified-product-390.png"
+          ]
+        },
+        {
+          "id": "05-item-author",
+          "url": "#/request/REQ-00104",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "05-item-author-receipt-to-recipient-desktop.png",
+            "05-item-author-receipt-to-recipient-390.png"
+          ]
+        },
+        {
+          "id": "07-wearer",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY/ITEM-00105",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "07-wearer-issued-item-equipped-desktop.png",
+            "07-wearer-issued-item-equipped-320.png"
+          ]
+        },
+        {
+          "id": "06-reviewer",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "06-reviewer-revoked-item-retained-in-wallet-desktop.png",
+            "06-reviewer-revoked-item-retained-in-wallet-320.png"
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#05-item-author/pending",
+          "to": "#06-reviewer/product?from=05-item-author/pending",
+          "wallet": "Maker Creator"
+        },
+        {
+          "from": "#06-reviewer/return-product",
+          "to": "#05-item-author/issue?from=06-reviewer/return-product",
+          "wallet": "发布此 Product 的钱包（OC Owner 或 Market Buyer）"
+        },
+        {
+          "from": "#05-item-author/receipt",
+          "to": "#07-wearer/receipt-wallet?from=05-item-author/receipt",
+          "wallet": "OC Owner（或发行回执所示收件钱包）"
+        },
+        {
+          "from": "#06-reviewer/revoke",
+          "to": "#07-wearer/revoked?from=06-reviewer/revoke",
+          "wallet": "OC Owner"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "09-resale",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-DEMO-TINY",
+            "paid": 12.25,
+            "revision": 8
+          }
+        },
+        {
+          "id": "18-soul-seller",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-DEMO-TINY",
+            "item": "ITEM-BODY-B",
+            "pass": "PASS-00102",
+            "sellerLookReceipt": "REQ-00107",
+            "withdrawal": 11.6987
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "09-resale",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "09-resale-same-soul-new-buyer-look-desktop.png",
+            "09-resale-same-soul-new-buyer-look-320.png"
+          ]
+        },
+        {
+          "id": "18-soul-seller",
+          "url": "#/so/mine/activity",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "18-soul-seller-seller-withdrawal-after-handoff-desktop.png",
+            "18-soul-seller-seller-withdrawal-after-handoff-390.png"
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#18-soul-seller/reprice",
+          "to": "#09-resale/fresh-quote?from=18-soul-seller/reprice",
+          "wallet": "Market Buyer"
+        },
+        {
+          "from": "#09-resale/delivery",
+          "to": "#07-wearer/inventory?from=09-resale/delivery",
+          "wallet": "Market Buyer"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "11-oc-import",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-00102",
+            "source": "lantern-keeper-oc.json"
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "11-oc-import",
+          "url": "#/so/soul/SOUL-00102",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "11-oc-import-mapped-fields-from-correct-source-desktop.png",
+            "11-oc-import-mapped-fields-from-correct-source-320.png"
+          ]
+        }
+      ],
+      "handoffs": [],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "12-nft-join",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-00102",
+            "nft": "NFT-STARFARER-001",
+            "owner": "nft"
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "12-nft-join",
+          "url": "#/so/soul/SOUL-00102",
+          "wallet": "NFT Holder",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "12-nft-join-original-nft-retained-desktop.png",
+            "12-nft-join-original-nft-retained-320.png"
+          ]
+        }
+      ],
+      "handoffs": [],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "13-collection-author",
+          "status": "pass",
+          "readback": {
+            "collection": "COLL-00102",
+            "members": [
+              "SOUL-00103",
+              "SOUL-00104",
+              "SOUL-00107"
+            ],
+            "creator": "player"
+          }
+        },
+        {
+          "id": "14-collection-right",
+          "status": "pass",
+          "readback": {
+            "right": "COLL-00102",
+            "member": "SOUL-00103",
+            "withdrawn": 0.6,
+            "memberOwner": "nft"
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "13-collection-author",
+          "url": "#/so/collection/COLL-00102",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "13-collection-author-batch-and-member-ids-desktop.png",
+            "13-collection-author-batch-and-member-ids-390.png"
+          ]
+        },
+        {
+          "id": "13-collection-author",
+          "url": "#/so/collection/COLL-00102",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "13-collection-author-third-member-after-right-transfer-desktop.png",
+            "13-collection-author-third-member-after-right-transfer-390.png"
+          ]
+        },
+        {
+          "id": "14-collection-right",
+          "url": "#/so/mine/activity",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "14-collection-right-independent-member-royalty-desktop.png",
+            "14-collection-right-independent-member-royalty-390.png"
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#13-collection-author/right",
+          "to": "#14-collection-right/quote?from=13-collection-author/right",
+          "wallet": "Market Buyer"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "17-component-trader",
+          "status": "pass",
+          "readback": {
+            "item": "ITEM-BODY-B",
+            "newOwner": "nft",
+            "originalSoul": "SOUL-DEMO-TINY"
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "17-component-trader",
+          "url": "#/so/item/ITEM-BODY-B",
+          "wallet": "NFT Holder",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "17-component-trader-new-holder-incompatible-desktop.png",
+            "17-component-trader-new-holder-incompatible-320.png"
+          ]
+        }
+      ],
+      "handoffs": [],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "15-memory-collaborator",
+          "status": "pass",
+          "readback": {
+            "grant": "REQ-00101",
+            "append": "REQ-00103",
+            "soul": "SOUL-WAYFINDER"
+          }
+        },
+        {
+          "id": "16-content-reader",
+          "status": "pass",
+          "readback": {
+            "request": "REQ-00109",
+            "scope": "character",
+            "hours": 3
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "15-memory-collaborator",
+          "url": "#/so/soul/SOUL-WAYFINDER/memory",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "15-memory-collaborator-append-without-read-desktop.png",
+            "15-memory-collaborator-append-without-read-320.png"
+          ]
+        },
+        {
+          "id": "16-content-reader",
+          "url": "#/so/soul/SOUL-WAYFINDER/character",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "16-content-reader-paid-character-and-scoped-memory-desktop.png",
+            "16-content-reader-paid-character-and-scoped-memory-320.png"
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#15-memory-collaborator/handoff",
+          "to": "#15-memory-collaborator/compose?from=15-memory-collaborator/handoff",
+          "wallet": "Market Buyer"
+        },
+        {
+          "from": "#15-memory-collaborator/revoked",
+          "to": "#16-content-reader/owner-grant?from=15-memory-collaborator/revoked",
+          "wallet": "Maker Creator"
+        },
+        {
+          "from": "#16-content-reader/owner-grant",
+          "to": "#16-content-reader/read-grant?from=16-content-reader/owner-grant",
+          "wallet": "Market Buyer"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
