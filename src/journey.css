@@ -263,7 +263,7 @@ details > summary { font-weight: 750; padding-block: 5px; }
 .look-card small { display: block; color: var(--ui-muted); }
 .wardrobe-figures { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 10px; }
 .wardrobe-figures.compare { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.wayfinder-preview-panel { scroll-margin-top: 72px; }
+.wardrobe-preview-panel { scroll-margin-top: 72px; }
 .wayfinder-figures { width: min(100%, 720px); }
 .wardrobe-figure { width: min(100%,430px); min-width: 0; margin: 0 auto; text-align: center; }
 .wardrobe-figure > img { width: 100%; object-fit: contain; border-radius: 10px; }

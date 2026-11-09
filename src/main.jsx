@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, BookOpen, ChevronDown, CircleHelp, Compass, Gem, Layers, LayoutGrid, LibraryBig, Plus, RotateCcw, ShieldCheck, Sparkles, Users, Wallet } from 'lucide-react'
-import { ART, STORAGE_KEY, initialState, makeRequest, pathNames, roles, currency, advance, upgradeState, ownerAsset, requestQuoteIssue } from './model'
+import { ART, STORAGE_KEY, initialState, makeRequest, pathNames, roles, currency, advance, upgradeState, newSoul, ownerAsset, requestQuoteIssue } from './model'
 import { clearLocal, download, encryptBackup, decryptBackup, packDemoSession, restoreDemoFiles } from './files'
 import { Art, Badge, Back, Button, CheckField, Context, External, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, WalletIdentity } from './ui'
 import { MakerLibrary, MakerEditor, PlayerBrowser, PublishedReleases, Player, PackStudio } from './animacraft'
@@ -11,6 +11,7 @@ import { Navbar } from './vendor/soulidity-navbar'
 import { FlowBar } from './vendor/flow-bar'
 import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
 
+import { equipmentSlots } from './equipment'
 import scenes from './journey-scenes.json'
 
 const names = Object.entries(roles)
@@ -27,10 +28,29 @@ function readState() {
 const currentPath = () => location.hash.slice(1).split('?')[0] || defaultPath
 function enterJourney() {
   const url = new URL(location.href)
-  const scene = scenes.find(scene => scene.id === url.searchParams.get('journey') && scene.route === currentPath())
-  if (!scene) return
+  const path = currentPath()
+  const scene = scenes.find(scene => scene.id === url.searchParams.get('journey') && scene.route === path)
+  const previewExample = scene?.id === '01-visitor' || /^\/so\/(soul|wardrobe)\/SOUL-DEMO-PREVIEW(?:\/|$)/.test(path)
+  if (!scene && !previewExample) return
   const fresh = !localStorage.getItem(STORAGE_KEY)
   const state = readState()
+  const addPreview = previewExample && !ownerAsset(state,'soul','SOUL-DEMO-PREVIEW')
+  if (addPreview) {
+    const source = initialState().souls[0]
+    const listing = newSoul('SOUL-DEMO-PREVIEW', {
+      name:'TINY Trail Scout',description:'A listed Soul with a wardrobe already enabled.',cover:source.cover,
+      origin:source.origin,makerId:source.makerId,makerVersion:source.makerVersion,
+      sourceCreator:source.sourceCreator,look:source.original,tracks:source.tracks,wardrobeDefinition:source.wardrobeDefinition,
+    },'creator')
+    for (const slot of equipmentSlots(listing.tracks,listing.wardrobeDefinition)) {
+      if (slot.equipment) listing.equipment[slot.key] = 'none'
+    }
+    state.souls.push({ ...listing,price:14,marketRev:1 })
+  }
+  if (!scene) {
+    if (addPreview) localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    return
+  }
   if (fresh && scene.id === '16-content-reader') {
     ownerAsset(state,'soul','SOUL-WAYFINDER').accessPrices.character = { price:2, hours:24 }
   }

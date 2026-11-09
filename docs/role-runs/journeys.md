@@ -8,7 +8,7 @@
 
 | 角色 | H5 起点与演示钱包 | 用户的完成状态 | 逐屏交互文档 |
 | --- | --- | --- | --- |
-| 01 · 已连接钱包的访客 | `#/so/market` · Market Buyer | 从市场打开 Wayfinder，试穿不改变挂牌资产。连接买家钱包后能完成购买、为同一 Soul 开启衣柜并看见保存后的外观。 | [操作与原型图](01-visitor/round-3.md) |
+| 01 · 已连接钱包的访客 | `#/so/market` · Market Buyer | 从市场区分已开启和未开启衣柜的 Soul。已开启的例子可以试穿，买入后直接打开。未开启的例子买入后由新持有人设置。 | [操作与实拍](01-visitor/current.md) |
 | 02 · 上传者 | `#/so/create/create` · OC Owner | 创建时配置衣柜，或给已有 Soul 后补。确认永久开启后实际穿上一件，刷新仍是同一个 Soul 和已保存外观。 | [操作与原型图](02-uploader/round-3.md) |
 | 03 · Maker 作者 | `#/ac/studio` · Maker Creator | 用原 Maker 编辑器完成配置并发布可用版本。玩家可从回执进入 V2，已有 Soul 仍可用 V1 换装。 | [操作与原型图](03-maker/current.md) |
 | 04 · Player | `#/ac/player/MAKER-TINY/v1` · OC Owner | 用 Maker 自带部件完成 OC，也可以在 Player 内加购 DLC 并选用扩展样式。 | [操作与原型图](04-player/current.md) |

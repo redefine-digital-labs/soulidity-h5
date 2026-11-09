@@ -28,14 +28,15 @@ export const verification = '画面标签区分当前 H5 实拍、目标画面�
 
 export const roles = [
   role('01-visitor', '已连接钱包的访客', '/so/market', buyer,
-    '浏览挂牌、试穿并买入 Wayfinder。作为新持有人为同一个 Soul 开启衣柜，并刷新读回装扮。', [
-      step('market', '从市场连接买家钱包', '从 Market 看挂牌；如尚未连接，从页头选择 Market Buyer。', '返回原市场入口，页头显示买家钱包。', target('01a-connect-wallet.jpg')),
-      step('listing', '打开 Wayfinder 挂牌', '从市场点 TINY Wayfinder，核对资产和买入入口。', '同一 Soul 显示价格、持有人与可试穿的 Wardrobe。', target('02-connected-listing-detail.jpg', at(wayfinder))),
-      step('try-on', '练习穿戴', '打开 Wardrobe，选 Amber signal 并试穿。', '画布显示 Amber；重新打开后回到练习起点，挂牌资产外观保持原值。', target('03-amber-practice.jpg', at(wayfinder + '/wardrobe'))),
-      step('quote', '核对买家报价', '回到同一 Wayfinder 的 Buy Soul，核对现价、交付与分账再确认。', '报价对应当前挂牌和当前买家。', target('05-review-purchase.jpg', at(wayfinder))),
-      step('receipt', '确认同一 Soul 交付', '签署原请求，从回执打开买入的 Soul。', 'My Souls 能查到 SOUL-WAYFINDER，当前钱包成为持有人。', target('06a-purchase-confirmed.jpg', at('/requests', '从同钱包的 Saved requests 继续刚才的购买请求。'))),
-      step('setup', '确认永久开启衣柜', '从买到的 Wayfinder 试用示例层并进入配置，检查原封面、画布和默认槽，分段确认。', '回执仍指向 SOUL-WAYFINDER，衣柜可进入。', target('06b-confirm-permanent-setup.jpg', at(wayfinder + '/wardrobe', '先完成购买。'))),
-      step('equipped', '刷新读回实际装扮', '进入买到的 Wayfinder 的衣柜，确认默认装扮，刷新。', '当前装扮、修订与原封面可分别读回。', target('06c-owner-current-equipment.jpg', at('/so/wardrobe/SOUL-WAYFINDER', '先用买家钱包完成此 Soul 的衣柜设置。'))),
+    '先看挂牌的衣柜状态。已开启且有可公开试穿的样式时，可在购买前试穿；未开启的 Soul 成交后由新持有人设置。', [
+      step('market', '在市场区分两种挂牌', '点「打开 H5 起点」进入演示市场，用 Market Buyer 比较 TINY Wayfinder 和 TINY Trail Scout。', 'Wayfinder 未开启衣柜，Trail Scout 已开启衣柜。', target('01a-connect-wallet.jpg')),
+      step('listing', '未开启 · 打开 Wayfinder 挂牌', '打开 Wayfinder，查看原封面、身份与报价。', '详情显示衣柜未开启、原封面和买入入口。', observed('round-3-screens/wardrobe-off-listed.jpg', at(wayfinder))),
+      step('quote', '未开启 · 核对 Wayfinder 报价', '点 Buy Soul，核对同一 Wayfinder 的现价和交付。', '报价对应当前挂牌和当前买家。', observed('round-3-screens/wardrobe-off-quote.jpg', at(wayfinder))),
+      step('receipt', '未开启 · 确认购买', '签署原购买请求，从回执打开同一个 Soul。', 'Market Buyer 成为持有人，衣柜状态仍是未开启。', observed('round-3-screens/wardrobe-off-receipt.jpg', at('/requests', '从同钱包的 Saved requests 继续刚才的购买请求。'))),
+      step('setup', '未开启 · 由新持有人设置', '从买入的 Wayfinder 详情点 Set up wardrobe，选用示例分层 PNG 或上传自己的分层素材，再分段确认。', '同一 SOUL-WAYFINDER 保留原封面并开启衣柜。', observed('round-3-screens/wardrobe-off-owner.jpg', at(wayfinder, '先用 Market Buyer 买入 Wayfinder。'))),
+      step('equipped', '未开启 · 开启后读回装扮', '点 Open Wardrobe，选择样式并刷新。', '当前装扮和原封面可分别核对。', observed('round-3-screens/wardrobe-off-equipped.jpg', at('/so/wardrobe/SOUL-WAYFINDER', '先完成此 Soul 的设置。'))),
+      step('try-on', '已开启 · 试穿 Trail Scout', '从角色 H5 起点打开挂牌的 TINY Trail Scout，点 Try Wardrobe，选 Gear 和一个公开样式。', '试穿仅改变当前预览。此 Soul 已有衣柜。', observed('round-3-screens/wardrobe-on-preview.jpg', at('/so/soul/SOUL-DEMO-PREVIEW/wardrobe'))),
+      step('open-existing', '已开启 · 买入后直接打开衣柜', '买入 Trail Scout，从回执打开同一 Soul，然后点 Open Wardrobe。', '原有衣柜随 Soul 保留，买家可以管理自己的装备。', observed('round-3-screens/wardrobe-on-buyer.jpg', at('/so/soul/SOUL-DEMO-PREVIEW', '先从角色 H5 起点载入并买入 Trail Scout。'))),
     ]),
   role('02-uploader', '上传者', '/so/create/create', owner,
     '上传原画与分层，为新 Soul 或现有 Soul 永久开启衣柜，完成换装和刷新读回。', [

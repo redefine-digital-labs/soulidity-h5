@@ -11,7 +11,7 @@ const version = '1.0.0'
 
 const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const numberedRole = /^[0-9]{2}-/
-const currentReports = new Set(['03-maker', '04-player', '05-item-author', '07-wearer', '08-pack-author', '09-resale', '18-soul-seller'])
+const currentReports = new Set(['01-visitor', '03-maker', '04-player', '05-item-author', '07-wearer', '08-pack-author', '09-resale', '18-soul-seller'])
 const validRoute = /^\/(?:requests|(?:so|ac)(?:\/[\w-]+)+)$/
 const validImage = /^(?:round-3-prototypes|round-3-screens|prototypes|screens)\/[\w.-]+\.(?:png|jpe?g|webp)$/i
 const allowedEvidence = /^(?:docs\/(?:role-runs|role-images)\/[\w./-]+|SOURCES\.md|ROLE-JOURNEYS\.md|v3-index\.json)$/

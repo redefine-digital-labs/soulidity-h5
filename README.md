@@ -24,7 +24,7 @@
 | `#/requests` | 准备请求的钱包 | 查看原请求、阶段、模拟收据及加密恢复。可选择把完整演示账本和关联本地文件打包，供干净的浏览器恢复 |
 | `#/so/linked/guide` | 任意 | 可点击的入口索引 |
 | `#/so/linked/roles` | 任意 | 角色入口、可撤销动作和资产归属 |
-| `#/so/soul/SOUL-WAYFINDER/wardrobe` | 挂牌卖家、买家或访客 | 试穿示例。卖家撤单或买家完成购买后，可给同一个 Soul 配置分层 PNG |
+| `#/so/soul/SOUL-WAYFINDER/wardrobe` | 挂牌卖家、买家或访客 | 未开启衣柜的例子。卖家撤单或买家完成购买后，可给同一个 Soul 配置分层 PNG |
 
 角色开关在页头。Demo controls 中可以重置演示。重开同一浏览器会从 localStorage 读账本、从 IndexedDB 读本地文件。加载和下载使用当前 Site 同源静态资源；文件控件写入浏览器。恢复文件使用用户设置的口令进行 PBKDF2 派生和 AES-GCM 加密，当前账本可识别同一请求，可移植版仅允许导入干净的演示环境。
 
@@ -70,4 +70,4 @@ Wayfinder 的 Wardrobe 页签直接展示原封面与可切换的示例叠层。
 - [装备和 Pack Studio 的两轮审计](docs/equipment-audit/README.md)
 - [私有 GitHub 仓库](https://github.com/redefine-digital-labs/soulidity-h5)
 
-在 Wayfinder 的 Wardrobe 页签可以练习穿戴、替换和卸下；切到 OC Owner，打开 TINY Starfarer 的衣柜即可保存实际装备。Pack 作者进入 Expansion Pack Studio，通过原编辑器的 Parts 和合并预览编辑独立草稿，再配置访问与 Complete 条款。
+从访客角色起点进入市场。Trail Scout 已开启衣柜，公开样式可试穿。Wayfinder 尚未开启，由持有人设置后才能穿戴。Pack 作者进入 Expansion Pack Studio，通过原编辑器的 Parts 和合并预览编辑独立草稿，再配置访问与 Complete 条款。

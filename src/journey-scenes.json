@@ -1,5 +1,5 @@
 [
-  {"id":"01-visitor","route":"/so/market","wallet":"buyer","walletName":"Market Buyer","setup":"Wayfinder is listed by Maker Creator. Market Buyer starts without its content grants."},
+  {"id":"01-visitor","route":"/so/market","wallet":"buyer","walletName":"Market Buyer","setup":"Compare two listings: Wayfinder has no wardrobe and Trail Scout has one already enabled."},
   {"id":"02-uploader","route":"/so/create/create","wallet":"player","walletName":"OC Owner","setup":"Start with a cover, then add aligned PNG layers. The TINY sample is available in the creation form."},
   {"id":"03-maker","route":"/ac/studio","wallet":"creator","walletName":"Maker Creator","setup":"Start a new Maker from a blank canvas. The existing TINY Maker can also be used to compare published versions."},
   {"id":"04-player","route":"/ac/player/MAKER-TINY/v1","wallet":"player","walletName":"OC Owner","setup":"Complete with the built-in TINY V1 Parts or add an optional Pack in Player."},
