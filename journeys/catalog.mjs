@@ -54,7 +54,7 @@ export const roles = [
       step('parts', '用原 Parts 工作区调整 V2', '在同一个 Maker 的草稿里选 Part，编辑 PNG 并检查合成画布。', '选中部件、预览可见性和发布配置分别可读。', target('02-parts-workspace.jpg', at('/ac/studio', generated))),
       step('slots', '设定槽、容量和准入', '打开 Composable Items，区分固定层和槽，核对默认款与准入。', '草稿显示准确目标槽；已有 V1 绑定保持原配置。', target('03-composable-slots.jpg', at('/ac/studio', generated))),
       step('review', '通过预检并复核发布', '补齐缺失默认、素材和费用，核对即将发布的版本，再分段批准。', '审核显示同一 Maker 和版本，成功时两段均有回执。', target('05-v2-ready-for-wallet.jpg', at('/ac/studio', generated))),
-      step('receipt', '从 V2 回执打开 Player', '点击发布回执里标明版本的 Player 入口。', 'Player 进入刚发布的 V2，画布能用 V2 设置。', target('06-published-v2-receipt.jpg', at('/requests', '使用刚生成的 Maker 发布回执，保留它的 Maker ID 和 V2。', { handoffs: [to('04-player', 'license', 'Player · 从已发布版本开始', '切到 OC Owner。此交接沿用发布回执里的 V2，角色 04 的固定练习入口是 V1。', { route: '/requests', wallet: owner })] }))),
+      step('receipt', '从 V2 回执交接公开版本', '用作者钱包打开发布回执，记下 Maker ID 和 V2。也可以在回执打开 Player 后直接在许可中切钱包。', 'OC Owner 用同一 Maker ID 和版本打开公开 Player，核对 V2 许可和设置。', target('06-published-v2-receipt.jpg', at('/requests', '使用 Maker Creator 钱包打开自己的发布回执。', { handoffs: [to('04-player', 'license', 'Player · 选择公开版本', '切到 OC Owner 后打开当前步骤入口，在公开版本页选择作者给出的 Maker ID 和 V2，再进入 Player。', { route: '/ac/templates/releases', wallet: owner })] }))),
       step('v1-readback', '回到旧 Soul 核对 V1', '用 OC Owner 打开前面创建的 V1 Soul，实际换一个槽后刷新。', '旧 Soul 仍读回原 Maker V1 和新装扮。', target('08-old-soul-v1-wardrobe.jpg', at('/so/mine', generated, { wallet: owner }))),
     ]),
   role('04-player', 'Player', player, owner,

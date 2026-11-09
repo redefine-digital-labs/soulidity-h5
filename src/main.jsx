@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, ChevronDown, CircleHelp, Compass, Gem, Layers, La
 import { ART, STORAGE_KEY, initialState, makeRequest, pathNames, roles, currency, advance, upgradeState, ownerAsset, requestQuoteIssue } from './model'
 import { clearLocal, download, encryptBackup, decryptBackup, packDemoSession, restoreDemoFiles } from './files'
 import { Art, Badge, Back, Button, CheckField, Context, External, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, WalletIdentity } from './ui'
-import { MakerLibrary, MakerEditor, PlayerBrowser, Player, PackStudio } from './animacraft'
+import { MakerLibrary, MakerEditor, PlayerBrowser, PublishedReleases, Player, PackStudio } from './animacraft'
 import { Creation, CollectionDetail, stages } from './creation'
 import { MySouls, SoulDetail, Wardrobe, Market, ItemDetail } from './soulidity'
 import { Navbar } from './vendor/soulidity-navbar'
@@ -118,7 +118,7 @@ function App() {
   useEffect(() => { document.documentElement.dataset.theme = isAC ? 'animacraft' : 'soulidity' }, [isAC])
   const app = { state, route, nav, update, act, flash, request, readState, wallet: () => setModal('wallet') }
   const ac = {
-    templates: <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra + '/' + state.role} id={id} pinned={extra} />,
+    templates: id === 'releases' ? <PublishedReleases /> : <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra + '/' + state.role} id={id} pinned={extra} />,
     player: <Player key={id + '/' + extra + '/' + detail} id={id} pinned={extra} initialPack={detail} />, items:<ItemStudio key={id + '/' + extra} id={id} pinned={extra} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer id={id} />, docs: <Resource page="ac-docs" />,
   }
   const so = {

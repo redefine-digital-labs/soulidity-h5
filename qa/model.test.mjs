@@ -229,3 +229,27 @@ test('Maker access belongs to a wallet and the release in the quote',async()=>{
   assert.equal(makerAccess(s,'buyer',m.id,2),false)
   assert.equal(makerAccess(s,'player',m.id,1),false)
 })
+
+test('Invalid Maker fees block new and legacy publish requests before charging', () => {
+  for (const [field, label] of [['accessFee','Access fee'],['completeFee','Player Complete fee']]) {
+    for (const value of [-1,1000.01,0.001,NaN,Infinity,null]) {
+      const state = initialState()
+      state.role = 'creator'
+      const maker = state.makers[0]
+      const payload = { makerId:maker.id,priorVersion:1,data:maker.draft }
+      const steps = [phase('Store',.04),phase('Publish',.06,'publishMaker')]
+      assert.throws(() => review(state,'publishMaker',{...payload,data:{...payload.data,[field]:value}},steps),new RegExp(label))
+      assert.equal(state.requests.length,0)
+
+      // Simulate a saved request created before fees were checked.
+      const request = review(state,'publishMaker',payload,steps)
+      request.payload.data[field] = value
+      const result = advance(state,request.id,'confirm')
+      assert.equal(result.status,'failed')
+      assert.match(result.error,new RegExp(label))
+      assert.equal(result.receipts.length,0)
+      assert.equal(state.balances.creator,100)
+      assert.equal(state.makers[0].versions.length,1)
+    }
+  }
+})

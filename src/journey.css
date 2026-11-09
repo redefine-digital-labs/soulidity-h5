@@ -189,6 +189,24 @@ details > summary { font-weight: 750; padding-block: 5px; }
 .home-stats span,.holding-stats span { font-size: 11px; color: var(--ui-muted); }
 .holding-stats { grid-template-columns: repeat(5,minmax(0,1fr)); }
 .holding-stats .panel { padding: 12px; }
+.portfolio-list { display: grid; gap: 10px; }
+.portfolio-list h2 { font-size: 16px; }
+.portfolio-row { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+.portfolio-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.portfolio-thumb { width: 44px; height: 44px; flex: none; overflow: hidden; border-radius: 8px; background: var(--ui-surface-muted); }
+.portfolio-thumb img,.portfolio-thumb .blank-art { width: 100%; height: 100%; object-fit: cover; }
+.portfolio-text { min-width: 0; overflow-wrap: anywhere; }
+.portfolio-text h3 { margin: 0 0 3px; font-size: 15px; }
+.portfolio-text small { color: var(--ui-muted); }
+.portfolio-controls { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 12px; }
+.portfolio-controls > small { flex-basis: 100%; }
+.portfolio-components { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); }
+.portfolio-component { display: grid; justify-items: start; align-content: start; gap: 8px; overflow-wrap: anywhere; padding: 12px; }
+@media (min-width: 1024px) {
+  .portfolio-row { flex-direction: row; align-items: center; justify-content: space-between; }
+  .portfolio-controls { justify-content: flex-end; flex: 0 0 auto; max-width: 55%; }
+  .portfolio-controls > small { text-align: right; }
+}
 .related { display: flex; flex-wrap: wrap; gap: 12px; }
 .related a { display: flex; align-items: center; gap: 7px; border: 1px solid var(--ui-border); padding: 10px 12px; border-radius: 8px; }
 .market-toolbar { display: grid; grid-template-columns: minmax(0,1fr) minmax(150px,220px) auto; align-items: end; gap: 9px; }

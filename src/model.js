@@ -161,6 +161,16 @@ function assertNoUnknownEquipmentConflict(state,record) {
     && equipmentMutationTargets(r).some(key => keys.includes(key)))
   if (conflicting) throw new Error('A signed request is pending for this asset. Query the original request with its preparing wallet first.')
 }
+export const MAX_MAKER_FEE = 1000
+export function validMakerFee(value) {
+  return Number.isFinite(value) && value >= 0 && value <= MAX_MAKER_FEE && value === Math.round(value * 100) / 100
+}
+export const MAKER_FEE_RANGE = 'Use 0–1,000 demo USDC with up to two decimal places.'
+
+function verifyMakerFees(data) {
+  if (!validMakerFee(data?.accessFee)) throw new Error('Access fee is invalid. ' + MAKER_FEE_RANGE)
+  if (!validMakerFee(data?.completeFee)) throw new Error('Player Complete fee is invalid. ' + MAKER_FEE_RANGE)
+}
 export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) {
   if (!s.connected) throw new Error('Connect a demo wallet to continue.')
   const current = activeRequest(s, key)
@@ -171,6 +181,7 @@ export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) 
     return current
   }
   assertNoUnknownEquipmentConflict(s,{ kind,payload })
+  if (kind === 'publishMaker') verifyMakerFees(payload.data)
   const record = { id: idFor(s, 'request'), actor: s.role, key, kind, title, payload: clone(payload), phases: clone(phases),
     returnTo, cursor: 0, results: {}, status: 'review', attempts: 1, queries: 0, receipts: [], createdAt: new Date().toISOString() }
   s.requests.unshift(record)
@@ -293,6 +304,7 @@ function commitPhase(s, r, step) {
   upgradeState(s)
   const p = r.payload
   const actor = r.actor
+  if (r.kind === 'publishMaker') verifyMakerFees(p.data)
   spend(s, actor, step.amount)
   switch (step.action) {
     case 'fee': return

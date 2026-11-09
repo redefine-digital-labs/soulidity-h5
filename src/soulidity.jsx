@@ -59,7 +59,55 @@ export function Market({ section }) {
     {!matching.length && <section className="panel empty"><Search size={25}/><h3>No matching listings</h3><p>Change the search or filters to see other assets.</p></section>}
   </main>
 }
-const holdingTabs = [['souls','Souls'],['collections','Collections'],['components','Components'],['packs','Pack access'],['activity','Activity'],['bookmarks','Bookmarks']]
+const holdingTabs = [['souls','Owned'],['collections','Collections'],['components','Components'],['packs','Pack access'],['activity','Activity'],['bookmarks','Bookmarks']]
+function PortfolioRow({ asset, summary, status, actions, note }) {
+  return <article className="panel portfolio-row">
+    <div className="portfolio-identity">
+      <div className="portfolio-thumb" aria-hidden="true"><Art src={asset.cover}/></div>
+      <div className="portfolio-text"><h3>{asset.name}</h3><small>{summary} · <code>{asset.id}</code></small></div>
+    </div>
+    <div className="portfolio-controls">
+      <Row>{status}{asset.price != null && <><Badge color="gold">Listed</Badge><strong>{currency(asset.price)}</strong></>}</Row>
+      <Row>{actions}</Row>
+      {note && <small className="muted">{note}</small>}
+    </div>
+  </article>
+}
+
+function SoulHolding({ soul }) {
+  const listed = soul.price != null
+  return <PortfolioRow asset={soul} summary={soul.origin}
+    status={soul.original ? <Badge color="success">Wardrobe enabled</Badge> : !listed && <Badge>Held</Badge>}
+    actions={<>
+      <Button size="sm" variant="outline" to={'/so/soul/' + soul.id}>Manage</Button>
+      {soul.original ? <Button size="sm" variant={listed ? 'outline' : 'teal'} to={'/so/wardrobe/' + soul.id}>{listed ? 'View Wardrobe' : 'Wardrobe'}</Button>
+        : !listed && <Button size="sm" variant="outline" to={'/so/wardrobe-setup/' + soul.id}>Set up wardrobe</Button>}
+    </>}
+    note={listed && (soul.original ? 'Equipment is read-only while listed. Delist in Manage to edit.' : 'Delist in Manage to set up Wardrobe.')}/>
+}
+
+function CollectionHoldings({ collections, role }) {
+  return [['Created by me',collections.filter(c => c.creator === role)],['Acquired Soul Collection Rights',collections.filter(c => c.creator !== role)]]
+    .filter(([,group]) => group.length).map(([label,group]) => <section key={label} className="portfolio-list" aria-label={label}>
+      <h2>{label} ({group.length})</h2>
+      {group.map(c => <PortfolioRow key={c.id} asset={c} summary={c.members.length + ' / ' + c.capacity + ' members · ' + c.royalty + '% member royalty'}
+        status={<><Badge color="teal">{c.owner === role ? 'Right holder' : 'Creator'}</Badge>
+          {c.owner === role && !c.tradable && <Badge>Permanently bound</Badge>}</>}
+        actions={<Link className="small-link" to={assetRoute('collection',c.id)}>View <ChevronRight size={14}/></Link>}/>)}
+    </section>)
+}
+
+function ComponentHolding({ item }) {
+  const app = useApp()
+  const wornOn = app.state.souls.find(soul => Object.values(soul.equippedItems || {}).includes(item.id))
+  return <article className="panel portfolio-component">
+    <div className="portfolio-text"><h3>{item.name}</h3><small><code>{item.id}</code> · {item.makerId} · V{item.makerVersion}</small></div>
+    <Row><Badge>{item.type}</Badge>{item.price != null && <><Badge color="gold">Listed</Badge><strong>{currency(item.price)}</strong></>}</Row>
+    {wornOn && <small className="muted">Equipped on {wornOn.name}</small>}
+    <Link className="small-link" to={assetRoute('item',item.id)}>View <ChevronRight size={14}/></Link>
+  </article>
+}
+
 export function MySouls({ section }) {
   const app = useApp()
   const tab = holdingTabs.some(([id]) => id === section) ? section : 'souls'
@@ -83,14 +131,18 @@ export function MySouls({ section }) {
       action={<Row><Button variant="outline" onClick={app.wallet}><Wallet size={15}/> {connected ? roles[role].name : 'Connect demo wallet'}</Button><Button to="/so/create/create"><Plus size={15}/> Create Soul</Button></Row>} />
     {connected ? <>
       <div className="holding-stats">{[[ currency(app.state.balances[role]),'Demo wallet balance' ],[owned.length,'Souls'],[collections.filter(c => c.owner === role).length,'Collection Rights'],[items.length,'Components'],[currency(revenue),'Withdrawable earnings']].map(([value,label]) => <div key={label} className="panel"><strong>{value}</strong><span>{label}</span></div>)}</div>
-      <Tabs values={holdingTabs} active={tab} onChange={t => app.nav('/so/mine/' + t)} />
-      {tab === 'souls' && <><div className="section-line"><span>{owned.length} owned Souls</span><Button size="sm" variant="ghost" onClick={() => app.act(() => {},'Holdings refreshed')}><RefreshCcw size={14}/> Refresh</Button></div>
-        <div className="tiles">{owned.map(a => <AssetTile key={a.id} asset={a} type="soul" badge={a.origin}><Button size="sm" variant="outline" to={'/so/soul/' + a.id}>Manage</Button>{a.original ? <Button size="sm" variant="teal" to={'/so/wardrobe/' + a.id}>Wardrobe</Button>
-          : a.price === null && <Button size="sm" variant="outline" to={'/so/wardrobe-setup/' + a.id}>Set up wardrobe</Button>}</AssetTile>)}</div>{!owned.length && <Notice>Your issued and purchased Souls appear here.</Notice>}</>}
+      <Tabs values={holdingTabs.map(([id,label]) => [id,id === 'souls' ? label + ' (' + owned.length + ')' : label])} active={tab} onChange={t => app.nav('/so/mine/' + t)} />
+      {tab === 'souls' && <section className="portfolio-list" aria-label="Souls you hold">
+        <div className="section-line"><h2>Souls you hold</h2><Button size="sm" variant="ghost" onClick={() => app.act(() => {},'Holdings refreshed')}><RefreshCcw size={14}/> Refresh</Button></div>
+        {owned.map(soul => <SoulHolding key={soul.id} soul={soul}/>)}
+        {!owned.length && <Notice>Your issued and purchased Souls appear here.</Notice>}
+      </section>}
       {tab === 'collections' && <><div className="section-line"><span>{collections.length} relevant Collections</span><Button size="sm" variant="outline" to="/so/create/collection">Create Collection</Button></div>
-        <div className="tiles">{collections.map(a => <AssetTile key={a.id} asset={a} type="collection" badge={a.owner === role ? 'Right holder' : 'Creator'} />)}</div>{!collections.length && <Notice>Collections you create or buy appear here.</Notice>}</>}
+        <CollectionHoldings collections={collections} role={role}/>
+        {!collections.length && <Notice>Collections you create or buy appear here.</Notice>}</>}
       {tab === 'components' && <><div className="section-line"><span>{items.length} owned Components</span><Button size="sm" variant="outline" to="/so/market/components">Browse Components</Button></div>
-        <div className="tiles">{items.map(a => <AssetTile key={a.id} asset={a} type="item" badge={a.type}/>)}</div>{!items.length && <Notice>Standalone Components are delivered here after a confirmed purchase.</Notice>}</>}
+        <div className="portfolio-components">{items.map(item => <ComponentHolding key={item.id} item={item}/>)}</div>
+        {!items.length && <Notice>Standalone Components are delivered here after a confirmed purchase.</Notice>}</>}
       {tab === 'packs' && <section className="stack"><div className="section-line"><span>{packs.length} eligible Pack releases</span><Button variant="outline" size="sm" to="/so/market/packs">Browse Packs</Button></div>
         <div className="tiles">{packs.map(p => <Tile key={p.id} title={p.name} badge="Wallet access" subtitle={heldPackPass(app.state,role,p.id)?.id || (p.creator === role ? 'Author access' : 'Included with Maker access')} to={'/so/pack/' + p.id} />)}</div>
         {!packs.length && <Notice>Claim or purchase access to a Pack for your Maker. The pass is recorded here when confirmed.</Notice>}</section>}
@@ -121,7 +173,10 @@ export function ItemDetail({ id }) {
   if (!item) return <main className="wrap"><Notice>Component unavailable.</Notice><Button to="/so/market/components">Components</Button></main>
   const own = item.owner === app.state.role && app.state.connected
   const placementIssue = externalPlacementIssue(app.state,item)
-  const compatible = app.state.souls.filter(s => s.owner === app.state.role && s.equipment && !s.price && (s.tracks || defaultParts()).some(t => t.key === item.slot) && !itemCompatibility(app.state,item,s))
+  const equipped = own && app.state.souls.find(soul => soul.owner === app.state.role && Object.values(soul.equippedItems || {}).includes(item.id))
+  const compatible = own && item.price == null && !equipped && !placementIssue ? app.state.souls.filter(soul =>
+    soul.owner === app.state.role && soul.equipment && soul.price == null && makerAccess(app.state,app.state.role,soul.makerId,soul.makerVersion)
+      && equipmentSlots(soul.tracks || defaultParts(),soul.wardrobeDefinition).some(track => track.equipment && !itemCompatibility(app.state,item,soul,track.key))) : []
   return <main className="wrap">
     <Back to="/so/market/components">Component market</Back>
     <section className="panel asset-head">
@@ -131,10 +186,12 @@ export function ItemDetail({ id }) {
       <TradeActions asset={item} type="item" /><BookmarkButton type="item" id={id} /></div>
     </section>
     <section className="panel stack"><h2>Equipment compatibility</h2>
-      {placementIssue ? <Notice variant="warning">{placementIssue} Ownership and trading are separate from Wardrobe eligibility.</Notice>
-        : app.state.connected && compatible.length ? compatible.map(s => <Button variant="outline" key={s.id} to={'/so/wardrobe/' + s.id + '/' + item.id}>{s.name} · Wardrobe <ArrowRight size={15}/></Button>)
-        : <Notice>This wallet needs an unlisted Soul with the matching Maker release and wardrobe Part before it can equip this Component.</Notice>}
-      {!own && <p className="muted">Buying delivers the standalone Item to this wallet. Its current holder and equipment status update after confirmation.</p>}
+      {placementIssue && <Notice variant="warning">{placementIssue} Ownership and trading are separate from Wardrobe eligibility.</Notice>}
+      {!own ? <Notice>Connect the wallet holding this Component to equip it. Buying delivers the standalone Item to the purchasing wallet.</Notice>
+        : item.price != null ? <Notice>Delist this Component above before equipping it.</Notice>
+        : equipped ? <Button variant="outline" to={'/so/wardrobe/' + equipped.id + '/' + item.id}>View equipped Soul’s Wardrobe <ArrowRight size={15}/></Button>
+        : !placementIssue && (compatible.length ? compatible.map(s => <Button variant="outline" key={s.id} to={'/so/wardrobe/' + s.id + '/' + item.id}>{s.name} · Wardrobe <ArrowRight size={15}/></Button>)
+          : <Notice>This wallet needs an unlisted Soul with the matching Maker release, Maker access and wardrobe Part before it can equip this Component.</Notice>)}
       </section>
   </main>
 }
@@ -170,10 +227,11 @@ export function SoulDetail({ id, section }) {
     <section className="panel asset-head"><Art src={s.cover} alt={s.name + ' original artwork'} />
       <div className="stack"><Row><Badge color="teal">{s.origin}</Badge>{s.activeSprite && <Badge color="success">Active Sprite</Badge>}{s.collectionId && <Link className="small-link" to={'/so/collection/' + s.collectionId}>Collection member <ChevronRight size={13}/></Link>}</Row>
         <h1>{s.name}</h1><p>{s.description}</p><Meta rows={[[ 'Soul ID',<code data-testid="detail-soul">{s.id}</code> ],['OC ID',s.ocId],['Current owner',roles[s.owner].name]]} />
-        <Row>{tab !== 'wardrobe' && s.original && owner && <Button to={'/so/wardrobe/' + s.id}><Layers size={16}/> Open Wardrobe</Button>}
+        <Row>{tab !== 'wardrobe' && s.original && owner && <Button to={'/so/wardrobe/' + s.id}><Layers size={16}/> {s.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Button>}
           {tab !== 'wardrobe' && !s.original && owner && s.price === null && <Button to={'/so/wardrobe-setup/' + s.id}><Layers size={16}/> Set up wardrobe</Button>}
           {tab !== 'wardrobe' && (wayfinder || !owner || (!s.original && s.price !== null)) && <Button variant="outline" to={wardrobePath}><Layers size={16}/> {wayfinder ? 'Try Wardrobe' : 'View Wardrobe status'}</Button>}
           {tab !== 'wardrobe' && wayfinder && <Button variant="outline" onClick={() => setWayfinderPreview(true)}><Layers size={16}/> Preview Wayfinder equipment</Button>}<BookmarkButton id={s.id} type="soul" /></Row>
+        {owner && s.price != null && <p className="muted">{s.original ? 'Equipment is read-only while listed. Delist to edit.' : 'Delist to set up Wardrobe.'}</p>}
         <div id="soul-trade"><TradeActions asset={s} type="soul" /></div>
       </div>
     </section>
@@ -190,7 +248,7 @@ export function SoulDetail({ id, section }) {
           try { await navigator.clipboard.writeText(s.id); app.flash('Soul ID copied') } catch { app.flash(s.id) }
         }}><Copy size={14}/> Copy Soul ID</Button><Button variant="outline" to="/requests">Content recovery</Button></Row>
         <div className="panel compact stack"><Row><Layers size={17}/><h3>Wardrobe &amp; equipment</h3><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Uploaded cover'}</Badge></Row>
-          {s.original ? <><p className="muted">Wardrobe stays enabled for this Soul. The original artwork, current equipment and saved looks are separate.</p>{owner ? <Button variant="outline" to={'/so/wardrobe/' + s.id}>View equipment and saved looks</Button> : <Link to={wardrobePath}>View Wardrobe status</Link>}</>
+          {s.original ? <><p className="muted">Wardrobe stays enabled for this Soul. The original artwork, current equipment and saved looks are separate.</p>{!owner && <Link to={wardrobePath}>View Wardrobe status</Link>}</>
             : <><p className="muted">A finished cover is a single image. Add aligned PNG layers and configure at least one slot to equip this same Soul.</p>
               {owner ? s.price !== null ? <Notice>Delist this Soul above to enable wardrobe setup.</Notice> : <Button variant="outline" to={'/so/wardrobe-setup/' + s.id}>Set up equipment layers</Button>
                 : s.price !== null ? <p className="muted">The buyer can set up equipment after taking ownership.</p> : <Button variant="outline" onClick={app.wallet}>Connect current owner</Button>}</>}
@@ -204,7 +262,7 @@ export function SoulDetail({ id, section }) {
           <p>Wardrobe, the original artwork and the bound release stay with this Soul. The current owner can change or remove individual selections and keep private saved looks.</p>
           {latestVersion > s.makerVersion && <p>The Maker has published V{latestVersion}. This Soul continues using its V{s.makerVersion} Parts, compatible equipment and access rules.</p>}
         </> : <p>Add aligned PNGs for fixed layers and at least one equipment slot to enable Wardrobe for this same Soul. Confirmed enablement is permanent.</p>}
-        {owner ? s.original ? <Button to={'/so/wardrobe/' + s.id}>Open Wardrobe</Button>
+        {owner ? s.original ? <Button to={'/so/wardrobe/' + s.id}>{s.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Button>
           : s.price === null ? <Button to={'/so/wardrobe-setup/' + s.id}>Set up wardrobe</Button>
           : <Notice>Use Delist above to enable setup.</Notice>
           : <><Notice>{s.price === null ? 'The current owner can set up or use this Wardrobe.' : 'Buy this Soul above to become its current owner and manage Wardrobe. Paid Pack passes and standalone Items stay with the seller.'}</Notice>
@@ -464,11 +522,15 @@ function currentSelection(soul) {
 export function Wardrobe({ id, initialPack }) {
   const app = useApp()
   const s = ownerAsset(app.state,'soul',id)
-  if (!s || !s.original) return <main className="wrap narrow"><Back to={s ? '/so/soul/' + id : '/so/mine'} />
-    <PageTitle title="Wardrobe setup" subtitle={s?.name}/><Notice>Add aligned source PNGs and choose equipment Slots for this Soul.</Notice>
-    {s && <Button to={'/so/wardrobe-setup/' + id}>Set up wardrobe</Button>}</main>
-  if (!app.state.connected || app.state.role !== s.owner) return <main className="wrap narrow">
-    <Back to={'/so/soul/' + id}>Soul details</Back><PageTitle title="Wardrobe" subtitle={s.name}/><Notice>Connect the current owner to view or change equipped appearance.</Notice><Button onClick={app.wallet}>Switch demo wallet</Button></main>
+  if (!s) return <main className="wrap narrow"><Back to="/so/mine">My Souls</Back><Notice>Soul unavailable.</Notice></main>
+  const detail = '/so/soul/' + id
+  const owner = app.state.connected && app.state.role === s.owner
+  if (!owner || !s.original) return <main className="wrap narrow">
+    <Back to={detail}>Soul details</Back><PageTitle title="Wardrobe" subtitle={s.name}/>
+    {!owner ? <><Notice>Connect the current owner to view or change equipped appearance.</Notice><Button onClick={app.wallet}>Switch demo wallet</Button></>
+      : s.price != null ? <Notice>Delist this Soul before setting up equipment. <Link to={detail}>Return to listing controls</Link></Notice>
+      : <><Notice>Add aligned source PNGs and choose equipment Slots for this Soul.</Notice><Button to={'/so/wardrobe-setup/' + id}>Set up wardrobe</Button></>}
+  </main>
   return <WardrobeControls key={s.id + '/' + s.epoch + '/' + initialPack} soul={s} initialPack={initialPack}/>
 }
 function WardrobeControls({ soul, initialPack }) {
@@ -605,12 +667,13 @@ function WardrobeControls({ soul, initialPack }) {
   return <main className="wrap wardrobe-page">
     <Back to={'/so/soul/' + soul.id + '/wardrobe'}>Soul details</Back>
     <PageTitle label={soul.wardrobeSource ? 'UPLOADED LAYERS' : 'ANIMACRAFT SOUL'} title="Wardrobe" subtitle={soul.name + ' · ' + soul.id} action={<Row><Button variant="outline" onClick={readback}><RefreshCcw size={15}/> Refresh</Button><Button variant="outline" to="/so/market/components">Component Market</Button></Row>} />
+    {soul.price != null && <Notice>Equipment is read-only while this Soul is listed. <Link to={'/so/soul/' + soul.id}>Return to listing controls to delist</Link>.</Notice>}
     <section id="wardrobe-preview" className="panel stack wardrobe-current">
       <Row><div><h2>Current equipped appearance</h2><p className="muted">Original export, current equipment and preview belong to this same OC.</p></div><span className="spacer"/><Badge color="teal">Equipment revision {soul.revision}</Badge></Row>
       <Row><Button variant={mode === 'current' ? 'primary' : 'outline'} onClick={() => setMode('current')}>View current appearance</Button>
         <Button variant={mode === 'original' ? 'primary' : 'outline'} onClick={() => setMode('original')}>View original export</Button>
         {completed && <Button size="sm" variant="outline" to={'/request/' + completed.id}>Query last equipment receipt</Button>}
-        {pending && <Button size="sm" to={'/request/' + pending.id}>Resume equipment request</Button>}</Row>
+        {pending && soul.price == null && <Button size="sm" to={'/request/' + pending.id}>Resume equipment request</Button>}</Row>
         <EquipmentBoard slots={slotsView} activeSlot={track?.key} onSlot={setSlot} avatar={<>
         {mode === 'original' ? <figure className="wardrobe-figure"><Art src={soul.cover} alt="Original exported artwork"/><figcaption>Original exported artwork</figcaption></figure>
         : <div className={'wardrobe-figures ' + (trial ? 'compare' : '')}>
@@ -695,7 +758,7 @@ function WardrobeControls({ soul, initialPack }) {
           <Field label="Choose Expansion Pack" value={pack} options={[[ '', 'Select a Pack' ],...eligible.map(p => [p.id,p.name])]} onChange={setPack} />
           {targetPack && <div className="panel compact stack"><Row><strong>{targetPack.name}</strong><Badge color={allowed(targetPack) ? 'success' : 'muted'}>{soul.attachedPacks.includes(pack) ? 'Attached' : allowed(targetPack) ? 'Access held' : 'Access required'}</Badge></Row>
             <p>{targetPack.description}</p>
-            {attachmentPending ? <Button variant="outline" to={'/request/' + attachmentPending.id}>Resume Pack attachment</Button> : !allowed(targetPack) ? <Button variant="outline" to={'/so/pack/' + pack}>Open Pack offer</Button>
+            {attachmentPending && soul.price == null ? <Button variant="outline" to={'/request/' + attachmentPending.id}>Resume Pack attachment</Button> : !allowed(targetPack) ? <Button variant="outline" to={'/so/pack/' + pack}>Open Pack offer</Button>
               : !soul.attachedPacks.includes(pack) ? <Button variant="outline" disabled={soul.price !== null || !hasMakerAccess} onClick={() => app.request({ key:'attachPack/' + soul.id,kind:'attachPack',title:'Attach Pack definition',returnTo:'/so/wardrobe/' + soul.id + '/' + pack,
                 payload:{id:soul.id,name:soul.name,epoch:soul.epoch,revision:soul.revision,packId:pack},phases:[phase('Attach Pack definitions to this Soul',.02,'attachPack')] })}>Attach Pack definition</Button>
               : <div className="stack">{packStyles(targetPack).map(style => <div className="inline-item" key={style.id}><span><strong>{style.label}</strong><small>{style.slot}</small></span>

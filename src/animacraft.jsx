@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowDown, ArrowRight, ArrowUp, Boxes, Check, ChevronRight, Download, Layers, Plus, RotateCcw, Sparkles } from 'lucide-react'
-import { ART, activeRequest, basicLook, currency, defaultParts, idFor, makerDraft, names, phase, roles } from './model'
+import { ART, activeRequest, basicLook, currency, defaultParts, idFor, MAKER_FEE_RANGE, MAX_MAKER_FEE, makerDraft, names, phase, roles, validMakerFee } from './model'
 import { Art, Badge, Back, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, TextContent, Tile, exportPNG, paint, useApp } from './ui'
 import { download, getFile, loadSample, readLayer, storeFile } from './files'
 import { completionLabels, CompositionPolicy, requestMakerAccess, requestPackAccess } from './equipment-ui'
@@ -183,6 +183,8 @@ export function MakerEditor({ id }) {
   const preflight = [
     ['Maker name and license', !!d.name.trim() && !!d.license],['Canvas bounds', d.width > 0 && d.height > 0],
     ['Usable PNG styles', validParts.length > 0 && d.parts.every(p => !p.required || validParts.includes(p))],
+    ['Access fee · ' + MAKER_FEE_RANGE, validMakerFee(d.accessFee)],
+    ['Player Complete fee · ' + MAKER_FEE_RANGE, validMakerFee(d.completeFee)],
     ['Royalty bounds', [d.royalty,d.sourceRoyalty,d.resaleRoyalty].every(n => n >= 0 && n <= 25) && d.royalty + d.sourceRoyalty <= 40],
     ['Default persona', !!d.persona.trim()],
     ['Composable wardrobe configuration', !definitionErrors(d).length],
@@ -239,7 +241,7 @@ export function MakerEditor({ id }) {
       <Button variant="outline" to={'/ac/items/' + id} disabled={m.status !== 'Published'}>Open Item Studio</Button>
       {m.status !== 'Published' && <p className="muted">Publish a compatible Maker release to create Item Products for it.</p>}</>,
     pack: <><Notice>Expansion Packs are independent projects bound to a published parent Maker release.</Notice><Button to={'/ac/packs/' + id} disabled={!m.versions.length}>Open Expansion Pack Studio</Button>{!m.versions.length && <p className="muted">Publish this Maker to establish an eligible version.</p>}</>,
-    commerce: <>{[['Access fee','accessFee'],['Player Complete fee','completeFee'],['Soul creator royalty (%)','royalty'],['Source Maker royalty (%)','sourceRoyalty'],['Maker resale royalty (%)','resaleRoyalty']].map(([label,key]) => <React.Fragment key={key}>{field(label,key,{ type: 'number', min: 0, step: .01, max: key.toLowerCase().includes('royalty') ? 25 : 1000 })}</React.Fragment>)}</>,
+    commerce: <>{[['Access fee','accessFee'],['Player Complete fee','completeFee'],['Soul creator royalty (%)','royalty'],['Source Maker royalty (%)','sourceRoyalty'],['Maker resale royalty (%)','resaleRoyalty']].map(([label,key]) => <React.Fragment key={key}>{field(label,key,{ type: 'number', min: 0, step: .01, max: key.toLowerCase().includes('royalty') ? 25 : MAX_MAKER_FEE })}</React.Fragment>)}</>,
     persona: <><TextContent label="Default persona" value={d.persona} onChange={v => prop('persona',v)} name="soul.md" /><TextContent label="Default initial memory" value={d.memory} onChange={v => prop('memory',v)} name="memory.md" /></>,
   }
   return <main className="wrap wide studio-page">
@@ -479,6 +481,27 @@ export function PackStudio({ id, pinned }) {
   </main>
 }
 
+export function PublishedReleases() {
+  const app = useApp()
+  const makers = app.state.makers.filter(maker => maker.status === 'Published' && maker.versions.length)
+  const [makerId, selectMaker] = useState('')
+  const maker = makers.find(row => row.id === makerId)
+  const [versionNumber, selectVersion] = useState('')
+  const release = maker?.versions.find(row => String(row.number) === versionNumber)
+  return <main className="wrap narrow">
+    <Back to="/ac/templates">Templates</Back>
+    <PageTitle label="TEMPLATE PLAZA" title="Published Maker releases"
+      subtitle="Choose the Maker ID and version the creator shared to open that exact release in Player." />
+    <section className="panel stack">
+      <Field label="Maker ID" value={makerId} options={[['','Choose a Maker'],...makers.map(row => [row.id,row.id + ' · ' + row.versions.at(-1).data.name])]}
+        onChange={value => { selectMaker(value); selectVersion('') }}/>
+      <Field label="Published version" disabled={!maker} value={versionNumber}
+        options={[['','Choose a version'],...(maker?.versions || []).map(row => [String(row.number),'V' + row.number])]} onChange={selectVersion}/>
+      {release && <Meta rows={[[ 'Maker',release.data.name ],['License',release.data.license],['Access',currency(release.data.accessFee)]]}/>}
+      <FormActions><Button disabled={!release} to={release ? '/ac/player/' + maker.id + '/v' + release.number : undefined}>Open exact release in Player</Button></FormActions>
+    </section>
+  </main>
+}
 export function PlayerBrowser() {
   const app = useApp()
   const [search, setSearch] = useState('')
