@@ -175,7 +175,7 @@ try {
       empty: 'wallet isolation and disconnected gates', direct: 'listed and wrong-wallet routes guarded' })
   }
 
-  const { context, page } = await profile(320, mixed())
+  const { page } = await profile(320, mixed())
   await go(page, '/so/item/ITEM-BODY-B')
   await button(page, 'View equipped Soul’s Wardrobe').waitFor()
   await go(page, '/so/item/ITEM-GEAR-C')
@@ -277,9 +277,8 @@ try {
   await go(page, '/so/mine/collections')
   await heading(page, 'Created by me (1)')
   await see(row(page, 'COLL-ARCHIVE'), 'Creator')
-  await context.close()
   results.push({ collection: 'creator and acquired groups follow confirmed transfer' })
 } finally {
-  await browser.close()
   await writeFile(resolve(output, 'portfolio-result.json'), JSON.stringify({ origin, previous, original, results }, null, 2) + '\n')
+  await browser.close()
 }
