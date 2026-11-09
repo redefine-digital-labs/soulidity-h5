@@ -4,14 +4,14 @@
 
 | 交接对象 | 值 |
 | --- | --- |
-| 构建 Git | `4aac8ebc79d5251982fc1fe3673a9713ce14a68d` · `codex/journey-prototype-h5` |
-| 复验入口 | [冻结包本地预览](http://127.0.0.1:8758/journeys/index.html) · 原始产品入口为同源根目录 |
-| `app.js` SHA-256 | `2616f6ba14842e3ff2a88be18d0e42f54344214e4b25273abbdb856fbddcba16` |
+| 构建 Git | `e272e25c77d5982c87e3b03c18e0b6afb172f670` · `codex/journey-prototype-h5` |
+| 复验入口 | [冻结包本地预览](http://127.0.0.1:8759/journeys/index.html) · 原始产品入口为同源根目录 |
+| `app.js` SHA-256 | `5bbd450ddd3c977b6ca2c5f067bf6ee0f89761112d4d7368f0c985441151b687` |
 | `theme.css` SHA-256 | `5d6a3eff0f99c62d626590ca358fa11565839be574debbec1ef57f0969427ff3` |
 | `journeys/index.html` SHA-256 | `2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb` |
 | `journeys/catalog.json` SHA-256 | `a2b53b5c21039ae7962ce8c3b611cb617201ec029f077b95e8a6026a435e7a9e` |
-| `journeys/manifest.json` SHA-256 | `dcf8c8cbc0b3c3be619ee9118c3a8dda4afc88c4fcb1add51833edfeea5af1fc` |
-| 预览归档 SHA-256 | `cf58814a8a810772df2219c6ce84b60daaf26324f4d9d30acb0d295acae7525c` |
+| `journeys/manifest.json` SHA-256 | `be435864623d35bb57416e10404a556b59e6b8da4fec249d9d54a1a71b688f70` |
+| 预览归档 SHA-256 | `d26eaf114500c55c7710cd5a1de05becfbcb96d468a1e12589af8c1cb2a08bf3` |
 
 [预览归档](../../outputs/h5-18-candidate/soulidity-h5-preview.tar.gz) · [18 角色实跑 JSON](../../outputs/h5-18-candidate/evidence/logs/product-journeys.json) · [候选清单](../../outputs/h5-18-candidate/manifest.json) · [入口数据](../../src/journey-scenes.json) · [导航实跑 JSON](../../outputs/h5-18-candidate/evidence/logs/entry-checks.json)
 
@@ -47,25 +47,27 @@
 - 发布与交易审核保留当时的对象、版本、内容和费用。旧报价可回当前资产重新审核；已签待查用原交易引用。Player 恢复页读回原 OC 成品。衣柜显示原槽、新选择、来源与卸下去向，未改动的槽保留引用。
 - 编号 06 与 16 的直接独立首跑各使用一个明确的准备样例。已使用的浏览器账本保留其原 Product、授权和报价。所有支付、权限、存储和交易均是浏览器本地模拟。图册内的历史实拍、目标图和本轮候选实拍各自标记。
 
+独立复验初次尝试暴露了封面保存时序与 Player 许可窗口切钱包的断点。当前冻结包已修正这两处，并从总入口重跑 18 条主线。
+
 ## 同一候选的复验命令
 
 在构建工作树中执行。使用归档复验时，可从任意目录解包，再把服务器目录指向解包目录。
 
 ```sh
 npm run build
-python3 -m http.server 8758 --bind 127.0.0.1 --directory dist
+python3 -m http.server 8759 --bind 127.0.0.1 --directory dist
 ```
 
 另开终端执行：
 
 ```sh
 npm test
-PREVIEW_URL=http://127.0.0.1:8758/ node qa/journey-integrated.mjs
-JOURNEY_URL=http://127.0.0.1:8758/ node qa/journey-entry.mjs
-PREVIEW_URL=http://127.0.0.1:8758/ node qa/browser.mjs
-PREVIEW_URL=http://127.0.0.1:8758/ node qa/equipment-browser.mjs
-PREVIEW_URL=http://127.0.0.1:8758/ node qa/equipment-game-browser.mjs
-AUDIT_ROUND=4 PREVIEW_URL=http://127.0.0.1:8758/ node qa/conflict-browser.mjs
+PREVIEW_URL=http://127.0.0.1:8759/ node qa/journey-integrated.mjs
+JOURNEY_URL=http://127.0.0.1:8759/ node qa/journey-entry.mjs
+PREVIEW_URL=http://127.0.0.1:8759/ node qa/browser.mjs
+PREVIEW_URL=http://127.0.0.1:8759/ node qa/equipment-browser.mjs
+PREVIEW_URL=http://127.0.0.1:8759/ node qa/equipment-game-browser.mjs
+AUDIT_ROUND=4 PREVIEW_URL=http://127.0.0.1:8759/ node qa/conflict-browser.mjs
 ```
 
 第一轮包括 18 条角色主线、16 项模型检查和 37 项既有浏览器回归，以及导航的 141 步、22 个交接链接和 47 个可达 H5 路由。独立入口任务应在记录相同 `app.js`、入口和清单指纹后，按真实控件验证 05 → 06、08 → 04、18 → 09、15 与 16 的钱包及权限交接。若修复导致静态指纹变化，需生成新候选并重新登记。
