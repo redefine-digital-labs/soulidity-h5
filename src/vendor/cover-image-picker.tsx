@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { UploadZone } from './upload-zone'
 import { cn } from '@/lib/utils/cn'
 
@@ -64,6 +64,7 @@ export function CoverImagePicker({
   const [pending, setPending] = useState<{ file: File; url: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const hasSelection = Boolean(file || previewUrl)
+  const replaceInput = useRef<HTMLInputElement>(null)
 
   // Revoke the temporary URL we own for the pending (pre-crop) image.
   useEffect(() => {
@@ -128,22 +129,19 @@ export function CoverImagePicker({
             <div className="truncate text-sm font-semibold text-foreground">{file?.name ?? 'Current cover image'}</div>
             {file ? (
               <div className="text-xs text-muted">
-                {(file.size / 1024).toFixed(1)} KB · 1:1 {describeMime(file.type)} · cropped
+                {(file.size / 1024).toFixed(1)} KB · 1024 × 1024 · {describeMime(file.type)} · cropped
               </div>
             ) : (
               <div className="text-xs text-muted">Saved profile cover</div>
             )}
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setError(null)
-              onChange(null)
-            }}
-            className="shrink-0 rounded-lg border border-purple/25 px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-purple/45 hover:text-foreground"
-          >
-            {file ? 'Replace' : 'Clear'}
-          </button>
+          <input ref={replaceInput} type="file" accept={ACCEPT_ATTR} hidden onChange={(event) => {
+            const input = event.currentTarget.files?.[0]
+            event.currentTarget.value = ''
+            if (input) openCropFor(input)
+          }} />
+          <button type="button" className="cover-file-action" onClick={() => replaceInput.current?.click()}>Replace</button>
+          <button type="button" className="cover-file-action" onClick={() => { setError(null); onChange(null) }}>Clear</button>
         </div>
       )}
 
@@ -303,12 +301,23 @@ function CropModal({
     }
   }, [imgSize, frameSize, sourceUrl, baseScale, scale, clampedOffset, sourceName, onConfirm, onError, onCancel])
 
+  const cropDialog = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const dialog = cropDialog.current
+    const trigger = document.activeElement
+    dialog?.showModal()
+    return () => {
+      dialog?.close()
+      if (trigger instanceof HTMLElement && trigger.isConnected && document.activeElement === document.body) trigger.focus()
+    }
+  }, [])
+
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={cropDialog}
       aria-label="Crop cover image"
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-[var(--ui-overlay)] p-4 backdrop-blur-sm"
+      onCancel={(event) => { event.preventDefault(); if (!busy) onCancel() }}
+      className="fixed inset-0 z-[200] m-0 flex h-full max-h-none w-full max-w-none items-center justify-center bg-[var(--ui-overlay)] p-4 backdrop-blur-sm"
     >
       <div className="w-full max-w-[min(480px,calc(100vw-2rem))] rounded-[var(--ui-radius-lg)] border border-[var(--ui-border)] bg-[var(--ui-surface)] shadow-[var(--ui-shadow-md)]">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
@@ -403,7 +412,7 @@ function CropModal({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }
 

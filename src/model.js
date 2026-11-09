@@ -1,4 +1,4 @@
-import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
+import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, selectionExcluded, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -26,8 +26,8 @@ export const names = {
 }
 export const originalNft = { id: 'NFT-STARFARER-001', name: 'TINY Starfarer Original', owner: 'nft', cover: ART.a }
 export const itemSeeds = [
-  { id: 'ITEM-BODY-B', kind: 'item', name: 'Arctic Vanguard B', type: 'Base Item', slot: 'body', style: 'b', cover: './assets/layers/body-b.png', owner: 'creator', creator: 'creator', price: 3.5, marketRev: 1 },
-  { id: 'ITEM-GEAR-C', kind: 'item', name: 'Expedition Gear C', type: 'External Item', slot: 'gear', style: 'c', cover: './assets/layers/gear-c.png', owner: 'creator', creator: 'creator', price: 2.5, marketRev: 1, packId: 'PACK-ARCHIVE' },
+  { id: 'ITEM-BODY-B', kind: 'item', makerId:'MAKER-TINY', makerVersion:1, name: 'Arctic Vanguard B', type: 'Base Item', slot: 'body', style: 'b', cover: './assets/layers/body-b.png', owner: 'creator', creator: 'creator', price: 3.5, marketRev: 1 },
+  { id: 'ITEM-GEAR-C', kind: 'item', makerId:'MAKER-TINY', makerVersion:1, name: 'Expedition Gear C', type: 'External Item', slot: 'gear', style: 'c', cover: './assets/layers/gear-c.png', owner: 'creator', creator: 'creator', price: 2.5, marketRev: 1, packId: 'PACK-ARCHIVE' },
 ]
 const subjectPrefix = { maker: 'MAKER', soul: 'SOUL', collection: 'COLL', pack: 'PACK', loadout: 'LOOK', sprite: 'SPRITE', grant: 'GRANT', request: 'REQ' }
 const clone = structuredClone
@@ -94,6 +94,11 @@ export function newSoul(id, p, owner) {
 export function upgradeState(s) {
   s.products ||= []
   s.packUsage ||= {}
+  s.earnings ||= []
+  for (const seed of itemSeeds) {
+    const item = s.items.find(row => row.id === seed.id)
+    if (item && !item.makerId) Object.assign(item,{ makerId:seed.makerId,makerVersion:seed.makerVersion })
+  }
   const wayfinder = s.souls.find(soul => soul.id === 'SOUL-WAYFINDER')
   const archive = s.collections.find(collection => collection.id === 'COLL-ARCHIVE')
   if (wayfinder && !wayfinder.collectionId && archive?.members.includes(wayfinder.id)) {
@@ -118,6 +123,27 @@ export function ownerAsset(s, type, id) {
 }
 const inProgress = r => !['complete', 'archived'].includes(r.status)
 export const activeRequest = (s, key, actor = s.role) => s.connected ? s.requests.find(r => r.actor === actor && r.key === key && inProgress(r)) : undefined
+export function requestQuoteIssue(state, { kind,payload:p,actor }) {
+  if (kind === 'buy') {
+    const a = ownerAsset(state,p.type,p.id)
+    if (!a || a.owner === actor || a.owner !== p.seller || a.price == null || a.price !== p.price || a.marketRev !== p.marketRev) return 'Listing changed. Open a fresh quote.'
+  }
+  if (kind === 'packAccess') {
+    const pack = state.packs.find(row => row.id === p.packId)
+    if (!pack || pack.status !== 'Published' || pack.offerPaused || p.split?.price !== undefined && pack.price !== p.split.price
+      || p.offerRev !== undefined && p.offerRev !== (pack.offerRev || 0)) return 'Pack quote changed. Return to the Pack to prepare a fresh request.'
+  }
+  if (kind === 'buyContent') {
+    const a = ownerAsset(state,'soul',p.id)
+    const offer = a?.accessPrices[p.scope]
+    if (!offer || offer.price !== p.split?.price || offer.hours !== p.hours || a.epoch !== p.epoch || a.owner === actor) return 'The access quote changed.'
+  }
+  if (['issueItem','itemAdmission','itemProductLifecycle'].includes(kind)) {
+    const product = state.products.find(row => row.id === p.productId)
+    if (!product || product.revision !== p.productRevision) return 'Product definition changed. Review the current version.'
+  }
+  return ''
+}
 function equipmentMutationTargets(record) {
   const p = record.payload
   if (['equip','attachPack','enableWardrobe'].includes(record.kind)) {
@@ -138,7 +164,12 @@ function assertNoUnknownEquipmentConflict(state,record) {
 export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) {
   if (!s.connected) throw new Error('Connect a demo wallet to continue.')
   const current = activeRequest(s, key)
-  if (current) return current
+  if (current) {
+    if (kind === 'issueItem' && current.payload.recipient !== payload.recipient) {
+      throw new Error('A request for a different recipient is already saved. Review or stop it before issuing to this wallet.')
+    }
+    return current
+  }
   assertNoUnknownEquipmentConflict(s,{ kind,payload })
   const record = { id: idFor(s, 'request'), actor: s.role, key, kind, title, payload: clone(payload), phases: clone(phases),
     returnTo, cursor: 0, results: {}, status: 'review', attempts: 1, queries: 0, receipts: [], createdAt: new Date().toISOString() }
@@ -163,8 +194,10 @@ export function splitPrice(asset, type, price = asset.price) {
   return { price, creator, source, collection, protocol, seller: rounded(price - creator - source - collection - protocol) }
 }
 export const currency = n => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' demo USDC'
-const credit = (s, who, n) => {
-  if (who && n) s.revenue[who] = rounded((s.revenue[who] || 0) + n)
+const credit = (s, who, n, source) => {
+  if (!who || !n) return
+  s.revenue[who] = rounded((s.revenue[who] || 0) + n)
+  if (source && roles[who]) s.earnings.unshift({ wallet:who, amount:n, ...source })
 }
 function spend(s, actor, amount) {
   if (!Number.isFinite(amount) || amount < 0 || s.balances[actor] < amount) throw new Error('Insufficient demo balance or invalid quote.')
@@ -269,6 +302,7 @@ function commitPhase(s, r, step) {
       if (m.status === 'Private source') throw new Error('Activate the exact source version from its Soul first.')
       if (makerWardrobeLocked(m) && !p.data.composable) throw new Error('Wardrobe is permanent for this Maker. Publish a composable version.')
       const errors = definitionErrors(p.data)
+      if (selectionExcluded(p.data,starterSelection(p.data.parts))) throw new Error('The default selection conflicts with a Maker exclusion rule.')
       if (errors.length) throw new Error(errors[0])
       m.versions.push({ number: m.versions.length + 1, data: p.data, at: new Date().toISOString() })
       m.status = 'Published'
@@ -407,7 +441,9 @@ function commitPhase(s, r, step) {
         const target = makerRelease(s,p.makerId,p.makerVersion)
         if (!target || target.maker.status !== 'Published') throw new Error('The exact Maker release is unavailable for Complete.')
         if (!makerAccess(s,actor,p.makerId,p.makerVersion)) throw new Error('Acquire access to this exact Maker release before completing.')
-        const packIds = Object.values(p.look || {}).map(packIdFor).filter(Boolean)
+        const selections = p.selections || p.look
+        if (selectionExcluded(target.data,selections)) throw new Error('The selection conflicts with a Maker exclusion rule.')
+        const packIds = Object.values(selections || {}).map(packIdFor).filter(Boolean)
         if (packIds.some(id => !s.packs.some(pack => pack.id === id && sourceMatches(pack,p)))) throw new Error('The selected Pack targets another Maker release.')
         const quote = packCompletionQuote(s,actor,packIds)
         if (quote.length !== p.packQuote.length || quote.some((row,i) => row.id !== p.packQuote[i].id)) throw new Error('Pack selection and fee quote differ.')
@@ -480,12 +516,14 @@ function commitPhase(s, r, step) {
     }
     case 'buy': {
       const a = ownerAsset(s, p.type, p.id)
-      if (!a || a.owner === actor || a.owner !== p.seller || a.price !== p.price || a.marketRev !== p.marketRev) throw new Error('Listing changed. Open a fresh quote.')
+      const issue = requestQuoteIssue(s,r)
+      if (issue) throw new Error(issue)
       const split = splitPrice(a, p.type)
-      credit(s, a.owner, split.seller)
-      credit(s, a.creator, split.creator)
-      credit(s, a.sourceCreator, split.source)
-      credit(s, ownerAsset(s, 'collection', a.collectionId)?.owner, split.collection)
+      const payment = { assetId:a.id, assetName:a.name, assetType:p.type, sale:r.id }
+      credit(s, a.owner, split.seller, { ...payment, reason:'Sale proceeds' })
+      credit(s, a.creator, split.creator, { ...payment, reason:'Soul creator royalty' })
+      credit(s, a.sourceCreator, split.source, { ...payment, reason:'Maker royalty' })
+      credit(s, ownerAsset(s, 'collection', a.collectionId)?.owner, split.collection, { ...payment, reason:'Collection royalty', right:a.collectionId })
       credit(s, 'protocol', split.protocol)
       if (p.type === 'soul') {
         a.epoch++
@@ -589,6 +627,7 @@ function commitPhase(s, r, step) {
       const a = ownerAsset(s, 'soul', p.id)
       const offer = a?.accessPrices[p.scope]
       if (!offer || offer.price !== step.amount || offer.hours !== p.hours || a.epoch !== p.epoch || a.owner === actor) throw new Error('The access quote changed.')
+      if (canRead({...s,role:actor},a,p.scope)) throw new Error('This wallet already has access to this content.')
       a.grants.push({ id: idFor(s, 'grant'), address: roles[actor].address, scopes: [p.scope], expiry: offer.hours ? new Date(Date.now() + offer.hours * 3600000).toISOString() : '', purchased: true })
       const split = splitPrice(a, 'content', step.amount)
       credit(s, a.owner, split.seller)
@@ -605,6 +644,7 @@ function commitPhase(s, r, step) {
       if (s.revenue[actor] !== p.amount || p.amount <= 0) throw new Error('Available earnings changed.')
       s.balances[actor] = rounded(s.balances[actor] + p.amount)
       s.revenue[actor] = 0
+      for (const row of s.earnings) if (row.wallet === actor && !row.withdrawal) row.withdrawal = r.id
       s.withdrawals[actor] = rounded((s.withdrawals[actor] || 0) + p.amount)
       return
     }

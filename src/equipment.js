@@ -18,6 +18,10 @@ export function equipmentSlots(parts, definition = {}) {
     }))
   })
 }
+export function selectionExcluded(data,look) {
+  const selected = new Set(Object.entries(look || {}).map(([key,value]) => key + ':' + value))
+  return (data.rules || []).some(([a,b]) => selected.has(a) && selected.has(b))
+}
 export function definitionErrors(data) {
   if (!data?.composable || !data.explicitEquipment) return []
   const parts = data.parts.filter(p => isSlot(p,data))

@@ -40,7 +40,7 @@ a { color: var(--ui-action-label); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 button:not(:disabled), summary { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ui-action-label); outline-offset: 3px; }
-input[type='file'] { width: 100%; min-width: 0; }
+.upload-field input[type='file'] { width: 100%; min-width: 0; }
 img { max-width: 100%; }
 h1,h2,h3,h4 { color: var(--ui-text); font-weight: 750; line-height: 1.16; letter-spacing: -.025em; margin: 0; }
 h1 { font-size: clamp(30px, 4vw, 52px); }
@@ -382,4 +382,25 @@ details > summary { font-weight: 750; padding-block: 5px; }
   .equipment-inventory { grid-column:1/-1; }
   .equipment-inventory .item-grid { grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); }
   .equipment-inventory .item-choice img { max-height:68px; }
+}
+.cover-file-action { flex-shrink: 0; padding: 5px; font-size: 12px; color: var(--ui-tech-text); }
+.request-oc img { width: 72px; height: 72px; object-fit: contain; }
+.request-oc { justify-content: flex-start; }
+@media(max-width:365px) {
+  .equipment-slot { grid-template-columns: 25px minmax(0,1fr); padding: 6px; gap: 5px; }
+  .equipment-slot .equipment-thumb { width: 25px; height: 25px; }
+  .v4-studio-title h2,.v4-player-header h1 { overflow-wrap: anywhere; }
+}
+
+.featured-pack-style { border-color: var(--ui-tech); }
+
+@media(max-width:430px) {
+  .header-inner { column-gap: 7px; }
+  .header-inner .brand { gap: 7px; }
+  .header-inner .brand strong { font-size: 15px; }
+  .header-inner .brand-mark { width: 24px; height: 24px; }
+}
+@media(max-width:350px) {
+  .header-inner .brand strong { font-size: 14px; }
+  .header-inner .brand-mark { width: 22px; height: 22px; }
 }

@@ -233,8 +233,10 @@ export function ItemProduct({ id }) {
   const awaitingAdmission = p.admission === 'Pending' && p.status === 'Active'
   const pending = activeRequest(app.state,'product/' + id)
   const issued = app.state.items.filter(i => i.productId === id)
+  const changed = action && action.revision !== p.revision
   const start = () => {
-    const payload = { productId:id,productRevision:p.revision,name:p.name,...action.data }
+    if (changed || app.readState().products.find(product => product.id === id)?.revision !== action.revision) return app.flash('The Product changed. Reopen the review.')
+    const payload = { productId:id,productRevision:action.revision,name:p.name,...action.data }
     app.request({ key:'product/' + id,kind:action.kind,title:action.title,payload,phases:[phase(action.title,.04,action.kind)] })
   }
   return <main className="wrap">
@@ -249,16 +251,16 @@ export function ItemProduct({ id }) {
       <div className="tiles">{p.styles.map(style => <Tile key={style.id} title={style.name} src={style.asset} badge="Published PNG" />)}</div>
       {pending ? <Button to={'/request/' + pending.id}>Resume Product request</Button> : <>
         {p.type === 'External Item' && makerOwner && <div className="stack"><h3>Maker admission</h3><Row>
-          {source.data.admission === 'OPEN' && awaitingAdmission && <Button variant="outline" onClick={() => setAction({kind:'itemAdmission',title:'Approve open admission',data:{admission:'Open'}})}>Review open admission</Button>}
-          {source.data.admission !== 'DISABLED' && awaitingAdmission && <Button variant="outline" onClick={() => setAction({kind:'itemAdmission',title:'Certify External Product',data:{admission:'Certified'}})}>Review certified admission</Button>}
-          {['Open','Certified'].includes(p.admission) && <Button variant="outline" onClick={() => setAction({kind:'itemAdmission',title:'Revoke Product admission',data:{admission:'Revoked'}})}>Review revocation</Button>}
+          {source.data.admission === 'OPEN' && awaitingAdmission && <Button variant="outline" onClick={() => setAction({revision:p.revision,kind:'itemAdmission',title:'Approve open admission',data:{admission:'Open'}})}>Review open admission</Button>}
+          {source.data.admission !== 'DISABLED' && awaitingAdmission && <Button variant="outline" onClick={() => setAction({revision:p.revision,kind:'itemAdmission',title:'Certify External Product',data:{admission:'Certified'}})}>Review certified admission</Button>}
+          {['Open','Certified'].includes(p.admission) && <Button variant="outline" onClick={() => setAction({revision:p.revision,kind:'itemAdmission',title:'Revoke Product admission',data:{admission:'Revoked'}})}>Review revocation</Button>}
         </Row></div>}
         {controller && <div className="stack"><h3>Issue to a wallet</h3>
           {!issuable && <Notice>Issuance requires an active Product and Maker admission for an External Product. The Maker controller can review admission here.</Notice>}
           <Field label="Recipient demo wallet" value={recipient} options={Object.entries(roles).map(([key,role]) => [key,role.name])} onChange={setRecipient}/>
-          <Button disabled={!issuable} onClick={() => setAction({kind:'issueItem',title:'Issue owned Item',data:{recipient}})}>Review issuance</Button>
-          {p.status !== 'Archived' && <Row><Button variant="outline" onClick={() => setAction({kind:'itemProductLifecycle',title:p.status === 'Active' ? 'Pause Product issuance' : 'Resume Product issuance',data:{status:p.status === 'Active' ? 'Paused' : 'Active'}})}>{p.status === 'Active' ? 'Pause issuance' : 'Resume issuance'}</Button>
-            <Button variant="danger" onClick={() => setAction({kind:'itemProductLifecycle',title:'Archive Product',data:{status:'Archived'}})}>Archive Product</Button></Row>}
+          <Button disabled={!issuable} onClick={() => setAction({revision:p.revision,kind:'issueItem',title:'Issue owned Item',data:{recipient}})}>Review issuance</Button>
+          {p.status !== 'Archived' && <Row><Button variant="outline" onClick={() => setAction({revision:p.revision,kind:'itemProductLifecycle',title:p.status === 'Active' ? 'Pause Product issuance' : 'Resume Product issuance',data:{status:p.status === 'Active' ? 'Paused' : 'Active'}})}>{p.status === 'Active' ? 'Pause issuance' : 'Resume issuance'}</Button>
+            <Button variant="danger" onClick={() => setAction({revision:p.revision,kind:'itemProductLifecycle',title:'Archive Product',data:{status:'Archived'}})}>Archive Product</Button></Row>}
         </div>}
       </>}
     </section>
@@ -267,7 +269,8 @@ export function ItemProduct({ id }) {
       <Meta rows={[[ 'Product',p.id ],['Maker release',p.makerId + ' · V' + p.makerVersion],['Target Part',p.slot],...(action.data.recipient ? [['Recipient',roles[action.data.recipient].name]] : [])]}/>
       {action.data.admission === 'Revoked' && <Notice variant="warning">This is permanent for this Product. Already equipped styles remain until removed. After removal they cannot be equipped again.</Notice>}
       {action.data.status === 'Archived' && <Notice variant="warning">Archiving permanently stops new issuance and placements for this Product.</Notice>}
-      <FormActions onBack={() => setAction(null)} back="Cancel"><Button onClick={start}>Continue to wallet review</Button></FormActions>
+      {changed && <Notice variant="warning">The Product changed in another tab. Close and review its current revision.</Notice>}
+      <FormActions onBack={() => setAction(null)} back="Cancel"><Button disabled={changed} onClick={start}>Continue to wallet review</Button></FormActions>
     </Modal>}
   </main>
 }
@@ -275,9 +278,9 @@ export function requestMakerAccess(app,makerId,version,fee) {
   app.request({ key:'maker-access/' + makerId + '/' + version, kind:'makerAccess', title:'Maker access',
     payload:{ makerId,version }, phases:[phase('Approve Maker access',Number(fee),'makerAccess')] })
 }
-export function requestPackAccess(app,pack) {
-  return app.request({ key:'pack-access/' + pack.id,kind:'packAccess',title:pack.price ? 'Purchase Pack access' : 'Claim Pack access',
-    payload:{ packId:pack.id,name:pack.name,creator:pack.creator,offerRev:pack.offerRev || 0,split:splitPrice(pack,'pack') },
+export function requestPackAccess(app,pack,returnTo) {
+  return app.request({ key:'pack-access/' + pack.id,kind:'packAccess',title:pack.price ? 'Purchase Pack access' : 'Claim Pack access',returnTo,
+    payload:{ packId:pack.id,makerId:pack.makerId,makerVersion:pack.makerVersion || 1,name:pack.name,creator:pack.creator,offerRev:pack.offerRev || 0,split:splitPrice(pack,'pack') },
     phases:[phase(pack.price ? 'Approve Pack access' : 'Claim free Pack access',pack.price,'packAccess')] })
 }
 const accessLabels = { FREE:'Free claim', PAID:'Paid once', INCLUDED_WITH_MAKER:'Included with Maker access' }
@@ -309,7 +312,7 @@ export function PackOffer({ id, market = false }) {
       {awaiting && <Notice variant="warning">The Pack definition is published. Players can acquire access after the Maker controller admits this release.</Notice>}
       <Notice>Access belongs to this wallet for the exact release. Apply Pack styles in a compatible Wardrobe after attaching the definitions. Player Complete checks its own fees and quota.</Notice>
       <Row>
-        {pending ? <Button to={'/request/' + pending.id}>Resume Pack access</Button> : !awaiting && !owned && !pack.offerPaused && kind !== 'INCLUDED_WITH_MAKER' && <Button variant="gold" onClick={() => requestPackAccess(app,pack)}>{pack.price ? 'Review Pack purchase' : 'Claim free Pack'}</Button>}
+        {pending ? <Button to={'/request/' + pending.id}>{pending.status === 'unknown' ? 'Query Pack access request' : pack.offerPaused || pending.payload.offerRev !== (pack.offerRev || 0) ? 'View prior Pack quote' : 'Resume Pack access'}</Button> : !awaiting && !owned && !pack.offerPaused && kind !== 'INCLUDED_WITH_MAKER' && <Button variant="gold" onClick={() => requestPackAccess(app,pack)}>{pack.price ? 'Review Pack purchase' : 'Claim free Pack'}</Button>}
         {maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1)}>Open compatible Player</Button>}
         {reviewer && <Button variant="outline" onClick={() => app.request({
           key:'pack-admit/' + id,kind:'admitPack',title:'Admit Pack to Maker',payload:{packId:id,offerRev:pack.offerRev,name:pack.name},
