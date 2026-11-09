@@ -17,7 +17,8 @@ const btn = name => p.getByRole('button',{name,exact:true})
 const click = name => btn(name).first().click()
 const go = path => p.goto(origin + '#' + path)
 const field = name => p.getByLabel(name,{exact:true}).first()
-const select = (name,value) => field(name).selectOption(value)
+const select = (name,value) => name === 'Equipment slot' && round >= 4
+  ? p.locator('[data-slot="' + value + '"]').click() : field(name).selectOption(value)
 const fill = (name,value) => field(name).fill(value)
 const see = text => p.getByText(text,{exact:typeof text==='string'}).first().waitFor({state:'visible'})
 const req = () => p.url().split('/').at(-1)
@@ -121,9 +122,11 @@ try {
       s.makers[0].versions[0].data.accessFee=2
       s.entitlements['player/'+maker+'/1']=true
     })
+    if(round >= 4) { await go('/ac/player/'+maker+'/v1'); await click('Start making') }
     await go('/ac/maker/'+maker+'/composable')
     await p.getByRole('group',{name:'Behavior for Gear'}).getByRole('button',{name:'Fixed in base',exact:true}).click()
     await click('Publish'); await click('Continue to publish'); await settle('Publish Maker',2)
+    if(round >= 4) { await click('Open in Player'); assert(p.url().endsWith('/v2')); await click('Close') }
     await role('OC Owner'); await go('/so/wardrobe/'+soul)
     await select('Equipment slot','gear'); await click('Phantom Scope B'); await apply()
     await go('/so/wardrobe/'+soul); await p.reload()
@@ -158,8 +161,9 @@ try {
     assert(await p.locator('.inline-item').filter({hasText:'Audit external item'}).getByRole('button',{name:'Select Style'}).isDisabled())
     await select('Equipment slot','body'); await click('Arctic Vanguard B'); await apply()
     assert.equal((await db()).souls[0].equippedItems.gear,item)
-    await click('Return to original page'); await select('Equipment slot','gear'); await click('Unequip Gear'); await apply()
-    await click('Return to original page'); await click('Unlock private loadouts'); await click('View'); await click('Apply to Soul')
+    await click('Return to original page'); await select('Equipment slot','gear'); await click('Unequip Gear')
+    if(round <= 3) { await apply(); await click('Return to original page') }
+    await click('Unlock private loadouts'); await click('View'); await click('Apply to Soul')
     if(first) {
       await click('Review equipment request'); await step(); await see('Confirmed failure')
     } else {
