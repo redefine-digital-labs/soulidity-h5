@@ -1,0 +1,213 @@
+.v4-studio-shell,
+.v4-player-shell {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-modal);
+  background: var(--ui-panel-translucent);
+  box-shadow: var(--shadow);
+}
+
+.v4-studio-topbar,
+.v4-player-header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--ui-surface);
+}
+
+.v4-studio-title,
+.v4-player-header > div:first-child {
+  min-width: 0;
+}
+
+.v4-studio-title > div,
+.v4-player-header > div:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.v4-studio-title h2,
+.v4-player-header h1 {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 28px);
+  line-height: 1.05;
+}
+
+.v4-player-header p {
+  width: 100%;
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.v4-eyebrow,
+.v4-panel-head span,
+.v4-advanced-head span,
+.v4-inspector-label,
+.v4-player-picker header span {
+  color: var(--ui-brand);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.v4-studio-title > .v4-eyebrow {
+  display: none;
+}
+
+.v4-version-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--ui-surface-selected);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.v4-save-indicator {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.v4-save-indicator i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.v4-save-indicator.saving i,
+.v4-save-indicator.dirty i {
+  background: var(--gold);
+}
+
+.v4-save-indicator.saved i {
+  background: var(--mint);
+}
+
+.v4-save-indicator.error i {
+  background: var(--ui-danger);
+}
+
+.v4-top-actions,
+.v4-player-tools,
+.v4-inline-actions,
+.v4-part-actions,
+.v4-canvas-tools,
+.v4-panel-head > div:last-child,
+.v4-import-dialog > footer {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.v4-studio-shell button,
+.v4-player-shell button,
+.v4-import-dialog button,
+.v4-file-button {
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-control);
+  padding: 7px 10px;
+  background: var(--ui-surface-raised);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.v4-studio-shell button:hover:not(:disabled),
+.v4-player-shell button:hover:not(:disabled),
+.v4-import-dialog button:hover:not(:disabled),
+.v4-file-button:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.v4-studio-shell button.primary,
+.v4-player-shell button.primary,
+.v4-import-dialog button.primary {
+  border-color: var(--ui-action);
+  background: var(--ui-action);
+  color: var(--ui-action-text);
+  box-shadow: var(--ui-shadow-accent);
+}
+
+.v4-studio-shell button.active,
+.v4-player-shell button.active {
+  border-color: var(--ui-border-strong);
+  background: var(--ui-surface-selected);
+}
+
+.v4-studio-shell button.danger,
+.v4-player-shell button.danger,
+.v4-import-dialog button.danger {
+  color: var(--ui-danger);
+}
+
+.v4-studio-shell button:disabled,
+.v4-player-shell button:disabled,
+.v4-file-button.disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.v4-studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(100px, 1fr));
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--ui-surface-muted);
+}
+
+.v4-studio-tabs button {
+  min-width: 100px;
+  white-space: nowrap;
+}
+
+.v4-studio-tabs button.active {
+  border-color: var(--ui-border-strong);
+  background: var(--ui-surface-selected);
+  box-shadow: inset 0 3px 0 var(--ui-brand), 0 2px 0 color-mix(in srgb, var(--ui-bg) 18%, transparent);
+}
+
+.v4-studio-workspace {
+  display: grid;
+  grid-template-columns: minmax(205px, 0.72fr) minmax(440px, 2fr) minmax(270px, 0.94fr);
+  min-height: 720px;
+}
+
+.v4-parts-browser,
+.v4-inspector,
+.v4-canvas-column {
+  min-width: 0;
+}
+
+.v4-parts-browser,
+.v4-inspector {
+  padding: 13px;
+  background: var(--ui-surface-subtle);
+}
+
+.v4-parts-browser {
+  border-right: 1px solid var(--line);
+}
+

@@ -1,0 +1,187 @@
+{
+  "dist/assets/layers/base-background.png": {
+    "sha256": "f62808a77720e82770256e30867669e042400042e3debd1a6d828d8d70a9903d",
+    "bytes": 283491,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/base-background.png"
+  },
+  "dist/assets/layers/base-eye.png": {
+    "sha256": "961619a21fc0ff0d493c646974fc40ce111179c791f9f4c48eaf1362d42a2224",
+    "bytes": 8913,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/base-eye.png"
+  },
+  "dist/assets/layers/base-face.png": {
+    "sha256": "2d84dde198ed66b6c51df4d61c9b933f130eac2603eef204ead8362d21c80d52",
+    "bytes": 15956,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/base-face.png"
+  },
+  "dist/assets/layers/base-hair.png": {
+    "sha256": "f5d47e6127d51e551988ff24637d2a362b554f9cf89f6222f53cd873f243053c",
+    "bytes": 29331,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/base-hair.png"
+  },
+  "dist/assets/layers/base-mouth.png": {
+    "sha256": "9a5ea5b287bd60d43f1ca614cafffd5a33089030819ed33a31979b2512173e7a",
+    "bytes": 2571,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/base-mouth.png"
+  },
+  "dist/assets/layers/body-a.png": {
+    "sha256": "4f1d32792bdd10b916222fa994e74a3857139ccff18e3687bb51b1a776856043",
+    "bytes": 85771,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/body-a.png"
+  },
+  "dist/assets/layers/body-b.png": {
+    "sha256": "92185e0e63e56dc868c2fec7f4c533d7a6130b3c2738811ad1b9001cc377a5a2",
+    "bytes": 84982,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/body-b.png"
+  },
+  "dist/assets/layers/body-c.png": {
+    "sha256": "45ebaa18437310acb6f9a5b46b18090a066d93ca91b234b4cec0b1ecc70ee129",
+    "bytes": 85463,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!wardrobe-reference/assets/body-c.png"
+  },
+  "dist/assets/layers/gear-a.png": {
+    "sha256": "5479ddaffcc65cd509abd8fecc9244c5038a9275068a3fee2964d3058064b64d",
+    "bytes": 29648,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/gear-a.png"
+  },
+  "dist/assets/layers/gear-b.png": {
+    "sha256": "430e16c363c1a69bae6a085e20d5001474b7b72e107ee5d0bc658fe468bd5f85",
+    "bytes": 18565,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/gear-b.png"
+  },
+  "dist/assets/layers/gear-c.png": {
+    "sha256": "775843f30f39d8907cdb743fdf9eebaf8b8ec08acd5c4a54654c20738fc6d715",
+    "bytes": 24080,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!wardrobe-reference/assets/gear-c.png"
+  },
+  "dist/assets/layers/maker-manifest.json": {
+    "sha256": "2ec0651818064e9a41b3d7b9b1d7a318c25f5de367b4c79e7609d5c44339707c",
+    "bytes": 2299,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/maker-manifest.json"
+  },
+  "dist/assets/layers/oc-look-a.png": {
+    "sha256": "9d1019de1cec1038eab2ad762985fa2525a36ea4b1a20aab3244cafe81e1e775",
+    "bytes": 892822,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/oc-look-a.png"
+  },
+  "dist/assets/layers/oc-look-b.png": {
+    "sha256": "178eabb46c6cff2472bea552918f8adae2966b919e9deb6481ba4c0d5ecf7aec",
+    "bytes": 850618,
+    "source": "releases/v3/oc-integration/site-v3-oc/assets/oc-look-b.png"
+  },
+  "dist/assets/members/1/image.png": {
+    "sha256": "9d1019de1cec1038eab2ad762985fa2525a36ea4b1a20aab3244cafe81e1e775",
+    "bytes": 892822,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/collection-input/1/image.png"
+  },
+  "dist/assets/members/1/memory.md": {
+    "sha256": "eca48bd4fe2d3d5c86647eb5ea48d890897b9ef1dcc809bf4533edac1a8d4cf1",
+    "bytes": 396,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/collection-input/1/memory.md"
+  },
+  "dist/assets/members/1/soul.md": {
+    "sha256": "875b2102dfa0737e3e582f690e8771e696b14e3d7bf9d19eefa18189ad555106",
+    "bytes": 820,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/collection-input/1/soul.md"
+  },
+  "dist/assets/members/2/image.png": {
+    "sha256": "f99dbcc1f5c65e75f14342c98c9f88dd3d0ad44b33154b0bf6a67b17f13c3977",
+    "bytes": 885114,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/collection-input/2/image.png"
+  },
+  "dist/assets/members/2/memory.md": {
+    "sha256": "6a14b09b6a11cd2e198b4e1a9959c74c5dc2d71405b5215ea2e49ef31702ee9f",
+    "bytes": 327,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/collection-input/2/memory.md"
+  },
+  "dist/assets/members/2/soul.md": {
+    "sha256": "ab11f5912af5c3eea91c8520180e237a8a2e0ac20a2870e8af0967ed00523716",
+    "bytes": 843,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/collection-input/2/soul.md"
+  },
+  "dist/assets/members/template.csv": {
+    "sha256": "f9c45585bfadf878784f0aaf44acbfe37da665d2137ebbdf82d4ffaf3137155e",
+    "bytes": 196,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/collection-input/template.csv"
+  },
+  "dist/assets/oc/memory.md": {
+    "sha256": "eca48bd4fe2d3d5c86647eb5ea48d890897b9ef1dcc809bf4533edac1a8d4cf1",
+    "bytes": 396,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/memory.md"
+  },
+  "dist/assets/oc/oc-look-a.png": {
+    "sha256": "9d1019de1cec1038eab2ad762985fa2525a36ea4b1a20aab3244cafe81e1e775",
+    "bytes": 892822,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/oc-look-a.png"
+  },
+  "dist/assets/oc/oc-look-b.png": {
+    "sha256": "178eabb46c6cff2472bea552918f8adae2966b919e9deb6481ba4c0d5ecf7aec",
+    "bytes": 850618,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/oc-look-b.png"
+  },
+  "dist/assets/oc/oc-look-c.png": {
+    "sha256": "52db38c1bee3d1a71d2dac4d52c54e50840ce444fff9dd38dd93c7ccde2d0346",
+    "bytes": 889993,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/oc-look-c.png"
+  },
+  "dist/assets/oc/oc-wayfinder.png": {
+    "sha256": "f99dbcc1f5c65e75f14342c98c9f88dd3d0ad44b33154b0bf6a67b17f13c3977",
+    "bytes": 885114,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/oc-wayfinder.png"
+  },
+  "dist/assets/oc/recipe-a.json": {
+    "sha256": "bc203680411e8e0826c7df1c8318b3714287495af068ea74b4a5971c5b1d6df1",
+    "bytes": 4110,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/recipe-a.json"
+  },
+  "dist/assets/oc/recipe-b.json": {
+    "sha256": "65fa6e5a60d3ca959b17193ff13cf89392cc12f798a6be157f69ff8607a8d1a5",
+    "bytes": 4110,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/recipe-b.json"
+  },
+  "dist/assets/oc/recipe-c.json": {
+    "sha256": "440acf367081ae9dfdd5d3c4e14587b608005407b574bb8bdd174cc25aa491a8",
+    "bytes": 4110,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/recipe-c.json"
+  },
+  "dist/assets/oc/recipe-wayfinder.json": {
+    "sha256": "25d90b4d5182542f5ae3c1cceeb0fc86b72ad9cce7a58654f00653e345dafa16",
+    "bytes": 4064,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/recipe-wayfinder.json"
+  },
+  "dist/assets/oc/skills.zip": {
+    "sha256": "37dd28499dc795fcee0e2c5b88aaf232268ff5fd4c811a48efc8b5445c33cb45",
+    "bytes": 541,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/skills.zip"
+  },
+  "dist/assets/oc/soul.md": {
+    "sha256": "875b2102dfa0737e3e582f690e8771e696b14e3d7bf9d19eefa18189ad555106",
+    "bytes": 820,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/soul.md"
+  },
+  "dist/assets/oc/starfarer-import.json": {
+    "sha256": "75d5b82d3b2b1b8f14d949ad39340271a41fa8380261bedc6264f550e2c3f9bc",
+    "bytes": 312,
+    "source": "releases/v3/Soulidity_OC_and_Wardrobe_Visuals_v3.zip!assets-oc/starfarer-import.json"
+  },
+  "dist/assets/soulidity.svg": {
+    "sha256": "9f78640c8c742c680720d3885676cbc014a40daf1dac0c7847c2abb5056edbfd",
+    "bytes": 546,
+    "source": "baseline/so-exact/web/app/icon.svg"
+  },
+  "dist/assets/sprite/README.txt": {
+    "sha256": "2c3f052e85624d3342810e8af48f4b05b150d87848d02e212a687760407f636e",
+    "bytes": 735,
+    "source": "releases/v3/oc-integration/sprite-upload/README.txt"
+  },
+  "dist/assets/sprite/persona-sprite-config.json": {
+    "sha256": "9ca839ad779d52f37f99033b676aa4ab650bfdf480fdb2f118c82e2055a85477",
+    "bytes": 215,
+    "source": "releases/v3/oc-integration/sprite-upload/persona-sprite-config.json"
+  },
+  "dist/assets/sprite/tiny-starfarer-static.png": {
+    "sha256": "9d1019de1cec1038eab2ad762985fa2525a36ea4b1a20aab3244cafe81e1e775",
+    "bytes": 892822,
+    "source": "releases/v3/oc-integration/sprite-upload/tiny-starfarer-static.png"
+  }
+}

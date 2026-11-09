@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-11-09T03:18:01.196Z",
+  "readOnly": true,
+  "externalResourcesBlocked": true,
+  "pages": [
+    {
+      "name": "animacraft",
+      "requested": "https://animacraft.soulidity.ai/",
+      "resolved": "https://animacraft.soulidity.ai/",
+      "status": 200,
+      "title": "Animacraft",
+      "heading": [
+        "Choose an artist-made template, then make your OC",
+        "Template Plaza is unavailable",
+        "Backendless Sui + Walrus runtime"
+      ],
+      "nav": [
+        "Animacraft\n          The Fully Onchain Character Maker & Creator",
+        "Templates",
+        "Docs",
+        "Connect wallet",
+        "◐",
+        "A\n          MyPage"
+      ],
+      "theme": "animacraft"
+    },
+    {
+      "name": "soulidity",
+      "requested": "https://soulidity.ai/",
+      "resolved": "https://www.soulidity.ai/",
+      "status": 200,
+      "title": "Soulidity — On-chain Soul Ownership",
+      "heading": [
+        "Redefinethe Soul"
+      ],
+      "nav": [
+        "Soulidity",
+        "Market",
+        "Community",
+        "+ New",
+        "Docs",
+        "Login",
+        "Market",
+        "Community",
+        "Desktop",
+        "Terms",
+        "Privacy"
+      ],
+      "theme": "soulidity"
+    },
+    {
+      "name": "market",
+      "requested": "https://soulidity.ai/market",
+      "resolved": "https://www.soulidity.ai/market",
+      "status": 200,
+      "title": "Soul Market · Soulidity",
+      "heading": [
+        "Digital Entity Marketplace"
+      ],
+      "nav": [
+        "Soulidity",
+        "Market",
+        "Community",
+        "+ New",
+        "Docs",
+        "Login",
+        "Previous page",
+        "Next page",
+        "Market",
+        "Community",
+        "Desktop",
+        "Terms",
+        "Privacy"
+      ],
+      "theme": "soulidity"
+    },
+    {
+      "name": "create",
+      "requested": "https://soulidity.ai/create",
+      "resolved": "https://www.soulidity.ai/create",
+      "status": 200,
+      "title": "Create Soul · Soulidity",
+      "heading": [],
+      "nav": [
+        "Soulidity",
+        "Market",
+        "Community",
+        "+ New",
+        "Docs",
+        "Login",
+        "Market",
+        "Community",
+        "Desktop",
+        "Terms",
+        "Privacy"
+      ],
+      "theme": "soulidity"
+    }
+  ]
+}

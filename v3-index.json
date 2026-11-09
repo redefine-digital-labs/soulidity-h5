@@ -1,0 +1,3490 @@
+{
+  "handbook": "Soulidity 用户旅程与实际界面操作手册 v3",
+  "stepSources": [
+    "bilingual/release-steps.zh-CN.json",
+    "bilingual/release-steps.en.json"
+  ],
+  "stepCount": 222,
+  "records": [
+    {
+      "code": "J01",
+      "zh-CN": "从官网选择要做的事",
+      "en": "Choose what to do on the official website",
+      "route": "#/so/home",
+      "component": "Home / Header / Demo wallet",
+      "state": "Original brand entry, New menu and local role selection",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so20-home",
+        "originalClassification": "首次进入 Soulidity 官网",
+        "supplements": [],
+        "comparisonImage": "screens/so20-home.png"
+      }
+    },
+    {
+      "code": "J02",
+      "zh-CN": "选择新建类型",
+      "en": "Choose a creation path",
+      "route": "#/so/home",
+      "component": "Home / Header / Demo wallet",
+      "state": "Original brand entry, New menu and local role selection",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so21-new-menu",
+        "originalClassification": "J01 点击 New",
+        "supplements": [],
+        "comparisonImage": "screens/so21-new-menu.png"
+      }
+    },
+    {
+      "code": "J03",
+      "zh-CN": "连接钱包后回到原任务",
+      "en": "Connect your wallet and return to your task",
+      "route": "#/so/home",
+      "component": "Home / Header / Demo wallet",
+      "state": "Original brand entry, New menu and local role selection",
+      "scope": "Role picker and all approvals are simulated locally.",
+      "source": {
+        "screen": "so22-login",
+        "originalClassification": "J01 点击 Login",
+        "supplements": [],
+        "comparisonImage": "screens/so22-login.png"
+      }
+    },
+    {
+      "code": "J04",
+      "zh-CN": "在作品库选择创建或继续编辑",
+      "en": "Create a Maker or continue editing from the library",
+      "route": "#/ac/studio",
+      "component": "MakerLibrary",
+      "state": "New maker, local draft library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac24-library",
+        "originalClassification": "打开 Creator Studio 或从编辑器点击 Library",
+        "supplements": [],
+        "comparisonImage": "screens/ac24-library.png"
+      }
+    },
+    {
+      "code": "J05",
+      "zh-CN": "新建 Maker 并选择画布",
+      "en": "Create a Maker and choose its canvas",
+      "route": "#/ac/studio",
+      "component": "MakerLibrary",
+      "state": "New maker, local draft library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac25-new-maker",
+        "originalClassification": "J04 点击 New OC Maker",
+        "supplements": [],
+        "comparisonImage": "screens/ac25-new-maker.png"
+      }
+    },
+    {
+      "code": "J06",
+      "zh-CN": "在编辑器中保存和切换工作",
+      "en": "Save and switch tasks in the editor",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac02-workspace-full",
+        "originalClassification": "J04 Edit 或 J05 创建完成",
+        "supplements": [],
+        "comparisonImage": "screens/ac02-workspace-full.png"
+      }
+    },
+    {
+      "code": "J07",
+      "zh-CN": "先选择部件再编辑其中的物品",
+      "en": "Choose a Part before editing its Items",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac02-workspace-full",
+        "originalClassification": "J06 默认 Parts and Items 工作区",
+        "supplements": [],
+        "comparisonImage": "screens/ac02-workspace-full.png"
+      }
+    },
+    {
+      "code": "J08",
+      "zh-CN": "在画布上判断修改效果",
+      "en": "Check your changes on the canvas",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac02-workspace-full",
+        "originalClassification": "J07 选择一个 Part",
+        "supplements": [],
+        "comparisonImage": "screens/ac02-workspace-full.png"
+      }
+    },
+    {
+      "code": "J09",
+      "zh-CN": "给部件添加物品和样式",
+      "en": "Add Items and Styles to a Part",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac02-workspace-full",
+        "originalClassification": "J07 选中 background 后查看画布下方",
+        "supplements": [],
+        "comparisonImage": "screens/ac02-workspace-full.png"
+      }
+    },
+    {
+      "code": "J10",
+      "zh-CN": "编辑部件和物品的属性",
+      "en": "Edit Part and Item properties",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac01-workspace",
+        "originalClassification": "J07 或 J09 选中一项后查看右栏",
+        "supplements": [],
+        "comparisonImage": "screens/ac01-workspace.png"
+      }
+    },
+    {
+      "code": "J11",
+      "zh-CN": "微调样式图片和位置",
+      "en": "Fine-tune a Style image and its position",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac22-style-settings",
+        "originalClassification": "J10 在右栏向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/ac22-style-settings.png"
+      }
+    },
+    {
+      "code": "J12",
+      "zh-CN": "设置样式如何显示",
+      "en": "Control how a Style is displayed",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac22-style-settings",
+        "originalClassification": "J11 继续看右栏下半区",
+        "supplements": [],
+        "comparisonImage": "screens/ac22-style-settings.png"
+      }
+    },
+    {
+      "code": "J12A",
+      "zh-CN": "填写 Maker 的公开介绍",
+      "en": "Write the Maker's public introduction",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac03-maker-info",
+        "originalClassification": "J06 点击 Maker Info",
+        "supplements": [],
+        "comparisonImage": "screens/ac03-maker-info.png"
+      }
+    },
+    {
+      "code": "J12B",
+      "zh-CN": "建立可选的智能颜色",
+      "en": "Create selectable Smart Colors",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac12-color-edit",
+        "originalClassification": "点击 Smart Color 再点 Color Channel",
+        "supplements": [],
+        "comparisonImage": "screens/ac12-color-edit.png"
+      }
+    },
+    {
+      "code": "J12C",
+      "zh-CN": "调整图层前后关系",
+      "en": "Adjust the layer stacking order",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac04-layers",
+        "originalClassification": "J06 点击 Layer Tracks",
+        "supplements": [],
+        "comparisonImage": "screens/ac04-layers.png"
+      }
+    },
+    {
+      "code": "J13",
+      "zh-CN": "设置哪些选项不能搭配",
+      "en": "Set which options cannot be combined",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac06-rules",
+        "originalClassification": "J06 Rules 或属性栏 Add rule",
+        "supplements": [],
+        "comparisonImage": "screens/ac06-rules.png"
+      }
+    },
+    {
+      "code": "J13B",
+      "zh-CN": "设置样式出现的条件",
+      "en": "Set the conditions under which a Style appears",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac23-style-condition",
+        "originalClassification": "J12 Edit condition 或 J13 Style visibility",
+        "supplements": [],
+        "comparisonImage": "screens/ac23-style-condition.png"
+      }
+    },
+    {
+      "code": "J13C",
+      "zh-CN": "为换装开放组成能力",
+      "en": "Enable composable Items for wardrobe use",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac08-composable",
+        "originalClassification": "J06 点击 Composable Items",
+        "supplements": [],
+        "comparisonImage": "screens/ac08-composable.png"
+      }
+    },
+    {
+      "code": "J13H",
+      "zh-CN": "读取已发布 Maker 目标与上传历史",
+      "en": "Read published Maker targets and upload history",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-composable-read-results",
+        "originalClassification": "J13C → 在 Composable Items 弹窗内向下滚动",
+        "supplements": [
+          "releases/v3/correction-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-composable-read-results.png"
+      }
+    },
+    {
+      "code": "J13D",
+      "zh-CN": "认识扩展包入口",
+      "en": "Find the Expansion Pack entry point",
+      "route": "#/ac/packs/:maker",
+      "component": "PackStudio",
+      "state": "Pack eligibility, authoring, storage and publication",
+      "scope": "Authored Pack studio extends the original entry.",
+      "source": {
+        "screen": "ac07-expansions",
+        "originalClassification": "J06 点击 Expansion Packs",
+        "supplements": [],
+        "comparisonImage": "screens/ac07-expansions.png"
+      }
+    },
+    {
+      "code": "J13E",
+      "zh-CN": "设置使用与完成角色的费用",
+      "en": "Set access and character completion fees",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac09-commerce",
+        "originalClassification": "J06 点击 Commerce and Rights",
+        "supplements": [],
+        "comparisonImage": "screens/ac09-commerce.png"
+      }
+    },
+    {
+      "code": "J13F",
+      "zh-CN": "区分三种版税",
+      "en": "Distinguish the three royalties",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac09-commerce",
+        "originalClassification": "J13E 下方的版税设置",
+        "supplements": [],
+        "comparisonImage": "screens/ac09-commerce.png"
+      }
+    },
+    {
+      "code": "J13G",
+      "zh-CN": "编辑 Maker 提供的人格默认内容",
+      "en": "Edit the persona defaults supplied by the Maker",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac10-soul",
+        "originalClassification": "J06 点击 Soul Configuration",
+        "supplements": [],
+        "comparisonImage": "screens/ac10-soul.png"
+      }
+    },
+    {
+      "code": "J14",
+      "zh-CN": "发布前先检查再进入钱包流程",
+      "en": "Run checks before entering the publishing wallet flow",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac11-preflight",
+        "originalClassification": "J06 点击 Preflight",
+        "supplements": [],
+        "comparisonImage": "screens/ac11-preflight.png"
+      }
+    },
+    {
+      "code": "J15",
+      "zh-CN": "恢复一个本地保存版本",
+      "en": "Restore a locally saved version",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac14-history",
+        "originalClassification": "J06 点击 Version history",
+        "supplements": [],
+        "comparisonImage": "screens/ac14-history.png"
+      }
+    },
+    {
+      "code": "J16",
+      "zh-CN": "管理 Maker 的当前状态",
+      "en": "Manage the Maker's current lifecycle state",
+      "route": "#/ac/maker/:maker",
+      "component": "MakerEditor / StudioShell / RequestPage",
+      "state": "Original studio shell, tools, versions and simulated publication",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac26-manage-maker",
+        "originalClassification": "J04 Manage 或 J06 作品状态",
+        "supplements": [],
+        "comparisonImage": "screens/ac26-manage-maker.png"
+      }
+    },
+    {
+      "code": "J17",
+      "zh-CN": "找回本机已有草稿",
+      "en": "Recover drafts already on this device",
+      "route": "#/ac/studio",
+      "component": "MakerLibrary",
+      "state": "New maker, local draft library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac27-draft-recovery",
+        "originalClassification": "J04 点击 Draft Recovery",
+        "supplements": [],
+        "comparisonImage": "screens/ac27-draft-recovery.png"
+      }
+    },
+    {
+      "code": "J18",
+      "zh-CN": "开始制作前先读使用许可",
+      "en": "Read the license before making a character",
+      "route": "#/ac/player/:maker",
+      "component": "Player / RequestPage",
+      "state": "License, Parts, styles, OC identity, content and exports; Soul result",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac15-player",
+        "originalClassification": "J04 Preview 或编辑器 Player test",
+        "supplements": [],
+        "comparisonImage": "screens/ac15-player.png"
+      }
+    },
+    {
+      "code": "J19",
+      "zh-CN": "选择外观并随时撤销",
+      "en": "Choose an appearance and undo changes as needed",
+      "route": "#/ac/player/:maker",
+      "component": "Player / RequestPage",
+      "state": "License, Parts, styles, OC identity, content and exports; Soul result",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac28-player-components",
+        "originalClassification": "J18 点击 Start making",
+        "supplements": [],
+        "comparisonImage": "screens/ac28-player-components.png"
+      }
+    },
+    {
+      "code": "J19B",
+      "zh-CN": "从部件切到物品再选样式",
+      "en": "Choose a Part, then an Item and a Style",
+      "route": "#/ac/player/:maker",
+      "component": "Player / RequestPage",
+      "state": "License, Parts, styles, OC identity, content and exports; Soul result",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac28-player-components",
+        "originalClassification": "J19 右侧的部件和物品选择区",
+        "supplements": [],
+        "comparisonImage": "screens/ac28-player-components.png"
+      }
+    },
+    {
+      "code": "J20",
+      "zh-CN": "给这一个 OC 填写身份",
+      "en": "Give this OC an identity",
+      "route": "#/ac/player/:maker",
+      "component": "Player / RequestPage",
+      "state": "License, Parts, styles, OC identity, content and exports; Soul result",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac20-player-edited",
+        "originalClassification": "J19 选择 hair 的 Solar Wave 后",
+        "supplements": [],
+        "comparisonImage": "screens/ac20-player-edited.png"
+      }
+    },
+    {
+      "code": "J21",
+      "zh-CN": "编辑这个角色的人格与初始内容",
+      "en": "Edit this character's persona and initial content",
+      "route": "#/ac/player/:maker",
+      "component": "Player / RequestPage",
+      "state": "License, Parts, styles, OC identity, content and exports; Soul result",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac18-player-soul",
+        "originalClassification": "J20 展开 Soul Configuration 后",
+        "supplements": [],
+        "comparisonImage": "screens/ac18-player-soul.png"
+      }
+    },
+    {
+      "code": "J22",
+      "zh-CN": "预览导出和完成角色",
+      "en": "Preview exports and character completion",
+      "route": "#/ac/player/:maker",
+      "component": "Player / RequestPage",
+      "state": "License, Parts, styles, OC identity, content and exports; Soul result",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac19-export",
+        "originalClassification": "Player 点击 Preview and export",
+        "supplements": [],
+        "comparisonImage": "screens/ac19-export.png"
+      }
+    },
+    {
+      "code": "J23",
+      "zh-CN": "区分图片下载与完成 OC",
+      "en": "Distinguish downloading an image from completing an OC",
+      "route": "#/ac/player/:maker",
+      "component": "Player / RequestPage",
+      "state": "License, Parts, styles, OC identity, content and exports; Soul result",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "ac19-export",
+        "originalClassification": "J22 窗口底部",
+        "supplements": [],
+        "comparisonImage": "screens/ac19-export.png"
+      }
+    },
+    {
+      "code": "V01",
+      "zh-CN": "先看同一 OC 的三套实际导出与单品",
+      "en": "Inspect three actual exports and the individual items for the same OC",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v11-oc-assets-zh",
+        "originalClassification": "J24 准备角色图，或 J35 需要直观理解换装",
+        "supplements": [],
+        "comparisonImage": "screens/v11-oc-assets-zh.png"
+      }
+    },
+    {
+      "code": "V02",
+      "zh-CN": "每位集合成员都有自己的 OC 档案",
+      "en": "Give every Collection member its own OC dossier",
+      "route": "#/so/create/collection",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v12-oc-dossiers-zh",
+        "originalClassification": "J24、I07、P04 或 C06 准备对应角色资料",
+        "supplements": [],
+        "comparisonImage": "screens/v12-oc-dossiers-zh.png"
+      }
+    },
+    {
+      "code": "J24",
+      "zh-CN": "不经过 Maker 直接创建具体 OC",
+      "en": "Create a specific OC directly without a Maker",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc01-basic-top",
+        "originalClassification": "官网 Create a Soul / New → Create Soul",
+        "supplements": [],
+        "comparisonImage": "screens/dc01-basic-top.png"
+      }
+    },
+    {
+      "code": "J24A",
+      "zh-CN": "上传对应 OC 图并裁剪",
+      "en": "Upload and crop the matching OC image",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc02-cover-crop",
+        "originalClassification": "J24 → 上传 oc-look-a.png",
+        "supplements": [],
+        "comparisonImage": "screens/dc02-cover-crop.png"
+      }
+    },
+    {
+      "code": "J24B",
+      "zh-CN": "封面与版税确认后再传内容",
+      "en": "Confirm the cover and royalties before uploading content",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc03-basic-actions",
+        "originalClassification": "J24A → Use this crop",
+        "supplements": [],
+        "comparisonImage": "screens/dc03-basic-actions.png"
+      }
+    },
+    {
+      "code": "J25",
+      "zh-CN": "核对对应 OC 的人格与初始记忆",
+      "en": "Check the matching OC persona and initial memory",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc04-living-character-memory",
+        "originalClassification": "J24B → Next Living Content",
+        "supplements": [],
+        "comparisonImage": "screens/dc04-living-character-memory.png"
+      }
+    },
+    {
+      "code": "J25A",
+      "zh-CN": "技能包及内容返回操作",
+      "en": "Manage the skill package or return to content",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc05-living-skills-actions",
+        "originalClassification": "J25 已上传 skills.zip 后向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/dc05-living-skills-actions.png"
+      }
+    },
+    {
+      "code": "J26",
+      "zh-CN": "核对具体 OC 的内容预览",
+      "en": "Review the specific OC's content preview",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc06-preview-top",
+        "originalClassification": "J25A → Next Preview",
+        "supplements": [],
+        "comparisonImage": "screens/dc06-preview-top.png"
+      }
+    },
+    {
+      "code": "J26A",
+      "zh-CN": "立即挂牌是可选分支",
+      "en": "Immediate listing is optional",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc07-preview-actions",
+        "originalClassification": "J26 向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/dc07-preview-actions.png"
+      }
+    },
+    {
+      "code": "J27",
+      "zh-CN": "核对同一 OC 的创建费用",
+      "en": "Check the creation fees for the same OC",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc10-gas-actions",
+        "originalClassification": "J26A → Next Pay Gas",
+        "supplements": [],
+        "comparisonImage": "screens/dc10-gas-actions.png"
+      }
+    },
+    {
+      "code": "J27B",
+      "zh-CN": "在打开钱包之前审核本次请求",
+      "en": "Review the current request before opening the wallet",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so14-create-recovery-result",
+        "originalClassification": "J27 点击 Sign and Deploy 后",
+        "supplements": [],
+        "comparisonImage": "screens/so14-create-recovery-result.png"
+      }
+    },
+    {
+      "code": "J27C",
+      "zh-CN": "再次确认创建 Soul 的请求",
+      "en": "Review the Soul creation request separately",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so15-create-second-approval",
+        "originalClassification": "存储阶段处理后出现第二次审核",
+        "supplements": [],
+        "comparisonImage": "screens/so15-create-second-approval.png"
+      }
+    },
+    {
+      "code": "J27D",
+      "zh-CN": "取消后恢复同一次创建",
+      "en": "Resume the same creation after canceling",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so17-create-resume",
+        "originalClassification": "J27B 或 J27C 点击 Cancel",
+        "supplements": [],
+        "comparisonImage": "screens/so17-create-resume.png"
+      }
+    },
+    {
+      "code": "J27E",
+      "zh-CN": "创建结果后进入管理或出售",
+      "en": "Open management or selling after the creation result",
+      "route": "#/so/create/create",
+      "component": "Creation / RequestPage",
+      "state": "Basic Info, cover crop, Living Content, fee approvals and same request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc12-result-actions",
+        "originalClassification": "原直接创建成功页的受控结果",
+        "supplements": [],
+        "comparisonImage": "screens/dc12-result-actions.png"
+      }
+    },
+    {
+      "code": "I01",
+      "zh-CN": "从已有文件开始导入",
+      "en": "Start an import from an existing file",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im14-source-actions",
+        "originalClassification": "J02 → Import Soul",
+        "supplements": [],
+        "comparisonImage": "screens/im14-source-actions.png"
+      }
+    },
+    {
+      "code": "I02",
+      "zh-CN": "选文件并检查格式",
+      "en": "Choose a file and check its format",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im15-upload-actions",
+        "originalClassification": "I01 → Next Upload File",
+        "supplements": [],
+        "comparisonImage": "screens/im15-upload-actions.png"
+      }
+    },
+    {
+      "code": "I03",
+      "zh-CN": "格式错误时修复原文件",
+      "en": "Fix the source file when its format is invalid",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im16-invalid-file",
+        "originalClassification": "I02 选择格式损坏的 JSON",
+        "supplements": [],
+        "comparisonImage": "screens/im16-invalid-file.png"
+      }
+    },
+    {
+      "code": "I04",
+      "zh-CN": "核对解析成功再继续",
+      "en": "Check the successful parse before continuing",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im17-parsed-actions",
+        "originalClassification": "I02 选择有效的 starfarer-import.json",
+        "supplements": [],
+        "comparisonImage": "screens/im17-parsed-actions.png"
+      }
+    },
+    {
+      "code": "I05",
+      "zh-CN": "把源字段对应到名称和描述",
+      "en": "Map source fields to the name and description",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im18-map-top",
+        "originalClassification": "I04 → Review Fields",
+        "supplements": [],
+        "comparisonImage": "screens/im18-map-top.png"
+      }
+    },
+    {
+      "code": "I06",
+      "zh-CN": "明确被跳过的字段如何补齐",
+      "en": "Understand how to supply skipped fields",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im19-map-and-living",
+        "originalClassification": "I05 向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/im19-map-and-living.png"
+      }
+    },
+    {
+      "code": "I07",
+      "zh-CN": "上传导入角色的人格和初始记忆",
+      "en": "Upload the imported character's persona and initial memory",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im20-layers-empty",
+        "originalClassification": "I06 下方 Soul Character 与 Memory",
+        "supplements": [],
+        "comparisonImage": "screens/im20-layers-empty.png"
+      }
+    },
+    {
+      "code": "I08",
+      "zh-CN": "核对内容和可选技能",
+      "en": "Check the content and optional skills",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im05-living-content",
+        "originalClassification": "I07 已选择人格、记忆与 skills.zip",
+        "supplements": [],
+        "comparisonImage": "screens/im05-living-content.png"
+      }
+    },
+    {
+      "code": "I09",
+      "zh-CN": "裁剪导入角色的实际封面",
+      "en": "Crop the imported character's actual cover",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im06-cover-crop",
+        "originalClassification": "I08 下方 Preview Image 上传 oc-look-a.png",
+        "supplements": [],
+        "comparisonImage": "screens/im06-cover-crop.png"
+      }
+    },
+    {
+      "code": "I10",
+      "zh-CN": "补标签与版税后进入预览",
+      "en": "Add tags and royalties, then preview",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im07-map-complete",
+        "originalClassification": "I09 → Use this crop",
+        "supplements": [],
+        "comparisonImage": "screens/im07-map-complete.png"
+      }
+    },
+    {
+      "code": "I11",
+      "zh-CN": "预览导入来源和实际内容",
+      "en": "Preview the import source and actual content",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im08-preview-top",
+        "originalClassification": "I10 → Next Preview",
+        "supplements": [],
+        "comparisonImage": "screens/im08-preview-top.png"
+      }
+    },
+    {
+      "code": "I12",
+      "zh-CN": "预览后返回修正或查看费用",
+      "en": "Return to correct the preview or review fees",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im09-preview-actions",
+        "originalClassification": "I11 向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/im09-preview-actions.png"
+      }
+    },
+    {
+      "code": "I13",
+      "zh-CN": "核对导入交易并进入钱包审核",
+      "en": "Review the import transaction before wallet approval",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im11-gas-actions",
+        "originalClassification": "I12 → Next Pay Gas",
+        "supplements": [],
+        "comparisonImage": "screens/im11-gas-actions.png"
+      }
+    },
+    {
+      "code": "I14",
+      "zh-CN": "导入完成后管理同一个 Soul",
+      "en": "Manage the same Soul after import completes",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "im13-result-actions",
+        "originalClassification": "原 Import 成功页的受控结果示例",
+        "supplements": [],
+        "comparisonImage": "screens/im13-result-actions.png"
+      }
+    },
+    {
+      "code": "I15",
+      "zh-CN": "审核 Import 存储费用并可取消",
+      "en": "Review Import storage fees or cancel",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-import-review-storage",
+        "originalClassification": "I13 → Sign & Deploy",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-import-review-storage.png"
+      }
+    },
+    {
+      "code": "I16",
+      "zh-CN": "取消后查询并继续原 Import",
+      "en": "Query and resume the original Import after canceling",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-import-query",
+        "originalClassification": "I15 → Cancel → Check Transaction",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-import-query.png"
+      }
+    },
+    {
+      "code": "I17",
+      "zh-CN": "分别审核 Import 的发行阶段",
+      "en": "Review Import issuance separately",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-import-review-mint",
+        "originalClassification": "I16 → Resume Saved Import → 存储审核继续",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-import-review-mint.png"
+      }
+    },
+    {
+      "code": "I18",
+      "zh-CN": "Import 确认失败后重试",
+      "en": "Retry Import only after confirmed failure",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-import-failed",
+        "originalClassification": "I17 → 发行返回已确认失败",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-import-failed.png"
+      }
+    },
+    {
+      "code": "I19",
+      "zh-CN": "Import 结果未知时先查原交易",
+      "en": "Query the original Import when the outcome is unknown",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-import-unknown",
+        "originalClassification": "I18 重试后尚未查到最终结果",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-import-unknown.png"
+      }
+    },
+    {
+      "code": "I20",
+      "zh-CN": "Import 到期退休后重新审核",
+      "en": "Review Import again after safe retirement",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Confirmed failure can be reviewed again. The prototype has no real expiry clock.",
+      "source": {
+        "screen": "v3-import-retired",
+        "originalClassification": "I19 → Check Expiry & Retire",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-import-retired.png"
+      }
+    },
+    {
+      "code": "I21",
+      "zh-CN": "实际下载 Import 的密文恢复文件",
+      "en": "Actually download encrypted Import recovery",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "AES-GCM demo backup. Portable mode carries the demo ledger and local file references to a fresh browser.",
+      "source": {
+        "screen": "v3-import-export-downloaded",
+        "originalClassification": "独立有效未付款 Import 样例 → Export Creation Recovery",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-import-export-downloaded.png"
+      }
+    },
+    {
+      "code": "I22",
+      "zh-CN": "恢复后的 Import 回到结果与管理入口",
+      "en": "Return from recovered Import to results and management",
+      "route": "#/so/create/import",
+      "component": "Creation / RequestPage",
+      "state": "Source → Upload → Field Mapping → Preview & Confirm → two-phase request; original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-import-recovered-result",
+        "originalClassification": "I20 重新审核后受控结果确认",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-import-recovered-result.png"
+      }
+    },
+    {
+      "code": "P01",
+      "zh-CN": "选择为已有 NFT 加 Soul 层",
+      "en": "Choose to add a Soul layer to an existing NFT",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "pj01-entry",
+        "originalClassification": "J02 → Personal Join",
+        "supplements": [],
+        "comparisonImage": "screens/pj01-entry.png"
+      }
+    },
+    {
+      "code": "P02",
+      "zh-CN": "搜索并选中自己的原 NFT",
+      "en": "Search for and select your original NFT",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "pj10-select-actions",
+        "originalClassification": "P01 → Personal Join",
+        "supplements": [],
+        "comparisonImage": "screens/pj10-select-actions.png"
+      }
+    },
+    {
+      "code": "P03",
+      "zh-CN": "未选 NFT 时停在原页",
+      "en": "Stay on the selection page when no NFT is selected",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "pj03-select-required",
+        "originalClassification": "P02 未选择就点击 Continue",
+        "supplements": [],
+        "comparisonImage": "screens/pj03-select-required.png"
+      }
+    },
+    {
+      "code": "P04",
+      "zh-CN": "把人格和记忆加到所选 NFT",
+      "en": "Add persona and memory to the selected NFT",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "pj04-layers-top",
+        "originalClassification": "P02 → Continue",
+        "supplements": [],
+        "comparisonImage": "screens/pj04-layers-top.png"
+      }
+    },
+    {
+      "code": "P05",
+      "zh-CN": "检查已选文件并返回或继续",
+      "en": "Check the selected files, then go back or continue",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "pj05-layers-filled",
+        "originalClassification": "P04 已上传对应三个文件",
+        "supplements": [],
+        "comparisonImage": "screens/pj05-layers-filled.png"
+      }
+    },
+    {
+      "code": "P06",
+      "zh-CN": "确认原 NFT 与新增 Soul 的关系",
+      "en": "Check the relationship between the original NFT and new Soul",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "pj06-preview-top",
+        "originalClassification": "P05 → Continue",
+        "supplements": [],
+        "comparisonImage": "screens/pj06-preview-top.png"
+      }
+    },
+    {
+      "code": "P07",
+      "zh-CN": "核对后再签署扩展请求",
+      "en": "Review before signing the Soul expansion request",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "pj07-preview-actions",
+        "originalClassification": "P06 向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/pj07-preview-actions.png"
+      }
+    },
+    {
+      "code": "P08",
+      "zh-CN": "完成后从同一个原 NFT 找到 Soul",
+      "en": "Find the Soul linked to the same original NFT",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "pj09-result-actions",
+        "originalClassification": "原 Personal Join 成功页的受控结果示例",
+        "supplements": [],
+        "comparisonImage": "screens/pj09-result-actions.png"
+      }
+    },
+    {
+      "code": "P09",
+      "zh-CN": "审核 Personal Join 存储与取消",
+      "en": "Review Personal Join storage or cancel",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-wrap-review-storage",
+        "originalClassification": "P07 → Sign & Expand Soul",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-review-storage.png"
+      }
+    },
+    {
+      "code": "P10",
+      "zh-CN": "查询并继续保存的 Personal Join",
+      "en": "Query and resume the saved Personal Join",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-wrap-query",
+        "originalClassification": "P09 → Cancel → Check Saved Transaction",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-query.png"
+      }
+    },
+    {
+      "code": "P11",
+      "zh-CN": "单独审核 Personal Join 的发行阶段",
+      "en": "Review Personal Join issuance separately",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-wrap-review-mint",
+        "originalClassification": "P10 → Resume Saved Wrap → 存储审核继续",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-review-mint.png"
+      }
+    },
+    {
+      "code": "P12",
+      "zh-CN": "Personal Join 确认失败后重试",
+      "en": "Retry Personal Join after confirmed failure",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-wrap-failed",
+        "originalClassification": "P11 → 发行确认失败",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-failed.png"
+      }
+    },
+    {
+      "code": "P13",
+      "zh-CN": "Personal Join 结果未知与到期检查",
+      "en": "Check an unknown Personal Join outcome and expiry",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-wrap-unknown",
+        "originalClassification": "P12 重试后结果未确认",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-unknown.png"
+      }
+    },
+    {
+      "code": "P14",
+      "zh-CN": "Personal Join 安全退休后重试",
+      "en": "Retry Personal Join after safe retirement",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Confirmed failure can be reviewed again. The prototype has no real expiry clock.",
+      "source": {
+        "screen": "v3-wrap-retired",
+        "originalClassification": "P13 → Check Expiry & Retire",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-retired.png"
+      }
+    },
+    {
+      "code": "P15",
+      "zh-CN": "重开 Join 时不必重新选 NFT",
+      "en": "Re-enter Join without selecting the NFT again",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-wrap-missing-source-resume",
+        "originalClassification": "本地受控重新进入并保留原请求 → 退出流程后重新打开 P02",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-missing-source-resume.png"
+      }
+    },
+    {
+      "code": "P16",
+      "zh-CN": "回到同一个保存的 Join",
+      "en": "Return to the same saved Join",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-wrap-reopened",
+        "originalClassification": "本地受控重新进入并保留原请求 → P15 → Open Saved Wrap",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-reopened.png"
+      }
+    },
+    {
+      "code": "P17",
+      "zh-CN": "实际下载 Join 的密文恢复文件",
+      "en": "Actually download encrypted Join recovery",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "AES-GCM demo backup. Portable mode carries the demo ledger and local file references to a fresh browser.",
+      "source": {
+        "screen": "v3-wrap-export-downloaded",
+        "originalClassification": "独立有效未付款 Join 样例 → Export Creation Recovery",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-export-downloaded.png"
+      }
+    },
+    {
+      "code": "P18",
+      "zh-CN": "恢复后的 Join 回到持有管理",
+      "en": "Open holding management after recovered Join",
+      "route": "#/so/create/join",
+      "component": "Creation / RequestPage",
+      "state": "NFT Holder → original NFT → Living Content → separate storage and Soul issuance",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-wrap-recovered-result",
+        "originalClassification": "P16 继续并受控确认完成",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-wrap-recovered-result.png"
+      }
+    },
+    {
+      "code": "C01",
+      "zh-CN": "填写集合名称与对应封面",
+      "en": "Enter the Collection name and matching cover",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co02-info-cover",
+        "originalClassification": "J02 → Create Collection",
+        "supplements": [],
+        "comparisonImage": "screens/co02-info-cover.png"
+      }
+    },
+    {
+      "code": "C02",
+      "zh-CN": "设置容量、底价和集合版税",
+      "en": "Set capacity, member floor price, and Collection royalty",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co03-info-policy",
+        "originalClassification": "C01 向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/co03-info-policy.png"
+      }
+    },
+    {
+      "code": "C03",
+      "zh-CN": "决定集合权利可交易还是永久绑定",
+      "en": "Choose tradable or permanently bound Collection rights",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co03c-tradeable-right",
+        "originalClassification": "C02 下方 Soul Collection + Resale",
+        "supplements": [],
+        "comparisonImage": "screens/co03c-tradeable-right.png"
+      }
+    },
+    {
+      "code": "C03A",
+      "zh-CN": "查看不可交易状态的实际说明",
+      "en": "Read the actual non-tradable state notice",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co03b-permanent-right",
+        "originalClassification": "C03 关闭 Tradeable",
+        "supplements": [],
+        "comparisonImage": "screens/co03b-permanent-right.png"
+      }
+    },
+    {
+      "code": "C04",
+      "zh-CN": "保存本机草稿后继续或取消",
+      "en": "Continue or cancel after saving the local draft",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co29-info-actions",
+        "originalClassification": "C03 向下滚动到底部",
+        "supplements": [],
+        "comparisonImage": "screens/co29-info-actions.png"
+      }
+    },
+    {
+      "code": "C05",
+      "zh-CN": "选择现在批量添加还是稍后再加",
+      "en": "Choose bulk member creation now or add members later",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co05-add-choice-actions",
+        "originalClassification": "C04 → Next Add Souls",
+        "supplements": [],
+        "comparisonImage": "screens/co05-add-choice-actions.png"
+      }
+    },
+    {
+      "code": "C06",
+      "zh-CN": "一行表格对应一位 OC 和自己的内容",
+      "en": "Match each spreadsheet row to one OC and its own content",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co04-add-choice-top",
+        "originalClassification": "C05 准备上传文件夹",
+        "supplements": [],
+        "comparisonImage": "screens/co04-add-choice-top.png"
+      }
+    },
+    {
+      "code": "C07",
+      "zh-CN": "先发空集合的预览",
+      "en": "Preview launching an empty Collection first",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co06-preview-empty",
+        "originalClassification": "C05 → Skip for now",
+        "supplements": [],
+        "comparisonImage": "screens/co06-preview-empty.png"
+      }
+    },
+    {
+      "code": "C08",
+      "zh-CN": "确认批量文件与成员全部匹配",
+      "en": "Confirm that every bulk file matches its member",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co09-folder-review",
+        "originalClassification": "C05 选择完整 collection-input 文件夹",
+        "supplements": [],
+        "comparisonImage": "screens/co09-folder-review.png"
+      }
+    },
+    {
+      "code": "C08A",
+      "zh-CN": "接受批量成员或换一批",
+      "en": "Accept the bulk members or replace the batch",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co10-members-accepted",
+        "originalClassification": "C08 → Confirm",
+        "supplements": [],
+        "comparisonImage": "screens/co10-members-accepted.png"
+      }
+    },
+    {
+      "code": "C09",
+      "zh-CN": "可选在发行时挂牌集合权利",
+      "en": "Optionally list Collection rights at launch",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co12-preview-launch-actions",
+        "originalClassification": "C07 或 C10 预览下半区",
+        "supplements": [],
+        "comparisonImage": "screens/co12-preview-launch-actions.png"
+      }
+    },
+    {
+      "code": "C10",
+      "zh-CN": "核对集合与每位成员的实际预览",
+      "en": "Review the Collection and each actual member preview",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co11-preview-members",
+        "originalClassification": "C08A → Continue with 2 Souls",
+        "supplements": [],
+        "comparisonImage": "screens/co11-preview-members.png"
+      }
+    },
+    {
+      "code": "C11",
+      "zh-CN": "完成后核对集合和成员的发行结果",
+      "en": "Check the issued Collection and member results",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co13-result-top",
+        "originalClassification": "原 Collection 成功页的受控结果示例",
+        "supplements": [],
+        "comparisonImage": "screens/co13-result-top.png"
+      }
+    },
+    {
+      "code": "C12",
+      "zh-CN": "从完成页进入管理、详情或另一集合",
+      "en": "Open management, details, or another Collection from the result",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co14-result-actions",
+        "originalClassification": "C11 向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/co14-result-actions.png"
+      }
+    },
+    {
+      "code": "C13",
+      "zh-CN": "集合详情先看持有人和读取状态",
+      "en": "Check the holder and read status on Collection details",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / Creation",
+      "state": "Right holder, member details and creator-only add-member route",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co15-detail-top",
+        "originalClassification": "C12 → View Collection",
+        "supplements": [],
+        "comparisonImage": "screens/co15-detail-top.png"
+      }
+    },
+    {
+      "code": "C14",
+      "zh-CN": "逐个进入成员 Soul 并返回市场",
+      "en": "Open individual member Souls or return to the market",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / Creation",
+      "state": "Right holder, member details and creator-only add-member route",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co19-detail-members",
+        "originalClassification": "C13 向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/co19-detail-members.png"
+      }
+    },
+    {
+      "code": "C15",
+      "zh-CN": "空集合或未满集合稍后添加成员",
+      "en": "Add members later to an empty or unfilled Collection",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / Creation",
+      "state": "Right holder, member details and creator-only add-member route",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co20-add-later-entry",
+        "originalClassification": "C13 的 Souls in this collection 标题旁",
+        "supplements": [],
+        "comparisonImage": "screens/co20-add-later-entry.png"
+      }
+    },
+    {
+      "code": "C16",
+      "zh-CN": "在明确集合目标下创建新成员",
+      "en": "Create a new member for the specified Collection",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / Creation",
+      "state": "Right holder, member details and creator-only add-member route",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co21-add-later-create",
+        "originalClassification": "C15 → Add Soul",
+        "supplements": [],
+        "comparisonImage": "screens/co21-add-later-create.png"
+      }
+    },
+    {
+      "code": "C17",
+      "zh-CN": "给集合权利设价或关闭表单",
+      "en": "Set the Collection rights price or close the form",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co16-list-price",
+        "originalClassification": "C13 → List Soul Collection",
+        "supplements": [],
+        "comparisonImage": "screens/co16-list-price.png"
+      }
+    },
+    {
+      "code": "C18",
+      "zh-CN": "核对集合挂牌请求并保留恢复",
+      "en": "Review the Collection listing request and retain recovery",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co17-list-review",
+        "originalClassification": "C17 → Review transaction 的原版审核 UI",
+        "supplements": [],
+        "comparisonImage": "screens/co17-list-review.png"
+      }
+    },
+    {
+      "code": "C19",
+      "zh-CN": "跨浏览器保留集合交易恢复文件",
+      "en": "Keep Collection transaction recovery for another browser",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co31-list-recovery-bottom",
+        "originalClassification": "C18 → Export recovery 并展开 Import",
+        "supplements": [],
+        "comparisonImage": "screens/co31-list-recovery-bottom.png"
+      }
+    },
+    {
+      "code": "C20",
+      "zh-CN": "已挂牌集合可改价或下架",
+      "en": "Reprice or delist a listed Collection",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co22-listed-detail",
+        "originalClassification": "原 Collection 已挂牌状态的受控读取",
+        "supplements": [],
+        "comparisonImage": "screens/co22-listed-detail.png"
+      }
+    },
+    {
+      "code": "C21",
+      "zh-CN": "修改集合权利价格",
+      "en": "Change the Collection rights price",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co23-reprice",
+        "originalClassification": "C20 → Edit Price",
+        "supplements": [],
+        "comparisonImage": "screens/co23-reprice.png"
+      }
+    },
+    {
+      "code": "C22",
+      "zh-CN": "下架集合权利并保留原有归属",
+      "en": "Delist Collection rights while retaining ownership",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co24-delist",
+        "originalClassification": "C20 → Delist",
+        "supplements": [],
+        "comparisonImage": "screens/co24-delist.png"
+      }
+    },
+    {
+      "code": "C23",
+      "zh-CN": "从市场购买的是集合权利",
+      "en": "Buy Collection rights from the market",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co25-buyer-entry",
+        "originalClassification": "J41 选择在售 Collection → 详情",
+        "supplements": [],
+        "comparisonImage": "screens/co25-buyer-entry.png"
+      }
+    },
+    {
+      "code": "C24",
+      "zh-CN": "购买前先建立可核对的请求",
+      "en": "Prepare a verifiable request before buying",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co26-purchase-open",
+        "originalClassification": "C23 → Buy Collection Cap",
+        "supplements": [],
+        "comparisonImage": "screens/co26-purchase-open.png"
+      }
+    },
+    {
+      "code": "C25",
+      "zh-CN": "审核购买总额、签名和未签名取消",
+      "en": "Review the purchase total, signing, and unsigned cancellation",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co30-purchase-full-review",
+        "originalClassification": "C24 → Review purchase transaction",
+        "supplements": [],
+        "comparisonImage": "screens/co30-purchase-full-review.png"
+      }
+    },
+    {
+      "code": "C26",
+      "zh-CN": "导入购买恢复并查询原交易",
+      "en": "Import purchase recovery and query the original transaction",
+      "route": "#/so/collection/:id",
+      "component": "CollectionDetail / TradeActions / RequestPage",
+      "state": "Listing, right-holder quote, delivery, pricing and original request recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "co28-purchase-recovery",
+        "originalClassification": "C25 → Export 并展开 Import",
+        "supplements": [],
+        "comparisonImage": "screens/co28-purchase-recovery.png"
+      }
+    },
+    {
+      "code": "C27",
+      "zh-CN": "集合发行先审核存储",
+      "en": "Review storage before Collection issuance",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-collection-review-storage",
+        "originalClassification": "C09 → Sign & Launch",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-review-storage.png"
+      }
+    },
+    {
+      "code": "C28",
+      "zh-CN": "取消集合审核后先查已完成人数",
+      "en": "Query completed members after canceling Collection review",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-collection-query-zero",
+        "originalClassification": "C27 → Cancel → Check Saved Collection",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-query-zero.png"
+      }
+    },
+    {
+      "code": "C29",
+      "zh-CN": "区分集合中已完成和剩余成员",
+      "en": "Distinguish completed and remaining Collection members",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-collection-partial-failed",
+        "originalClassification": "C28 继续，第一批完成、第二批未完成",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-partial-failed.png"
+      }
+    },
+    {
+      "code": "C30",
+      "zh-CN": "集合部分完成后只重试剩余批次",
+      "en": "Retry only the remaining Collection batches",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-collection-partial-failed",
+        "originalClassification": "C29 向下滚动到保存集合状态",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-partial-failed.png"
+      }
+    },
+    {
+      "code": "C31",
+      "zh-CN": "集合部分完成但当前批次结果未知",
+      "en": "Keep completed members while a batch outcome is unknown",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-collection-partial-unknown",
+        "originalClassification": "C30 重试后未取得最终结果",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-partial-unknown.png"
+      }
+    },
+    {
+      "code": "C32",
+      "zh-CN": "集合当前批次退休后重新审核",
+      "en": "Review again after retiring the current Collection batch",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Confirmed failure can be reviewed again. The prototype has no real expiry clock.",
+      "source": {
+        "screen": "v3-collection-retired",
+        "originalClassification": "C31 → Check Expiry & Retire",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-retired.png"
+      }
+    },
+    {
+      "code": "C33",
+      "zh-CN": "最后一批取消后保留二十名完成",
+      "en": "Retain twenty completed members when the last review is canceled",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "The demo fixture has two distinct OCs. A larger valid CSV batch uses the same recovery rule.",
+      "source": {
+        "screen": "v3-collection-twenty-complete",
+        "originalClassification": "C32 重试第二批完成 → 最后三名审核 Cancel",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-twenty-complete.png"
+      }
+    },
+    {
+      "code": "C34",
+      "zh-CN": "从集合入口找回原保存创建",
+      "en": "Find the saved creation from the Collection entry",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-collection-reopen-entry",
+        "originalClassification": "本地受控重新进入并保留原请求 → 离开后重新打开 C01",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-reopen-entry.png"
+      }
+    },
+    {
+      "code": "C35",
+      "zh-CN": "重开后重新证明已完成二十名",
+      "en": "Recheck the twenty completed members after re-entry",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Reads back the confirmed members of the current batch rather than relying on a twenty-member fixture.",
+      "source": {
+        "screen": "v3-collection-reopened-query",
+        "originalClassification": "本地受控重新进入并保留原请求 → C34 → Open Saved Creation → Check Saved Collection",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-reopened-query.png"
+      }
+    },
+    {
+      "code": "C36",
+      "zh-CN": "实际下载集合的密文恢复文件",
+      "en": "Actually download encrypted Collection recovery",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "AES-GCM demo backup. Portable mode carries the demo ledger and local file references to a fresh browser.",
+      "source": {
+        "screen": "v3-collection-export-downloaded",
+        "originalClassification": "独立有效未付款单成员集合样例 → Export Creation Recovery",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-export-downloaded.png"
+      }
+    },
+    {
+      "code": "C37",
+      "zh-CN": "集合分批恢复完成后的去向",
+      "en": "Continue after Collection batch recovery completes",
+      "route": "#/so/create/collection",
+      "component": "Creation / RequestPage",
+      "state": "Capacity, royalty, permanent right, CSV and member folders, partial issuance and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-collection-recovered-result",
+        "originalClassification": "C35 最后三名费用审核确认后",
+        "supplements": [
+          "releases/v3/recovery-steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-collection-recovered-result.png"
+      }
+    },
+    {
+      "code": "J28",
+      "zh-CN": "在个人资产里找刚完成的 Soul",
+      "en": "Find your newly completed Soul in your assets",
+      "route": "#/so/mine",
+      "component": "MySouls",
+      "state": "Role-specific holding, activity, and follow-through",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so43-my-souls",
+        "originalClassification": "完成页 Manage in My Souls 或市场 My Souls",
+        "supplements": [],
+        "comparisonImage": "screens/so43-my-souls.png"
+      }
+    },
+    {
+      "code": "J28A",
+      "zh-CN": "在个人资产中认准对应 OC",
+      "en": "Identify the matching OC in your assets",
+      "route": "#/so/mine",
+      "component": "MySouls",
+      "state": "Role-specific holding, activity, and follow-through",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc15-portfolio-oc",
+        "originalClassification": "J27E → Manage in My Souls 后选择 Owned",
+        "supplements": [],
+        "comparisonImage": "screens/dc15-portfolio-oc.png"
+      }
+    },
+    {
+      "code": "J28B",
+      "zh-CN": "从资产卡片继续操作",
+      "en": "Continue from an asset card",
+      "route": "#/so/mine",
+      "component": "MySouls",
+      "state": "Role-specific holding, activity, and follow-through",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so43-my-souls",
+        "originalClassification": "J28 选择 Owned 后向下看",
+        "supplements": [],
+        "comparisonImage": "screens/so43-my-souls.png"
+      }
+    },
+    {
+      "code": "J28C",
+      "zh-CN": "查看活动和收益证据",
+      "en": "Check evidence of activity and earnings",
+      "route": "#/so/mine",
+      "component": "MySouls",
+      "state": "Role-specific holding, activity, and follow-through",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so47-my-activity",
+        "originalClassification": "J28 点击 Activity",
+        "supplements": [],
+        "comparisonImage": "screens/so47-my-activity.png"
+      }
+    },
+    {
+      "code": "J29",
+      "zh-CN": "在详情页看到对应 OC 而非占位图",
+      "en": "See the matching OC on its detail page",
+      "route": "#/so/soul/:soul",
+      "component": "SoulDetail / Access / Skills / Memory",
+      "state": "Identity, provenance, content and permissions",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "dc13-detail-actual-oc",
+        "originalClassification": "J28A → TINY Starfarer 资产行",
+        "supplements": [],
+        "comparisonImage": "screens/dc13-detail-actual-oc.png"
+      }
+    },
+    {
+      "code": "J30",
+      "zh-CN": "用页签进入具体内容",
+      "en": "Open specific content through the tabs",
+      "route": "#/so/soul/:soul",
+      "component": "SoulDetail / Access / Skills / Memory",
+      "state": "Identity, provenance, content and permissions",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so01-detail-info",
+        "originalClassification": "J29 向下滚动到详情页签",
+        "supplements": [],
+        "comparisonImage": "screens/so01-detail-info.png"
+      }
+    },
+    {
+      "code": "J30B",
+      "zh-CN": "复制资料并理解内容恢复入口",
+      "en": "Copy details and locate content recovery",
+      "route": "#/so/soul/:soul",
+      "component": "SoulDetail / Access / Skills / Memory",
+      "state": "Identity, provenance, content and permissions",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so01-detail-info",
+        "originalClassification": "J30 Info 内容区",
+        "supplements": [],
+        "comparisonImage": "screens/so01-detail-info.png"
+      }
+    },
+    {
+      "code": "J31",
+      "zh-CN": "追加表现资源并选择当前版本",
+      "en": "Append presentation assets and choose the active version",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so02-sprite",
+        "originalClassification": "J30 点击 Persona Sprite",
+        "supplements": [],
+        "comparisonImage": "screens/so02-sprite.png"
+      }
+    },
+    {
+      "code": "J31A",
+      "zh-CN": "在同一 OC 的原详情打开 Sprite 表单",
+      "en": "Open the original Sprite form for the same OC",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-empty-form",
+        "originalClassification": "同一兼容 Animacraft TINY Starfarer → Persona Sprite",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-empty-form.png"
+      }
+    },
+    {
+      "code": "J31B",
+      "zh-CN": "只选图片时仍需补齐配置",
+      "en": "A selected image still needs configuration",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-sheet-only",
+        "originalClassification": "J31A → 只选择 Sprite sheet PNG",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-sheet-only.png"
+      }
+    },
+    {
+      "code": "J31C",
+      "zh-CN": "文件对通过原解析后再追加",
+      "en": "Append after the original parser accepts both files",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-ready-append",
+        "originalClassification": "J31B → 选择配套 Config JSON",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-ready-append.png"
+      }
+    },
+    {
+      "code": "J31D",
+      "zh-CN": "追加后先看到未激活的版本",
+      "en": "See the newly appended inactive version",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-appended-inactive",
+        "originalClassification": "J31C → Append sprite 的本地结果",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-appended-inactive.png"
+      }
+    },
+    {
+      "code": "J31E",
+      "zh-CN": "设为当前绑定后出现 Active 标签",
+      "en": "See Active after setting the current binding",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-active-result",
+        "originalClassification": "J31D → 版本行 Set active",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-active-result.png"
+      }
+    },
+    {
+      "code": "J31F",
+      "zh-CN": "详情显示绑定标签并不内播动画",
+      "en": "The detail page labels the binding without inline animation",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-active-header",
+        "originalClassification": "J31E 后滚动回详情顶部",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-active-header.png"
+      }
+    },
+    {
+      "code": "J31G",
+      "zh-CN": "下载实际单帧图片和有效配置",
+      "en": "Download the actual single frame and valid configuration",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-materials",
+        "originalClassification": "J31A 准备文件，或 J31D/E 点击原 Open 后核对素材",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-materials.png"
+      }
+    },
+    {
+      "code": "J31H",
+      "zh-CN": "清除绑定后保留可再次激活的版本",
+      "en": "Clear the binding while keeping a reusable version",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-clear-active",
+        "originalClassification": "J31E → Clear active",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-clear-active.png"
+      }
+    },
+    {
+      "code": "J31I",
+      "zh-CN": "重开后绑定为空但版本数量保留",
+      "en": "Keep the version count after reloading without a binding",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-reload-inactive",
+        "originalClassification": "J31H → 浏览器重新加载回 Info",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-reload-inactive.png"
+      }
+    },
+    {
+      "code": "J31J",
+      "zh-CN": "重新打开历史后仍可 Open 或 Set active",
+      "en": "Reopen history to Open or reactivate the same version",
+      "route": "#/so/soul/:soul/sprite",
+      "component": "SoulDetail / Sprite",
+      "state": "Validate the original Sprite files, append version, set or clear Active, reopen",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-sprite-reloaded-history",
+        "originalClassification": "J31I → Persona Sprite 1",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-sprite-reloaded-history.png"
+      }
+    },
+    {
+      "code": "J32",
+      "zh-CN": "添加或下载技能包",
+      "en": "Add or download skill packages",
+      "route": "#/so/soul/:soul",
+      "component": "SoulDetail / Access / Skills / Memory",
+      "state": "Identity, provenance, content and permissions",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so03-skills",
+        "originalClassification": "J30 点击 Skills",
+        "supplements": [],
+        "comparisonImage": "screens/so03-skills.png"
+      }
+    },
+    {
+      "code": "J32B",
+      "zh-CN": "新增记忆并展开旧记录",
+      "en": "Add a memory and expand earlier records",
+      "route": "#/so/soul/:soul",
+      "component": "SoulDetail / Access / Skills / Memory",
+      "state": "Identity, provenance, content and permissions",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so07-memory-expanded",
+        "originalClassification": "J30 Memory 再点击一条版本记录",
+        "supplements": [],
+        "comparisonImage": "screens/so07-memory-expanded.png"
+      }
+    },
+    {
+      "code": "J33",
+      "zh-CN": "按范围授权给另一个地址",
+      "en": "Grant scoped access to another address",
+      "route": "#/so/soul/:soul",
+      "component": "SoulDetail / Access / Skills / Memory",
+      "state": "Identity, provenance, content and permissions",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so05-grants",
+        "originalClassification": "J30 点击 Grants",
+        "supplements": [],
+        "comparisonImage": "screens/so05-grants.png"
+      }
+    },
+    {
+      "code": "J34",
+      "zh-CN": "设置付费读取的价格和时长",
+      "en": "Set the price and duration for paid reading",
+      "route": "#/so/soul/:soul",
+      "component": "SoulDetail / Access / Skills / Memory",
+      "state": "Identity, provenance, content and permissions",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so05-grants",
+        "originalClassification": "J33 同页向下滚动到 Paid access",
+        "supplements": [],
+        "comparisonImage": "screens/so05-grants.png"
+      }
+    },
+    {
+      "code": "J35",
+      "zh-CN": "从 Soul 进入衣柜查看当前装备",
+      "en": "Open a Soul's wardrobe and inspect its equipment",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so30-wardrobe",
+        "originalClassification": "Animacraft 来源的 Soul 详情 Wardrobe 页签",
+        "supplements": [],
+        "comparisonImage": "screens/so30-wardrobe.png"
+      }
+    },
+    {
+      "code": "J35B",
+      "zh-CN": "查看当前外观而不是旧封面",
+      "en": "View the current appearance rather than an old cover",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so36-current-appearance",
+        "originalClassification": "衣柜的 Current equipped appearance 区域",
+        "supplements": [],
+        "comparisonImage": "screens/so36-current-appearance.png"
+      }
+    },
+    {
+      "code": "J35C",
+      "zh-CN": "买到组件后先选样式，再选配色",
+      "en": "After buying a component, choose its Style and then color",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "w02-original-style-selected",
+        "originalClassification": "J48 买入并确认到账 → 对应 Animacraft Soul → Wardrobe → Wallet components",
+        "supplements": [],
+        "comparisonImage": "screens/w02-original-style-selected.png"
+      }
+    },
+    {
+      "code": "J35D",
+      "zh-CN": "选择齐全才装备组件",
+      "en": "Equip only after all selections are complete",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "w03-original-ready-equip",
+        "originalClassification": "J35C → 选择 Red 颜色",
+        "supplements": [],
+        "comparisonImage": "screens/w03-original-ready-equip.png"
+      }
+    },
+    {
+      "code": "J35E",
+      "zh-CN": "检查装备修订与原交易结果",
+      "en": "Check the equipment revision and original transaction result",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "w05-original-result-top",
+        "originalClassification": "J35D 的受控本地装备结果",
+        "supplements": [],
+        "comparisonImage": "screens/w05-original-result-top.png"
+      }
+    },
+    {
+      "code": "J35F",
+      "zh-CN": "替换或卸下后仍回到同一个 Soul",
+      "en": "Remain on the same Soul after replacing or removing equipment",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "w07-original-current-actions",
+        "originalClassification": "J35E 向下滚动",
+        "supplements": [],
+        "comparisonImage": "screens/w07-original-current-actions.png"
+      }
+    },
+    {
+      "code": "J35G",
+      "zh-CN": "认准同一 OC 后打开原衣柜当前外观",
+      "en": "Check the same OC and open its original current-appearance view",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-a-current",
+        "originalClassification": "兼容 Animacraft Soul → Wardrobe，本地联调从 A 开始",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-a-current.png"
+      }
+    },
+    {
+      "code": "J35H",
+      "zh-CN": "把最初导出图与当前装备分开看",
+      "en": "Distinguish the first export from current equipment",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-a-original",
+        "originalClassification": "J35G → View original artwork",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-a-original.png"
+      }
+    },
+    {
+      "code": "J35I",
+      "zh-CN": "只为身体槽选 Arctic Vanguard B",
+      "en": "Choose Arctic Vanguard B for the body slot only",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-a-current",
+        "originalClassification": "J35H 后向下滚动到 Maker styles",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-a-current.png"
+      }
+    },
+    {
+      "code": "J35J",
+      "zh-CN": "核对只换身体后的中间外观",
+      "en": "Check the intermediate appearance after changing only body",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-body-b-current",
+        "originalClassification": "J35I → 原 body 替换完成",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-body-b-current.png"
+      }
+    },
+    {
+      "code": "J35K",
+      "zh-CN": "再为头部槽选 Phantom Scope B",
+      "en": "Choose Phantom Scope B for the head slot",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-body-b-current",
+        "originalClassification": "J35J 后向下滚动到 gear 样式",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-body-b-current.png"
+      }
+    },
+    {
+      "code": "J35L",
+      "zh-CN": "在原预览中看到七层合成的完整 B",
+      "en": "See complete B composed from seven original layers",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-b-current",
+        "originalClassification": "J35K → 原 gear 替换完成",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-b-current.png"
+      }
+    },
+    {
+      "code": "J35M",
+      "zh-CN": "查询原头部操作而不重复提交",
+      "en": "Query the original head operation without resubmitting",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-b-query",
+        "originalClassification": "J35L → Check saved transaction",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-b-query.png"
+      }
+    },
+    {
+      "code": "J35N",
+      "zh-CN": "用原 Refresh 重读后仍是 B",
+      "en": "Keep B after rereading with the original Refresh",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-b-refresh",
+        "originalClassification": "J35M → Refresh",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-b-refresh.png"
+      }
+    },
+    {
+      "code": "J35O",
+      "zh-CN": "重开后保持同一 Soul 的两槽 B",
+      "en": "Retain the same Soul and two-slot B after reload",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-oc-b-reload",
+        "originalClassification": "J35N → 浏览器重新加载 → View current appearance",
+        "supplements": [
+          "releases/v3/oc-integration/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-oc-b-reload.png"
+      }
+    },
+    {
+      "code": "V03",
+      "zh-CN": "从原始 A 开始认识换装布局",
+      "en": "Understand the wardrobe layout from original outfit A",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v01-current-zh",
+        "originalClassification": "J35 原衣柜之后的补充视觉说明",
+        "supplements": [],
+        "comparisonImage": "screens/v01-current-zh.png"
+      }
+    },
+    {
+      "code": "V04",
+      "zh-CN": "选完整搭配只进入试穿",
+      "en": "Selecting a complete outfit starts a preview only",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v02-preview-b-zh",
+        "originalClassification": "V03 → B Arctic Vanguard / Phantom Scope",
+        "supplements": [],
+        "comparisonImage": "screens/v02-preview-b-zh.png"
+      }
+    },
+    {
+      "code": "V05",
+      "zh-CN": "并排看当前与试穿，保持同一身份",
+      "en": "Compare current and preview outfits with the same identity",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v03-compare-zh",
+        "originalClassification": "V04 → 查看对比",
+        "supplements": [],
+        "comparisonImage": "screens/v03-compare-zh.png"
+      }
+    },
+    {
+      "code": "V06",
+      "zh-CN": "取消后恢复当前装备",
+      "en": "Cancel the preview to restore current equipment",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v04-cancelled-zh",
+        "originalClassification": "V04 → 取消试穿",
+        "supplements": [],
+        "comparisonImage": "screens/v04-cancelled-zh.png"
+      }
+    },
+    {
+      "code": "V07",
+      "zh-CN": "逐槽核对，再决定返回或继续",
+      "en": "Review each changed slot before going back or continuing",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v05-review-zh",
+        "originalClassification": "V04 → 核对并应用",
+        "supplements": [],
+        "comparisonImage": "screens/v05-review-zh.png"
+      }
+    },
+    {
+      "code": "V08",
+      "zh-CN": "应用结果与保存是两步",
+      "en": "Applying and saving are separate steps",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v06-applied-zh",
+        "originalClassification": "V07 → 展示本地应用示例",
+        "supplements": [],
+        "comparisonImage": "screens/v06-applied-zh.png"
+      }
+    },
+    {
+      "code": "V09",
+      "zh-CN": "给已装备搭配命名，不复制装备",
+      "en": "Name the equipped outfit without duplicating equipment",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v07-save-zh",
+        "originalClassification": "V08 → 保存当前搭配",
+        "supplements": [],
+        "comparisonImage": "screens/v07-save-zh.png"
+      }
+    },
+    {
+      "code": "V10",
+      "zh-CN": "保存后套装卡可再次试穿",
+      "en": "Try on an outfit again from its saved card",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v08-saved-zh",
+        "originalClassification": "V09 → 保存搭配引用",
+        "supplements": [],
+        "comparisonImage": "screens/v08-saved-zh.png"
+      }
+    },
+    {
+      "code": "V11",
+      "zh-CN": "从 A 再次试穿已保存的 B",
+      "en": "Preview saved outfit B again while A is current",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v09-retry-saved-zh",
+        "originalClassification": "V10 → 恢复原始 A → Archive Patrol",
+        "supplements": [],
+        "comparisonImage": "screens/v09-retry-saved-zh.png"
+      }
+    },
+    {
+      "code": "V12",
+      "zh-CN": "单槽换装与买入后装备的交接",
+      "en": "Change one slot and hand off from purchase to equipment",
+      "route": "#/so/wardrobe/:id",
+      "component": "Creation / WardrobeControls",
+      "state": "Original art and assets; distinct original, try-on, current equipment and named references",
+      "scope": "v3 interaction design extension",
+      "source": {
+        "screen": "v10-single-gear-zh",
+        "originalClassification": "V03/V11 取消预览 → 选头部槽 → Quantum Spike",
+        "supplements": [],
+        "comparisonImage": "screens/v10-single-gear-zh.png"
+      }
+    },
+    {
+      "code": "J36",
+      "zh-CN": "先选扩展包再看包内内容",
+      "en": "Choose a Pack before viewing its contents",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so31-pack-access",
+        "originalClassification": "J35 点击 Browse Pack access",
+        "supplements": [],
+        "comparisonImage": "screens/so31-pack-access.png"
+      }
+    },
+    {
+      "code": "J36B",
+      "zh-CN": "连接扩展定义再换上样式",
+      "en": "Attach the Pack definition before replacing a Style",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so32-pack-content",
+        "originalClassification": "J36 点击 Open Pack",
+        "supplements": [],
+        "comparisonImage": "screens/so32-pack-content.png"
+      }
+    },
+    {
+      "code": "J37",
+      "zh-CN": "保存一套穿搭引用",
+      "en": "Save references to a loadout",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so33-loadout",
+        "originalClassification": "衣柜的 Named loadouts 区域",
+        "supplements": [],
+        "comparisonImage": "screens/so33-loadout.png"
+      }
+    },
+    {
+      "code": "J38",
+      "zh-CN": "查看穿搭后再应用到 Soul",
+      "en": "Review a saved loadout before applying it to the Soul",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so34-loadout-view",
+        "originalClassification": "J37 点击 View",
+        "supplements": [],
+        "comparisonImage": "screens/so34-loadout-view.png"
+      }
+    },
+    {
+      "code": "J39",
+      "zh-CN": "备份和恢复已保存穿搭",
+      "en": "Back up and recover saved loadouts",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so35-loadout-recovery",
+        "originalClassification": "J37 展开两个恢复折叠区",
+        "supplements": [],
+        "comparisonImage": "screens/so35-loadout-recovery.png"
+      }
+    },
+    {
+      "code": "J39A",
+      "zh-CN": "从已解锁的穿搭卡选择下一步",
+      "en": "Choose an action on an unlocked loadout card",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-ready",
+        "originalClassification": "J37–J39 → Named loadouts 已解锁",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-ready.png"
+      }
+    },
+    {
+      "code": "J39B",
+      "zh-CN": "改名表单有保存与取消两条路",
+      "en": "Save or cancel an inline rename",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-rename-form",
+        "originalClassification": "J39A → Rename → 输入 Archive Patrol Night",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-rename-form.png"
+      }
+    },
+    {
+      "code": "J39C",
+      "zh-CN": "先核对加密存储费用",
+      "en": "Review encrypted storage fees first",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-storage-review",
+        "originalClassification": "J39B → Save name；或 J39F → Retry same request",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-storage-review.png"
+      }
+    },
+    {
+      "code": "J39D",
+      "zh-CN": "拒绝存储后，请求仍然保留",
+      "en": "Declining storage keeps the request",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-storage-declined",
+        "originalClassification": "J39C → Decline",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-storage-declined.png"
+      }
+    },
+    {
+      "code": "J39E",
+      "zh-CN": "重载后仍能找回待确认请求",
+      "en": "Find the pending request after reload",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-pending-reload",
+        "originalClassification": "J39D → 重新加载本地页面",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-pending-reload.png"
+      }
+    },
+    {
+      "code": "J39F",
+      "zh-CN": "查询结果未定时，选择明确的恢复动作",
+      "en": "Choose an explicit recovery action while a result is pending",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-query-pending",
+        "originalClassification": "J39D/J39E → Query original transactions",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-query-pending.png"
+      }
+    },
+    {
+      "code": "J39G",
+      "zh-CN": "存储之后还要审核库指针更新",
+      "en": "Review the library-head update after storage",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-head-review",
+        "originalClassification": "J39C → Approve and continue",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-head-review.png"
+      }
+    },
+    {
+      "code": "J39H",
+      "zh-CN": "拒绝库更新后不重复付存储",
+      "en": "Reuse confirmed storage after declining the head update",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-head-declined",
+        "originalClassification": "J39G → Decline",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-head-declined.png"
+      }
+    },
+    {
+      "code": "J39I",
+      "zh-CN": "重试只回到尚未同意的库更新",
+      "en": "Retry only the unapproved library update",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-head-retry",
+        "originalClassification": "J39H → Retry same request",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-head-retry.png"
+      }
+    },
+    {
+      "code": "J39J",
+      "zh-CN": "更新完成后先解锁新版本",
+      "en": "Unlock the new version after saving",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-rename-saved-locked",
+        "originalClassification": "J39G/J39I → Approve and continue → 本地结果确认",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-rename-saved-locked.png"
+      }
+    },
+    {
+      "code": "J39K",
+      "zh-CN": "确认改名结果，再决定查看或删除",
+      "en": "Check the rename, then view or delete",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-renamed-result",
+        "originalClassification": "J39J → Unlock private loadouts",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-renamed-result.png"
+      }
+    },
+    {
+      "code": "J39L",
+      "zh-CN": "删除直接进入真实的费用审核",
+      "en": "Delete opens fee review directly",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-delete-review",
+        "originalClassification": "J39K → Delete",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-delete-review.png"
+      }
+    },
+    {
+      "code": "J39M",
+      "zh-CN": "删除结果是空引用列表，不是删除装备",
+      "en": "An empty saved list does not delete equipment",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-delete-result",
+        "originalClassification": "J39L → 同意存储与库更新 → 解锁",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-delete-result.png"
+      }
+    },
+    {
+      "code": "J39N",
+      "zh-CN": "保存的是当前装备引用",
+      "en": "Save references to current equipment",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-save-current-input",
+        "originalClassification": "J39M → Loadout name 输入 Archive Dawn",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-save-current-input.png"
+      }
+    },
+    {
+      "code": "J39O",
+      "zh-CN": "保存结果出现后，再选择是否续存",
+      "en": "Check the saved result before renewing storage",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-save-current-result",
+        "originalClassification": "J39N → 两阶段审核完成 → Unlock private loadouts",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-save-current-result.png"
+      }
+    },
+    {
+      "code": "J39P",
+      "zh-CN": "续存也要逐阶段同意费用",
+      "en": "Approve renewal fees stage by stage",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Storage renewal is an approval and receipt simulation.",
+      "source": {
+        "screen": "v3-loadouts-renew-review",
+        "originalClassification": "J39O → Renew encrypted storage",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-renew-review.png"
+      }
+    },
+    {
+      "code": "J39Q",
+      "zh-CN": "Rebase 必须看清说明并确认",
+      "en": "Read and confirm before rebasing",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-rebase-confirm",
+        "originalClassification": "待确认请求 → Rebase on current library",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-rebase-confirm.png"
+      }
+    },
+    {
+      "code": "J39R",
+      "zh-CN": "停止请求也有保留与确认两条路",
+      "en": "Confirm stopping or keep the request",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-stop-confirm",
+        "originalClassification": "待确认面板 → Stop retrying request",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-stop-confirm.png"
+      }
+    },
+    {
+      "code": "J39S",
+      "zh-CN": "未签名请求归档后，原穿搭仍在",
+      "en": "Archive an unsigned request while retaining saved outfits",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-stop-archived",
+        "originalClassification": "J39R → Confirm stop retrying；本次为无未决签名的未付款请求",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-stop-archived.png"
+      }
+    },
+    {
+      "code": "J39T",
+      "zh-CN": "库已变化，Rebase 要重新审核存储",
+      "en": "Rebase a changed library with new storage review",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-rebase-new-storage",
+        "originalClassification": "旧请求已有存储凭据、库头已前进 → Rebase → Confirm rebase",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-rebase-new-storage.png"
+      }
+    },
+    {
+      "code": "J39U",
+      "zh-CN": "确认 Rebase 更新的是新库修订",
+      "en": "Review the new library revision after rebase",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-rebase-head",
+        "originalClassification": "J39T → Approve and continue",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-rebase-head.png"
+      }
+    },
+    {
+      "code": "J39V",
+      "zh-CN": "Rebase 完成后回到同一个穿搭库",
+      "en": "Return to the same library after rebase",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-rebase-result",
+        "originalClassification": "J39U → 同意库更新 → Unlock private loadouts",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-rebase-result.png"
+      }
+    },
+    {
+      "code": "J39W",
+      "zh-CN": "已签名但结果未知，只恢复原交易",
+      "en": "Resume the original signed transaction while its outcome is unknown",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-unknown-retry",
+        "originalClassification": "原交易已有签名、查询仍未明确 → Retry same request",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-unknown-retry.png"
+      }
+    },
+    {
+      "code": "J39X",
+      "zh-CN": "未知签名不能通过停止请求清掉",
+      "en": "Stopping cannot clear an unknown signed transaction",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-unknown-stop-guard",
+        "originalClassification": "J39W → Stop retrying request → Confirm stop retrying",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-unknown-stop-guard.png"
+      }
+    },
+    {
+      "code": "J39Y",
+      "zh-CN": "未知签名也不能被 Rebase 替换",
+      "en": "Rebase cannot replace an unknown signed transaction",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-unknown-rebase-guard",
+        "originalClassification": "J39W/X → Rebase on current library → Confirm rebase",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-unknown-rebase-guard.png"
+      }
+    },
+    {
+      "code": "J39Z",
+      "zh-CN": "展开备份并下载原加密恢复文件",
+      "en": "Expand backup and download encrypted recovery",
+      "route": "#/so/wardrobe/:soul",
+      "component": "WardrobeControls / NativeLoadouts / RequestPage",
+      "state": "Seven-layer preview, apply slots, Pack, named-reference library and recovery",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "v3-loadouts-backup-downloaded",
+        "originalClassification": "J39Y → Encrypted backup and recovery → Download encrypted recovery",
+        "supplements": [
+          "releases/v3/loadout-state/steps.{zh-CN,en}.json"
+        ],
+        "comparisonImage": "screens/v3-loadouts-backup-downloaded.png"
+      }
+    },
+    {
+      "code": "J40",
+      "zh-CN": "在市场找到想要的 Soul",
+      "en": "Find the Soul you want in the market",
+      "route": "#/so/market",
+      "component": "Market / FilterTabs",
+      "state": "Search, filter and browse distinct marketplaces",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so23-market",
+        "originalClassification": "J01 Market 或 J29 Market",
+        "supplements": [],
+        "comparisonImage": "screens/so23-market.png"
+      }
+    },
+    {
+      "code": "J40B",
+      "zh-CN": "按价格 作者和表现类型筛选",
+      "en": "Filter by price, creator, and persona type",
+      "route": "#/so/market",
+      "component": "Market / FilterTabs",
+      "state": "Search, filter and browse distinct marketplaces",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so24-market-filters",
+        "originalClassification": "J40 点击 Filters",
+        "supplements": [],
+        "comparisonImage": "screens/so24-market-filters.png"
+      }
+    },
+    {
+      "code": "J41",
+      "zh-CN": "区分 Collection 与 Soul",
+      "en": "Distinguish Collections from Souls",
+      "route": "#/so/market",
+      "component": "Market / FilterTabs",
+      "state": "Search, filter and browse distinct marketplaces",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so25-market-collections",
+        "originalClassification": "J40 点击 Collections",
+        "supplements": [],
+        "comparisonImage": "screens/so25-market-collections.png"
+      }
+    },
+    {
+      "code": "J42",
+      "zh-CN": "搜索独立组件并保留旧交易",
+      "en": "Search standalone components and retain earlier transactions",
+      "route": "#/so/market",
+      "component": "Market / FilterTabs",
+      "state": "Search, filter and browse distinct marketplaces",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so26-market-components",
+        "originalClassification": "J40 点击 Components",
+        "supplements": [],
+        "comparisonImage": "screens/so26-market-components.png"
+      }
+    },
+    {
+      "code": "J43",
+      "zh-CN": "购买前核对总额再进入钱包",
+      "en": "Check the total before opening the wallet to buy",
+      "route": "#/so/soul/:soul",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so42-buy-review",
+        "originalClassification": "Soul 详情的购买入口",
+        "supplements": [],
+        "comparisonImage": "screens/so42-buy-review.png"
+      }
+    },
+    {
+      "code": "J44",
+      "zh-CN": "出售 Animacraft Soul 前确认装备范围",
+      "en": "Check the equipment scope before selling an Animacraft Soul",
+      "route": "#/so/soul/:soul",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so52-native-sell",
+        "originalClassification": "Animacraft Soul 详情点击 List Soul",
+        "supplements": [],
+        "comparisonImage": "screens/so52-native-sell.png"
+      }
+    },
+    {
+      "code": "J45",
+      "zh-CN": "审核卸下的装备和出售授权",
+      "en": "Review the equipment removal list and sale authorization",
+      "route": "#/so/soul/:soul",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so53-native-authorize",
+        "originalClassification": "J44 点击 Next Authorize",
+        "supplements": [],
+        "comparisonImage": "screens/so53-native-authorize.png"
+      }
+    },
+    {
+      "code": "J45B",
+      "zh-CN": "普通 Soul 出售的不同费用展示",
+      "en": "Understand the different fee display for an ordinary Soul sale",
+      "route": "#/so/soul/:soul",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so40-sell-price",
+        "originalClassification": "普通 Soul 详情的 List Soul",
+        "supplements": [],
+        "comparisonImage": "screens/so40-sell-price.png"
+      }
+    },
+    {
+      "code": "J45C",
+      "zh-CN": "审核普通 Soul 挂牌",
+      "en": "Review an ordinary Soul listing",
+      "route": "#/so/soul/:soul",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so41-sell-authorize",
+        "originalClassification": "J45B 点击 Next Authorize",
+        "supplements": [],
+        "comparisonImage": "screens/so41-sell-authorize.png"
+      }
+    },
+    {
+      "code": "J46",
+      "zh-CN": "修改价格或下架",
+      "en": "Change a listing price or delist",
+      "route": "#/so/soul/:soul",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so49-update-price",
+        "originalClassification": "已挂牌 Soul 详情 Update price",
+        "supplements": [],
+        "comparisonImage": "screens/so49-update-price.png"
+      }
+    },
+    {
+      "code": "J46B",
+      "zh-CN": "取消一个尚未成交的挂牌",
+      "en": "Cancel a listing before it sells",
+      "route": "#/so/soul/:soul",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so50-delist",
+        "originalClassification": "已挂牌 Soul 详情 Delist",
+        "supplements": [],
+        "comparisonImage": "screens/so50-delist.png"
+      }
+    },
+    {
+      "code": "J47",
+      "zh-CN": "单独卖出一个组件",
+      "en": "Sell a single component separately",
+      "route": "#/so/item/:id",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so54-component-list",
+        "originalClassification": "J35 Review component sale 或钱包组件操作",
+        "supplements": [],
+        "comparisonImage": "screens/so54-component-list.png"
+      }
+    },
+    {
+      "code": "J48",
+      "zh-CN": "买入组件不等于购买整个角色",
+      "en": "Buying a component does not buy the whole character",
+      "route": "#/so/item/:id",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so55-component-buy",
+        "originalClassification": "J42 选择一条独立组件挂牌",
+        "supplements": [],
+        "comparisonImage": "screens/so55-component-buy.png"
+      }
+    },
+    {
+      "code": "J48B",
+      "zh-CN": "管理独立组件的挂牌",
+      "en": "Manage a standalone component listing",
+      "route": "#/so/item/:id",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so56-component-reprice",
+        "originalClassification": "独立组件挂牌 Update price",
+        "supplements": [],
+        "comparisonImage": "screens/so56-component-reprice.png"
+      }
+    },
+    {
+      "code": "J48C",
+      "zh-CN": "取消独立组件挂牌",
+      "en": "Cancel a standalone component listing",
+      "route": "#/so/item/:id",
+      "component": "TradeActions / RequestPage",
+      "state": "Price breakdown, sale scope, listing, change price, delist, buy and confirm",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so57-component-cancel",
+        "originalClassification": "独立组件挂牌 Cancel listing",
+        "supplements": [],
+        "comparisonImage": "screens/so57-component-cancel.png"
+      }
+    },
+    {
+      "code": "J49",
+      "zh-CN": "解锁私人收藏再查看",
+      "en": "Unlock private bookmarks before viewing them",
+      "route": "#/so/mine/bookmarks",
+      "component": "MySouls / Recovery",
+      "state": "Unlock wallet-private bookmarks and recover their request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so48-my-bookmarks",
+        "originalClassification": "J28 点击 Bookmarks",
+        "supplements": [],
+        "comparisonImage": "screens/so48-my-bookmarks.png"
+      }
+    },
+    {
+      "code": "J50",
+      "zh-CN": "恢复私人收藏和检查未完成请求",
+      "en": "Recover private bookmarks and check pending requests",
+      "route": "#/so/mine/bookmarks",
+      "component": "MySouls / Recovery",
+      "state": "Unlock wallet-private bookmarks and recover their request",
+      "scope": "Product layout/controls or reference evidence with isolated demo state",
+      "source": {
+        "screen": "so51-bookmark-recovery",
+        "originalClassification": "J49 展开备份与恢复",
+        "supplements": [],
+        "comparisonImage": "screens/so51-bookmark-recovery.png"
+      }
+    }
+  ]
+}

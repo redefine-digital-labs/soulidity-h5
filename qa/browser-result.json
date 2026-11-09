@@ -1,0 +1,110 @@
+{
+  "checkedAt": "2026-11-09T03:22:44.761Z",
+  "target": "http://127.0.0.1:8751/",
+  "checks": [
+    {
+      "name": "Creator draft, original editor, history, preflight and publishing",
+      "status": "pass",
+      "maker": "MAKER-00101",
+      "request": "REQ-00102"
+    },
+    {
+      "name": "Pack authoring, publication and Player eligibility",
+      "status": "pass",
+      "pack": "PACK-00104"
+    },
+    {
+      "name": "Player license, exports, Complete and exact My Souls handoff",
+      "status": "pass",
+      "soul": "SOUL-00107",
+      "maker": "MAKER-00101",
+      "oc": "OC-00107",
+      "request": "REQ-00106"
+    },
+    {
+      "name": "Seven PNG layers, independent body and Gear, apply and named look",
+      "status": "pass",
+      "soul": "SOUL-00107",
+      "revision": 2,
+      "body": "b",
+      "gear": "b"
+    },
+    {
+      "name": "Cold browser reopen, original artwork, rename and delete saved reference",
+      "status": "pass",
+      "soul": "SOUL-00107",
+      "equipmentAfterDelete": {
+        "background": "default",
+        "body": "b",
+        "face": "default",
+        "mouth": "default",
+        "eye": "default",
+        "hair": "default",
+        "gear": "b"
+      }
+    },
+    {
+      "name": "Sprite pair, original parser, append inactive and activate",
+      "status": "pass"
+    },
+    {
+      "name": "J24 direct creation and cancelled issuance resumed without paying storage twice",
+      "status": "pass",
+      "soul": "SOUL-00117",
+      "request": "REQ-00116"
+    },
+    {
+      "name": "Import invalid JSON, mapping, Living Content, issue and readback",
+      "status": "pass",
+      "soul": "SOUL-00119"
+    },
+    {
+      "name": "Personal Join role gate, original NFT, success and owner holdings",
+      "status": "pass",
+      "soul": "SOUL-00121",
+      "nft": "NFT-STARFARER-001"
+    },
+    {
+      "name": "Collection distinct members, partial failure, unknown query and add later",
+      "status": "pass",
+      "collection": "COLL-00123",
+      "request": "REQ-00122",
+      "issued": [
+        "SOUL-00124",
+        "SOUL-00125"
+      ]
+    },
+    {
+      "name": "Soul listing, reprice, delist, buyer decline and original unknown recovery",
+      "status": "pass",
+      "soul": "SOUL-00107",
+      "request": "REQ-00132",
+      "receipts": 1,
+      "buyerBalance": 83
+    },
+    {
+      "name": "Component and Collection Right delivery stay separate",
+      "status": "pass"
+    },
+    {
+      "name": "Paid reading, private bookmark isolation and earnings withdrawal",
+      "status": "pass"
+    },
+    {
+      "name": "Desktop 1440 and mobile 390/320 across both brands and refreshed pages",
+      "status": "pass",
+      "desktop": 1440,
+      "mobile": [
+        390,
+        320
+      ]
+    },
+    {
+      "name": "Portable encrypted recovery into a fresh browser with the original request",
+      "status": "pass",
+      "request": "REQ-00141",
+      "originalSignedPhase": 1
+    }
+  ],
+  "errors": []
+}
