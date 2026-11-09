@@ -1,0 +1,559 @@
+{
+  "build": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "entry": {
+    "url": "http://127.0.0.1:8822/journeys/index.html#12-nft-join",
+    "http": 200,
+    "sha256": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb"
+  },
+  "appJs": {
+    "url": "http://127.0.0.1:8822/app.js",
+    "http": 200,
+    "sha256": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca"
+  },
+  "originalNft": {
+    "id": "NFT-STARFARER-001",
+    "fixtureHolder": "NFT Holder",
+    "demoAddress": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+  },
+  "desktop": {
+    "nav": "Soulidity → + New → Personal Join",
+    "joinRoute": "#/so/create/join",
+    "walletGate": {
+      "default": "NFT Holder via role launcher",
+      "disconnected": true,
+      "wrongWallet": "OC Owner",
+      "wrongWalletSelection": false,
+      "correctWallet": "NFT Holder"
+    },
+    "selection": {
+      "requiredValidation": true,
+      "noMatch": true,
+      "byId": true,
+      "backPreservedSelectionAndContent": true,
+      "previewBackPreservedContent": true
+    },
+    "screenChecks": {
+      "staleSelection": true,
+      "selectedAria": null,
+      "contentShowsOriginal": false,
+      "contentShowsFilename": 0,
+      "previewShowsOriginal": true,
+      "previewHolder": 0,
+      "storageShowsOriginal": true,
+      "issuanceShowsOriginal": true,
+      "receiptShowsOriginal": true,
+      "detailReceiptLink": 0
+    },
+    "prepared": {
+      "status": "review",
+      "cursor": 0,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 100,
+      "linkedSouls": []
+    },
+    "storageConfirmed": {
+      "status": "review",
+      "cursor": 1,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        }
+      ],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 99.96,
+      "linkedSouls": []
+    },
+    "completed": {
+      "status": "complete",
+      "cursor": 2,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        },
+        {
+          "ref": "REQ-00101/2/1",
+          "amount": 0.06,
+          "action": "Issue Soul layer"
+        }
+      ],
+      "results": {
+        "soulId": "SOUL-00102"
+      },
+      "attempts": 1,
+      "queries": 0,
+      "balance": 99.9,
+      "linkedSouls": [
+        "SOUL-00102"
+      ]
+    },
+    "result": {
+      "soulId": "SOUL-00102",
+      "stateId": "STATE-00102",
+      "ocId": "OC-00102",
+      "owner": "nft",
+      "epoch": 0,
+      "cover": "./assets/oc/oc-look-a.png",
+      "originalNft": "NFT-STARFARER-001",
+      "price": null,
+      "route": "#/so/soul/SOUL-00102",
+      "reloadVerified": true,
+      "persona": "Ecosystem v2: Starfarer keeps the route journal by the lantern.",
+      "memory": "Ecosystem v2: my first memory of the northern archive.",
+      "foundInMySouls": true
+    },
+    "duplicate": {
+      "resultLabel": "Last completed Personal Join",
+      "opensSameRequest": "REQ-00101",
+      "extraRequests": 0,
+      "extraCharges": 0,
+      "extraSouls": 0
+    }
+  },
+  "mobile": [
+    {
+      "viewport": "390×844",
+      "nav": "Open menu → Expand to Soul",
+      "selected": "NFT-STARFARER-001",
+      "soul": "SOUL-00102",
+      "memoryReadback": true,
+      "done": {
+        "status": "complete",
+        "cursor": 2,
+        "actor": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "signed": null,
+        "receipts": [
+          {
+            "ref": "REQ-00101/1/1",
+            "amount": 0.04,
+            "action": "Review storage cost"
+          },
+          {
+            "ref": "REQ-00101/2/1",
+            "amount": 0.06,
+            "action": "Issue Soul layer"
+          }
+        ],
+        "results": {
+          "soulId": "SOUL-00102"
+        },
+        "attempts": 1,
+        "queries": 0,
+        "balance": 99.9,
+        "linkedSouls": [
+          "SOUL-00102"
+        ]
+      }
+    },
+    {
+      "viewport": "320×740",
+      "nav": "Open menu → Expand to Soul",
+      "selected": "NFT-STARFARER-001",
+      "reached": "Issue Soul layer"
+    }
+  ],
+  "recovery": {
+    "context": "Fresh isolated ledger; sample IDs restart independently",
+    "cancelled": {
+      "status": "cancelled",
+      "cursor": 0,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 100,
+      "linkedSouls": []
+    },
+    "returnedToPreviewAndSameRequest": true,
+    "rejected": {
+      "status": "rejected",
+      "cursor": 1,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        }
+      ],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 99.96,
+      "linkedSouls": []
+    },
+    "failed": {
+      "status": "failed",
+      "cursor": 1,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        }
+      ],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 99.96,
+      "linkedSouls": []
+    },
+    "unknown": {
+      "status": "unknown",
+      "cursor": 1,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": "REQ-00101/2/2",
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        }
+      ],
+      "results": {},
+      "attempts": 2,
+      "queries": 0,
+      "balance": 99.96,
+      "linkedSouls": []
+    },
+    "retryWhileUnknown": "no-op",
+    "stopWhileUnknown": "blocked; query original first",
+    "wrongWalletSavedRequests": "empty",
+    "wrongWalletDirectRequest": "blocked; select preparing wallet",
+    "originalRequestAfterReload": true,
+    "recovered": {
+      "status": "complete",
+      "cursor": 2,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        },
+        {
+          "ref": "REQ-00101/2/2",
+          "amount": 0.06,
+          "action": "Issue Soul layer"
+        }
+      ],
+      "results": {
+        "soulId": "SOUL-00102"
+      },
+      "attempts": 2,
+      "queries": 1,
+      "balance": 99.9,
+      "linkedSouls": [
+        "SOUL-00102"
+      ]
+    },
+    "detailAfterReload": "SOUL-00102",
+    "wrongWalletMemory": "locked and no append action"
+  },
+  "viewerSteps": [
+    {
+      "step": "entry",
+      "image": "./evidence/docs/role-runs/12-nft-join/prototypes/01-entry.png",
+      "tag": "目标画面",
+      "stepHref": "../?journey=12-nft-join#/so/create/join"
+    },
+    {
+      "step": "select",
+      "image": "./evidence/docs/role-runs/12-nft-join/prototypes/02-wallet-and-nft.png",
+      "tag": "目标画面",
+      "stepHref": "../#/so/create/join"
+    },
+    {
+      "step": "content",
+      "image": "./evidence/docs/role-runs/12-nft-join/prototypes/03-living-content.png",
+      "tag": "目标画面",
+      "stepHref": "../#/so/create/join"
+    },
+    {
+      "step": "review",
+      "image": "./evidence/docs/role-runs/12-nft-join/prototypes/04-review-relation.png",
+      "tag": "目标画面",
+      "stepHref": "../#/so/create/join"
+    },
+    {
+      "step": "approval",
+      "image": "./evidence/docs/role-runs/12-nft-join/prototypes/05-two-phase-review.png",
+      "tag": "目标画面",
+      "stepHref": "../#/requests"
+    },
+    {
+      "step": "recover",
+      "image": "./evidence/docs/role-runs/12-nft-join/prototypes/06-query-original.png",
+      "tag": "目标画面",
+      "stepHref": "../#/requests"
+    },
+    {
+      "step": "receipt",
+      "image": "./evidence/docs/role-runs/12-nft-join/prototypes/07-join-receipt.png",
+      "tag": "目标画面",
+      "stepHref": "../#/requests"
+    },
+    {
+      "step": "linked",
+      "image": "./evidence/docs/role-runs/12-nft-join/prototypes/08-linked-soul.png",
+      "tag": "目标画面",
+      "stepHref": "../#/so/mine"
+    }
+  ],
+  "handoff": {
+    "from": "12/linked",
+    "to": "http://127.0.0.1:8822/journeys/index.html#10-oc-grow/wardrobe?from=12-nft-join/linked",
+    "href": "../#/so/mine",
+    "wallet": "NFT Holder",
+    "soul": "SOUL-00102",
+    "wardrobe": "#/so/soul/SOUL-00102/wardrobe",
+    "price": null
+  },
+  "browserErrors": [],
+  "layout": [
+    {
+      "label": "role-entry",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "01-integrated-role-entry.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "join-entry",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "entry-desktop.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "02-wrong-wallet.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "wallet-picker.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "03-original-nft.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "living-content-1440",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "content.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "preview.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "storage.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "04-issuance-review.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "05-receipt.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "06-soul-after-refresh.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "10-handoff-same-soul.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "duplicate-blocked.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "role-entry",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "join-entry",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "390-mobile-menu.png",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "wallet-dialog-390",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "390-select.png",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "content-390",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "preview-390",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "storage-review-390",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "issuance-review-390",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "390-issue.png",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "receipt-390",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "overview-390",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "memory-390",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "label": "role-entry",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "join-entry",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "320-mobile-menu.png",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "wallet-dialog-320",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "320-select.png",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "content-320",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "preview-320",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "storage-review-320",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "issuance-review-320",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "320-issue.png",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "label": "role-entry",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "join-entry",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "signature-declined.png",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "label": "09-unknown.png",
+      "viewport": 1440,
+      "document": 1440
+    }
+  ]
+}

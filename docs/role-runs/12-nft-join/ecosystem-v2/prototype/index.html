@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="soulidity">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soulidity · NFT 关联、托管与兼容接收</title>
+  <link rel="stylesheet" href="./assets/theme.css">
+  <link rel="icon" href="./assets/soulidity.svg">
+  <style>
+    .scenario-header { padding: 12px 0; width: min(100% - 32px, 1180px); margin: auto; }
+    .scenario-header .field { min-width: 0; flex: 1 1 24rem; margin: 0; }
+    .scenario-header select { width: 100%; min-width: 0; }
+    .prototype-content { margin: 0 auto; }
+    .prototype-content h1, .prototype-content button, .prototype-content a { overflow-wrap: anywhere; }
+    .prototype-content .ui-button { white-space: normal; text-align: center; }
+    .prototype-content .select-asset small { display: block; }
+    .prototype-content textarea { min-height: 78px; }
+    .prototype-content .step-nav a[aria-current] { color: var(--ui-action-label); }
+    .prototype-content [hidden] { display: none !important; }
+    .prototype-content .route-ref { color: var(--ui-muted); overflow-wrap: anywhere; }
+    @media (max-width: 420px) {
+      .prototype-content { width: calc(100% - 32px); }
+      .prototype-content .meta > div { grid-template-columns: minmax(73px, .7fr) minmax(0,1.4fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#scene-title">跳到当前画面</a>
+  <header class="site-header">
+    <div class="scenario-header row">
+      <a class="brand" href="#S05.01/01"><img src="./assets/soulidity.svg" width="25" height="25" alt=""><strong>Soulidity</strong></a>
+      <label class="field" for="journey-select"><span>12 · NFT 关联、托管与兼容接收</span><select id="journey-select"></select></label>
+    </div>
+  </header>
+  <aside class="demo-bar"><div><strong>交互原型</strong><span id="environment"></span></div></aside>
+  <main class="wrap narrow prototype-content" id="app"></main>
+  <noscript>启用 JavaScript 后可操作目标画面。</noscript>
+  <script type="module" src="./viewer.mjs"></script>
+</body>
+</html>
