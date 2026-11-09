@@ -1,0 +1,18 @@
+{
+  "mode": "mobile",
+  "width": 390,
+  "appHash": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2",
+  "publish": "REQ-00101",
+  "pack": "PACK-00102",
+  "receiptRefs": [
+    "REQ-00101/1/1",
+    "REQ-00101/2/1"
+  ],
+  "status": "Published",
+  "policy": {
+    "mode": "FREE_QUOTA_THEN_BLOCK",
+    "price": 0,
+    "freeQuota": 1,
+    "totalCap": 2
+  }
+}

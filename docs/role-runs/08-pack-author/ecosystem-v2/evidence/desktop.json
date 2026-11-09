@@ -1,0 +1,32 @@
+{
+  "mode": "desktop",
+  "width": 1440,
+  "appHash": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2",
+  "publish": "REQ-00101",
+  "pack": "PACK-00102",
+  "receiptRefs": [
+    "REQ-00101/1/1",
+    "REQ-00101/2/2"
+  ],
+  "status": "Published",
+  "policy": {
+    "mode": "FREE_QUOTA_THEN_PAID",
+    "price": 2,
+    "freeQuota": 1,
+    "totalCap": 2
+  },
+  "pass": "PASS-00104",
+  "purchase": "REQ-00103",
+  "pause": "REQ-00106",
+  "oldQuote": "REQ-00105",
+  "oldQuoteState": "archived",
+  "complete": "REQ-00107",
+  "soul": "SOUL-00108",
+  "resume": "REQ-00109",
+  "equip": "REQ-00111",
+  "wardrobeRev": 3,
+  "completePackFee": 0,
+  "usage": {
+    "buyer": 1
+  }
+}

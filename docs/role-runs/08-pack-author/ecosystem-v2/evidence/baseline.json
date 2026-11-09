@@ -1,0 +1,18 @@
+{
+  "mode": "baseline",
+  "width": 1440,
+  "appHash": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+  "publish": "REQ-00101",
+  "pack": "PACK-00102",
+  "receiptRefs": [
+    "REQ-00101/1/1",
+    "REQ-00101/2/1"
+  ],
+  "status": "Awaiting Maker admission",
+  "policy": {
+    "mode": "FREE_QUOTA_THEN_PAID",
+    "price": 2,
+    "freeQuota": 1,
+    "totalCap": 2
+  }
+}

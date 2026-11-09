@@ -1,0 +1,21 @@
+{
+  "mode": "versions",
+  "width": 1440,
+  "appHash": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2",
+  "publish": "REQ-00102",
+  "pack": "PACK-00103",
+  "receiptRefs": [
+    "REQ-00102/1/1",
+    "REQ-00102/2/1"
+  ],
+  "status": "Published",
+  "policy": {
+    "mode": "FREE_QUOTA_THEN_PAID",
+    "price": 2,
+    "freeQuota": 1,
+    "totalCap": 2
+  },
+  "latestVersion": 2,
+  "packMakerVersion": 1,
+  "wrongVersionNotListed": true
+}

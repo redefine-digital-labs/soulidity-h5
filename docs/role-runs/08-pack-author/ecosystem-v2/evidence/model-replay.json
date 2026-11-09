@@ -1,0 +1,137 @@
+[
+  {
+    "id": "FREE/UNLIMITED_FREE",
+    "details": {
+      "first": 0,
+      "next": 0
+    }
+  },
+  {
+    "id": "FREE/PAID_EVERY_TIME",
+    "details": {
+      "first": 2,
+      "next": 2
+    }
+  },
+  {
+    "id": "FREE/FREE_QUOTA_THEN_PAID",
+    "details": {
+      "first": 0,
+      "next": 2
+    }
+  },
+  {
+    "id": "FREE/FREE_QUOTA_THEN_BLOCK",
+    "details": {
+      "first": 0,
+      "next": "blocked"
+    }
+  },
+  {
+    "id": "PAID/UNLIMITED_FREE",
+    "details": {
+      "first": 0,
+      "next": 0
+    }
+  },
+  {
+    "id": "PAID/PAID_EVERY_TIME",
+    "details": {
+      "first": 2,
+      "next": 2
+    }
+  },
+  {
+    "id": "PAID/FREE_QUOTA_THEN_PAID",
+    "details": {
+      "first": 0,
+      "next": 2
+    }
+  },
+  {
+    "id": "PAID/FREE_QUOTA_THEN_BLOCK",
+    "details": {
+      "first": 0,
+      "next": "blocked"
+    }
+  },
+  {
+    "id": "INCLUDED_WITH_MAKER/UNLIMITED_FREE",
+    "details": {
+      "first": 0,
+      "next": 0
+    }
+  },
+  {
+    "id": "INCLUDED_WITH_MAKER/PAID_EVERY_TIME",
+    "details": {
+      "first": 2,
+      "next": 2
+    }
+  },
+  {
+    "id": "INCLUDED_WITH_MAKER/FREE_QUOTA_THEN_PAID",
+    "details": {
+      "first": 0,
+      "next": 2
+    }
+  },
+  {
+    "id": "INCLUDED_WITH_MAKER/FREE_QUOTA_THEN_BLOCK",
+    "details": {
+      "first": 0,
+      "next": "blocked"
+    }
+  },
+  {
+    "id": "B03.08",
+    "details": {
+      "usage": {
+        "buyer": 1,
+        "creator": 1
+      },
+      "oldQuote": "Audit Gear has reached its completion cap.",
+      "passRetained": true,
+      "otherPackUnaffected": true
+    }
+  },
+  {
+    "id": "B01.02/B02.02/B03.09",
+    "details": {
+      "source": [
+        "private",
+        "unlisted",
+        "fixed",
+        "v999",
+        "wrong slot"
+      ],
+      "draftInvalid": 9,
+      "failedNoFee": true
+    }
+  },
+  {
+    "id": "B03.03/B06.02",
+    "details": {
+      "freeParentDerivedAfterPause": true,
+      "explicitPass": false,
+      "wrongWalletNoFee": true
+    }
+  },
+  {
+    "id": "B03.03 synthetic negative",
+    "details": {
+      "request": "complete",
+      "passMinted": true,
+      "expected": "failed; no Pass without exact Maker access"
+    }
+  },
+  {
+    "id": "B03.11",
+    "details": {
+      "priorStoreReceiptPreserved": true,
+      "noPackOnFailedPublish": true,
+      "noPassOnFailedPurchase": true,
+      "noSoulOrUsageOnFailedComplete": true
+    }
+  }
+]
