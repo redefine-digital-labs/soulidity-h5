@@ -1,0 +1,21 @@
+.prototype-nav { padding-block: 12px; justify-content: space-between; }
+.prototype-nav a, .prototype-steps a { color: var(--ui-action-label); }
+.prototype-steps { gap: 8px 14px; }
+.prototype-steps [aria-current=step] { color: var(--ui-text); font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.prototype-control {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 7px 14px; border: 1px solid var(--ui-border);
+  border-radius: 8px; color: var(--ui-text); text-align: center; font-weight: 700;
+  background: var(--ui-control-bg); cursor: pointer;
+}
+.prototype-control:hover { border-color: var(--ui-action); text-decoration: none; }
+.prototype-control.primary { background: var(--ui-action); color: var(--ui-action-text); border-color: transparent; }
+.prototype-asset { align-items: flex-start; gap: 12px; }
+.prototype-asset img { width: 74px; max-width: 27vw; height: auto; border-radius: 8px; }
+.prototype-action { display: grid; gap: 4px; }
+.prototype-proof { max-height: 720px; width: auto; max-width: 100%; margin-top: 8px; object-fit: contain; border-radius: 8px; }
+.prototype-kind { text-wrap: balance; }
+.prototype-object { overflow-wrap: anywhere; }
+.prototype-screen { max-width: 840px; }
+.prototype-holding .portfolio-identity { min-width: 0; }
+@media (max-width: 460px) { .prototype-screen .prototype-control { width: 100%; } }
