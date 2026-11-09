@@ -4,7 +4,7 @@
 
 启动本地 H5 后访问 `/journeys/index.html`，或在 H5 的 **Demo guide → 18 role journeys** 打开。
 
-[原九个角色的目标画面与复审](round-3-prototypes.md) · [v1.4 第三轮实跑审计](round-3-summary.md)
+[全站第二轮独立复验](integrated-audit-round-2.md) · [原九个角色的目标画面与复审](round-3-prototypes.md) · [v1.4 第三轮实跑审计](round-3-summary.md)
 
 | 角色 | H5 起点与演示钱包 | 用户的完成状态 | 逐屏交互文档 |
 | --- | --- | --- | --- |

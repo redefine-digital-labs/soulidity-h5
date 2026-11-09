@@ -1,0 +1,3792 @@
+{
+  "version": "1.0.0",
+  "mount": "/journeys/index.html",
+  "appSha256": "5bbd450ddd3c977b6ca2c5f067bf6ee0f89761112d4d7368f0c985441151b687",
+  "catalogSha256": "a2b53b5c21039ae7962ce8c3b611cb617201ec029f077b95e8a6026a435e7a9e",
+  "roleCount": 18,
+  "stepCount": 141,
+  "sceneLaunches": 18,
+  "reportLinksOutsidePackage": [],
+  "files": [
+    {
+      "path": "catalog.json",
+      "bytes": 87467,
+      "sha256": "a2b53b5c21039ae7962ce8c3b611cb617201ec029f077b95e8a6026a435e7a9e"
+    },
+    {
+      "path": "evidence/ROLE-JOURNEYS.md",
+      "bytes": 13419,
+      "sha256": "209a580d03ea70f97c1775034730cb082579abf11fa05416a3cd64b3aab11ee9"
+    },
+    {
+      "path": "evidence/SOURCES.md",
+      "bytes": 6056,
+      "sha256": "f8a91fbf92b33bf8b8d69d81fad07f06e23c8b9f2691bd06955ed30c9cf2db82"
+    },
+    {
+      "path": "evidence/docs/role-images/C25.jpg",
+      "bytes": 86417,
+      "sha256": "e5d51b0459cf07171d26c421c2b3529ffa737a74bcf69b1a75bf73dda41a78bc"
+    },
+    {
+      "path": "evidence/docs/role-images/J06.jpg",
+      "bytes": 330384,
+      "sha256": "144ecb092296d25ddf03c6c8ab750d11202b351d2765e759aeb45f0dacb5cc83"
+    },
+    {
+      "path": "evidence/docs/role-images/J13C.jpg",
+      "bytes": 139761,
+      "sha256": "6de57313eb1c932dd7c9058133452d30af73840c6705701024beb8241c870965"
+    },
+    {
+      "path": "evidence/docs/role-images/J13D.jpg",
+      "bytes": 71306,
+      "sha256": "f080d2e43e2c99e83d882093fd852f80cd5470c03b2187c978b4d5e6e8c1e341"
+    },
+    {
+      "path": "evidence/docs/role-images/J18.jpg",
+      "bytes": 92486,
+      "sha256": "db5ce3f3716b3aeec12c24acd9d33b237708fa9c43bd990f990792595e5950ac"
+    },
+    {
+      "path": "evidence/docs/role-images/J22.jpg",
+      "bytes": 201975,
+      "sha256": "68f049e39a85752f0baeac6c28c12fb97536d8499b571889e5e3502d5b2d9aff"
+    },
+    {
+      "path": "evidence/docs/role-images/J33.jpg",
+      "bytes": 143932,
+      "sha256": "0e66c600c7b3bed49e9b6342e6cea4d31c3c2ebe4db6b6e4385dadb1cc7da357"
+    },
+    {
+      "path": "evidence/docs/role-images/J36B.jpg",
+      "bytes": 133975,
+      "sha256": "42324780ea669bff38b80c925cfccdf3db9c26fa27f7c1e08f58d8749acd1c38"
+    },
+    {
+      "path": "evidence/docs/role-images/P06.jpg",
+      "bytes": 65719,
+      "sha256": "7daec483670c3c21877666f2b528f4754e7c36365f7e47d42f0354b6f55c4751"
+    },
+    {
+      "path": "evidence/docs/role-images/sources.json",
+      "bytes": 6173,
+      "sha256": "41da9eb06958793510f06f80fa6308dfad6c49c5840eef056d396a271040a11d"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/01-public-market.jpg",
+      "bytes": 112050,
+      "sha256": "49b79cb7409b6707d7186129b3d7916d87da9e96c4ec25558bbe3d13ab226e64"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/01a-connect-wallet.jpg",
+      "bytes": 72329,
+      "sha256": "5b3eccd3837f2bda3b01256ac71d90000df30a697356f2267ef9eed2cff947f0"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/02-connected-listing-detail.jpg",
+      "bytes": 153835,
+      "sha256": "06af318d81a3641387fe69558acfb1d48221a6a172c65e9ac91246aa4328bf52"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/02-mobile-listing-detail.jpg",
+      "bytes": 60496,
+      "sha256": "f055539b56c736bc0bec2ededdfa11f8e03480db76a583d3714732847a17799f"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/02b-320-listing-detail.jpg",
+      "bytes": 44834,
+      "sha256": "ec4feaf79df692b4f48cb8246d8bacdc6434b3dce6f0db96c113b7881d1cc64b"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/03-amber-practice.jpg",
+      "bytes": 157007,
+      "sha256": "12c4b789aceffcc5624ec80395e82fed7796997b3cac326c1bb4ea7af3b4a3a3"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/05-review-purchase.jpg",
+      "bytes": 95064,
+      "sha256": "e6f1825f8bc27efcd4d79ab8faf3405fbf5a89228963d85a75997da926718a18"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/06a-purchase-confirmed.jpg",
+      "bytes": 91084,
+      "sha256": "99b88fae20a193bc5270b0c3432ffcfa0a67a0345479da723d5b700f05903628"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/06b-confirm-permanent-setup.jpg",
+      "bytes": 75267,
+      "sha256": "24d6e1cfeed1488436603cae49049587d194c6fb847cd9ba0973cdf9f4749d88"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/06c-owner-current-equipment.jpg",
+      "bytes": 198321,
+      "sha256": "4604700986959fcf9fe9ee1ea82d64fe196d2236d4857f88291ad696482bc050"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/07-content-restricted.jpg",
+      "bytes": 151836,
+      "sha256": "8f55b4db3627d341c5cc115bf19c11240fc29e8999c697c30350eb2a86fcf744"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/08-content-granted.jpg",
+      "bytes": 124555,
+      "sha256": "1118d4bbc6762c0eb3dd664e6695de491815f510f118d674df5813c556db0166"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/09a-sprite-owner-granted.jpg",
+      "bytes": 100730,
+      "sha256": "6623f02ff73bab0402feb201445f3f75322740353d7219b025eafcc6c6738633"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/09b-sprite-after-disconnect.jpg",
+      "bytes": 171347,
+      "sha256": "cf6105778eff7e8c2dc859c1299765a01430721bba1e4a4cdd5259d9008db195"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-prototypes/10-stale-quote-recovery.jpg",
+      "bytes": 63083,
+      "sha256": "289ee9332bf44a8fc6e46c3df64c90f496ed1ef60cac0585fc0205bb5249cd6f"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/01-d-market-cold.jpg",
+      "bytes": 94385,
+      "sha256": "e5208770c20cc4b5560de1bb6ec902c261f550890ec6f2f9f7aba9abcacb04a4"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/02-d-detail-cold.jpg",
+      "bytes": 136576,
+      "sha256": "36b280d22cd9523a95c9a0dd83d090420871ff8f451163ebdf99c9f1223982cc"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/03-d-market-guest.jpg",
+      "bytes": 106603,
+      "sha256": "46129644964d2dc77b38f0ac7cf555f2e65f0000add5ec87846952a7bbd5e894"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/04-d-market-invalid-range.jpg",
+      "bytes": 85657,
+      "sha256": "3e3dacbf8ff41c165345d42e994453d53fcb515941560353212d91ed6e56f895"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/05-d-detail-guest.jpg",
+      "bytes": 137715,
+      "sha256": "7b32650bcc981b4163cf869b5f67a1019c6e6ebf661a294fc358a54a1726e1c7"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/06-d-wallet-dialog.jpg",
+      "bytes": 61398,
+      "sha256": "8d0e36bb93c20cce737c26567d12b1df4f74ffe7dbd29c379d3952db6c41d770"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/07-d-wardrobe-equipped.jpg",
+      "bytes": 140085,
+      "sha256": "a782e37064ec41bbeeecb150f9cf0caefcccd3f9b7ad38c57ff8315602531a6b"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/08-d-wardrobe-remove-overlay.jpg",
+      "bytes": 138339,
+      "sha256": "71c4643f80170a55cccade33acb49da673106c436b7a4a4d09e60476f014c065"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/09-d-access-restricted.jpg",
+      "bytes": 138305,
+      "sha256": "7254840ab92ce17fdfc635bff473887631a5bfa556325bf39d9eb95b0527d601"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/10-d-missing-soul.jpg",
+      "bytes": 46385,
+      "sha256": "d9cbef63a75e474451341ce96e220b8c1e5b0c0b57b3553283df3516b561af3a"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/11-m390-market-filters.jpg",
+      "bytes": 47869,
+      "sha256": "cf07cc6ee6a3a600a066b687b00765c5fb08833284730cd2504a5cf15764b402"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/12-m390-detail-first.jpg",
+      "bytes": 56117,
+      "sha256": "12b5d81b50dd10e5a1d77a39b24dd95b6fec681380e817d98ff5e095e80aa9e2"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/13-m320-detail-controls.jpg",
+      "bytes": 35116,
+      "sha256": "a3b43b5780b7e80044eab1ee9f9babaa8f7b4cd78b82d5073b25da93abf09835"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/14-m390-wallet-dialog.jpg",
+      "bytes": 39013,
+      "sha256": "6166397ea397ca727bbf4f48cf1fc010b2b5b1c8804853fc5718b6c77e720c2e"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/15-m320-wardrobe-practice.jpg",
+      "bytes": 43750,
+      "sha256": "0aeba6c9b7f5952ab21e99cd3c8a33be01d3843f33aeac6a46006b0d3456a11e"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/15-m390-wardrobe-practice.jpg",
+      "bytes": 54969,
+      "sha256": "44de760b1b599548a90f90d1c13839f415d931f550eefe4573d0d657cd287cd5"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/16-m390-access.jpg",
+      "bytes": 45355,
+      "sha256": "0edf09a5505fa0e2b349744c8022b388196697c62aaf13ae3676ed8f84b423c8"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/18-d-request-guest.png",
+      "bytes": 119679,
+      "sha256": "f8c43b44915e32729624f56fa33e1758bca1fa51262c1b790a4680eacfe0d20c"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/19-d-request-restored.png",
+      "bytes": 185517,
+      "sha256": "0561612ff2b4e883690681a74c06b14c38ed7ebeb5e40bea269d1c3dee9312ae"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/21-d-private-sprite-after-disconnect.jpg",
+      "bytes": 72535,
+      "sha256": "579232179464f3d042bd5c09581dc3e889aa6f0472778eec369a18dcff952f64"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/22-d-public-sprite-guest.jpg",
+      "bytes": 137513,
+      "sha256": "51a4cd8a433a878d111fee91484d0c78d9cf89228683ba4564697425faf3472b"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/23-m390-stale-quote.jpg",
+      "bytes": 56480,
+      "sha256": "0dbb886bba225ba29397d5e3d57f480b67cc57854a796d66e2006ff847900b38"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/24-m320-menu-clipping.jpg",
+      "bytes": 45603,
+      "sha256": "1e566043d45b421bf739f30191dc7104ef0a13a2e020b9ed0a4a1ba6a1459627"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/25-m320-long-identity-readback.jpg",
+      "bytes": 48192,
+      "sha256": "5fba7f78455f17e1f9a7429934a0668549d5105f2c295740e1d95cd731804e38"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/26-m390-snapshot-gate.jpg",
+      "bytes": 28710,
+      "sha256": "c523b75cde1247326abd7eb3ca87015e219d13a98d10e9c2fdaaa518c342a759"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/27-d-buy-quote.jpg",
+      "bytes": 78670,
+      "sha256": "854dadbe1126683b9d51236683d0a58cb2d6046e2016ed118a35e4c6c1e74079"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/28-m390-buy-quote.jpg",
+      "bytes": 52861,
+      "sha256": "d735fa85f7e3dfe370c92040cbfb86e7a555a8abc0dc2b5272ef180e5fe99db2"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/29-m390-request-guest.jpg",
+      "bytes": 27240,
+      "sha256": "3f71cc09faee893d8d171e613823c0b48d876a6d08189b83d5e50fd1f6cfbb5f"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/30-d-scoped-character.jpg",
+      "bytes": 117343,
+      "sha256": "ecc3eb1552cd55ad8b5f915b6f2dbdab05faf00656527d3a71f86c298bb50b6d"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/31-d-purchased-permanent-wardrobe.jpg",
+      "bytes": 160482,
+      "sha256": "d129d1a1e3fab43679936b5db2130f4df659c8677845e6279aae4d098868c6f2"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/32-d-connect-from-market.jpg",
+      "bytes": 68092,
+      "sha256": "a19bee38175486812c6df9d46a783ffb3655bd2b6c563611106397cc7a6a3999"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/33-d-connected-visitor-detail.jpg",
+      "bytes": 156487,
+      "sha256": "9608f0fa35964efa3585d2d62ae2b76fc17db631d80f763ac2e74123ec12ecbe"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/34-d-connected-visitor-access.jpg",
+      "bytes": 178943,
+      "sha256": "7705f24d63fdc5f1dfb81f21ec0bce5cd4c4ea05ea165023f67218ad2ec9bc4c"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/35-d-connected-visitor-practice.jpg",
+      "bytes": 157156,
+      "sha256": "d900d13bc729905f574082be8e4b32acb26da98d43b9e669c275f38b68670730"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3-screens/36-m390-connected-from-detail.jpg",
+      "bytes": 117772,
+      "sha256": "3a2b42952ce302c33f4e7cb593546b0970c02e1127934ba472f7db921fbc317b"
+    },
+    {
+      "path": "evidence/docs/role-runs/01-visitor/round-3.md",
+      "bytes": 25892,
+      "sha256": "dd9f6a3822724398f65a88380a41cc5982fa1f908d8523758f8447eaa0063588"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-1.md",
+      "bytes": 8857,
+      "sha256": "11ddac2b198d11d46c91c9cc7462dbea44c1721f0371acd9fc2117e0ec72755d"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/01-create-cover.jpg",
+      "bytes": 67938,
+      "sha256": "764bae27d6122696d4ace2a10b15a80a63b5b0d46bef57f3be0d5fced612d5c0"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/01b-living-content-scope.jpg",
+      "bytes": 98318,
+      "sha256": "3e9b0fa2a8ba7ea8cf18e292a0a449a1cca225b67cdbe5a5a46b99990e6f20ad"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/02-layer-setup.jpg",
+      "bytes": 101332,
+      "sha256": "6779e9bc7cb17679c677d443610811e7be2d201fcbbf0037024e7f4a103350e6"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/02b-preview-and-storage.jpg",
+      "bytes": 108911,
+      "sha256": "52566c22b7aba255a666117bd83c2a6c8a97fb9547cca8272430ecc439c6f987"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/03-permanent-creation-review.jpg",
+      "bytes": 75095,
+      "sha256": "e3c32a9692debe9dba66c0a680e18599d0001844093881c0ba00c1531da4e42a"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/04-create-receipt-open-wardrobe.jpg",
+      "bytes": 61351,
+      "sha256": "bb538edc2a9138894699e0d287ccd6029fc331dfabdab8006e7becc0800e369a"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/05-mobile-try-on.jpg",
+      "bytes": 110254,
+      "sha256": "601ad46016d269d14b889f925adc84932dfc07aeca2e09f2f28255c8cbf23f52"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/06-mobile-refreshed-amber.jpg",
+      "bytes": 131784,
+      "sha256": "b1b59769755b7a97bfb898251d5c8d50f2eb75af47a2eba6075d7e1f267476b9"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/07-mobile-empty.jpg",
+      "bytes": 134281,
+      "sha256": "a40f580d31d4404e6742d0c84407cc694ee8cac4e6f9ab86d4b765249428f989"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/08-existing-unlisted-entry.jpg",
+      "bytes": 133986,
+      "sha256": "4559421ab0d97169109c1412bef060f69b535d5c843a306dc50636f52cf158e6"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/09-existing-listed-entry.jpg",
+      "bytes": 140742,
+      "sha256": "b2f6dc6c4dd15df2e50c8398b6ba61fbe9ecf3cd56ead18449010a94da47a9f7"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/10-existing-listed-buyer.jpg",
+      "bytes": 138966,
+      "sha256": "9ae2679f4ea66f59aba0c367afa948ef2d216eec8148a78f0b97d5fb1df75dc9"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/11-existing-permanent-review.jpg",
+      "bytes": 79178,
+      "sha256": "5b45b20e7054b0bbbd24120175c76799596c484e31574cb6f0e68ba8d4b26acd"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/12-existing-enabled.jpg",
+      "bytes": 146488,
+      "sha256": "c3ecaca2175b162e1c25344b2935671930b42530c9994c399ad6fdeec03ae298"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-prototypes/13-import-invalid-replacement.jpg",
+      "bytes": 50433,
+      "sha256": "23f6e86c011b66bef19d740c0b75f5264cf2e99a8f6c14f18f9b3e5d8436019f"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-01-basic.jpg",
+      "bytes": 76555,
+      "sha256": "e3701e2f7f95e2cea02685d9577f532cdaab6d3fecd7511333c09474c15747c8"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-02-wide-crop.jpg",
+      "bytes": 40807,
+      "sha256": "24648a7213d89ae9d98086db64e79f3385d4c084c457b80d13892af425773e95"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-03-living.jpg",
+      "bytes": 80764,
+      "sha256": "c4f669fc6ac73b3f3029143d17e1c8c55bf5e58c5cfe1ee6f46d57dd88060c31"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-04-wrong-size.jpg",
+      "bytes": 93216,
+      "sha256": "b02a964d10b3a7dbac1233d6c99e89b344256ac5060fb71221b8aaf701716c16"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-05-fixed-slot.jpg",
+      "bytes": 110553,
+      "sha256": "1964f1c68f7d3a4ac5ddea5c5fa36aa43ab05cc4c92aabfd0232cb9b4ef8e470"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-06-creation-preview.jpg",
+      "bytes": 112448,
+      "sha256": "fd394d9732d298d69bd2dafccf6fd0b53a9f627a10f3717fc648101367797313"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-07-a-issuance.jpg",
+      "bytes": 95410,
+      "sha256": "6894e7567af19e5414137684f2f4ab8dc050196c8bd1d46d1d93d981b74ba571"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-08-create-result.jpg",
+      "bytes": 78072,
+      "sha256": "5fa59f3ea50942c4ad8a153f9effafde5523d7757227c7e42a5bc7f1636bdcce"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-09-a-try-on.jpg",
+      "bytes": 203238,
+      "sha256": "bbc57da9bacbbaaddeddcd5198129275c1de5d3fe74b7fcf990c1b160aec8ab2"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-10-a-replaced.jpg",
+      "bytes": 152475,
+      "sha256": "2e4c1472e06ef4fa75d47895eb5bbf1550844f92022b29af163fa5629365a4eb"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-11-a-empty.jpg",
+      "bytes": 154433,
+      "sha256": "ffcfbf97a05d05e23523e3993948450d501fc3a7d0d433684d3f9badebb39148"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-12-b-cover-only.jpg",
+      "bytes": 129889,
+      "sha256": "6194b68549373dee6c3a47fbf0fbf84571f3641c934bba293f361eac2025e5fb"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-12b-nonowner.jpg",
+      "bytes": 55578,
+      "sha256": "26250f031b859ca69cc1068b3c294f4af8ddec683282717cd0f73eff57eac299"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-14-b-same-soul-modal.jpg",
+      "bytes": 53273,
+      "sha256": "94add1a84939ff11e339bffb1d3be787ba87a319d2d6a9b2363a0dbd6ea7c697"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-15-b-permanent-approval.jpg",
+      "bytes": 93474,
+      "sha256": "7dbc7dc40b0b4063be138d14f9a36af9e435540af251970887284fd39beedb10"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-15b-b-enabled.jpg",
+      "bytes": 138351,
+      "sha256": "530ea6166f3e3bd543ac6f40823e84b88bcacaa523d6ba056d5a626bc71f6a63"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-16-b-empty.jpg",
+      "bytes": 154429,
+      "sha256": "031f68951116f89906fac078d6d9ef3b1ee7dd30e8e81475e9b8960c3dc519b2"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-17-import-source.jpg",
+      "bytes": 67456,
+      "sha256": "c7d1a9f647f7ee2ecaec24c7aded21cfa2e909204e78748b63583cfbcd5816c2"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-18b-import-stale-source.jpg",
+      "bytes": 74087,
+      "sha256": "5b19a790b02cd669cbed111b0e405b7b5b3d14ae55987cb1afc40c00e621d06f"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-20-import-map.jpg",
+      "bytes": 86969,
+      "sha256": "19eba4a1bc1d78340c4de01139c0999b61334573630682535c2bfcb9af869e11"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-22-import-confirmed-failure.jpg",
+      "bytes": 97181,
+      "sha256": "4caa57b83a11e5b0c068c8472c79a91d465cdc174c1fa59ffe9a5809393506f5"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-23-import-success.jpg",
+      "bytes": 78654,
+      "sha256": "b6f3a6865b23408611caa549e68a32a6ce84e5738c4b355075c9444cbedd9423"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-24-import-empty.jpg",
+      "bytes": 154262,
+      "sha256": "c4c245c615ea701fb31144f7b38db616166fa6cc08fda2e0c617437353ba2eb3"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-25-content-sample-overwrites-basic.jpg",
+      "bytes": 78257,
+      "sha256": "851c4d7b824551ec0f56b0a129ec7584c270e1b0c7e3636afd35254bd0766884"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-26-ordered-composition.jpg",
+      "bytes": 79035,
+      "sha256": "8b5c04c7b7fb96fe6e85820e9f67d9c650a1363aae4c695bfd1cb58aa74ef97c"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-27-listed-owner.jpg",
+      "bytes": 145901,
+      "sha256": "39d7e17676bba701408c0a4b011797cb2f17d641628b43ee1bc0e569adb5b200"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/d-27b-listed-buyer.jpg",
+      "bytes": 155880,
+      "sha256": "8d61b37a41b5833f05d5031b4b846e37761ca7efa4ccde1ad4af8fe5d8cb2cab"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-01-basic.jpg",
+      "bytes": 41803,
+      "sha256": "d3e67ac233f9228bb22511cbcd6828b2c52bfbe8b35733ea89df8f54de8e152e"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-02-wide-crop.jpg",
+      "bytes": 26267,
+      "sha256": "4d6bf6e2fba71d9675131e3e0e97d687fdfb2b83938665febb592118e06d0672"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-02b-320-wide-crop.jpg",
+      "bytes": 22296,
+      "sha256": "a363e563b8d3888dbb74f7a37ea018cc1d855cf923e7e4ff19bdf89f1a866f4a"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-03-living.jpg",
+      "bytes": 42597,
+      "sha256": "f089ad24eb97dbe76074cb9549ea1d2e1d4ecf2769eb7d3c03b968423827931c"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-04-wrong-size.jpg",
+      "bytes": 51360,
+      "sha256": "d60e9069ac7757dd46b73bf7a0cd66a97848dc6db34082111861e530990e3212"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-04a-missing-base.jpg",
+      "bytes": 53084,
+      "sha256": "8f8d6b8b593198056cde92e41aaebf69e5ba5e9f6a38de92981155646389d892"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-04b-duplicate.jpg",
+      "bytes": 43223,
+      "sha256": "7df68f0399f8c1ccde9ee7354b51a5458e0a50557ff30f334e8780f7c24f7adf"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-04d-320-long-layer.jpg",
+      "bytes": 45755,
+      "sha256": "94de95159c45eea3feab5df6052c74fccfee4795ac47ec82fb222c2b26cf9def"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-05-fixed-slot.jpg",
+      "bytes": 68874,
+      "sha256": "440b20979d2470eeb0b0948c479e492a7f4eb6fe3b82d7fc7442e2155726eba0"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-06-creation-preview.jpg",
+      "bytes": 52949,
+      "sha256": "bd805abc29dde4376840dff265f7d54df6732d17639f22d4d052794166040d47"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-07-a-issuance.jpg",
+      "bytes": 56580,
+      "sha256": "dfd48d3d61c4c1ccd26baff330556c1ab3e2f93c9bdddefa09260713de8449ba"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-08-create-result.jpg",
+      "bytes": 48059,
+      "sha256": "30402cfb775577640a7799de159ae0c3a92017a7214226a3e490c56e82fc711e"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-09-a-try-on.jpg",
+      "bytes": 100365,
+      "sha256": "b8a820d4203c397b7ab76e0682546d15235dc81f6fc3ed2255a617f0492c6485"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-10-a-replaced.jpg",
+      "bytes": 58849,
+      "sha256": "8b636f1a08bb270f762bb075230e54160560214efb4582b713c4834e1d0c0b65"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-10b-320-wardrobe.jpg",
+      "bytes": 69103,
+      "sha256": "340a3d6058a3d79f35a10fe71c3d742bd2bebf4be1182cf4ef11de50ff869544"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-11-a-empty.jpg",
+      "bytes": 57736,
+      "sha256": "e9a64a20bd6ef7be01bc438b5466944996f81bf10d515a21de581f290137d6dc"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-12-b-cover-only.jpg",
+      "bytes": 76741,
+      "sha256": "aafa5c3b2f93033391f76812925b7f066cb01ce7d94dca85b4b2afe27b3f9aea"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-13-b-wrong-size.jpg",
+      "bytes": 50730,
+      "sha256": "02c43dd12c960a2310860bf1a02abbcc9e070c20f9fb683e41088e1ca3849a94"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-14-b-same-soul-modal.jpg",
+      "bytes": 34922,
+      "sha256": "a0f4f92e29e2c01898de862235f54efe192d3e0b9c5d26c7d38375b64bf60faa"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-15-b-permanent-approval.jpg",
+      "bytes": 56700,
+      "sha256": "f1de45971b45f8065db77be954a4c5b8cfd9dd92153d286991ecf6962126259a"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-15b-b-enabled.jpg",
+      "bytes": 89220,
+      "sha256": "7667423fdb47c83cf966374fb193d787f07119540c6af6766d51b7fbc081bff1"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-16-b-empty.jpg",
+      "bytes": 57862,
+      "sha256": "ca32e408dc1d2f536f936369787f772c2989a872af36e069f7631ef9b961f987"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-17-import-source.jpg",
+      "bytes": 40505,
+      "sha256": "92c4069029028739c12b43505e42d7831d0bd2aa5e675314fb35ccc044bb85c0"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-18-import-error.jpg",
+      "bytes": 43606,
+      "sha256": "5e3f87fa3361494532c1bfb7e41cd029f4ff9ad6403fcc19db61737dedcf7396"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-18b-import-stale-source.jpg",
+      "bytes": 44839,
+      "sha256": "4fba6089e57a643a5f1c824e6e38e4b9b895029b0edc7ca7cc6d981d8a4bd92e"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-20-import-map.jpg",
+      "bytes": 51781,
+      "sha256": "984dcef7175fdbed5e9d8db4377f189a5a2605786db755c484467852b74a53f5"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-21-import-preview.jpg",
+      "bytes": 54650,
+      "sha256": "a0d38b469eed36915b43cc5b683465b60fcc45f0b76dd607bda85c2aa4cd52a8"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-22-import-confirmed-failure.jpg",
+      "bytes": 57595,
+      "sha256": "db51c0cd633c820c65141389c3ab0f6ba01ae7027cb25c25c93267ce176ae57a"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-23-import-success.jpg",
+      "bytes": 48016,
+      "sha256": "d7ddcf97a8c98947bc60366d9013871b36ea811578a4932cecf9d61d58b58a51"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-24-import-empty.jpg",
+      "bytes": 58194,
+      "sha256": "ef6551b1f3fb149b62a1ca156571ffb8a0d28691a2591eb54dfa1a30f7a4704c"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-25-content-sample-overwrites-basic.jpg",
+      "bytes": 45539,
+      "sha256": "92f366d4ca830c8c33ce49ebf032b83a537d1eae7f62ed23663904382eb01a08"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3-screens/m-26-ordered-composition.jpg",
+      "bytes": 45483,
+      "sha256": "8fd03583fc35a292575ef91c45246f2973c6fb7e5651ca36ddba88366a8d0a8e"
+    },
+    {
+      "path": "evidence/docs/role-runs/02-uploader/round-3.md",
+      "bytes": 28417,
+      "sha256": "20e41a97882ef22c287e426ae2188d7e891b885a9a8fb19bf4ef7a3384782af0"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-1.md",
+      "bytes": 9625,
+      "sha256": "1ec43138c928a15423a5d73d0f5d9784644f6792da419945ef734d61ab65644f"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-2.md",
+      "bytes": 3607,
+      "sha256": "2cb7bffdcd8e4bb20394ad8e45267d47b4fd308586c4b105b07a4acd053614d0"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/01-studio-registration.jpg",
+      "bytes": 72125,
+      "sha256": "77200331be5fcb0a458046a1fe24bb486bca1e97485421d0130f8914df308d40"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/01a-v1-published-v2-draft.jpg",
+      "bytes": 204211,
+      "sha256": "28b5fd878430049d1a220d6c22a59b1792145bdca5848b8d7e7ae14ece33640d"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/02-parts-workspace.jpg",
+      "bytes": 201742,
+      "sha256": "c221e2676d4209540d3fc7a38e95cfff353911c17bab769a25901de74732dc9b"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/03-composable-slots.jpg",
+      "bytes": 99716,
+      "sha256": "143e38c4122792185ffd19fb3e29de7e5d835df87a1b49592dc98e4f86a40d50"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/04-preflight-blocked.jpg",
+      "bytes": 96690,
+      "sha256": "1396948eb943d08e766f8d3a379372f1be04544125444c2ac05286166cd1f549"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/05-v2-ready-for-wallet.jpg",
+      "bytes": 91092,
+      "sha256": "cc62f7f5d7d56d7c6e1efe1ee4cdefd76c1e4de343b4831cc932dc1ac02da149"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/06-published-v2-receipt.jpg",
+      "bytes": 123016,
+      "sha256": "e4cd9a771f3ab90bd57fce4f41b6f79e4f43f5571dc5fda0b1468c5e649139e7"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/07-player-v2.jpg",
+      "bytes": 188062,
+      "sha256": "f2e3a2c2ec2f314839d1fe3f30db2ad2fd50457e5c10a25e3bce9e6620601719"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/08-old-soul-v1-wardrobe.jpg",
+      "bytes": 166094,
+      "sha256": "3125cd74335f742deeea2f3a12cd2197313a67a7aa44448bdd8ba2419656da7e"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/09-private-draft-gate.jpg",
+      "bytes": 98597,
+      "sha256": "2f9d67697382b7cecc4a2cbfc72a1cb06e65626d6271d3a83ec4c5f34fd11af3"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/10-mobile-composable.jpg",
+      "bytes": 47512,
+      "sha256": "247762e5f3f698dac37adf838a4333bb392266a97f53e3335b787529673befcd"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-prototypes/11-combination-rules-default-check.jpg",
+      "bytes": 88083,
+      "sha256": "d17adfec990c52789576087c5c83c3546d63492b634c71e9c83f5abf1c675023"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-01-library.jpg",
+      "bytes": 112849,
+      "sha256": "ab1bd45673ff54533a59700f86c89b2f821aa3530adb2998fabc045e587d8dce"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-02-recovery.jpg",
+      "bytes": 50266,
+      "sha256": "5f9e0f84d241c909eddf1b808d036dd4bfe2cbd8018d3d24758729b6933c0c51"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-03-registration.jpg",
+      "bytes": 55809,
+      "sha256": "3594311ee4e1ba009fcbc35b7758117cadf25ed549829603fe467c8c77e45932"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-04-blank.jpg",
+      "bytes": 137855,
+      "sha256": "818ef7a0efae5472d5b80b9e5f59a14eec1ce718724a40e39545ac1ef3bd93c6"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-05-png-error.jpg",
+      "bytes": 159133,
+      "sha256": "afa57389a2fa68475a5037457bfa5c5382d84f4a627dd977f7eda504f28fcf8b"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-06-style-locked-upload.jpg",
+      "bytes": 163309,
+      "sha256": "d5702915d5375823de0acba10f71ad6cdf157f255ede89d17e9ead1e15aadd47"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-07-components.jpg",
+      "bytes": 219014,
+      "sha256": "cab3dcdee54be9d77345607031a6a71b848c295fb8cbd0b5f5ca867eee2298a3"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-08-maker-info-cover.jpg",
+      "bytes": 204409,
+      "sha256": "c1427447df9e747d073af170c27c81fe97fcf47fa48c1e0dd5bd7a29c24044a8"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-09-layers.jpg",
+      "bytes": 178675,
+      "sha256": "6551848530398a69e3bcd601bf4e6abda53ab6a696965936e549d42eabaff62f"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-10-colors.jpg",
+      "bytes": 182603,
+      "sha256": "e8f27a0431d44563956a2bc9d0ffc8bfbbd442d3375547f087c15db83b38b46d"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-11-rules.jpg",
+      "bytes": 203121,
+      "sha256": "1f51b14124a939fe543bc3a77d8e26ae79fded5523a3db1293a0bb6957133e2d"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-12-expansion-disabled.jpg",
+      "bytes": 182139,
+      "sha256": "1033900ecb30e1e6651ffbe83c19e7523a70cba923f3e74fe959fc9687265bfc"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-13-soul-defaults.jpg",
+      "bytes": 189689,
+      "sha256": "c3ee58a1b677e26a4866220bd0e95c237ba6b815570529db6f240346e2e89134"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-14-long-name-top.jpg",
+      "bytes": 209677,
+      "sha256": "567970e00e506c46519de9009d9861059a45be5c586fad3cb9dbf47ac5bdac41"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-17-missing-default-preflight.jpg",
+      "bytes": 89096,
+      "sha256": "9e4407f547188f4ee5d627aa90af3473cbfc52a58b0a09ad2fc08390b5b70f5d"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-18-v1-composable.jpg",
+      "bytes": 236584,
+      "sha256": "f364052ee32a8cf2d0a2513eccc99e1101212ddef4084ce0675f231c3c3a852a"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-19-commerce.jpg",
+      "bytes": 182401,
+      "sha256": "33d5b69fab539377c470ec31476c19580229dadc7bfa7770297ac0735f28933b"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-20-ready-preflight.jpg",
+      "bytes": 83067,
+      "sha256": "b2529d9ab929475fa111a5c950edf9a5f89b5378731b24466691449df451dae7"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-21-cancel-after-storage.jpg",
+      "bytes": 115824,
+      "sha256": "75079ec7e5b10b026c06fd36ecbaaa2df532f09b2f4b48809a71aee3caced76b"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-22-v2-policy.jpg",
+      "bytes": 243282,
+      "sha256": "9e20e023580f5db79c2d38216b38a33f38680a60d356b64e358a77b8f8b390be"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-23-history.jpg",
+      "bytes": 83115,
+      "sha256": "25984ae1a5356449e34cbdd8948b6d7acaee406b3940605c994173e871cce932"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-24-manage.jpg",
+      "bytes": 72463,
+      "sha256": "7bd213588b9135d3e1cc2e353b1296b33401e12b8100960427f4d184d0bde329"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-25-nonowner-history.jpg",
+      "bytes": 83223,
+      "sha256": "c8c85a5f21466a4a1b2c88fe75f6d3b5d1be9b0025e750f9ff1cb5816b2bc661"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-26-old-soul-bound-v1.jpg",
+      "bytes": 151000,
+      "sha256": "a32047311f951693b5308975c50c50c3d0a56e078ba62e70a088e4252eecaad5"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-27-old-soul-source-player-v1.jpg",
+      "bytes": 179516,
+      "sha256": "1109413e53f035d753977e58b8f4b1fd70fc1fe16289532c01867e37cb387694"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-28-second-slot-review.jpg",
+      "bytes": 115577,
+      "sha256": "f2ad3ed7b344a42bfc73d203d57ef80076de948840bb4d2e7bcd27f74626bb29"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-29-second-slot-receipt.jpg",
+      "bytes": 70518,
+      "sha256": "f112061f9e35e05672d29c47ce7ea89c6256975e6fa2818642619a2eb312bc25"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-30-second-slot-after-reload.jpg",
+      "bytes": 160337,
+      "sha256": "0caca65d9bad2bf29e4fc7df0bb0084d1125a89fdd402881fb125b2ed5413657"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-31-maker-creator-v1-session.jpg",
+      "bytes": 180751,
+      "sha256": "217e7c16e7e40b7b24016ac2fd8a1f44c101b1a40ec4ec2c7564168ba5cd67d9"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-32-v2-receipt.jpg",
+      "bytes": 109370,
+      "sha256": "01005912264d84018d39ad5dae345f074f69cd672791d2b0c0b87677152e05f5"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-33-v2-from-receipt.jpg",
+      "bytes": 183092,
+      "sha256": "7edb11b473216c65dd1119847042810a7ff914ea7a4a956a69dc7070b126074f"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-a-keyboard-gear-selected.jpg",
+      "bytes": 205041,
+      "sha256": "b71016b880a137fe93217cdda92afd6d2c151b11d31889b952b1ae5f4c15efa9"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-b-nonowner-draft-memo.jpg",
+      "bytes": 210487,
+      "sha256": "38287d9b038cefd13d61a6a34082e8591db57f6183ff8e429dfa8116bfdff4c4"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-c-invalid-default-rule.jpg",
+      "bytes": 204358,
+      "sha256": "6732632780dcc30641c91c40dedca79d91686f7cb3a3998e6f7705f16879be50"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-d-result-unknown.jpg",
+      "bytes": 115367,
+      "sha256": "5f32e034deb32c9fa194e95e985b4f015f59a100cc26c04d48f5a80a66373b89"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-e-invalid-default-completed.jpg",
+      "bytes": 106674,
+      "sha256": "e1ee47c83df496d4ae915a692f581d086bbe08be1da305c9900a06cd06db16ea"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-f-negative-access-input.jpg",
+      "bytes": 199150,
+      "sha256": "fd061320317707dba428143f019617be8da920d4e144b5d555e5f83bd573938a"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-g-negative-access-preflight.jpg",
+      "bytes": 78753,
+      "sha256": "2cccebc94adf2c475fd5cc31e0b4cedec495f4417de3f89dfe0c35d2c1d018dd"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-h-stale-resumed-publication.jpg",
+      "bytes": 107230,
+      "sha256": "26f5387c2d6b2763c3e0c8278779c388c91e2a269a44a86bdf494e437ef18ae8"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-i-buyer-negative-price-failed.jpg",
+      "bytes": 116221,
+      "sha256": "7218d2967a7b60083d375b76dc4074f7f58eb05d3f428f42fcdfb7c91f5685b5"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-j-manage-opens-old-player.jpg",
+      "bytes": 181852,
+      "sha256": "dd3d2415aadeeae4a6e8c0f972d5e77042078cd3eab1382c6eed0b81903a2449"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-k-plaza-v2-card.jpg",
+      "bytes": 171329,
+      "sha256": "3bd65d348b7abb0c28ef28a8b52401141ee69c4a8afc7ff80637a2828a8c0b06"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-l-plaza-card-opens-old-player.jpg",
+      "bytes": 181852,
+      "sha256": "dd3d2415aadeeae4a6e8c0f972d5e77042078cd3eab1382c6eed0b81903a2449"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/d-m-unlisted-v1-wardrobe.jpg",
+      "bytes": 162288,
+      "sha256": "a004010969db3f2e37aaa7ffa5e58f35e343708c451f0ff98d595c4d424a75dc"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-01-library.jpg",
+      "bytes": 53754,
+      "sha256": "3ad897dea19272a5b20e1194e0ae26e04cd4364135b5f6819dc5fed3adff084f"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-02-recovery.jpg",
+      "bytes": 25299,
+      "sha256": "27706b0216156334ad18bcec606b9a2c47eed026d9d18448cfd828be9d0ed087"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-03-registration.jpg",
+      "bytes": 27522,
+      "sha256": "0cde66d5a4096084346bc6332c52904e31f0923f7cd1af96cbfa8d127e6fc747"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-04-blank.jpg",
+      "bytes": 56523,
+      "sha256": "59e90763cedee1363405ebf432d9385e567ff1a076062560375ab17d9704a724"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-07-components.jpg",
+      "bytes": 54328,
+      "sha256": "8b4f5272ff5609fd5978e1dbe022faf3d4f23da9d64ae213e1116df914153615"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-08-maker-info-cover.jpg",
+      "bytes": 51587,
+      "sha256": "c563d3261b10b83e2f4dcca03b16438b30a7d30e57b8f8f56f1f64a3db39ba2c"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-09-layers.jpg",
+      "bytes": 65229,
+      "sha256": "d1fbcaa4c5d56ecf2ddb49b053c59f03b87ab30bd33b767629114ebf45ded4b5"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-10-colors.jpg",
+      "bytes": 66406,
+      "sha256": "7c0705b03bb51f0ce427c8e2af4bd7c1702e41d6d32b198162f1ffde8df26273"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-11-rules.jpg",
+      "bytes": 58801,
+      "sha256": "06b3487fb13ceb46b6f14a49872534439e9d79e35a7bb22e5f92af031522b6dc"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-12-expansion-disabled.jpg",
+      "bytes": 68540,
+      "sha256": "d16dbb9931aa8896e3a8244a3641a7c43195e58a69935b5a23dbc4ff2d2830dc"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-13-soul-defaults.jpg",
+      "bytes": 58745,
+      "sha256": "d03c826902a68b2e89ce898447db7636fd196d187cd9eae190a79aa2fe9127b7"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-14-long-name-top.jpg",
+      "bytes": 70145,
+      "sha256": "ea304b8818cf6ef2de6302f4c707cb1d583b8ae6eaf6fb364a92ff4a8e09b2c0"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-15-320-long-name-top.jpg",
+      "bytes": 52054,
+      "sha256": "39273992f757f2364f30ad5cbd06292ef11e3435fc761c8499637c34a998eb8e"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-16-320-tabs.jpg",
+      "bytes": 52519,
+      "sha256": "abf8b879aae423b11329924cbbaa0bc6212155fe9b21cb19f15fb1a30c300f3c"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-17-missing-default-preflight.jpg",
+      "bytes": 46355,
+      "sha256": "a0ec9326ee54a22876e03fb5a7f0976462b9440daa2af3a426343b017b8b6597"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-18-v1-composable.jpg",
+      "bytes": 54996,
+      "sha256": "32077f675894187d9626a0554ef0ab93d3d8cfce7c9983f30885a89bc89bb40b"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-19-commerce.jpg",
+      "bytes": 60423,
+      "sha256": "3d4d3955faef89ee49482c6047576862ca4cd0acccb5b3d6998f4ccd94508d41"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-20-ready-preflight.jpg",
+      "bytes": 47767,
+      "sha256": "8c9735df03bae8fdb42e3328f5afb4aa47ea68c9dccc94a268c0606ea2b06297"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-21-cancel-after-storage.jpg",
+      "bytes": 54883,
+      "sha256": "857a62e2f4b3379ea70d8ee0d04fbb405ffa0178f0fd9fecbd2c28349101dd43"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-22-v2-policy.jpg",
+      "bytes": 57808,
+      "sha256": "b38e64d4a6c38a2049e7c0b3757d1f9baffa4dfc4c2ae024cb4585cf0d725f0a"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-23-history.jpg",
+      "bytes": 46702,
+      "sha256": "98aeac2b9ac0e2ed483ac9e489cbec9d4737f1d450e8bb6bb0e1ddc30f5669b3"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-24-manage.jpg",
+      "bytes": 34031,
+      "sha256": "ca90a04507534978cd9ef646e14228c881e100938f8e0ba390892228ec552d69"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-26-old-soul-bound-v1.jpg",
+      "bytes": 57263,
+      "sha256": "14456163c7d06e5959b0253a36668c003c4c6f2b29bb26c988698b687bdfb7ee"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-27-old-soul-source-player-v1.jpg",
+      "bytes": 76323,
+      "sha256": "eac7ebce5daae453af47713a261650e079803812b35c3b11bd421083009b0aba"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-28-second-slot-review.jpg",
+      "bytes": 62210,
+      "sha256": "f8cb4ad6da2b26bcc3aa3a8a615fcd57ea502b5907e0e44dd7a4a481b6204e0c"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-29-second-slot-receipt.jpg",
+      "bytes": 43613,
+      "sha256": "aab093f3243e1602aed98a641ebbd759c3527461a93aeb611479d413e1927ff6"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-30-second-slot-after-reload.jpg",
+      "bytes": 62157,
+      "sha256": "afa888498eb28fbd50c24ab6f3df4cedd33a6224f55cc051e1af9ba0cef32817"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-31-maker-creator-v1-session.jpg",
+      "bytes": 75541,
+      "sha256": "73656c9611949ba428612447c01bf07969b41c3d5b61770f396424ae7f5e54b8"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-32-v2-receipt.jpg",
+      "bytes": 52568,
+      "sha256": "da4a1834385dce245e07a2e5d8c045e15cf29cce12efb90d99f95c03eeccee34"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3-screens/m-33-v2-from-receipt.jpg",
+      "bytes": 78533,
+      "sha256": "67a13a3419453a11f24b7ba4f8c40cd52145e95e0ba355a97c0979ae8dd327e8"
+    },
+    {
+      "path": "evidence/docs/role-runs/03-maker/round-3.md",
+      "bytes": 31001,
+      "sha256": "4b1e37d2ac510f13096c38e61d8fa93809365d8c06e56021756055d06e7e3a65"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-1.md",
+      "bytes": 7875,
+      "sha256": "c77447e7fbfdc8b3c345f83dc6f1b273de117d513bc71fc54360328c8c362df6"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-2.md",
+      "bytes": 5697,
+      "sha256": "52191c990562e1f55db426074e8fe45a2df239d85f87304c3efaa6d954a8ae17"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/01-template-release-choice.jpg",
+      "bytes": 127999,
+      "sha256": "589c4b479d473fd96fff8ef436ef5c5ed2b9231bd7991f5d63a45576ef2a67f8"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/02-v1-license.jpg",
+      "bytes": 78724,
+      "sha256": "c6b15d9c12097e04754e63a2eb4290b1ca24c72bc0288c10117c447707231afe"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/03-gear-pack-locked.jpg",
+      "bytes": 180360,
+      "sha256": "4f7a00bdd9112340b86be665044117fd8b16b2bf3c95ad152049d551d0f6f7df"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/03b-pack-payment-and-return.jpg",
+      "bytes": 167148,
+      "sha256": "dfd5891ac92d06c9b9c276db8ad4ca09da229ccf6493af3e9d6c2602e289917e"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/04-gear-pack-owned.jpg",
+      "bytes": 177058,
+      "sha256": "8b60522ff73c73e84ece5134963e54560f09c63165298f7ad6aa678f51034c8c"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/04b-identity-and-content.jpg",
+      "bytes": 172154,
+      "sha256": "14126ffe8818fbc500779ec4cb9e302152ac427367b8fd9c7072dbf662bcfb11"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/04m-picker-mobile.jpg",
+      "bytes": 59385,
+      "sha256": "4b5f78de76c7801b6f996118c19b1186875e21d14dd905741fe681bab16593b6"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/05-export-separate-actions.jpg",
+      "bytes": 165430,
+      "sha256": "b655fdb4f90fa3efe1c279fa296b2a3535b1fd4d005c388bcaa3a3873048aa84"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/05m-export-mobile.jpg",
+      "bytes": 69417,
+      "sha256": "4118330ce62601dce48f98795ee59f78800bc480754fe1cabe4c1e064ab705f0"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/05n-disconnected-mobile.jpg",
+      "bytes": 39398,
+      "sha256": "1e8c3f72f589ae9d6aa2cd76fd3e1b47fb4af428a75789707df725279f21eb0e"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/05r-rule-conflict.jpg",
+      "bytes": 103884,
+      "sha256": "618a3eae43e005e4f5d7f2eeb7f141b586f4ef68d86dbabfa508e4acc8a59cb3"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/05s-export-320.jpg",
+      "bytes": 47744,
+      "sha256": "8e936a1af775eeacda8a311f34aa6bbd35d6ef6e6f51ef97a94c3627a1d4f0ad"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/06-two-step-review.jpg",
+      "bytes": 169734,
+      "sha256": "2144999b6e55d72f8111029ceade0b8be6e1b149b471b2857037d9d99ed7f5fe"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/06b-complete-receipt.jpg",
+      "bytes": 160332,
+      "sha256": "c59b92c6f99c81236f8bd39982b1cf93a7dfa7ddb1949a32841356ed8b569bd7"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/07-same-oc-in-wardrobe.jpg",
+      "bytes": 172661,
+      "sha256": "3c978e841ddce88e864e89107e8021834376c19e0b1e01a2d442eef9ce91b0ab"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/08-personal-join-original-context.jpg",
+      "bytes": 78991,
+      "sha256": "b3c27b171d9d2e3bd5923782e030d791e69c02a7a020140212cee28fb5a6fbb0"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-prototypes/08b-personal-join-result.jpg",
+      "bytes": 64834,
+      "sha256": "f37a4f227436cb67854b48d0b6f752f0551d937efe309b3f9bbd1e314b03a120"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-00-template-empty.jpg",
+      "bytes": 143313,
+      "sha256": "0d05ca031b1ac548b6942427d7a481cab7f7e64dbfb9347f64a4052fb3f8fc8b"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-00b-unavailable-version.jpg",
+      "bytes": 86191,
+      "sha256": "77c0723e6fbdb75ea309a13a388e095838c0bfd8ae1ae445ad2b3c6c2c297375"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-01-license.jpg",
+      "bytes": 77820,
+      "sha256": "c2104eb37193f66b7eaebcd6db33c94a480e41b2ab8d1256ce49640fee550621"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-01b-picker-initial.jpg",
+      "bytes": 190119,
+      "sha256": "bb1fa394b9c9953058c0833175ad4aec6422e81791b9a0d1f912afbe120f4483"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-01f-identity.jpg",
+      "bytes": 178285,
+      "sha256": "0a8e33ce58d8a634c3a328c88778e27894e89a7b8bdda3dff0762b9ee8cc3f7d"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-01g-persona.jpg",
+      "bytes": 188885,
+      "sha256": "f36ef71c92be5deda3706b5b0f7ad383fc5567c655b595d6d50408fe5c9a037f"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-01h-blank-name-disabled.jpg",
+      "bytes": 144578,
+      "sha256": "1f9fcaa321a86214b8fe97a9750b7eb21f06e8f402c4a103458d1f8fb5bf9f53"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-01i-long-name.jpg",
+      "bytes": 149453,
+      "sha256": "2036a09f7c9467df2b04c8e2aa63bc19fe39dce0ef361d9e3c19b90ad21b6274"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-02-connected-export.jpg",
+      "bytes": 146030,
+      "sha256": "8b89fbc83022c19a01ece40bd50bf2ff4523b3f918a3603f3270c68949f04eb9"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-05-wallet-required.jpg",
+      "bytes": 84703,
+      "sha256": "6ec430f5aee9177fb9a136e8f30e45b17443ddfc67caaff95b149ca6e23bd711"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-06b-reconnected-storage.jpg",
+      "bytes": 117029,
+      "sha256": "2f36de32372404c20d0d2f8f14ab6bad4f42696a2a928b83f498e5f26b6aa952"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-06c-declined.jpg",
+      "bytes": 121342,
+      "sha256": "064cfc2766edd426005995c23df01c886716098f62189feeac1acf9e0e47c1d5"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-07-reconnected-issuance.jpg",
+      "bytes": 114415,
+      "sha256": "cfda7a21950b3cf2b81325f0c03be7c8560aacd6e5b5846c71d24c7478b5163b"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-07a-wrong-wallet.jpg",
+      "bytes": 91789,
+      "sha256": "8eda98fe06544fd07bea28c8e9bc994e46ffbf0f919ae4b13e38d3eea162fa57"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-07b-reconnected-receipt.jpg",
+      "bytes": 114051,
+      "sha256": "be8eb887ea813add5ff431756232ad050fd91a0d34fc728dfafc01a182aa6109"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-07c-unknown.jpg",
+      "bytes": 120988,
+      "sha256": "d9b58c849db3fd31e7d99265da9239dc26e21d514f8657d89d0389fc782e516e"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-08b-wardrobe-source.jpg",
+      "bytes": 150090,
+      "sha256": "5d9883c53369b1053ed18567c2637fd5b3116723ed1c683ac4d6e446661105e3"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-09-join-wallet-gate.jpg",
+      "bytes": 60061,
+      "sha256": "53e595a4b86db1d90b384cb8751f53d870946d8627c83a6d9e961bcd4e2fb52a"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-10-join-nft-preview.jpg",
+      "bytes": 93216,
+      "sha256": "ffd44b4af0fa0347514adc12d01e448a126b554795e6fe0cb4b89df789dca998"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-11-join-soul-detail.jpg",
+      "bytes": 133662,
+      "sha256": "f7f6538bee5074a2c6ea3671ad0b41c023d324f85eab8c1ac8763baa54c876b5"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-12-join-duplicate-block.jpg",
+      "bytes": 62537,
+      "sha256": "e169fb800613689f01356dddb4276798471aeb920deaf1b3d0b10ee97a99b031"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-13-wardrobe-try-on.jpg",
+      "bytes": 175017,
+      "sha256": "60f993582ec5eb17cbed89dbf0553564335ab4b366f1bab2194c86d7af4edc9c"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/d-14-wardrobe-in-use.jpg",
+      "bytes": 163008,
+      "sha256": "0e0ebcdba6c3bc442ce3bafbef1f2f2dcf98c06fa2b08b065b8bc5ca8799a4b3"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-01-license.jpg",
+      "bytes": 38736,
+      "sha256": "6183e757f89b59d7bfbc405de2c3d0e16fd48e63c80482f69539a64061bacd2d"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-01b-picker-initial.jpg",
+      "bytes": 81988,
+      "sha256": "1bcdb2ae913427a2e5e45c7eaecbc32dc44a8a3ed91c48132e0b41f92580d4a0"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-01c-picker-after-selection.jpg",
+      "bytes": 53214,
+      "sha256": "d12c5ee70dea97c6903caaba62adec69d88fbd25ddd4451184053c2e055bc3e9"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-01d-pack-locked-detail.jpg",
+      "bytes": 75677,
+      "sha256": "3ac8358169772d0dc5042a8eabdd693de46def40097eed805f47dde7b2950b7c"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-01e-pack-gear.jpg",
+      "bytes": 66597,
+      "sha256": "4a471774dc9da77181c4569bb098ad236408d867e4e6b58950edfe390d4e61b1"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-01g-persona.jpg",
+      "bytes": 68848,
+      "sha256": "e5f3bf34d71c7ec0bb591820ad3e78a4d4d752b43d5abd69463dfd44d1c3b0e1"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-02-connected-export.jpg",
+      "bytes": 64897,
+      "sha256": "ef582e0f8bdd70d210b9aac2c5e26db3c6f66d85e79a06c87a850976f8fbfecb"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-02b-export-actions.jpg",
+      "bytes": 54778,
+      "sha256": "ef59dd4aabf4df0d78ec99d15a6387861c3dd1aeb46d89c2a31e3cd133cf9b71"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-05-wallet-required.jpg",
+      "bytes": 46078,
+      "sha256": "a07005220bd93732c1a644d7bc1829fff39dcb25b9664a7b9e07c4bcf87089dc"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-06b-reconnected-storage.jpg",
+      "bytes": 55746,
+      "sha256": "0897ab9e24d2baa5e4c00ad47e733ead2714e20ecb31d077b1d7580037e2e5f4"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-07-reconnected-issuance.jpg",
+      "bytes": 56814,
+      "sha256": "c3ea815bb2144a1eceb192aeedd9dabfdbb0901946e25a3346723ce3300ba420"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-07b-reconnected-receipt.jpg",
+      "bytes": 59125,
+      "sha256": "d099b137d5f0cf7f83093cdb9cfd5409d495d5d2686c1e265f26fd3a458ede6d"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-09a-mobile-entry.jpg",
+      "bytes": 38546,
+      "sha256": "fead213820e38c0d82231b0e1ce505eedc7304a056fe0c5409fe62785ee3f4e9"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-10-join-nft-preview.jpg",
+      "bytes": 57345,
+      "sha256": "bdae63c006df63f8a8e7bfb6dbd4002b78e0f8c6f92a469a716f98a59afc12ba"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-11-join-soul-detail.jpg",
+      "bytes": 51734,
+      "sha256": "a0a1dc1a31f7dd169f9ac256a6c60a241fdfbfbf9e5fb72a8274065911df5212"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/m-14c-wardrobe-use-board.jpg",
+      "bytes": 68617,
+      "sha256": "ceddeb45c3b7ec5f96f6045e550a701113f91e7a9f7d47890524c04da4997085"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/s-01b-picker-initial.jpg",
+      "bytes": 48954,
+      "sha256": "5ba7dfc0777f9689d34fe4c0bb3e3c215df78b49e5161e83771d6fc6f665cfe5"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/s-01i-long-name.jpg",
+      "bytes": 48264,
+      "sha256": "9cd45b309c73923756fe0ad882bb71a97f776fa49cdfc575c69c8cd21a597879"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/s-02-connected-export.jpg",
+      "bytes": 46723,
+      "sha256": "bd47046537ee117728fc2cdf14697b080bcd17893a7faeba133958bf09cd4218"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/s-02b-export-actions.jpg",
+      "bytes": 30615,
+      "sha256": "cb3ef5a2ac773a62e60fd85142fa0794c82849f065143b46eda0528e95bd3c7d"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A01-v2-library.jpg",
+      "bytes": 142077,
+      "sha256": "67c5cf27a39b096e96b685f7fdfe3438a42f48c82758840df8999fdf04c8820f"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A02-library-opens-v1.jpg",
+      "bytes": 187515,
+      "sha256": "0599bb8a99bcf34efe764eedc0807502bf172e98c7432994df66e3d3a03b2218"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A03-v2-license.jpg",
+      "bytes": 77827,
+      "sha256": "2935ab0670899e5b365b736a452b74c9c1c3138a0895f84b6ac7af1569c1068f"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A04-v2-no-packs.jpg",
+      "bytes": 170530,
+      "sha256": "05f2b689569c0607de645d6da4757cd60546b86e1fe203b10f94c1b729b039e7"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A05-smart-color-hair.jpg",
+      "bytes": 168671,
+      "sha256": "6ef0bf1c5a9a91ebb6462e81a9781d725096122fafdc45c352f32830e4f7c8c4"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A06-hair-swatch-no-effect.jpg",
+      "bytes": 158271,
+      "sha256": "513961dac2c8263f2f8710d6f4fde8179e69bff98ad53d6497d0779e02acb2d2"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A07-rule-prevents-selection.jpg",
+      "bytes": 183428,
+      "sha256": "654791a0e0eb732ee218afab966f4e5f2e260fc716ba1fe85fe64b9a98ec2826"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A08-rule-bypassed-on-reset.jpg",
+      "bytes": 143140,
+      "sha256": "1d7a7f0c8cac90d734c97513ce9d76a091b96fd7abd3419bf7cab70c49977a6a"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A09-pending-edited-preview.jpg",
+      "bytes": 144283,
+      "sha256": "e22650ffb405b9587b7890b2b65af6b003eb07c1f29bc8d34ff3470b99e74446"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A10-pending-original-target.jpg",
+      "bytes": 112492,
+      "sha256": "ad331a60a121cc9e6cbb04c2c17719a7d5f51d7c33629a8f07a900686d425b6c"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-A11-rule-bypass-receipt.jpg",
+      "bytes": 114707,
+      "sha256": "5d57b84e1d07eb8c943dbad4033c6c5593de5c8bf45b98bf772d51459c8cfd2d"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-C02-shared-original-request.jpg",
+      "bytes": 112918,
+      "sha256": "63b0dd91e2b6b0d812f38772c7cc7ec2897046bf3f5d160cb7febfe6677d31eb"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-C03-single-soul-after-two-tabs.jpg",
+      "bytes": 107631,
+      "sha256": "223d1c46e878dc6bc6ab33ec5b7a3fdbfa71092b1f0bc8f161cbf71e310b8660"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-P01-join-hidden-selection.jpg",
+      "bytes": 42020,
+      "sha256": "36f62c30c6a4bc0458a1309e220e4c976b119502b0380a6a2f542546d611c186"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-P02-join-next-no-nft-context.jpg",
+      "bytes": 44660,
+      "sha256": "183041a18c419236af3136cc784ce5fe5b26c099122125842bb8670954b030f9"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-P03-join-failed-issuance.jpg",
+      "bytes": 55554,
+      "sha256": "2fe05fdf2ac4d1d4fdf4b8b7b3e3d387bda9b99b854647bad28dea6bdc88e953"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3-screens/x-P04-join-recovered.jpg",
+      "bytes": 47623,
+      "sha256": "5ebd13c25052a174614a495ba769bca5df4e528d81a8c3a3092322d41fe4e798"
+    },
+    {
+      "path": "evidence/docs/role-runs/04-player/round-3.md",
+      "bytes": 28247,
+      "sha256": "949be9cce88efda3ac03016cd0b9f0003678e0b08714def8434ecd75c9207012"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P01-maker-entry.jpg",
+      "bytes": 134785,
+      "sha256": "d26cc1083c8ef339e2d022fa945fa9c887f11c949fb5a67a733d2a3fcd290bdc"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P01B-published-external-entry.jpg",
+      "bytes": 156941,
+      "sha256": "751e215d9644fe9b0573ade26901d518dde322be12b2fa0ff880f70225a87976"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P02A-base-style.jpg",
+      "bytes": 159393,
+      "sha256": "51b8c92f0b893dd8ecf4529dfbfabaa2f375bf234492881538cb3cd968dfec61"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P02B-external-artwork.jpg",
+      "bytes": 175665,
+      "sha256": "9c9db5c877c9c7e72be9d5cdd96eb5378c7c65c8489669a3c46029f44311e8e9"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P03-review-publication.jpg",
+      "bytes": 145749,
+      "sha256": "06b2baa28a730e16cbbf0d576e870a5c4240e97cc3b9479a3ccfea155b99c879"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P04A-author-pending.jpg",
+      "bytes": 138561,
+      "sha256": "ea357fb74e2c4c7db8e6a92bff2b54dc620e0baf28c98fc71792009e1cfb54a8"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P04B-maker-review.jpg",
+      "bytes": 142856,
+      "sha256": "1fd2f90ca1bf733ba46de23ca5ee102a6cf5b582316f9d76214ee5d343b89e74"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P04C-ready-to-issue.jpg",
+      "bytes": 141386,
+      "sha256": "cb78ae9f7186a0a11f084cbd5ddbc7cf0bad72b680af7736115d2ba3a24f2f65"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P05-order-review.jpg",
+      "bytes": 68115,
+      "sha256": "d3667994fe877797fcf26ca7cf60096fa54dfcd656f8950f542905d8ecec68e5"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P05B-competing-recipient.jpg",
+      "bytes": 121820,
+      "sha256": "16132fa595a6fd3b0515e099ed5897f25f29632aff20722ec440fa253bc7713a"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P06-delivery-receipt.jpg",
+      "bytes": 116439,
+      "sha256": "55126e41ec05a67896cc076f53ee7ee75e9cdccfed3867842d28ac3a7e330893"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P07-recipient-inventory.jpg",
+      "bytes": 89735,
+      "sha256": "6cc7fc5e85a38d728282b3382b9ab42eeecc3dadf6de081daa522b8a39a9b743"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P07B-long-name-320.jpg",
+      "bytes": 60259,
+      "sha256": "6c784a560bc78f381f9bc046c94bea35e4856c304047041fe58df962b4effda1"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P07C-gear-select-and-confirm.jpg",
+      "bytes": 137524,
+      "sha256": "73c0341c7bf43fdfea6fc2055a3b763c478d3c5bc1c3d081e0cebb426f0b61f6"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-prototypes/P08-equipped-result.jpg",
+      "bytes": 142541,
+      "sha256": "3892403375cdb0db6e7fda8ee50d387866293ba3bafbd2b1c3108fd051f606c0"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/01-desktop-maker-policy.jpg",
+      "bytes": 312471,
+      "sha256": "2e4c3c14f313f0b5ae14826c7980b77b47d46102d4b4ccd94b57cd663712748c"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/02-desktop-studio-empty.jpg",
+      "bytes": 152330,
+      "sha256": "6f98a7b90c5b9664ac4ded283f538bdc8fc897da033c8ad0fdf774ed23e56a95"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/03-mobile-studio-empty.jpg",
+      "bytes": 106285,
+      "sha256": "1894baf9dd038d11897d79fe2f7f37672724248536190b2ba7207da150e81333"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/04-desktop-base-definition-review.jpg",
+      "bytes": 62949,
+      "sha256": "dbabcd8673f1dd204348f5fec5b0770c28b2c5c2d2a68331e33ffeae763891f2"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/05-desktop-base-definition-receipt.jpg",
+      "bytes": 103152,
+      "sha256": "988caf9fc4541eb5f3c828c0ad514828d2e6ee64defd7affae409449a23d983e"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/06-desktop-base-wallet-review.jpg",
+      "bytes": 112557,
+      "sha256": "faabca5631f9fd3de0f7c1e3e27dfa2b1a51e9a5d572407340757ec897a6f54d"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/07-desktop-base-wallet-item.jpg",
+      "bytes": 81441,
+      "sha256": "a1a5f4b3320d4529af137e0df6be74c5fd529ab0efd9ef57fcef1d3d93be8d1e"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/08-desktop-base-unknown.jpg",
+      "bytes": 123619,
+      "sha256": "157850fd72ea86b544868f0526d5d9f40d2ac011d4b4c18dc2840d31805ad123"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/09-desktop-invalid-canvas.jpg",
+      "bytes": 170189,
+      "sha256": "bdee1f079c3fa434ed65ef06bb46c21a09a756eb252779917c7dd5de4ba56af9"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/10-mobile-invalid-canvas.jpg",
+      "bytes": 47317,
+      "sha256": "4787010af4b943d59ae4fe4c42df0c236aeb57f2d1ec588c97efe291c7d00e16"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/11-mobile-part-switch-loses-upload.jpg",
+      "bytes": 47355,
+      "sha256": "62531782ef2f39a75983e98d5cebe9029280c826032792822606c65493296bcc"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/12-mobile-external-draft.jpg",
+      "bytes": 121665,
+      "sha256": "b431dd1c9fd3dcbad6779885ade1819e806588efc8de6297e5368bac3c5c77ca"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/13-desktop-publish-recovery.jpg",
+      "bytes": 116526,
+      "sha256": "baaf45173f28ef8c0687151f7c636fd6d69c321a363f26639900ec2ab22ca117"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/14-mobile-external-definition-review.jpg",
+      "bytes": 37703,
+      "sha256": "5ffa3edd0ceab56551bbc558ad1535f623b0e499229ece65f3932a708122d951"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/15-desktop-external-pending.jpg",
+      "bytes": 157565,
+      "sha256": "4b55ebb57cb4715d55a1e486688432e488cdc40f613a46358df056bbaa4ed18b"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/16-mobile-external-pending.jpg",
+      "bytes": 81551,
+      "sha256": "51873c8ee88326f5965352a18fdcf3238d48e8842a34c1694f9b99d5b7e4eb00"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/17-mobile-external-wallet-review.jpg",
+      "bytes": 72272,
+      "sha256": "dc770aad242c19a23118d5cff9408d6768adfe5672627f610d1538d6895701cd"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/18-mobile-external-issue-receipt.jpg",
+      "bytes": 57048,
+      "sha256": "6f6e5bd0cc602f6413e4cc0b77235069c8db14dba7b847540a01f8289999a111"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/19-mobile-external-item.jpg",
+      "bytes": 59692,
+      "sha256": "e660b4efe450f7b7f1b66ffc643bb96c22de965ef3af675dbd9817ed6eb0aca8"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/20-mobile-menu-open.jpg",
+      "bytes": 23029,
+      "sha256": "56c934234b1c809d1eeccb8f18c5bf2f6c3f2d7075e94758602671a98b78ce99"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/21-320-external-item.jpg",
+      "bytes": 35228,
+      "sha256": "c7b058eb9ef02ac73302e913b2f520be4a6548d99a740ff60fde7e9e11d6c080"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/22-320-wallet-components.jpg",
+      "bytes": 53709,
+      "sha256": "8a744ced8fbef9ec89f19cc924af05b306b86b7f1f7e161756968fb17d3bda2e"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/23-320-product.jpg",
+      "bytes": 89633,
+      "sha256": "c8b0a0a51404740ffbbed0991f69b5373911e50c74cbcd311e8d9dcfabe42389"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/24-desktop-stale-request-failed.jpg",
+      "bytes": 145192,
+      "sha256": "48321cbbfdfab4da8372a8bb770ee74071237a9095d3a44dbf8c88180641a533"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/25-desktop-tab-b-selected.jpg",
+      "bytes": 51860,
+      "sha256": "556a7a8c2438e751b3d2e10e538986db12496903d25a0a56c50232d268f6573e"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/26-desktop-tab-b-reused-request.jpg",
+      "bytes": 112369,
+      "sha256": "5ec3af51d1a7e312da802eae24f7bfdbbd90b6e20ddb005d5e2356b44b5c89b4"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/27-desktop-v2-target-fixed-gear.jpg",
+      "bytes": 152051,
+      "sha256": "f1b0cb4e3d09419a5784267c28310dc776ea687fd7993093f4dacbc447192582"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/28-mobile-base-wallet-review.jpg",
+      "bytes": 64301,
+      "sha256": "fcbbd7c7ab33c55f16aa40998ba8635e2fdddf2a626158a36944394351727160"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/29-desktop-base-equipped.jpg",
+      "bytes": 150380,
+      "sha256": "30604c5fcc89bb1a799574fe12812bb6541a96ab252b313cee115671ed828d56"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/30-desktop-external-wallet-review.jpg",
+      "bytes": 125906,
+      "sha256": "10b405a7c3bc20751c313bcf28aa79971508d424b5d987cf6dd377f12fa44424"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/31-desktop-external-equipped.jpg",
+      "bytes": 159060,
+      "sha256": "741c179542605a91577f759dfc83ccfbc609805ca083477fdd6f0be69054eb3d"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/32-mobile-external-equipped.jpg",
+      "bytes": 61348,
+      "sha256": "e4c868d8cc38dfb1e2886f06ccd984496d06a850be832bd8fa6d592e2e1d0375"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/33-desktop-external-style-selection.jpg",
+      "bytes": 57690,
+      "sha256": "0abea12b4b04b251509863ad9cc5cfb94ecbd9d21a7ff798517c9d6111e48d9f"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3-screens/34-desktop-existing-published-maker.jpg",
+      "bytes": 76435,
+      "sha256": "ca3a5f643b48eb3711ea92af33a7fbc11e268876463f766c972c13f3bfc801b8"
+    },
+    {
+      "path": "evidence/docs/role-runs/05-item-author/round-3.md",
+      "bytes": 28545,
+      "sha256": "f01d5cc4ae1efb03030a69f7d6759da5e55e0c265b1d925ec562826d6ab03a24"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-1.md",
+      "bytes": 12087,
+      "sha256": "bf411797e826b184750d2caa61ac62de7d646717d05cc93a24e70bcf2e36888e"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-2.md",
+      "bytes": 9135,
+      "sha256": "73c39d3554865188e11f540cfcf56be35f43b71073158b61a7374da75206c387"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/01-review-queue-desktop.png",
+      "bytes": 100914,
+      "sha256": "e368bb548c62cf7384905324c4d5bbf0e8d4b2e77ddfec0a91210d7a600bc9c7"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/02-pack-material-desktop.png",
+      "bytes": 106429,
+      "sha256": "d671894b99dc32357c2407e9c6dc2e95785999156c4ca1660492d81eabc2219b"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/03-product-approval-mobile.png",
+      "bytes": 67218,
+      "sha256": "759fc13dceebe772fd639445703076bf55baeb925de850f059d08051bfd66387"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/03b-product-open-handoff-mobile.png",
+      "bytes": 78309,
+      "sha256": "b67377a6faa62f7a460a895cc598bee7f092b93ca75833629182a9f8d74e3154"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/04-pause-issuance-desktop.png",
+      "bytes": 102941,
+      "sha256": "0f45f30edc535249b9a8d46b384f3b61b439a95bee0c8b0277979610aeb892d9"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/05-revoke-admission-mobile.png",
+      "bytes": 69135,
+      "sha256": "d470e230c111d973d45ac2e2762632d0c6cffc3661a6a4d6935672de39bac624"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/06-revoked-equipped-retained-desktop.png",
+      "bytes": 472683,
+      "sha256": "793acbd9c777e3e78bbb58797caea05328c65a3c73f9d0638dfba53e1142f729"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/07-unequipped-reinstall-blocked-desktop.png",
+      "bytes": 472912,
+      "sha256": "e97e420ccaf1dc214a792c679a1ffd0544b96b678ad0fc7cbd208cb26ba123cc"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/08-stale-review-recovery-mobile.png",
+      "bytes": 64669,
+      "sha256": "e0af60b01aa970310a5b2bad01df0c1c2a065d660e96d66355a68570b220bd00"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/09-pack-approval-mobile.png",
+      "bytes": 64594,
+      "sha256": "c300982f339752dbaed55e92911a3ddee5d0c649d2177b0e2b34b9bc4d92b56a"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/10-pack-confirmed-desktop.png",
+      "bytes": 93540,
+      "sha256": "49014e76fd59fe4c10a8b4c96cad379d47025c687a2f26274f4f9bac266d4921"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/11-loadout-blocked-mobile.png",
+      "bytes": 63628,
+      "sha256": "9c31df31b59fa73d26564889946d71fc25f391ff1835b6219e93cfb56251a7b7"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/12-review-queue-mobile.png",
+      "bytes": 63273,
+      "sha256": "775bc27c945e44fe4e72ff4750465b435f1808422593bae22afce3865dcfc45d"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-prototypes/13-product-material-desktop.png",
+      "bytes": 110290,
+      "sha256": "3f615482b3dc7a662e6ede8aa0c66a335439d68678c1172e4d2f9a9941a75398"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-02-product-publisher-pending.png",
+      "bytes": 209789,
+      "sha256": "117ac50457a514f3e0525f65dd8e31981a5a1a6c6e4cd6fd40a7471ee3fdb1ee"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-03-product-review.png",
+      "bytes": 211138,
+      "sha256": "0583d86845a9b6fc239a96d85d639b7eca5c8f0c5f92c3562f8b9fee96b93001"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-06-pack-review-png.png",
+      "bytes": 204582,
+      "sha256": "9e3ab9dd700aed551e400f46df312358af56540cbec926652bc806e92c2daee0"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-07-pack-signing-target.png",
+      "bytes": 119487,
+      "sha256": "6d25f7432488c2b645532b23df732f95b0f55839ad1e587473744b3a683c49ec"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-09-v1-queue-only-v1.png",
+      "bytes": 145796,
+      "sha256": "a071be2d5445772e1123ec7abea599495e57c18f0636b649e66eb9668e87e8c7"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-11-v2-wardrobe-isolation.png",
+      "bytes": 729113,
+      "sha256": "0a78031e21793d5d375213efe91303c81888e3a60c7824ddda4ba7be336a70ce"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-14-product-revoke-review.png",
+      "bytes": 219870,
+      "sha256": "e298ce7ef3b800cd9612c01f3bb272a83be72cfd1a9d589b56ff242f8480a135"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-15-revoked-wardrobe-retained.png",
+      "bytes": 489530,
+      "sha256": "633d2201c9817353f5128ff29f116eef55a634430c862c54a3db09db31ad8588"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-17-revoked-loadout-blocked.png",
+      "bytes": 458862,
+      "sha256": "d3d9a73202364d75f17e3e8d68a90d67a41c58e9bb1f978a0e3ecc7f5d875aa0"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-18-pack-paused-access-held.png",
+      "bytes": 244435,
+      "sha256": "e01b2207877b530ba0478b3564ac13307ded616f0e10a44605d43d22067bae55"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-pack-admitted-reviewer-actions.png",
+      "bytes": 149238,
+      "sha256": "27feddd20212ae6f6cdc1ddb6a0cac31c0b6875ac286e5c91b8536f2568abf71"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-product-signing-target.png",
+      "bytes": 113202,
+      "sha256": "94b49724be463316cfa28f5624fdffa65bd1f4df19147c62c58ba79972725562"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-stale-admission-failed.png",
+      "bytes": 123286,
+      "sha256": "641fbadc5d3a2ed048b4334339a18e67c688c313a6f02b50772f3caaf6ab1fc6"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/d-supplement-composable.png",
+      "bytes": 724050,
+      "sha256": "3009c6d7cf6e2ca1c7f6057ab147236cbfceed4db39e9e5778a08b8903490982"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m320-07-pack-signing-scrolled.png",
+      "bytes": 53760,
+      "sha256": "99590cc41ab6a59acfbf361a48cd84a28d00f4c637ca357c13cba7730e1708ff"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m320-07-pack-signing-target.png",
+      "bytes": 66503,
+      "sha256": "d031063ba052c2ff253da9cc16812579d637d8a08e9a9be917594a9cb6f9a3f2"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m320-14-product-revoke-review.png",
+      "bytes": 70503,
+      "sha256": "aeb093f2b82f94b99eebfb5d9cc675921015befd419b711060ef2c0781175a75"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m320-supplement-loadout-first.png",
+      "bytes": 150448,
+      "sha256": "18c8f320834a3e24116769c3888e25126c0be74fb9a5059ccb2ce8cfb9b63021"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m320-supplement-loadout-scroll.png",
+      "bytes": 51243,
+      "sha256": "98d58e6a31ff09a61869f87ac4b5960277a4149d308073651793e04e909d7073"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-01-v1-entry.png",
+      "bytes": 69485,
+      "sha256": "b0b0ade977becadddc65c0d7f4091cdbd6e99b2bd1234a020c0a16cd4ee32aa9"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-02-product-publisher-pending.png",
+      "bytes": 79857,
+      "sha256": "aaf60dc5d030d6f0410573a87dbb745039c804a10749ad14e1dc6d42e0e3bd23"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-03-product-review.png",
+      "bytes": 92056,
+      "sha256": "5ed011dac1e88960a56ee5c7c42a2861e1a732b747bbeee876744f568778eb90"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-04-product-request-wallet-lock.png",
+      "bytes": 38645,
+      "sha256": "caf7c9103fd63a671f711a10f0be774ec084558a8ce11f761408033dc9fb7371"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-06-pack-review-png.png",
+      "bytes": 71977,
+      "sha256": "30ae7a5d633f2d98305183928fa56ded773909e58a6fc013407b63ef5d207888"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-07-pack-signing-target.png",
+      "bytes": 78504,
+      "sha256": "e86145a2cd9225be91f3fcc96f13221ad725848c99dad6524c60bbd1553aadc8"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-08-pack-request-wallet-lock.png",
+      "bytes": 42052,
+      "sha256": "38dbc660df6289d986b4493d0c0f50f95776bea773295a6c6a8c9b6dd0ac6913"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-09-v1-queue-only-v1.png",
+      "bytes": 61680,
+      "sha256": "eb023e1e11a4823129499a5b811e89282b797c688ac7bdc62ec6afcc81e5747e"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-11-v2-wardrobe-isolation.png",
+      "bytes": 81552,
+      "sha256": "f49e4fed7f8c143d2062fc7c3457c93e82f6106fc02a75ed2e69655e8f0b18da"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-12-product-paused.png",
+      "bytes": 81420,
+      "sha256": "d295bb2d43053f2148ea3c1620d0cf0e4ada5fe3ac40a2f8cf2cfbb7d627525a"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-14-product-revoke-review.png",
+      "bytes": 88405,
+      "sha256": "9b30fabe222545a4eca6740e10c5128488b44a793cfd5ff6825e87658bcc8026"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-16-revoked-reinstall-blocked.png",
+      "bytes": 81994,
+      "sha256": "676e5d9b5d29b615b361252122769904e3b59734906a8fc7e1ee7fa6212caded"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-17-revoked-loadout-blocked.png",
+      "bytes": 74945,
+      "sha256": "a62065b289a8d12deba8d5cc71e1785ca65a00599e1e0adac6822656cc072148"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-18-pack-paused-access-held.png",
+      "bytes": 106316,
+      "sha256": "4c846d290ff310062fd7ae10bbc7825d7a5736c4fdf2f3d90a613ae6732157a3"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-pack-confirmed-reload.png",
+      "bytes": 58971,
+      "sha256": "0dd441b3adb9bfdd286d04b6a1dcd761e11920c27430a79ee941fffcb1a22bf1"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-pack-signature-declined.png",
+      "bytes": 76530,
+      "sha256": "065e2944c64f6f310a6e57ab3a2db2bd505a1891dfd5dbd518701ad1927b4eff"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-pack-unknown-reload.png",
+      "bytes": 65246,
+      "sha256": "27ebdb1721963a65cb98c3aafbefa18e4bcce4300e532d5984de832f49fff6d4"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-product-cancelled-reload.png",
+      "bytes": 75593,
+      "sha256": "02a5f932178d771838ca44be120729362a50152a4e35bd197a0a5425a2b67d32"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-product-revoke-signing-target.png",
+      "bytes": 75481,
+      "sha256": "ec51cdd636fd467eda8f3c96f618e8bef8331d446b9abdbc7764e89c090f73ce"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-product-signing-target.png",
+      "bytes": 74989,
+      "sha256": "973d9bbf7ae66b671ac6b102743c542025c8da017baf229fa10d8067b0b42249"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-revoked-item-new-holder-v1.png",
+      "bytes": 86391,
+      "sha256": "11826ef0170866a0604e02751474ca24c8e5a95d7ae34df525875b3bdbdd7369"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-same-wallet-open.png",
+      "bytes": 72747,
+      "sha256": "7df63d27bd00854d78c796f3d77eb4ec110560a21840439812c73171ccd7282e"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-same-wallet-signing.png",
+      "bytes": 68266,
+      "sha256": "7b9da269afe6207498957db7b64c5b7a47bc69241ddd262c020683b402c70db2"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-stale-admission-failed.png",
+      "bytes": 66247,
+      "sha256": "7460f38ec09404707ef8433834cc50719d8f827335e52de45d16ac524e6eda68"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-supplement-composable.png",
+      "bytes": 77522,
+      "sha256": "e741e5866fdc82a62c62ec55e956df2172764d2308e2b096ba140601955724d2"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-supplement-keyboard-focus.png",
+      "bytes": 65780,
+      "sha256": "5ea547e8ff9521cd2d94697f5390857f818830030fc51c93006cdbc0853166e6"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3-screens/m390-supplement-pack-declined-detail.png",
+      "bytes": 80526,
+      "sha256": "72bb579d7839cb218ad4ed8d7fdbc7e916567909fb958186f02f43bf3471edd0"
+    },
+    {
+      "path": "evidence/docs/role-runs/06-reviewer/round-3.md",
+      "bytes": 26173,
+      "sha256": "fbdb31875b6bd6f691ba4fb1318c50b997c39ad4ab4ac1d03b383856170dbdbf"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/01-soul-entry.png",
+      "bytes": 331698,
+      "sha256": "1a0de5bb20e624771e04eb0b04324fc4604073434ad31bb5ec8bfc05e9a2f45b"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/01b-wallet-entry.png",
+      "bytes": 170330,
+      "sha256": "c72cefdf5156e256fdc4753d08fbfc51a279baafcf533b060e768f7e554315c5"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/02-inventory.png",
+      "bytes": 475692,
+      "sha256": "1dfe2781a5e44ccd58bbfab4cccbed6362ed7b6ed48988f9c2be7cc283f21481"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/03-style.png",
+      "bytes": 166622,
+      "sha256": "19c4e183c62d9fd448b526a8318e75f2ced324991f5acb0fa1188e43eba1d7ce"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/03-try-on.png",
+      "bytes": 362711,
+      "sha256": "68acc8f588f097d1d51c77c398af1cf1fc71338057271b1c01003d85cdf8e071"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/04-review.png",
+      "bytes": 353252,
+      "sha256": "55794bfb0ac9ab8087469ceb77d22a3d7e218a98f5d0aa920fb0c93a9dbd7e82"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/04b-wallet-approval.png",
+      "bytes": 153240,
+      "sha256": "63503d7b13a2eac58aaeb9b4c4158514496b18e7430dfe03cf269b3b656100c3"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/05-equipped.png",
+      "bytes": 489297,
+      "sha256": "917c9d0b4a2514dd2ba14c4934dacb385bb8006f5e714a9c11b1ad5560cc61ed"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/05b-receipt.png",
+      "bytes": 145061,
+      "sha256": "407bd53e86f28ff5d19698a7539e6cfc6de91e2eff2b7b433b015564a89d2f8b"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/06-replacement-review.png",
+      "bytes": 344831,
+      "sha256": "9ac2c048263441dcfc147da8608500496ea117d04dd30e13d7304b272f73d12d"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/07-replaced.png",
+      "bytes": 475124,
+      "sha256": "3cc1944a8647480aca16c5bdc3a88bc72fb5a65b48e6de870abfe01c13a64005"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/08-unload.png",
+      "bytes": 328385,
+      "sha256": "bb548b66a87e9861648199f2f02ff1a149681525a0ff2f86df00de9aaa584650"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/09-empty.png",
+      "bytes": 463852,
+      "sha256": "6963248645d4fa5f62e17e9241642c2eceb9cb5cab2ae4c0a15867e25bb74d63"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/10-no-change.png",
+      "bytes": 478454,
+      "sha256": "a8deffa27dc0e5e9dcd48012fbb8c4352ae7ac15d48d442e50364d4f6f71c881"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/11-wayfinder.png",
+      "bytes": 142822,
+      "sha256": "42021006db0facc6af4b12ae240fd5a84c6ab19c1c3e12be7fd784544053e62d"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/11c-practice-empty.png",
+      "bytes": 248047,
+      "sha256": "28b8412a8a17cdfeffd8aba0925b8ef7269360b4ae49704cc442366ca9adfff4"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/12-listed.png",
+      "bytes": 424947,
+      "sha256": "cb54dbc7aa7c21f91ab16ebb5a2aa647949088f8d017b0766d5734c7871c7978"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/12b-listed-preview.png",
+      "bytes": 308183,
+      "sha256": "d49ac3ed1c07769a11f7d817454a01d4024a3a5b760afbe4e643a4136bdea3b2"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/12c-delisted.png",
+      "bytes": 398091,
+      "sha256": "90f00fd52d9a6d4e93542851152220e85b6387ad530ba9378a83c33bdf25d3e1"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/13-revoked.png",
+      "bytes": 451614,
+      "sha256": "e9c657598645c02a08d7a8f3e7d463fc8e70b1cbfb73bd0e2162566078051968"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/14-revoked-removed.png",
+      "bytes": 459979,
+      "sha256": "699bb9320d03eb73e6e9e5ca77e5b1a58271481ba7505a2aef548d9156a96fbc"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-prototypes/15-phone-320-try-on.png",
+      "bytes": 144871,
+      "sha256": "493e4c00ef9c88b6f864e04b15f5209334a8f0209a2106eb7bc298fffaa41b3d"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/01-desktop-body-wallet.jpg",
+      "bytes": 159527,
+      "sha256": "e97628bf3a49332722909f03eaa8b52d8bc810a7e18f7de9cb8d13f0f2f95a4d"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/02-desktop-gear-wallet.jpg",
+      "bytes": 156505,
+      "sha256": "8ce658daf67f6d6a9d8f6e4cf00d8ec9669f6972119a5834e320d637d629fbeb"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/03-desktop-picker.jpg",
+      "bytes": 53154,
+      "sha256": "10c5ff69febc87310c1424a69810d68f68c171c1d04b17c38020606472909b68"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/04-review-identical-names.jpg",
+      "bytes": 134462,
+      "sha256": "7c8adfd4dd09615fbf912ff488981de991a9f3c3e66671ced95cbb8087197c6d"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/05-phone-board.jpg",
+      "bytes": 70121,
+      "sha256": "6154cf6a440bf8e378e6f659dcba3a2e9d690749976154e4e64b7c41f6a0c4eb"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/06-phone-picker.jpg",
+      "bytes": 33517,
+      "sha256": "2382d1f5fc9e43d4814f8cc824455bc3f05d46c29f0fe7110d461542ef28e087"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/07-phone-actions.jpg",
+      "bytes": 60256,
+      "sha256": "3a1fc714f167c3ae6982068261075b6da5d20b45af64d3da9aa3e0b1a9170dc5"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/08-320-board.jpg",
+      "bytes": 56948,
+      "sha256": "fd0f53c7c6148726ac1cdfb6c6ca282e5483f1c83540c8b1db3acac706e21965"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/09-320-wallet-row.jpg",
+      "bytes": 39124,
+      "sha256": "8eda072fe13ac890e699bf85db762ca149b8173fb66d9938922bcc2f88e2d9dc"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/10-desktop-batch-preview.jpg",
+      "bytes": 191688,
+      "sha256": "460bb1a7cd8b4053d26632da809af36d48d94fb1df5490683e776b8a7dd122ac"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/11-desktop-batch-review.jpg",
+      "bytes": 133067,
+      "sha256": "182b4eee34820b347e363bd5d3eb877e68401e90e5a02c803630c0b98c1a39eb"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/12-desktop-private-loadout.jpg",
+      "bytes": 107155,
+      "sha256": "5d66d1120eb20067bd1df6dd27a5b0c3ab31cfa2665da00c91c979a935188dc3"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/13-phone-private-loadout.jpg",
+      "bytes": 59620,
+      "sha256": "16db64fa49b70b736383196223bcc41fc243f72e81399b0debc946c91a157620"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/14-phone-loadout-review.jpg",
+      "bytes": 49937,
+      "sha256": "3043302460fe7302befae13f163bd4e41df4ecf87a10e411b99560589d8b4f2e"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/15-desktop-pack-locked.jpg",
+      "bytes": 118669,
+      "sha256": "db60a60b3b66461e33af2ea960f4e64a7af843b9f1256527e25cfcfcfc0ac81e"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/16-phone-pack-attached.jpg",
+      "bytes": 64060,
+      "sha256": "a5ace7bdd8e68a1a84583e269ca99e0c8c07957cae0d215cca741c47659dc004"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/17-phone-pack-slot.jpg",
+      "bytes": 71031,
+      "sha256": "183130038fd008acb8211b775951b9bdc8a48985052174ed5535de3c69221b69"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/18-320-long-inventory.jpg",
+      "bytes": 41641,
+      "sha256": "800ff296c942351dc9dfe142972aa43c04fba68aa5b585af21340e2901a1056a"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/19-320-long-picker.jpg",
+      "bytes": 38935,
+      "sha256": "a3adcc827f399c00038a82692c26c316287098539377c865d4c08fedc96a5c82"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/20-desktop-revoked-retained.jpg",
+      "bytes": 162871,
+      "sha256": "abbac849f83a879a0462638506f5e2f5e38ce2009d0704d92fc9e3ae8be42ca4"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/21-revoked-loadout-blocked.jpg",
+      "bytes": 136354,
+      "sha256": "5c07302452341bb7ee65e1c1921d9df5f382774badd4f5849a60a8cd8a09d871"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/22-desktop-stale-listing.jpg",
+      "bytes": 98139,
+      "sha256": "2e44a429394871342b53b0921f3723b1a47e8f10e7b6b71ac61f5c00989c2427"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/23-concurrent-unknown-lock.jpg",
+      "bytes": 99342,
+      "sha256": "b1878eece49278c1aba34ad20968e6e4a9600a8cd01459f36f4f36f4f504215b"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/24-desktop-double-gear.jpg",
+      "bytes": 156753,
+      "sha256": "4445f61afd50776364cfda37cc448de67fea1af686e71bfbb0b0fdd113911a7d"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/25-batch-secondary-gear.jpg",
+      "bytes": 133249,
+      "sha256": "aa7c99bf8215d15cb1a3d5000b1268e53676b401dc4339df1b4b4c65a0f5ec02"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/26-phone-wayfinder.jpg",
+      "bytes": 65072,
+      "sha256": "97ac8bddfa727505158481306a128b76618010affb6b7eb66d75133ea9fecaef"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/27-320-wayfinder.jpg",
+      "bytes": 53354,
+      "sha256": "950d939adaea23d748a31fe1d9ad3aa0b87a292aaaaf8ad4e6af579d607659f3"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/28-phone-other-wallet.jpg",
+      "bytes": 28868,
+      "sha256": "1aa5be296857b53e5b154489661e9e5f01431c12823c6b572decbe7e45e4fec2"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/29-noop-review.jpg",
+      "bytes": 133661,
+      "sha256": "28fe2974fad091dcfaf3a1f18e3747c15dbb5b042fa50fa6de11005d2cb75374"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/30-noop-receipt.jpg",
+      "bytes": 76462,
+      "sha256": "abf52784edafe58b6ea42b9ce0a67a9cf75cbb627f556b8f9e453918603c0fe1"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/31-desktop-wayfinder-practice.jpg",
+      "bytes": 144773,
+      "sha256": "3a7ed7bd720f5c7f55fd799e43cbdbd447e596aac7bf94d8eb8e026057aa34a7"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/32-desktop-wayfinder-permanent.jpg",
+      "bytes": 160359,
+      "sha256": "f7b73569c2ca7b64e7e719eb7649323f62ab93768454d79344a17d45378ca125"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/33-desktop-soul-entry.jpg",
+      "bytes": 137426,
+      "sha256": "4da438d54a390833bfb20cd8fa23b2d11f4b36eb62c02cbd520d5150df24cb83"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/34-phone-wallet-entry.jpg",
+      "bytes": 38806,
+      "sha256": "bfb50a5984eb20c6b26cecd61c1df333f9c33c8371c43a44a8fd7a56368cd9f6"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/35-phone-item-entry.jpg",
+      "bytes": 40643,
+      "sha256": "c06e40ca329c035f1cbfdf207dc0c0b1908315f0c58c124bc640e5c07b1ecb18"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/flow-02-replaced-and-reloaded.jpg",
+      "bytes": 237271,
+      "sha256": "bb55efc5e38266eb8a3049b0ae08ba6169ab1645f3eba1df9558ba3a33e5d45c"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/flow-04-duplicate-blocked-at-selection.jpg",
+      "bytes": 249327,
+      "sha256": "a8cbd900558ed47c99fdde2a8e8975cc0bc11260ccf391a80d31cbfb7a9e8fbb"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/flow-07-listed-item.jpg",
+      "bytes": 237554,
+      "sha256": "19ffda1009568dc322491266dffaaa18e0de903ffb6d39d47f5e6d60b11b3624"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/flow-09-listed-soul-blocked.jpg",
+      "bytes": 259278,
+      "sha256": "0e1f54f056720622edb9eca810bfe535458af9ae3a6e79acde213302a7a1edeb"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3-screens/flow-11-mobile-receipt.jpg",
+      "bytes": 73727,
+      "sha256": "2564328f94542bc413d894725dd4201dacc86faebc2c727fa3a9f89137d55d51"
+    },
+    {
+      "path": "evidence/docs/role-runs/07-wearer/round-3.md",
+      "bytes": 25425,
+      "sha256": "b2380c558606f4abafedc6ecaee707a415939d0f277ea31fc81cf5f3258f59a1"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p01-maker-entry.jpg",
+      "bytes": 240728,
+      "sha256": "ec1497518dd946ff0cff1d3d5b46b482496fbc8a81be3b7fbe331a4bb59d26f5"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p02-parent-project.jpg",
+      "bytes": 95102,
+      "sha256": "f27fb87baa454b25e114d7b9128985addd1ebae4efe52cc825f4d4a9d7b943e9"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p03-artwork-preview.jpg",
+      "bytes": 348492,
+      "sha256": "c4e95c92e25143a24e803fbc67cdde0571f960ad1ba16f3d65552670fcd4d358"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p03m-artwork-390.jpg",
+      "bytes": 77254,
+      "sha256": "f51747902e785b614ee6bc32a64d36fa7cfc73f48da22204cef9ed89979299b6"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p04-commerce.jpg",
+      "bytes": 152407,
+      "sha256": "834db5dc526e9dc22abd2754b65e01184b6ec1403f2ef644f28f0826f69d4ef4"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p04m-commerce-390.jpg",
+      "bytes": 57485,
+      "sha256": "f1ea7460a860dfd82c32cd7a770e3d7b9eb560938a9ba67079c0787b729821d3"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p05-publication-review.jpg",
+      "bytes": 106786,
+      "sha256": "603eb6d41efa73dc6e391f56d242c22959d24487f046e2a24970d6b36263cad3"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p05b-changed-draft.jpg",
+      "bytes": 108437,
+      "sha256": "60db8df27242de9f9f8fdb696d1c41134ca250b1c5f89d89fc68eeb68715f2b1"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p06-author-pending.jpg",
+      "bytes": 205804,
+      "sha256": "da960667f7ebdb520f78a223303b806e589ac75489df8a00e6108368a83436f0"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p06b-maker-admission.jpg",
+      "bytes": 213551,
+      "sha256": "f442a86fad325f4c8dd8e7eec4e25ca6e1a47c1ce88d715facca4f5c9658632f"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p06c-buyer-acquire.jpg",
+      "bytes": 132768,
+      "sha256": "9c9b32305ae3347c89dcd05edce905171386fe9e5fc2e293ba78df18a1fe6617"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p07-player-use.jpg",
+      "bytes": 273149,
+      "sha256": "5c378f0c27980874c16dde80bf54fcfe1b41c6c535c055f11ea30267e1ff4bd0"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p08-player-complete.jpg",
+      "bytes": 183921,
+      "sha256": "943273c95f84c5ff2e5cee742531bc7e6d1dca0f30325fef003bbab997807c8a"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p08b-completed-soul.jpg",
+      "bytes": 131774,
+      "sha256": "fb3496ec3d5f403cc33ea0fa256f25b8db946eb1b98c1f05ac5bdd8044737f28"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p09-paused-quote.jpg",
+      "bytes": 131097,
+      "sha256": "183bdcad49e0aaaf9926495c2387385125bc856e080c73b26e6662188f32b917"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-prototypes/p10-invalid-parent.jpg",
+      "bytes": 128518,
+      "sha256": "e7160b80d2206d02b03c1122afd103b40345bd9085b5ff0397654f677787ef38"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d01-maker-entry.jpg",
+      "bytes": 215394,
+      "sha256": "71277d02ceed57b0b58f983cd650ae9ef64ac254b6dc2d332ac6b285f73d6ca6"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d02-empty-workspace.jpg",
+      "bytes": 208695,
+      "sha256": "a911ca0033ca98d93618f9d417ffef006268841476490c4cc67931605a1a2072"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d02b-external-entry-disabled.jpg",
+      "bytes": 223272,
+      "sha256": "26fef38957a66c93ec7d31f731d8d8fbf113c8b242d29848c4ed65862dceb2c8"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d03-bad-png.jpg",
+      "bytes": 305179,
+      "sha256": "a415e4efd41654946eb67ebe7abfc5b60216c570a8749f86ef0410c20095bcaf"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d04-merged-preview.jpg",
+      "bytes": 318830,
+      "sha256": "a794d2c01c3a32f2b1774eb0bed149f60a1093660f1983efbbc4c5765d404814"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d05-v1-draft-restored.jpg",
+      "bytes": 332757,
+      "sha256": "2ef3499d02d59a6c116a43f2109dcd5ac5a9fc51e76b86b3f2847a018b066f47"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d06-invalid-version.jpg",
+      "bytes": 125721,
+      "sha256": "853631a5538f3101125f3de41b66e437bf99ff442e75841b7bb88b21950bc81e"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d07-quota-rejected.jpg",
+      "bytes": 318662,
+      "sha256": "f31bd93be8d1dd1f1e8f20835b86b4cdda60bc98c0411234a82a970896ec6c85"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d08-publication-review.jpg",
+      "bytes": 92666,
+      "sha256": "801b0f3ce686d4afc4dcd40f57b5d02902d74593a560213dff394919254a6744"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d09-publication-unknown.jpg",
+      "bytes": 125300,
+      "sha256": "aed7fb22eca0317c84ef8e7875348c19eb674a4132f0665e245fd2172ad137d0"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d10-release-readback.jpg",
+      "bytes": 176463,
+      "sha256": "015528c8cd55be6e359701afda1dc802fda62c33d5a96188774ed99cfdacdc06"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d11-admission-target.jpg",
+      "bytes": 125011,
+      "sha256": "09861210d1729ae498a2182d3d1968a9c82056fd03ed121cd838949d37d961e8"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d12-player-cap.jpg",
+      "bytes": 175740,
+      "sha256": "c19d533a0cf7a46f84b3181c3be9586ea6fea84c1c72740df442dc4fc1d2c17d"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d13-paused-resume-stale.jpg",
+      "bytes": 126319,
+      "sha256": "88a54a5a901da0d6f2f08b285a9e94053d07eafd94890b68b883e1409ecf381f"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d14-stale-quote-failed.jpg",
+      "bytes": 110366,
+      "sha256": "7568cfa45b7f781f2b55f3375c9618870ec9a06fcaa508fe183f7ea434c7fb79"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d15-unpublished-parent.jpg",
+      "bytes": 117969,
+      "sha256": "c66e713212a6c75b9d7a8f7a45cb3781f60a055d9f236756405904344fc44fb8"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d16-review-tab-a-before.jpg",
+      "bytes": 89640,
+      "sha256": "ecb6317f0b6a6b778d72a5675df7581a704f997231548e2269ef81a14f226662"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/d17-review-tab-a-after-tab-b.jpg",
+      "bytes": 89397,
+      "sha256": "90623f25381563f5ff7b6ad1d3670f7a4a83bbc8bef57ffa16510dd549708d01"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m01-maker-entry-390.jpg",
+      "bytes": 73180,
+      "sha256": "4486f9d7936d5dbbe1b8e389938ab29ccc7a2e6c67e32d20c1a6f1106c7314bf"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m02-parts-canvas-upload-390.jpg",
+      "bytes": 193553,
+      "sha256": "ec7cdc68ee80fccd507ce9d955f18e845b1c9f12dbb704bf9c7e21564a3c0c9f"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m03-quota-390.jpg",
+      "bytes": 48926,
+      "sha256": "9c5416d2c369affa950b66991eee3bd4e925f8397ee24e2a546a5a49f6740afe"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m04-review-390.jpg",
+      "bytes": 40183,
+      "sha256": "52e101def381b6535684311188075248a921d89a1600d37374b88850d7c47d51"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m05-long-artwork-320.jpg",
+      "bytes": 196042,
+      "sha256": "072cafd00e69f2f1df9ec6f118326c6da8c68fb688a329c4c48bcb89be4862ea"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m06-long-review-320.jpg",
+      "bytes": 42358,
+      "sha256": "8db1c344a12d2346bced749a05a341cb306b220ca364df20d4c848a31e88fe0e"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m06b-long-review-footer-320.jpg",
+      "bytes": 41185,
+      "sha256": "0e9b6bbc0dab5f7879c01c709a148b9a69570e6e7f9f8b02c6214836d1c33ec2"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m07-resumed-request-390.jpg",
+      "bytes": 59012,
+      "sha256": "5ea1cbba80eebc201588087a00076250b714c04054cd364d9587054400e5db89"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m08-release-390.jpg",
+      "bytes": 93461,
+      "sha256": "9de0075af5d7e6bbab7a928075b09a4990a3ef2b69b30b5b7c784cdd4bbd63a2"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m09-held-while-paused-390.jpg",
+      "bytes": 63721,
+      "sha256": "f1379a8acebecdbb838b42689684995f1cbbc90aec6a4526a5e38747586728ab"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3-screens/m10-player-using-pack-390.jpg",
+      "bytes": 74402,
+      "sha256": "4b7262ec56b56300003e18c8f21dd3f08f7a88fc21d91adc596c42c9363691dd"
+    },
+    {
+      "path": "evidence/docs/role-runs/08-pack-author/round-3.md",
+      "bytes": 24811,
+      "sha256": "34c4736dfd07a4344853c7ae487dd2b18f61697fb8b082978854546eee682ea3"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-2.md",
+      "bytes": 6906,
+      "sha256": "5c551eceeeeb69180273e6ecad6413f1bbf4836154d8729b6fc25dd773e94729"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p01-pack-offer.jpg",
+      "bytes": 105595,
+      "sha256": "d4e3fcdf44c6f215cb9f77b58dc468d26e13effe06347721d838378bf40c9323"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p02-seller-equipped.jpg",
+      "bytes": 140091,
+      "sha256": "c9d36e94954c142407cc2fb9050a9c7d5345f19b726bbd0438950e367fa34291"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p03-seller-authorize.jpg",
+      "bytes": 124120,
+      "sha256": "82f31e14f1d4e26ed7cef130d2c8b80bbd62b97fe411975347f1acb84b7eebaf"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p03b-seller-reprice.jpg",
+      "bytes": 121702,
+      "sha256": "415cd652b84526e5384618fdad9670e34c1499eab7361b2b6a85aaf36eeca1a5"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p04-buyer-review.jpg",
+      "bytes": 65741,
+      "sha256": "caa46eb9cc2f440e611732c0039bd3d6ab8fb24756fe14544b6fecfdcda64cd6"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p05-delivery.jpg",
+      "bytes": 153738,
+      "sha256": "45317eb22dedcd04ed2b295902e8485a7bf13c378a0d6744c22763712faa86ac"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p06-wallets.jpg",
+      "bytes": 113370,
+      "sha256": "d33b4e068e0b3c170e68a8be3ae0370f2368a8281ed1c005a307de9fb03623a6"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p07-recovery.jpg",
+      "bytes": 138867,
+      "sha256": "dc2d13a311e9de9813e50d6154828fb87b1933f2d3b0ee85c94be778534d91f6"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p08-collection-right.jpg",
+      "bytes": 131557,
+      "sha256": "0147569b9d09c5621951f54559b9469dc8aa7dd0b65e6ae870d362d03cf0be00"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-prototypes/p09-buyer-uses-wardrobe.jpg",
+      "bytes": 142538,
+      "sha256": "b93616058a39ff62f0e470e740a572d8d511fefc51cad76afda541dd4cbf253f"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-01-pack-offer.jpg",
+      "bytes": 100117,
+      "sha256": "5534d983a70f379508a2a5fc63414d0213bc4f2ffcc183f1e1a4502c4fed488b"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-04-seller-equipped.jpg",
+      "bytes": 156180,
+      "sha256": "e027ac6c95d1a1e0b5626c4be1e6c26ef46342cb570072d5a4ca130593db09cb"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-06-listing-review.jpg",
+      "bytes": 95675,
+      "sha256": "f3250457beb64ea81dec5c61c77a99a46a2be61e195f506c0a94a7605cbb3e53"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-09-buyer-quote.jpg",
+      "bytes": 81224,
+      "sha256": "4469bf951d17ca85c32c020f8e94f497d99c9bb5a9b677b935cc5772a961a56f"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-10-soul-receipt.jpg",
+      "bytes": 67793,
+      "sha256": "34714ffa49a8114ac05bbf5e816c34e70f7e2c23cd1620bbaa36b8d2325813fe"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-11-buyer-soul-wardrobe.jpg",
+      "bytes": 158072,
+      "sha256": "9f0b85509baf45e3b92c23f17bb9c7f0262cfc6786413966212aaf46d20f6c9a"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-14-seller-pack-wallet.jpg",
+      "bytes": 79106,
+      "sha256": "7fb8db0ae306b881f833b2339fcb292a854e7d75fbf4ec75e2725cc63e6fa19d"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-17-collection-right-quote.jpg",
+      "bytes": 75478,
+      "sha256": "77f484e4430eafc72ce42e1933b92213c4f26c9b82557420ac91fe3d80851d8a"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-23-creator-keeps-add-member.jpg",
+      "bytes": 112681,
+      "sha256": "b6746af76d72839d388172b75c050b7c34309f71202b56a32804ff95c19742d2"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-24-market-listed.jpg",
+      "bytes": 129807,
+      "sha256": "4487c479e66adedffe53db4e0e82d19ff1d116945a6d30d8d0283b91c9d1dd9b"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-28-reprice.jpg",
+      "bytes": 69568,
+      "sha256": "da9733e2581b48b553634ade2c13828b3e6a4d2e24a175ab62e68b4e743de24b"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-29-stale-failed.jpg",
+      "bytes": 92858,
+      "sha256": "cbacfdf254ecc5b359886481ceb785ff3413848dcd817c48d21cc0d793bc52fd"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-36-delist.jpg",
+      "bytes": 56105,
+      "sha256": "86c0feb3564876327431127701dbcb7da15a594f2e58050aeeef9fbc3643fa31"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-42-buyer-equipped.jpg",
+      "bytes": 150755,
+      "sha256": "9b6b78dcca9b7aedce1d1df277642f5860c83b551ea5480d1ab9381bc2822120"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/d-44-keyboard-escape.jpg",
+      "bytes": 135417,
+      "sha256": "53f3e49aaf4c023fd520df322694c09508bb2fe622e1a65b1b0a24233dc5ead1"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/e-long-detail-1440.jpg",
+      "bytes": 138660,
+      "sha256": "2ae5f0f59caf157d09c50679e286c2993aa046c2470c608def31f29aa0f04195"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/e-long-detail-320.jpg",
+      "bytes": 47204,
+      "sha256": "9fbcccd81eb2268df46a5dc6c2ca56840a427d8a741bace21399e8400c36fec6"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/e-long-id-quote-320.jpg",
+      "bytes": 39966,
+      "sha256": "d7796712abc1b196a5cf5d451e6e51f2253832a49ffab18baa4be65df474ea74"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/e-stale-equipment.jpg",
+      "bytes": 49882,
+      "sha256": "47fbf4b8f52ee978ae200a82958f93a0c9fd2ae67a635a41b90e76c21acf26b7"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-02-pack-receipt.jpg",
+      "bytes": 49345,
+      "sha256": "8209e53832da6f1cf5299e9da6313474eb5485181e0970a0b7de3280ed9ce85a"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-04-seller-equipped.jpg",
+      "bytes": 67131,
+      "sha256": "5b48defc724e5e5e6d0f918ad72e08019e9c6d1595ae9305ed248df70a51f565"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-05-seller-attached-and-saved.jpg",
+      "bytes": 59370,
+      "sha256": "b39b804e6ecab267ad19f2a53613b76cbb27753f31494db55c39f815735c41a3"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-07-listing-cancelled.jpg",
+      "bytes": 55298,
+      "sha256": "dac18f19a5ef498d1216cd5cbb1dc9d33c0e843955f4a7364dd6fba41c2edd2c"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-08-listed-empty-slots.jpg",
+      "bytes": 63609,
+      "sha256": "1772dcacd8b1551f136f986cbee84f7d232d4f391987a603bdb4499ac4993d23"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-09-buyer-quote.jpg",
+      "bytes": 55819,
+      "sha256": "c497d4a08cffcf191b59deb024e54da618e4076dcbd1d6b20d62a2d79a2d21ba"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-12-buyer-empty-slots.jpg",
+      "bytes": 63348,
+      "sha256": "95e50cef59682a037b6349a3bba04c2cd74b69de5577b1b4cfc79deaba0bd1e3"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-13-buyer-pack-and-library.jpg",
+      "bytes": 57181,
+      "sha256": "6739c88600806ca9ce3e78a085c0ed11850d53dcb10479be769cb34f284cbc0a"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-15-seller-component-wallet.jpg",
+      "bytes": 44266,
+      "sha256": "94937cd1331e109294fe4efec317b64becadd42265494e28fde74b67578b5785"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-16-seller-history-receipt.jpg",
+      "bytes": 53451,
+      "sha256": "c82ef3a1501d2ab050cf8f5cd94d3a2bca6b7427d1f45422257cbef161a63fb0"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-18-collection-right-new-holder.jpg",
+      "bytes": 60426,
+      "sha256": "63ec76d38685a96cff4751c5de18b64787847aa2d709c82605cc877da96979ec"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-19-collection-right-buyer-add-blocked.jpg",
+      "bytes": 38879,
+      "sha256": "a04b6c7d0a41662f1156e06ae0adc5aa4ceda2668467cb7f26ac1ebdd77feffb"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-20-wayfinder-royalty-quote.jpg",
+      "bytes": 55644,
+      "sha256": "7884d0787f606f687a0a57da41c122042d0259edab6ef383e79460a2e8b90875"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-24-market-listed.jpg",
+      "bytes": 66628,
+      "sha256": "6f5eff86a90ee997ff6e0a13e62c3ac6d3898fae2874e8ed262351173f0db405"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-25-market-empty.jpg",
+      "bytes": 49785,
+      "sha256": "ab0c3915b303cf459b44cc6da95fe7c15453665d2ecef1ac49745540101d5fc5"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-26-pending-buyer.jpg",
+      "bytes": 51305,
+      "sha256": "7c927db8533b88912f853c471d654bbc74cd3ce3c29fd68e660ebeccfa299962"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-27-pending-other-wallet.jpg",
+      "bytes": 27147,
+      "sha256": "87193dfcae363cb68b37106d2b36d1ada21e649a74688a3547ae9b8702e765b8"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-30-stale-detail.jpg",
+      "bytes": 58293,
+      "sha256": "1bd2c4da6a5b107ce2c7d82843ff9c0c51a7ba37e0337f96c4d0e5c37fd46a25"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-33-unknown-retry.jpg",
+      "bytes": 51512,
+      "sha256": "0d2191c598473cfacfdcd9a3f6ebbca78d564fe380f3216d1c4e81d6c830db9f"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-42-buyer-equipped.jpg",
+      "bytes": 66742,
+      "sha256": "029abb682db8bde5f82a999812657a4819d932979c62431fed3d38794d86345a"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/m-43-buyer-saved-new-look.jpg",
+      "bytes": 57742,
+      "sha256": "09887b36ecaf16c7d44fe5f61669ee2ff5cc237d75cd88f9689b7a8f7e9d6844"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/s-31-fresh-quote-320.jpg",
+      "bytes": 38820,
+      "sha256": "e7d71a19f12fe5aba011a6931b51a5a671c9f05225e21f6e0aad0b41b25c80f8"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/s-35-recovery-320.jpg",
+      "bytes": 39598,
+      "sha256": "c3bcb3464e08ca0d87eb98388231a9c0c93d2e65122307936d0d361aeca7da2a"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/s-37-wallet-320.jpg",
+      "bytes": 38548,
+      "sha256": "a467d32f4d56f50381e9de45b75f1ff686ad779a46736bb31e887be25ba30101"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/s-38-stale-request-320.jpg",
+      "bytes": 40993,
+      "sha256": "69132c9e02202f6d02745f31e837e895f7320f5576b48e0f95228b0147676a08"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/s-39-fresh-quote-scrolled-320.jpg",
+      "bytes": 40248,
+      "sha256": "bb4532fe6f7420fc6c80be3fe97612f6366534af51e591ee179b61da9909e776"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/s-40-listing-320.jpg",
+      "bytes": 37457,
+      "sha256": "69f9b67a3bbb4689ddc113923df6f70ffc608b8071c8b5354609829955da3ded"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3-screens/s-41-activity-320.jpg",
+      "bytes": 35692,
+      "sha256": "34869b77c125268c6fc91c29f0a7c1dc149409ca99000bd97d6e62af2b9a357c"
+    },
+    {
+      "path": "evidence/docs/role-runs/09-resale/round-3.md",
+      "bytes": 21922,
+      "sha256": "fb5a0903f64e6496125edd34079af4b59a37c43439a2f7a8237503c102c363a5"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/journey.md",
+      "bytes": 14750,
+      "sha256": "3ba0b49302ed8e41de4be39877bf559eb990f27a3930aec312f2ca3347606880"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/prototypes/P01-wardrobe-entry.png",
+      "bytes": 414084,
+      "sha256": "6faf31485996a98d4093fdb25787d5d759bf8259e1e3b0b442b62c4b1d7897e3"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/prototypes/P02-layer-policy.png",
+      "bytes": 455491,
+      "sha256": "4800e262c11c95c927790a8137e944a4ea749266b9fefea9b8276ec17db6412b"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/prototypes/P03-permanent-approval.png",
+      "bytes": 171252,
+      "sha256": "7d57918acf9931fc4a4e19a678ea77919f00c5b73c626992004ed123504b65d3"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/prototypes/P04-try-on-and-loadouts.png",
+      "bytes": 321280,
+      "sha256": "9f6c7fb6c9cb02f7acb4e40f4810744a6c8df4ebd4012a40f7f8ceec4f0e8472"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/prototypes/P05-save-approval.png",
+      "bytes": 155861,
+      "sha256": "324cbffc6ae2384538bdb624096c8e46e98b604a1f6c90fd90ee5b3a55ddbf93"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/prototypes/P06-four-appearance-views.png",
+      "bytes": 370019,
+      "sha256": "0f926492f8ed08896c43c94145039b26a9e787d9e0825e67ac269c60f92d56cf"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/prototypes/P07-apply-old-look.png",
+      "bytes": 422122,
+      "sha256": "7c74f4b50486a3506a9df329c9bf14d0ae42d3f322048c0188addd1114376742"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/prototypes/P08-owner-gate.png",
+      "bytes": 117246,
+      "sha256": "4e615712f4a2806a50feffe90a0ec2b9f33c95533dda6c601bd0e78f462bf907"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/run-result.json",
+      "bytes": 3159,
+      "sha256": "0ccaaf6db7927693e47aeca948ca915e01d3ba53cf4eb8040b90ac6fd251f3c8"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/screens/01-same-soul-entry.png",
+      "bytes": 414084,
+      "sha256": "6faf31485996a98d4093fdb25787d5d759bf8259e1e3b0b442b62c4b1d7897e3"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/screens/02-permanent-approval.png",
+      "bytes": 171252,
+      "sha256": "7d57918acf9931fc4a4e19a678ea77919f00c5b73c626992004ed123504b65d3"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/screens/03-try-and-replace.png",
+      "bytes": 576661,
+      "sha256": "bfe3030bc7c9b1f88df800b6f31ad91f72a6912cce41cd2336694fc0b9820969"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/screens/04-original-after-apply.png",
+      "bytes": 481115,
+      "sha256": "569118ecb5a17eb961be00c849c37ac8f36a8e1680846b22ff42def6262a63c2"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/screens/05-two-saved-after-reload.png",
+      "bytes": 159735,
+      "sha256": "703ba02618727a05510ba1115803c3c7a91092063e756beeafad2ee92814004f"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/screens/06-other-wallet-blocked.png",
+      "bytes": 117246,
+      "sha256": "4e615712f4a2806a50feffe90a0ec2b9f33c95533dda6c601bd0e78f462bf907"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/screens/07-mobile-loadout-readback.png",
+      "bytes": 77002,
+      "sha256": "dc8178b993e53f37fb01a854baccb3cfa6a93f57754c4aaff1c24419839ded68"
+    },
+    {
+      "path": "evidence/docs/role-runs/10-oc-grow/screens/08-applied-old-look.png",
+      "bytes": 487516,
+      "sha256": "b1aa32cdcce1fa9bc07cb153698ea4ad268e595d4c5ede76ea1e97759f8a84d0"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/fixtures/broken-replacement.json",
+      "bytes": 55,
+      "sha256": "c6e33b2cfd98719dcee18c03662720a3fb894dcccb6a1544e158a9147b439b92"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/fixtures/lantern-keeper-oc.json",
+      "bytes": 153,
+      "sha256": "05f2f323bd16f12279994de397061bcd826bd1cfd012726c2e661d2d577b0739"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/fixtures/memory.md",
+      "bytes": 147,
+      "sha256": "adc2d3efbc715f2ac3c8d85d83f4e8106e79ebbe2fd1b596696aab5a010c5fe1"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/fixtures/old-candidate.json",
+      "bytes": 93,
+      "sha256": "1cd406dd71c4192b4606c716a2b62bae4bd21c24552bbac984430262d689b2d0"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/fixtures/original-format-check.json",
+      "bytes": 714,
+      "sha256": "b9602830ae0d9625c26363bb5090ad5ddef245eb6f866d158682bbd3e80cc4ea"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/fixtures/readback-check.json",
+      "bytes": 791,
+      "sha256": "4b1f30c45b6ce407a9af5a31ecb7b66cae235bd6d1db251157143366f12b641c"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/fixtures/soul.md",
+      "bytes": 134,
+      "sha256": "2d2d82ce87360d79cec3c7cf29ec6cf7f06fcec93308fe6271e2419ccfde8ce1"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/journey.md",
+      "bytes": 12771,
+      "sha256": "c2676ec7be60f71c07c13ca8bfd222640a7efe71cfa8e06ee8352e4bdfca0f82"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/prototypes/01-source-formats.png",
+      "bytes": 93733,
+      "sha256": "787bb99c481c8a78d61426c8a235e023b53fd97de3f4cd058beaeb1156d65c79"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/prototypes/02-replacement-blocked.png",
+      "bytes": 93088,
+      "sha256": "f42688d8feae042128983021fd5bfab8709979bbf153d7d7c78478c4beab07cd"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/prototypes/03-map-cover-living.png",
+      "bytes": 248166,
+      "sha256": "66408ee366ddcab8b322ebfc95e093067ed78f9e0b32351d3f7e3536c0a25a79"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/prototypes/04-preview-mapping.png",
+      "bytes": 180022,
+      "sha256": "309ae9807f834ad5ce55cc51a3cdcad1d3bfa1146946f9fd2cf8e0fc83f84fae"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/prototypes/05-issue-unknown.png",
+      "bytes": 144040,
+      "sha256": "316db195d5fc802bfbc6c0b713cc41f83600c6242fb58c3b28aee0d67e368804"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/prototypes/06-receipt-success.png",
+      "bytes": 110022,
+      "sha256": "4a73f1c5e1506984b3ee8a5910e6cfbe358e4672d21f84469d654c8e0b1dd0c1"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/prototypes/07-my-souls.png",
+      "bytes": 309196,
+      "sha256": "b9c5c6ffa116dc05af0df8faa56698bddc594acfda551a19305028eaede0a137"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/prototypes/08-overview-mapping.png",
+      "bytes": 347350,
+      "sha256": "735e49772b64517187c3f5718f15b766b8b47f2a5def9fcc7b390393dd760ae3"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/screens/01-broken-replacement-stale.png",
+      "bytes": 90109,
+      "sha256": "073d16d3d3ecf7025b6d913024df9ebcb9948f42746c6b62958ab57090d8033f"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/screens/02-cover-crop.png",
+      "bytes": 289042,
+      "sha256": "12943f4bd3ed7d4e220562272172214805ed89a616c5a07bc72059ef3cff3df1"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/screens/04-preview.png",
+      "bytes": 140297,
+      "sha256": "5d8d76557129fd96d33a8ee986813113dbb4af4fa5b17aabbe8c656cf506efac"
+    },
+    {
+      "path": "evidence/docs/role-runs/11-oc-import/screens/08-mobile-character.png",
+      "bytes": 192772,
+      "sha256": "48a22629b7f9c07c108edc4f06f85d6c1d93015a86619b8e37eff07974e5de77"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/journey.md",
+      "bytes": 11208,
+      "sha256": "f623a75f559b18bc940b3e8f4f8422917f918d6a7b261164c387a594aae3eb8b"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/prototypes/01-entry.png",
+      "bytes": 100657,
+      "sha256": "ed93251baf6799ee9eea0d24f9d9b2a164c3ae69dc7cd6c471f5e6911671a2a9"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/prototypes/02-wallet-and-nft.png",
+      "bytes": 162733,
+      "sha256": "15cc9f1ff902e296a095591eeefba5d471e3aa0fbef5d5a72a3375e8823a85ac"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/prototypes/03-living-content.png",
+      "bytes": 180944,
+      "sha256": "460cd7040283ed1dcaa16f69f1a4ea32c23e9d52fa5a28c2597c0b1e8cba59da"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/prototypes/04-review-relation.png",
+      "bytes": 141221,
+      "sha256": "4c74e46e4829b302f1a0750852e111135b93f429bf458ea5c9ec8f58b306850e"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/prototypes/05-two-phase-review.png",
+      "bytes": 155265,
+      "sha256": "f136bec43d132f70f6e5036722dc3e41a1d7b08dfde7aeaa0549d049932ba14e"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/prototypes/06-query-original.png",
+      "bytes": 134853,
+      "sha256": "f34ae0b8933a532fd88822da3c883322cba24808561ac92e6def69e72f2cd465"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/prototypes/07-join-receipt.png",
+      "bytes": 107241,
+      "sha256": "34b86269b4b77b973c8653c26440ac88792623f3df0ab7a3d21fa99212be5fbb"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/prototypes/08-linked-soul.png",
+      "bytes": 348533,
+      "sha256": "506b5b5965b187066af3d2c60efef07d23fc056e20912852c6462034cd7cce37"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/run-result.json",
+      "bytes": 5316,
+      "sha256": "f2f542cbc08d772c438eadaebc64ddf4e7ff20180caba50381843ce585c4cf9d"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/screens/01-mobile-menu.png",
+      "bytes": 80714,
+      "sha256": "eaff7f6cccf58cbd45dcff6495711b84143afe10a8a4fef9b827ed37294a9c79"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/screens/02-wrong-wallet.png",
+      "bytes": 75416,
+      "sha256": "56118c70b06c07971f9d1cb2943d5f2d52e401764ea7dddc4546589b6acfe0aa"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/screens/03-original-nft.png",
+      "bytes": 97867,
+      "sha256": "831a13adda99d5f76f095bf0dd97c9967907d22793d55cac02ca78584287647f"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/screens/04-issuance-review.png",
+      "bytes": 121163,
+      "sha256": "9d3abe01545f5f28fd9e60d277d037503b0638b515ef74ac4b48db5baff98996"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/screens/05-soul-after-refresh.png",
+      "bytes": 384097,
+      "sha256": "4794f89b9d366e08d11597ff2d43cd19b1db773e1901affb761f9bbacb1de1fe"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/screens/06-duplicate-blocked.png",
+      "bytes": 80201,
+      "sha256": "71471010ee908b18ac591a9fd2c8e76b19b1f3f7bb8856699325c7dc7b8ff829"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/screens/07-signature-declined.png",
+      "bytes": 133586,
+      "sha256": "76ef912c5bb7ac279b8cc8bd889b2db5571d13ba9f282beed580cfd002d7b765"
+    },
+    {
+      "path": "evidence/docs/role-runs/12-nft-join/screens/08-unknown.png",
+      "bytes": 137531,
+      "sha256": "c63a4f713dedcbfb67c12ac20f5acbd369ef22e093d2b5765c340df082222aa3"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/journey.md",
+      "bytes": 12487,
+      "sha256": "daef13eddfe2c3c7f489f2b61bef54040c1e62206e469460663f0bc6394b757e"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/prototypes/t01-collection-info.png",
+      "bytes": 154769,
+      "sha256": "489ffcc0646b0650cc114599b61560fb54fccdd2c065f7c499caec8334203d6a"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/prototypes/t02-upload-members.png",
+      "bytes": 169833,
+      "sha256": "47181deb0c3a3159377984b590deb6acde93aab7c6dcb86473a246dc3567dc9a"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/prototypes/t03-review-launch.png",
+      "bytes": 167164,
+      "sha256": "0bb129fdb7bbfd81c0660f0ff5cb42c3307c1330f76138d4b539bb281ebdd071"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/prototypes/t04-resume-same-batch.png",
+      "bytes": 158507,
+      "sha256": "a51abbae423f091ad8dda77eaf4d70e91f8449c1a63abd3f9cdee451a3e7c95f"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/prototypes/t05-query-signed-result.png",
+      "bytes": 176661,
+      "sha256": "742dc99d3adf4f1aa945489da6b74ce6e8289aa24ac3b62e36c92ae4566ad6b3"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/prototypes/t06-issued-members.png",
+      "bytes": 149346,
+      "sha256": "350be699f4858641337dd0a000db96f573acad4809665e3653b67eb928e79268"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/prototypes/t07-right-purchase.png",
+      "bytes": 340063,
+      "sha256": "07443d20565ecfd54ad1b5914fd5d153af0526d0325c6ccc19e793df73681d46"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/prototypes/t08-collection-in-use.png",
+      "bytes": 468408,
+      "sha256": "f65eb89765dfcd85ddb68b49ae66bc845c37d8076bc7cf9db0ac109e8465e56a"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/run.json",
+      "bytes": 5448,
+      "sha256": "ed5426dbf50f6ea85fc179c63cfc2b489e66582e70bec70c795105393896664a"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/screens/01-bulk-folder.png",
+      "bytes": 170249,
+      "sha256": "f3fb4552775fc1dc12e51713165caae8ec533b9637968a5bb878d0eab88e5724"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/screens/02-member-preview.png",
+      "bytes": 775021,
+      "sha256": "027b792db01b11f94ae50c35fecfe1108083eb174c62cbdfb0f9cd4637a69f6b"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/screens/03-partial-failure-mobile.png",
+      "bytes": 109320,
+      "sha256": "bfa544383d28c0f6d3cd5a612f5cb884317053f4125ae5da7e6b74c9ebc9d510"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/screens/04-unknown-wayfinder.png",
+      "bytes": 177822,
+      "sha256": "e626e2c5f998add003e620cd061017f0e8ee091a58e7ffc839777366859fb83c"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/screens/05-batch-receipts.png",
+      "bytes": 160158,
+      "sha256": "6ad5730d077b2d2e6dfdd6bfd9d19cc9b6d610ace8bc45c55634bcf9d7d8c9e8"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/screens/06-right-holder-after-handoff.png",
+      "bytes": 382988,
+      "sha256": "cb09bfeecbfcb2aa4d465e3d3acf78be5f402d06084903a2f5c5fbcffe062780"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/screens/07-add-third-receipt.png",
+      "bytes": 137504,
+      "sha256": "0d5e2e189ac00217f3d22b7cde53c28a907a73dc954ce3f9259cc3019701b0e0"
+    },
+    {
+      "path": "evidence/docs/role-runs/13-collection-author/screens/08-right-royalty-activity.png",
+      "bytes": 138029,
+      "sha256": "db00be7729f0d4e35f93d9779e631028517e65288456f88e935328cd2d1da7fe"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/journey.md",
+      "bytes": 11987,
+      "sha256": "0dc5cfcc7ee76ed8d4828c828e9c4051339a7f934d4f75b732728903862ebc11"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/prototypes/01-market.png",
+      "bytes": 270778,
+      "sha256": "8b05004df85f1f732373df58b4c9595b3b0b338cb332395d9de9d2663a6c6a64"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/prototypes/02-right-detail.png",
+      "bytes": 259450,
+      "sha256": "8fc9b277efe0e1693e171e54a7008e9122c9990114769ecbc9ddf7b1997b405c"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/prototypes/03-right-quote.png",
+      "bytes": 201540,
+      "sha256": "4130c8c71bc9a83f8f15cbedda210b6d8898dcd87de5825decb4eca279c7d582"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/prototypes/04-right-receipt.png",
+      "bytes": 143248,
+      "sha256": "0de1a0f03e42552f66fa618d19a22ab850d727a721912d04332d121a1150310f"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/prototypes/05-wallet-right.png",
+      "bytes": 267440,
+      "sha256": "685af0ee88de4677bac4279d5d8d81327b536e1282a1ec5dfcdbc5e369c1cfd8"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/prototypes/06-member-quote.png",
+      "bytes": 204153,
+      "sha256": "524d022715f790571943e6f229a5943474ba13744a92a94ecf2c8559a12d78b0"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/prototypes/07-earnings.png",
+      "bytes": 168256,
+      "sha256": "f1972dee6e1fd554ab1b4077cc069166769b7ea41d416313851a8ed9a1ac51d4"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/prototypes/08-withdraw-result.png",
+      "bytes": 171562,
+      "sha256": "76ac9499139c305daed6f09d8e1a73b19424364226cbb2d99ee9987eacf6b2df"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/run.json",
+      "bytes": 4060,
+      "sha256": "87af20d1754469ecf4147468aeb9e9401881b8f2dda334711e77e8ca81c466cf"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/screens/01-market.jpg",
+      "bytes": 131195,
+      "sha256": "8bb8a05a31c07696ec8f30040f6da271a2006df27d62832a5c25d18481e2f396"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/screens/02-right-quote.jpg",
+      "bytes": 89754,
+      "sha256": "e51c24a18d2a70e9faf07e74fdb8e5b855d931e9e873a77001bdd65d4261ac24"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/screens/03-wallet-right.jpg",
+      "bytes": 120133,
+      "sha256": "4264b1c880ad6217481bb4eac2ed2c8878725bb9138f256193040facc64fe809"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/screens/04-wayfinder-quote.jpg",
+      "bytes": 94740,
+      "sha256": "35cfa1f0eba0f436bd1f3b38469b4f2fc98e553725592440b52cac92bb9c7bb7"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/screens/05-wallet-earnings.jpg",
+      "bytes": 111938,
+      "sha256": "62623a77e9d08d5ee36cd158a81c663e872866017509b50f63059f1db6277f18"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/screens/06-mobile-withdrawn.jpg",
+      "bytes": 56817,
+      "sha256": "d6e9ce83985e0cb394c1677e790f523d802830073ddce679b2897d6a49605764"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/screens/07-add-denied.jpg",
+      "bytes": 74449,
+      "sha256": "fcc7d08e9c53a1bbbcd71ebbf1c137b7f8eabaf745e8a53fc082f5127c719384"
+    },
+    {
+      "path": "evidence/docs/role-runs/14-collection-right/screens/08-withdraw-receipt.jpg",
+      "bytes": 80365,
+      "sha256": "9c0326f79ca777630e015d83d754e9877059d1ec63ed69bf99154ed0248f91b4"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/journey.md",
+      "bytes": 11245,
+      "sha256": "ba93cec8ed32efe297780531c671ecbace4c6f7353441a087ad90e4ffc8b02ce"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/prototypes/p01-owner-access.png",
+      "bytes": 420696,
+      "sha256": "5f53884f588e0a04b348860e3ab33e265962b608148c9f78322ea91b8b27983b"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/prototypes/p02-grant-review.png",
+      "bytes": 183505,
+      "sha256": "8dec5695e19dafbd9fe4d5a9be5be258880394321299c6c5e488ec349b88b384"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/prototypes/p03-grant-receipt-and-handoff.png",
+      "bytes": 172967,
+      "sha256": "5dcacc5a83528efc2677c94e6017e5f602d287ddcf682cc1948f5d171288da84"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/prototypes/p04-buyer-compose.png",
+      "bytes": 400023,
+      "sha256": "801366d8a9a90ec4a2c2a185333c7bdd542e93f32b41a48c54887bd8440a980d"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/prototypes/p05-append-review.png",
+      "bytes": 173475,
+      "sha256": "8a418299ca1182b778284c13e1349c8dae1dc8b46b86572d2eea7bd7b8622a50"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/prototypes/p06-append-receipt.png",
+      "bytes": 139705,
+      "sha256": "597af97d95e346030dfecdb72db51e1e4e5ced7a66c697731d192b5b85e1e770"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/prototypes/p07-owner-readback.png",
+      "bytes": 417097,
+      "sha256": "9980141d0f291d40ddb7134c4bc597e81c90731b77fa95cbd131ec1e1eb6d7fe"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/prototypes/p08-append-blocked.png",
+      "bytes": 392915,
+      "sha256": "3edc2f780aa8a102e2814dc284091c5a9fed162726f9cf273d1b51b7b00e2854"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/screens/01-owner-grant-form.png",
+      "bytes": 420696,
+      "sha256": "5f53884f588e0a04b348860e3ab33e265962b608148c9f78322ea91b8b27983b"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/screens/02-owner-grant-active.png",
+      "bytes": 424516,
+      "sha256": "61367cdfcd193813591b881b2c60c1183dc306dae1046cdf23e51139eea13da3"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/screens/03-buyer-mobile-append-only.png",
+      "bytes": 279611,
+      "sha256": "5469ad8436d405e248293789ea04369bebc22a681aee4387b37505f6688832df"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/screens/04-buyer-append-review.png",
+      "bytes": 147450,
+      "sha256": "6f6472f73dd3b7eed1362db9303d56e34f19247aab9816197518b5a2c7bb5861"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/screens/05-buyer-append-receipt.png",
+      "bytes": 139705,
+      "sha256": "597af97d95e346030dfecdb72db51e1e4e5ced7a66c697731d192b5b85e1e770"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/screens/06-owner-memory-readback.png",
+      "bytes": 417097,
+      "sha256": "9980141d0f291d40ddb7134c4bc597e81c90731b77fa95cbd131ec1e1eb6d7fe"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/screens/07-buyer-memory-after-revoke.png",
+      "bytes": 381666,
+      "sha256": "3a03d817fb091e6dfbc7ce18b7b3aff5891497417a7d8dc1b40ecc067f94175b"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/screens/08-buyer-stale-request-rejected.png",
+      "bytes": 161344,
+      "sha256": "922c6489ae9cbc3532db23a2af8ebbbf9ecd3e04293c942d0279833cb2f91f32"
+    },
+    {
+      "path": "evidence/docs/role-runs/15-memory-collaborator/verification.json",
+      "bytes": 2999,
+      "sha256": "5e5b17951134874bd3c593ff45ab3b53aade5a4516ffa186c1947ef353c77854"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/journey.md",
+      "bytes": 14240,
+      "sha256": "969a58f0ead88c36d46cccba0713a7cda988e8de44198acef8cd03e57743f1de"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/prototypes/p01-locked-character-offer.png",
+      "bytes": 382746,
+      "sha256": "416f3b29ae14168d423c9ab728b2a73570e74dc4e90a0982b7de9646f4a194c1"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/prototypes/p02-review-reading-quote.png",
+      "bytes": 173173,
+      "sha256": "8561ae226e514f298b11cfea3af85a546bc4aa5a9cfd2d63b893210831e56ec4"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/prototypes/p03-wallet-signature.png",
+      "bytes": 176508,
+      "sha256": "19d832cbfd449805aade4548336e49f40aebddf1a0d09f4739e5505a29802baa"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/prototypes/p04-recover-original-request.png",
+      "bytes": 176243,
+      "sha256": "10a554e10397e9ffdf8ed5a0d50774785e8bf818c5a4057b62673981c9953e93"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/prototypes/p05-receipt-to-content.png",
+      "bytes": 157773,
+      "sha256": "9898a7d848fe5f3114ca597df0f3c226c02ed03a393a5471127eff43ee22d267"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/prototypes/p06-read-and-download.png",
+      "bytes": 128184,
+      "sha256": "4ec94456f6d91b4d1ec44fdb9b7d929ace9f54e795169dce33765a9623cd557f"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/prototypes/p07-holder-grants-memory.png",
+      "bytes": 185616,
+      "sha256": "8a54811909ccd135ce20f8887491ec7b3ceae82a4e0e3e4d59ca971469c51b7f"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/prototypes/p08-expired-access.png",
+      "bytes": 387179,
+      "sha256": "f5fbe9003ac59c1bd29355a893779fb5b9434a68984cd6a59b6612b8e910d789"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/screens/e01-character-offer.png",
+      "bytes": 381731,
+      "sha256": "221c9145aaab0f44833dff7fad724f306dede754ade1ca53cdf2267f42800059"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/screens/e02-paid-quote.png",
+      "bytes": 164073,
+      "sha256": "228a157f6a0cae8cda6c2d5037c230c44b05fa2aad28a827f7bcca7b103148a4"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/screens/e03-wallet-review.png",
+      "bytes": 173485,
+      "sha256": "7d0855860056c5f6f07c4124c23c5d298766e9e91381d3eca3fe412e3e539518"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/screens/e04-result-unknown.png",
+      "bytes": 177717,
+      "sha256": "a7304b2a44f3c650d17085b477ff59177a5f3f3d73ee86b7336eccdbcd322167"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/screens/e05-purchase-receipt.png",
+      "bytes": 142224,
+      "sha256": "77e35d956df0f5cc6df45cb46342fa20f91081c94e48e4e9be2c6e4fb6663582"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/screens/e06-mobile-character.png",
+      "bytes": 84785,
+      "sha256": "bbeac7d985bdfa1637f40ce0f1d60a72ecb9eecf43a2e79376e05d3e07c87c14"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/screens/e07-memory-after-grant.png",
+      "bytes": 388926,
+      "sha256": "049b20328cb50d516434562c0acf571c48333892467bc3cd57c9726670b8017c"
+    },
+    {
+      "path": "evidence/docs/role-runs/16-content-reader/screens/e08-holder-grants.png",
+      "bytes": 140553,
+      "sha256": "85503ff5d9cb90da474a67d806d279fe3afa723574bb41ffe9f595d38aeb2aa7"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/journey.md",
+      "bytes": 12076,
+      "sha256": "0d437013a8b7047caff08b173598df4d89dbe5ba59d178fb18bb24316433f363"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/prototypes/t01-market.png",
+      "bytes": 190259,
+      "sha256": "d754b38425f3d93f5116f2e535f96661461784e886541e71bcde76cc345d044b"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/prototypes/t02-detail.png",
+      "bytes": 145171,
+      "sha256": "07ad30e51012f0be94df36458142f3c40f8dfd07b7e433db38c7416eccebd930"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/prototypes/t03-purchase.png",
+      "bytes": 141279,
+      "sha256": "af81eba36213fc503a4a4985f37d122f6ecc424d797847df32594e808720ea08"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/prototypes/t04-wallet.png",
+      "bytes": 184901,
+      "sha256": "842bce33b5f1bd5968c41e2a79458f7fa85680b4b3ab80e44f6cb4be17737bf4"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/prototypes/t05-style.png",
+      "bytes": 164996,
+      "sha256": "0dd883b11e2eeb544ac18fadbe4553e93719f96cc7e436b7f588d273811278cc"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/prototypes/t06-equipped.png",
+      "bytes": 463360,
+      "sha256": "7c9b4cc1044195a291c6df264af3fff14a3e8487034e7c41718e8af1827fa107"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/prototypes/t07-list-review.png",
+      "bytes": 199464,
+      "sha256": "fef77b3dd9ad42a1e43f0f0ef0ea1732a5ebc11abdca8e23d62c3894879c564e"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/prototypes/t08-delivered.png",
+      "bytes": 178326,
+      "sha256": "08fc38caa8fab5a79929bc2e075c9075942fa10d66f26ca08b1330620c36722d"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/screens/e01-detail.png",
+      "bytes": 132435,
+      "sha256": "9d3e5be1c4a56eb181d9e3cc6fe47992e8b3cc6e2b563477df7bec388c519d54"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/screens/e02-recover.png",
+      "bytes": 182404,
+      "sha256": "2bf7d7b2c816d309e1a29d42727eaf0a3a0f98dfb217e1754d304efd38095b62"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/screens/e03-first-purchase.png",
+      "bytes": 309907,
+      "sha256": "a746b5b9df028edb5ade918d54ebd98679064ed99658bee006b76391e3d97082"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/screens/e04-relist.png",
+      "bytes": 430284,
+      "sha256": "0905e07e9c8083a66746538038dddd96d41a696c82f9dc7a7e71da4eef76a792"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/screens/e05-resale.png",
+      "bytes": 560481,
+      "sha256": "7961121bffde9445e00e87d18b5237ea1dcced22d7135a5aee480a4924011e73"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/screens/e06-seller-soul.png",
+      "bytes": 467744,
+      "sha256": "dafadac0d7937c62868f3b555391d3bf5f16b07da605d1a8057baf6e4d89190b"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/screens/e07-revoked-checkout.png",
+      "bytes": 135930,
+      "sha256": "d9f6153312859016cb426c02456eb67bbfc90fbe428f11d31c6a624ee2c14d4d"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/screens/e08-mobile-incompatible.png",
+      "bytes": 92756,
+      "sha256": "c575d58da726e06007b1becf796b423ac01f4878baf816a22025eba7a2ff56a1"
+    },
+    {
+      "path": "evidence/docs/role-runs/17-component-trader/verification.json",
+      "bytes": 1927,
+      "sha256": "474b85ee403298119851e4b733a61bf95095562327983c5864ced98cc432e983"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/journey.md",
+      "bytes": 12696,
+      "sha256": "4229fe54321438ef7bd4f59c5901eab6ff058c43475c68ff247f2e6e85ab22aa"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/prototypes/01-seller-overview.png",
+      "bytes": 390584,
+      "sha256": "f096194f4f914647e76b3afa6886ed9151f16eec7893c2762187b3e94353b179"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/prototypes/02-listing-impact.png",
+      "bytes": 96157,
+      "sha256": "feca1a3a323890a17a9e1c1dfe7e0eb19b62190a051a36db6770ca3da35929c5"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/prototypes/03-wallet-approval.png",
+      "bytes": 105313,
+      "sha256": "b0b6b8c55df00ead8598decd7cdf95ac81da58b96c52428cd064280e1b5022b5"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/prototypes/04-delist-receipt.png",
+      "bytes": 132593,
+      "sha256": "a04bc58d7d09d8b98ec2c7118d84eee4067aacedd16de662cdd1308f51c0ef61"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/prototypes/05-change-price.png",
+      "bytes": 52023,
+      "sha256": "c1426f83805f11abac46da68e022f1929bc41376231a53b4cdcacaaf9dbfd508"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/prototypes/06-refresh-buyer-quote.png",
+      "bytes": 147017,
+      "sha256": "3bb91c8794dbc149f736a4a09f34bd48c5c3d42e20234d39430ba735b0fca62a"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/prototypes/07-fresh-purchase.png",
+      "bytes": 64598,
+      "sha256": "aba68f10eae71ca7b9aafbca6dc4d09bc78dc3752e8f3b477369d56a02e79b27"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/prototypes/08-seller-settlement.png",
+      "bytes": 165486,
+      "sha256": "58df6066e4acd7538fe798b647c286b7be772de8539ff78e963eae8c83950e94"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/screens/01-prepared-wardrobe.png",
+      "bytes": 716010,
+      "sha256": "0569a943e90608a95c06862e4cce9d2048136b797dad74b8209dbd1b70fb90e5"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/screens/02-mobile-list-review.png",
+      "bytes": 99072,
+      "sha256": "b737c3394572426de4a043f2311f720c4fdf64bdb9e946314b30aa67accf19f7"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/screens/03-cancelled-review.png",
+      "bytes": 182904,
+      "sha256": "4019390bdc838373e26bc1beb95c20611b9bc0e24622de09d56a62951abee472"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/screens/04-delisted-empty.png",
+      "bytes": 408369,
+      "sha256": "550cb7fdb78d3e24229413bc064ce49d6bb59a4d0b273bc1023e02c30c6ad687"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/screens/05-reprice.png",
+      "bytes": 170553,
+      "sha256": "e0a0a216d38ab6702e2f9c0a59f31f4ba1fe00a573f6b475a1a27cd0a64065fc"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/screens/06-stale-buyer.png",
+      "bytes": 174155,
+      "sha256": "6e272e8f09e3c774838699f9420f8b22bff42f544d3dad73eaaeb03ba0beed00"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/screens/07-buyer-delivery.png",
+      "bytes": 383544,
+      "sha256": "f36b93e6ba36ed1c75dd16f7e04c2d4b380a6a8b776e0634f4eee4670b07269b"
+    },
+    {
+      "path": "evidence/docs/role-runs/18-soul-seller/screens/08-seller-withdrawal.png",
+      "bytes": 144259,
+      "sha256": "9f8e7618ba367d8f01e1aac321643176d7a7a8b678ac03ba415d823d2d2530a5"
+    },
+    {
+      "path": "evidence/v3-index.json",
+      "bytes": 149739,
+      "sha256": "adbd04fcd1ee97c8bd4c9a533d6c3cc4809d3b81435eef7eb6a920ffd3d1d5ac"
+    },
+    {
+      "path": "index.html",
+      "bytes": 4691,
+      "sha256": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 6549,
+      "sha256": "a6e321e44d75285dec8cd09ce2bda57f266f8357fd49a45e3cb8ec0968e784a4"
+    },
+    {
+      "path": "viewer.js",
+      "bytes": 6418,
+      "sha256": "67db29ab2d0046daf195d3d60a64a4f17be91c86c7b819e86a8298f80d13e7dc"
+    }
+  ]
+}

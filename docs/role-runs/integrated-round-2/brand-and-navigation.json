@@ -1,0 +1,101 @@
+{
+  "commit": "e272e25c77d5982c87e3b03c18e0b6afb172f670",
+  "comparisons": [
+    {
+      "brand": "soulidity",
+      "path": "/so/market",
+      "viewport": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "labels": [
+        "Market",
+        "Community",
+        "My Souls",
+        "+ New",
+        "Docs"
+      ],
+      "screenshot": "navigation-soulidity-1440.png"
+    },
+    {
+      "brand": "animacraft",
+      "path": "/ac/maker/MAKER-TINY",
+      "viewport": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "labels": [
+        "Templates",
+        "Creator Studio",
+        "Docs"
+      ],
+      "screenshot": "navigation-animacraft-1440.png"
+    },
+    {
+      "brand": "soulidity",
+      "path": "/so/market",
+      "viewport": {
+        "width": 390,
+        "scroll": 390
+      },
+      "labels": [
+        "Market",
+        "Community",
+        "My Souls",
+        "Create Soul",
+        "Create Collection",
+        "Import Soul",
+        "Expand to Soul",
+        "Docs"
+      ],
+      "screenshot": "navigation-soulidity-390.png"
+    },
+    {
+      "brand": "animacraft",
+      "path": "/ac/maker/MAKER-TINY",
+      "viewport": {
+        "width": 390,
+        "scroll": 390
+      },
+      "labels": [
+        "Templates",
+        "Creator Studio",
+        "Docs"
+      ],
+      "screenshot": "navigation-animacraft-390.png"
+    },
+    {
+      "brand": "soulidity",
+      "path": "/so/market",
+      "viewport": {
+        "width": 320,
+        "scroll": 320
+      },
+      "labels": [
+        "Market",
+        "Community",
+        "My Souls",
+        "Create Soul",
+        "Create Collection",
+        "Import Soul",
+        "Expand to Soul",
+        "Docs"
+      ],
+      "screenshot": "navigation-soulidity-320.png"
+    },
+    {
+      "brand": "animacraft",
+      "path": "/ac/maker/MAKER-TINY",
+      "viewport": {
+        "width": 320,
+        "scroll": 320
+      },
+      "labels": [
+        "Templates",
+        "Creator Studio",
+        "Docs"
+      ],
+      "screenshot": "navigation-animacraft-320.png"
+    }
+  ]
+}
