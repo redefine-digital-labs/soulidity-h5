@@ -1,0 +1,236 @@
+{
+  "version": "1.3.0",
+  "sourceCommit": "053d79b8387c84ead52e27ff8ba820b460aa6da4",
+  "journeys": {
+    "upload": {
+      "build": "fd9e39b4326b1f6e34500a4cc99f919d6a74295febe6303f37dfaaa565625c67",
+      "checkedAt": "2026-11-09T15:06:48.235Z",
+      "shots": [
+        {
+          "name": "a01-upload-cover",
+          "route": "#/so/create/create",
+          "role": "OC Owner",
+          "sha256": "13bebd72b453ac218ba8a4e0869321b13886d6580e497aeeadc359734aaf218f"
+        },
+        {
+          "name": "a02-dimensions",
+          "route": "#/so/create/create",
+          "role": "OC Owner",
+          "sha256": "c2cd14594afa0dd7b076c0432e5233bc5f773952437586caa2598099600499fe"
+        },
+        {
+          "name": "a03-slot",
+          "route": "#/so/create/create",
+          "role": "OC Owner",
+          "sha256": "0009a77bf9b0de326f1226c5f720807e37d094ef8bca39cbad0cdaf1d37e18d4"
+        },
+        {
+          "name": "a04-creation-review",
+          "route": "#/so/create/create",
+          "role": "OC Owner",
+          "sha256": "fcfcd1ef0dde6f004d9ec6e90b2c1ae77cfdfec7ccd356262cc45ce07572889e"
+        },
+        {
+          "name": "a05-permanent-confirm",
+          "route": "#/request/REQ-00101",
+          "role": "OC Owner",
+          "sha256": "b5eb64c7344721d750844cf9658968c0ce1775500a2769d6d468106099cbf015"
+        },
+        {
+          "name": "a06-wardrobe-tab",
+          "route": "#/so/soul/SOUL-00102/wardrobe",
+          "role": "OC Owner",
+          "sha256": "f4b10e9cd453e7b6cd9bb4e106bb46cecd3d472402d499f7974f18599c38b100"
+        },
+        {
+          "name": "a07-try-on",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "role": "OC Owner",
+          "sha256": "07a878b57b1624c868bb373b820c530c53c2f09b69ce7976062813a375c9b872"
+        },
+        {
+          "name": "a08-current-equipment",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "role": "OC Owner",
+          "sha256": "ebbc6cfcd7ea923f41eca091cdf86bf511e8041ebb04a6b4a1a84ebcf0bc120f"
+        },
+        {
+          "name": "a09-empty-still-enabled",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "role": "OC Owner",
+          "sha256": "28ac5bcaa1c5f5a22ca1db41c60f3489dff5efd76e7ce0527d23731c7de467fc"
+        },
+        {
+          "name": "a10-existing-soul-review",
+          "route": "#/so/wardrobe-setup/SOUL-00107",
+          "role": "OC Owner",
+          "sha256": "69a54131ff43d0e3bdc92aa989eef6d67d06b8455e6994de2701732be35671f2"
+        }
+      ],
+      "results": {
+        "upload": {
+          "id": "SOUL-00102",
+          "oc": "OC-00102",
+          "maker": "MAKER-00103",
+          "issueRequest": "REQ-00101",
+          "finalRevision": 3,
+          "later": "SOUL-00107",
+          "laterOc": "OC-00107"
+        }
+      },
+      "errors": []
+    },
+    "author": {
+      "build": "fd9e39b4326b1f6e34500a4cc99f919d6a74295febe6303f37dfaaa565625c67",
+      "checkedAt": "2026-11-09T15:08:59.953Z",
+      "shots": [
+        {
+          "name": "b01-maker-policy",
+          "route": "#/ac/maker/MAKER-TINY/composable",
+          "role": "Maker Creator",
+          "sha256": "3bda7050115a56a3628ebce6126315821d9184f1e94ef741489e02f5adc7c0a9"
+        },
+        {
+          "name": "b02-base-form",
+          "route": "#/ac/items/MAKER-TINY/v1",
+          "role": "Maker Creator",
+          "sha256": "6a3c980c4bd07e506fec889fa8b674d37e89dfdc26a15e6c13cf3176f31e0647"
+        },
+        {
+          "name": "b03-definition-review",
+          "route": "#/ac/items/MAKER-TINY/v1",
+          "role": "Maker Creator",
+          "sha256": "056bca0d0cd1341af6bdb94b907629c6b499984a4ce2e53d97d1d084ee03860a"
+        },
+        {
+          "name": "b04-product-published",
+          "route": "#/ac/product/PRODUCT-00102",
+          "role": "Maker Creator",
+          "sha256": "2f3857efc2416476c32efd4da3f7a8dfc01fc7e4e43a9bb21d186644019cd133"
+        },
+        {
+          "name": "b05-recipient-components",
+          "route": "#/so/mine/components",
+          "role": "OC Owner",
+          "sha256": "59ef16d29024bbb78c69d9206f7763ec0423f851d608cf0b83a7c5ebe95b8524"
+        },
+        {
+          "name": "b06-external-form",
+          "route": "#/ac/items/MAKER-TINY/v1",
+          "role": "OC Owner",
+          "sha256": "56cb93dd90fbc2075f66102281bbd5a4a633aaaaa7641010ae11a3387d823413"
+        },
+        {
+          "name": "b07-admission-pending",
+          "route": "#/ac/product/PRODUCT-00106",
+          "role": "OC Owner",
+          "sha256": "a541fdd12f697ade43c1d67f0dc34bdf39c3aa6a7d89e201ab691592e857b1dd"
+        },
+        {
+          "name": "b08-maker-admission",
+          "route": "#/ac/product/PRODUCT-00106",
+          "role": "Maker Creator",
+          "sha256": "c002b8054f9483f9e31a5da7741b04faa9413f762ce57995892e18ce276ea768"
+        },
+        {
+          "name": "b09-issue-wallet",
+          "route": "#/ac/product/PRODUCT-00106",
+          "role": "OC Owner",
+          "sha256": "48c3547bf20cd3ecb86a4c908a5cffa810d3f0edcf289018fb002083b4158b55"
+        },
+        {
+          "name": "b10-external-equipped",
+          "route": "#/so/wardrobe/SOUL-DEMO-TINY/ITEM-00109",
+          "role": "OC Owner",
+          "sha256": "3d87bca19579f94962666396b60d680baa2f9fa87c3b01534c4823c3f8e0fabc"
+        }
+      ],
+      "results": {
+        "author": {
+          "product": "PRODUCT-00102",
+          "base": "ITEM-00104",
+          "external": "PRODUCT-00106",
+          "item": "ITEM-00109",
+          "soul": "SOUL-DEMO-TINY"
+        }
+      },
+      "errors": []
+    },
+    "resale": {
+      "build": "fd9e39b4326b1f6e34500a4cc99f919d6a74295febe6303f37dfaaa565625c67",
+      "checkedAt": "2026-11-09T15:09:01.161Z",
+      "shots": [
+        {
+          "name": "c01-pack-offer",
+          "route": "#/so/pack/PACK-ARCHIVE",
+          "role": "OC Owner",
+          "sha256": "85210bf4bb14d022d29b2ed3b1f809564c905bc9de5a1bd65564586ef4c580db"
+        },
+        {
+          "name": "c02-pack-receipt",
+          "route": "#/request/REQ-00101",
+          "role": "OC Owner",
+          "sha256": "f506966606fea8fb963b979f0bc3ba24040441652dc63926e11dee9d9729e135"
+        },
+        {
+          "name": "c03-attach-pack",
+          "route": "#/so/wardrobe/SOUL-DEMO-TINY/PACK-ARCHIVE",
+          "role": "OC Owner",
+          "sha256": "2b2142da4354bbcc65445060e61fe9d76e9765b834118455c5a2df73c2965b4f"
+        },
+        {
+          "name": "c04-seller-loadout",
+          "route": "#/so/wardrobe/SOUL-DEMO-TINY/PACK-ARCHIVE",
+          "role": "OC Owner",
+          "sha256": "9a87aa9d1b2091a5fe20448275228210b5d719455356a6933097db1f73192c1d"
+        },
+        {
+          "name": "c05-listing-removals",
+          "route": "#/so/soul/SOUL-DEMO-TINY",
+          "role": "OC Owner",
+          "sha256": "d94b001abc4213efc7eb64b1609465ae4a90caebd425b116958cbd6ee09af02b"
+        },
+        {
+          "name": "c06-buyer-quote",
+          "route": "#/so/soul/SOUL-DEMO-TINY",
+          "role": "Market Buyer",
+          "sha256": "2cf597f4a975a3c7a2d127cb7f6a4f7a91daed438e8ad810947a816701ba6622"
+        },
+        {
+          "name": "c07-new-owner",
+          "route": "#/so/soul/SOUL-DEMO-TINY/wardrobe",
+          "role": "Market Buyer",
+          "sha256": "f1781dc50874e6c7516d9da872241b80817d6e21764922f9571cb7122ffb2f52"
+        },
+        {
+          "name": "c08-fresh-library",
+          "route": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "role": "Market Buyer",
+          "sha256": "6ba10dfaa6b8e76e7bcc75b723ccae451b173ac1f7b702486744887ea09b0da4"
+        },
+        {
+          "name": "c09-buyer-pack",
+          "route": "#/so/pack/PACK-ARCHIVE",
+          "role": "Market Buyer",
+          "sha256": "75abadbad3c62a93db4fb6a548634d4e0021caa29b32fe0e5e784fae97a221ec"
+        },
+        {
+          "name": "c10-seller-keeps-pass",
+          "route": "#/so/pack/PACK-ARCHIVE",
+          "role": "OC Owner",
+          "sha256": "8beb9672aeb1adcc4c67727a2ff8ed45228964ad6919b1e1238387ab33b24b27"
+        }
+      ],
+      "results": {
+        "resale": {
+          "soul": "SOUL-DEMO-TINY",
+          "pack": "PACK-ARCHIVE",
+          "pass": "PASS-00102",
+          "epoch": 1,
+          "removed": "PACK-ARCHIVE"
+        }
+      },
+      "errors": []
+    }
+  }
+}
