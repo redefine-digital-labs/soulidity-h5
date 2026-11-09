@@ -81,7 +81,7 @@ function App() {
   useEffect(() => { document.documentElement.dataset.theme = isAC ? 'animacraft' : 'soulidity' }, [isAC])
   const app = { state, route, nav, update, act, flash, request, wallet: () => setModal('wallet') }
   const ac = {
-    templates: <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra} id={id} pinned={extra} />,
+    templates: <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra + '/' + state.role} id={id} pinned={extra} />,
     player: <Player key={id + '/' + extra} id={id} pinned={extra} />, items:<ItemStudio key={id + '/' + extra} id={id} pinned={extra} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer id={id} />, docs: <Resource page="ac-docs" />,
   }
   const so = {
@@ -106,7 +106,7 @@ function App() {
       }}><div><WalletIdentity role={key} /><small>{role.caption}</small></div><span>{currency(state.balances[key])}</span></button>)}</div>
       {state.connected && <FormActions><Button variant="outline" onClick={() => { act(s => { s.connected = false }, 'Demo wallet disconnected'); setModal(null) }}>Disconnect</Button></FormActions>}
     </Modal>}
-    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.3.1" onClose={() => setModal(null)}>
+    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.4" onClose={() => setModal(null)}>
       <Notice>All balances, requests and content in this preview are browser-local simulations.</Notice>
       <div className="list"><Button variant="outline" to="/requests">Saved requests and recovery</Button><Button variant="outline" to="/so/linked/guide">Journey guide</Button>
       <Button variant="danger" onClick={() => setModal('reset')}><RotateCcw size={15} /> Reset demo</Button></div>
@@ -147,7 +147,7 @@ function Header({ ac, onSettings }) {
   </>
 }
 function Footer({ ac }) {
-  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.3.1</span></div>
+  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.4</span></div>
     <Row><Link to="/so/linked/guide">Demo guide</Link><Link to="/ac/templates">Animacraft</Link><Link to="/so/home">Soulidity</Link><Link to="/so/docs">Resources</Link></Row></footer>
 }
 function Home() {
@@ -238,7 +238,7 @@ function resultLinks(record) {
   if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId],['View same Soul','/so/soul/' + r.soulId]]
   if (record.kind === 'activateWardrobeMaker' && r.makerId) return [['Open Item Studio','/ac/items/' + r.makerId + '/v' + r.version],['View same Soul','/so/soul/' + r.soulId],['Return to Wardrobe',record.returnTo]]
   if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open Expansion Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
-  if (r.makerId) return [['Open in Player','/ac/player/' + r.makerId],['Manage Maker','/ac/maker/' + r.makerId]]
+  if (r.makerId) return [['Open in Player','/ac/player/' + r.makerId + (r.version ? '/v' + r.version : '')],['Manage Maker','/ac/maker/' + r.makerId]]
   if (r.collectionId) return [['View Collection','/so/collection/' + r.collectionId],['My Souls','/so/mine/collections'], ...(r.soulId ? [['View member Soul','/so/soul/' + r.soulId]] : [])]
   if (r.soulId) {
     if (record.kind === 'complete') return [['Open in Soulidity','/so/soul/' + r.soulId],['My Souls','/so/mine'],['Return to Player',record.returnTo],['Back to Maker','/ac/maker/' + record.payload.makerId]]
@@ -299,9 +299,16 @@ function RequestPage({ record: r }) {
   const [confirm, setConfirm] = useState('')
   if (!r) return <main className="wrap narrow"><PageTitle title="Saved request unavailable" /><Button to="/requests">Saved requests</Button></main>
   const canAct = app.state.connected && app.state.role === r.actor
+  if (!canAct) return <main className="wrap narrow">
+    <PageTitle title="Saved request"/>
+    <Notice variant="warning"><button className="text-button" onClick={app.wallet}>Switch to the preparing demo wallet</button> to continue.</Notice>
+    <Button variant="outline" to="/requests">Saved requests</Button>
+  </main>
   const final = r.status === 'complete'
   const step = r.phases[r.cursor]
   const p = r.payload
+  const product = r.kind === 'issueItem' && app.state.products.find(row => row.id === p.productId)
+  const pack = r.kind === 'admitPack' && app.state.packs.find(row => row.id === p.packId)
   const labels = {
     review: step?.title, cancelled: 'Review cancelled', rejected: 'Signature declined', unknown: 'Result unknown',
     failed: 'Confirmed failure', archived: 'Request archived', complete: 'Confirmed',
@@ -329,15 +336,18 @@ function RequestPage({ record: r }) {
       {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ]]} />}
       {r.error && <Notice variant="warning">{r.error}</Notice>}
       {!final && r.status !== 'archived' && <>
-        {(r.kind === 'enableWardrobe' || p.uploadedWardrobe) && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
+        {r.kind === 'enableWardrobe' && <Notice variant="warning">This confirms permanent Wardrobe access for the current Soul. The owner can still change its equipped items.</Notice>}
+        {p.uploadedWardrobe && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
         <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />
+        {product && <Meta rows={[[ 'Item Product',p.productId ],['Maker release',product.makerId + ' · V' + product.makerVersion],
+          ['Target Part',product.slot],['Recipient',roles[p.recipient]?.name || p.recipient]]}/>}
+        {pack && <Meta rows={[[ 'Pack release',pack.id ],['Maker release',pack.makerId + ' · V' + pack.makerVersion]]}/>}
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
         {p.equipmentRevision != null && <Meta rows={[[ 'Reviewed equipment revision',p.equipmentRevision ]]}/> }
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
         {p.changes?.length > 0 && <Meta rows={p.changes.map(change => ['Slot update ' + (p.changes.indexOf(change) + 1),change])} />}
         {p.remove?.length > 0 && <Notice variant="warning">Equipment to be removed on listing: {p.remove.join(', ')}. Standalone Items return to the seller’s inventory.</Notice>}
       </>}
-      {!canAct ? <Notice variant="warning"><button className="text-button" onClick={app.wallet}>Switch to the preparing demo wallet</button> to continue.</Notice> : <>
         {r.status === 'review' && <>
           <Field label="Simulated wallet response" value={outcome} onChange={setOutcome} options={[
             ['confirm','Approve and confirm'],['rejected','Decline signature'],['unknown','Sign · result unknown'],['failed','Simulate confirmed failure'],
@@ -359,10 +369,9 @@ function RequestPage({ record: r }) {
           <Row><Button variant="ghost" onClick={() => setConfirm('archive')}>Stop retrying request</Button>
             {r.kind.toLowerCase().includes('loadout') && <Button variant="ghost" onClick={() => setConfirm('rebase')}>Rebase on current library</Button>}</Row>
         </>}
-      </>}
       {final && <Row>{links.map(([label, path], i) => <Button key={label} to={path} variant={i ? 'outline' : 'primary'}>{label} <ArrowRight size={14}/></Button>)}</Row>}
       <details><summary>Review phases and receipts</summary><ol className="phases">{r.phases.map((p,i) => <li key={i}><span>{p.title}</span><code>{r.receipts[i]?.ref || 'Pending'}</code><span>{currency(p.amount)}</span></li>)}</ol></details>
-      {canAct && <RecoveryBackup record={r} />}
+      <RecoveryBackup record={r} />
     </section>
     {confirm && <Modal title={confirm === 'archive' ? 'Stop retrying this request?' : 'Rebase this library request?'} onClose={() => setConfirm('')}>
       <p>Confirmed phases remain recorded. A signed unknown request must be queried first.</p>
