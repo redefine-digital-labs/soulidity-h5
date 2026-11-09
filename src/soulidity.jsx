@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Bookmark, Box, ChevronRight, Copy, Download, Layers, Plus, RefreshCcw, Search, SlidersHorizontal, Wallet } from 'lucide-react'
 import { ART, activeRequest, basicLook, canRead, currency, defaultParts, lookB, names, ownerAsset, phase, roles, splitPrice, verifyEquipmentTarget } from './model'
 import { download, getFile, storeFile } from './files'
@@ -140,10 +140,16 @@ export function SoulDetail({ id, section }) {
   const app = useApp()
   const s = ownerAsset(app.state,'soul',id)
   const [wayfinderPreview,setWayfinderPreview] = useState(false)
+  const previewPanel = useRef(null)
+  const inlineTryOn = s?.id === 'SOUL-WAYFINDER' && !s.original && section === 'wardrobe'
+  useEffect(() => {
+    if (inlineTryOn) previewPanel.current?.scrollIntoView({block:'start'})
+  },[inlineTryOn])
   if (!s) return <main className="wrap"><Notice>Soul unavailable. Check the original receipt or open My Souls.</Notice><Button to="/so/mine">My Souls</Button></main>
   const owner = app.state.connected && app.state.role === s.owner
   const tab = soulTabs.some(([id]) => id === section) ? section : 'info'
   const wardrobePath = '/so/soul/' + s.id + '/wardrobe'
+  const wayfinder = s.id === 'SOUL-WAYFINDER' && !s.original
   const bound = makerRelease(app.state,s.makerId,s.makerVersion)
   const latestVersion = bound?.maker.versions.at(-1)?.number
   return <main className="wrap">
@@ -153,13 +159,13 @@ export function SoulDetail({ id, section }) {
         <h1>{s.name}</h1><p>{s.description}</p><Meta rows={[[ 'Soul ID',<code data-testid="detail-soul">{s.id}</code> ],['OC ID',s.ocId],['Current owner',roles[s.owner].name]]} />
         <Row>{tab !== 'wardrobe' && s.original && owner && <Button to={'/so/wardrobe/' + s.id}><Layers size={16}/> Open Wardrobe</Button>}
           {tab !== 'wardrobe' && !s.original && owner && s.price === null && <Button to={'/so/wardrobe-setup/' + s.id}><Layers size={16}/> Set up wardrobe</Button>}
-          {tab !== 'wardrobe' && (!owner || (!s.original && s.price !== null)) && <Button variant="outline" to={wardrobePath}><Layers size={16}/> View Wardrobe status</Button>}
-          {s.id === 'SOUL-WAYFINDER' && !s.original && <Button variant="outline" onClick={() => setWayfinderPreview(true)}><Layers size={16}/> Preview Wayfinder equipment</Button>}<BookmarkButton id={s.id} type="soul" /></Row>
+          {tab !== 'wardrobe' && (wayfinder || !owner || (!s.original && s.price !== null)) && <Button variant="outline" to={wardrobePath}><Layers size={16}/> {wayfinder ? 'Try Wardrobe' : 'View Wardrobe status'}</Button>}
+          {tab !== 'wardrobe' && wayfinder && <Button variant="outline" onClick={() => setWayfinderPreview(true)}><Layers size={16}/> Preview Wayfinder equipment</Button>}<BookmarkButton id={s.id} type="soul" /></Row>
         <div id="soul-trade"><TradeActions asset={s} type="soul" /></div>
       </div>
     </section>
     <Tabs values={soulTabs} active={tab} onChange={t => app.nav('/so/soul/' + s.id + '/' + t)} />
-    <section className="panel stack" key={s.id + '/' + app.state.role + '/' + s.epoch + '/' + tab}>
+    <section ref={previewPanel} className={'panel stack' + (inlineTryOn ? ' wayfinder-preview-panel' : '')} key={s.id + '/' + app.state.role + '/' + s.epoch + '/' + tab}>
       {tab === 'info' && <>
         <h2>Origin and identity</h2>
         <Meta rows={[[ 'Source',s.origin ],['State object',s.stateId],['Ownership epoch',s.epoch],['Creator',roles[s.creator]?.name],['World',s.world || 'Neon Archive'],['Tags',s.tags || '—'],
@@ -175,7 +181,8 @@ export function SoulDetail({ id, section }) {
         </div>
       </>}
       {tab === 'wardrobe' && <>
-        <Row><Layers size={19}/><h2>Wardrobe &amp; equipment</h2><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Permanently enabled' : 'Setup available'}</Badge></Row>
+        <Row><Layers size={19}/><h2>Wardrobe &amp; equipment</h2><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Permanently enabled' : wayfinder ? 'Try-on available' : 'Setup available'}</Badge></Row>
+        {wayfinder ? <WayfinderTryOn soul={s} owner={owner} /> : <>
         {s.original ? <>
           <Meta rows={[[ 'Bound Maker release',s.makerId + ' · V' + s.makerVersion ],['Equipment revision',s.revision],['Status',s.price === null ? 'Held by current owner' : 'Listed · equipment read-only']]} />
           <p>Wardrobe, the original artwork and the bound release stay with this Soul. The current owner can change or remove individual selections and keep private saved looks.</p>
@@ -186,6 +193,7 @@ export function SoulDetail({ id, section }) {
           : <Notice>Use Delist above to enable setup.</Notice>
           : <><Notice>{s.price === null ? 'The current owner can set up or use this Wardrobe.' : 'Buy this Soul above to become its current owner and manage Wardrobe. Paid Pack passes and standalone Items stay with the seller.'}</Notice>
             <Button variant="outline" onClick={app.wallet}>Switch demo wallet</Button></>}
+        </>}
         <Link to="/so/linked/roles">Wardrobe, Pack and resale rules</Link>
       </>}
       {tab === 'character' && <><h2>Soul Character</h2>{canRead(app.state,s,'character') ? <><pre>{s.persona || 'No persona document.'}</pre>{s.persona && <Button variant="outline" onClick={() => download('soul.md',s.persona,'text/markdown')}><Download size={14}/> Download soul.md</Button>}</> : <Locked soul={s} scope="character" />}</>}
@@ -198,31 +206,54 @@ export function SoulDetail({ id, section }) {
   </main>
 }
 function WayfinderTryOn({ soul, owner, close }) {
+  const app = useApp()
   const [signal,setSignal] = useState('teal')
   const data = wayfinderLayers()
+  const setupPath = '/so/wardrobe-setup/' + soul.id
+  const draftKey = app.state.role + '/wardrobe-setup/' + soul.id
+  const existingDraft = app.state.drafts[draftKey]
   const trade = () => {
-    close()
+    close?.()
     requestAnimationFrame(() => {
-      const action = document.querySelector('#soul-trade button')
-      action?.scrollIntoView({block:'center'})
-      action?.focus({preventScroll:true})
+      const controls = document.getElementById('soul-trade')
+      controls?.scrollIntoView({block:'center'})
+      controls?.querySelector('button')?.focus({preventScroll:true})
     })
   }
-  return <Modal title="Preview Wayfinder equipment" label="TRY-ON · THIS SOUL" onClose={close} wide>
-    <div className="split">
-      <figure className="wardrobe-figure"><Art src={soul.cover} alt="Original Wayfinder artwork"/><figcaption>Original cover</figcaption></figure>
-      <figure className="wardrobe-figure"><Composition look={{base:'base',signal}} parts={data.parts} label="Wayfinder equipment try-on"/><figcaption>Try-on · Signal overlay</figcaption></figure>
+  const useDemo = () => {
+    app.act(s => {
+      if (!s.drafts[draftKey]) {
+        if (signal !== 'none') data.parts[1].defaultItem = signal
+        s.drafts[draftKey] = data
+      }
+    })
+    app.nav(setupPath)
+  }
+  const actions = owner && soul.price === null
+    ? <Button onClick={useDemo}>{existingDraft ? 'Continue wardrobe setup' : 'Use demo layers to set up'}</Button>
+    : soul.price !== null ? <Button variant="outline" onClick={trade}>{owner ? 'Go to listing controls' : 'Go to purchase'}</Button>
+    : <Button variant="outline" onClick={app.wallet}>Switch demo wallet</Button>
+  const preview = <>
+    {!close && <p>Try an equipment style on Wayfinder and compare it with the original cover.</p>}
+    <div className="row" role="group" aria-label="Signal overlay styles">
+      {[['teal','Teal signal'],['amber','Amber signal'],['none','Remove overlay']].map(([id,label]) =>
+        <Button key={id} variant={signal === id ? 'primary' : 'outline'} aria-pressed={signal === id} onClick={() => setSignal(id)}>{label}</Button>)}
     </div>
-    <Row><Button variant={signal === 'teal' ? 'primary' : 'outline'} onClick={() => setSignal('teal')}>Teal signal</Button>
-      <Button variant={signal === 'amber' ? 'primary' : 'outline'} onClick={() => setSignal('amber')}>Amber signal</Button>
-      <Button variant="outline" onClick={() => setSignal('none')}>Remove overlay</Button></Row>
-    <Notice>This try-on uses demo overlays and leaves the current Soul unchanged. The holder can save equipment after setting up the Wardrobe.</Notice>
-    <FormActions onBack={close} back="Close preview">
-      {owner && soul.price === null ? <Button to={'/so/wardrobe-setup/' + soul.id}>Set up wardrobe</Button>
-        : soul.price !== null && <Button onClick={trade}>{owner ? 'Go to listing controls' : 'Go to purchase'}</Button>}
-    </FormActions>
+    <div className="wardrobe-figures compare wayfinder-figures">
+      <figure className="wardrobe-figure"><Art src={soul.cover} alt="Original Wayfinder artwork"/><figcaption>Original cover</figcaption></figure>
+      <figure className="wardrobe-figure"><Composition look={{base:'base',signal}} parts={data.parts} label="Wayfinder equipment try-on"/>
+        <figcaption aria-live="polite">Try-on · {signal === 'none' ? 'No overlay' : signal === 'amber' ? 'Amber signal' : 'Teal signal'}</figcaption></figure>
+    </div>
+    <Notice>These demo styles are ready to try. {soul.price !== null
+      ? owner ? 'Delist Wayfinder to set up its permanent wardrobe and save equipment.' : 'Buy Wayfinder to set up its permanent wardrobe and save equipment.'
+      : owner ? 'Enable the permanent wardrobe, then equip these styles on this Soul.' : 'The current owner can set up the wardrobe and save equipment.'}</Notice>
+  </>
+  if (close) return <Modal title="Preview Wayfinder equipment" label="TRY-ON · THIS SOUL" onClose={close} wide>
+    {preview}<FormActions onBack={close} back="Close preview">{actions}</FormActions>
   </Modal>
+  return <div className="stack">{preview}<Row>{actions}{owner && soul.price === null && !existingDraft && <Link to={setupPath}>Set up with my own PNGs</Link>}</Row></div>
 }
+
 function Locked({ soul, scope }) {
   const app = useApp()
   const offer = soul.accessPrices[scope]

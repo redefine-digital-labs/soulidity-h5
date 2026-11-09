@@ -56,3 +56,8 @@ v1.2 在确认开启后永久保留 Wardrobe。草稿与试穿可以取消；空
 [角色旅程图文](ROLE-JOURNEYS.md) 从既有前端和 v3 截图出发，按身份记录入口、步骤、交接和检查项。恢复 Creator 的原 Parts 列表与 Soulidity 导航次序。Soul 详情的 Wardrobe 页签显示绑定版本和当前角色可用操作。
 
 [第一轮记录](qa/conflict-round-1.json) 固定 v1.2.0 基线及六组实测结果。[第二轮记录](qa/conflict-round-2.json) 用 v1.3.0 构建复跑同组场景。运行 `node qa/conflict-browser.mjs` 复查第二轮。仅在 v1.2.0 基线服务下使用 `AUDIT_ROUND=1` 复现第一轮。原旅程和装备回归见 [通用浏览器结果](qa/browser-result.json) 与 [装备浏览器结果](qa/equipment-result.json)。
+
+
+## v1.3.1 Wayfinder 就地试穿
+
+Wayfinder 的 Wardrobe 页签直接展示原封面与可切换的示例叠层。挂牌期间可试穿。持有人撤单或买入后，可以带示例图层继续配置并确认永久开启。[逐步实走与截图](docs/role-walkthrough/01-upload-wardrobe.md#在-wayfinder-先体验换装) · [复跑结果](qa/conflict-round-3.json)

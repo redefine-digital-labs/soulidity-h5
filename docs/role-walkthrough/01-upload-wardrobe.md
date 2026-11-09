@@ -62,8 +62,21 @@
 
 ## 已上传过封面的 Soul 怎么补
 
-从 [My Souls](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/mine) 打开自己持有的未挂牌 Soul。进入 `Wardrobe → Set up wardrobe`，按步骤 2 和 3 上传底图和同尺寸 PNG。点 `Review wardrobe setup → Create Soul equipment`，依次确认存储和创建装备状态。挂牌中的 Soul 先撤单。已有公开例子可先从 [Wayfinder 的 Wardrobe 页签](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/soul/SOUL-WAYFINDER/wardrobe) 看入口和挂牌提示。
+从 [My Souls](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/mine) 打开自己持有的未挂牌 Soul。进入 `Wardrobe → Set up wardrobe`，按步骤 2 和 3 上传底图和同尺寸 PNG。点 `Review wardrobe setup → Create Soul equipment`，依次确认存储和创建装备状态。挂牌中的 Soul 先撤单。已有公开例子可先从 [Wayfinder 的 Wardrobe 页签](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/soul/SOUL-WAYFINDER/wardrobe) 直接试穿，再核对挂牌提示。
 
 **验收**　审核弹窗显示原 Soul ID 和 `Original cover · Retained`。点结果中的 `View same Soul`，前后的 Soul ID、OC ID 与封面一致，衣柜已开启。
 
 ![A10 · 给先前只传封面的 Soul 补配置时审核同一 Soul](screens/a10-existing-soul-review.jpg)
+
+
+## 在 Wayfinder 先体验换装
+
+打开 [Wayfinder → Wardrobe](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/soul/SOUL-WAYFINDER/wardrobe)，页签内直接点 `Teal signal`、`Amber signal` 或 `Remove overlay`，对照原封面与试穿。挂牌期间也可以试穿。
+
+- 挂牌持有人要保存装备，先从 `Go to listing controls` 撤单。买家从 `Go to purchase` 完成购买后成为持有人。
+- 持有人回到该页签，选中想用的叠层，点 `Use demo layers to set up`。想用自己的文件则点 `Set up with my own PNGs`。如果已经有配置草稿，继续原草稿。
+- 审核并确认永久开启后，点 `Open Wardrobe` 进入真正可保存的衣柜。
+
+**验收**　v1.3.1 实跑核对了挂牌期间切换叠层时的画面和选中状态，试穿期间演示账本未写入。买家买入后从同一 Soul 的页签进入，所选 Amber 成为设置草稿的默认样式，确认后可换装。
+
+![Wayfinder · v1.3.1 页签内直接选择 Amber signal 并与原封面对照](screens/wayfinder-v1.3.1-try-on.jpg)
