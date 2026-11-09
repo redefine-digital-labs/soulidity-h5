@@ -1,0 +1,211 @@
+{
+  "build": "v1.4.0 / d92cd1b",
+  "appJs": {
+    "url": "http://127.0.0.1:8802/app.js",
+    "http": 200,
+    "sha256": "d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e"
+  },
+  "originalNft": {
+    "id": "NFT-STARFARER-001",
+    "fixtureHolder": "NFT Holder",
+    "demoAddress": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+  },
+  "desktop": {
+    "nav": "Soulidity → + New → Personal Join",
+    "joinRoute": "#/so/create/join",
+    "walletGate": {
+      "default": "Maker Creator",
+      "disconnected": true,
+      "wrongWallet": "OC Owner",
+      "wrongWalletSelection": false,
+      "correctWallet": "NFT Holder"
+    },
+    "selection": {
+      "requiredValidation": true,
+      "noMatch": true,
+      "byId": true,
+      "backPreservedSelectionAndContent": true,
+      "previewBackPreservedContent": true
+    },
+    "prepared": {
+      "status": "review",
+      "cursor": 0,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 100,
+      "linkedSouls": []
+    },
+    "storageConfirmed": {
+      "status": "review",
+      "cursor": 1,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        }
+      ],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 99.96,
+      "linkedSouls": []
+    },
+    "completed": {
+      "status": "complete",
+      "cursor": 2,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        },
+        {
+          "ref": "REQ-00101/2/1",
+          "amount": 0.06,
+          "action": "Issue Soul layer"
+        }
+      ],
+      "results": {
+        "soulId": "SOUL-00102"
+      },
+      "attempts": 1,
+      "queries": 0,
+      "balance": 99.9,
+      "linkedSouls": [
+        "SOUL-00102"
+      ]
+    },
+    "result": {
+      "soulId": "SOUL-00102",
+      "stateId": "STATE-00102",
+      "ocId": "OC-00102",
+      "owner": "nft",
+      "epoch": 0,
+      "cover": "./assets/oc/oc-look-a.png",
+      "originalNft": "NFT-STARFARER-001",
+      "price": null,
+      "route": "#/so/soul/SOUL-00102",
+      "reloadVerified": true,
+      "persona": "TINY Starfarer keeps a route journal and asks before sharing it.",
+      "memory": "First memory: the original Starfarer NFT stayed in my wallet when I opened this archive.",
+      "foundInMySouls": true
+    },
+    "duplicate": {
+      "resultLabel": "Last completed Personal Join",
+      "opensSameRequest": "REQ-00101",
+      "extraRequests": 0,
+      "extraCharges": 0,
+      "extraSouls": 0
+    }
+  },
+  "mobile": {
+    "viewport": "390×844",
+    "nav": "Open menu → Expand to Soul",
+    "selected": "NFT-STARFARER-001",
+    "continued": "Add a Soul layer",
+    "horizontalOverflow": false
+  },
+  "recovery": {
+    "context": "Fresh isolated ledger; sample IDs restart independently",
+    "cancelled": {
+      "status": "cancelled",
+      "cursor": 0,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 100,
+      "linkedSouls": []
+    },
+    "returnedToPreviewAndSameRequest": true,
+    "rejected": {
+      "status": "rejected",
+      "cursor": 1,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        }
+      ],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 99.96,
+      "linkedSouls": []
+    },
+    "unknown": {
+      "status": "unknown",
+      "cursor": 1,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": "REQ-00101/2/1",
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        }
+      ],
+      "results": {},
+      "attempts": 1,
+      "queries": 0,
+      "balance": 99.96,
+      "linkedSouls": []
+    },
+    "retryWhileUnknown": "no-op",
+    "stopWhileUnknown": "blocked; query original first",
+    "wrongWalletSavedRequests": "empty",
+    "wrongWalletDirectRequest": "blocked; select preparing wallet",
+    "originalRequestAfterReload": true,
+    "recovered": {
+      "status": "complete",
+      "cursor": 2,
+      "actor": "nft",
+      "nftId": "NFT-STARFARER-001",
+      "signed": null,
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04,
+          "action": "Review storage cost"
+        },
+        {
+          "ref": "REQ-00101/2/1",
+          "amount": 0.06,
+          "action": "Issue Soul layer"
+        }
+      ],
+      "results": {
+        "soulId": "SOUL-00102"
+      },
+      "attempts": 1,
+      "queries": 1,
+      "balance": 99.9,
+      "linkedSouls": [
+        "SOUL-00102"
+      ]
+    },
+    "detailAfterReload": "SOUL-00102",
+    "wrongWalletMemory": "locked and no append action"
+  },
+  "browserErrors": []
+}
