@@ -47,3 +47,20 @@
 | **V03-09 · 一般 · 新** | 公开 Sprite `SPRITE-00104` 因过滤私有条目从持有人 V2 变成访客 V1，分享编号与历史记录不一致。 | 沿用原 `versionIndex`；同 ID 在两种权限下显示同版本，访客仍不见私有条目。 [访客历史](round-3-screens/22-d-public-sprite-guest.jpg) |
 | **V03-10 · 润色 · 新** | 访客能用通用标题差异分辨请求 ID 是否存在。实际有效 ID 为 Saved request，虚构 ID 为 Saved request unavailable，详情字段均已隐藏。 | 用同一未授权模板呈现不存在和无权请求；连接原钱包后仍可恢复原 ID，已知不存在的 ID 明确给空态。 |
 | **V03-11 · 润色 · 新** | Remove overlay 会把画布改为无叠层，但练习槽及背包仍标 Amber 已装备。动作名未说明只改预览。 | 保留原 slot 和背包组件，改成 `Preview without overlay` 并明确当前练习槽；要从槽位移除则保留 `Unequip`。验收两个动作的视觉反馈和槽位变化可区分。 [证据](round-3-screens/08-d-wardrobe-remove-overlay.jpg) |
+
+## 目标原型
+
+目标图使用同一 v1.4.0 的 CSS、卡片、按钮、弹窗、实际画布和 Wayfinder 素材。在独立会话走到对应状态，再在浏览器临时调整布局、文字和反馈，所有图标记 `TARGET PROTOTYPE`。以下目标动作、布局和权限反馈中标为「建议」的部分待实现。现状实跑图见上文，买入、授权和永久衣柜画面取自真实完成的本地模拟结果。
+
+| 图与操作入口 | 用户看见什么与完成判据 | 来源 |
+| --- | --- | --- |
+| **01 · 公开市场**。未连接打开 `#/so/market` → `View Soul`。 | 无需连接就能搜索、筛选并看见 Wayfinder 挂牌卡与 12.00 demo USDC。View Soul 打开同一资产详情。 | 沿用 J40 市场标题、搜索、FilterTabs 和 H5 卡片。公开开场提示及卡片 CTA 文案为建议。 [01 市场](round-3-prototypes/01-public-market.jpg) |
+| **02 · 移动详情**。打开 `#/so/soul/SOUL-WAYFINDER`。 | 名称、Soul ID、持有人、价格、Buy Soul 和单个 Try Wardrobe 在首屏。明细折叠可展开，封面仍在同页。目标图在 390 和 320 中均显示完整的购买/练习按钮；320 的导航菜单边缘也在窗口内。 | 沿用 J29 listing panel 的交易聚合、v1.4 封面及 Button。窄屏身份排序、折叠和紧凑 Connect 为建议。 [02 · 390](round-3-prototypes/02-mobile-listing-detail.jpg) · [02 · 320](round-3-prototypes/02b-320-listing-detail.jpg) |
+| **03 · 练习**。Try Wardrobe → Amber signal → Equip。 | 练习槽、背包和画布同时显示 Amber。Replace / Unequip 写明只在练习中生效，Preview without overlay 只切画布。Go to purchase 回到同一 Soul 的购买入口。验收以画布变化、练习槽状态和账本前后相同为准。 | 沿用 v1.4 EquipmentBoard 和素材。参照 J35B 的装备/原图分离；公开练习措辞及身份提示为建议。 [03 练习状态](round-3-prototypes/03-amber-practice.jpg) |
+| **04 · 连接钱包**。Go to purchase → Buy Soul。 | 弹窗显示 TINY Wayfinder、模拟报价和 Market Buyer。建议选角后继续到报价；关窗回练习并恢复触发按钮焦点。连接本身不创建待审请求。 | 沿用 J03 保留原任务的连接交互和 v1.4 角色选择器。带资产的提示、连接后继续到报价为建议；v1.4 实跑需再点一次 Buy Soul。 [04 连接](round-3-prototypes/04-connect-for-checkout.jpg) |
+| **05 · 结账前审核**。选 Market Buyer → Review purchase。 | 显示同一 Soul、卖家、费用分配、交付范围和醒目的 12.00 demo USDC Buyer total。Cancel 返回；Continue to demo approval 才创建模拟待审请求。 | 沿用 J43 的 Total / Back 层级及 v1.4 报价、模拟费率。突出总额及改写 CTA 为建议。 [05 报价](round-3-prototypes/05-review-purchase.jpg) |
+| **06A · 购买后交付**。`#/request/REQ-00101` → Approve and continue → Open purchased Soul。 | 收据 1 of 1 confirmed，交付 `SOUL-WAYFINDER`，Market Buyer 在 My Souls 持有同一对象，主按钮回到该对象。 | 沿用 v1.4 成功回执和 View asset 的去向；主按钮文案及交付横条为建议。 [06A 确认交付](round-3-prototypes/06a-purchase-confirmed.jpg) |
+| **06B → 06C · 持有后实际衣柜**。Open purchased Soul → Wardrobe → Amber signal → Use demo layers to set up → Review wardrobe setup → Create Soul equipment → 两步确认 → Open Wardrobe。 | 启用前可核对同一 Soul、原封面、画布和 Amber 默认槽。完成后 `#/so/wardrobe/SOUL-WAYFINDER` 显示 Current、修订 1 和 Amber，刷新仍保持，持有人可以卸下。 | 沿用 v1.4 配置和真实渲染、J35B Current equipped appearance。审核中显示 Amber、结果页标明持有人和已保存状态为建议。 [06B 永久开启审核](round-3-prototypes/06b-confirm-permanent-setup.jpg) · [06C 刷新后当前外观](round-3-prototypes/06c-owner-current-equipment.jpg) |
+| **07 → 08 · 内容未获权和已获权**。详情 → Soul Character（`/character`）→ Connect to check access → 选择持有明确 Soul Character grant 的 Market Buyer。 | 未获权只显示公有封面、挂牌和 Restricted；连接到无授权钱包仍看不到正文。连接到已获权的钱包后在同页显示正文与 Download soul.md，Memory 继续锁定。 | 沿用 J30/J33 的内容范围和 H5 权限读取；就地连接 CTA、已获权标记为建议。授权与下载在独立会话实际验证。 [07 未获权](round-3-prototypes/07-content-restricted.jpg) · [08 已获权](round-3-prototypes/08-content-granted.jpg) |
+| **09A → 09B · 私有 Sprite 权限消失**。详情 → Sprite（`/sprite`）→ 有权时 Open；从同源另一标签断开。 | 有权才出现私有预览和两个下载动作。目标行为是在 A 页立即关闭私有弹窗，原图、文件名和下载入口撤掉，只留公开 V2 及可打开按钮。重新连接有权钱包可从历史重新打开。 | 沿用 J31、原详情 viewer / authority 的 Workspace 重置和稳定 `versionIndex`。关闭反馈为建议；此自动关闭是 V03-02 的修复目标。 [09A 私有已获权](round-3-prototypes/09a-sprite-owner-granted.jpg) · [09B 权限结束](round-3-prototypes/09b-sprite-after-disconnect.jpg) |
+| **10 · 改价后的购买分支**。旧待审请求在卖家改价后提交。 | 显示旧 12.00、新 13.00 和零确认。Review updated quote 进入新报价，旧明细可展开；新确认前余额、收据与持有人保持原值。 | 沿用 v1.4 真实失败请求和 J43 报价审核。直接新报价按钮及折叠旧价为建议。 [10 陈旧报价](round-3-prototypes/10-stale-quote-recovery.jpg) |
