@@ -1,0 +1,187 @@
+{
+  "observedAt": "2026-11-09T23:43:21+03:00",
+  "repository": "redefine-digital-labs/soulidity-h5",
+  "private": true,
+  "defaultBranch": "main",
+  "atlasBase": "0b3cfce9846f7b82834777f15490f33134bb15ab",
+  "h5HistoricalProduct": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "h5HistoricalPublicationRecord": "cc5cf99f71f1ae359f617a3e1f972f538744a93d",
+  "scope": "Point-in-time branch observations before the release task submission; heads alone prove no test or deployment.",
+  "branches": [
+    {
+      "branch": "main",
+      "scope": "默认分支",
+      "localCommit": "aaa414b7acaf1e015b5869742c04631962ca0d4f",
+      "remoteCommit": "aaa414b7acaf1e015b5869742c04631962ca0d4f",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/ecosystem-role-atlas",
+      "scope": "总控台账",
+      "localCommit": "8c3f18190622fa3b1dc1b44128199d9f83f0e7a1",
+      "remoteCommit": "8c3f18190622fa3b1dc1b44128199d9f83f0e7a1",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/journey-prototype-h5",
+      "scope": "旧 H5 发布记录",
+      "localCommit": "cc5cf99f71f1ae359f617a3e1f972f538744a93d",
+      "remoteCommit": "cc5cf99f71f1ae359f617a3e1f972f538744a93d",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/journey-entry",
+      "scope": "旧角色入口与验收",
+      "localCommit": "371c8d4f9a5ed3097ced85f75feb7dffc80d2911",
+      "remoteCommit": "371c8d4f9a5ed3097ced85f75feb7dffc80d2911",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/ecosystem-v2-integration",
+      "scope": "本轮集成",
+      "localCommit": "cc5cf99f71f1ae359f617a3e1f972f538744a93d",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/ecosystem-v2-acceptance",
+      "scope": "本轮独立验收",
+      "localCommit": "0b3cfce9846f7b82834777f15490f33134bb15ab",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-release-ops",
+      "scope": "本轮发布原型",
+      "localCommit": "0b3cfce9846f7b82834777f15490f33134bb15ab",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-01-visitor",
+      "scope": "角色 01",
+      "localCommit": "65bd99adcde6931cb683b027ae3845bc2ca81ae2",
+      "remoteCommit": "750ca1fc6c133e757ab2a8224aa7fd79fddb7505",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-02-uploader",
+      "scope": "角色 02",
+      "localCommit": "ee57d46fd71b7585b206f7ae1b822b13de066f1b",
+      "remoteCommit": "136854e8600621bd706f0d262c6d790a442f68c9",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-03-maker",
+      "scope": "角色 03",
+      "localCommit": "4c88ae690a094a21a497af4401df407bb10c1e20",
+      "remoteCommit": "8238f436eb2ec43bdc008aeea66647db46044b17",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-04-player",
+      "scope": "角色 04",
+      "localCommit": "52450b8ad5465b7340c7bc65bb096377bafbe451",
+      "remoteCommit": "8321a6fcd4632cc717c9133a10ae08ae91c637d5",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-05-item-author",
+      "scope": "角色 05",
+      "localCommit": "db3c421916154c2185cfa7a4d5630971d6c4764b",
+      "remoteCommit": "b1978b4b1ddd42b3826a8f93488b3406ea7245c7",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-06-reviewer",
+      "scope": "角色 06",
+      "localCommit": "55b3ed8631533afa258594f95ee59abd723da8c5",
+      "remoteCommit": "cf5e5125d8a4dbaedf45dc01be6a5ed1d1332e48",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-07-wearer",
+      "scope": "角色 07",
+      "localCommit": "eaf018f72f8a9fbff09b4cad4e26c1bbe0aa12e2",
+      "remoteCommit": "eaf018f72f8a9fbff09b4cad4e26c1bbe0aa12e2",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-08-pack-author",
+      "scope": "角色 08",
+      "localCommit": "6d449f1c224c2c9d5c59daefb6c8409bcda318fa",
+      "remoteCommit": "2f3d13774fd2f6b92fd06be1e95273d70aae49e8",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-09-resale",
+      "scope": "角色 09",
+      "localCommit": "ac4dbd249ce0860e98be776ebb3adbfd2a64fd55",
+      "remoteCommit": "d9199fdb3b546a02f1ed1d00b7dcb134e55e2a31",
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-10-oc-grow",
+      "scope": "角色 10",
+      "localCommit": "2d0d970b610641eefb8e5c01f16102a11844e963",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-11-oc-import",
+      "scope": "角色 11",
+      "localCommit": "6ba5bf5b9b3aaa50da20b6861e556223e659573c",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-12-nft-join",
+      "scope": "角色 12",
+      "localCommit": "5299643abd9ad18016718737dc1d6492c6c11ba3",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-13-collection-author",
+      "scope": "角色 13",
+      "localCommit": "875b8f22a14f128783d9b15413d4ffe12c132e27",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-14-collection-right",
+      "scope": "角色 14",
+      "localCommit": "cdfd37e8001c81d0063f0b1d2cdf7ef4cd8878c2",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-15-memory-collaborator",
+      "scope": "角色 15",
+      "localCommit": "dafece6f97384002ce768243178a3396e3a8dc38",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-16-content-reader",
+      "scope": "角色 16",
+      "localCommit": "bcf8fa98ff0597102dcb3058524aa33ccdc45279",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-17-component-trader",
+      "scope": "角色 17",
+      "localCommit": "7636699706e0e3e68462a73c7c1b4c85a06d045c",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    },
+    {
+      "branch": "codex/role-18-soul-seller",
+      "scope": "角色 18",
+      "localCommit": "8f2c8f963d9315d34d5e4daf163a788f2880a468",
+      "remoteCommit": null,
+      "currentRoundAccepted": false
+    }
+  ]
+}

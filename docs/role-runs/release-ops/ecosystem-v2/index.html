@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="soulidity">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发布工作台原型 · Soulidity × Animacraft</title>
+  <link rel="stylesheet" href="../../../../dist/theme.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script defer src="scenarios.js"></script>
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <header class="release-header">
+    <div class="release-wrap release-top">
+      <a class="release-brand" href="#G01.01/1">Soulidity <span>× Animacraft</span></a>
+      <nav aria-label="设计资料">
+        <a href="coverage.md">覆盖表</a>
+        <a href="handoff.md">集成交接</a>
+      </nav>
+    </div>
+  </header>
+  <main class="release-wrap release-main">
+    <div class="release-intro">
+      <p class="release-label">产品设计 · 发布任务</p>
+      <h1>发布工作台原型</h1>
+      <p>按角色查看对象、权限、费用与原回执，沿同一对象继续交接。</p>
+    </div>
+    <p class="release-notice"><strong>设计补图</strong> · 使用合成对象与预设状态。按钮只切换原型画面。</p>
+    <div class="release-grid">
+      <aside aria-label="角色与情境" class="release-panel release-picker">
+        <label for="release-role">角色职责</label>
+        <select id="release-role"></select>
+        <nav id="release-cases" aria-label="该角色的情境"></nav>
+      </aside>
+      <section id="release-view" aria-label="旅程详情"></section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Reuse the published H5 theme tokens. Layout applies to this document only. */
+body { margin: 0; font: 15px/1.55 var(--ui-font-body, system-ui), sans-serif; color: var(--ui-text); background: var(--ui-bg); }
+a { color: inherit; }
+.release-wrap { width: min(100% - 40px, 1120px); margin-inline: auto; }
+.release-header { border-bottom: 1px solid var(--ui-border); background: var(--ui-nav-bg); }
+.release-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; }
+.release-top nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+.release-top nav a { color: var(--ui-brand-text); }
+.release-brand { font-weight: 750; font-size: 17px; text-decoration: none; }
+.release-brand span, .release-intro > p:last-child, .release-summary { color: var(--ui-muted); }
+.release-main { padding-block: 28px 44px; }
+.release-intro h1 { font-size: clamp(25px, 4vw, 38px); line-height: 1.18; margin: 4px 0 8px; }
+.release-intro p, .release-panel p { margin: 0; }
+.release-label { color: var(--ui-brand-text); font-weight: 700; font-size: 12px; }
+.release-notice { margin: 18px 0; padding: 10px 14px; border: 1px solid var(--ui-border); border-radius: var(--radius-sm); background: var(--ui-soft-action); }
+.release-grid { display: grid; grid-template-columns: 245px minmax(0, 1fr); align-items: start; gap: 16px; }
+.release-panel { min-width: 0; border: 1px solid var(--ui-border); border-radius: var(--radius); background: var(--ui-surface); overflow-wrap: anywhere; }
+.release-picker, .release-screen { padding: 16px; }
+.release-picker label { display: block; font-size: 13px; color: var(--ui-muted); margin-bottom: 6px; }
+.release-picker select { width: 100%; padding: 9px; background: var(--ui-control-bg); color: var(--ui-text); border: 1px solid var(--ui-border-strong); border-radius: var(--radius-sm); }
+.release-picker nav { display: grid; gap: 4px; margin-top: 12px; }
+.release-picker a { padding: 8px; border-radius: var(--radius-xs); font-size: 13px; text-decoration: none; }
+.release-picker a[aria-current="page"], .release-steps a[aria-current="step"] { color: var(--ui-brand-text); background: var(--ui-surface-selected); font-weight: 650; }
+.release-case-select { display: none; margin-top: 10px; }
+.release-summary { margin: 3px 0 10px; }
+.release-view-head { margin-bottom: 12px; }
+.release-view-head h2 { font-size: clamp(20px, 3vw, 28px); margin: 3px 0 6px; line-height: 1.25; }
+.release-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px; }
+.release-steps a { display: block; border: 1px solid var(--ui-border); padding: 8px; border-radius: var(--radius-xs); font-size: 13px; text-decoration: none; text-align: center; }
+.release-screen h3 { margin: 3px 0 10px; font-size: 20px; line-height: 1.25; }
+.release-facts { margin: 0; }
+.release-facts div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--ui-border); }
+.release-facts dt { color: var(--ui-muted); font-size: 13px; }
+.release-facts dd { margin: 0; }
+.release-example { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--ui-border); border-radius: var(--radius-sm); background: var(--ui-soft-action); }
+.release-example .release-facts div:last-child { border-bottom: 0; }
+.release-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+.release-actions a { padding: 9px 13px; border: 1px solid var(--ui-border-strong); border-radius: var(--radius-sm); text-decoration: none; text-align: center; }
+.release-actions .release-primary { background: var(--ui-action); color: var(--ui-action-text); }
+.release-evidence { margin-top: 12px; color: var(--ui-muted); font-size: 13px; }
+.release-source { margin-top: 16px; color: var(--ui-brand-text); font-size: 13px; }
+a:focus-visible, select:focus-visible { outline: 2px solid var(--ui-brand-text); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .release-wrap { width: min(100% - 24px, 560px); }
+  .release-main { padding-top: 18px; }
+  .release-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .release-picker, .release-screen { padding: 12px; }
+  .release-picker nav { display: none; }
+  .release-case-select { display: block; }
+  .release-facts div { grid-template-columns: 1fr; gap: 3px; }
+  .release-steps a { font-size: 12px; padding: 6px 3px; }
+  .release-top nav { gap: 8px; }
+}
