@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17 · 组件交易、领取与 Physical</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <a class="skip" href="#screen-title">跳到当前画面</a>
+  <header class="product">
+    <div class="wrap top">
+      <a class="brand" href="#M16.01/entry"><img src="assets/soulidity.svg" alt=""> <span id="brand-name">Soulidity</span></a>
+      <nav aria-label="演示站内导航">
+        <a href="#M16.01/entry">Market</a>
+        <a href="#M09.05/entry">My Souls</a>
+        <a href="#H01.01/entry">Maker Studio</a>
+        <a href="#H02.01/entry">Pack Studio</a>
+      </nav>
+      <span id="wallet-name" class="tag wallet"></span>
+    </div>
+  </header>
+  <div class="evidence-bar"><div class="wrap">
+    <span>交互原型 · 本地样例</span>
+    <a href="journey.md">旅程报告</a>
+    <a href="coverage.md">状态覆盖</a>
+    <a href="handoff.md">集成与验收</a>
+  </div></div>
+  <main class="wrap">
+    <div class="directory">
+      <label for="group-select">任务范围<select id="group-select"></select></label>
+      <label for="path-select">情境<select id="path-select"></select></label>
+      <label for="step-select">当前画面<select id="step-select"></select></label>
+    </div>
+    <div id="trail" class="muted"></div>
+    <div class="stage">
+      <article id="product-screen" class="panel product-screen" aria-labelledby="screen-title">
+        <div id="status-line"></div>
+        <h1 id="screen-title" tabindex="-1"></h1>
+        <p id="screen-intro"></p>
+        <div id="visual"></div>
+        <div id="screen-data"></div>
+        <div id="screen-actions" class="actions"></div>
+      </article>
+      <aside aria-label="验收与回看">
+        <section class="panel notes">
+          <h2 id="path-title"></h2>
+          <dl id="path-data"></dl>
+          <div id="cross-links" class="side-links"></div>
+        </section>
+        <details id="native-evidence" class="panel notes" hidden>
+          <summary>查看 H5 实拍对照</summary>
+          <a id="native-link"><img id="native-image" alt="冻结 H5 实测截图"></a>
+        </details>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
