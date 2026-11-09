@@ -12,6 +12,8 @@
 
 目录 09/wallets 与 11/holding 均加载标为「当前 H5 实拍」的图，并从该步进入真实 Owned。买家在其中找到刚收到的 Starfarer，导入者从该行 Manage 回到原导入资产并读回来源映射。18/listing、18/delist、18/reprice 三步都点按进入 Owned。入口回归覆盖 18 个启动钱包、141 屏、22 处目录交接、47 条唯一 H5 链接和两档手机宽度。17 项模型测试通过。 [09 实拍标签](owned-trade-05c0cea-round-2/product/directory-09-resale-wallets.png) · [11 实拍标签](owned-trade-05c0cea-round-2/product/directory-11-oc-import-holding.png) · [入口读回](owned-trade-05c0cea-round-2/navigation/entry-checks.json) · [模型测试](owned-trade-05c0cea-round-2/model.tap)
 
+补查目录画面。18 的挂牌、撤单和改价目标图分别展示 List Soul 表单、撤单成功回执、Update listing price 表单。三步文案和入口链接都已指向 Owned，目标图从进入后所见的画面开始。09/wallets 与 11/holding 的当前实拍直接显示 Owned 的 Manage 和 Sell。11/readback 仍写「逐项字段映射的详情展示待复验」。本轮已用同一导入 Soul 的 Manage 路径读回名称、说明及跳过字段，这一句属于目录文案滞后。 [18 挂牌](http://127.0.0.1:8771/journeys/index.html#18-soul-seller/listing) · [18 撤单](http://127.0.0.1:8771/journeys/index.html#18-soul-seller/delist) · [18 改价](http://127.0.0.1:8771/journeys/index.html#18-soul-seller/reprice) · [11 读回实拍](owned-trade-05c0cea-round-2/product/11-oc-import-mapped-fields-from-correct-source-320.png)
+
 | 冻结项 | SHA-256 或 Git |
 | --- | --- |
 | 产品 Git | `05c0cea16454531ff5a633e914e33830e9aaf287` |
