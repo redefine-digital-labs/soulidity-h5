@@ -1,0 +1,14 @@
+{
+  "commit": "4aac8ebc79d5251982fc1fe3673a9713ce14a68d",
+  "branch": "codex/journey-prototype-h5",
+  "origin": "http://127.0.0.1:8758/",
+  "fingerprints": {
+    "app": "2616f6ba14842e3ff2a88be18d0e42f54344214e4b25273abbdb856fbddcba16",
+    "theme": "5d6a3eff0f99c62d626590ca358fa11565839be574debbec1ef57f0969427ff3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "a2b53b5c21039ae7962ce8c3b611cb617201ec029f077b95e8a6026a435e7a9e",
+    "manifest": "dcf8c8cbc0b3c3be619ee9118c3a8dda4afc88c4fcb1add51833edfeea5af1fc"
+  },
+  "archiveSha256": "cf58814a8a810772df2219c6ce84b60daaf26324f4d9d30acb0d295acae7525c",
+  "review": "awaiting-independent-round-2"
+}
