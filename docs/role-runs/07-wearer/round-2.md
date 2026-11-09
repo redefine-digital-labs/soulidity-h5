@@ -1,13 +1,31 @@
 # 装备持有人 · 第二轮独立复验
 
-2026-11-09 18:34（莫斯科时间），复验总任务本地 **v1.4.0** 构建（页脚显示 `v1.4`）。测试使用总任务工作树 18:33:16 生成的 `dist` 快照，由 Python 静态服务提供于 `127.0.0.1:8767`。复制时总任务的 Git HEAD 为 `4709aaa`，修复已包含在本地构建产物中。下列指纹取自实际 HTTP 响应。
+## 最终候选复验 · d92cd1b
+
+2026-11-09 18:38（莫斯科时间），用全新的 Chrome 156.0.8078.80 本地会话重跑 **v1.4.0** 最终候选 `d92cd1b0267db7e8e4d000b69c21810f387918a8`。Python 静态服务在 `127.0.0.1:8777` 提供该提交解包出的 `dist`。实际 HTTP 响应与提交中的文件指纹一致。[最终候选的本地衣柜](http://127.0.0.1:8777/#/so/wardrobe/SOUL-DEMO-TINY)
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `app.js` | `d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e` |
+| `theme.css` | `dcb0c794f7a2e75bf2c77bc357582a846ab62a58a00a167e018fbca8e8924ea5` |
+
+- **钱包替换和卸下。** 以 `OC Owner` 从两件 Item 的详情分别进入 Gear。确认 `REQ-00107` 后刷新，修订 3，`ITEM-GEAR-C` 显示 `In wallet`，`ITEM-00105` 显示 `Equipped here`。点 `Unequip Gear` 在原页直接确认 `REQ-00108`，刷新读回修订 4、`Current · Empty` 和两件 Item 的 `In wallet` 状态。[最终候选的替换读回](r2-final-02-replaced-and-reloaded.png)
+- **同一 Item 占用。** 在另一个新会话按双格样例预置初始数据。装备第一格后切到第二格，钱包行显示 `Equipped in another slot`，在 `Select Style` 处即禁用，点击尝试未打开弹窗或产生请求。在第一格试穿 Maker 样式期间也按已确认占用拦截。先保存卸下，再保存装入第二格，刷新只剩 `gear@2 → ITEM-GEAR-C`（修订 4）。第二个 Soul 显示 `Equipped on another Soul` 并禁用选款。
+- **窄屏。** 390 × 844 从钱包入口确认并取得 `REQ-00115`；320 × 844 刷新后 Gear 仍为 `ITEM-00105`（修订 9），可打开并取消选款。衣柜、回执和 320 px 弹窗均无横向溢出。[最终候选的 390 px 回执](r2-final-11-mobile-receipt.png)
+- **挂牌和练习。** 同批次重跑了 Item 与 Soul 的挂牌和撤单，提交限制及撤单后选款恢复均通过。挂牌 Wayfinder 切换叠层及练习穿戴后，刷新回到 Teal，演示账本一致。
+
+![最终候选在第二格禁用同一 Item 的款式选择](r2-final-04-duplicate-blocked-at-selection.png)
+
+## 前一构建的完整步骤与截图
+
+2026-11-09 18:34（莫斯科时间），复验总任务提交最终候选前的本地 **v1.4.0** 构建（页脚显示 `v1.4`）。测试使用总任务工作树 18:33:16 生成的 `dist` 快照，由 Python 静态服务提供于 `127.0.0.1:8767`。复制时总任务的 Git HEAD 为 `4709aaa`，修复已包含在本地构建产物中。下列指纹取自实际 HTTP 响应。
 
 | 文件 | SHA-256 |
 | --- | --- |
 | `app.js` | `c80b14ec627db6662b423008688c779cd2864e15fdc5edf80f790f81c072d756` |
 | `theme.css` | `dcb0c794f7a2e75bf2c77bc357582a846ab62a58a00a167e018fbca8e8924ea5` |
 
-使用 Chrome 156.0.8078.80 / Playwright 的全新本地会话，首次访问核对演示账本为空。主流程以 `OC Owner` 操作 `SOUL-DEMO-TINY`（`MAKER-TINY · V1`）。双格样例使用另一个新会话，按第一轮的样例说明，只预置 Gear 容量、同一 Item 的初始持有状态及第二个 Soul。所有交易与截图均取自本地。 [第一轮记录](round-1.md) · [本地 Starfarer 衣柜](http://127.0.0.1:8767/#/so/wardrobe/SOUL-DEMO-TINY)
+使用 Chrome 156.0.8078.80 / Playwright 的全新本地会话，首次访问核对演示账本为空。主流程以 `OC Owner` 操作 `SOUL-DEMO-TINY`（`MAKER-TINY · V1`）。双格样例使用另一个新会话，按第一轮的样例说明，只预置 Gear 容量、同一 Item 的初始持有状态及第二个 Soul。所有交易与截图均取自本地。[第一轮记录](round-1.md) · [本地 Starfarer 衣柜](http://127.0.0.1:8767/#/so/wardrobe/SOUL-DEMO-TINY)
 
 ## 1. 从钱包穿戴、替换和卸下
 
