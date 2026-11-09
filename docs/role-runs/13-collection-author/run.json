@@ -1,0 +1,229 @@
+{
+  "build": {
+    "version": "1.4.0",
+    "git": "d92cd1b",
+    "httpStatus": 200,
+    "appJsSha256": "d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e"
+  },
+  "inputs": {
+    "template.csv": "f9c45585bfadf878784f0aaf44acbfe37da665d2137ebbdf82d4ffaf3137155e",
+    "1/image.png": "9d1019de1cec1038eab2ad762985fa2525a36ea4b1a20aab3244cafe81e1e775",
+    "1/soul.md": "875b2102dfa0737e3e582f690e8771e696b14e3d7bf9d19eefa18189ad555106",
+    "1/memory.md": "eca48bd4fe2d3d5c86647eb5ea48d890897b9ef1dcc809bf4533edac1a8d4cf1",
+    "2/image.png": "f99dbcc1f5c65e75f14342c98c9f88dd3d0ad44b33154b0bf6a67b17f13c3977",
+    "2/soul.md": "ab11f5912af5c3eea91c8520180e237a8a2e0ac20a2870e8af0967ed00523716",
+    "2/memory.md": "6a14b09b6a11cd2e198b4e1a9959c74c5dc2d71405b5215ea2e49ef31702ee9f"
+  },
+  "scenario": {
+    "collection": "COLL-00102",
+    "first": "SOUL-00103",
+    "second": "SOUL-00104",
+    "third": "SOUL-00107",
+    "rightReq": "REQ-00105",
+    "addReq": "REQ-00106",
+    "listReq": "REQ-00108",
+    "soulReq": "REQ-00109",
+    "memberOwners": [
+      "nft",
+      "player",
+      "player"
+    ],
+    "capacity": 4,
+    "memberFloor": 4,
+    "collectionRoyaltyPercent": 5,
+    "rightHolder": "buyer",
+    "creator": "player",
+    "royaltyReceived": 0.6,
+    "memberOwnersAfterRightSale": [
+      "player",
+      "player"
+    ],
+    "balanceAfterBatch": 99.84
+  },
+  "recovery": {
+    "partial": {
+      "request": "REQ-00101",
+      "collection": "COLL-00102",
+      "first": "SOUL-00103",
+      "cursor": 3,
+      "status": "failed",
+      "balance": 99.87
+    },
+    "unknown": {
+      "sameRequest": "REQ-00101",
+      "signed": "REQ-00101/4/2",
+      "cursor": 3,
+      "status": "unknown"
+    },
+    "reloaded": true,
+    "otherWalletGated": true,
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "horizontalOverflow": false
+    },
+    "retrySameWhileUnknownIsNoOp": true,
+    "partialArchiveBlocked": true
+  },
+  "wrongFolder": {
+    "missing": "2/memory.md",
+    "previouslyAcceptedRowsRemain": 2,
+    "replacement": "Replace batch, then select the correct folder"
+  },
+  "emptyBranch": {
+    "request": "REQ-00101",
+    "collection": "COLL-00102",
+    "rightPolicy": "permanently bound",
+    "receipts": 2,
+    "members": 0,
+    "spent": 0.1,
+    "creatorCanAdd": true
+  },
+  "records": [
+    {
+      "id": "REQ-00101",
+      "action": "Create Collection",
+      "actor": "player",
+      "status": "complete",
+      "results": {
+        "collectionId": "COLL-00102",
+        "members": [
+          "SOUL-00103",
+          "SOUL-00104"
+        ]
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "action": "Review storage cost",
+          "amount": 0.04
+        },
+        {
+          "ref": "REQ-00101/2/1",
+          "action": "Issue Collection and right",
+          "amount": 0.06
+        },
+        {
+          "ref": "REQ-00101/3/1",
+          "action": "Issue member 1 of 2 · TINY Starfarer",
+          "amount": 0.03
+        },
+        {
+          "ref": "REQ-00101/4/2",
+          "action": "Issue member 2 of 2 · TINY Wayfinder",
+          "amount": 0.03
+        }
+      ],
+      "attempts": 2,
+      "queries": 2
+    },
+    {
+      "id": "REQ-00105",
+      "action": "Buy Collection Right",
+      "actor": "buyer",
+      "status": "complete",
+      "results": {
+        "assetId": "COLL-00102",
+        "delivery": "collection"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00105/1/1",
+          "action": "Buy Collection Right",
+          "amount": 10
+        }
+      ],
+      "attempts": 1,
+      "queries": 0,
+      "split": {
+        "price": 10,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.25,
+        "seller": 9.75
+      }
+    },
+    {
+      "id": "REQ-00106",
+      "action": "Add Collection member",
+      "actor": "player",
+      "status": "complete",
+      "results": {
+        "collectionId": "COLL-00102",
+        "soulId": "SOUL-00107"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00106/1/1",
+          "action": "Review storage cost",
+          "amount": 0.04
+        },
+        {
+          "ref": "REQ-00106/2/1",
+          "action": "Create Soul",
+          "amount": 0.06
+        }
+      ],
+      "attempts": 1,
+      "queries": 0
+    },
+    {
+      "id": "REQ-00108",
+      "action": "List Soul",
+      "actor": "player",
+      "status": "complete",
+      "results": {
+        "assetId": "SOUL-00103"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00108/1/1",
+          "action": "List Soul",
+          "amount": 0.02
+        }
+      ],
+      "attempts": 1,
+      "queries": 0,
+      "split": {
+        "price": 12,
+        "creator": 0.6,
+        "source": 0,
+        "collection": 0.6,
+        "protocol": 0.3,
+        "seller": 10.5
+      }
+    },
+    {
+      "id": "REQ-00109",
+      "action": "Buy Soul",
+      "actor": "nft",
+      "status": "complete",
+      "results": {
+        "assetId": "SOUL-00103",
+        "delivery": "soul"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00109/1/1",
+          "action": "Buy Soul",
+          "amount": 12
+        }
+      ],
+      "attempts": 1,
+      "queries": 0,
+      "split": {
+        "price": 12,
+        "creator": 0.6,
+        "source": 0,
+        "collection": 0.6,
+        "protocol": 0.3,
+        "seller": 10.5
+      }
+    }
+  ],
+  "errors": []
+}
