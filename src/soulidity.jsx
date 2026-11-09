@@ -515,7 +515,11 @@ function WardrobeControls({ soul, initialPack }) {
   const visibleSelection = track?.items.find(i => i.id === selection.look[track.key])
   const makerColors = soul.wardrobeDefinition?.colors?.filter(c => c.id !== 'default') || []
   const hasPresets = slots.some(p => p.key === 'body' && p.items.some(i => i.id === 'b')) && slots.some(p => p.key === 'gear' && p.items.some(i => i.id === 'b'))
-  const sameSlot = (a,b,key) => a.look[key] === b.look[key] && a.itemRefs[key] === b.itemRefs[key] && a.styles[key] === b.styles[key] && a.tints[key] === b.tints[key]
+  function sameSlot(a,b,key) {
+    if (a.look[key] !== b.look[key] || a.itemRefs[key] !== b.itemRefs[key] || a.tints[key] !== b.tints[key]) return false
+    const defaultStyle = tracks.find(track => track.key === key)?.items.find(item => item.id === a.look[key])?.styles[0]?.id
+    return (a.styles[key] || defaultStyle) === (b.styles[key] || defaultStyle)
+  }
   const changes = trial ? tracks.filter(t => !sameSlot(trial,current,t.key)) : []
   const singleSlot = changes.length === 1 ? changes[0] : null
   const locked = soul.price !== null || !!pending

@@ -144,7 +144,7 @@ export function ItemStudio({ id, pinned }) {
   const [label,setLabel] = useState('')
   const [colorName,setColorName] = useState('')
   const [color,setColor] = useState('#55d9c8')
-  const [review,setReview] = useState(false)
+  const [review,setReview] = useState(null)
   const [onlyMine,setOnlyMine] = useState(true)
   const s = app.state
   const makers = s.makers.filter(m => m.status === 'Published' && m.versions.some(v => v.data.composable))
@@ -163,6 +163,16 @@ export function ItemStudio({ id, pinned }) {
   const styles = base ? baseItem?.styles.filter(publicStyle) || [] : d.styles
   const valid = s.connected && target?.maker.status === 'Published' && part && d.name.trim() && styles.length
     && (base ? owner && data.itemAssetization !== false : (data.admission || 'OPEN') !== 'DISABLED')
+  const changed = review && (review.key !== key || review.draft !== JSON.stringify(d) || !valid)
+  function publishItem() {
+    const latest = app.readState()
+    const draft = latest.drafts[key] || { ...itemDraft,type:owner ? 'Base Item' : 'External Item' }
+    if (changed || review.draft !== JSON.stringify(draft)) return app.flash('The Item Product draft changed. Reopen the review.')
+    app.request({ key:'publish-item/' + makerId + '/' + release,kind:'publishItemProduct',title:'Publish Item Product',
+      payload:review.payload,
+      phases:[phase('Register and store the PNG sources',.04),phase('Certify the stored PNG styles',.02),phase('Publish Product definition',.06,'publishItemProduct')],
+    })
+  }
   const products = s.products.filter(p => p.makerId === makerId && p.makerVersion === release && (!onlyMine || p.author === s.role || owner))
   return <main className="wrap">
     <Back to={id ? '/ac/maker/' + id + '/composable' : '/ac/studio'}>{id ? 'Composable Items' : 'Creator Studio'}</Back>
@@ -199,7 +209,8 @@ export function ItemStudio({ id, pinned }) {
           <div className="fields two"><Field label="Swatch name" value={colorName} onChange={setColorName}/><Field label="Swatch color" value={color} type="color" onChange={setColor}/></div>
           <Button variant="outline" size="sm" disabled={!colorName.trim() || d.swatches.some(c => c.value === color)} onClick={() => {change({swatches:[...d.swatches,{name:colorName,value:color}]});setColorName('')}}>Add color swatch</Button>
         </div></details>
-        {pending ? <Button to={'/request/' + pending.id}>Resume publication</Button> : <Button disabled={!valid} onClick={() => setReview(true)}>Review Item Product</Button>}
+        {pending ? <Button to={'/request/' + pending.id}>Resume publication</Button> : <Button disabled={!valid} onClick={() => setReview({ key,draft:JSON.stringify(d),part:part.name,
+          payload:{ ...d,makerId,makerVersion:release,slot:part.key,styles,canvas:{width:data.width,height:data.height} } })}>Review Item Product</Button>}
       </section>
       <section className="panel stack">
         <Row><Badge color="teal">3 · Product and issuance</Badge><h2>Wallet Item Products</h2></Row>
@@ -210,13 +221,10 @@ export function ItemStudio({ id, pinned }) {
         {!products.length && <Notice>No Item Products for this Maker target yet.</Notice>}
       </section>
     </div>}
-    {review && <Modal title="Review Item Product" label="CREATOR PUBLICATION" onClose={() => setReview(false)}>
-      <Meta rows={[[ 'Product',d.name ],['Type',d.type],['Maker release',makerId + ' · V' + release],['Part',part.name],['PNG styles',styles.length],['Issue result','Product definition only']]} />
-      <FormActions onBack={() => setReview(false)} back="Edit"><Button onClick={() => app.request({
-        key:'publish-item/' + makerId + '/' + release,kind:'publishItemProduct',title:'Publish Item Product',
-        payload:{ ...d,makerId,makerVersion:release,slot:part.key,styles,canvas:{width:data.width,height:data.height} },
-        phases:[phase('Register and store the PNG sources',.04),phase('Certify the stored PNG styles',.02),phase('Publish Product definition',.06,'publishItemProduct')],
-      })}>Prepare storage and publication</Button></FormActions>
+    {review && <Modal title="Review Item Product" label="CREATOR PUBLICATION" onClose={() => setReview(null)}>
+      <Meta rows={[[ 'Product',review.payload.name ],['Type',review.payload.type],['Maker release',review.payload.makerId + ' · V' + review.payload.makerVersion],['Part',review.part],['PNG styles',review.payload.styles.length],['Issue result','Product definition only']]} />
+      {changed && <Notice variant="warning">The Item Product draft changed in another tab. Close and review the current draft.</Notice>}
+      <FormActions onBack={() => setReview(null)} back="Edit"><Button disabled={changed} onClick={publishItem}>Prepare storage and publication</Button></FormActions>
     </Modal>}
   </main>
 }

@@ -56,9 +56,13 @@ function controls(page) {
       const width = innerWidth
       const wallet = document.querySelector('.wallet-button').getBoundingClientRect()
       const menu = document.querySelector('header button[aria-label="Open menu"]')?.getBoundingClientRect()
-      return { width, root:document.documentElement.scrollWidth, wallet:[wallet.left,wallet.right], menu:menu?.width ? [menu.left,menu.right] : null }
+      const brand = document.querySelector('.header-inner .brand')?.getBoundingClientRect()
+      const brandSwitch = document.querySelector('.header-inner .brand-switch')?.getBoundingClientRect()
+      return { width, root:document.documentElement.scrollWidth, wallet:[wallet.left,wallet.right], menu:menu?.width ? [menu.left,menu.right] : null,
+        headerGap:brand && brandSwitch ? brandSwitch.left - brand.right : null }
     })
     assert(boxes.root <= boxes.width + 1, JSON.stringify(boxes))
+    assert(boxes.headerGap === null || boxes.headerGap >= -1,JSON.stringify(boxes))
     for (const pair of [boxes.wallet,boxes.menu].filter(Boolean)) assert(pair[0] >= -1 && pair[1] <= boxes.width + 1,JSON.stringify(boxes))
   }
   return { page, button, click, link, field, fill, pick, see, title, db, go, request, role, approve, settle, tab, file, layout }
@@ -560,7 +564,16 @@ const flows = {
   },
   async '18-soul-seller'(c) {
     await c.go('/so/pack/PACK-ARCHIVE')
-    const pass = await (async () => { await c.click('Review Pack purchase'); return c.settle('Purchase Pack access') })()
+    await c.click('Review Pack purchase')
+    const pass = await c.settle('Purchase Pack access')
+    await c.click('Open Pack release')
+    await c.click('Open Wardrobe · TINY Starfarer')
+    await c.click('Attach Pack definition')
+    await c.settle('Attach Pack definition')
+    await c.click('Return to original page')
+    await c.click('Choose slot for this Style')
+    await c.click('Archive Expedition Pack')
+    await c.click('Replace selected')
     await c.go(itemPath)
     await buy(c,'Component')
     await c.click('View asset')
@@ -568,6 +581,10 @@ const flows = {
     await c.click('Select Style')
     await c.click('Equip component')
     await currentItem(c,'ITEM-BODY-B','body')
+    await c.click('Unlock private loadouts')
+    await c.fill('Loadout name','Before the sale')
+    await c.click('Save current loadout')
+    const savedLook = await c.settle('Save current loadout',2)
     await c.go(tiny)
     const listed = await list(c,'List Soul','List Soul','14')
     await c.click('View asset')
@@ -588,6 +605,10 @@ const flows = {
     const row = db.souls.find(s => s.id === listed.results.assetId)
     assert.equal(row.owner,'buyer')
     assert.equal(row.makerVersion,1)
+    assert.deepEqual(row.attachedPacks,[])
+    assert.deepEqual(row.loadouts,[])
+    await c.go('/request/' + savedLook.id)
+    await c.title('Save current loadout · Success')
     assert(db.withdrawals.player > 0)
     return { soul:row.id, item:'ITEM-BODY-B', pass:pass.results.passId, proceeds:db.withdrawals.player }
   },
