@@ -7,7 +7,23 @@
 | `app.js` | `d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e` |
 | `theme.css` | `dcb0c794f7a2e75bf2c77bc357582a846ab62a58a00a167e018fbca8e8924ea5` |
 
-[本地 Item Studio V1](http://127.0.0.1:8766/#/ac/items/MAKER-TINY/v1) · [第一轮基线与演示钱包](round-1.md) · [本轮入口与页脚](r2-01-v1-entry.png)
+[本地 Item Studio V1（启动候选快照后）](http://127.0.0.1:8766/#/ac/items/MAKER-TINY/v1) · [第一轮基线与演示钱包](round-1.md) · [本轮入口与页脚](r2-01-v1-entry.png)
+
+## 独立复跑结果（2026-11-09 23:42，莫斯科时间）
+
+在 `06-reviewer` 工作树从同一份 v1.4.0 快照重新启动 `127.0.0.1:8766`，实际 HTTP 响应的两项哈希均与上表一致。用两个全新的 Chrome 156 会话分别跑同钱包和主流程；每个会话从空的 Product 账本开始，所以生成的 ID 会重复。以下截图为这次重新实跑所得。[入口和构建页脚](round-2-repeat-screens/r2-01-v1-entry.jpg)
+
+| 检查项 | 实际结果 | 截图 |
+| --- | --- | --- |
+| 同钱包自审 External Item | **可以。** Maker Creator 发布 `PRODUCT-00102` 后保持同钱包签名 `REQ-00103`，状态从 `Pending` 变为 `Open`。只读账本确认发布者和审核者同为 `creator`。 | [待审](round-2-repeat-screens/r2-20-same-wallet-external-pending.jpg) · [签名](round-2-repeat-screens/r2-21-same-wallet-external-signing.jpg) · [准入结果](round-2-repeat-screens/r2-22-same-wallet-external-approved.jpg) |
+| 审核者看待审 Pack 的 PNG 与签名目标 | **可见。** Maker Creator 没有该 Pack 的购买凭证，仍能在待审详情中加载并解码 800 × 800 PNG。签名 `REQ-00108` 显示 Pack 名、`PACK-00107`、`MAKER-TINY · V1`。`gear` 在详情素材卡可见，签名页没有单独列出 Part。 | [待审 PNG](round-2-repeat-screens/r2-06-pack-review-png.jpg) · [签名目标](round-2-repeat-screens/r2-07-pack-signing-target.jpg) |
+| 异钱包代审 | **被拦截。** Product 发布者 Market Buyer 和 Pack 发布者 NFT Holder 刷新相应签名请求后，不能确认 Maker 的请求；切回 Maker Creator 才能完成。 | [Product 发布者待审](round-2-repeat-screens/r2-02-product-publisher-pending.jpg) · [Product 审核](round-2-repeat-screens/r2-03-product-review.jpg) · [Product 钱包锁](round-2-repeat-screens/r2-04-product-request-wallet-lock.jpg) · [Pack 钱包锁](round-2-repeat-screens/r2-08-pack-request-wallet-lock.jpg) |
+| 同名 Product 与版本隔离 | **无混列。** V1 仅链接 `PRODUCT-00102`，取消勾选审核目标筛选后仍相同；V2 仅链接 `PRODUCT-00113`。V2 Soul `SOUL-00115` 禁用 V1 Item，V1 Pack 不进入候选；撤销 V1 后仍可单独认证 V2（`REQ-00124`）。 | [V1 队列](round-2-repeat-screens/r2-09-v1-queue-only-v1.jpg) · [V2 队列](round-2-repeat-screens/r2-10-v2-queue-only-v2.jpg) · [V2 衣柜](round-2-repeat-screens/r2-11-v2-wardrobe-isolation.jpg) |
+| Product 暂停、恢复 | **通过。** 暂停阻止发行和重新选款，保留 `ITEM-00105` 的当前装备层；恢复后两个入口重新启用。 | [暂停发行](round-2-repeat-screens/r2-12-product-paused.jpg) · [保留装备](round-2-repeat-screens/r2-13-paused-wardrobe-retained.jpg) |
+| Product 永久撤销 | **通过。** 撤销后刷新及修改 Body 均保留旧 Gear。卸下后 Item 仍归原钱包，直接重装和用旧 loadout 重装均被拒，V1 Product 不可重新准入。 | [撤销确认](round-2-repeat-screens/r2-14-product-revoke-review.jpg) · [保留旧装备](round-2-repeat-screens/r2-15-revoked-wardrobe-retained.jpg) · [直接重装](round-2-repeat-screens/r2-16-revoked-reinstall-blocked.jpg) · [loadout 重装](round-2-repeat-screens/r2-17-revoked-loadout-blocked.jpg) |
+| Pack 暂停、恢复 | **通过。** 暂停后新买家无法购买；旧凭证 `PASS-00110` 仍能在 V1 附加 Pack 并实际装备 Teal Gear。发布者恢复后购买入口重现。 | [旧凭证](round-2-repeat-screens/r2-18-pack-paused-access-held.jpg) · [新买家](round-2-repeat-screens/r2-19-pack-paused-new-buyer.jpg) |
+
+两次会话均通过浏览器断言，没有页面或控制台错误。证据来自本地 H5 的演示钱包与模拟账本。
 
 可在本工作树运行 `python3 -m http.server 8766 --bind 127.0.0.1 --directory outputs/round-2-v1.4.0/dist`，用新的 Chrome 浏览器配置或无痕会话复现。截图来自 Chrome 156.0.8078.80（1440 × 1050，部分为整页截图）。业务写入都通过本地 H5 操作，账本只读核对请求、归属和版本。主流程和同钱包场景各从干净会话开始，生成的 ID 可重复。
 
