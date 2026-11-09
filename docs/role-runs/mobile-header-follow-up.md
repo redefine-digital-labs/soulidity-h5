@@ -23,3 +23,7 @@ PREVIEW_URL=http://127.0.0.1:8768/ PREVIOUS_NAV_URL=http://127.0.0.1:8766/ node 
 PREVIEW_URL=http://127.0.0.1:8768/ node qa/journey-integrated.mjs
 JOURNEY_URL=http://127.0.0.1:8768/ node qa/journey-entry.mjs
 ```
+
+## 独立第二轮结果
+
+入口任务在 `2660b31` 完成同包独立复验。P2 关闭，18 条角色主线、15 处产品交接、入口回归和两项 Maker 专项通过。复验前后，8766 与 8768 各自的归档和五项 HTTP 指纹均匹配。 [独立报告及实拍](../../../entry-coordination/docs/role-runs/mobile-header-follow-up-round-2.md)
