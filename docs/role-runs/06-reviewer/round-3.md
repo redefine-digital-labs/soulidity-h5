@@ -78,17 +78,27 @@
 | [02 · Pack 素材与范围，1440](round-3-prototypes/02-pack-material-desktop.png) | `#/ac/pack/PACK-00107`，Maker Creator 先核对 Teal PNG、画布、Gear、V1、作者、价格，然后 `Review Pack admission`。 | 审核前可见实际 PNG、ID、Part 和目标版本；签名页继续携带这些事实。保留现有 Pack PNG 与详情字段，透明底和阅读顺序为建议（R06-04）。 |
 | [13 · Product 素材与范围，1440](round-3-prototypes/13-product-material-desktop.png) | `#/ac/product/PRODUCT-00102`，Maker Creator 先核对 Amber PNG、Product ID、V1、Gear、作者和已发行数量，再走开放或认证准入。 | 确认内容与目标后才能选择审核动作；此时 Item 仍未发行。沿用现有 Product 素材和 A 的两个审核动作，前置核对区为建议。 |
 | [03 · Product 准入签名，390](round-3-prototypes/03-product-approval-mobile.png) | `#/request/REQ-00103`。Product 弹窗进入钱包后继续显示对象 ID、精确版本、Gear、revision、费用和 Pending → Open。 | 可取消，或由 Maker 控制钱包确认至 Open；发行仍归 Product 控制者。沿用 A 的已审阅目标及现有 Pack 签名 `Meta`（R06-01）。 |
+| [03b · Product 已 Open 与钱包交接，390](round-3-prototypes/03b-product-open-handoff-mobile.png) | **Maker Creator** 在 `REQ-00103` 签名成功后点 `Open Item Product`，回到 `#/ac/product/PRODUCT-00102`，看到 `Open · Active`、`MAKER-TINY · V1`、Gear、Product controller 为 **Market Buyer**，已发行数量为 0。 | Maker 的批准在此完成。切 **Market Buyer** 以 `Review issuance` 发给 **OC Owner**。再切 **OC Owner**，在 V1 Starfarer 的 Gear 选择已发行的 Item 并确认穿戴。Open 和控制者来自发布版实际读回，交接提示为建议。 |
 | [09 · Pack 准入签名，390](round-3-prototypes/09-pack-approval-mobile.png) → [10 · 已准入读回，1440](round-3-prototypes/10-pack-confirmed-desktop.png) | `#/request/REQ-00108`。同屏核对 Pack ID、版本和 Gear，确认后回队列或查看已准入 Pack。 | 准确 V1 Pack 可购买，Maker 审核钱包不会因审批获得凭证。保留现有 Pack 签名目标与成功组件，按审核角色调整按钮（R06-08）。 |
 
-### 生命周期与实际使用
+### Maker 撤销与持有人卸下
+
+05–07 从 Product 已获准入、已发行且已穿戴的状态开始。**Maker Creator** 确认撤销。**OC Owner** 刷新核对原层，并决定是否卸下。
 
 | 目标画面 | 操作入口与用户可见内容 | 完成判据与来源 |
 | --- | --- | --- |
-| [04 · 暂停发行确认，1440](round-3-prototypes/04-pause-issuance-desktop.png) | Market Buyer 从 Product 详情点 `Pause issuance`，签名时看到 Active → Paused、受影响范围、恢复条件。 | Product 暂停后不可新发行或新装，持有人仍保留已装备层。沿用现有 Product 暂停提示和签名结构。 |
 | [05 · 永久撤销签名，390](round-3-prototypes/05-revoke-admission-mobile.png) | Maker Creator 从 V1 Product 点 `Review revocation`，最终签名前仍可核对 ID、V1、Gear 和已装备层规则。 | 取消可退出，确认后仅该记录变 Revoked。沿用现有撤销提示，最终签名保留风险和动作专名（R06-01）。 |
 | [06 · 已穿戴层保留，1440](round-3-prototypes/06-revoked-equipped-retained-desktop.png) | OC Owner 回 `#/so/wardrobe/SOUL-DEMO-TINY`。Body 更换后，当前 Gear、Item ID、Starfarer 实际 Amber 叠层和 `Unequip Gear` 同屏。 | 刷新仍显示既有层，且提前读到卸下后只能持有、无法重装。沿用 C 的装备/钱包语义和 v1.4 画布，前置警示为建议。 |
 | [07 · 卸下后不可重装，1440](round-3-prototypes/07-unequipped-reinstall-blocked-desktop.png) | 同一衣柜卸下后刷新。Gear 显示 Empty，实际画布已移除 Amber，钱包仍有同一 Item，`Select Style` 禁用。 | 直接选择和旧 loadout 都不会把该 Item 装回，钱包持有权保留。沿用原衣柜现有动作和真实模拟状态。 |
 | [11 · 旧 loadout 被拦，320](round-3-prototypes/11-loadout-blocked-mobile.png) | 同一衣柜在卸下后点旧 loadout 的 `Apply to Soul`。首屏就显示 Gear 原因、Item ID、当前空槽和禁用的提交。 | 维持装备原状，持有人可返回或展开其他槽位差异。沿用 C 的权限检查和原对话框，摘要前置为建议（R06-07）。 |
 | [08 · 陈旧请求恢复，390](round-3-prototypes/08-stale-review-recovery-mobile.png) | `#/request/REQ-00114` 中 V2 Product 已被发布者暂停。显示失败、未扣费、所审版本和当前生命周期，并能返回当前 Product。 | 陈旧请求无法继续签名，需从最新对象重审。用 B 的原请求提示及现有陈旧挂牌恢复作为参照（R06-02）。 |
+
+### 发布者的独立分支
+
+暂停和恢复由 **Market Buyer** 作为 Product 控制者发起。这条分支独立于 Maker 审核者的批准或撤销，也不要求持有人卸下。
+
+| 目标画面 | 操作入口与用户可见内容 | 完成判据与来源 |
+| --- | --- | --- |
+| [04 · 发布者暂停发行确认，1440](round-3-prototypes/04-pause-issuance-desktop.png) | Market Buyer 从 Product 详情点 `Pause issuance`，签名时看到 Active → Paused、受影响范围、恢复条件。 | Product 暂停后不可新发行或新装，持有人仍保留已装备层。沿用现有 Product 暂停提示和签名结构。 |
 
 手机目标图保留现有 Logo、钱包与导航，在 390 px 将顶部动作独立排一行。截图待连接提示消失后取证。衣柜 06 和 07 的 Body 均为 Arctic Vanguard B，Gear 的增减可直接对照。
