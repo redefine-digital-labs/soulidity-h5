@@ -118,4 +118,10 @@
 
 第一轮在 v1.2.0 实际浏览器操作六组组合。旧 Soul 的 V1 换装和 Pack 凭证隔离成立；固定版本的已付 Maker access 没被 Player 正确识别；撤销后仍出现对同一 Product 的重新准入入口；旧挂牌报价没有校验换装修订；暂停 Product 仍可尝试新装备；Soul 页缺少固定 Wardrobe 页签，Creator Parts 与 Soulidity 导航偏离原件。每组的实际观测和脚本在 [第一轮记录](qa/conflict-round-1.json) 与 [浏览器脚本](qa/conflict-browser.mjs)。
 
-第二轮用同一脚本换角色、刷新并重跑，覆盖永久启用、旧版本、撤销后卸下、旧报价、已购凭证和原组件。结果单独入 Git。正式发布仍走同一私有 Site。
+第二轮在 v1.3.0 用同一脚本换角色、刷新并重跑六组组合，检查修复后的版本许可、永久 Wardrobe、已购凭证、撤销后卸下、挂牌修订和原组件。见 [第二轮记录](qa/conflict-round-2.json)。上传、发行、付费 Pack、旧数据和窄屏也在 [装备回归](qa/equipment-result.json) 重跑。
+
+以下两张图为第二轮从 v1.3.0 H5 采集的回归截图。原界面参照在前面的各角色旅程中。
+
+<img src="docs/role-images/v1.3-creator-parts.jpg" alt="v1.3 Creator 使用原 Parts 列表，包括缩略图、预览和槽位控制" width="940">
+
+<img src="docs/role-images/v1.3-soul-wardrobe.jpg" alt="v1.3 手机端 Soul 详情的 Wardrobe 页签、永久状态和打开衣柜按钮" width="360">

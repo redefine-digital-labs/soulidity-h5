@@ -7,10 +7,12 @@
 | 交付文件 | 原路径 | 复用方式 |
 | --- | --- | --- |
 | `src/vendor/maker-editor-shell.js` | `baseline/ac-exact/maker-editor-shell.js` | 原组件，Creator 用 React portal 将状态接入原顶部栏、工具页签、部件、画布和检查器 |
+| `src/vendor/maker-definition-editor.js` | `baseline/ac-exact/maker-definition-editor.js` | 原 Parts 列表模型、行、缩略图、操作和顺序渲染。由 `src/maker-parts.jsx` 接入本地素材与草稿状态 |
 | `src/studio.css` | `baseline/ac-exact/styles.css` | 原编辑器结构规则节选，`journey.css` 补窄屏 |
 | `src/product.css` | `baseline/so-exact/web/app/globals.css` | 原双品牌 tokens、Tailwind 主题和页面样式，字体本地回退 |
 | `src/vendor/{button,tag,alert,input,cover-image-picker,upload-zone}.tsx` | `baseline/so-exact/web/components/ui/` | 原组件；封面实用原裁切和导出 |
 | `src/vendor/{flow-bar,tab-strip,filter-tabs,nav-create-menu}.tsx` | `baseline/so-exact/web/components/nav/` | 原步骤、标签和 New 菜单，Next 路由接到本地 Hash 路由 |
+| `src/vendor/soulidity-navbar.tsx` | `baseline/so-exact/web/components/nav/navbar.tsx` | 原导航、Logo、创建菜单和窄屏行为。账户区接入演示钱包和品牌切换 |
 | `src/vendor/section-header.tsx` | `baseline/so-exact/web/components/layout/section-header.tsx` | 原组件 |
 | `src/vendor/native-loadouts.tsx` | `baseline/so-exact/web/components/souls/native-loadouts.tsx` | 原控件和交互，本地 hook 适配，备份区接入演示恢复 |
 | `src/vendor/{persona-sprite,metadata}.ts` | `baseline/so-exact/packages/soulidity-sdk/src/` | 原 Sprite 配对校验和 JSON 解析，补图幅与帧范围检查 |
@@ -37,3 +39,10 @@
 - Creator 的 Fixed、Composable、Slot、Required default、容量、第三方准入与独立 Item 对照 `baseline/ac-exact/maker-workspace-v8-view.js` 的 Composable Items 区和 `maker-workspace-i18n.js`。外部 Product 的存储、认证、准入、钱包发行及生命周期对照 `maker-v8-composable-controller.js`。实现位于 `src/equipment-ui.jsx` 和 `src/equipment.js`。
 - Pack 独立访问政策、完成费用与额度来自 `baseline/ac-exact/maker-v8-pack-controller.js`。Wardrobe 内附加定义与装备分离，对照 `baseline/so-exact/web/components/souls/native-wardrobe.tsx`、J36/J36B 与 `screens/so31-pack-access.png`、`screens/so32-pack-content.png`。
 - 直接上传图层启用已有 Soul、公开只读试穿和将私有源激活为可复用版本属于原型扩展。Wayfinder 原成图仍用原 ZIP，演示 Signal overlay 由 `qa/wayfinder_overlays.py` 生成，来源在资产清单单列。配置后的私有源仍属于创建它的钱包，Soul 转售转移该 Soul 的使用权。
+
+
+## v1.3 审计依据
+
+- [角色旅程](ROLE-JOURNEYS.md) 与 [图像来源清单](docs/role-images/sources.json) 分开记录正式原界面与 H5 演示扩展。
+- 外部 Product 的准入、撤销、生命周期、装备和独立转让对照 `baseline/ac-exact/move/animacraft_v8_runtime/sources/runtime_v8.move` 中的 `revoke_external_product_v8`、`admit_external_product`、`assert_external_access`、`unequip_external_style_v8` 与独立 Item 交易入口。撤销保留已装备选择，卸下后重新装备检查当下状态。
+- Pack 的钱包访问凭证与 Soul 当前持有期的定义附加单独建模。定义附加增加衣柜修订。H5 在换手时清理上一持有期的附加和私有搭配，卖家的购买凭证、独立 Item 及可查询的历史请求留在原钱包。

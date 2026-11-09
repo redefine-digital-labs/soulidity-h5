@@ -4,8 +4,9 @@ import { ArrowDown, ArrowRight, ArrowUp, Boxes, Check, ChevronRight, Download, L
 import { ART, activeRequest, basicLook, currency, defaultParts, idFor, makerDraft, names, phase, roles } from './model'
 import { Art, Badge, Back, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, TextContent, Tile, exportPNG, paint, useApp } from './ui'
 import { download, getFile, loadSample, readLayer, storeFile } from './files'
-import { completionLabels, CompositionPolicy, requestPackAccess } from './equipment-ui'
-import { definitionErrors, isSlot, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, starterSelection, wardrobeDefinition } from './equipment'
+import { completionLabels, CompositionPolicy, requestMakerAccess, requestPackAccess } from './equipment-ui'
+import { definitionErrors, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, starterSelection, wardrobeDefinition } from './equipment'
+import { MakerParts } from './maker-parts'
 import { renderMakerEditorShell } from './vendor/maker-editor-shell'
 
 export function MakerLibrary() {
@@ -103,6 +104,8 @@ export function MakerEditor({ id }) {
   const [partKey, setPartKey] = useState('body')
   const [itemKey, setItemKey] = useState('')
   const [styleKey, setStyleKey] = useState('')
+  const [previewHidden,setPreviewHidden] = useState([])
+  const [pendingDelete,setPendingDelete] = useState(null)
   const [ruleLeft, setRuleLeft] = useState('')
   const [ruleRight, setRuleRight] = useState('')
   const m = app.state.makers.find(m => m.id === id)
@@ -136,6 +139,34 @@ export function MakerEditor({ id }) {
     const [p] = d.parts.splice(index, 1)
     d.parts.splice(index + delta, 0, p)
   })
+  function selectPart(key) {
+    setPartKey(key); setItemKey(''); setStyleKey('')
+  }
+  function partAction({ action,partId,direction,mode }) {
+    const index = d.parts.findIndex(p => p.key === partId)
+    if (index < 0) return
+    if (action === 'select-part') return selectPart(partId)
+    if (action === 'toggle-part-preview') return setPreviewHidden(keys => keys.includes(partId) ? keys.filter(k => k !== partId) : [...keys,partId])
+    if (!editable) return
+    if (action === 'open-part-slot-settings') { selectPart(partId); return setTab('composable') }
+    if (action === 'move-part') return order(index,direction === 'up' ? -1 : 1)
+    if (action === 'delete-part') return setPendingDelete(d.parts[index])
+    if (action === 'copy-part') {
+      const copy = structuredClone(d.parts[index])
+      copy.key = addKey(d.parts,'part')
+      copy.name += ' copy'
+      for (const item of copy.items) for (const style of item.styles) {
+        if (style.condition?.startsWith(partId + ':')) style.condition = copy.key + style.condition.slice(partId.length)
+      }
+      save(draft => draft.parts.splice(index+1,0,copy))
+      return selectPart(copy.key)
+    }
+    if (action === 'wardrobe-part-mode') save(draft => {
+      const target = draft.parts.find(p => p.key === partId)
+      target.wardrobeMode = mode
+      target.capacity = mode === 'FIXED' ? 1 : target.capacity || 1
+    })
+  }
   const ruleChoices = [['','Choose a target'], ...d.parts.flatMap(p => p.items.map(i => [p.key + ':' + i.id,p.name + ' / ' + i.name]))]
   const validParts = d.parts.filter(p => p.items.some(i => i.styles.some(s => s.asset)))
   const preflight = [
@@ -202,10 +233,15 @@ export function MakerEditor({ id }) {
       actions={<><Button size="sm" variant="outline" onClick={() => setDialog('history')}>History</Button><Button size="sm" variant="outline" onClick={() => setDialog('manage')}>Manage</Button>
         <Button size="sm" variant="outline" disabled={!editable} onClick={() => save((d,m) => m.history.unshift({ at: new Date().toISOString(), data: structuredClone(d) }), 'Saved Maker checkpoint')}>Save</Button>
         <Button size="sm" variant="primary" className="primary" disabled={!editable || m.status === 'Private source'} onClick={() => pending ? app.nav('/request/' + pending.id) : setDialog('preflight')}>{pending ? 'Resume publish' : 'Publish'}</Button></>}
-      left={<fieldset className="stack studio-fieldset" disabled={!editable}><Row><strong>Parts</strong><Button size="sm" variant="outline" onClick={addPart}><Plus size={13}/> Add Part</Button></Row>
-        {d.parts.map(p => <button className={'part-button ' + (part?.key === p.key ? 'active' : '')} key={p.key} onClick={() => { setPartKey(p.key); setItemKey(''); setStyleKey('') }}><Layers size={14}/> {p.name}<small>{p.items.length}</small></button>)}</fieldset>}
+      left={<><div className="v4-panel-head"><div><span>Parts</span><strong>Player menu order</strong><small>Part order follows the linked Layer Tracks.</small></div>
+        <button type="button" disabled={!editable} aria-label="Add Part" onClick={addPart}>＋</button></div>
+        <MakerParts parts={d.parts} selected={part?.key} previewHidden={previewHidden} editable={editable} composable={d.composable}
+          explicitEquipment={d.explicitEquipment} onAction={partAction} onMove={(from,to) => {
+            const a = d.parts.findIndex(p => p.key === from), b = d.parts.findIndex(p => p.key === to)
+            if (editable && a >= 0 && b >= 0 && a !== b) order(a,b-a)
+          }}/></>}
       center={<div className="stack studio-center"><Row><Badge color="teal">Canvas</Badge><small>{d.width} × {d.height} px</small></Row>
-        <Composition look={look} parts={d.parts} styles={style ? { [part.key]: style.id } : {}} width={d.width} height={d.height} label="Maker canvas" />
+        <Composition look={look} parts={d.parts.map(p => previewHidden.includes(p.key) ? {...p,visible:false} : p)} styles={style ? { [part.key]: style.id } : {}} width={d.width} height={d.height} label="Maker canvas" />
         {part && <fieldset className="studio-fieldset stack" disabled={!editable}><Row><strong>{part.name} Items</strong><Button size="sm" variant="outline" onClick={() => {
           const id = addKey(part.items,'item')
           editPart(p => p.items.push({ id, name: 'New item', styles: [newStyle('default','Default')] }))
@@ -218,6 +254,21 @@ export function MakerEditor({ id }) {
         }}><Plus size={13}/> Add Style</Button></Row><Row>{item.styles.map(s => <Button size="sm" variant="outline" className={s.id === style?.id ? 'active' : ''} key={s.id} onClick={() => setStyleKey(s.id)}>{s.name}</Button>)}</Row></>}</fieldset>}
       </div>}
       right={<fieldset className="stack studio-fieldset" disabled={!editable}><span className="eyebrow">{toolTabMap[tab]}</span>{tools[tab]}</fieldset>} />
+    {pendingDelete && <Modal title="Delete Part" onClose={() => setPendingDelete(null)}>
+      <p>Remove {pendingDelete.name} and its Items from this draft?</p>
+      <FormActions onBack={() => setPendingDelete(null)} back="Cancel"><Button variant="danger" onClick={() => {
+        const key = pendingDelete.key
+        save(draft => {
+          draft.parts = draft.parts.filter(p => p.key !== key)
+          draft.rules = draft.rules.filter(rule => !rule.some(target => target.startsWith(key + ':')))
+          for (const part of draft.parts) for (const item of part.items) for (const style of item.styles) {
+            if (style.condition?.startsWith(key + ':')) style.condition = ''
+          }
+        })
+        if (partKey === key) selectPart('')
+        setPendingDelete(null)
+      }}>Delete Part</Button></FormActions>
+    </Modal>}
     {dialog === 'preflight' && <Modal title="Publish preflight" label="CREATOR STUDIO" onClose={() => setDialog('')}>
       {d.composable && !wardrobeLocked && <Notice variant="warning">Publishing this composable version permanently enables Wardrobe for the Maker. Later releases can change the configuration for new Souls.</Notice>}
       <div className="list">{preflight.map(([label,ok]) => <div className="inline-item" key={label}><span>{label}</span><Badge color={ok ? 'success' : 'danger'}>{ok ? 'Ready' : 'Needs attention'}</Badge></div>)}</div>
@@ -377,7 +428,7 @@ export function Player({ id, pinned }) {
   const track = tracks.find(p => p.key === partKey) || tracks[0]
   const selected = track?.items.find(i => i.id === look[track.key])
   const tint = session.swatch === 'default' ? undefined : d.colors.find(c => c.id === session.swatch)?.value
-  const access = !d.accessFee || app.state.role === m.owner || app.state.entitlements[key + '/' + session.version]
+  const access = makerAccess(app.state,app.state.role,id,session.version)
   const set = fn => app.act(s => {
     if (!s.connected) throw new Error('Connect a demo wallet to continue.')
     s.players[key] ||= structuredClone(empty)
@@ -414,7 +465,7 @@ export function Player({ id, pinned }) {
   return <main className="wrap wide">
     <Back to="/ac/templates">Templates</Back>
     <section className="v4-player-shell">
-      <header className="v4-player-header"><div><span className="v4-eyebrow">PLAYER</span><h1>{d.name}</h1><Badge color="teal">V{session.version}</Badge><p>{d.description}</p></div>
+      <header className="v4-player-header"><div><span className="v4-eyebrow">PLAYER</span><h1>{d.name}</h1><Badge color="teal">V{session.version}</Badge><p>{d.description}</p>{latest.number > session.version && <Link to={'/ac/player/' + id + '/v' + latest.number}>Open V{latest.number} Player</Link>}</div>
         <Row><Button size="sm" variant="outline" onClick={() => setModal('license')}>Maker license</Button><Button size="sm" variant="outline" to={'/ac/maker/' + id}>Return to Maker</Button></Row></header>
       <nav className="player-tabs" aria-label="Player tools">{[['components','Components'],['identity','Identity'],['soul','Soul Content'],['packs','Expansion Packs']].map(([key,label]) => <Button size="sm" className={tab === key ? 'active' : ''} variant="outline" key={key} onClick={() => setTab(key)}>{label}</Button>)}</nav>
       <div className="player-grid">
@@ -450,7 +501,7 @@ export function Player({ id, pinned }) {
       <Notice variant="warning">Follow the creator policy when using this Maker.</Notice>
       <FormActions onBack={() => app.nav('/ac/templates')} back="Back to Templates">
         {!app.state.connected ? <Button onClick={app.wallet}>Connect demo wallet</Button> : !access
-          ? <Button onClick={() => app.request({ key: 'maker-access/' + id + '/' + session.version, kind: 'makerAccess', title: 'Maker access', payload: { makerId: id, version: session.version, creator: m.owner }, phases: [phase('Approve Maker access',Number(d.accessFee),'makerAccess')] })}>Get Maker access</Button>
+          ? <Button onClick={() => requestMakerAccess(app,id,session.version,d.accessFee)}>Get Maker access</Button>
           : <Button onClick={() => { set(s => { s.licensed = true }); setModal('') }}>Start making</Button>}
       </FormActions>
     </Modal>}

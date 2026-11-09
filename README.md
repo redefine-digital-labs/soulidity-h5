@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | `#/ac/studio` | Maker Creator | New OC Maker → 选 TINY layers → 编辑 / Save → Publish → 两步审批 → Open in Player |
 | `#/ac/player/MAKER-TINY` 或新发布的 Maker | OC Owner | 切换角色 → Start making → 选配 / Identity → Export & Complete → Player Complete → My Souls |
-| `#/so/wardrobe/SOUL-DEMO-TINY` 或 Complete 的 Soul | OC Owner | 身体选 Arctic Vanguard B → Gear 选 Phantom Scope B → Apply → 解锁 Named loadouts → Save current loadout → 关闭后重开 |
+| `#/so/soul/SOUL-DEMO-TINY/wardrobe` 或 Complete 后的 Soul 详情 → Wardrobe | OC Owner | 身体选 Arctic Vanguard B → Gear 选 Phantom Scope B → Apply → 解锁 Named loadouts → Save current loadout → 关闭后重开 |
 | `#/so/create/create` | OC Owner | Use Starfarer sample → Living Content → Preview → 分段审批 → View Soul |
 | `#/so/create/import` | OC Owner | JSON → Use Starfarer JSON sample → 映射 → Load sample content → Preview → 分段审批 |
 | `#/so/create/join` | NFT Holder | 选 TINY Starfarer Original → Load sample content → Preview → 分段审批 |
@@ -21,6 +21,8 @@
 | `#/so/market` | Market Buyer | 选 Soul / Collection Right / Component → 核对报价 → Decline signature 或 Sign · result unknown → 原请求恢复 |
 | `#/requests` | 准备请求的钱包 | 查看原请求、阶段、模拟收据及加密恢复。可选择把完整演示账本和关联本地文件打包，供干净的浏览器恢复 |
 | `#/so/linked/guide` | 任意 | 可点击的入口索引 |
+| `#/so/linked/roles` | 任意 | 角色入口、可撤销动作和资产归属 |
+| `#/so/soul/SOUL-WAYFINDER/wardrobe` | 挂牌卖家、买家或访客 | 试穿示例。卖家撤单或买家完成购买后，可给同一个 Soul 配置分层 PNG |
 
 角色开关在页头。Demo controls 中可以重置演示。重开同一浏览器会从 localStorage 读账本、从 IndexedDB 读本地文件。加载和下载使用当前 Site 同源静态资源；文件控件写入浏览器。恢复文件使用用户设置的口令进行 PBKDF2 派生和 AES-GCM 加密，当前账本可识别同一请求，可移植版仅允许导入干净的演示环境。
 
@@ -47,3 +49,10 @@ Maker Editor 的 UI 外壳、Soulidity 的导航和表单原组件、Named loado
 额外跑 `node qa/equipment-browser.mjs` 走新旧角色视角，结果见 [equipment-result.json](qa/equipment-result.json)。本地独立数据保留 v1 存档。
 
 v1.2 在确认开启后永久保留 Wardrobe。草稿与试穿可以取消；空槽、挂牌和转售仍保留固定底图及换装能力。Creator 在首个可换装版本发布后锁定该开关。若装备请求的签名结果未知，需先查询原请求，再继续同一资产的冲突操作。
+
+
+## v1.3 角色旅程与组合审计
+
+[角色旅程图文](ROLE-JOURNEYS.md) 从既有前端和 v3 截图出发，按身份记录入口、步骤、交接和检查项。恢复 Creator 的原 Parts 列表与 Soulidity 导航次序。Soul 详情的 Wardrobe 页签显示绑定版本和当前角色可用操作。
+
+[第一轮记录](qa/conflict-round-1.json) 固定 v1.2.0 基线及六组实测结果。[第二轮记录](qa/conflict-round-2.json) 用 v1.3.0 构建复跑同组场景。运行 `node qa/conflict-browser.mjs` 复查第二轮。仅在 v1.2.0 基线服务下使用 `AUDIT_ROUND=1` 复现第一轮。原旅程和装备回归见 [通用浏览器结果](qa/browser-result.json) 与 [装备浏览器结果](qa/equipment-result.json)。

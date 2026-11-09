@@ -1,4 +1,4 @@
-import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
+import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -200,6 +200,56 @@ function clearEquipmentSlot(soul,key) {
   delete soul.equippedStyles?.[key]
   delete soul.equippedTints?.[key]
 }
+function staleEquipmentQuote() {
+  const error = new Error('Equipment changed since this listing review. Refresh the listing review to see the exact removals.')
+  error.code = 'STALE_EQUIPMENT_QUOTE'
+  return error
+}
+export function verifyEquipmentTarget(s,a,p,actor = s.role) {
+  if (!a.equipment || a.price !== null) throw new Error('Wardrobe actions require an unlisted compatible Soul.')
+  const used = new Set()
+  const tracks = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)
+  const access = makerAccess(s,actor,a.makerId,a.makerVersion)
+  for (const track of tracks) {
+    const key = track.key
+    const id = p.itemRefs?.[key]
+    const value = p.look[key] || 'none'
+    const styleKey = p.styles?.[key]
+    const unchanged = (a.equipment[key] || 'none') === value && (a.equippedItems[key] || '') === (id || '') && (a.equippedStyles?.[key] || '') === (styleKey || '')
+      && (a.equippedTints?.[key] || '') === (p.tints?.[key] || '')
+    if (!track.equipment) {
+      if (!unchanged) throw new Error(track.name + ' is fixed in the base appearance.')
+      continue
+    }
+    if (id && used.has(id)) throw new Error('This Item already occupies another slot.')
+    if (id) used.add(id)
+    if (unchanged) continue
+    if (value !== 'none' && !access && !(track.required && value === track.defaultItem && !id && !styleKey && !p.tints?.[key])) {
+      throw new Error('Acquire Maker access for this bound release before adding or changing equipment.')
+    }
+    if (id) {
+      const item = ownerAsset(s,'item',id)
+      verifyOwner(item,actor)
+      const error = itemCompatibility(s,item,a,key)
+      if (error) throw new Error(error)
+      if (item.price !== null || s.souls.some(other => other.id !== a.id && Object.values(other.equippedItems).includes(id))) throw new Error('A listed or occupied Item cannot be used in this slot.')
+      if (value !== (item.productId ? 'owned-' + id : item.style) || item.styles?.length && !item.styles.some(style => style.id === styleKey)) throw new Error('The Item style does not belong to this component.')
+      if (p.tints?.[key] && item.swatches && !item.swatches.some(c => c.value === p.tints[key])) throw new Error('This Component does not offer that color.')
+    } else if (packIdFor(value)) {
+      const pack = s.packs.find(p => p.id === packIdFor(value))
+      if (!pack || !sourceMatches(pack,a) || !packOwned(s,actor,pack) || !a.attachedPacks.includes(pack.id)
+        || !packStyles(pack).some(style => style.slot === track.partKey && (value === pack.id || value === pack.id + '/' + style.id))) throw new Error('Open and attach the eligible Pack before selecting its Style.')
+    } else if (value === 'none') {
+      if (a.wardrobeDefinition?.explicitEquipment && track.required) throw new Error(track.name + ' requires its included default or another eligible style.')
+    } else {
+      const item = track.items.find(i => i.id === value)
+      if (!item?.styles.some(style => publicStyle(style) && (!styleKey || style.id === styleKey))) throw new Error('This Maker style is unavailable for ' + track.name + '.')
+    }
+  }
+  if (Object.keys(p.look).some(key => !tracks.some(t => t.key === key)) || Object.keys(p.itemRefs || {}).some(key => !tracks.some(t => t.key === key))) throw new Error('The equipment target contains an unknown slot.')
+  const selected = new Set(Object.entries(p.look).map(([key,value]) => key.split('@')[0] + ':' + value))
+  if (a.wardrobeDefinition?.rules?.some(([left,right]) => selected.has(left) && selected.has(right))) throw new Error('The Maker excludes this equipment combination.')
+}
 function commitPhase(s, r, step) {
   upgradeState(s)
   const p = r.payload
@@ -305,11 +355,21 @@ function commitPhase(s, r, step) {
       const m = makerRelease(s,product.makerId,product.makerVersion)
       if (step.action === 'itemAdmission') {
         if (m?.maker.owner !== actor || product.type !== 'External Item') throw new Error('Only the Maker controller manages admission.')
-        if (p.admission === 'Open' && (m.data.admission || 'OPEN') !== 'OPEN' || p.admission === 'Certified' && m.data.admission === 'DISABLED') throw new Error('The Maker policy forbids this admission.')
+        const currentlyAdmitted = ['Open','Certified'].includes(product.admission)
+        if (p.admission === 'Revoked') {
+          if (!currentlyAdmitted) throw new Error('Only an active admission can be revoked.')
+        } else {
+          if (product.admission === 'Revoked') throw new Error('This Product admission was permanently revoked.')
+          if (product.admission !== 'Pending' || product.status !== 'Active' || !['Open','Certified'].includes(p.admission)) throw new Error('Admission requires a pending, active Product.')
+          if (p.admission === 'Open' && (m.data.admission || 'OPEN') !== 'OPEN' || p.admission === 'Certified' && m.data.admission === 'DISABLED') throw new Error('The Maker policy forbids this admission.')
+        }
         product.admission = p.admission
       } else {
         if (product.controller !== actor || product.status === 'Archived') throw new Error('Switch to the active Product controller.')
-        if (step.action === 'itemProductLifecycle') product.status = p.status
+        if (step.action === 'itemProductLifecycle') {
+          if (p.status !== 'Archived' && (product.status === 'Active' ? p.status !== 'Paused' : p.status !== 'Active')) throw new Error('Product lifecycle changed. Review its current status.')
+          product.status = p.status
+        }
         else {
           if (product.status !== 'Active' || !roles[p.recipient] || product.type === 'External Item' && !['Open','Certified'].includes(product.admission)) throw new Error('Issuance requires an active and admitted Product and a valid recipient.')
           const id = idFor(s,'item')
@@ -326,16 +386,21 @@ function commitPhase(s, r, step) {
       return
     }
     case 'makerAccess': {
+      const target = makerRelease(s,p.makerId,p.version)
+      const heldSoul = s.souls.some(soul => soul.owner === actor && sourceMatches({makerId:p.makerId,makerVersion:p.version},soul))
+      if (!target || target.maker.status !== 'Published' && !(target.maker.status === 'Unlisted' && heldSoul)
+        || Number(target.data.accessFee) !== step.amount || step.amount <= 0) throw new Error('The Maker release or access quote changed.')
       const key = actor + '/' + p.makerId + '/' + p.version
       if (s.entitlements[key]) throw new Error('This wallet already has Maker access.')
       s.entitlements[key] = true
-      credit(s, p.creator, step.amount)
+      credit(s,target.maker.owner,step.amount)
       return
     }
     case 'createSoul': {
       if (r.kind === 'complete' && p.packQuote) {
         const target = makerRelease(s,p.makerId,p.makerVersion)
         if (!target || target.maker.status !== 'Published') throw new Error('The exact Maker release is unavailable for Complete.')
+        if (!makerAccess(s,actor,p.makerId,p.makerVersion)) throw new Error('Acquire access to this exact Maker release before completing.')
         const packIds = Object.values(p.look || {}).map(packIdFor).filter(Boolean)
         if (packIds.some(id => !s.packs.some(pack => pack.id === id && sourceMatches(pack,p)))) throw new Error('The selected Pack targets another Maker release.')
         const quote = packCompletionQuote(s,actor,packIds)
@@ -384,9 +449,10 @@ function commitPhase(s, r, step) {
       if (p.type === 'soul' && step.action !== 'delist' && p.price < (ownerAsset(s,'collection',a.collectionId)?.floor || 0)) throw new Error('The price is below the Collection member floor.')
       if (p.type === 'item' && step.action === 'list') {
         const occupied = s.souls.find(soul => Object.values(soul.equippedItems).includes(a.id))
+        if (!occupied && p.unequip) throw staleEquipmentQuote()
         if (occupied) {
           const entry = Object.entries(occupied.equippedItems).find(([,id]) => id === a.id)
-          if (occupied.owner !== actor || occupied.price !== null || p.unequip?.soulId !== occupied.id || p.unequip?.revision !== occupied.revision || p.unequip?.key !== entry[0]) throw new Error('Equipment changed. Review the exact removal before listing.')
+          if (occupied.owner !== actor || occupied.price !== null || p.unequip?.soulId !== occupied.id || p.unequip?.revision !== occupied.revision || p.unequip?.key !== entry[0]) throw staleEquipmentQuote()
           clearEquipmentSlot(occupied,entry[0])
           const slot = equipmentSlots(occupied.tracks || defaultParts(),occupied.wardrobeDefinition).find(t => t.key === entry[0])
           if (occupied.wardrobeDefinition?.explicitEquipment && slot?.required) occupied.equipment[slot.key] = slot.defaultItem
@@ -395,6 +461,7 @@ function commitPhase(s, r, step) {
       }
       if (p.type === 'collection' && !a.tradable) throw new Error('This right is permanently bound.')
       if (step.action === 'list' && p.type === 'soul' && a.equipment) {
+        if (a.revision !== p.equipmentRevision || a.epoch !== p.ownershipEpoch) throw staleEquipmentQuote()
         for (const track of equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)) {
           if (track.equipment) clearEquipmentSlot(a,track.key)
         }
@@ -421,10 +488,13 @@ function commitPhase(s, r, step) {
         a.loadouts = []
         a.libraryRevision++
         a.attachedPacks = []
-        if (a.equipment && a.wardrobeDefinition?.explicitEquipment) {
-          for (const slot of equipmentSlots(a.tracks,a.wardrobeDefinition)) {
-            if (slot.equipment && slot.required && a.equipment[slot.key] === 'none') a.equipment[slot.key] = slot.defaultItem
+        if (a.equipment) {
+          for (const slot of equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)) {
+            if (!slot.equipment) continue
+            clearEquipmentSlot(a,slot.key)
+            if (a.wardrobeDefinition?.explicitEquipment && slot.required) a.equipment[slot.key] = slot.defaultItem
           }
+          a.revision++
         }
       }
       a.owner = actor
@@ -472,42 +542,7 @@ function commitPhase(s, r, step) {
       }
       if (step.action === 'equip') {
         if (a.revision !== p.revision) throw new Error('Equipment revision changed. Refresh and review again.')
-        const used = new Set()
-        const tracks = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)
-        for (const track of tracks) {
-          const key = track.key
-          const id = p.itemRefs?.[key]
-          const value = p.look[key] || 'none'
-          const styleKey = p.styles?.[key]
-          const unchanged = (a.equipment[key] || 'none') === value && (a.equippedItems[key] || '') === (id || '') && (a.equippedStyles?.[key] || '') === (styleKey || '')
-            && (a.equippedTints?.[key] || '') === (p.tints?.[key] || '')
-          if (!track.equipment) {
-            if (!unchanged) throw new Error(track.name + ' is fixed in the base appearance.')
-            continue
-          }
-          if (id) {
-            const item = ownerAsset(s,'item',id)
-            verifyOwner(item,actor)
-            const error = itemCompatibility(s,item,a,key)
-            if (error && !unchanged) throw new Error(error)
-            if (used.has(id) || item.price !== null || s.souls.some(other => other.id !== a.id && Object.values(other.equippedItems).includes(id))) throw new Error('A listed or occupied Item cannot be used in this slot.')
-            if (value !== (item.productId ? 'owned-' + id : item.style) || item.styles?.length && !item.styles.some(style => style.id === styleKey)) throw new Error('The Item style does not belong to this component.')
-            if (p.tints?.[key] && item.swatches && !item.swatches.some(c => c.value === p.tints[key])) throw new Error('This Component does not offer that color.')
-            used.add(id)
-          } else if (packIdFor(value)) {
-            const pack = s.packs.find(p => p.id === packIdFor(value))
-            if (!pack || !sourceMatches(pack,a) || !packOwned(s,actor,pack) || !a.attachedPacks.includes(pack.id)
-              || !packStyles(pack).some(style => style.slot === track.partKey && (value === pack.id || value === pack.id + '/' + style.id))) throw new Error('Open and attach the eligible Pack before selecting its Style.')
-          } else if (value === 'none') {
-            if (a.wardrobeDefinition?.explicitEquipment && track.required && !unchanged) throw new Error(track.name + ' requires its included default or another eligible style.')
-          } else {
-            const item = track.items.find(i => i.id === value)
-            if (!item?.styles.some(style => publicStyle(style) && (!styleKey || style.id === styleKey))) throw new Error('This Maker style is unavailable for ' + track.name + '.')
-          }
-        }
-        if (Object.keys(p.look).some(key => !tracks.some(t => t.key === key)) || Object.keys(p.itemRefs || {}).some(key => !tracks.some(t => t.key === key))) throw new Error('The equipment target contains an unknown slot.')
-        const selected = new Set(Object.entries(p.look).map(([key,value]) => key.split('@')[0] + ':' + value))
-        if (a.wardrobeDefinition?.rules?.some(([left,right]) => selected.has(left) && selected.has(right))) throw new Error('The Maker excludes this equipment combination.')
+        verifyEquipmentTarget(s,a,p,actor)
         a.equipment = clone(p.look)
         a.equippedItems = clone(p.itemRefs || {})
         a.equippedStyles = clone(p.styles || {})
@@ -515,9 +550,12 @@ function commitPhase(s, r, step) {
         a.revision++
       }
       if (step.action === 'attachPack') {
+        if (!makerAccess(s,actor,a.makerId,a.makerVersion)) throw new Error('Acquire Maker access for this bound release before attaching a Pack.')
+        if (p.revision != null && a.revision !== p.revision) throw new Error('Equipment revision changed. Refresh and review again.')
         if (!s.packs.some(pack => pack.id === p.packId && sourceMatches(pack,a) && packOwned(s,actor,pack))) throw new Error('An eligible Pack is required.')
         if (a.attachedPacks.includes(p.packId)) throw new Error('This Pack is already attached.')
         a.attachedPacks.push(p.packId)
+        a.revision++
       }
       if (step.action === 'sprite') a.sprites.push({ id: idFor(s, 'sprite'), ...p.sprite })
       if (step.action === 'spriteActive') {
@@ -612,6 +650,7 @@ export function advance(s, requestId, command) {
   } catch (error) {
     r.status = 'failed'
     r.error = error.message
+    r.errorCode = error.code || null
     return r
   }
   const receipt = {
@@ -625,6 +664,7 @@ export function advance(s, requestId, command) {
   candidate.cursor++
   candidate.signed = null
   candidate.error = null
+  candidate.errorCode = null
   candidate.status = candidate.cursor >= candidate.phases.length ? 'complete' : 'review'
   Object.assign(s, next)
   return candidate

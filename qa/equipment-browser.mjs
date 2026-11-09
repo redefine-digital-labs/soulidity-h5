@@ -40,7 +40,7 @@ async function open(width=1440) {
   page = await context.newPage()
   page.setDefaultTimeout(6500)
   page.on('pageerror',e=>errors.push(e.message))
-  page.on('console',m=>{if(m.type()==='error') errors.push(m.text())})
+  page.on('console',m=>{if(m.type()==='error') errors.push(m.text() + ' · ' + m.location().url)})
   page.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:')) errors.push('External prototype request ' + r.url())})
 }
 const check = async (name,fn) => {

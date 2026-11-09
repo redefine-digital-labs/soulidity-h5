@@ -215,7 +215,7 @@ details > summary { font-weight: 750; padding-block: 5px; }
 .ac-library .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .ac-library .tile-art { height: clamp(140px,18vw,210px); background: radial-gradient(ellipse at 72% 7%,#98e6dc,transparent 75%), #fff1de; }
 .ac-library .tile-actions { background: #edf8f6; }
-.v4-studio-workspace { grid-template-columns: minmax(145px,.55fr) minmax(320px,1.6fr) minmax(240px,.85fr); min-height: 550px; }
+.v4-studio-workspace { grid-template-columns: minmax(230px,.72fr) minmax(320px,2fr) minmax(240px,.94fr); min-height: 550px; }
 .v4-studio-shell { max-width: 100%; }
 .v4-studio-title [data-slot='title'] { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .v4-studio-title h2 { overflow-wrap: anywhere; }
@@ -350,3 +350,9 @@ details > summary { font-weight: 750; padding-block: 5px; }
   .top-links { flex-wrap:wrap; gap:3px; }
   .top-links > a { padding-inline:5px; font-size:11px; }
 }
+[data-theme="animacraft"] {
+  --ui-surface-success:#e1f4ee;
+  --mint-dark:#216355;
+  --orange:#915119;
+}
+@media (max-width:365px) { .so-switch { display:none; } }

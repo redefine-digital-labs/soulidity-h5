@@ -59,6 +59,16 @@ export const sourceMatches = (ref,soul) => ref.makerId === soul.makerId && (!ref
 export function partOf(data,key) {
   return data?.parts?.find(p => p.key === slotPart(key))
 }
+export function externalPlacementIssue(state,item) {
+  if (item.type !== 'External Item' || !item.productId) return ''
+  const product = state.products?.find(p => p.id === item.productId)
+  if (!product) return 'Product definition is unavailable.'
+  if (product.admission === 'Revoked') return 'External Product admission was revoked for this release.'
+  if (product.status === 'Paused') return 'External Product is paused.'
+  if (product.status === 'Archived') return 'External Product is archived.'
+  if (!['Open','Certified'].includes(product.admission)) return 'External Product requires Maker admission.'
+  return ''
+}
 export function itemCompatibility(state,item,soul,key = item.slot) {
   if (item.slot !== slotPart(key)) return 'Different Part'
   if (item.makerId && !sourceMatches(item,soul)) return 'Different Maker or release'
@@ -67,12 +77,8 @@ export function itemCompatibility(state,item,soul,key = item.slot) {
   const part = definition && partOf(definition,key)
   if (definition && (!part || !isSlot(part,definition))) return 'This Part is fixed'
   if (definition?.itemAssetization === false && item.type === 'Base Item') return 'Base item assets are disabled for this release'
-  if (item.productId) {
-    const product = state.products?.find(p => p.id === item.productId)
-    if (!product) return 'Product definition is unavailable'
-    if (product.type === 'External Item' && !['Open','Certified'].includes(product.admission)) return 'External Product requires Maker admission'
-  }
-  return ''
+  if (item.productId && !state.products?.some(p => p.id === item.productId)) return 'Product definition is unavailable.'
+  return externalPlacementIssue(state,item)
 }
 export function packStyles(pack) {
   return pack.styles?.length ? pack.styles : pack.slots.map(slot => ({

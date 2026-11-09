@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, Bookmark, Tag as PriceIcon } from 'lucide-react'
 import { activeRequest, currency, defaultParts, phase, roles, splitPrice } from './model'
-import { equipmentSlots } from './equipment'
+import { equipmentSlots, externalPlacementIssue } from './equipment'
 import { Badge, Button, Field, FormActions, Meta, Modal, Notice, Row, useApp } from './ui'
 
 export const assetRoute = (type,id) => '/so/' + type + '/' + id
@@ -28,6 +28,8 @@ export function TradeActions({ asset, type }) {
   const itemInUse = type === 'item' && app.state.souls.find(s => Object.values(s.equippedItems).includes(asset.id))
   const occupiedKey = itemInUse && Object.entries(itemInUse.equippedItems).find(([,id]) => id === asset.id)?.[0]
   const unequip = itemInUse && { soulId:itemInUse.id,revision:itemInUse.revision,key:occupiedKey }
+  const soulEquipment = type === 'soul' && !!asset.equipment
+  const placementIssue = type === 'item' && externalPlacementIssue(app.state,asset)
   const equipmentKeys = type === 'soul' && new Set(equipmentSlots(asset.tracks || defaultParts(),asset.wardrobeDefinition).filter(t => t.equipment).map(t => t.key))
   const baseFloor = type === 'soul' && asset.collectionId ? app.state.collections.find(c => c.id === asset.collectionId)?.floor || .01 : .01
   const split = op === 'buy' ? splitPrice(asset,type) : op !== 'delist' && Number(price) > 0 ? splitPrice(asset,type,Number(price)) : null
@@ -38,7 +40,8 @@ export function TradeActions({ asset, type }) {
     e.preventDefault()
     setError('')
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
-    const quote = { id: asset.id, type, name: asset.name, price: op === 'buy' ? asset.price : Number(price), seller: asset.owner, marketRev: asset.marketRev, split, remove, ...(op === 'list' && unequip ? { unequip,remove:[itemInUse.name + ' · ' + occupiedKey + ' · ' + asset.id] } : {}) }
+    const quote = { id: asset.id, type, name: asset.name, price: op === 'buy' ? asset.price : Number(price), seller: asset.owner, marketRev: asset.marketRev, split, remove,
+      ...(op === 'list' && soulEquipment ? { equipmentRevision:asset.revision,ownershipEpoch:asset.epoch } : {}), ...(op === 'list' && unequip ? { unequip,remove:[itemInUse.name + ' · ' + occupiedKey + ' · ' + asset.id] } : {}) }
     app.request({ key: 'market/' + asset.id, kind: op, title: verbs[op] + ' ' + label, payload: quote, onError:setError,
       phases: [phase(verbs[op] + ' ' + label, op === 'buy' ? asset.price : .02, op)] })
   }
@@ -54,13 +57,15 @@ export function TradeActions({ asset, type }) {
     </div>
     {op && <Modal title={op === 'buy' ? 'Review purchase' : op === 'delist' ? 'Review delisting' : op === 'reprice' ? 'Update listing price' : 'List ' + label} label="DIGITAL ENTITY MARKETPLACE" onClose={() => setOp('')}>
       <form className="stack" onSubmit={review}>
-        <Meta rows={[[ 'Asset',asset.name ],['Object ID',asset.id],['Asset type',label],['Seller',roles[asset.owner].name],['Payment','Demo USDC']]} />
+        <Meta rows={[[ 'Asset',asset.name ],['Object ID',asset.id],['Asset type',label],['Seller',roles[asset.owner].name],['Payment','Demo USDC'],...(op === 'list' && soulEquipment ? [['Equipment revision',asset.revision]] : [])]} />
         {['list','reprice'].includes(op) && <Field label="Listing price (demo USDC)" type="number" step=".01" min={baseFloor} max="100" required value={price} onChange={setPrice} />}
         {!!remove.length && <><Field label="Equipment sale scope" options={[['all','Soul only · remove equipped selections']]} value={scope} onChange={setScope} /><Notice variant="warning">Standalone Items stay with the seller. Slots to remove: {remove.join(', ')}.</Notice></>}
+        {op === 'list' && soulEquipment && <Notice>Confirming removes the equipped selections shown above. The Soul keeps its original art, bound Maker version and permanent Wardrobe. Your standalone Items and paid Pack passes stay in your wallet.</Notice>}
         {op === 'list' && unequip && <Notice variant="warning">This request removes {asset.name} from {itemInUse.name} · {occupiedKey}, then lists that same Item. The Soul retains its identity and other slots.</Notice>}
         {split && <Meta rows={[[op === 'buy' ? 'Buyer pays' : 'Asking price',currency(split.price)],['Soul creator royalty',currency(split.creator)],['Maker royalty',currency(split.source)],['Collection royalty',currency(split.collection)],['Protocol fee',currency(split.protocol)],['Seller proceeds',currency(split.seller)]]} />}
         {op === 'delist' && <Notice>Delisting retains the existing owner. Equipment previously removed stays in inventory.</Notice>}
-        {op === 'buy' && <Notice>{type === 'collection' ? 'You receive the Collection Right and future Collection royalties. Member ownership and add-member permissions remain separate.' : type === 'item' ? 'The Component is delivered to My Souls → Components. Equip it separately on a compatible Soul.' : 'The Soul is delivered to My Souls and the buyer becomes its current owner.'}</Notice>}
+        {op === 'buy' && <Notice>{type === 'collection' ? 'You receive the Collection Right and future Collection royalties. Member ownership and add-member permissions remain separate.' : type === 'item' ? 'The Component is delivered to My Souls → Components. Equip it separately on a compatible Soul.' : 'My Souls receives this same Soul and its bound Maker release. The buyer starts a new ownership record and private look library. The seller’s standalone Items and paid Pack passes stay with the seller.'}</Notice>}
+        {op === 'buy' && placementIssue && <Notice variant="warning">{placementIssue} You can hold or trade this Item. New equipment placements are blocked.</Notice>}
         {error && <Notice variant="warning">{error}</Notice>}
         <FormActions onBack={() => setOp('')} back="Cancel"><Button type="submit">{op === 'buy' ? 'Prepare purchase request' : 'Continue to wallet review'}</Button></FormActions>
       </form>

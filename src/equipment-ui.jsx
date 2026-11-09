@@ -230,6 +230,7 @@ export function ItemProduct({ id }) {
   const controller = app.state.connected && p.controller === app.state.role
   const makerOwner = app.state.connected && source?.maker.owner === app.state.role
   const issuable = controller && p.status === 'Active' && p.admission !== 'Pending' && p.admission !== 'Revoked'
+  const awaitingAdmission = p.admission === 'Pending' && p.status === 'Active'
   const pending = activeRequest(app.state,'product/' + id)
   const issued = app.state.items.filter(i => i.productId === id)
   const start = () => {
@@ -242,11 +243,14 @@ export function ItemProduct({ id }) {
     <section className="panel stack"><Row><Badge color="teal">{p.type}</Badge><Badge>{p.admission}</Badge><Badge>{p.status}</Badge></Row>
       <Meta rows={[[ 'Exact Maker release',p.makerId + ' · V' + p.makerVersion ],['Target Part',p.slot],['Product controller',roles[p.controller].name],['Issued wallet Items',p.issued]]}/>
       <p>{p.description}</p>
+      {p.admission === 'Revoked' && <Notice variant="warning">Admission was permanently revoked for this exact Product. Existing equipped styles stay until the Soul holder removes or replaces them. New placements are blocked. Issued Items remain owned and tradeable.</Notice>}
+      {p.status === 'Paused' && <Notice>Issuance and new placements are paused. The Product controller can resume them if Maker admission still applies.</Notice>}
+      {p.status === 'Archived' && <Notice>Archiving permanently stops issuance and new placements. Holders can still remove equipped Items and trade independently owned Items.</Notice>}
       <div className="tiles">{p.styles.map(style => <Tile key={style.id} title={style.name} src={style.asset} badge="Published PNG" />)}</div>
       {pending ? <Button to={'/request/' + pending.id}>Resume Product request</Button> : <>
         {p.type === 'External Item' && makerOwner && <div className="stack"><h3>Maker admission</h3><Row>
-          {source.data.admission === 'OPEN' && p.admission !== 'Open' && <Button variant="outline" onClick={() => setAction({kind:'itemAdmission',title:'Approve open admission',data:{admission:'Open'}})}>Review open admission</Button>}
-          {source.data.admission !== 'DISABLED' && p.admission !== 'Certified' && <Button variant="outline" onClick={() => setAction({kind:'itemAdmission',title:'Certify External Product',data:{admission:'Certified'}})}>Review certified admission</Button>}
+          {source.data.admission === 'OPEN' && awaitingAdmission && <Button variant="outline" onClick={() => setAction({kind:'itemAdmission',title:'Approve open admission',data:{admission:'Open'}})}>Review open admission</Button>}
+          {source.data.admission !== 'DISABLED' && awaitingAdmission && <Button variant="outline" onClick={() => setAction({kind:'itemAdmission',title:'Certify External Product',data:{admission:'Certified'}})}>Review certified admission</Button>}
           {['Open','Certified'].includes(p.admission) && <Button variant="outline" onClick={() => setAction({kind:'itemAdmission',title:'Revoke Product admission',data:{admission:'Revoked'}})}>Review revocation</Button>}
         </Row></div>}
         {controller && <div className="stack"><h3>Issue to a wallet</h3>
@@ -261,9 +265,15 @@ export function ItemProduct({ id }) {
     <section className="panel stack"><h2>Issued Items</h2>{issued.length ? issued.map(item => <Link className="request-row" key={item.id} to={'/so/item/' + item.id}><strong>{item.name} · {item.id}</strong><span>{roles[item.owner].name} <ArrowRight size={14}/></span></Link>) : <p className="muted">No independently owned Items issued yet.</p>}</section>
     {action && <Modal title={action.title} onClose={() => setAction(null)}>
       <Meta rows={[[ 'Product',p.id ],['Maker release',p.makerId + ' · V' + p.makerVersion],...(action.data.recipient ? [['Recipient',roles[action.data.recipient].name]] : [])]}/>
+      {action.data.admission === 'Revoked' && <Notice variant="warning">This is permanent for this Product. Already equipped styles remain until removed. After removal they cannot be equipped again.</Notice>}
+      {action.data.status === 'Archived' && <Notice variant="warning">Archiving permanently stops new issuance and placements for this Product.</Notice>}
       <FormActions onBack={() => setAction(null)} back="Cancel"><Button onClick={start}>Continue to wallet review</Button></FormActions>
     </Modal>}
   </main>
+}
+export function requestMakerAccess(app,makerId,version,fee) {
+  app.request({ key:'maker-access/' + makerId + '/' + version, kind:'makerAccess', title:'Maker access',
+    payload:{ makerId,version }, phases:[phase('Approve Maker access',Number(fee),'makerAccess')] })
 }
 export function requestPackAccess(app,pack) {
   return app.request({ key:'pack-access/' + pack.id,kind:'packAccess',title:pack.price ? 'Purchase Pack access' : 'Claim Pack access',

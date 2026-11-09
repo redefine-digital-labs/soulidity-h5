@@ -7,7 +7,7 @@ import { Art, Badge, Back, Button, CheckField, Context, External, Field, FileFie
 import { MakerLibrary, MakerEditor, PlayerBrowser, Player, PackStudio } from './animacraft'
 import { Creation, CollectionDetail, stages } from './creation'
 import { MySouls, SoulDetail, Wardrobe, Market, ItemDetail } from './soulidity'
-import { NavCreateMenu } from './vendor/nav-create-menu'
+import { Navbar } from './vendor/soulidity-navbar'
 import { FlowBar } from './vendor/flow-bar'
 import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
 
@@ -106,7 +106,7 @@ function App() {
       }}><div><WalletIdentity role={key} /><small>{role.caption}</small></div><span>{currency(state.balances[key])}</span></button>)}</div>
       {state.connected && <FormActions><Button variant="outline" onClick={() => { act(s => { s.connected = false }, 'Demo wallet disconnected'); setModal(null) }}>Disconnect</Button></FormActions>}
     </Modal>}
-    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.2" onClose={() => setModal(null)}>
+    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.3" onClose={() => setModal(null)}>
       <Notice>All balances, requests and content in this preview are browser-local simulations.</Notice>
       <div className="list"><Button variant="outline" to="/requests">Saved requests and recovery</Button><Button variant="outline" to="/so/linked/guide">Journey guide</Button>
       <Button variant="danger" onClick={() => setModal('reset')}><RotateCcw size={15} /> Reset demo</Button></div>
@@ -124,28 +124,30 @@ function Header({ ac, onSettings }) {
   const { route, state, wallet } = React.useContext(Context)
   const menu = useRef(null)
   useEffect(() => { if (menu.current) menu.current.open = false }, [route])
-  const navItems = ac ? [['Templates', '/ac/templates'], ['Creator Studio', '/ac/studio'], ['Docs', '/ac/docs']] : [['Market', '/so/market'], ['Community', '/so/community']]
+  const walletControl = <button type="button" className="wallet-button" onClick={wallet}><Wallet size={15} />{state.connected ? roles[state.role].name : 'Connect demo wallet'}</button>
   return <>
-    <header className="site-header"><div className="header-inner">
-      <Link to={ac ? '/ac/templates' : '/so/home'} className="brand">{ac ? <span className="brand-mark" /> : <img src="./assets/soulidity.svg" alt="" />}
-        <span><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong>{ac && <small>The Fully Onchain Character Maker &amp; Creator</small>}</span></Link>
-      <nav className="top-links" aria-label={ac ? 'Animacraft sections' : 'Soulidity sections'}>
-        {navItems.map(([label, path]) => <Link key={path} to={path} className={route.startsWith(path) ? 'active' : ''}>{label}</Link>)}
-        {!ac && <><NavCreateMenu className="product-new-menu" /><Link to="/so/docs">Docs</Link><Link to="/so/mine">My Souls</Link></>}
+    {ac ? <header className="site-header"><div className="header-inner">
+      <Link to="/ac/templates" className="brand"><span className="brand-mark" /><span><strong>Animacraft</strong><small>The Fully Onchain Character Maker &amp; Creator</small></span></Link>
+      <nav className="top-links" aria-label="Animacraft sections">
+        {[['Templates','/ac/templates'],['Creator Studio','/ac/studio'],['Docs','/ac/docs']].map(([label,path]) =>
+          <Link key={path} to={path} className={route.startsWith(path) ? 'active' : ''}>{label}</Link>)}
       </nav>
       <Row className="header-actions">
-        <Link className="brand-switch" to={ac ? '/so/home' : '/ac/templates'}>{ac ? 'Soulidity' : 'Animacraft'} <ArrowRight size={13} /></Link>
-        <button type="button" className="wallet-button" onClick={wallet}><Wallet size={15} />{state.connected ? roles[state.role].name : 'Connect demo wallet'}</button>
-        {ac ? <details className="header-menu mypage-menu" ref={menu}><summary>MyPage <ChevronDown size={12}/></summary><div className="header-pop">
+        <Link className="brand-switch" to="/so/home">Soulidity <ArrowRight size={13} /></Link>
+        {walletControl}
+        <details className="header-menu mypage-menu" ref={menu}><summary>MyPage <ChevronDown size={12}/></summary><div className="header-pop">
           <Link to="/ac/studio">Creator Studio</Link><Link to="/ac/items">Item Studio</Link><Link to="/so/mine">My Souls</Link><Link to="/so/linked/profile">Social profile</Link>
-          <Link to="/so/community">Community</Link><Link to="/so/market">Market</Link></div></details> : <button type="button" className="icon-btn" onClick={onSettings} aria-label="Journey controls"><CircleHelp size={19} /></button>}
+          <Link to="/so/community">Community</Link><Link to="/so/market">Market</Link></div></details>
       </Row>
-    </div></header>
+    </div></header> : <Navbar connected={state.connected} onConnectClick={wallet} actions={<>
+      <Link className="brand-switch so-switch" to="/ac/templates">Animacraft <ArrowRight size={13}/></Link>
+      {walletControl}
+    </>} />}
     <div className="demo-bar"><div><ShieldCheck size={14} /><strong>Interactive prototype</strong><span className="demo-caption">Simulated wallet · Browser-local state</span><Link to="/requests">Saved requests</Link><button type="button" onClick={onSettings}>Demo controls</button></div></div>
   </>
 }
 function Footer({ ac }) {
-  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.2</span></div>
+  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.3</span></div>
     <Row><Link to="/so/linked/guide">Demo guide</Link><Link to="/ac/templates">Animacraft</Link><Link to="/so/home">Soulidity</Link><Link to="/so/docs">Resources</Link></Row></footer>
 }
 function Home() {
@@ -213,6 +215,17 @@ function Resource({ page }) {
   const ac = page === 'ac-docs'
   return <main className="wrap"><PageTitle title={title} subtitle={subtitle} label={ac ? 'ANIMACRAFT' : 'SOULIDITY'} />
     <div className="home-paths">{cards.map(([title,subtitle,to]) => <Tile key={title} title={title} subtitle={subtitle} to={to} icon={BookOpen} />)}</div>
+    {page === 'roles' && <section className="panel stack">
+      <h2>What can change</h2>
+      <Meta rows={[
+        ['Soul holder','Cancel a draft or try-on. Once enabled, Wardrobe is permanent. The holder can replace equipment, remove it and manage their own saved looks.'],
+        ['Maker author','Publish a new release without changing earlier Souls. External admission can be revoked permanently for that exact Product.'],
+        ['Equipment author','Pause and resume a Product. Archive permanently. Previously equipped Items stay in place until the holder removes or replaces them.'],
+        ['Pack author','Pause and resume new Pack access purchases. Paid passes stay in the buying wallet.'],
+        ['Soul seller and buyer','The buyer receives the same Soul, original art and bound release. Independent Items and paid Pack passes stay with the seller. The buyer starts with a new private look library.'],
+        ['Component buyer','An independently owned Item can change wallets. For new placements, the current Product status and exact release still apply.'],
+      ]}/>
+    </section>}
     <section className="panel stack"><h3>Official product handoff</h3><p className="muted">These links open the product in a new tab. Preview wallet state stays here. Community feeds, social identities and desktop installation use the product service.</p>
       <Row>{ac ? <External to="https://animacraft.soulidity.ai/#docs">Animacraft Docs</External> : <><External to="https://soulidity.ai/resources">Soulidity Resources</External><External to="https://soulidity.ai/community">Community</External><External to="https://soulidity.ai/download">Desktop download</External></>}</Row></section>
   </main>
@@ -301,6 +314,7 @@ function RequestPage({ record: r }) {
   }
   const links = final ? resultLinks(r) : []
   const flow = stages[r.kind]
+  const staleListing = r.status === 'failed' && r.errorCode === 'STALE_EQUIPMENT_QUOTE'
   return <>{flow && <FlowBar steps={flow.map(label => ({label}))} currentStep={flow.length - (final ? 1 : 2)} className="product-flow" />}<main className="wrap narrow request-page">
     <Back to={r.returnTo}>Return to original page</Back>
     <PageTitle title={final ? r.title + ' · Success' : r.title} label="SIMULATED REQUEST" subtitle={r.id + ' · ' + roles[r.actor].name} />
@@ -318,6 +332,7 @@ function RequestPage({ record: r }) {
         {(r.kind === 'enableWardrobe' || p.uploadedWardrobe) && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
         <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
+        {p.equipmentRevision != null && <Meta rows={[[ 'Reviewed equipment revision',p.equipmentRevision ]]}/> }
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
         {p.changes?.length > 0 && <Meta rows={p.changes.map(change => ['Slot update ' + (p.changes.indexOf(change) + 1),change])} />}
         {p.remove?.length > 0 && <Notice variant="warning">Equipment to be removed on listing: {p.remove.join(', ')}. Standalone Items return to the seller’s inventory.</Notice>}
@@ -329,7 +344,11 @@ function RequestPage({ record: r }) {
           ]} />
           <FormActions onBack={() => command('cancelled')} back="Cancel review"><Button onClick={() => command(outcome)}>Approve and continue</Button></FormActions>
         </>}
-        {['cancelled','rejected','unknown','failed'].includes(r.status) && <>
+        {staleListing && <Button onClick={() => {
+          command('archive')
+          app.nav(r.returnTo)
+        }}>Refresh listing review</Button>}
+        {!staleListing && ['cancelled','rejected','unknown','failed'].includes(r.status) && <>
           <Notice variant={r.status === 'unknown' ? 'warning' : 'info'}>{r.status === 'unknown'
             ? 'This signed request is pending readback. Query this exact request to recover its receipt.'
             : 'Your review is saved. Confirmed phases stay recorded and will be skipped when you resume.'}</Notice>

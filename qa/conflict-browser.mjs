@@ -219,6 +219,7 @@ try {
     assert.deepEqual(nav,first?['Market','Community','+ New','Docs','My Souls']:['Market','Community','My Souls','+ New','Docs'])
     assert.equal(await btn('Wardrobe').count(),first?0:1)
     if(!first) {
+      await btn('View Wardrobe status').waitFor()
       await click('Wardrobe'); await btn('Switch demo wallet').waitFor()
       await role('OC Owner'); await click('Open Wardrobe')
       assert(p.url().endsWith('/so/wardrobe/'+soul))
@@ -229,6 +230,8 @@ try {
       assert(mobile.indexOf('My Souls')<mobile.indexOf('Docs'))
       await click('Close menu')
       await click('Wardrobe'); await btn('Open Wardrobe').waitFor()
+      await p.getByRole('heading',{name:'Wardrobe & equipment',exact:true}).scrollIntoViewIfNeeded()
+      await p.locator('.toast').waitFor({state:'hidden'})
       await p.screenshot({path:'qa/screens/conflict-mobile-wardrobe.png'})
     }
     return {nativePartList:native,nav,wardrobeTab:!first,defect:first}

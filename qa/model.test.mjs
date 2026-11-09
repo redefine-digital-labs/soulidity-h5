@@ -114,9 +114,12 @@ test('Pack access does not apply equipment until that exact definition is attach
   const id=review(s,'equip',pick,[phase('Equip',.02,'equip')]).id
   assert.match(advance(s,id,'confirm').error,/attach the eligible Pack/)
   const attach=review(s,'attachPack',{id:soul.id,epoch:soul.epoch,packId:pack.id},[phase('Attach',.02,'attachPack')]).id
-  advance(s,attach,'confirm')
+  assert.equal(advance(s,attach,'confirm').status,'complete')
   advance(s,id,'resume')
-  assert.equal(advance(s,id,'confirm').status,'complete')
+  assert.match(advance(s,id,'confirm').error,/Equipment revision changed/)
+  advance(s,id,'archive')
+  const latest=review(s,'equip',{...pick,revision:s.souls[0].revision},[phase('Equip',.02,'equip')]).id
+  assert.equal(advance(s,latest,'confirm').status,'complete')
   assert.equal(s.souls[0].equipment.gear,pack.id)
   assert.equal(s.packUsage[pack.id],undefined)
 })
@@ -170,12 +173,17 @@ test('An unknown signed equipment change blocks an overlapping sale until origin
   s.role='player'
   const a=s.souls[0]
   const eq=review(s,'equip',{id:a.id,epoch:a.epoch,revision:a.revision,look:{...a.equipment,gear:'b'}},[phase('Equip',.02,'equip')]).id
-  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev}
+  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev,equipmentRevision:a.revision,ownershipEpoch:a.epoch}
   const sale=review(s,'list',quote,[phase('List',.02,'list')]).id
   advance(s,eq,'unknown')
   assert.throws(()=>advance(s,sale,'confirm'),/Query the original request/)
   assert.equal(advance(s,eq,'query').status,'complete')
-  assert.equal(advance(s,sale,'confirm').status,'complete')
+  assert.equal(advance(s,sale,'confirm').errorCode,'STALE_EQUIPMENT_QUOTE')
+  assert.equal(s.souls[0].equipment.gear,'b')
+  assert.equal(s.souls[0].price,null)
+  advance(s,sale,'archive')
+  const fresh=review(s,'list',{...quote,equipmentRevision:s.souls[0].revision},[phase('List',.02,'list')]).id
+  assert.equal(advance(s,fresh,'confirm').status,'complete')
   assert.equal(s.souls[0].equipment.face,'default')
   assert.equal(s.souls[0].equipment.gear,'none')
   assert(s.souls[0].original)
@@ -186,4 +194,38 @@ test('The seeded Maker draft is independent of the published wardrobe release on
   const maker=s.makers[0]
   maker.draft.parts[1].wardrobeMode='FIXED'
   assert.equal(maker.versions[0].data.parts[1].wardrobeMode,'SLOT')
+})
+
+test('Revocation and archive cannot be reversed with a fresh Product request',()=>{
+  const s=initialState()
+  const product={id:'PRODUCT-TERMINAL',type:'External Item',makerId:s.makers[0].id,makerVersion:1,controller:'buyer',revision:1,status:'Active',admission:'Open'}
+  s.products.push(product)
+  const send=(kind,data) => {
+    const current=s.products.find(p=>p.id===product.id)
+    const r=review(s,kind,{productId:product.id,productRevision:current.revision,...data},[phase(kind,.04,kind)])
+    const settled=advance(s,r.id,'confirm')
+    if(settled.status==='failed') advance(s,r.id,'archive')
+    return settled
+  }
+  assert.equal(send('itemAdmission',{admission:'Revoked'}).status,'complete')
+  assert.match(send('itemAdmission',{admission:'Certified'}).error,/permanently revoked/)
+  s.role='buyer'
+  assert.equal(send('itemProductLifecycle',{status:'Paused'}).status,'complete')
+  assert.equal(send('itemProductLifecycle',{status:'Active'}).status,'complete')
+  assert.equal(send('itemProductLifecycle',{status:'Archived'}).status,'complete')
+  assert.match(send('itemProductLifecycle',{status:'Active'}).error,/active Product controller/)
+})
+
+test('Maker access belongs to a wallet and the release in the quote',async()=>{
+  const { makerAccess }=await import('../src/equipment.js')
+  const s=initialState()
+  const m=s.makers[0]
+  m.versions[0].data.accessFee=2
+  m.versions.push({number:2,data:{...m.versions[0].data,accessFee:3}})
+  s.role='buyer'
+  const r=review(s,'makerAccess',{makerId:m.id,version:1},[phase('Access',2,'makerAccess')])
+  assert.equal(advance(s,r.id,'confirm').status,'complete')
+  assert.equal(makerAccess(s,'buyer',m.id,1),true)
+  assert.equal(makerAccess(s,'buyer',m.id,2),false)
+  assert.equal(makerAccess(s,'player',m.id,1),false)
 })
