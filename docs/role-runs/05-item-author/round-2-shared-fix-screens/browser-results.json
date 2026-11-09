@@ -1,0 +1,122 @@
+{
+  "testedAt": "2026-11-09T20:52:54.799Z",
+  "commit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "origin": "http://127.0.0.1:8905/",
+  "fingerprints": {
+    "app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "theme.css": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3"
+  },
+  "chrome": "156.0.8078.80",
+  "initialStorage": {
+    "cookies": [],
+    "origins": []
+  },
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "externalPng": {
+    "name": "signal-amber.png",
+    "canvas": [
+      800,
+      800
+    ]
+  },
+  "runs": {
+    "base": {
+      "request": "REQ-00101",
+      "pid": "PRODUCT-00102",
+      "issuance": {
+        "request": "REQ-00103",
+        "review": {
+          "product": "PRODUCT-00102",
+          "release": "MAKER-TINY · V1",
+          "part": "gear",
+          "recipient": "OC Owner"
+        }
+      },
+      "iid": "ITEM-00104",
+      "recipient": "OC Owner",
+      "issuerComponentsAbsent": true,
+      "issuedBefore": 0,
+      "issuedAfter": 1,
+      "confirmation": "1/1",
+      "receiptAfterReload": "ITEM-00104"
+    },
+    "external": {
+      "request": "REQ-00105",
+      "pid": "PRODUCT-00106",
+      "admission": "REQ-00107",
+      "issuance": {
+        "request": "REQ-00108",
+        "review": {
+          "product": "PRODUCT-00106",
+          "release": "MAKER-TINY · V1",
+          "part": "gear",
+          "recipient": "Market Buyer"
+        }
+      },
+      "iid": "ITEM-00109",
+      "recipient": "Market Buyer",
+      "issuerComponentsAbsent": true,
+      "issuedBefore": 0,
+      "issuedAfter": 1,
+      "confirmation": "1/1",
+      "receiptAfterReload": "ITEM-00109"
+    }
+  },
+  "issues": [],
+  "initialPage": {
+    "cookies": "",
+    "local": null,
+    "idb": []
+  },
+  "menu": {
+    "item": "ITEM-00109",
+    "wallet": "Market Buyer",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390
+    },
+    "closed": {
+      "x": 322,
+      "y": 10,
+      "width": 36,
+      "height": 36
+    },
+    "opened": {
+      "x": 322,
+      "y": 10,
+      "width": 36,
+      "height": 36
+    },
+    "walletBox": {
+      "x": 203.671875,
+      "y": 10,
+      "width": 108.328125,
+      "height": 36
+    },
+    "bothEdges": [
+      true,
+      true
+    ],
+    "links": [
+      "Soulidity",
+      "Market",
+      "Community",
+      "My Souls",
+      "Create Soul",
+      "Create Collection",
+      "Import Soul",
+      "Expand to Soul",
+      "Docs"
+    ],
+    "closedBackToItem": true
+  },
+  "pass": true
+}

@@ -1,5 +1,7 @@
 # 05 · 装备作者 · 第二轮复验
 
+[共用修复合入后的复验（`05c0cea`）](#共用修复合入后的复验) · 下方先保留原 v1.4.0 记录。
+
 2026-11-09 18:38（莫斯科时间），在装备作者原 worktree 用全新的 Chrome 156.0.8078.80 会话复验 **v1.4.0**，候选提交为 `d92cd1b0267db7e8e4d000b69c21810f387918a8`。从空白浏览器存储开始，先跑 Maker 自有样式，再在同一会话内切换钱包跑外部 PNG。桌面视口为 1440 × 1000，窄屏视口为 390 × 844。两条发行路径及窄屏菜单均通过。浏览器无脚本或资源加载错误，`npm test` 通过 16 项。[第一轮记录](round-1.md)
 
 从本 worktree 启动已解包的最终候选构建。通过 HTTP 读回 `app.js` 的 SHA-256 为 `d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e`，`theme.css` 为 `dcb0c794f7a2e75bf2c77bc357582a846ab62a58a00a167e018fbca8e8924ea5`。两者与候选提交的 `dist` 一致。[本地 Item Studio](http://127.0.0.1:8775/#/ac/items/MAKER-TINY/v1) · [本地 My Souls → Components](http://127.0.0.1:8775/#/so/mine/components)
@@ -33,3 +35,37 @@ python3 -m http.server 8775 --bind 127.0.0.1 --directory outputs/round-2-v1.4.0/
 ## 390 × 844 窄屏菜单
 
 保持 **Market Buyer**，将视口设为 390 × 844，从 `My Souls → Components` 卡片打开 `ITEM-00109`。Item 的 Product、Maker 版本、Part 和持有人字段完整可读。菜单按钮横坐标为 322–358 px，距视口右侧 32 px，左右两侧均可点击。点 `Open menu` 后显示 `Market`、`My Souls` 等导航项，按钮变为 `Close menu` 且仍完整可见。收起菜单后仍停在同一 Item 详情。[收起状态](r2-13-external-item-mobile-closed.png) · [展开状态](r2-14-external-item-mobile-open.png)
+
+## 共用修复合入后的复验
+
+2026-11-09 23:52（莫斯科时间）。**两条发行路径、收件到账和 390 × 844 的 Item 菜单均通过。** 在原 `05-item-author` worktree 启动新的本地服务 `127.0.0.1:8905`，用新启动的 Chrome `156.0.8078.80` 会话实跑。初始无 Cookie、站点存储或演示账本。签发用 1440 × 1000，菜单用 390 × 844。操作和到账均为本地 H5 模拟；浏览器无页面、控制台或资源请求错误，冻结版本的 `npm test` 通过 17 项。
+
+实测构建为 `05c0cea16454531ff5a633e914e33830e9aaf287`（集成发布记录 `cc5cf99`），包含发行审核修复 `16142de` 和窄屏页头修复 `5faf631`。从 Git 提取该提交的 `dist` 直接提供静态文件，以下实际 HTTP 响应指纹与冻结清单一致。[本次浏览器结果](round-2-shared-fix-screens/browser-results.json)
+
+| HTTP 文件 | SHA-256 |
+| --- | --- |
+| `app.js` | `7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca` |
+| `theme.css` | `abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3` |
+
+### 签发与到账
+
+| 路径 | 发行弹窗和最终签名页均核对 | 签发和到账 |
+| --- | --- | --- |
+| **Maker 自有样式**：Maker Creator 选 V1 的 `Phantom Scope B`，发布后为 `Official / Active`。 | `PRODUCT-00102` · `MAKER-TINY · V1` · `gear` · **OC Owner**。[弹窗](round-2-shared-fix-screens/02-base-issuance-dialog.jpg) · [签名页](round-2-shared-fix-screens/03-base-wallet-review.jpg) | `REQ-00103` 确认 1/1，发行数 [0](round-2-shared-fix-screens/01-base-product-unissued.jpg) → [1](round-2-shared-fix-screens/05-base-product-issued.jpg)。[收据](round-2-shared-fix-screens/04-base-receipt.jpg) 指向 `ITEM-00104`，OC Owner 刷新 Components 后可打开 [同一 Item](round-2-shared-fix-screens/06-base-recipient-item.jpg)。 |
+| **外部 PNG**：OC Owner 上传 `signal-amber.png`（800 × 800）。发布后 Pending，发行按钮禁用。Maker Creator 通过 `REQ-00107` 对同一 Product 确认 Open 准入，发行数仍为 0。[定义审核](round-2-shared-fix-screens/07-external-definition-review.jpg) · [待准入](round-2-shared-fix-screens/08-external-pending.jpg) | `PRODUCT-00106` · `MAKER-TINY · V1` · `gear` · **Market Buyer**；签名者为 **OC Owner**。[弹窗](round-2-shared-fix-screens/09-external-issuance-dialog.jpg) · [签名页](round-2-shared-fix-screens/10-external-wallet-review.jpg) | `REQ-00108` 确认 1/1，发行数 [0 → 1](round-2-shared-fix-screens/12-external-product-issued.jpg)。[收据](round-2-shared-fix-screens/11-external-receipt.jpg) 指向 `ITEM-00109`，Market Buyer 刷新后可在 [Components](round-2-shared-fix-screens/13-market-buyer-components.jpg) 找到。 |
+
+两笔均在 `0 of 1 confirmed` 时核对四项再签。签后回执的 `Issued to` 与签前收件钱包一致；刷新回执后 Item ID 不变。原 Product 的 `Issued Items` 各只有一条，发件钱包的 Components 不含该 Item。切到收件钱包后，从 Components 打开相同 ID，核对 Holder、Source、Slot 和 Product 回链。编号与旧记录重复是新演示账本从同一初始值生成的结果。
+
+### Market Buyer 的窄屏菜单
+
+用 **Market Buyer** 在 390 × 844 从 Components 打开 `ITEM-00109`。页面宽度为 390 px，无横向溢出。菜单按钮在展开前后都是 36 × 36 px，横向 322–358 px、纵向 10–46 px，左右边缘均能命中，且没有被钱包按钮覆盖。点击右侧边缘打开，Market、Community、My Souls、Create Soul、Create Collection、Import Soul、Expand to Soul 和 Docs 八项均在视口内。点 `Close menu` 收起后仍在同一 Item 详情。[收起状态](round-2-shared-fix-screens/14-market-buyer-item-menu-closed.jpg) · [展开状态](round-2-shared-fix-screens/15-market-buyer-item-menu-open.jpg)
+
+在原 worktree 复现：
+
+```sh
+audit_dir=$(mktemp -d)
+git archive 05c0cea16454531ff5a633e914e33830e9aaf287 dist | tar -xf - -C "$audit_dir"
+python3 -m http.server 8905 --bind 127.0.0.1 --directory "$audit_dir/dist"
+```
+
+从全新 Chrome 会话打开 `http://127.0.0.1:8905/#/ac/items/MAKER-TINY/v1`，按上述钱包和样式操作。外部素材在该冻结构建的 `assets/wardrobe-demo/signal-amber.png`。
