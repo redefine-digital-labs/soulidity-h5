@@ -111,7 +111,7 @@ async function start() {
     imageLink.hidden = !step.image
     el('image-empty').hidden = Boolean(step.image)
     el('image-kind').textContent = imageLabels[step.imageKind ?? 'pending']
-    el('image-note').textContent = step.imageNote ?? ''
+    el('image-note').textContent = step.imageNote ?? '点图查看原尺寸'
     if (step.image) {
       imageLink.href = step.image
       image.alt = role.name + ' · ' + step.title

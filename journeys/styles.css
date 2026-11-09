@@ -18,8 +18,8 @@ a:hover { color: white; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 :where(h1, h2, h3, h4, p, ol, figure, dl, dd) { margin: 0; }
 .shell { width: min(1440px, calc(100% - 64px)); margin-inline: auto; }
-.skip { position: fixed; top: 8px; left: 8px; z-index: 1; transform: translateY(-150%); padding: 8px; background: var(--card); }
-.skip:focus { transform: none; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 1; clip-path: inset(50%); padding: 8px; background: var(--card); }
+.skip:focus { clip-path: none; }
 .masthead { border-bottom: 1px solid var(--line); background: #151026; }
 .masthead-inner, .brand, .brand a { display: flex; align-items: center; gap: 10px; }
 .masthead-inner { justify-content: space-between; min-height: 61px; gap: 16px; }
