@@ -182,8 +182,8 @@ export function SoulDetail({ id, section }) {
       {tab === 'info' && <>
         <h2>Origin and identity</h2>
         <Meta rows={[[ 'Source',s.origin ],['State object',s.stateId],['Ownership epoch',s.epoch],['Creator',roles[s.creator]?.name],['World',s.world || 'Neon Archive'],['Tags',s.tags || '—'],
-          ...(s.makerId ? [['Source Maker',s.wardrobeSource === 'Uploaded layers' ? s.makerId + ' · V' + s.makerVersion : <Link to={'/ac/player/' + s.makerId + '/v' + s.makerVersion}>{s.makerId} · V{s.makerVersion}</Link>]] : []), ...(s.nftId ? [['Original NFT',s.nftId]] : []), ...(s.sourceName ? [['Import source',s.sourceName]] : [])]} />
-        {s.sourceName && s.mapping && <details className="preview-detail"><summary>Imported field mapping</summary>
+          ...(s.makerId ? [['Source Maker',s.wardrobeSource === 'Uploaded layers' ? s.makerId + ' · V' + s.makerVersion : <Link to={'/ac/player/' + s.makerId + '/v' + s.makerVersion}>{s.makerId} · V{s.makerVersion}</Link>]] : []), ...(s.nftId ? [['Original NFT',s.nftId]] : []), ...(owner && s.sourceName ? [['Import source',s.sourceName]] : [])]} />
+        {owner && s.sourceName && s.mapping && <details className="preview-detail"><summary>Imported field mapping</summary>
           <Meta rows={Object.entries(s.mapping).map(([source,target]) => [source,target || 'Skipped'])} />
         </details>}
         <Row><Button variant="outline" onClick={async () => {

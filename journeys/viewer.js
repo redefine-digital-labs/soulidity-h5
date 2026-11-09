@@ -91,8 +91,10 @@ async function start() {
     el('action').textContent = step.action
     el('result').textContent = step.result
     const continuedRoute = onArrival ? arrival.route : null
-    el('step-route').href = hrefForRoute(continuedRoute ?? step.route ?? role.route)
-    el('route-note').textContent = continuedRoute ? arrival.note : step.routeNote ?? '沿用当前账本。首次复走可先打开角色起点。'
+    const productRoute = continuedRoute ?? step.route ?? role.route
+    const startScene = index === 0 && !arrival && productRoute === role.route ? role.launchScene : null
+    el('step-route').href = hrefForRoute(productRoute, startScene)
+    el('route-note').textContent = startScene ? '打开此步将连接 ' + role.startWallet + '。' : continuedRoute ? arrival.note : step.routeNote ?? '沿用当前账本。首次复走可先打开角色起点。'
 
     const handoffs = step.handoffs ?? []
     el('handoffs-panel').hidden = handoffs.length === 0

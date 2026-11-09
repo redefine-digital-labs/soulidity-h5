@@ -17,6 +17,10 @@ export const stages = {
   member: ['Basic Info','Living Content','Preview & Confirm','Pay Fee','Result'],
 }
 const defaults = { name: '', description: '', tags: 'oc, archive', cover: '', persona: '', memory: '', royalty: 5, skills: null, list: false, listPrice: 10, capacity: 8, floor: 4, tradable: true, members: [], batchMode: 'later', sourceType: 'JSON file', mapping: {}, appearance:'cover', uploadedWardrobe:null }
+const emptyImportSource = {
+  source:null, sourceName:'', mapping:{}, name:'', description:'', cover:'', persona:'', memory:'',
+  skills:null, appearance:'cover', uploadedWardrobe:null, list:false,
+}
 const memberDescription = ['An archive courier who preserves stories in the Neon Archive.','A route-finding companion who guides couriers through the Neon Archive.']
 async function exampleMember(i) {
   return { ...await loadSample(i), name: 'TINY ' + (i === 1 ? 'Starfarer' : 'Wayfinder'), description: memberDescription[i - 1], world: 'Neon Archive', tags: 'oc, archive', royalty: 5, origin: 'Collection member' }
@@ -104,7 +108,7 @@ export function Creation({ kind, target }) {
   }
   async function parseImport(file) {
     setWorking(true)
-    set({ source:null, sourceName:'', mapping:{} })
+    set(emptyImportSource)
     try {
       await readImport(file)
     } catch (error) {
@@ -186,8 +190,9 @@ export function Creation({ kind, target }) {
       {!eligible && <Notice variant="warning">{kind === 'join' ? 'Personal Join uses the demo NFT Holder wallet.' : kind === 'member' ? 'Only the Collection creator can add members while there is capacity.' : 'Connect a demo wallet to begin.'} <button className="text-button" onClick={app.wallet}>Switch demo wallet</button></Notice>}
       {eligible && (!last || d.newDraft || pending) && !joinedAlready && <form className="stack" onSubmit={next}>
         {current === 0 && kind === 'import' && <section className="panel stack"><p className="muted">Import an existing character file into a new Soul. You can map text fields and upload separate content files.</p>
-          <Field label="Source format" options={['JSON file','CSV row']} value={d.sourceType} onChange={v => set({ sourceType: v, source: null, sourceName: '' })} /></section>}
+          <Field label="Source format" options={['JSON file','CSV row']} value={d.sourceType} onChange={v => set({ ...emptyImportSource, sourceType:v })} /></section>}
         {current === 1 && kind === 'import' && <section className="panel stack">
+          <p className="muted">Choosing a different source starts a new identity and content draft.</p>
           <FileField label="Source file" accept={d.sourceType === 'CSV row' ? '.csv' : '.json'} onFile={parseImport} current={d.sourceName} disabled={working} />
           {d.sourceType === 'JSON file' && <Button variant="outline" disabled={working} onClick={async () => {
             try { await parseImport(new File([await getFile('./assets/oc/starfarer-import.json')], 'starfarer-import.json')) } catch(e) { setError(e.message) }
@@ -237,10 +242,12 @@ export function Creation({ kind, target }) {
               setWorking(true)
               try { setField('members',await Promise.all([exampleMember(1),exampleMember(2)])); setError('') } catch(e) { setError(e.message) } finally { setWorking(false) }
             }}><Files size={15}/> Load Starfarer and Wayfinder batch</Button></Row>
-            <label className="field"><span>Choose member folder</span><input type="file" webkitdirectory="" multiple onChange={async e => {
+            <label className="field"><span>Choose member folder</span><input type="file" webkitdirectory="" multiple disabled={working} onChange={async e => {
               const files = Array.from(e.target.files)
               if (!files.length) return
+              e.target.value = ''
               setWorking(true); setError('')
+              setField('members',[])
               try { setField('members',await parseMembers(files)) } catch(e) { setError(e.message) } finally { setWorking(false) }
             }} /></label>
             {d.members.map((m,i) => <div className="select-asset" key={i}><Art src={m.cover} alt="" /><span><strong>{i+1}. {m.name}</strong><small>Cover · Persona · Founding memory</small></span><Badge color="success">Ready</Badge></div>)}

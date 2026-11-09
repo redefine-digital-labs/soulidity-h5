@@ -682,7 +682,15 @@ export function advance(s, requestId, command) {
     return r
   }
   if (r.status !== 'review' && !(r.status === 'unknown' && command === 'settle')) throw new Error('Resume the original request first.')
-  if (command === 'confirm' || command === 'unknown') assertNoUnknownEquipmentConflict(s,r)
+  if (command === 'confirm' || command === 'unknown') {
+    const quoteIssue = requestQuoteIssue(s,r)
+    if (quoteIssue) {
+      r.status = 'failed'
+      r.error = quoteIssue
+      return r
+    }
+    assertNoUnknownEquipmentConflict(s,r)
+  }
   if (['cancelled', 'rejected', 'failed', 'unknown'].includes(command)) {
     r.status = command
     if (command === 'unknown') r.signed = `${r.id}/${r.cursor + 1}/${r.attempts}`

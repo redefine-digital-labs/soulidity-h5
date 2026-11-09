@@ -328,7 +328,12 @@ export function PackStudio({ id, pinned }) {
   const project = preferences.projects?.[chosenVersion] || ''
   if (!maker || maker.status !== 'Published' && (!app.state.connected || maker.owner !== app.state.role)) return <main className="wrap"><Notice>Source Maker unavailable.</Notice><Button to="/ac/studio">Creator Studio</Button></main>
   const release = maker.versions.find(v => v.number === chosenVersion)
-  const version = release?.number
+  const latestRelease = maker.versions.at(-1)
+  if (!release) return <main className="wrap">
+    <PageTitle title="Maker release unavailable" subtitle={id + (chosenVersion ? ' · V' + chosenVersion : '')} />
+    {latestRelease && maker.status === 'Published' && <Button to={'/ac/packs/' + id + '/v' + latestRelease.number}>Open V{latestRelease.number} Pack Studio</Button>}
+  </main>
+  const version = release.number
   const draftKey = prefix + '/' + chosenVersion + (project ? '/' + project : '')
   const fresh = { name:'Neon Archive Add-on',description:'',price:4,accessKind:'PAID',completion:defaultCompletion,version:chosenVersion,styles:[] }
   const saved = app.state.drafts[draftKey] || (!project && legacy?.version === chosenVersion ? legacy : null)
@@ -385,7 +390,7 @@ export function PackStudio({ id, pinned }) {
   }
   return <main className="wrap wide studio-page">
     <Back to={'/ac/maker/' + id}>Maker workspace</Back>
-    <PageTitle label="CREATOR STUDIO" title="Expansion Pack Studio" subtitle={(parent?.name || maker.draft.name) + ' · ' + maker.id}/>
+    <PageTitle label="CREATOR STUDIO" title="Expansion Pack Studio" subtitle={(parent?.name || maker.id) + ' · ' + maker.id}/>
     {!parts.length && <Notice variant="warning">Choose a published Maker release with equipment Parts.</Notice>}
     {maker.owner !== app.state.role && <Notice>The Maker author reviews this release before players can acquire it.</Notice>}
     <StudioShell pack tab={tab} change={setTab}
@@ -540,8 +545,6 @@ export function Player({ id, pinned, initialPack }) {
   const look = session.look
   const excluded = selectionExcluded(d,look)
   const defaultExcluded = selectionExcluded(d,starterSelection(d.parts))
-  const changedSinceReview = pending && (JSON.stringify(pending.payload.selections || pending.payload.look) !== JSON.stringify(look)
-    || JSON.stringify(pending.payload.styleRefs) !== JSON.stringify(session.styles) || pending.payload.name !== session.profile.name)
   const usedPacks = Object.values(look).map(packIdFor).filter(Boolean)
   let packQuote = [], packIssue = ''
   try { packQuote = packCompletionQuote(app.state,app.state.role,usedPacks) } catch(e) { packIssue = e.message }
@@ -549,6 +552,10 @@ export function Player({ id, pinned, initialPack }) {
   const track = tracks.find(p => p.key === partKey) || tracks[0]
   const selected = track?.items.find(i => i.id === look[track.key])
   const tint = session.swatch === 'default' ? undefined : d.colors.find(c => c.id === session.swatch)?.value
+  const currentDetails = { ...session.profile, persona:session.persona, memory:session.memory, tint, exportMode:session.exportSize }
+  const changedSinceReview = pending && (JSON.stringify(pending.payload.selections || pending.payload.look) !== JSON.stringify(look)
+    || JSON.stringify(pending.payload.styleRefs) !== JSON.stringify(session.styles)
+    || Object.entries(currentDetails).some(([field,value]) => pending.payload[field] !== value))
   const access = makerAccess(app.state,app.state.role,id,session.version)
   const set = fn => app.act(s => {
     if (!s.connected) throw new Error('Connect a demo wallet to continue.')

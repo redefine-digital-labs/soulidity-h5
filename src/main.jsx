@@ -132,7 +132,7 @@ function App() {
   return <Context.Provider value={app}>
     <a className="skip" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus() }}>Skip to content</a>
     <Header ac={isAC} onSettings={() => setModal('settings')} />
-    <div id="main-content" key={state.role + "/" + state.connected} tabIndex={-1}>{content}</div>
+    <div id="main-content" key={brand === "so" && view === "market" ? "market" : state.role + "/" + state.connected} tabIndex={-1}>{content}</div>
     <Footer ac={isAC} />
     {toast && <div className="toast" role="status">{toast}</div>}
     {modal === 'wallet' && <Modal title="Demo wallet" label="Simulation only" onClose={() => setModal(null)}>
@@ -358,6 +358,7 @@ function RequestPage({ record: r }) {
     const next = app.act(s => advance(s, r.id, cmd))
     if (next && next.id !== r.id) app.nav('/request/' + next.id)
     if (cmd === 'query' && next) setQueried(true)
+    if (cmd === 'resume' && next?.status === 'unknown') app.flash('The original signature is still pending. Query it to recover the receipt.')
     if (['confirm','resume','query'].includes(cmd)) setOutcome('confirm')
   }
   const links = final ? resultLinks(r) : []
@@ -365,6 +366,7 @@ function RequestPage({ record: r }) {
   const staleListing = r.status === 'failed' && r.errorCode === 'STALE_EQUIPMENT_QUOTE'
   const staleQuote = !final && !['archived','unknown'].includes(r.status) && requestQuoteIssue(app.state,r)
   const currentAsset = staleQuote && r.kind === 'buy' && ownerAsset(app.state,p.type,p.id)
+  const issuedTo = final && r.kind === 'issueItem' && roles[p.recipient]?.name
   const currentPack = staleQuote && r.kind === 'packAccess' && app.state.packs.find(pack => pack.id === p.packId)
   return <>{flow && <FlowBar steps={flow.map(label => ({label}))} currentStep={flow.length - (final ? 1 : 2)} className="product-flow" />}<main className="wrap narrow request-page">
     <Back to={r.returnTo}>Return to original page</Back>
@@ -372,14 +374,23 @@ function RequestPage({ record: r }) {
     <section className="panel stack">
       <Row><Badge color={final ? 'success' : r.status === 'unknown' ? 'gold' : 'purple'}>{labels[r.status]}</Badge><span className="muted">{r.cursor} of {r.phases.length} confirmed</span></Row>
       {r.results.soulId && <Meta rows={[[ 'Soul ID', <code data-testid="result-soul">{r.results.soulId}</code> ], ['OC ID', app.state.souls.find(a => a.id === r.results.soulId)?.ocId || '—']]} />}
-      {r.results.collectionId && <Meta rows={[[ 'Collection ID', r.results.collectionId ], ['Completed member batches', (r.results.members || []).length + ' of ' + (p.members?.length || 0) ], ['Remaining members', p.members?.slice(r.results.members?.length || 0).map(m => m.name).join(', ') || '—']]} />}
+      {r.results.collectionId && <Meta rows={[[ 'Collection ID',r.results.collectionId ],
+        ...(r.kind === 'collection' && p.members?.length ? [
+          ['Completed member batches',(r.results.members || []).length + ' of ' + p.members.length],
+          ['Remaining members',p.members.slice(r.results.members?.length || 0).map(m => m.name).join(', ') || '—'],
+        ] : [])]} />}
+      {!!r.results.members?.length && <div className="stack"><strong>Issued members</strong>
+        {r.results.members.map((id,index) => <Link key={id} to={'/so/soul/' + id}>{p.members?.[index]?.name || 'Member'} · {id}</Link>)}
+      </div>}
       {r.results.assetId && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
       {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
       {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],['Holder',roles[r.actor].name]]} />}
-      {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ]]} />}
+      {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ],...(issuedTo ? [['Issued to',issuedTo]] : [])]} />}
+      {issuedTo && p.recipient !== r.actor && <Notice>Connect {issuedTo} in My Souls → Components to open the delivered Item from that wallet. This receipt remains with {roles[r.actor].name}.</Notice>}
+      {p.nftId && <Meta rows={[[ 'Original NFT',p.nftId ]]}/>}
       {staleQuote && <Notice variant="warning">{staleQuote} This request has no confirmed payment. {currentAsset?.price != null && 'Current price: ' + currency(currentAsset.price) + '.'}{currentPack?.offerPaused && ' New claims are paused.'}</Notice>}
-      {r.error && <Notice variant="warning">{r.error}</Notice>}
+      {r.error && r.error !== staleQuote && <Notice variant="warning">{r.error}</Notice>}
       {!final && r.status !== 'archived' && <>
         {r.kind === 'enableWardrobe' && <Notice variant="warning">This confirms permanent Wardrobe access for the current Soul. The owner can still change its equipped items.</Notice>}
         {p.uploadedWardrobe && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
@@ -394,24 +405,24 @@ function RequestPage({ record: r }) {
         {r.kind === 'packAccess' && <Notice>Player Complete fees and limits are checked separately when you complete an OC using Pack styles.</Notice>}
         {p.scope && <Meta rows={[[ 'Content scope',p.scope ],...(r.kind === 'buyContent' ? [['Duration',p.hours ? p.hours + ' hours' : 'No expiry']] : [])]}/>}
         {p.scopes && <Meta rows={[[ 'Scopes',p.scopes.join(', ') ],...(p.address ? [['Wallet',p.address],['Expiry',p.expiry || 'No expiry']] : [])]}/>}
-        {pack && <Meta rows={[[ 'Pack release',pack.id ],['Maker release',pack.makerId + ' · V' + pack.makerVersion]]}/>}
+        {pack && <Meta rows={[[ 'Pack release',pack.id ],['Maker release',pack.makerId + ' · V' + pack.makerVersion],['Target Parts',pack.slots?.join(', ') || '—']]}/>}
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
         {p.equipmentRevision != null && <Meta rows={[[ 'Reviewed equipment revision',p.equipmentRevision ]]}/> }
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
         {p.changes?.length > 0 && <Meta rows={p.changes.map(change => ['Slot update ' + (p.changes.indexOf(change) + 1),change])} />}
         {p.remove?.length > 0 && <Notice variant="warning">Equipment to be removed on listing: {p.remove.join(', ')}. Standalone Items return to the seller’s inventory.</Notice>}
       </>}
-        {r.status === 'review' && <>
+        {r.status === 'review' && !staleQuote && <>
           <Field label="Simulated wallet response" value={outcome} onChange={setOutcome} options={[
             ['confirm','Approve and confirm'],['rejected','Decline signature'],['unknown','Sign · result unknown'],['failed','Simulate confirmed failure'],
           ]} />
           <FormActions onBack={() => command('cancelled')} back="Cancel review"><Button onClick={() => command(outcome)}>Approve and continue</Button></FormActions>
         </>}
-        {(staleListing || staleQuote && r.status === 'failed') && <Button onClick={() => {
+        {(staleListing || staleQuote) && <Button onClick={() => {
           command('archive')
           app.nav(r.returnTo)
         }}>{staleListing ? 'Refresh listing review' : 'Review updated quote'}</Button>}
-        {!staleListing && !(staleQuote && r.status === 'failed') && ['cancelled','rejected','unknown','failed'].includes(r.status) && <>
+        {!staleListing && !staleQuote && ['cancelled','rejected','unknown','failed'].includes(r.status) && <>
           <Notice variant={r.status === 'unknown' ? 'warning' : 'info'}>{r.status === 'unknown'
             ? 'This signed request is pending readback. Query this exact request to recover its receipt.'
             : 'Your review is saved. Confirmed phases stay recorded and will be skipped when you resume.'}</Notice>

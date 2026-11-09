@@ -16,7 +16,7 @@ const hash = async path => {
   if (!response.ok) return null
   return createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex')
 }
-const fingerprints = { app:await hash('app.js'), theme:await hash('theme.css'), entry:await hash('journeys/index.html'), catalog:await hash('journeys/catalog.json') }
+const fingerprints = { app:await hash('app.js'), theme:await hash('theme.css'), entry:await hash('journeys/index.html'), catalog:await hash('journeys/catalog.json'), manifest:await hash('journeys/manifest.json') }
 const results = [], faults = []
 await mkdir(evidence,{recursive:true})
 
@@ -212,7 +212,16 @@ const flows = {
     await c.click('Archive Expedition Pack')
     await c.click('Export & Complete')
     await c.click('Player Complete')
+    await c.page.waitForURL('**/#/request/**')
+    const request = c.request()
+    await c.go(player)
+    await c.click('Identity')
+    await c.fill('Description','Edited after reviewing the frozen request')
+    await c.click('Export & Complete')
+    await c.see(/editing preview differs from the saved request/i)
+    await c.go('/request/' + request)
     const r = await c.settle('Player Complete',2)
+    assert.notEqual(r.payload.description,'Edited after reviewing the frozen request')
     await c.click('Open in Soulidity')
     await c.click('Open Wardrobe')
     const row = (await c.db()).souls.find(s => s.id === r.results.soulId)
@@ -288,6 +297,15 @@ const flows = {
     return r.results
   },
   async '08-pack-author'(c) {
+    await c.role('Maker Creator')
+    await c.go('/ac/maker/MAKER-TINY')
+    await c.tab('Maker Info')
+    await c.fill('Maker name','Private draft title')
+    await c.role('OC Owner')
+    await c.go('/ac/packs/MAKER-TINY/v999')
+    await c.title('Maker release unavailable')
+    assert.equal(await c.page.getByText('Private draft title',{exact:true}).count(),0)
+    await c.click('Open V1 Pack Studio')
     await c.link('/ac/maker/MAKER-TINY')
     await c.tab('Expansion Pack')
     await c.click('Open Expansion Pack Studio')
@@ -342,7 +360,7 @@ const flows = {
     await seller.role('Market Buyer')
     await seller.page.close()
     await c.see(/Current price: 13.75/)
-    await c.approve()
+    assert.equal(await c.button('Approve and continue').count(),0)
     await c.click('Review updated quote')
     await c.click('Buy Soul')
     await c.click('Prepare purchase request')
@@ -429,13 +447,20 @@ const flows = {
     await c.click('Continue')
     await c.click('Use Starfarer JSON sample')
     await c.see('Parsed 6 fields from starfarer-import.json.')
+    await c.click('Continue')
+    await c.fill('Soul Name','Previous OC')
+    await c.click('Change source')
     await c.file('Source file',{ name:'replacement.json',mimeType:'application/json',buffer:Buffer.from('{broken') })
     await c.see(/Could not parse replacement.json/)
     await c.click('Continue')
     await c.see('Select and parse a valid source file.')
-    await c.file('Source file',{ name:'oc-migration.json',mimeType:'application/json',buffer:Buffer.from('{"name":"Migrated Courier","description":"Existing OC from the Archive.","unmapped":"Old sheet"}') })
+    await c.file('Source file',{ name:'oc-migration.json',mimeType:'application/json',buffer:Buffer.from('{"title":"Migrated Courier","bio":"Existing OC from the Archive.","unmapped":"Old sheet"}') })
     await c.see('Parsed 3 fields from oc-migration.json.')
     await c.click('Continue')
+    assert.equal(await c.field('Soul Name').inputValue(),'')
+    assert.equal(await c.field('Description').inputValue(),'')
+    await c.pick('Map title','name')
+    await c.pick('Map bio','description')
     await c.click('Load sample content')
     await c.page.waitForFunction(() => document.querySelector('textarea')?.value.includes('Core Truths') || [...document.querySelectorAll('textarea')].some(el => el.value.includes('Core Truths')))
     const soul = await createSoul(c,'Import Soul')
@@ -444,6 +469,9 @@ const flows = {
     await c.see('Skipped')
     await c.see('oc-migration.json')
     assert.equal(await c.page.getByTestId('detail-soul').textContent(),soul)
+    await c.role('Market Buyer')
+    assert.equal(await c.page.getByText('oc-migration.json',{exact:true}).count(),0)
+    assert.equal(await c.page.getByText('Imported field mapping',{exact:true}).count(),0)
     return { soul }
   },
   async '12-nft-join'(c) {
@@ -465,6 +493,16 @@ const flows = {
     await c.click('Use Collection sample')
     await c.click('Continue')
     await c.pick('Add members','bulk')
+    await c.click('Load Starfarer and Wayfinder batch')
+    await c.see('2. TINY Wayfinder')
+    const invalid = evidence + '/invalid-batch'
+    await mkdir(invalid,{recursive:true})
+    await writeFile(invalid + '/template.csv','Soul Name,Description,Tags,Royalty\nMissing Assets,,,5\n')
+    await c.file('Choose member folder',invalid)
+    await c.see(/Row 1 requires a name and a numbered folder/)
+    assert.equal(await c.page.getByText('2. TINY Wayfinder',{exact:true}).count(),0)
+    await c.click('Continue')
+    await c.see('Load members that fit the Collection capacity.')
     await c.click('Load Starfarer and Wayfinder batch')
     await c.see('2. TINY Wayfinder')
     await c.click('Continue')
@@ -626,7 +664,7 @@ async function run(scene) {
   try {
     if (fingerprints.catalog) {
       await page.goto(new URL('journeys/index.html#' + scene.id,origin).href)
-      const roleLink = page.locator('#role-route')
+      const roleLink = page.locator(scene.id === '06-reviewer' ? '#step-route' : '#role-route')
       await roleLink.waitFor()
       const href = await roleLink.getAttribute('href')
       assert(new URL(href,page.url()).href === new URL(entry,origin).href, href)
