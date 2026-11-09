@@ -625,9 +625,10 @@ export function Player({ id, pinned, initialPack }) {
       </div>
     </section>
     {(!session.licensed || modal === 'license') && modal !== 'export' && <Modal title={d.name} label="ORIGINAL CHARACTER MAKER" onClose={() => session.licensed ? setModal('') : app.nav('/ac/templates')}>
-      <Meta rows={[[ 'Creator',roles[m.owner].name ],['Maker',id],['Style','Original Character'],['License',d.license],['Version',session.version],['Access',currency(d.accessFee)]]} />
+      <Meta rows={[[ 'Creator',roles[m.owner].name ],['Maker',id],['Style','Original Character'],['License',d.license],['Version',session.version],['Access',currency(d.accessFee)],...(app.state.connected ? [['Demo wallet',roles[app.state.role].name]] : [])]} />
       <Notice variant="warning">Follow the creator policy when using this Maker.</Notice>
       <FormActions onBack={() => app.nav('/ac/templates')} back="Back to Templates">
+        {app.state.connected && <Button variant="outline" onClick={app.wallet}>Switch demo wallet</Button>}
         {!app.state.connected ? <Button onClick={app.wallet}>Connect demo wallet</Button> : !access
           ? <Button onClick={() => requestMakerAccess(app,id,session.version,d.accessFee)}>Get Maker access</Button>
           : <Button onClick={() => { set(s => { s.licensed = true }); setModal('') }}>Start making</Button>}

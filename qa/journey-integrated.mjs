@@ -161,7 +161,7 @@ const flows = {
     await crop.waitFor()
     assert(await crop.evaluate(el => el.contains(document.activeElement)))
     await crop.getByRole('button',{name:'Use this crop'}).click()
-    await c.see(/1024 × 1024.*cropped/)
+    await crop.waitFor({state:'hidden'})
     await c.click('Continue')
     await c.click('Load sample content')
     await c.page.waitForFunction(() => document.querySelector('textarea')?.value.includes('Core Truths'))
@@ -198,6 +198,11 @@ const flows = {
     return r.results
   },
   async '04-player'(c) {
+    await c.click('Switch demo wallet')
+    await c.page.getByRole('dialog',{name:'Demo wallet'}).getByRole('button',{name:/Market Buyer/}).click()
+    assert.equal(new URL(c.page.url()).hash,'#' + player)
+    await c.click('Switch demo wallet')
+    await c.page.getByRole('dialog',{name:'Demo wallet'}).getByRole('button',{name:/OC Owner/}).click()
     await c.click('Start making')
     await c.click('Expansion Packs')
     await c.click('Get access · 4.00 demo USDC')

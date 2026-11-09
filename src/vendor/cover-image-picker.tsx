@@ -42,7 +42,7 @@ interface CoverImagePickerProps {
   /** Object URL (or remote URL) suitable for <img src>. Provider owns the lifecycle. */
   previewUrl: string | null
   /** Called with the cropped File (WebP when the browser can encode it, JPEG/PNG otherwise), or null to clear. */
-  onChange: (file: File | null) => void
+  onChange: (file: File | null) => void | Promise<void>
   /** Inline label for the drop zone. */
   label?: string
   /** Hint copy shown under the drop label. */
@@ -100,7 +100,7 @@ export function CoverImagePicker({
   }, [])
 
   const handleConfirm = useCallback(async (cropped: File) => {
-    onChange(cropped)
+    await onChange(cropped)
     closeCrop()
   }, [onChange, closeCrop])
 
