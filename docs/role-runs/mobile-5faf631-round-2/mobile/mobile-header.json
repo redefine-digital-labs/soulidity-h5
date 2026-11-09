@@ -1,0 +1,905 @@
+{
+  "browser": "156.0.8078.80",
+  "versions": [
+    {
+      "label": "before",
+      "commit": "77f217cb4a671bea0742b696a4fc235cc8f1724d",
+      "branch": "codex/journey-prototype-h5",
+      "origin": "http://127.0.0.1:8766/",
+      "fingerprints": {
+        "app": "610e69e226023ea6b0fd5a80d1373c9f701e0cb5807aa870601533eae31b724a",
+        "theme": "ee24f3738efc6c54fc79aec057cc28e5b5e1c048c867dafb0e590c230839213f",
+        "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+        "catalog": "230a550d01c1bcf618ee9739ed8747efc9dfa755845a750d8f149b02c9ca084e",
+        "manifest": "9c14f79b997809808b55ec039b84c4b48f6514af0fd690ce7f43133a282ae2f5"
+      },
+      "archiveSha256": "e7eddb9a50caffbda60cad0dddeceae3ee29f95a49ae0fa09ae2f63bafb2e1fb",
+      "review": "first-pass-complete-awaiting-independent-round-2"
+    },
+    {
+      "label": "after",
+      "commit": "5faf63173df733a94d495a5dffab62f7324a3f4c",
+      "branch": "codex/journey-prototype-h5",
+      "origin": "http://127.0.0.1:8768/",
+      "fingerprints": {
+        "app": "2d3f208240513a457884244cf4697c3ae5ec42f3aeb50d82c81689b011688873",
+        "theme": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+        "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+        "catalog": "230a550d01c1bcf618ee9739ed8747efc9dfa755845a750d8f149b02c9ca084e",
+        "manifest": "5871b498824c9069532e2a4bfad500b2b55db22f668efc4cd9d4cc5e6e5e548a"
+      },
+      "archiveSha256": "45e3ae8e27c680a7534158f71bebd188470d5f52561f480c2ec9685ecfec6add",
+      "review": "first-pass-complete-awaiting-independent-round-2"
+    }
+  ],
+  "results": [
+    {
+      "version": "before",
+      "commit": "77f217cb4a671bea0742b696a4fc235cc8f1724d",
+      "width": 320,
+      "connected": {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "documentWidth": 320,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 152.140625,
+            "y": 10,
+            "width": 89.859375,
+            "height": 36,
+            "right": 242,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 252,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 288,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 178.140625,
+            "right": 235,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ],
+        "screenshot": "before-connected-320.png",
+        "menu": [
+          {
+            "label": "Market",
+            "href": "#/so/market"
+          },
+          {
+            "label": "Community",
+            "href": "#/so/community"
+          },
+          {
+            "label": "My Souls",
+            "href": "#/so/mine"
+          },
+          {
+            "label": "Create Soul",
+            "href": "#/so/create/create"
+          },
+          {
+            "label": "Create Collection",
+            "href": "#/so/create/collection"
+          },
+          {
+            "label": "Import Soul",
+            "href": "#/so/create/import"
+          },
+          {
+            "label": "Expand to Soul",
+            "href": "#/so/create/join"
+          },
+          {
+            "label": "Docs",
+            "href": "#/so/docs"
+          }
+        ]
+      },
+      "guest": {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "documentWidth": 320,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 137.546875,
+            "y": 10,
+            "width": 151.609375,
+            "height": 36,
+            "right": 289.15625,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 299.15625,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 335.15625,
+            "bottom": 46,
+            "inViewport": false
+          }
+        },
+        "walletText": [
+          {
+            "left": 163.546875,
+            "right": 282.15625,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ],
+        "screenshot": "before-disconnected-320.png",
+        "menu": [
+          {
+            "label": "Market",
+            "href": "#/so/market"
+          },
+          {
+            "label": "Community",
+            "href": "#/so/community"
+          },
+          {
+            "label": "Create Soul",
+            "href": "#/so/create/create"
+          },
+          {
+            "label": "Create Collection",
+            "href": "#/so/create/collection"
+          },
+          {
+            "label": "Import Soul",
+            "href": "#/so/create/import"
+          },
+          {
+            "label": "Expand to Soul",
+            "href": "#/so/create/join"
+          },
+          {
+            "label": "Docs",
+            "href": "#/so/docs"
+          }
+        ],
+        "menuScreenshot": "before-disconnected-menu-320.png"
+      },
+      "reconnected": {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "documentWidth": 320,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 137.546875,
+            "y": 10,
+            "width": 108.328125,
+            "height": 36,
+            "right": 245.875,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 255.875,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 291.875,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 163.546875,
+            "right": 238.875,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ]
+      },
+      "clipped": [
+        "menu"
+      ],
+      "taps": [
+        "My Souls",
+        "Wallet",
+        "Disconnect",
+        "Open menu",
+        "Close menu",
+        "Login",
+        "Market Buyer",
+        "Soulidity (guest and connected)"
+      ]
+    },
+    {
+      "version": "before",
+      "commit": "77f217cb4a671bea0742b696a4fc235cc8f1724d",
+      "width": 390,
+      "connected": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 222.140625,
+            "y": 10,
+            "width": 89.859375,
+            "height": 36,
+            "right": 312,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 322,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 358,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 248.140625,
+            "right": 305,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ],
+        "screenshot": "before-connected-390.png",
+        "menu": [
+          {
+            "label": "Market",
+            "href": "#/so/market"
+          },
+          {
+            "label": "Community",
+            "href": "#/so/community"
+          },
+          {
+            "label": "My Souls",
+            "href": "#/so/mine"
+          },
+          {
+            "label": "Create Soul",
+            "href": "#/so/create/create"
+          },
+          {
+            "label": "Create Collection",
+            "href": "#/so/create/collection"
+          },
+          {
+            "label": "Import Soul",
+            "href": "#/so/create/import"
+          },
+          {
+            "label": "Expand to Soul",
+            "href": "#/so/create/join"
+          },
+          {
+            "label": "Docs",
+            "href": "#/so/docs"
+          }
+        ]
+      },
+      "guest": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 160.390625,
+            "y": 10,
+            "width": 151.609375,
+            "height": 36,
+            "right": 312,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 322,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 358,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 186.390625,
+            "right": 305,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ],
+        "screenshot": "before-disconnected-390.png",
+        "menu": [
+          {
+            "label": "Market",
+            "href": "#/so/market"
+          },
+          {
+            "label": "Community",
+            "href": "#/so/community"
+          },
+          {
+            "label": "Create Soul",
+            "href": "#/so/create/create"
+          },
+          {
+            "label": "Create Collection",
+            "href": "#/so/create/collection"
+          },
+          {
+            "label": "Import Soul",
+            "href": "#/so/create/import"
+          },
+          {
+            "label": "Expand to Soul",
+            "href": "#/so/create/join"
+          },
+          {
+            "label": "Docs",
+            "href": "#/so/docs"
+          }
+        ],
+        "menuScreenshot": "before-disconnected-menu-390.png"
+      },
+      "reconnected": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 203.671875,
+            "y": 10,
+            "width": 108.328125,
+            "height": 36,
+            "right": 312,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 322,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 358,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 229.671875,
+            "right": 305,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ]
+      },
+      "clipped": [],
+      "taps": [
+        "My Souls",
+        "Wallet",
+        "Disconnect",
+        "Open menu",
+        "Close menu",
+        "Login",
+        "Market Buyer",
+        "Soulidity (guest and connected)"
+      ]
+    },
+    {
+      "version": "after",
+      "commit": "5faf63173df733a94d495a5dffab62f7324a3f4c",
+      "width": 320,
+      "connected": {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "documentWidth": 320,
+        "buttons": {
+          "logo": {
+            "x": 12,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 117.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 176.140625,
+            "y": 10,
+            "width": 89.859375,
+            "height": 36,
+            "right": 266,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 272,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 308,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 202.140625,
+            "right": 259,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ],
+        "screenshot": "after-connected-320.png",
+        "menu": [
+          {
+            "label": "Market",
+            "href": "#/so/market"
+          },
+          {
+            "label": "Community",
+            "href": "#/so/community"
+          },
+          {
+            "label": "My Souls",
+            "href": "#/so/mine"
+          },
+          {
+            "label": "Create Soul",
+            "href": "#/so/create/create"
+          },
+          {
+            "label": "Create Collection",
+            "href": "#/so/create/collection"
+          },
+          {
+            "label": "Import Soul",
+            "href": "#/so/create/import"
+          },
+          {
+            "label": "Expand to Soul",
+            "href": "#/so/create/join"
+          },
+          {
+            "label": "Docs",
+            "href": "#/so/docs"
+          }
+        ]
+      },
+      "guest": {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "documentWidth": 320,
+        "buttons": {
+          "logo": {
+            "x": 12,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 117.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 125.546875,
+            "y": 4.5,
+            "width": 140.453125,
+            "height": 47,
+            "right": 266,
+            "bottom": 51.5,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 272,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 308,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 151.546875,
+            "right": 233.125,
+            "top": 12.5,
+            "bottom": 25.5
+          },
+          {
+            "left": 151.546875,
+            "right": 185.71875,
+            "top": 29,
+            "bottom": 42
+          }
+        ],
+        "screenshot": "after-disconnected-320.png",
+        "menu": [
+          {
+            "label": "Market",
+            "href": "#/so/market"
+          },
+          {
+            "label": "Community",
+            "href": "#/so/community"
+          },
+          {
+            "label": "Create Soul",
+            "href": "#/so/create/create"
+          },
+          {
+            "label": "Create Collection",
+            "href": "#/so/create/collection"
+          },
+          {
+            "label": "Import Soul",
+            "href": "#/so/create/import"
+          },
+          {
+            "label": "Expand to Soul",
+            "href": "#/so/create/join"
+          },
+          {
+            "label": "Docs",
+            "href": "#/so/docs"
+          }
+        ],
+        "menuScreenshot": "after-disconnected-menu-320.png"
+      },
+      "reconnected": {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "documentWidth": 320,
+        "buttons": {
+          "logo": {
+            "x": 12,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 117.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 157.671875,
+            "y": 10,
+            "width": 108.328125,
+            "height": 36,
+            "right": 266,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 272,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 308,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 183.671875,
+            "right": 259,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ]
+      },
+      "clipped": [],
+      "taps": [
+        "My Souls",
+        "Wallet",
+        "Disconnect",
+        "Open menu",
+        "Close menu",
+        "Login",
+        "Market Buyer",
+        "Soulidity (guest and connected)"
+      ]
+    },
+    {
+      "version": "after",
+      "commit": "5faf63173df733a94d495a5dffab62f7324a3f4c",
+      "width": 390,
+      "connected": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 222.140625,
+            "y": 10,
+            "width": 89.859375,
+            "height": 36,
+            "right": 312,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 322,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 358,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 248.140625,
+            "right": 305,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ],
+        "screenshot": "after-connected-390.png",
+        "menu": [
+          {
+            "label": "Market",
+            "href": "#/so/market"
+          },
+          {
+            "label": "Community",
+            "href": "#/so/community"
+          },
+          {
+            "label": "My Souls",
+            "href": "#/so/mine"
+          },
+          {
+            "label": "Create Soul",
+            "href": "#/so/create/create"
+          },
+          {
+            "label": "Create Collection",
+            "href": "#/so/create/collection"
+          },
+          {
+            "label": "Import Soul",
+            "href": "#/so/create/import"
+          },
+          {
+            "label": "Expand to Soul",
+            "href": "#/so/create/join"
+          },
+          {
+            "label": "Docs",
+            "href": "#/so/docs"
+          }
+        ]
+      },
+      "guest": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 160.390625,
+            "y": 10,
+            "width": 151.609375,
+            "height": 36,
+            "right": 312,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 322,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 358,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 186.390625,
+            "right": 305,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ],
+        "screenshot": "after-disconnected-390.png",
+        "menu": [
+          {
+            "label": "Market",
+            "href": "#/so/market"
+          },
+          {
+            "label": "Community",
+            "href": "#/so/community"
+          },
+          {
+            "label": "Create Soul",
+            "href": "#/so/create/create"
+          },
+          {
+            "label": "Create Collection",
+            "href": "#/so/create/collection"
+          },
+          {
+            "label": "Import Soul",
+            "href": "#/so/create/import"
+          },
+          {
+            "label": "Expand to Soul",
+            "href": "#/so/create/join"
+          },
+          {
+            "label": "Docs",
+            "href": "#/so/docs"
+          }
+        ],
+        "menuScreenshot": "after-disconnected-menu-390.png"
+      },
+      "reconnected": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "buttons": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 105.546875,
+            "height": 28,
+            "right": 121.546875,
+            "bottom": 42,
+            "inViewport": true
+          },
+          "wallet": {
+            "x": 203.671875,
+            "y": 10,
+            "width": 108.328125,
+            "height": 36,
+            "right": 312,
+            "bottom": 46,
+            "inViewport": true
+          },
+          "menu": {
+            "x": 322,
+            "y": 10,
+            "width": 36,
+            "height": 36,
+            "right": 358,
+            "bottom": 46,
+            "inViewport": true
+          }
+        },
+        "walletText": [
+          {
+            "left": 229.671875,
+            "right": 305,
+            "top": 20.75,
+            "bottom": 33.75
+          }
+        ]
+      },
+      "clipped": [],
+      "taps": [
+        "My Souls",
+        "Wallet",
+        "Disconnect",
+        "Open menu",
+        "Close menu",
+        "Login",
+        "Market Buyer",
+        "Soulidity (guest and connected)"
+      ]
+    }
+  ]
+}
