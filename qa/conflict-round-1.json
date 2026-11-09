@@ -1,0 +1,61 @@
+{
+  "round": 1,
+  "target": "http://127.0.0.1:8751/",
+  "appSha256": "a405d2f74c1fd3bdbd8168b5b1433376e1211887935737ffaa835921d269b077",
+  "checkedAt": "2026-11-09T14:44:36.454Z",
+  "checks": [
+    {
+      "name": "A · Paid Pack seller, cancellation and new Soul owner",
+      "passed": true,
+      "sellerPass": "PASS-00102",
+      "buyerPass": false,
+      "epoch": 1,
+      "wardrobe": true
+    },
+    {
+      "name": "B · Publish Maker V2, old Soul and paid pinned V1 Player",
+      "passed": true,
+      "oldGear": "b",
+      "oldVersion": 1,
+      "latestVersion": 2,
+      "pinnedAccessUsable": false,
+      "defect": true
+    },
+    {
+      "name": "C · External revocation, existing layer, holder removal and reapply",
+      "passed": true,
+      "retainedUntilRemoval": true,
+      "canReadmitSameProduct": true,
+      "blockedReapply": true,
+      "walletCustody": true,
+      "defect": true
+    },
+    {
+      "name": "D · Soul listing quote and later changed equipment revision",
+      "passed": true,
+      "staleQuoteWasAccepted": true,
+      "defect": true
+    },
+    {
+      "name": "E · Paused External Product and new selection",
+      "passed": true,
+      "newPlacementWasOffered": true,
+      "defect": true
+    },
+    {
+      "name": "F · Existing Creator Parts and Soulidity navigation on desktop and phone",
+      "passed": true,
+      "nativePartList": false,
+      "nav": [
+        "Market",
+        "Community",
+        "+ New",
+        "Docs",
+        "My Souls"
+      ],
+      "wardrobeTab": false,
+      "defect": true
+    }
+  ],
+  "pageErrors": []
+}

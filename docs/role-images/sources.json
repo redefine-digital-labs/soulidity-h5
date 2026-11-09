@@ -1,0 +1,327 @@
+{
+  "J02": {
+    "file": "J02.jpg",
+    "v3Source": "screens/so21-new-menu.png",
+    "title": "选择新建类型",
+    "originalPixels": [
+      1274,
+      717
+    ],
+    "renderedPixels": [
+      1274,
+      717
+    ]
+  },
+  "J06": {
+    "file": "J06.jpg",
+    "v3Source": "screens/ac02-workspace-full.png",
+    "title": "在编辑器中保存和切换工作",
+    "originalPixels": [
+      1425,
+      1495
+    ],
+    "renderedPixels": [
+      1425,
+      1495
+    ]
+  },
+  "J13C": {
+    "file": "J13C.jpg",
+    "v3Source": "screens/ac08-composable.png",
+    "title": "为换装开放组成能力",
+    "originalPixels": [
+      1425,
+      990
+    ],
+    "renderedPixels": [
+      1425,
+      990
+    ]
+  },
+  "J13H": {
+    "file": "J13H.jpg",
+    "v3Source": "screens/v3-composable-read-results.png",
+    "title": "读取已发布 Maker 目标与上传历史",
+    "originalPixels": [
+      1265,
+      712
+    ],
+    "renderedPixels": [
+      1265,
+      712
+    ]
+  },
+  "J13D": {
+    "file": "J13D.jpg",
+    "v3Source": "screens/ac07-expansions.png",
+    "title": "认识扩展包入口",
+    "originalPixels": [
+      1425,
+      990
+    ],
+    "renderedPixels": [
+      1425,
+      990
+    ]
+  },
+  "J18": {
+    "file": "J18.jpg",
+    "v3Source": "screens/ac15-player.png",
+    "title": "开始制作前先读使用许可",
+    "originalPixels": [
+      1425,
+      990
+    ],
+    "renderedPixels": [
+      1425,
+      990
+    ]
+  },
+  "J22": {
+    "file": "J22.jpg",
+    "v3Source": "screens/ac19-export.png",
+    "title": "预览导出和完成角色",
+    "originalPixels": [
+      1425,
+      990
+    ],
+    "renderedPixels": [
+      1425,
+      990
+    ]
+  },
+  "J24A": {
+    "file": "J24A.jpg",
+    "v3Source": "screens/dc02-cover-crop.png",
+    "title": "上传对应 OC 图并裁剪",
+    "originalPixels": [
+      1274,
+      717
+    ],
+    "renderedPixels": [
+      1274,
+      717
+    ]
+  },
+  "J26": {
+    "file": "J26.jpg",
+    "v3Source": "screens/dc06-preview-top.png",
+    "title": "核对具体 OC 的内容预览",
+    "originalPixels": [
+      1274,
+      717
+    ],
+    "renderedPixels": [
+      1274,
+      717
+    ]
+  },
+  "I05": {
+    "file": "I05.jpg",
+    "v3Source": "screens/im18-map-top.png",
+    "title": "把源字段对应到名称和描述",
+    "originalPixels": [
+      1274,
+      717
+    ],
+    "renderedPixels": [
+      1274,
+      717
+    ]
+  },
+  "I19": {
+    "file": "I19.jpg",
+    "v3Source": "screens/v3-import-unknown.png",
+    "title": "Import 结果未知时先查原交易",
+    "originalPixels": [
+      1274,
+      1145
+    ],
+    "renderedPixels": [
+      1274,
+      1145
+    ]
+  },
+  "P06": {
+    "file": "P06.jpg",
+    "v3Source": "screens/pj06-preview-top.png",
+    "title": "确认原 NFT 与新增 Soul 的关系",
+    "originalPixels": [
+      1274,
+      717
+    ],
+    "renderedPixels": [
+      1274,
+      717
+    ]
+  },
+  "C10": {
+    "file": "C10.jpg",
+    "v3Source": "screens/co11-preview-members.png",
+    "title": "核对集合与每位成员的实际预览",
+    "originalPixels": [
+      1274,
+      717
+    ],
+    "renderedPixels": [
+      1274,
+      717
+    ]
+  },
+  "C29": {
+    "file": "C29.jpg",
+    "v3Source": "screens/v3-collection-partial-failed.png",
+    "title": "区分集合中已完成和剩余成员",
+    "originalPixels": [
+      1274,
+      3828
+    ],
+    "renderedPixels": [
+      549,
+      1650
+    ]
+  },
+  "J28": {
+    "file": "J28.jpg",
+    "v3Source": "screens/so43-my-souls.png",
+    "title": "在个人资产里找刚完成的 Soul",
+    "originalPixels": [
+      1274,
+      1306
+    ],
+    "renderedPixels": [
+      1274,
+      1306
+    ]
+  },
+  "J31E": {
+    "file": "J31E.jpg",
+    "v3Source": "screens/v3-sprite-active-result.png",
+    "title": "设为当前绑定后出现 Active 标签",
+    "originalPixels": [
+      1274,
+      2173
+    ],
+    "renderedPixels": [
+      967,
+      1650
+    ]
+  },
+  "J33": {
+    "file": "J33.jpg",
+    "v3Source": "screens/so05-grants.png",
+    "title": "按范围授权给另一个地址",
+    "originalPixels": [
+      1274,
+      3023
+    ],
+    "renderedPixels": [
+      695,
+      1650
+    ]
+  },
+  "J35L": {
+    "file": "J35L.jpg",
+    "v3Source": "screens/v3-oc-b-current.png",
+    "title": "在原预览中看到七层合成的完整 B",
+    "originalPixels": [
+      1274,
+      3604
+    ],
+    "renderedPixels": [
+      583,
+      1650
+    ]
+  },
+  "J36B": {
+    "file": "J36B.jpg",
+    "v3Source": "screens/so32-pack-content.png",
+    "title": "连接扩展定义再换上样式",
+    "originalPixels": [
+      1274,
+      1380
+    ],
+    "renderedPixels": [
+      1274,
+      1380
+    ]
+  },
+  "J39A": {
+    "file": "J39A.jpg",
+    "v3Source": "screens/v3-loadouts-ready.png",
+    "title": "从已解锁的穿搭卡选择下一步",
+    "originalPixels": [
+      1280,
+      720
+    ],
+    "renderedPixels": [
+      1280,
+      720
+    ]
+  },
+  "J43": {
+    "file": "J43.jpg",
+    "v3Source": "screens/so42-buy-review.png",
+    "title": "购买前核对总额再进入钱包",
+    "originalPixels": [
+      1274,
+      747
+    ],
+    "renderedPixels": [
+      1274,
+      747
+    ]
+  },
+  "J45": {
+    "file": "J45.jpg",
+    "v3Source": "screens/so53-native-authorize.png",
+    "title": "审核卸下的装备和出售授权",
+    "originalPixels": [
+      1274,
+      1711
+    ],
+    "renderedPixels": [
+      1229,
+      1650
+    ]
+  },
+  "J48": {
+    "file": "J48.jpg",
+    "v3Source": "screens/so55-component-buy.png",
+    "title": "买入组件不等于购买整个角色",
+    "originalPixels": [
+      1280,
+      720
+    ],
+    "renderedPixels": [
+      1280,
+      720
+    ]
+  },
+  "C25": {
+    "file": "C25.jpg",
+    "v3Source": "screens/co30-purchase-full-review.png",
+    "title": "审核购买总额、签名和未签名取消",
+    "originalPixels": [
+      1274,
+      717
+    ],
+    "renderedPixels": [
+      1274,
+      717
+    ]
+  },
+  "J50": {
+    "file": "J50.jpg",
+    "v3Source": "screens/so51-bookmark-recovery.png",
+    "title": "恢复私人收藏和检查未完成请求",
+    "originalPixels": [
+      1274,
+      1174
+    ],
+    "renderedPixels": [
+      1274,
+      1174
+    ]
+  }
+}
