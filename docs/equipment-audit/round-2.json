@@ -1,0 +1,39 @@
+{
+  "version": "1.4.0",
+  "sha": "d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e",
+  "checkedAt": "2026-11-09T15:36:24.377Z",
+  "checks": [
+    {
+      "id": "W01",
+      "passed": true,
+      "observed": "Equip, Replace, Unequip update the practice slot without writing the listed Soul; 360px shows the interactive board."
+    },
+    {
+      "id": "W02–03",
+      "passed": true,
+      "observed": "One inline action each for wallet Item equip, replacement by a Maker Style and unequip. Confirmed appearance, revision, receipt and inventory survive reload."
+    },
+    {
+      "id": "W05",
+      "passed": true,
+      "observed": "Listed Soul rejects equipment saves and non-owners cannot open editable slots."
+    },
+    {
+      "id": "W04",
+      "passed": true,
+      "observed": "Original Maker editor shell and Parts render; PNG changes merged preview. Drafts are independent, economics are separate and publication pins V1 without writing parent data.",
+      "packId": "PACK-00107"
+    },
+    {
+      "id": "R01",
+      "passed": true,
+      "observed": "A disconnected visitor and a different wallet cannot read a pending purchase. The preparing wallet resumes the same request."
+    },
+    {
+      "id": "R09",
+      "passed": true,
+      "observed": "Seeded Wayfinder sale accrues 0.60 to the new Collection Right holder; the Soul and Right remain separately owned."
+    }
+  ],
+  "errors": []
+}

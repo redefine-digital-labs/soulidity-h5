@@ -125,5 +125,6 @@ export function packDraftErrors(d, validSlots) {
   if (['PAID_EVERY_TIME','FREE_QUOTA_THEN_PAID'].includes(policy.mode) && (!(policy.price > 0) || policy.price > 100)) errors.push('Set a positive completion fee up to 100 demo USDC.')
   if (policy.mode.startsWith('FREE_QUOTA') && (!Number.isInteger(policy.freeQuota) || policy.freeQuota < 1 || policy.freeQuota > 100)) errors.push('Free quota must be 1–100 per wallet.')
   if (policy.totalCap && (!Number.isInteger(policy.totalCap) || policy.totalCap > 1000 || policy.totalCap < 0)) errors.push('Total completion cap must be 0–1,000.')
+  if (policy.mode.startsWith('FREE_QUOTA') && policy.totalCap > 0 && policy.totalCap < policy.freeQuota) errors.push('The total completion cap must cover the free quota per wallet.')
   return errors
 }

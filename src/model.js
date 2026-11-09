@@ -67,7 +67,7 @@ export function initialState() {
   }, 'player')
   const other = newSoul('SOUL-WAYFINDER', {
     name: 'TINY Wayfinder', cover: ART.way, description: 'A route-finding companion in the Neon Archive.',
-    origin: 'Direct create', world: 'Neon Archive', royalty: 5, creator: 'creator', tags: 'oc, archive', ...ocSamples[1],
+    origin: 'Direct create', world: 'Neon Archive', royalty: 5, collectionId:'COLL-ARCHIVE', collectionRoyalty:5, creator: 'creator', tags: 'oc, archive', ...ocSamples[1],
   }, 'creator')
   other.price = 12
   other.marketRev = 1
@@ -94,6 +94,12 @@ export function newSoul(id, p, owner) {
 export function upgradeState(s) {
   s.products ||= []
   s.packUsage ||= {}
+  const wayfinder = s.souls.find(soul => soul.id === 'SOUL-WAYFINDER')
+  const archive = s.collections.find(collection => collection.id === 'COLL-ARCHIVE')
+  if (wayfinder && !wayfinder.collectionId && archive?.members.includes(wayfinder.id)) {
+    wayfinder.collectionId = archive.id
+    wayfinder.collectionRoyalty = archive.royalty
+  }
   for (const maker of s.makers) syncMakerWardrobeDraft(maker)
   for (const soul of s.souls) {
     if (!soul.original || soul.equipment) continue
@@ -111,7 +117,7 @@ export function ownerAsset(s, type, id) {
   return s[{ soul: 'souls', item: 'items', collection: 'collections' }[type]]?.find(a => a.id === id)
 }
 const inProgress = r => !['complete', 'archived'].includes(r.status)
-export const activeRequest = (s, key, actor = s.role) => s.requests.find(r => r.actor === actor && r.key === key && inProgress(r))
+export const activeRequest = (s, key, actor = s.role) => s.connected ? s.requests.find(r => r.actor === actor && r.key === key && inProgress(r)) : undefined
 function equipmentMutationTargets(record) {
   const p = record.payload
   if (['equip','attachPack','enableWardrobe'].includes(record.kind)) {

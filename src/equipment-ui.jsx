@@ -163,7 +163,7 @@ export function ItemStudio({ id, pinned }) {
   const styles = base ? baseItem?.styles.filter(publicStyle) || [] : d.styles
   const valid = s.connected && target?.maker.status === 'Published' && part && d.name.trim() && styles.length
     && (base ? owner && data.itemAssetization !== false : (data.admission || 'OPEN') !== 'DISABLED')
-  const products = s.products.filter(p => p.makerId === makerId && (!onlyMine || p.author === s.role || owner))
+  const products = s.products.filter(p => p.makerId === makerId && p.makerVersion === release && (!onlyMine || p.author === s.role || owner))
   return <main className="wrap">
     <Back to={id ? '/ac/maker/' + id + '/composable' : '/ac/studio'}>{id ? 'Composable Items' : 'Creator Studio'}</Back>
     <PageTitle title="Item Studio" label="COMPOSABLE ITEMS" subtitle="Read a published Maker target, prepare exact PNG styles and publish an Item Product." />
@@ -264,7 +264,7 @@ export function ItemProduct({ id }) {
     </section>
     <section className="panel stack"><h2>Issued Items</h2>{issued.length ? issued.map(item => <Link className="request-row" key={item.id} to={'/so/item/' + item.id}><strong>{item.name} · {item.id}</strong><span>{roles[item.owner].name} <ArrowRight size={14}/></span></Link>) : <p className="muted">No independently owned Items issued yet.</p>}</section>
     {action && <Modal title={action.title} onClose={() => setAction(null)}>
-      <Meta rows={[[ 'Product',p.id ],['Maker release',p.makerId + ' · V' + p.makerVersion],...(action.data.recipient ? [['Recipient',roles[action.data.recipient].name]] : [])]}/>
+      <Meta rows={[[ 'Product',p.id ],['Maker release',p.makerId + ' · V' + p.makerVersion],['Target Part',p.slot],...(action.data.recipient ? [['Recipient',roles[action.data.recipient].name]] : [])]}/>
       {action.data.admission === 'Revoked' && <Notice variant="warning">This is permanent for this Product. Already equipped styles remain until removed. After removal they cannot be equipped again.</Notice>}
       {action.data.status === 'Archived' && <Notice variant="warning">Archiving permanently stops new issuance and placements for this Product.</Notice>}
       <FormActions onBack={() => setAction(null)} back="Cancel"><Button onClick={start}>Continue to wallet review</Button></FormActions>
@@ -294,6 +294,7 @@ export function PackOffer({ id, market = false }) {
   const completed = app.state.packUsage[id]?.[app.state.role] || 0
   const policy = pack.completion || { mode:'UNLIMITED_FREE' }
   const maker = makerRelease(app.state,pack.makerId,pack.makerVersion)
+  const reviewer = awaiting && app.state.connected && maker?.maker.owner === app.state.role
   const compatible = app.state.souls.filter(s => s.owner === app.state.role && s.original && s.makerId === pack.makerId && (!pack.makerVersion || s.makerVersion === pack.makerVersion))
   const kind = pack.accessKind || (pack.price ? 'PAID' : 'FREE')
   return <main className="wrap">
@@ -310,7 +311,7 @@ export function PackOffer({ id, market = false }) {
       <Row>
         {pending ? <Button to={'/request/' + pending.id}>Resume Pack access</Button> : !awaiting && !owned && !pack.offerPaused && kind !== 'INCLUDED_WITH_MAKER' && <Button variant="gold" onClick={() => requestPackAccess(app,pack)}>{pack.price ? 'Review Pack purchase' : 'Claim free Pack'}</Button>}
         {maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1)}>Open compatible Player</Button>}
-        {awaiting && app.state.connected && maker?.maker.owner === app.state.role && <Button variant="outline" onClick={() => app.request({
+        {reviewer && <Button variant="outline" onClick={() => app.request({
           key:'pack-admit/' + id,kind:'admitPack',title:'Admit Pack to Maker',payload:{packId:id,offerRev:pack.offerRev,name:pack.name},
           phases:[phase('Review and admit the exact Pack release',.03,'admitPack')],
         })}>Review Pack admission</Button>}
@@ -320,7 +321,7 @@ export function PackOffer({ id, market = false }) {
       {owned && compatible.map(s => <Button key={s.id} variant="outline" to={'/so/wardrobe/' + s.id + '/' + pack.id}>Open Wardrobe · {s.name}</Button>)}
     </section>
     <section className="panel stack"><h2>Pack contents</h2>
-      <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={owned || owner ? style.asset : undefined} subtitle={owned || owner ? 'Available for this release' : 'Preview unlocked with access'} />)}</div>
+      <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={owned || owner || reviewer ? style.asset : undefined} subtitle={reviewer ? 'Pending review' : owned || owner ? 'Available for this release' : 'Preview unlocked with access'} />)}</div>
     </section>
   </main>
 }

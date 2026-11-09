@@ -1,0 +1,26 @@
+{
+  "version": "1.3.1",
+  "source": "4709aaa",
+  "sha": "4cd0f938934419c9ea4d339761c8d7ed5ae94929074b19982d0660660adda6ab",
+  "checkedAt": "2026-11-09T15:18:09.443Z",
+  "checks": [
+    {
+      "id": "W01",
+      "observed": "The listed Wayfinder had a visual preview but no equip, replace, or slot occupancy interaction."
+    },
+    {
+      "id": "W02",
+      "observed": "Owner had a dropdown and a preview-first workflow; changing one slot needed two review steps, a separate request page, and a return to Wardrobe."
+    },
+    {
+      "id": "W03",
+      "observed": "Unequip only prepared a draft; the slot remained occupied until the owner completed the separate request path."
+    },
+    {
+      "id": "W04",
+      "observed": "The v1.3.1 Pack author screen had no merged canvas; switching the parent from V1 to V2 and back cleared PNG selections; a wallet quota greater than the total cap could reach review.",
+      "evidence": "../role-runs/08-pack-author/round-1.md",
+      "source": "4c34dbf"
+    }
+  ]
+}
