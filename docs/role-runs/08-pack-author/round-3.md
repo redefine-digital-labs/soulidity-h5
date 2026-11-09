@@ -67,7 +67,7 @@
 
 | 画板与入口 | 操作、用户看到的状态、完成判据 | 沿用与建议 |
 | --- | --- | --- |
-| **01 · 外部作者入口** · OC Owner，`#/ac/maker/MAKER-TINY` 的 `Expansion Pack` 页签 | 母版显示 `Published · V1` 和只读状态，独立 Pack 按钮可点；说明后续由 Maker Creator 准入。点 `Open Expansion Pack Studio` 进入项目选择，母 Maker 的保存、发布仍禁用。 | 沿用 Maker 外壳、Parts、检查器和按钮；独立按钮的权限边界为建议，回应 PA3-01。[画板 01](round-3-prototypes/p01-maker-entry.jpg) |
+| **01 · 外部作者入口** · OC Owner，从已发布 Maker 或 V1 Player 打开 `MAKER-TINY · V1` 的 `Expansion Pack` 页签 | 只读快照保留已发布 Parts 和画布。点 `Open Expansion Pack Studio` 进入绑定 V1 的项目选择，`Back to V1 Player` 返回同版本。草稿状态、历史、管理和编辑动作仅在作者工作区出现。 | 沿用 Maker 外壳、Parts、画布和按钮；已发布快照与外部创作入口的权限分离为建议，回应 PA3-01。[画板 01](round-3-prototypes/p01-maker-entry.jpg) |
 | **02 · 选母版与项目** · 从 Maker 页签打开项目选择 | 选 `V1 · TINY man`，看到 Maker ID、版本、只读和 800 × 800。点已有草稿或 `New Pack draft`；恢复时能凭项目 ID 和样式数确认目标。返回应回到 Pack 页签。 | 沿用 J13D 的独立项目列表、原 Pack Studio 的项目身份；V1 选择和 H5 弹窗组合为建议。[画板 02](round-3-prototypes/p02-parent-project.jpg) |
 | **03 / 03M · 上传和预览** · `#/ac/packs/MAKER-TINY/v1` 的 `Artwork` | 选 Gear 后上传 800 × 800 PNG，预览区显示 `Expedition Visor` 和母版其余默认层；换 Body 增加第二张。右侧能看出父版只读与 Pack 自有素材归属，手机端用紧凑 Slot 选择和折叠父 Parts，上传与合并画布相邻。错误 PNG 仍在上传处提示。保存并刷新后，重选同一 Style 得到相同画面。 | 沿用 Parts 行、现有上传与真实合并画布。素材归属说明、390 布局和折叠为建议；范围限既有 Slot。[桌面画板 03](round-3-prototypes/p03-artwork-preview.jpg) · [390 画板 03M](round-3-prototypes/p03m-artwork-390.jpg) |
 | **04 / 04M · 两种费用与额度** · 同一草稿的 `Access & completion` | 两卡分别显示一次性访问价 7.50 和 Complete 2.00、每钱包 1、总 2。390 切页签就到条款，不必穿过 Parts 和画布。把免费次数改 3 时，仍用现有规则提示并禁审；改回 1 后可以查看审核。 | 借用原 Commerce & Rights 分段及 H5 条款控件。移动端条款优先、相邻审核为建议，回应 PA3-04。[桌面画板 04](round-3-prototypes/p04-commerce.jpg) · [390 画板 04M](round-3-prototypes/p04m-commerce-390.jpg) |
