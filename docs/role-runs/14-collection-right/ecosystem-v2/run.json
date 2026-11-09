@@ -1,0 +1,1063 @@
+{
+  "baseline": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "origin": "http://127.0.0.1:8815",
+  "hashes": {
+    "/app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "/theme.css": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+    "/journeys/index.html": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "/journeys/catalog.json": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+    "/journeys/manifest.json": "7218f9910ed9707dddd753e10bb81127a64cc46b4ff1d134d5b6a10cafa5a580"
+  },
+  "runs": {
+    "trade": {
+      "width": 1440,
+      "errors": [],
+      "facts": {
+        "stale": "REQ-00103",
+        "trade": "REQ-00108",
+        "sale1": "REQ-00105",
+        "sale2": "REQ-00107",
+        "withdraw": "REQ-00109",
+        "oldPayout": "REQ-00110",
+        "scope": "same pre/post Right and Wayfinder IDs, right transfer did not invalidate a prepared member quote in H5"
+      },
+      "passed": true,
+      "final": {
+        "balances": {
+          "creator": 131.74,
+          "player": 87.98,
+          "nft": 88,
+          "buyer": 80.6
+        },
+        "revenue": {
+          "creator": 0,
+          "protocol": 1.1,
+          "player": 10.5,
+          "buyer": 0
+        },
+        "withdrawals": {
+          "buyer": 0.6,
+          "creator": 31.8
+        },
+        "earnings": [
+          {
+            "wallet": "buyer",
+            "amount": 0.6,
+            "assetId": "SOUL-WAYFINDER",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00107",
+            "reason": "Collection royalty",
+            "right": "COLL-ARCHIVE",
+            "withdrawal": "REQ-00109"
+          },
+          {
+            "wallet": "creator",
+            "amount": 0.6,
+            "assetId": "SOUL-WAYFINDER",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00107",
+            "reason": "Soul creator royalty",
+            "withdrawal": "REQ-00110"
+          },
+          {
+            "wallet": "player",
+            "amount": 10.5,
+            "assetId": "SOUL-WAYFINDER",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00107",
+            "reason": "Sale proceeds"
+          },
+          {
+            "wallet": "creator",
+            "amount": 19.5,
+            "assetId": "COLL-ARCHIVE",
+            "assetName": "TINY Archive Couriers",
+            "assetType": "collection",
+            "sale": "REQ-00108",
+            "reason": "Sale proceeds",
+            "withdrawal": "REQ-00110"
+          },
+          {
+            "wallet": "creator",
+            "amount": 0.6,
+            "assetId": "SOUL-WAYFINDER",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00105",
+            "reason": "Collection royalty",
+            "right": "COLL-ARCHIVE",
+            "withdrawal": "REQ-00110"
+          },
+          {
+            "wallet": "creator",
+            "amount": 0.6,
+            "assetId": "SOUL-WAYFINDER",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00105",
+            "reason": "Soul creator royalty",
+            "withdrawal": "REQ-00110"
+          },
+          {
+            "wallet": "creator",
+            "amount": 10.5,
+            "assetId": "SOUL-WAYFINDER",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00105",
+            "reason": "Sale proceeds",
+            "withdrawal": "REQ-00110"
+          }
+        ],
+        "requests": [
+          {
+            "id": "REQ-00110",
+            "actor": "creator",
+            "kind": "withdraw",
+            "object": null,
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00110/1/1"
+            ],
+            "split": null,
+            "delivered": null
+          },
+          {
+            "id": "REQ-00109",
+            "actor": "buyer",
+            "kind": "withdraw",
+            "object": null,
+            "status": "complete",
+            "queries": 1,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00109/1/1"
+            ],
+            "split": null,
+            "delivered": null
+          },
+          {
+            "id": "REQ-00108",
+            "actor": "buyer",
+            "kind": "buy",
+            "object": "COLL-ARCHIVE",
+            "status": "complete",
+            "queries": 1,
+            "attempts": 2,
+            "receipt": [
+              "REQ-00108/1/2"
+            ],
+            "split": {
+              "price": 20,
+              "creator": 0,
+              "source": 0,
+              "collection": 0,
+              "protocol": 0.5,
+              "seller": 19.5
+            },
+            "delivered": "COLL-ARCHIVE"
+          },
+          {
+            "id": "REQ-00107",
+            "actor": "nft",
+            "kind": "buy",
+            "object": "SOUL-WAYFINDER",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00107/1/1"
+            ],
+            "split": {
+              "price": 12,
+              "creator": 0.6,
+              "source": 0,
+              "collection": 0.6,
+              "protocol": 0.3,
+              "seller": 10.5
+            },
+            "delivered": "SOUL-WAYFINDER"
+          },
+          {
+            "id": "REQ-00106",
+            "actor": "player",
+            "kind": "list",
+            "object": "SOUL-WAYFINDER",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00106/1/1"
+            ],
+            "split": {
+              "price": 12,
+              "creator": 0.6,
+              "source": 0,
+              "collection": 0.6,
+              "protocol": 0.3,
+              "seller": 10.5
+            },
+            "delivered": "SOUL-WAYFINDER"
+          },
+          {
+            "id": "REQ-00105",
+            "actor": "player",
+            "kind": "buy",
+            "object": "SOUL-WAYFINDER",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00105/1/1"
+            ],
+            "split": {
+              "price": 12,
+              "creator": 0.6,
+              "source": 0,
+              "collection": 0.6,
+              "protocol": 0.3,
+              "seller": 10.5
+            },
+            "delivered": "SOUL-WAYFINDER"
+          },
+          {
+            "id": "REQ-00104",
+            "actor": "creator",
+            "kind": "reprice",
+            "object": "COLL-ARCHIVE",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00104/1/1"
+            ],
+            "split": {
+              "price": 20,
+              "creator": 0,
+              "source": 0,
+              "collection": 0,
+              "protocol": 0.5,
+              "seller": 19.5
+            },
+            "delivered": "COLL-ARCHIVE"
+          },
+          {
+            "id": "REQ-00103",
+            "actor": "buyer",
+            "kind": "buy",
+            "object": "COLL-ARCHIVE",
+            "status": "archived",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [],
+            "split": {
+              "price": 18,
+              "creator": 0,
+              "source": 0,
+              "collection": 0,
+              "protocol": 0.45,
+              "seller": 17.55
+            },
+            "delivered": null
+          },
+          {
+            "id": "REQ-00102",
+            "actor": "creator",
+            "kind": "list",
+            "object": "COLL-ARCHIVE",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00102/1/1"
+            ],
+            "split": {
+              "price": 18,
+              "creator": 0,
+              "source": 0,
+              "collection": 0,
+              "protocol": 0.45,
+              "seller": 17.55
+            },
+            "delivered": "COLL-ARCHIVE"
+          },
+          {
+            "id": "REQ-00101",
+            "actor": "creator",
+            "kind": "delist",
+            "object": "COLL-ARCHIVE",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00101/1/1"
+            ],
+            "split": null,
+            "delivered": "COLL-ARCHIVE"
+          }
+        ]
+      }
+    },
+    "bound": {
+      "width": 390,
+      "errors": [],
+      "facts": {
+        "coll": "COLL-00102",
+        "soul": "SOUL-00104",
+        "sale": "REQ-00105",
+        "payout": "REQ-00106"
+      },
+      "passed": true,
+      "final": {
+        "balances": {
+          "creator": 100,
+          "player": 111.5,
+          "nft": 100,
+          "buyer": 88
+        },
+        "revenue": {
+          "player": 0,
+          "protocol": 0.3
+        },
+        "withdrawals": {
+          "player": 11.7
+        },
+        "earnings": [
+          {
+            "wallet": "player",
+            "amount": 0.6,
+            "assetId": "SOUL-00104",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00105",
+            "reason": "Collection royalty",
+            "right": "COLL-00102",
+            "withdrawal": "REQ-00106"
+          },
+          {
+            "wallet": "player",
+            "amount": 0.6,
+            "assetId": "SOUL-00104",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00105",
+            "reason": "Soul creator royalty",
+            "withdrawal": "REQ-00106"
+          },
+          {
+            "wallet": "player",
+            "amount": 10.5,
+            "assetId": "SOUL-00104",
+            "assetName": "TINY Wayfinder",
+            "assetType": "soul",
+            "sale": "REQ-00105",
+            "reason": "Sale proceeds",
+            "withdrawal": "REQ-00106"
+          }
+        ],
+        "requests": [
+          {
+            "id": "REQ-00106",
+            "actor": "player",
+            "kind": "withdraw",
+            "object": null,
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00106/1/1"
+            ],
+            "split": null,
+            "delivered": null
+          },
+          {
+            "id": "REQ-00105",
+            "actor": "buyer",
+            "kind": "buy",
+            "object": "SOUL-00104",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00105/1/1"
+            ],
+            "split": {
+              "price": 12,
+              "creator": 0.6,
+              "source": 0,
+              "collection": 0.6,
+              "protocol": 0.3,
+              "seller": 10.5
+            },
+            "delivered": "SOUL-00104"
+          },
+          {
+            "id": "REQ-00103",
+            "actor": "player",
+            "kind": "member",
+            "object": "COLL-00102",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00103/1/1",
+              "REQ-00103/2/1"
+            ],
+            "split": null,
+            "delivered": "SOUL-00104"
+          },
+          {
+            "id": "REQ-00101",
+            "actor": "player",
+            "kind": "collection",
+            "object": "COLL-00102",
+            "status": "complete",
+            "queries": 0,
+            "attempts": 1,
+            "receipt": [
+              "REQ-00101/1/1",
+              "REQ-00101/2/1"
+            ],
+            "split": null,
+            "delivered": null
+          }
+        ]
+      }
+    },
+    "authorHandoff": {
+      "width": 1440,
+      "passed": true,
+      "authorRequest": "REQ-00101",
+      "rightRequest": "REQ-00105",
+      "collection": "COLL-00102",
+      "members": [
+        "SOUL-00103",
+        "SOUL-00104"
+      ],
+      "seller": "OC Owner",
+      "buyer": "Market Buyer",
+      "before": "player",
+      "after": "buyer",
+      "creator": "player",
+      "memberHolders": [
+        "player",
+        "player"
+      ],
+      "buyerBalance": 82,
+      "errors": []
+    }
+  },
+  "screens": {
+    "01-market": {
+      "route": "#/so/market/collections",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "02-collection": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "03-right-quote": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "04-delist-quote": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "04a-delist-review": {
+      "route": "#/request/REQ-00101",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "04b-delist-receipt": {
+      "route": "#/request/REQ-00101",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "05-delisted": {
+      "route": "#/so/market/collections",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "06-list-quote": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "06a-list-review": {
+      "route": "#/request/REQ-00102",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "06b-list-receipt": {
+      "route": "#/request/REQ-00102",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "07-reprice-quote": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "07a-reprice-review": {
+      "route": "#/request/REQ-00104",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "07b-reprice-receipt": {
+      "route": "#/request/REQ-00104",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "08-stale-right": {
+      "route": "#/request/REQ-00103",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "08a-before-sale-quote": {
+      "route": "#/so/soul/SOUL-WAYFINDER",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "OC Owner"
+    },
+    "08b-before-sale-receipt": {
+      "route": "#/request/REQ-00105",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "OC Owner"
+    },
+    "08c-member-owned": {
+      "route": "#/so/mine",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "OC Owner"
+    },
+    "08d-before-transfer-member-quote": {
+      "route": "#/so/soul/SOUL-WAYFINDER",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "NFT Holder"
+    },
+    "08e-right-fresh-quote": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "09-right-review": {
+      "route": "#/request/REQ-00108",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "10-right-cancelled": {
+      "route": "#/request/REQ-00108",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "11-wrong-wallet": {
+      "route": "#/request/REQ-00108",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "OC Owner"
+    },
+    "12-right-declined": {
+      "route": "#/request/REQ-00108",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "13-right-failed": {
+      "route": "#/request/REQ-00108",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "14-right-unknown": {
+      "route": "#/request/REQ-00108",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "15-saved-requests": {
+      "route": "#/requests",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "16-right-success": {
+      "route": "#/request/REQ-00108",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "17-right-wallet": {
+      "route": "#/so/mine/collections",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "18-right-member-denied": {
+      "route": "#/so/create/member/COLL-ARCHIVE",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "19-new-owner-no-history": {
+      "route": "#/so/mine/activity",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "20-creator-after-transfer": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "21-former-right-revenue": {
+      "route": "#/so/mine/activity",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "22-member-old-review": {
+      "route": "#/request/REQ-00107",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "NFT Holder"
+    },
+    "22a-member-receipt": {
+      "route": "#/request/REQ-00107",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "NFT Holder"
+    },
+    "23-member-actual-holder": {
+      "route": "#/so/soul/SOUL-WAYFINDER",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "NFT Holder"
+    },
+    "24-new-right-revenue": {
+      "route": "#/so/mine/activity",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "25-withdraw-review": {
+      "route": "#/request/REQ-00109",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "26-withdraw-unknown": {
+      "route": "#/request/REQ-00109",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "27-withdraw-receipt": {
+      "route": "#/request/REQ-00109",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "28-new-owner-paid": {
+      "route": "#/so/mine/activity",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "29-former-owner-paid": {
+      "route": "#/so/mine/activity",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Maker Creator"
+    },
+    "30-bound-policy": {
+      "route": "#/so/create/collection",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "31-bound-launch-review": {
+      "route": "#/so/create/collection",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "31a-bound-storage": {
+      "route": "#/request/REQ-00101",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "31b-bound-issuance": {
+      "route": "#/request/REQ-00101",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "31c-bound-created": {
+      "route": "#/request/REQ-00101",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "32-bound-holder": {
+      "route": "#/so/collection/COLL-00102",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "33-bound-outsider": {
+      "route": "#/so/collection/COLL-00102",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "Market Buyer"
+    },
+    "34-bound-not-listed": {
+      "route": "#/so/market/collections",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "Market Buyer"
+    },
+    "35-bound-member-launch": {
+      "route": "#/so/create/member/COLL-00102",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "35a-bound-member-receipt": {
+      "route": "#/request/REQ-00103",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "36-bound-member-quote": {
+      "route": "#/so/soul/SOUL-00104",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "Market Buyer"
+    },
+    "36a-bound-member-delivery": {
+      "route": "#/request/REQ-00105",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "Market Buyer"
+    },
+    "37-bound-capacity-full": {
+      "route": "#/so/collection/COLL-00102",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "37a-bound-capacity-denied": {
+      "route": "#/so/create/member/COLL-00102",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "38-bound-royalty": {
+      "route": "#/so/mine/activity",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "38a-bound-withdraw-review": {
+      "route": "#/request/REQ-00106",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "38b-bound-withdraw-receipt": {
+      "route": "#/request/REQ-00106",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "39-bound-withdrawn": {
+      "route": "#/so/mine/activity",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    },
+    "39a-bound-withdrawn-320": {
+      "route": "#/so/mine/activity",
+      "viewport": [
+        320,
+        740,
+        320
+      ],
+      "wallet": "OC Owner"
+    },
+    "40-new-collection-receipt": {
+      "route": "#/request/REQ-00101",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "OC Owner"
+    },
+    "41-role-handoff": {
+      "route": "#14-collection-right/quote?from=13-collection-author/right",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "角色目录"
+    },
+    "42-handoff-right-quote": {
+      "route": "#/so/collection/COLL-00102",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    },
+    "43-handoff-same-object": {
+      "route": "#/so/collection/COLL-00102",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ],
+      "wallet": "Market Buyer"
+    }
+  },
+  "design": {
+    "prototype/bound-full.jpg": {
+      "basis": "cloned H5 DOM with capacity-specific notice, no product mutation",
+      "route": "#/so/create/member/COLL-00102",
+      "viewport": [
+        390,
+        844,
+        390
+      ],
+      "wallet": "OC Owner"
+    }
+  },
+  "modelProbes": [
+    [
+      "Q06.12",
+      "余额不足，原付款和权属均无变化"
+    ],
+    [
+      "Q06.13",
+      "未知不代表全局托管锁；另一钱包成功后原请求查询失败且只结算一次"
+    ],
+    [
+      "Q06.14",
+      "提取准备后余额变化，原金额不生效；收入完整保留"
+    ],
+    [
+      "Q07.02/Q07.05",
+      "绑定 Right 拒绝挂牌；零费率成员成交仍交割，不生成零金额版税记录"
+    ]
+  ]
+}

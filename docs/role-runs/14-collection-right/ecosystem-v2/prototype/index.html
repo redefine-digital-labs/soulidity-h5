@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色 14 · Collection Right 交易与收益</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background:#14101e; color:#f3edf9; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1200px; margin:auto; padding:clamp(.8rem,2vw,1.75rem); }
+header p, .subtle { color:#c5b9d2; }
+h1 { font-size:clamp(1.35rem,4vw,2rem); margin:0; }
+h2 { margin:.3rem 0; }
+a { color:#e3c5ff; }
+nav, #actions { display:flex; flex-wrap:wrap; gap:.55rem; }
+nav a, #actions a { display:inline-block; padding:.58rem .8rem; border:1px solid #665479; background:#261d33; border-radius:.45rem; text-decoration:none; line-height:1.4; }
+nav a[aria-current] { border-color:#cfadfc; background:#422e5e; }
+.scene { margin-top:1rem; border:1px solid #51405f; border-radius:.6rem; padding:clamp(.7rem,2vw,1rem); }
+#step { color:#debefb; font-weight:650; margin:0; }
+#info { max-width:70ch; }
+figure { margin:1rem 0 0; }
+img { display:block; max-width:100%; width:auto; max-height:980px; border:1px solid #51405f; border-radius:.4rem; }
+figcaption { margin-top:.45rem; }
+:focus-visible { outline:2px solid #e3c5ff; outline-offset:3px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>14 · Collection Right 交易与收益</h1>
+<p>选择分支，然后按图下的同名控件继续。实拍、既有设计和本轮设计分别标明。角色切换和市场交易在实际 H5 里操作。</p>
+<p><a href="../journey.md">旅程与验收</a> · <a href="../coverage.md">细分覆盖</a> · <a href="../handoff.md">集成交接</a> · <a href="http://127.0.0.1:8815/journeys/index.html#14-collection-right">已发布 H5 基线本地入口</a></p>
+</header>
+<nav id="branches" aria-label="分支起点"></nav>
+<section class="scene">
+<p id="step" aria-live="polite"></p>
+<h2 id="title" tabindex="-1"></h2>
+<p id="info"></p>
+<nav id="actions" aria-label="画面控件与下一屏"></nav>
+<figure>
+<a id="large" target="_blank" rel="noopener"><img id="screen" alt=""></a>
+<figcaption class="subtle">点图打开原尺寸。</figcaption>
+</figure>
+</section>
+</main>
+<script src="./scenes.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+function link(label, id) {
+  const a = document.createElement('a');
+  a.href = '#' + id;
+  a.textContent = label;
+  return a;
+}
+function render(focus) {
+  const selected = location.hash.slice(1);
+  const id = Object.hasOwn(scenes, selected) ? selected : '01-market';
+  const [kind, title, info, actions, asset] = scenes[id];
+  byId('step').textContent = kind;
+  byId('title').textContent = title;
+  byId('info').textContent = info;
+  byId('branches').replaceChildren(...branches.map(([label, first, group]) => {
+    const a = link(label, first);
+    if (group.includes(id)) a.setAttribute('aria-current', 'true');
+    return a;
+  }));
+  byId('actions').replaceChildren(...actions.map(([label, next]) => link(label, next)));
+  const src = asset ?? '../screens/' + id + '.jpg';
+  byId('screen').src = src;
+  byId('screen').alt = kind + ' · ' + title;
+  byId('large').href = src;
+  if (focus) byId('title').focus();
+}
+window.addEventListener('hashchange', () => render(true));
+render(false);
+</script>
+</body>
+</html>
