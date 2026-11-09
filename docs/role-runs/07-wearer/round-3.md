@@ -55,3 +55,23 @@
 | **W07-07 · 润色** | 1440 Gear 样式图框为 178 × 84。按 PNG alpha >32 的边界及实际 `object-fit: contain` 计算，C 的可见装备约 21 × 32 px、B 约 40 × 26 px。大块透明留白让近似造型难以扫读。整体立绘并未被这类缩略图裁切影响。 [库存图框](round-3-screens/02-desktop-gear-wallet.jpg) | 沿用 W03 的部位缩略图裁切，只调卡片预览的透明边留白，合成继续使用原全画布。三件 Gear 在同一排的有效图形大小接近，关键形状完整。 |
 
 **已知限制。** 第二轮已经记录同件锁在 `Select Style`、移槽须先确认卸下、`Unequip` 原页直接确认、挂牌在试穿区提示。本轮把这些行为作为复验基准。可见收据和已发布构建一致，但真实链路的签名、索引和生产钱包未在本次演示角色中操作。准入撤销以受控获准长名称件验证，未把该预置当成外部发行的生产验收。
+
+## 目标原型 · 从入口到实际效果
+
+以下画板以 **目标原型 · Proposed UI** 标记。以 v1.4 的 `theme.css`、Soulidity 标识、真实 TINY 原图和透明分层重排。经 Playwright 在隔离的临时 HTML 中逐步点通主线；画板上的请求是状态示意。实际发布版证据见前文 `round-3-screens/`。目标稿保留现有导航、资产卡、选款对话框、状态标签、逐步审核和钱包回执。窄屏部位行、裁切后的库存图、并排对照、差异摘要、统一审核与只读提示是建议改动。
+
+| 入口与动作 | 用户看到什么，如何确认完成 | 组件来源与画板 |
+| --- | --- | --- |
+| **01 · Soul 详情或钱包 Item**。从 `#/so/soul/SOUL-DEMO-TINY/wardrobe` 点 `Open Wardrobe`；或从 `#/so/mine/components` 进入 `ITEM-GEAR-C` 详情，点对应 Soul 的衣柜。 | 详情显示持有人、绑定 V1 和当前 Body/Gear；钱包显示 Item ID、归属和可兼容 Soul。两个入口都进入同一衣柜，钱包入口预选 Gear。 | 沿用 H5 详情 Wardrobe 页签与 Equipment compatibility 卡，原逻辑见 J35C。 [Soul 入口](round-3-prototypes/01-soul-entry.png) · [钱包 Item 入口](round-3-prototypes/01b-wallet-entry.png) |
+| **02 · 确定槽位与 Item**。在 `#/so/wardrobe/SOUL-DEMO-TINY` 选 Gear，从 Wallet components 点 `ITEM-GEAR-C` 的 `Select Style`。 | Gear 选中，立绘仍佩戴 A；库存明确 C 和 Scope 都在钱包，缩略图使用同一原始 PNG 的可见区域。选款弹窗显示 Item、目标槽、Style、Original，关闭返回原行。 | 沿用 `EquipmentBoard`、H5 的选款框和 J35C/D，裁切方式参照 W03。 [库存](round-3-prototypes/02-inventory.png) · [选款](round-3-prototypes/03-style.png) |
+| **03 · 试穿**。点 `Try component`，对比后点 `Review & apply look`。 | 左边显示当前 A 和修订 1，右边显示未保存的 C。Gear 当前状态与候选 Item 同屏可辨。320 px 的 CTA 位于对照图下方、库存前，第一屏可达。取消回到当前。 | 建议 W10 的等宽对比与 W06/W07，窄屏把摘要放回立绘附近。 [桌面对照](round-3-prototypes/03-try-on.png) · [320 px 对照与 CTA](round-3-prototypes/15-phone-320-try-on.png) |
+| **04 · 确认目标和费用**。在差异页核对后点 `Review equipment request → Approve and continue`。 | 默认显示唯一变化 Gear，来源由 Maker style 变为 External Item，并列出 `ITEM-GEAR-C`。未变的 6 项可展开。模拟钱包再次显示 Soul、Gear、Item ID 与 0.02 demo USDC。 | 沿用 H5 请求页与 J35D/E，建议 W08 变化优先。 [差异审核](round-3-prototypes/04-review.png) · [钱包审批](round-3-prototypes/04b-wallet-approval.png) |
+| **05 · 穿戴效果和原回执**。确认成功回衣柜，点 `Review phases and receipts`，再返回原页。 | 立绘显示 C，Gear 和钱包行都引用 `ITEM-GEAR-C`，修订 2。回执可按同一请求 ID 查看已确认槽位、Item 和费用。 | 沿用 H5 确认回执、J35E 原交易回读与原 Current equipped appearance。 [穿戴后](round-3-prototypes/05-equipped.png) · [回执详情](round-3-prototypes/05b-receipt.png) |
+| **06 · 替换**。点 `Preview replacement` 或第二件 Item 的 `Select Style`，进入同一审核与钱包确认。 | 审核显示旧件 `ITEM-GEAR-C` 与新件 `ITEM-00105` 的来源、ID 和回钱包去向。成功后修订 3，立绘戴上 Scope，C 标为 `In wallet`。 | 保留原控件的原子替换与回读语义，建议审核加资产差异。 [替换审核](round-3-prototypes/06-replacement-review.png) · [替换后](round-3-prototypes/07-replaced.png) |
+| **07 · 卸下和最后读回**。点 `Unequip Gear`，查看 Gear → Empty，进钱包确认。 | 确认后修订 4，立绘无 Gear，Body 与固定层保留，两件 Item 都在钱包。回执列出被释放的 ID，可返回钱包。 | 原 J35F 的卸下与归属语义，使用原请求模式补上当前 H5 直接卸下缺少的审核。 [卸下审核](round-3-prototypes/08-unload.png) · [空槽与钱包](round-3-prototypes/09-empty.png) |
+| **分支 · 零变化**。在同一 Gear 再选已穿戴的 Item、Style 和 Color。 | 操作栏说明当前已穿戴，审核禁用。完成判据是修订、费用和请求数量保持原值。 | 沿用 H5 已有的直存禁用状态，将同一判定用于逐步审核。 [无变化](round-3-prototypes/10-no-change.png) |
+| **分支 · 访客练习**。打开 `#/so/soul/SOUL-WAYFINDER/wardrobe`，在 Amber 已练习穿戴时选 Teal，点 `Replace with Teal`，再点 `Unequip`。 | 黄条和 `Practice only` 明示练习。可同时看 Amber 与 Teal，卸下后槽显示 Empty、画布没有叠层。刷新恢复练习初始状态，演示账本无新增请求。 | 沿用 H5 Wayfinder 的面板、角色图和 Signal 原素材，建议把练习身份、当前及候选并列。 [390 px 练习对照](round-3-prototypes/11-wayfinder.png) · [390 px 卸下](round-3-prototypes/11c-practice-empty.png) |
+| **分支 · 挂牌只读**。挂牌后从 Soul 详情进入衣柜。点 `Preview a Maker style`；若需装备，从 `Go to listing controls` 处理撤单。 | 进入即显示只读原因。Body/Gear 空、固定层仍渲染，钱包选款禁用；Maker 可以试穿，提交保持禁用。撤单后可选款，两个槽仍空。 | 原 `native-wardrobe.tsx` 的常驻挂牌说明，H5 的只读和撤单状态。 [只读衣柜](round-3-prototypes/12-listed.png) · [只读试穿](round-3-prototypes/12b-listed-preview.png) · [撤单恢复](round-3-prototypes/12c-delisted.png) |
+| **分支 · 已穿戴件的准入撤销**。Maker 已撤销，持有人回衣柜查看，按 `Unequip Gear` 审核并确认。 | 当前仍可读到独立 Amber 及其 ID，撤销原因和选款禁用可见。卸下后 Gear 为空，原 ID 保留在钱包，选款仍禁用。 | 沿用发布版的撤销提示、来源/ID 和可卸下状态，建议把限制置于工作台顶部。 [撤销后仍穿戴](round-3-prototypes/13-revoked.png) · [释放后](round-3-prototypes/14-revoked-removed.png) |
+
+![目标原型 · 当前和候选并排，操作栏保留目标槽位和 Item ID](round-3-prototypes/03-try-on.png)
