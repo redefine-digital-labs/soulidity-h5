@@ -36,3 +36,20 @@ python3 -m http.server 8774 --bind 127.0.0.1 --directory outputs/round-2-v1.4.0/
 3. 两个钱包的 My Souls 分别显示本钱包新资产。回到 NFT Holder 的 Personal Join，只能重开 **Last completed Personal Join**，无法对同一原 NFT 再发一次。 [重复进入](round-2-screens/12-join-duplicate-block.jpg)
 
 本次本地浏览器复验通过，候选提交的 16 项模型测试也全部通过。
+
+## 扩展包购买与复验补记
+
+2026-11-09 · 独立构建 `7ec8ccf`，基于总任务的 `ffcd748`。使用两个全新 Chrome 配置跑 1440 × 1000 和 390 × 844，另用独立配置验证双标签页与 Personal Join。实际加载的 `app.js` SHA-256 为 `3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7`。 [本地 Player V1](http://127.0.0.1:8792/#/ac/player/MAKER-TINY/v1)
+
+捏咔通过独立 DLC 卡片展示扩展包，详情可查看包含的部件，购买权限和装载是分开的动作。Player 对应采用包卡、内容详情、钱包确认和包内选用。付款使用本地 demo 钱包。 [捏咔 DLC 功能演示](https://www.neka.cc/posts/neka-introduce-dlc) · [捏咔付费 DLC 说明](https://docs.neka.cc/pricing/notice)
+
+| 验收点 | 浏览器实测 | 截图 |
+| --- | --- | --- |
+| 未购买可看内容 | `Expansion Packs` 显示包的缩略图和一次性价格。打开 `Pack details` 可查看样式预览、对应部位和 Complete 规则。未取得权限时样式没有选用按钮。 | [可选包卡](round-2-dlc-screens/01-available-packs.jpg) · [购买前详情](round-2-dlc-screens/02-preview-and-fees.jpg) |
+| 完整购买和回跳 | Amber 和 Blue 的一次性购买分别为 2.00 和 3.00 demo USDC。取消审核时余额及权益不变，随后从包详情续签同一请求。收据发放 `PASS-00106` 和 `PASS-00108`。`Return to V1 Player` 回到原版本的对应包，草稿和画布与购买前一致，Gear 仍是 Phantom Scope B。 | [钱包审核](round-2-dlc-screens/03-purchase-review.jpg) · [收据及回跳](round-2-dlc-screens/04-purchase-receipt.jpg) · [原 Gear](round-2-dlc-screens/05-base-gear-retained.jpg) |
+| 独立选用与费用 | `Show Pack Styles` 打开单独的包样式区。选用前草稿无变化，应用只替换对应 Gear。Components 继续显示 Maker 的部件和已装备来源。两包都买但未使用时，Complete 两段为 0.04 + 0.06。只预览 Blue 时显示其 2.50 附加费。最终只选 Amber，完成两段为 0.04 + 1.56，账本只记录 Amber 使用一次。 | [390px 包内选用](round-2-dlc-screens/06-mobile-pack-style.jpg) |
+| 断开、重连与同一 Soul | 断开后尝试导出只打开钱包选择，两种下载和 Complete 均不可用，附件仍为 3 份，孤立附件为 0。重连 **OC Owner** 后，PNG 和 Recipe JSON 各自与断开前逐字节一致。PNG SHA-256 为 `5ebf13ca67be728b43a2ac5ae102c931dd2e707004c3bf762cdca12110ce8006`。`REQ-00111` 两段确认后发行 `SOUL-00112` / `OC-00112`，从回执进入同一个 Soul 的 Wardrobe。此时本地 4 份附件全部被账本引用。 | [断开时钱包门槛](round-2-dlc-screens/07-disconnected.jpg) · [重连成品](round-2-dlc-screens/08-reconnected-preview.jpg) · [第二段确认](round-2-dlc-screens/09-issuance.jpg) · [同一 Soul 衣柜](round-2-dlc-screens/10-same-soul-wardrobe.jpg) |
+| 双标签页 Complete · 仍复现 | 两个标签页对同一草稿近同时点击 Complete。共用 `REQ-00101`，只发行一个 `SOUL-00102`，但 IndexedDB 写入两份 PNG，发行后仍有一份没有账本引用。 | [双页请求](round-2-dlc-screens/11-concurrent-review.jpg) |
+| Personal Join 独立入口 | 新账本通过 Personal Join 角色入口进入，NFT Holder 为 `NFT-STARFARER-001` 完成两段确认，打开 `SOUL-00102`。详情显示原 NFT，返回入口可重开结果，同一原 NFT 在账本只对应一份 Soul。该编号来自与并发检查不同的浏览器账本。 | [Personal Join 成功页](round-2-dlc-screens/12-personal-join.png) |
+
+最终构建通过 19 项模型测试，以及 Player、Pack Author、Personal Join 三条入口的浏览器检查。
