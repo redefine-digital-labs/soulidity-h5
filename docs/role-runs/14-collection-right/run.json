@@ -1,0 +1,193 @@
+{
+  "runAt": "2026-11-09T16:17:49.495Z",
+  "version": "1.4.0",
+  "release": "d92cd1b",
+  "origin": "http://127.0.0.1:8804",
+  "httpStatus": 200,
+  "sha256": "d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e",
+  "desktop": {
+    "width": 1360,
+    "height": 1000
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "contentWidth": 390
+  },
+  "states": {
+    "before": {
+      "right": {
+        "holder": "creator",
+        "creator": "creator",
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "price": 18,
+        "rate": 5
+      },
+      "wayfinder": {
+        "holder": "creator",
+        "price": 12
+      },
+      "marketBuyer": {
+        "balance": 100,
+        "souls": 0,
+        "available": 0,
+        "withdrawn": 0
+      },
+      "ocOwner": {
+        "balance": 100,
+        "available": 0
+      }
+    },
+    "rightPurchased": {
+      "right": {
+        "holder": "buyer",
+        "creator": "creator",
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "price": null,
+        "rate": 5
+      },
+      "wayfinder": {
+        "holder": "creator",
+        "price": 12
+      },
+      "marketBuyer": {
+        "balance": 82,
+        "souls": 0,
+        "available": 0,
+        "withdrawn": 0
+      },
+      "ocOwner": {
+        "balance": 100,
+        "available": 0
+      }
+    },
+    "memberPurchased": {
+      "right": {
+        "holder": "buyer",
+        "creator": "creator",
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "price": null,
+        "rate": 5
+      },
+      "wayfinder": {
+        "holder": "player",
+        "price": null
+      },
+      "marketBuyer": {
+        "balance": 82,
+        "souls": 0,
+        "available": 0.6,
+        "withdrawn": 0
+      },
+      "ocOwner": {
+        "balance": 88,
+        "available": 0
+      }
+    },
+    "withdrawn": {
+      "right": {
+        "holder": "buyer",
+        "creator": "creator",
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "price": null,
+        "rate": 5
+      },
+      "wayfinder": {
+        "holder": "player",
+        "price": null
+      },
+      "marketBuyer": {
+        "balance": 82.6,
+        "souls": 0,
+        "available": 0,
+        "withdrawn": 0.6
+      },
+      "ocOwner": {
+        "balance": 88,
+        "available": 0
+      }
+    }
+  },
+  "requests": [
+    {
+      "id": "REQ-00103",
+      "actor": "buyer",
+      "status": "complete",
+      "kind": "withdraw",
+      "queries": 1,
+      "quote": null,
+      "withdrawalAmount": 0.6,
+      "receipt": [
+        {
+          "ref": "REQ-00103/1/1",
+          "amount": 0,
+          "asset": "—"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00102",
+      "actor": "player",
+      "status": "complete",
+      "kind": "buy",
+      "queries": 0,
+      "quote": {
+        "price": 12,
+        "creator": 0.6,
+        "source": 0,
+        "collection": 0.6,
+        "protocol": 0.3,
+        "seller": 10.5
+      },
+      "withdrawalAmount": null,
+      "receipt": [
+        {
+          "ref": "REQ-00102/1/1",
+          "amount": 12,
+          "asset": "SOUL-WAYFINDER"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00101",
+      "actor": "buyer",
+      "status": "complete",
+      "kind": "buy",
+      "queries": 0,
+      "quote": {
+        "price": 18,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.45,
+        "seller": 17.55
+      },
+      "withdrawalAmount": null,
+      "receipt": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 18,
+          "asset": "COLL-ARCHIVE"
+        }
+      ]
+    }
+  ],
+  "checked": [
+    "fresh isolated context, wallet balance 100.00",
+    "Right quote cancellation and resume under same request",
+    "other wallet cannot read Right purchase or Wayfinder receipt",
+    "buyer blocked from direct Add member; creator can open form",
+    "withdrawal signed unknown; reload and query same request",
+    "post-withdrawal receipt readback and no double credit",
+    "mobile Activity fits at 390px"
+  ],
+  "pageErrors": []
+}

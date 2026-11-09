@@ -395,7 +395,10 @@ details > summary { font-weight: 750; padding-block: 5px; }
 .featured-pack-style { border-color: var(--ui-tech); }
 
 @media(max-width:430px) {
-  .header-inner { column-gap: 7px; }
+  .header-inner { display: flex; flex-wrap: wrap; column-gap: 7px; }
+  .header-inner .header-actions { margin-left: auto; }
+  .header-inner .top-links { flex-basis: 100%; }
+  .header-inner .mypage-menu { display: block; }
   .header-inner .brand { gap: 7px; }
   .header-inner .brand strong { font-size: 15px; }
   .header-inner .brand-mark { width: 24px; height: 24px; }

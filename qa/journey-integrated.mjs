@@ -59,7 +59,7 @@ function controls(page) {
       const brand = document.querySelector('.header-inner .brand')?.getBoundingClientRect()
       const brandSwitch = document.querySelector('.header-inner .brand-switch')?.getBoundingClientRect()
       return { width, root:document.documentElement.scrollWidth, wallet:[wallet.left,wallet.right], menu:menu?.width ? [menu.left,menu.right] : null,
-        headerGap:brand && brandSwitch ? brandSwitch.left - brand.right : null }
+        headerGap:brand && brandSwitch && brand.bottom > brandSwitch.top && brand.top < brandSwitch.bottom ? brandSwitch.left - brand.right : null }
     })
     assert(boxes.root <= boxes.width + 1, JSON.stringify(boxes))
     assert(boxes.headerGap === null || boxes.headerGap >= -1,JSON.stringify(boxes))
@@ -616,10 +616,7 @@ const flows = {
 
 async function run(scene) {
   const context = await browser.newContext({viewport:{width:1440,height:960},acceptDownloads:true})
-  const page = await context.newPage()
-  page.setDefaultTimeout(6500)
-  page.on('pageerror',error => faults.push({ scene:scene.id,error:error.message }))
-  const c = controls(page)
+  let page = await context.newPage()
   const entry = '/?journey=' + scene.id + '#' + scene.route
   try {
     if (fingerprints.catalog) {
@@ -630,10 +627,13 @@ async function run(scene) {
       assert(new URL(href,page.url()).href === new URL(entry,origin).href, href)
       const opened = page.waitForEvent('popup')
       await roleLink.click()
-      const product = await opened
-      await page.goto(product.url())
-      await product.close()
+      const catalog = page
+      page = await opened
+      await catalog.close()
     } else await page.goto(new URL(entry,origin).href)
+    page.setDefaultTimeout(6500)
+    page.on('pageerror',error => faults.push({ scene:scene.id,error:error.message }))
+    const c = controls(page)
     await page.locator('.wallet-button').waitFor()
     assert.equal(await page.locator('.wallet-button').textContent(),scene.walletName)
     assert.equal(new URL(page.url()).hash,'#' + scene.route)

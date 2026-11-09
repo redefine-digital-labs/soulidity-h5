@@ -1,0 +1,79 @@
+{
+  "build": {
+    "commit": "d92cd1b",
+    "version": "1.4.0",
+    "http": 200,
+    "appJsSha256": "d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e"
+  },
+  "browser": "156.0.8078.80",
+  "desktop": {
+    "width": 1280,
+    "height": 1120
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "steps": {
+    "setup": {
+      "publishMaker": "REQ-00101",
+      "publishProduct": "REQ-00102",
+      "productId": "PRODUCT-00103",
+      "admit": "REQ-00104",
+      "issue": "REQ-00105",
+      "itemId": "ITEM-00106",
+      "firstList": "REQ-00107",
+      "playerComplete": "REQ-00108",
+      "soulId": "SOUL-00109",
+      "ocId": "OC-00109",
+      "stateId": "STATE-00109",
+      "startingGear": "a",
+      "startingRevision": 1
+    },
+    "purchase": {
+      "request": "REQ-00110",
+      "seller": "creator",
+      "buyer": "buyer",
+      "price": 5.5,
+      "declinedRetainedSeller": true,
+      "unknownRetainedSeller": true,
+      "otherWalletBlocked": true,
+      "querySameRequest": true
+    },
+    "equipment": {
+      "request": "REQ-00111",
+      "slot": "gear",
+      "style": "Amber signal",
+      "tint": "#2db7a3",
+      "afterRevision": 2,
+      "reloaded": true
+    },
+    "resale": {
+      "request": "REQ-00113",
+      "relist": "REQ-00112",
+      "cancelledReviewRetainedSlot": true,
+      "seller": "buyer",
+      "buyer": "player",
+      "price": 11,
+      "sellerProceeds": 10.725,
+      "afterListingRevision": 3,
+      "afterSaleRevision": 3,
+      "incompatibleSoul": "SOUL-DEMO-TINY",
+      "incompatibleMakerVersion": 1
+    },
+    "revoked": {
+      "revoke": "REQ-00112",
+      "revokedList": "REQ-00114",
+      "revokedBuy": "REQ-00115",
+      "existingEquipmentStayed": true,
+      "removedAndBlockedNewPlacement": true,
+      "holderAfterPurchase": "player",
+      "price": 9
+    },
+    "mobile": {
+      "viewport": 390,
+      "document": 390
+    }
+  },
+  "pageErrors": []
+}
