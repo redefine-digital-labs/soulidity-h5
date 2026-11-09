@@ -60,6 +60,8 @@
 
 以下画板以 **目标原型 · Proposed UI** 标记。以 v1.4 的 `theme.css`、Soulidity 标识、真实 TINY 原图和透明分层重排。经 Playwright 在隔离的临时 HTML 中逐步点通主线；画板上的请求是状态示意。实际发布版证据见前文 `round-3-screens/`。目标稿保留现有导航、资产卡、选款对话框、状态标签、逐步审核和钱包回执。窄屏部位行、裁切后的库存图、并排对照、差异摘要、统一审核与只读提示是建议改动。
 
+22 张画板的顶栏统一复用发布版 H5 的 Soulidity Navbar（`src/vendor/soulidity-navbar.tsx`、`src/vendor/nav-create-menu.tsx` 和 `src/main.jsx` 的钱包与切换控件）。桌面顺序为 Market → Community → My Souls → 紫色 `+ New` 下拉 → Docs。320 px 以同一行呈现标识、钱包和原手机菜单，实测菜单按钮为 36 × 36 px，完整可见并能开关。画板的原型标识条保留，`Saved requests` 和 `Demo controls` 等全局入口以发布版 H5 为准。
+
 | 入口与动作 | 用户看到什么，如何确认完成 | 组件来源与画板 |
 | --- | --- | --- |
 | **01 · Soul 详情或钱包 Item**。从 `#/so/soul/SOUL-DEMO-TINY/wardrobe` 点 `Open Wardrobe`；或从 `#/so/mine/components` 进入 `ITEM-GEAR-C` 详情，点对应 Soul 的衣柜。 | 详情显示持有人、绑定 V1 和当前 Body/Gear；钱包显示 Item ID、归属和可兼容 Soul。两个入口都进入同一衣柜，钱包入口预选 Gear。 | 沿用 H5 详情 Wardrobe 页签与 Equipment compatibility 卡，原逻辑见 J35C。 [Soul 入口](round-3-prototypes/01-soul-entry.png) · [钱包 Item 入口](round-3-prototypes/01b-wallet-entry.png) |
