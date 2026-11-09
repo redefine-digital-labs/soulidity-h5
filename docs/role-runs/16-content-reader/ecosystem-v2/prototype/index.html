@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16 · 内容访问旅程</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script src="catalog.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <p>SOULIDITY · 角色 16</p>
+    <h1>内容预览、授权读取与付费访问</h1>
+    <nav aria-label="资料入口">
+      <a href="../journeys.md">完整旅程</a>
+      <a href="../coverage.md">覆盖与不可达</a>
+      <a href="../handoff.md">交接验收</a>
+      <a id="h5-start" target="_blank" rel="noopener">打开 H5 场景起点 ↗</a>
+    </nav>
+  </header>
+  <main>
+    <label for="journey">情境</label>
+    <select id="journey"></select>
+    <h2 id="title"></h2>
+    <p id="context"></p>
+    <p><a id="entry" target="_blank" rel="noopener"></a></p>
+    <nav id="steps" class="buttons" aria-label="画面步骤"></nav>
+    <section aria-labelledby="screen-title">
+      <div class="screen-head">
+        <h3 id="screen-title"></h3>
+        <p id="evidence"></p>
+      </div>
+      <a id="image-link" target="_blank" rel="noopener" aria-label="打开原尺寸画面">
+        <img id="screen" alt="">
+      </a>
+      <div class="notes">
+        <p id="action"></p>
+        <p id="result" tabindex="-1"></p>
+        <nav id="actions" class="buttons" aria-label="本屏操作及去向"></nav>
+        <p><strong>验收</strong> <span id="acceptance"></span></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
