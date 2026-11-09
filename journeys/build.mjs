@@ -10,8 +10,10 @@ const evidenceRoot = 'docs/role-runs'
 const version = '1.0.0'
 
 const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const numberedRole = /^[0-9]{2}-/
+const currentReports = new Set(['03-maker', '04-player', '05-item-author', '07-wearer', '08-pack-author', '09-resale', '18-soul-seller'])
 const validRoute = /^\/(?:requests|(?:so|ac)(?:\/[\w-]+)+)$/
-const validImage = /^(?:round-3-prototypes|prototypes|screens)\/[\w.-]+\.(?:png|jpe?g|webp)$/i
+const validImage = /^(?:round-3-prototypes|round-3-screens|prototypes|screens)\/[\w.-]+\.(?:png|jpe?g|webp)$/i
 const allowedEvidence = /^(?:docs\/(?:role-runs|role-images)\/[\w./-]+|SOURCES\.md|ROLE-JOURNEYS\.md|v3-index\.json)$/
 const safeEvidenceExtension = new Set(['.md', '.jpg', '.jpeg', '.png', '.webp', '.json', '.csv', '.zip'])
 const assert = (condition, message) => { if (!condition) throw new Error(message) }
@@ -35,7 +37,7 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
     addFile(output, input)
     return './' + output
   }
-  assert(roles.length === 18, 'Expected the 18 numbered roles')
+  assert(roles.length === 17, 'Expected 17 active roles')
   await access(join(dist, 'index.html'))
   await access(join(dist, 'assets/soulidity.svg'))
 
@@ -50,12 +52,16 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
   const readyRoles = []
   const launchWallets = { '15-memory-collaborator': 'Maker Creator' }
 
-  for (const [index, role] of roles.entries()) {
-    assert(role.id.startsWith(String(index + 1).padStart(2, '0') + '-') && validId.test(role.id), 'Out-of-order role ' + role.id)
+  let previousNumber = 0
+  for (const role of roles) {
+    const number = Number(role.id.slice(0, 2))
+    assert(numberedRole.test(role.id) && validId.test(role.id) && number > previousNumber, 'Out-of-order role ' + role.id)
+    previousNumber = number
     assert(role.name && role.goal && role.wallet && validRoute.test(role.route) && role.steps.length, 'Incomplete role ' + role.id)
     const scenario = byScene.get(role.id)
     assert(!sceneSource || (scenario?.route === role.route && scenario.walletName), 'H5 scene differs from the catalog for ' + role.id)
-    const reportPath = evidenceRoot + '/' + role.id + (index < 9 ? '/round-3.md' : '/journey.md')
+    const reportName = currentReports.has(role.id) ? 'current.md' : number <= 9 ? 'round-3.md' : 'journey.md'
+    const reportPath = evidenceRoot + '/' + role.id + '/' + reportName
     const reportText = await maybeRead(join(root, reportPath))
     assert(reportText, 'Missing role report ' + reportPath)
     const report = addEvidence(reportPath)

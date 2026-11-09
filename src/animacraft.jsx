@@ -644,10 +644,23 @@ export function Player({ id, pinned, initialPack }) {
           {tab === 'identity' && <><h2>OC Identity</h2>{[['OC Name','name'],['Description','description'],['World','world'],['Tags','tags']].map(([label,key]) => <Field key={key} label={label} area={key === 'description'} value={session.profile[key]} onChange={v => profile(key,v)} />)}</>}
           {tab === 'soul' && <><h2>Living Content</h2><TextContent label="Persona" name="soul.md" value={session.persona} onChange={v => set(s => { s.persona = v })} /><TextContent label="Initial memory" name="memory.md" value={session.memory} onChange={v => set(s => { s.memory = v })} />
             <Button variant="outline" onClick={async () => { const sample = await loadSample(1); set(s => { s.persona = sample.persona; s.memory = sample.memory }) }}>Use TINY source documents</Button></>}
-          {tab === 'packs' && <><h2>Expansion Packs</h2><p className="muted">Eligible Packs must match this Maker and version.</p>
-            {packs.map(p => <div className="panel stack compact" key={p.id}><Row><strong>{p.name}</strong><Badge color={packAllowed(app.state,p) ? 'success' : 'muted'}>{packAllowed(app.state,p) ? 'Eligible' : 'Access required'}</Badge></Row><p>{p.description}</p>
-              <Row><Button size="sm" variant="outline" to={'/ac/pack/' + p.id}>Pack details</Button>{packAllowed(app.state,p) ? <Button variant="outline" onClick={() => { setPart(p.slots[0]); setFeaturedPack(p.id); setTab('components') }}>Show Pack Styles</Button>
-                : p.offerPaused ? <Badge>New claims paused</Badge> : p.accessKind === 'INCLUDED_WITH_MAKER' ? <Badge>Requires Maker access</Badge> : <Button onClick={() => requestPackAccess(app,p,'/ac/player/' + id + '/v' + session.version + '/' + p.id)}>{p.price ? 'Get access · ' + currency(p.price) : 'Claim free Pack'}</Button>}</Row></div>)}
+          {tab === 'packs' && <><h2>Expansion Packs</h2><p className="muted">Optional add-ons for this Maker release. You can complete an OC with Maker styles alone. Buying a Pack unlocks more styles and preserves your current selection.</p>
+            {packs.map(pack => {
+              const owned = packAllowed(app.state,pack)
+              const accessRequest = activeRequest(app.state,'pack-access/' + pack.id)
+              return <div className="panel stack compact" key={pack.id}>
+                <Row><strong>{pack.name}</strong><Badge color={owned ? 'success' : 'muted'}>{owned ? 'Owned' : 'Optional'}</Badge>
+                  {usedPacks.includes(pack.id) && <Badge color="teal">In use</Badge>}</Row>
+                <p>{pack.description}</p>
+                <Row><Button size="sm" variant="outline" to={'/ac/pack/' + pack.id}>Pack details</Button>
+                  {owned ? <Button variant="outline" onClick={() => { setPart(pack.slots[0]); setFeaturedPack(pack.id); setTab('components') }}>Show Pack Styles</Button>
+                    : accessRequest ? <Button to={'/request/' + accessRequest.id}>Open Pack access request</Button>
+                    : pack.offerPaused ? <Badge>New claims paused</Badge>
+                    : pack.accessKind === 'INCLUDED_WITH_MAKER' ? <Badge>Requires Maker access</Badge>
+                    : <Button onClick={() => requestPackAccess(app,pack,'/ac/player/' + id + '/v' + session.version + '/' + pack.id)}>{pack.price ? 'Buy Pack · ' + currency(pack.price) : 'Claim free Pack'}</Button>}
+                </Row>
+              </div>
+            })}
             {!packs.length && <Notice>No Packs match this Maker version.</Notice>}</>}
           {done && <Notice variant="success">This OC was completed. <Link to={'/request/' + done.id}>Open result</Link></Notice>}
           {pending && <Button variant="outline" to={'/request/' + pending.id}>Resume Player Complete</Button>}
@@ -666,7 +679,7 @@ export function Player({ id, pinned, initialPack }) {
     </Modal>}
     {modal === 'export' && app.state.connected && <Modal title="Final OC preview" label="PLAYER EXPORT" wide onClose={() => setModal('')}>
       <div className="split export-preview"><Composition look={look} {...renderOpts} /><div className="stack">
-        <h3>{session.profile.name || 'Untitled OC'}</h3><Meta rows={[[ 'Maker',id ],['License',d.license],['Maker completion fee',currency(d.completeFee)],['Pack completion fees',currency(packFee)],['Format','PNG + recipe JSON']]} />
+        <h3>{session.profile.name || 'Untitled OC'}</h3><Meta rows={[[ 'Maker',id ],['License',d.license],['Maker completion fee',currency(d.completeFee)],...(packQuote.length ? [['Pack completion fees',currency(packFee)]] : []),['Format','PNG + recipe JSON']]} />
         <Field label="Export size" value={session.exportSize} options={['Standard size','Original size']} onChange={v => set(s => { s.exportSize = v })} />
         <CheckField label="Transparent background" checked={session.transparent} onChange={v => set(s => { s.transparent = v })} />
         {changedSinceReview && <Notice>The editing preview differs from the saved request. Resume to see and sign the original OC, or stop that request to review these edits.</Notice>}

@@ -46,7 +46,7 @@ async function start() {
   function render() {
     const [destination, query] = location.hash.slice(1).split('?')
     const [id, stepId] = destination.split('/')
-    role = byRole.get(id) ?? roles[0]
+    role = byRole.get(id === '06-reviewer' ? '05-item-author' : id) ?? roles[0]
     const index = Math.max(0, role.steps.findIndex(step => step.id === stepId))
     const step = role.steps[index]
     const from = new URLSearchParams(query).get('from') ?? ''
@@ -59,7 +59,7 @@ async function start() {
     arrivalNote.hidden = !arrival
     arrivalNote.textContent = arrival ? '接续 ' + byRole.get(fromRole).name + ' · ' + arrival.note : ''
     roleSelect.value = role.id
-    el('role-kicker').textContent = '角色 ' + role.id.slice(0, 2) + ' / ' + roles.length
+    el('role-kicker').textContent = '角色 ' + role.id.slice(0, 2)
     el('role-title').textContent = role.name
     el('goal').textContent = role.goal
     el('verification').textContent = verification

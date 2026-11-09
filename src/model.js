@@ -31,6 +31,8 @@ export const itemSeeds = [
 ]
 const subjectPrefix = { maker: 'MAKER', soul: 'SOUL', collection: 'COLL', pack: 'PACK', loadout: 'LOOK', sprite: 'SPRITE', grant: 'GRANT', request: 'REQ' }
 const clone = structuredClone
+const retiredApproval = kind => kind === 'itemAdmission' || kind === 'admitPack'
+const retiredApprovalMessage = 'Published wardrobe slots accept compatible third-party equipment directly.'
 export function idFor(state, kind) {
   state.seq += 1
   return `${subjectPrefix[kind] || kind.toUpperCase()}-${String(state.seq).padStart(5, '0')}`
@@ -52,7 +54,7 @@ export function makerDraft(id, name, width = 800, height = 800, starter = 'TINY 
     id, name, width, height, description: 'Make your own archive courier in the Neon Archive.', world: 'Neon Archive', tags: 'oc, archive',
     license: 'Personal use', parts: starter === 'Blank canvas' ? [] : defaultParts().map(part => ({...part,wardrobeMode:['body','gear'].includes(part.key) ? 'SLOT' : 'FIXED',capacity:1,defaultItem:part.items[0]?.id})),
     colors: [{ id: 'default', name: 'Original', value: '#77c7c2' }], rules: [],
-    composable: starter !== 'Blank canvas', explicitEquipment: true, admission: starter === 'Blank canvas' ? 'DISABLED' : 'OPEN', itemAssetization: starter !== 'Blank canvas', accessFee: 0, completeFee: 0, royalty: 5, sourceRoyalty: 2, resaleRoyalty: 5,
+    composable: starter !== 'Blank canvas', explicitEquipment: true, itemAssetization: starter !== 'Blank canvas', accessFee: 0, completeFee: 0, royalty: 5, sourceRoyalty: 2, resaleRoyalty: 5,
     persona: 'Curious, composed and warm. Preserve the authorship and context of every story.',
     memory: 'First expedition through the Neon Archive.', draftAt: null,
   }
@@ -95,6 +97,20 @@ export function upgradeState(s) {
   s.products ||= []
   s.packUsage ||= {}
   s.earnings ||= []
+  for (const pack of s.packs) {
+    if (pack.status === 'Awaiting Maker admission') pack.status = 'Published'
+  }
+  for (const request of s.requests) {
+    if (retiredApproval(request.kind) && inProgress(request)) {
+      request.status = 'archived'
+      request.error = retiredApprovalMessage
+    }
+    if (request.kind === 'publishItemProduct' && inProgress(request)) {
+      for (const step of request.phases.slice(request.cursor)) {
+        if (step.title === 'Certify the stored PNG styles') step.title = 'Record the stored PNG references'
+      }
+    }
+  }
   for (const seed of itemSeeds) {
     const item = s.items.find(row => row.id === seed.id)
     if (item && !item.makerId) Object.assign(item,{ makerId:seed.makerId,makerVersion:seed.makerVersion })
@@ -124,6 +140,7 @@ export function ownerAsset(s, type, id) {
 const inProgress = r => !['complete', 'archived'].includes(r.status)
 export const activeRequest = (s, key, actor = s.role) => s.connected ? s.requests.find(r => r.actor === actor && r.key === key && inProgress(r)) : undefined
 export function requestQuoteIssue(state, { kind,payload:p,actor }) {
+  if (retiredApproval(kind)) return retiredApprovalMessage
   if (kind === 'buy') {
     const a = ownerAsset(state,p.type,p.id)
     if (!a || a.owner === actor || a.owner !== p.seller || a.price == null || a.price !== p.price || a.marketRev !== p.marketRev) return 'Listing changed. Open a fresh quote.'
@@ -138,7 +155,7 @@ export function requestQuoteIssue(state, { kind,payload:p,actor }) {
     const offer = a?.accessPrices[p.scope]
     if (!offer || offer.price !== p.split?.price || offer.hours !== p.hours || a.epoch !== p.epoch || a.owner === actor) return 'The access quote changed.'
   }
-  if (['issueItem','itemAdmission','itemProductLifecycle'].includes(kind)) {
+  if (['issueItem','itemProductLifecycle'].includes(kind)) {
     const product = state.products.find(row => row.id === p.productId)
     if (!product || product.revision !== p.productRevision) return 'Product definition changed. Review the current version.'
   }
@@ -173,6 +190,7 @@ function verifyMakerFees(data) {
 }
 export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) {
   if (!s.connected) throw new Error('Connect a demo wallet to continue.')
+  if (retiredApproval(kind)) throw new Error(retiredApprovalMessage)
   const current = activeRequest(s, key)
   if (current) {
     if (kind === 'issueItem' && current.payload.recipient !== payload.recipient) {
@@ -343,23 +361,18 @@ function commitPhase(s, r, step) {
     case 'publishPack': {
       const m = makerRelease(s,p.makerId,p.makerVersion)
       if (!m || m.maker.status !== 'Published') throw new Error('Publish the source Maker before publishing its Pack.')
+      if (!m.data.composable) throw new Error('This Maker release uses fixed appearance.')
+      const eligibleSlots = m.data.parts.filter(part => isSlot(part,m.data)).map(part => part.key)
       if (p.styles) {
-        const errors = packDraftErrors(p,m.data.parts.filter(part => isSlot(part,m.data)).map(part => part.key))
+        const errors = packDraftErrors(p,eligibleSlots)
         if (errors.length) throw new Error(errors[0])
-        if (!m.data.composable) throw new Error('This Maker release uses fixed appearance.')
+      } else if (!p.slots?.length || p.slots.some(slot => !eligibleSlots.includes(slot))) {
+        throw new Error('Choose a compatible wardrobe Slot.')
       }
+      const slots = p.styles ? [...new Set(p.styles.map(style => style.slot))] : p.slots
       const id = idFor(s, 'pack')
-      s.packs.unshift({ ...p, id, creator: actor, status: m.maker.owner === actor ? 'Published' : 'Awaiting Maker admission', offerRev: 1 })
+      s.packs.unshift({ ...p, id, slots, makerVersion:m.release.number, creator: actor, status: 'Published', offerRev: 1 })
       r.results.packId = id
-      return
-    }
-    case 'admitPack': {
-      const pack = s.packs.find(p => p.id === r.payload.packId)
-      const target = pack && makerRelease(s,pack.makerId,pack.makerVersion)
-      if (!pack || target?.maker.owner !== actor || target.maker.status !== 'Published' || pack.status !== 'Awaiting Maker admission' || pack.offerRev !== p.offerRev) throw new Error('Only the Maker controller can admit this pending Pack release.')
-      pack.status = 'Published'
-      pack.offerRev++
-      r.results.managedPackId = pack.id
       return
     }
     case 'packOffer': {
@@ -389,49 +402,32 @@ function commitPhase(s, r, step) {
       if (!m || m.maker.status !== 'Published' || !m.data.composable || !part || !isSlot(part,m.data)) throw new Error('Choose a slot from a published composable Maker release.')
       const base = p.type === 'Base Item'
       if (base && (m.maker.owner !== actor || m.data.itemAssetization === false)) throw new Error('The Maker author must enable independent Base Items.')
-      if (!base && (m.data.admission || 'OPEN') === 'DISABLED') throw new Error('The Maker does not accept External Products.')
       const item = part.items.find(i => i.id === p.baseItem)
       if (!p.name?.trim() || !p.styles?.length || p.styles.some(x => !publicStyle(x))
         || base && (!item || p.styles.some(x => !item.styles.some(style => style.id === x.id && style.asset === x.asset && publicStyle(style))))
         || !base && p.styles.some(x => !x.asset.startsWith('local:') && !x.asset.startsWith('./assets/'))) throw new Error('The Item Product has no verified PNG styles.')
       const id = idFor(s,'product')
-      s.products.unshift({ ...p,id,author:actor,controller:actor,status:'Active',admission:base ? 'Official' : 'Pending',revision:1,issued:0 })
+      s.products.unshift({ ...p,id,makerVersion:m.release.number,slot:part.key,author:actor,controller:actor,status:'Active',revision:1,issued:0 })
       r.results.productId = id
       return
     }
-    case 'itemAdmission':
     case 'itemProductLifecycle':
     case 'issueItem': {
       const product = s.products.find(x => x.id === p.productId)
       if (!product || product.revision !== p.productRevision) throw new Error('Product definition changed. Review the current version.')
-      const m = makerRelease(s,product.makerId,product.makerVersion)
-      if (step.action === 'itemAdmission') {
-        if (m?.maker.owner !== actor || product.type !== 'External Item') throw new Error('Only the Maker controller manages admission.')
-        const currentlyAdmitted = ['Open','Certified'].includes(product.admission)
-        if (p.admission === 'Revoked') {
-          if (!currentlyAdmitted) throw new Error('Only an active admission can be revoked.')
-        } else {
-          if (product.admission === 'Revoked') throw new Error('This Product admission was permanently revoked.')
-          if (product.admission !== 'Pending' || product.status !== 'Active' || !['Open','Certified'].includes(p.admission)) throw new Error('Admission requires a pending, active Product.')
-          if (p.admission === 'Open' && (m.data.admission || 'OPEN') !== 'OPEN' || p.admission === 'Certified' && m.data.admission === 'DISABLED') throw new Error('The Maker policy forbids this admission.')
-        }
-        product.admission = p.admission
+      if (product.controller !== actor || product.status === 'Archived') throw new Error('Switch to the active Product controller.')
+      if (step.action === 'itemProductLifecycle') {
+        if (p.status !== 'Archived' && (product.status === 'Active' ? p.status !== 'Paused' : p.status !== 'Active')) throw new Error('Product lifecycle changed. Review its current status.')
+        product.status = p.status
       } else {
-        if (product.controller !== actor || product.status === 'Archived') throw new Error('Switch to the active Product controller.')
-        if (step.action === 'itemProductLifecycle') {
-          if (p.status !== 'Archived' && (product.status === 'Active' ? p.status !== 'Paused' : p.status !== 'Active')) throw new Error('Product lifecycle changed. Review its current status.')
-          product.status = p.status
-        }
-        else {
-          if (product.status !== 'Active' || !roles[p.recipient] || product.type === 'External Item' && !['Open','Certified'].includes(product.admission)) throw new Error('Issuance requires an active and admitted Product and a valid recipient.')
-          const id = idFor(s,'item')
-          s.items.unshift({ id, productId:product.id, type:product.type, makerId:product.makerId, makerVersion:product.makerVersion,
-            slot:product.slot, styles:clone(product.styles), cover:product.styles[0].asset, name:product.name, description:product.description,
-            swatches:clone(product.swatches || []), creator:product.author, owner:p.recipient, price:null, marketRev:0 })
-          product.issued++
-          r.results.assetId = id
-          r.results.delivery = 'item'
-        }
+        if (product.status !== 'Active' || !roles[p.recipient]) throw new Error('Issuance requires an active Product and a valid recipient.')
+        const id = idFor(s,'item')
+        s.items.unshift({ id, productId:product.id, type:product.type, makerId:product.makerId, makerVersion:product.makerVersion,
+          slot:product.slot, styles:clone(product.styles), cover:product.styles[0].asset, name:product.name, description:product.description,
+          swatches:clone(product.swatches || []), creator:product.author, owner:p.recipient, price:null, marketRev:0 })
+        product.issued++
+        r.results.assetId = id
+        r.results.delivery = 'item'
       }
       product.revision++
       r.results.productId = product.id
@@ -672,6 +668,11 @@ export function advance(s, requestId, command) {
     command = 'settle'
   }
   if (!inProgress(r)) return r
+  if (retiredApproval(r.kind)) {
+    r.status = 'archived'
+    r.error = retiredApprovalMessage
+    return r
+  }
   if (command === 'archive') {
     if (r.kind === 'collection' && r.results.collectionId && r.status !== 'unknown') throw new Error('A partially issued Collection must resume its remaining member batches.')
     if (r.status === 'unknown') throw new Error('Query the original signed transaction before stopping.')

@@ -7,6 +7,8 @@
 - 源码修改后执行 `npm ci` 和 `npm run build`。成品由 `dist/index.html`、`dist/app.js`、`dist/theme.css` 和 `dist/assets/` 组成。Hash 路由支持站内直达和刷新。
 - `npm test` 检查账本、批次、权限和费用。启动本地服务后执行 `node qa/browser.mjs` 跑完整 Chrome 旅程。macOS 默认使用已安装的 Google Chrome，可用 `CHROME_PATH` 指向其他 Chromium。
 
+当前 H5 的角色与交接见 [角色目录](docs/role-runs/journeys.md)。装备作者为已发布的兼容槽位直接发布并发行，持有人从自己的 Components 接续。Pack 作者独立发布 DLC，Player 可使用基础款直接 Complete，也可在同一 Maker 版本内加购和选用 Pack。Soul 卖家挂牌，Soul 买家核对报价后购买并在 Owned 查收。
+
 ## 演示入口
 
 | 路径 | 钱包角色 | 推荐走法 |

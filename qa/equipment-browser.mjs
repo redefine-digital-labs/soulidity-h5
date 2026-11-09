@@ -63,7 +63,7 @@ async function applyLook() {
 async function stageItem() {
   await click('Review Item Product')
   await click('Prepare storage and publication')
-  await approved('Publish Item Product',3)
+  await approved('Publish Item Product',2)
   await click('Open Item Product')
   return req()
 }
@@ -243,7 +243,6 @@ try {
     await page.getByRole('switch',{name:'Enable Soul wardrobe'}).click()
     await choosePart('Field gear','Wardrobe Slot')
     await pick('Field gear capacity','2')
-    await pick('Third-party Item admission','OPEN')
     await page.getByRole('checkbox',{name:'Allow independently owned Item assets'}).check()
     await click('Publish')
     assert(await button('Continue to publish').isDisabled())
@@ -274,7 +273,7 @@ try {
     assert.equal(s.products.find(p=>p.id===product).issued,1)
     return {product,item}
   })
-  await check('External author, Maker admission, seller listing, buyer delivery and exact wardrobe slot',async()=>{
+  await check('External author issues directly, followed by listing, buyer delivery and exact wardrobe slot',async()=>{
     await role('OC Owner')
     await go('/ac/items/' + maker)
     await pick('Product type','External Item')
@@ -287,12 +286,7 @@ try {
     await fill('Swatch color','#44ff88')
     await click('Add color swatch')
     const product=await stageItem()
-    assert(await button('Review issuance').isDisabled())
-    await role('Maker Creator')
-    await click('Review open admission')
-    await click('Continue to wallet review')
-    await approved('Approve open admission'); await click('Open Item Product')
-    await role('OC Owner')
+    assert(await button('Review issuance').isEnabled())
     purchasedItem=await issue('player')
     await list('9.50')
     await role('Market Buyer')
@@ -327,7 +321,7 @@ try {
     assert.equal(await button('Select Style').count(),0)
     return {item:purchasedItem,resaleBuyer:'player'}
   })
-  await check('Independent paid Pack author, Maker approval, rejected and unknown purchase resume',async()=>{
+  await check('Independent paid Pack author, rejected and unknown purchase resume',async()=>{
     await go('/ac/packs/' + maker)
     await fill('Pack name','Field Expedition Pack')
     await fill('Style label','Saffron overlay')
@@ -341,8 +335,7 @@ try {
     await fill('Total completion cap (0 = unlimited)','2')
     await click('Review Pack publication'); await click('Publish Pack')
     await approved('Publish Expansion Pack',2); await click('Open Pack release'); pack=req()
-    await see('The Pack definition is published. Players can acquire access after the Maker controller admits this release.')
-    await role('Maker Creator'); await see('Pending review'); await click('Review Pack admission'); await see('Maker release'); await approved('Admit Pack to Maker')
+    assert.equal((await store()).packs.find(row => row.id === pack).status,'Published')
     await role('Market Buyer'); await go('/so/market/packs')
     await page.getByRole('link',{name:/Field Expedition Pack/}).click()
     await click('Review Pack purchase')

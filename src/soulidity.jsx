@@ -283,7 +283,7 @@ export function SoulDetail({ id, section }) {
         {owner ? s.original ? <Button to={'/so/wardrobe/' + s.id}>{s.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Button>
           : s.price === null ? <Button to={'/so/wardrobe-setup/' + s.id}>Set up wardrobe</Button>
           : <Notice>Use Delist above to enable setup.</Notice>
-          : <><Notice>{s.price === null ? 'The current owner can set up or use this Wardrobe.' : 'Buy this Soul above to become its current owner and manage Wardrobe. Paid Pack passes and standalone Items stay with the seller.'}</Notice>
+          : <><Notice>{s.price === null ? 'The current owner can set up or use this Wardrobe.' : 'Buy this Soul to become its current holder and manage its Wardrobe.'}</Notice>
             <Button variant="outline" onClick={app.wallet}>Switch demo wallet</Button></>}
         </>}
         <Link to="/so/linked/roles">Wardrobe, Pack and resale rules</Link>

@@ -31,14 +31,6 @@ function enterJourney() {
   if (!scene) return
   const fresh = !localStorage.getItem(STORAGE_KEY)
   const state = readState()
-  if (fresh && scene.id === '06-reviewer') {
-    state.products.push({
-      id:'PRODUCT-DEMO-SIGNAL', name:'Expedition Signal', description:'An external Gear style awaiting TINY V1 admission.',
-      type:'External Item', makerId:'MAKER-TINY', makerVersion:1, slot:'gear',
-      author:'player', controller:'player', status:'Active', admission:'Pending', revision:1, issued:0,
-      styles:[{ id:'default',name:'Expedition Signal',asset:'./assets/layers/gear-c.png' }],
-    })
-  }
   if (fresh && scene.id === '16-content-reader') {
     ownerAsset(state,'soul','SOUL-WAYFINDER').accessPrices.character = { price:2, hours:24 }
   }
@@ -235,7 +227,7 @@ const resources = {
   roles: ['Role journeys','Choose a goal and switch the demo wallet at the top of the page.', [
     ['Maker author','Start blank, upload layers, and define fixed Parts, Slots and defaults.','/ac/studio'],
     ['Uploaded Soul owner','Open the existing Wayfinder, delist or buy, and set up the same Soul.','/so/soul/SOUL-WAYFINDER'],
-    ['Independent equipment author','Publish a Product, request Maker admission and issue a wallet Item.','/ac/items'],
+    ['Independent equipment author','Publish for a compatible Slot and issue an Item to a wallet.','/ac/items'],
     ['Pack author','Publish an exact compatible release with separate access and completion policies.','/ac/packs/MAKER-TINY'],
     ['Player','Open the pinned Maker, choose compatible styles, then Complete.','/ac/templates'],
     ['Pack buyer','Acquire a pass, find it in My Souls and attach to a compatible wardrobe.','/so/market/packs'],
@@ -251,16 +243,16 @@ function Resource({ page }) {
   const [title, subtitle, cards] = resources[page] || resources['so-docs']
   const ac = page === 'ac-docs'
   return <main className="wrap"><PageTitle title={title} subtitle={subtitle} label={ac ? 'ANIMACRAFT' : 'SOULIDITY'} />
-    {(page === 'guide' || page === 'roles') && <External to="./journeys/index.html">18 role journeys</External>}
+    {(page === 'guide' || page === 'roles') && <External to="./journeys/index.html">Role journeys</External>}
     <div className="home-paths">{cards.map(([title,subtitle,to]) => <Tile key={title} title={title} subtitle={subtitle} to={to} icon={BookOpen} />)}</div>
     {page === 'roles' && <section className="panel stack">
       <h2>What can change</h2>
       <Meta rows={[
         ['Soul holder','Cancel a draft or try-on. Once enabled, Wardrobe is permanent. The holder can replace equipment, remove it and manage their own saved looks.'],
-        ['Maker author','Publish a new release without changing earlier Souls. External admission can be revoked permanently for that exact Product.'],
+        ['Maker author','Publish a new release and define the Wardrobe Slots available to equipment authors.'],
         ['Equipment author','Pause and resume a Product. Archive permanently. Previously equipped Items stay in place until the holder removes or replaces them.'],
         ['Pack author','Pause and resume new Pack access purchases. Paid passes stay in the buying wallet.'],
-        ['Soul seller and buyer','The buyer receives the same Soul, original art and bound release. Independent Items and paid Pack passes stay with the seller. The buyer starts with a new private look library.'],
+        ['Soul seller and buyer','The purchased Soul appears in the buyer’s Owned list with its original artwork and identity.'],
         ['Component buyer','An independently owned Item can change wallets. For new placements, the current Product status and exact release still apply.'],
       ]}/>
     </section>}
@@ -349,7 +341,6 @@ function RequestPage({ record: r }) {
   const step = r.phases[r.cursor]
   const p = r.payload
   const product = p.productId && app.state.products.find(row => row.id === p.productId)
-  const pack = r.kind === 'admitPack' && app.state.packs.find(row => row.id === p.packId)
   const labels = {
     review: step?.title, cancelled: 'Review cancelled', rejected: 'Signature declined', unknown: 'Result unknown',
     failed: 'Confirmed failure', archived: 'Request archived', complete: 'Confirmed',
@@ -396,8 +387,7 @@ function RequestPage({ record: r }) {
         {p.uploadedWardrobe && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
         <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />
         {product && <Meta rows={[[ 'Item Product',p.productId ],['Maker release',product.makerId + ' · V' + product.makerVersion],
-          ['Target Part',product.slot],['Reviewed revision',p.productRevision],...(p.recipient ? [['Recipient',roles[p.recipient]?.name || p.recipient]] : []),...(p.admission ? [['Admission change',p.admission]] : [])]}/>}
-        {r.kind === 'itemAdmission' && p.admission === 'Revoked' && <Notice variant="warning">Revocation is permanent for this Product and release. Current equipment stays in place and can be removed. No new placements are allowed.</Notice>}
+          ['Target Part',product.slot],['Reviewed revision',p.productRevision],...(p.recipient ? [['Recipient',roles[p.recipient]?.name || p.recipient]] : [])]}/>}
         {r.kind === 'complete' && <div className="inline-item request-oc"><Art src={p.cover} alt="Reviewed OC artwork"/><span><strong>{p.name}</strong><small>{p.makerId} · V{p.makerVersion}</small></span></div>}
         {p.id && r.kind !== 'complete' && <Meta rows={[[ 'Object ID',p.id ]]}/>}
         {r.kind === 'memory' && <details open><summary>Memory to append</summary><pre>{p.text}</pre></details>}
@@ -405,7 +395,6 @@ function RequestPage({ record: r }) {
         {r.kind === 'packAccess' && <Notice>Player Complete fees and limits are checked separately when you complete an OC using Pack styles.</Notice>}
         {p.scope && <Meta rows={[[ 'Content scope',p.scope ],...(r.kind === 'buyContent' ? [['Duration',p.hours ? p.hours + ' hours' : 'No expiry']] : [])]}/>}
         {p.scopes && <Meta rows={[[ 'Scopes',p.scopes.join(', ') ],...(p.address ? [['Wallet',p.address],['Expiry',p.expiry || 'No expiry']] : [])]}/>}
-        {pack && <Meta rows={[[ 'Pack release',pack.id ],['Maker release',pack.makerId + ' · V' + pack.makerVersion],['Target Parts',pack.slots?.join(', ') || '—']]}/>}
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
         {p.equipmentRevision != null && <Meta rows={[[ 'Reviewed equipment revision',p.equipmentRevision ]]}/> }
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
