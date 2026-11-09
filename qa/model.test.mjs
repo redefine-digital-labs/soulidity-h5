@@ -68,3 +68,76 @@ test('Proceeds reconcile to the quoted buyer price',() => {
   const p = splitPrice({royalty:5,sourceRoyalty:2,collectionRoyalty:5},'soul',17)
   assert.equal(Math.round((p.creator + p.source + p.collection + p.protocol + p.seller) * 10000),170000)
 })
+
+test('Private uploaded source keeps the existing Soul identity and original cover',() => {
+  const s=initialState()
+  const a=s.souls.find(s=>s.id==='SOUL-WAYFINDER')
+  a.price=null
+  const cover=a.cover, ocId=a.ocId
+  const art=asset=>[{id:'one',name:'PNG style',styles:[{id:'default',name:'Default',asset}]}]
+  const d={composable:true,explicitEquipment:true,width:800,height:800,admission:'DISABLED',itemAssetization:false,parts:[
+    {key:'base',name:'Fixed',wardrobeMode:'FIXED',visible:true,items:art(cover)},
+    {key:'gear',name:'Gear',wardrobeMode:'SLOT',capacity:2,visible:true,items:art('./assets/layers/gear-a.png')},
+  ]}
+  const id=review(s,'enableWardrobe',{id:a.id,epoch:a.epoch,data:d},[phase('Enable',.06,'enableWardrobe')]).id
+  assert.equal(advance(s,id,'confirm').status,'complete')
+  const row=s.souls.find(s=>s.id===a.id)
+  assert.equal(row.ocId,ocId)
+  assert.equal(row.cover,cover)
+  assert.equal(s.makers.find(m=>m.id===row.makerId).status,'Private source')
+  const lock=review(s,'equip',{id:row.id,epoch:row.epoch,revision:row.revision,look:{base:'none',gear:'one'}},[phase('Equip',.02,'equip')]).id
+  assert.match(advance(s,lock,'confirm').error,/fixed in the base/)
+  assert.equal(s.souls.find(a=>a.id===row.id).equipment.base,'one')
+})
+test('A signed Pack access request settles once and stays with the buying wallet',() => {
+  const s=initialState()
+  const pack=s.packs[0]
+  s.role='buyer'
+  const id=review(s,'packAccess',{packId:pack.id,offerRev:0},[phase('Access',4,'packAccess')]).id
+  advance(s,id,'unknown')
+  assert.equal(s.balances.buyer,100)
+  advance(s,id,'query')
+  advance(s,id,'query')
+  assert.equal(s.balances.buyer,96)
+  assert.equal(s.requests[0].receipts.length,1)
+  assert.equal(s.entitlements['buyer/'+pack.id].owner,'buyer')
+  assert.equal(s.entitlements['player/'+pack.id],undefined)
+  assert.equal(s.packUsage[pack.id],undefined)
+})
+test('Pack access does not apply equipment until that exact definition is attached',() => {
+  const s=initialState()
+  const pack=s.packs[0]
+  s.role='player'
+  s.entitlements['player/'+pack.id]=true
+  const soul=s.souls[0]
+  const pick={id:soul.id,epoch:soul.epoch,revision:soul.revision,look:{...soul.equipment,gear:pack.id}}
+  const id=review(s,'equip',pick,[phase('Equip',.02,'equip')]).id
+  assert.match(advance(s,id,'confirm').error,/attach the eligible Pack/)
+  const attach=review(s,'attachPack',{id:soul.id,epoch:soul.epoch,packId:pack.id},[phase('Attach',.02,'attachPack')]).id
+  advance(s,attach,'confirm')
+  advance(s,id,'resume')
+  assert.equal(advance(s,id,'confirm').status,'complete')
+  assert.equal(s.souls[0].equipment.gear,pack.id)
+  assert.equal(s.packUsage[pack.id],undefined)
+})
+test('An External Product needs Maker admission before issuance, and another version is ineligible',async()=>{
+  const { itemCompatibility }=await import('../src/equipment.js')
+  const s=initialState()
+  const m=s.makers[0]
+  s.role='player'
+  const productId=review(s,'publishItemProduct',{name:'External trim',type:'External Item',makerId:m.id,makerVersion:1,slot:'gear',
+    styles:[{id:'default',name:'Trim',asset:'./assets/layers/gear-c.png'}]},[phase('Publish',.06,'publishItemProduct')]).id
+  advance(s,productId,'confirm')
+  const product=s.products[0]
+  const issue=review(s,'issueItem',{productId:product.id,productRevision:1,recipient:'buyer'},[phase('Issue',.04,'issueItem')]).id
+  assert.match(advance(s,issue,'confirm').error,/active and admitted/)
+  assert.equal(s.items.length,2)
+  s.role='creator'
+  const admission=review(s,'itemAdmission',{productId:product.id,productRevision:1,admission:'Certified'},[phase('Approve',.04,'itemAdmission')]).id
+  advance(s,admission,'confirm')
+  s.role='player'
+  advance(s,issue,'archive')
+  const fresh=review(s,'issueItem',{productId:product.id,productRevision:2,recipient:'buyer'},[phase('Issue',.04,'issueItem')]).id
+  assert.equal(advance(s,fresh,'confirm').status,'complete')
+  assert.match(itemCompatibility(s,s.items[0],{...s.souls[0],makerVersion:2}),/Different Maker or release/)
+})

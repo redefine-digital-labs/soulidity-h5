@@ -183,5 +183,15 @@
     "sha256": "9d1019de1cec1038eab2ad762985fa2525a36ea4b1a20aab3244cafe81e1e775",
     "bytes": 892822,
     "source": "releases/v3/oc-integration/sprite-upload/tiny-starfarer-static.png"
+  },
+  "dist/assets/wardrobe-demo/signal-amber.png": {
+    "sha256": "1ef55d5e414367338daa11b53f099560221b0a28ac5c538fa04b9668843d52bd",
+    "bytes": 4744,
+    "source": "qa/wayfinder_overlays.py (demo overlay extension)"
+  },
+  "dist/assets/wardrobe-demo/signal-teal.png": {
+    "sha256": "b6da794dd7ee95ef9a6a72908e2dcaeee352c86c6cb7bc1387e8ceb80ff6127d",
+    "bytes": 4767,
+    "source": "qa/wayfinder_overlays.py (demo overlay extension)"
   }
 }

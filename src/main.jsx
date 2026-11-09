@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, BookOpen, ChevronDown, CircleHelp, Compass, Gem, Layers, LayoutGrid, LibraryBig, Plus, RotateCcw, ShieldCheck, Sparkles, Users, Wallet } from 'lucide-react'
-import { ART, STORAGE_KEY, initialState, makeRequest, pathNames, roles, currency, advance } from './model'
+import { ART, STORAGE_KEY, initialState, makeRequest, pathNames, roles, currency, advance, upgradeState } from './model'
 import { clearLocal, download, encryptBackup, decryptBackup, packDemoSession, restoreDemoFiles } from './files'
 import { Art, Badge, Back, Button, CheckField, Context, External, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, WalletIdentity } from './ui'
 import { MakerLibrary, MakerEditor, PlayerBrowser, Player, PackStudio } from './animacraft'
@@ -9,6 +9,7 @@ import { Creation, CollectionDetail, stages } from './creation'
 import { MySouls, SoulDetail, Wardrobe, Market, ItemDetail } from './soulidity'
 import { NavCreateMenu } from './vendor/nav-create-menu'
 import { FlowBar } from './vendor/flow-bar'
+import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
 
 const names = Object.entries(roles)
 const defaultPath = '/ac/templates'
@@ -17,7 +18,7 @@ function readState() {
   if (!value) return initialState()
   try {
     const s = JSON.parse(value)
-    if (s.version === 1 && Array.isArray(s.requests)) return s
+    if (s.version === 1 && Array.isArray(s.requests)) return upgradeState(s)
   } catch {}
   return initialState()
 }
@@ -74,12 +75,12 @@ function App() {
   useEffect(() => { document.documentElement.dataset.theme = isAC ? 'animacraft' : 'soulidity' }, [isAC])
   const app = { state, route, nav, update, act, flash, request, wallet: () => setModal('wallet') }
   const ac = {
-    templates: <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio id={id} />,
-    player: <Player key={id} id={id} />, docs: <Resource page="ac-docs" />,
+    templates: <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra} id={id} pinned={extra} />,
+    player: <Player key={id + '/' + extra} id={id} pinned={extra} />, items:<ItemStudio key={id + '/' + extra} id={id} pinned={extra} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer id={id} />, docs: <Resource page="ac-docs" />,
   }
   const so = {
     home: <Home />, market: <Market section={id} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} />,
-    wardrobe: <Wardrobe id={id} />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
+    wardrobe: <Wardrobe id={id} initialPack={extra} />, 'wardrobe-setup': <WardrobeSetup key={id + '/' + state.role} id={id} />, pack:<PackOffer id={id} market />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
     collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: <Resource page="community" />,
     docs: <Resource page="so-docs" />, linked: <Resource page={id} />,
   }
@@ -99,7 +100,7 @@ function App() {
       }}><div><WalletIdentity role={key} /><small>{role.caption}</small></div><span>{currency(state.balances[key])}</span></button>)}</div>
       {state.connected && <FormActions><Button variant="outline" onClick={() => { act(s => { s.connected = false }, 'Demo wallet disconnected'); setModal(null) }}>Disconnect</Button></FormActions>}
     </Modal>}
-    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.0" onClose={() => setModal(null)}>
+    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.1" onClose={() => setModal(null)}>
       <Notice>All balances, requests and content in this preview are browser-local simulations.</Notice>
       <div className="list"><Button variant="outline" to="/requests">Saved requests and recovery</Button><Button variant="outline" to="/so/linked/guide">Journey guide</Button>
       <Button variant="danger" onClick={() => setModal('reset')}><RotateCcw size={15} /> Reset demo</Button></div>
@@ -130,7 +131,7 @@ function Header({ ac, onSettings }) {
         <Link className="brand-switch" to={ac ? '/so/home' : '/ac/templates'}>{ac ? 'Soulidity' : 'Animacraft'} <ArrowRight size={13} /></Link>
         <button type="button" className="wallet-button" onClick={wallet}><Wallet size={15} />{state.connected ? roles[state.role].name : 'Connect demo wallet'}</button>
         {ac ? <details className="header-menu mypage-menu" ref={menu}><summary>MyPage <ChevronDown size={12}/></summary><div className="header-pop">
-          <Link to="/ac/studio">Creator Studio</Link><Link to="/so/mine">My Souls</Link><Link to="/so/linked/profile">Social profile</Link>
+          <Link to="/ac/studio">Creator Studio</Link><Link to="/ac/items">Item Studio</Link><Link to="/so/mine">My Souls</Link><Link to="/so/linked/profile">Social profile</Link>
           <Link to="/so/community">Community</Link><Link to="/so/market">Market</Link></div></details> : <button type="button" className="icon-btn" onClick={onSettings} aria-label="Journey controls"><CircleHelp size={19} /></button>}
       </Row>
     </div></header>
@@ -138,7 +139,7 @@ function Header({ ac, onSettings }) {
   </>
 }
 function Footer({ ac }) {
-  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.0</span></div>
+  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.1</span></div>
     <Row><Link to="/so/linked/guide">Demo guide</Link><Link to="/ac/templates">Animacraft</Link><Link to="/so/home">Soulidity</Link><Link to="/so/docs">Resources</Link></Row></footer>
 }
 function Home() {
@@ -179,8 +180,22 @@ const resources = {
     ['1 · Maker Creator','Publish a new Maker, then open it in Player.','/ac/studio'],
     ['2 · OC Owner','Switch in the wallet, Complete an OC, then follow the same Soul into My Souls.','/ac/templates'],
     ['3 · Wardrobe','Start with the sample TINY Starfarer or open your completed OC. Try body and gear separately, apply, name and save.','/so/wardrobe/SOUL-DEMO-TINY'],
+    ['Uploaded Wayfinder','See the owner, buyer and wardrobe-setup entry on the same Soul detail.','/so/soul/SOUL-WAYFINDER'],
+    ['Publish equipment','Open Composable Items or Item Studio, publish a Product and issue an independently owned Item.','/ac/items'],
+    ['Paid Packs','Compare one-time access and the separate Player Complete policy.','/so/market/packs'],
     ['4 · Creation branches','Use OC Owner for Create, Import and Collection. Switch to NFT Holder for Personal Join.','/so/home'],
     ['5 · Market Buyer','Use Market Buyer to try a purchase and use Saved requests to resume.','/so/market'],
+    ['Role journeys','Walk the same ledger as an uploader, author, buyer or new owner.','/so/linked/roles'],
+  ]],
+  roles: ['Role journeys','Choose a goal and switch the demo wallet at the top of the page.', [
+    ['Maker author','Start blank, upload layers, and define fixed Parts, Slots and defaults.','/ac/studio'],
+    ['Uploaded Soul owner','Open the existing Wayfinder, delist or buy, and set up the same Soul.','/so/soul/SOUL-WAYFINDER'],
+    ['Independent equipment author','Publish a Product, request Maker admission and issue a wallet Item.','/ac/items'],
+    ['Pack author','Publish an exact compatible release with separate access and completion policies.','/ac/packs/MAKER-TINY'],
+    ['Player','Open the pinned Maker, choose compatible styles, then Complete.','/ac/templates'],
+    ['Pack buyer','Acquire a pass, find it in My Souls and attach to a compatible wardrobe.','/so/market/packs'],
+    ['Equipment buyer or seller','Inspect compatibility, price, custody and occupancy.','/so/market/components'],
+    ['NFT or Collection owner','Use a distinct creation route and resume its own requests.','/so/home'],
   ]],
   desktop: ['Desktop & Integrations','Product handoff', [
     ['Sprite binding','Add a real sheet and valid config in the Soul Sprite tab, then set the active version.','/so/soul/SOUL-DEMO-TINY/sprite'],
@@ -198,12 +213,17 @@ function Resource({ page }) {
 }
 function resultLinks(record) {
   const r = record.results
-  if (r.packId) return [['Open Expansion Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
+  if (r.productId) return [...(r.assetId ? [['Open issued Item','/so/item/' + r.assetId],['Wallet Components','/so/mine/components']] : []),
+    ['Open Item Product','/ac/product/' + r.productId],['Return to original page',record.returnTo]]
+  if (r.heldPackId || r.managedPackId) return [['Return to original page',record.returnTo],['Open Pack release','/so/pack/' + (r.heldPackId || r.managedPackId)],['My Pack access','/so/mine/packs']]
+  if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId],['View same Soul','/so/soul/' + r.soulId]]
+  if (record.kind === 'activateWardrobeMaker' && r.makerId) return [['Open Item Studio','/ac/items/' + r.makerId + '/v' + r.version],['View same Soul','/so/soul/' + r.soulId],['Return to Wardrobe',record.returnTo]]
+  if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open Expansion Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
   if (r.makerId) return [['Open in Player','/ac/player/' + r.makerId],['Manage Maker','/ac/maker/' + r.makerId]]
   if (r.collectionId) return [['View Collection','/so/collection/' + r.collectionId],['My Souls','/so/mine/collections'], ...(r.soulId ? [['View member Soul','/so/soul/' + r.soulId]] : [])]
   if (r.soulId) {
     if (record.kind === 'complete') return [['Open in Soulidity','/so/soul/' + r.soulId],['My Souls','/so/mine'],['Return to Player',record.returnTo],['Back to Maker','/ac/maker/' + record.payload.makerId]]
-    return [['View Soul','/so/soul/' + r.soulId],['My Souls','/so/mine'],['Return to original page',record.returnTo]]
+    return [['View Soul','/so/soul/' + r.soulId],...(record.payload.uploadedWardrobe ? [['Open Wardrobe','/so/wardrobe/' + r.soulId]] : []),['My Souls','/so/mine'],['Return to original page',record.returnTo]]
   }
   if (r.assetId) return [['View ' + (r.delivery === 'collection' ? 'Collection Right' : 'asset'), '/so/' + (record.payload.type === 'collection' ? 'collection' : record.payload.type) + '/' + r.assetId], ['My Souls','/so/mine']]
   return [['Return to original page',record.returnTo]]
@@ -285,10 +305,13 @@ function RequestPage({ record: r }) {
       {r.results.assetId && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
       {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
+      {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],['Holder',roles[r.actor].name]]} />}
+      {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ]]} />}
       {r.error && <Notice variant="warning">{r.error}</Notice>}
       {!final && r.status !== 'archived' && <>
         <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
+        {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
         {p.changes?.length > 0 && <Meta rows={p.changes.map(change => ['Slot update ' + (p.changes.indexOf(change) + 1),change])} />}
         {p.remove?.length > 0 && <Notice variant="warning">Equipment to be removed on listing: {p.remove.join(', ')}. Standalone Items return to the seller’s inventory.</Notice>}
       </>}

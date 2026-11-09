@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-09T03:22:44.761Z",
+  "checkedAt": "2026-11-09T05:24:59.974Z",
   "target": "http://127.0.0.1:8751/",
   "checks": [
     {
@@ -16,15 +16,15 @@
     {
       "name": "Player license, exports, Complete and exact My Souls handoff",
       "status": "pass",
-      "soul": "SOUL-00107",
+      "soul": "SOUL-00108",
       "maker": "MAKER-00101",
-      "oc": "OC-00107",
-      "request": "REQ-00106"
+      "oc": "OC-00108",
+      "request": "REQ-00107"
     },
     {
       "name": "Seven PNG layers, independent body and Gear, apply and named look",
       "status": "pass",
-      "soul": "SOUL-00107",
+      "soul": "SOUL-00108",
       "revision": 2,
       "body": "b",
       "gear": "b"
@@ -32,7 +32,7 @@
     {
       "name": "Cold browser reopen, original artwork, rename and delete saved reference",
       "status": "pass",
-      "soul": "SOUL-00107",
+      "soul": "SOUL-00108",
       "equipmentAfterDelete": {
         "background": "default",
         "body": "b",
@@ -50,35 +50,35 @@
     {
       "name": "J24 direct creation and cancelled issuance resumed without paying storage twice",
       "status": "pass",
-      "soul": "SOUL-00117",
-      "request": "REQ-00116"
+      "soul": "SOUL-00118",
+      "request": "REQ-00117"
     },
     {
       "name": "Import invalid JSON, mapping, Living Content, issue and readback",
       "status": "pass",
-      "soul": "SOUL-00119"
+      "soul": "SOUL-00120"
     },
     {
       "name": "Personal Join role gate, original NFT, success and owner holdings",
       "status": "pass",
-      "soul": "SOUL-00121",
+      "soul": "SOUL-00122",
       "nft": "NFT-STARFARER-001"
     },
     {
       "name": "Collection distinct members, partial failure, unknown query and add later",
       "status": "pass",
-      "collection": "COLL-00123",
-      "request": "REQ-00122",
+      "collection": "COLL-00124",
+      "request": "REQ-00123",
       "issued": [
-        "SOUL-00124",
-        "SOUL-00125"
+        "SOUL-00125",
+        "SOUL-00126"
       ]
     },
     {
       "name": "Soul listing, reprice, delist, buyer decline and original unknown recovery",
       "status": "pass",
-      "soul": "SOUL-00107",
-      "request": "REQ-00132",
+      "soul": "SOUL-00108",
+      "request": "REQ-00133",
       "receipts": 1,
       "buyerBalance": 83
     },
@@ -102,7 +102,7 @@
     {
       "name": "Portable encrypted recovery into a fresh browser with the original request",
       "status": "pass",
-      "request": "REQ-00141",
+      "request": "REQ-00142",
       "originalSignedPhase": 1
     }
   ],

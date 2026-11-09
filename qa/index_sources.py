@@ -27,6 +27,8 @@ def route(code):
     if n <= 3:
         return ('/so/home','Home / Header / Demo wallet','Original brand entry, New menu and local role selection')
     if n <= 17:
+        if code in ('J13C','J13H'):
+            return ('/ac/maker/:maker/composable','CompositionPolicy / ItemStudio / ItemProduct','Fixed and Slot policy, default, Maker release target, storage, Product definition and separate Item issuance')
         if code == 'J13D': return ('/ac/packs/:maker','PackStudio','Pack eligibility, authoring, storage and publication')
         if n in (4,5,17): return ('/ac/studio','MakerLibrary','New maker, local draft library and recovery')
         return ('/ac/maker/:maker','MakerEditor / StudioShell / RequestPage','Original studio shell, tools, versions and simulated publication')
@@ -40,6 +42,8 @@ def route(code):
         return ('/so/soul/:soul/sprite','SoulDetail / Sprite','Validate the original Sprite files, append version, set or clear Active, reopen')
     if n <= 34:
         return ('/so/soul/:soul','SoulDetail / Access / Skills / Memory','Identity, provenance, content and permissions')
+    if n == 36:
+        return ('/so/wardrobe/:soul','WardrobeControls / PackOffer / RequestPage','Read eligible passes, preview exact Pack, attach definitions and choose a Style')
     if n <= 39:
         return ('/so/wardrobe/:soul','WardrobeControls / NativeLoadouts / RequestPage','Seven-layer preview, apply slots, Pack, named-reference library and recovery')
     if n <= 42:
@@ -98,6 +102,8 @@ for file in sorted(Path('dist/assets').rglob('*')):
         source = archive + '!wardrobe-reference/assets/' + name if name in ('body-c.png','gear-c.png') else 'releases/v3/oc-integration/site-v3-oc/assets/' + name
     elif category == 'sprite':
         source = 'releases/v3/oc-integration/sprite-upload/' + name
+    elif category == 'wardrobe-demo':
+        source = 'qa/wayfinder_overlays.py (demo overlay extension)'
     else:
         source = 'baseline/so-exact/web/app/icon.svg'
     assets[str(file)] = {'sha256':sha256(file.read_bytes()).hexdigest(),'bytes':file.stat().st_size,'source':source}

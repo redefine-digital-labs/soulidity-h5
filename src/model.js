@@ -1,3 +1,4 @@
+import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerRelease, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, sourceMatches, starterSelection, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -49,9 +50,9 @@ export function defaultParts() {
 export function makerDraft(id, name, width = 800, height = 800, starter = 'TINY layers') {
   return {
     id, name, width, height, description: 'Make your own archive courier in the Neon Archive.', world: 'Neon Archive', tags: 'oc, archive',
-    license: 'Personal use', parts: starter === 'Blank canvas' ? [] : defaultParts(),
+    license: 'Personal use', parts: starter === 'Blank canvas' ? [] : defaultParts().map(part => ({...part,wardrobeMode:['body','gear'].includes(part.key) ? 'SLOT' : 'FIXED',capacity:1,defaultItem:part.items[0]?.id})),
     colors: [{ id: 'default', name: 'Original', value: '#77c7c2' }], rules: [],
-    composable: true, accessFee: 0, completeFee: 0, royalty: 5, sourceRoyalty: 2, resaleRoyalty: 5,
+    composable: starter !== 'Blank canvas', explicitEquipment: true, admission: starter === 'Blank canvas' ? 'DISABLED' : 'OPEN', itemAssetization: starter !== 'Blank canvas', accessFee: 0, completeFee: 0, royalty: 5, sourceRoyalty: 2, resaleRoyalty: 5,
     persona: 'Curious, composed and warm. Preserve the authorship and context of every story.',
     memory: 'First expedition through the Neon Archive.', draftAt: null,
   }
@@ -61,7 +62,7 @@ export function initialState() {
   const sample = newSoul('SOUL-DEMO-TINY', {
     name: 'TINY Starfarer', description: 'An archive courier from the Neon Archive.', cover: ART.a,
     origin: 'Animacraft', ocId: 'OC-DEMO-TINY', makerId: starter.id, makerVersion: 1, creator: 'player',
-    sourceCreator: 'creator', royalty: 5, sourceRoyalty: 2, world: 'Neon Archive', look: basicLook,
+    sourceCreator: 'creator', royalty: 5, sourceRoyalty: 2, world: 'Neon Archive', look: basicLook, tracks:starter.parts, wardrobeDefinition:wardrobeDefinition(starter),
     ...ocSamples[0], tags: 'oc, archive',
   }, 'player')
   const other = newSoul('SOUL-WAYFINDER', {
@@ -73,11 +74,11 @@ export function initialState() {
   return {
     version: 1, seq: 100, role: 'creator', connected: true,
     makers: [{ id: starter.id, owner: 'creator', status: 'Published', draft: starter, versions: [{ number: 1, data: starter, at: '2026-10-30T12:00:00Z' }], history: [] }],
-    packs: [{ id: 'PACK-ARCHIVE', name: 'Archive Expedition Pack', makerId: starter.id, creator: 'creator', price: 4, slots: ['gear'], edition: 'c', description: 'Expedition Gear C for the TINY wardrobe.', status: 'Published' }],
+    packs: [{ id: 'PACK-ARCHIVE', name: 'Archive Expedition Pack', makerId: starter.id, makerVersion:1, creator: 'creator', price: 4, slots: ['gear'], edition: 'c', description: 'Expedition Gear C for the TINY wardrobe.', status: 'Published' }],
     souls: [sample, other], items: clone(itemSeeds),
     collections: [{ id: 'COLL-ARCHIVE', name: 'TINY Archive Couriers', cover: ART.way, description: 'Archive couriers of the Neon Archive.', capacity: 6, floor: 4, royalty: 5,
       owner: 'creator', creator: 'creator', tradable: true, price: 18, marketRev: 1, members: [other.id] }],
-    requests: [], players: {}, drafts: {}, balances: { creator: 100, player: 100, nft: 100, buyer: 100 }, revenue: {}, activities: [], bookmarks: {}, entitlements: {}, withdrawals: {},
+    products: [], packUsage: {}, requests: [], players: {}, drafts: {}, balances: { creator: 100, player: 100, nft: 100, buyer: 100 }, revenue: {}, activities: [], bookmarks: {}, entitlements: {}, withdrawals: {},
   }
 }
 export function newSoul(id, p, owner) {
@@ -85,10 +86,15 @@ export function newSoul(id, p, owner) {
   return {
     ...clone(p), id, stateId: 'STATE-' + id.slice(5), ocId: p.ocId || 'OC-' + id.slice(5),
     owner, creator: p.creator || owner, epoch: 0, price: null, marketRev: 0,
-    original: look, equipment: look && clone(look), revision: 1, equippedItems: {}, equippedStyles: p.styleRefs || {}, equippedTints: {}, attachedPacks: [],
+    original: look, equipment: look && clone(look), revision: 1, equippedItems: {}, equippedStyles: p.styleRefs || {}, equippedTints: {}, attachedPacks: clone(p.attachedPacks || []),
     loadouts: [], libraryRevision: 0, sprites: [], activeSprite: null,
     memories: p.memory ? [{ id: 'founding', text: p.memory }] : [], grants: [], accessPrices: {}, skills: p.skills || null,
   }
+}
+export function upgradeState(s) {
+  s.products ||= []
+  s.packUsage ||= {}
+  return s
 }
 export function ownerAsset(s, type, id) {
   return s[{ soul: 'souls', item: 'items', collection: 'collections' }[type]]?.find(a => a.id === id)
@@ -132,17 +138,41 @@ function spend(s, actor, amount) {
 function verifyOwner(asset, actor, version) {
   if (!asset || asset.owner !== actor || (version !== undefined && asset.marketRev !== version)) throw new Error('Ownership or listing has changed. Query the receipt, then refresh your quote.')
 }
+function bindWardrobe(s, soul, data, actor) {
+  const errors = definitionErrors(data)
+  if (!data?.composable || errors.length) throw new Error(errors[0] || 'Enable and configure the wardrobe first.')
+  if (!data.parts.some(part => !isSlot(part,data) && part.items.some(item => item.styles.some(publicStyle)))) throw new Error('Add a fixed base layer to preserve the uploaded character.')
+  const id = idFor(s, 'maker')
+  const draft = { ...makerDraft(id,soul.name + ' Wardrobe Source'), ...data, id, name:soul.name + ' Wardrobe Source', cover:soul.cover }
+  s.makers.unshift({ id, owner:actor, status:'Private source', draft:clone(draft), versions:[{ number:1, data:clone(draft), at:new Date().toISOString() }], history:[] })
+  const look = starterSelection(data.parts)
+  Object.assign(soul, { makerId:id, makerVersion:1, wardrobeSource:'Uploaded layers', wardrobeDefinition:wardrobeDefinition(draft),
+    tracks:clone(data.parts), original:clone(look), equipment:look, equippedStyles:{}, revision:Math.max(soul.revision,1) })
+  delete soul.uploadedWardrobe
+  return id
+}
 function appendSoul(s, p, actor, collection = null) {
   if (collection && collection.members.length >= collection.capacity) throw new Error('This Collection is already full.')
   if (p.nftId && (originalNft.owner !== actor || s.souls.some(a => a.nftId === p.nftId))) throw new Error('This original NFT already has a Soul layer or belongs to another wallet.')
   const id = idFor(s, 'soul')
   const soul = newSoul(id, collection ? { ...p, collectionId: collection.id, collectionRoyalty: collection.royalty } : p, actor)
-  if (p.listPrice) { soul.price = Number(p.listPrice); soul.marketRev++ }
+  if (p.uploadedWardrobe) bindWardrobe(s,soul,p.uploadedWardrobe,actor)
+  if (p.listPrice) {
+    if (soul.equipment) throw new Error('Issue the wardrobe-enabled Soul before preparing a separate listing.')
+    soul.price = Number(p.listPrice); soul.marketRev++
+  }
   s.souls.unshift(soul)
   if (collection) collection.members.push(id)
   return id
 }
+function clearEquipmentSlot(soul,key) {
+  soul.equipment[key] = 'none'
+  delete soul.equippedItems[key]
+  delete soul.equippedStyles?.[key]
+  delete soul.equippedTints?.[key]
+}
 function commitPhase(s, r, step) {
+  upgradeState(s)
   const p = r.payload
   const actor = r.actor
   spend(s, actor, step.amount)
@@ -151,26 +181,117 @@ function commitPhase(s, r, step) {
     case 'publishMaker': {
       const m = s.makers.find(x => x.id === p.makerId && x.owner === actor)
       if (!m || m.versions.length !== p.priorVersion) throw new Error('The Maker version changed.')
+      if (m.status === 'Private source') throw new Error('Activate the exact source version from its Soul first.')
+      const errors = definitionErrors(p.data)
+      if (errors.length) throw new Error(errors[0])
       m.versions.push({ number: m.versions.length + 1, data: p.data, at: new Date().toISOString() })
       m.status = 'Published'
       r.results.makerId = m.id
       r.results.version = m.versions.length
       return
     }
+    case 'activateWardrobeMaker': {
+      const m = makerRelease(s,p.makerId,p.version)
+      if (!m || m.maker.owner !== actor || m.maker.status !== 'Private source') throw new Error('This private source is no longer available for activation.')
+      m.maker.status = 'Published'
+      r.results.makerId = m.maker.id
+      r.results.version = m.release.number
+      r.results.soulId = p.soulId
+      return
+    }
+    case 'enableWardrobe': {
+      const soul = ownerAsset(s,'soul',p.id)
+      verifyOwner(soul,actor)
+      if (soul.epoch !== p.epoch || soul.price !== null || soul.original) throw new Error('This Soul is listed, transferred or already has a wardrobe.')
+      bindWardrobe(s,soul,p.data,actor)
+      r.results.soulId = soul.id
+      return
+    }
     case 'publishPack': {
-      const m = s.makers.find(x => x.id === p.makerId && x.owner === actor && x.status === 'Published')
-      if (!m) throw new Error('Publish the source Maker before publishing its Pack.')
+      const m = makerRelease(s,p.makerId,p.makerVersion)
+      if (!m || m.maker.status !== 'Published') throw new Error('Publish the source Maker before publishing its Pack.')
+      if (p.styles) {
+        const errors = packDraftErrors(p,m.data.parts.filter(part => isSlot(part,m.data)).map(part => part.key))
+        if (errors.length) throw new Error(errors[0])
+        if (!m.data.composable) throw new Error('This Maker release uses fixed appearance.')
+      }
       const id = idFor(s, 'pack')
-      s.packs.unshift({ ...p, id, creator: actor, status: 'Published' })
+      s.packs.unshift({ ...p, id, creator: actor, status: m.maker.owner === actor ? 'Published' : 'Awaiting Maker admission', offerRev: 1 })
       r.results.packId = id
       return
     }
+    case 'admitPack': {
+      const pack = s.packs.find(p => p.id === r.payload.packId)
+      const target = pack && makerRelease(s,pack.makerId,pack.makerVersion)
+      if (!pack || target?.maker.owner !== actor || target.maker.status !== 'Published' || pack.status !== 'Awaiting Maker admission' || pack.offerRev !== p.offerRev) throw new Error('Only the Maker controller can admit this pending Pack release.')
+      pack.status = 'Published'
+      pack.offerRev++
+      r.results.managedPackId = pack.id
+      return
+    }
+    case 'packOffer': {
+      const pack = s.packs.find(p => p.id === r.payload.packId)
+      if (!pack || pack.status !== 'Published' || pack.creator !== actor || (pack.offerRev || 0) !== p.offerRev) throw new Error('The Pack offer changed.')
+      pack.offerPaused = p.paused
+      pack.offerRev = (pack.offerRev || 0) + 1
+      r.results.managedPackId = pack.id
+      return
+    }
     case 'packAccess': {
-      if (!s.packs.some(x => x.id === p.packId && x.price === step.amount)) throw new Error('Pack quote changed.')
-      const key = actor + '/' + p.packId
-      if (s.entitlements[key]) throw new Error('This wallet already has Pack access.')
-      s.entitlements[key] = true
-      credit(s, p.creator, step.amount)
+      const pack = s.packs.find(x => x.id === p.packId)
+      if (!pack || pack.status !== 'Published' || pack.offerPaused || pack.price !== step.amount || (p.offerRev !== undefined && p.offerRev !== (pack.offerRev || 0))) throw new Error('Pack quote changed. Return to the Pack to prepare a fresh request.')
+      if (packOwned(s,actor,pack)) throw new Error('This wallet already has Pack access.')
+      const pass = { id:idFor(s,'pass'), packId:pack.id, owner:actor, makerId:pack.makerId, makerVersion:pack.makerVersion, paid:step.amount }
+      s.entitlements[actor + '/' + p.packId] = pass
+      const split = splitPrice(pack,'pack',step.amount)
+      credit(s,pack.creator,split.seller)
+      credit(s,'protocol',split.protocol)
+      r.results.passId = pass.id
+      r.results.heldPackId = pack.id
+      return
+    }
+    case 'publishItemProduct': {
+      const m = makerRelease(s,p.makerId,p.makerVersion)
+      const part = partOf(m?.data,p.slot)
+      if (!m || m.maker.status !== 'Published' || !m.data.composable || !part || !isSlot(part,m.data)) throw new Error('Choose a slot from a published composable Maker release.')
+      const base = p.type === 'Base Item'
+      if (base && (m.maker.owner !== actor || m.data.itemAssetization === false)) throw new Error('The Maker author must enable independent Base Items.')
+      if (!base && (m.data.admission || 'OPEN') === 'DISABLED') throw new Error('The Maker does not accept External Products.')
+      const item = part.items.find(i => i.id === p.baseItem)
+      if (!p.name?.trim() || !p.styles?.length || p.styles.some(x => !publicStyle(x))
+        || base && (!item || p.styles.some(x => !item.styles.some(style => style.id === x.id && style.asset === x.asset && publicStyle(style))))
+        || !base && p.styles.some(x => !x.asset.startsWith('local:') && !x.asset.startsWith('./assets/'))) throw new Error('The Item Product has no verified PNG styles.')
+      const id = idFor(s,'product')
+      s.products.unshift({ ...p,id,author:actor,controller:actor,status:'Active',admission:base ? 'Official' : 'Pending',revision:1,issued:0 })
+      r.results.productId = id
+      return
+    }
+    case 'itemAdmission':
+    case 'itemProductLifecycle':
+    case 'issueItem': {
+      const product = s.products.find(x => x.id === p.productId)
+      if (!product || product.revision !== p.productRevision) throw new Error('Product definition changed. Review the current version.')
+      const m = makerRelease(s,product.makerId,product.makerVersion)
+      if (step.action === 'itemAdmission') {
+        if (m?.maker.owner !== actor || product.type !== 'External Item') throw new Error('Only the Maker controller manages admission.')
+        if (p.admission === 'Open' && (m.data.admission || 'OPEN') !== 'OPEN' || p.admission === 'Certified' && m.data.admission === 'DISABLED') throw new Error('The Maker policy forbids this admission.')
+        product.admission = p.admission
+      } else {
+        if (product.controller !== actor || product.status === 'Archived') throw new Error('Switch to the active Product controller.')
+        if (step.action === 'itemProductLifecycle') product.status = p.status
+        else {
+          if (product.status !== 'Active' || !roles[p.recipient] || product.type === 'External Item' && !['Open','Certified'].includes(product.admission)) throw new Error('Issuance requires an active and admitted Product and a valid recipient.')
+          const id = idFor(s,'item')
+          s.items.unshift({ id, productId:product.id, type:product.type, makerId:product.makerId, makerVersion:product.makerVersion,
+            slot:product.slot, styles:clone(product.styles), cover:product.styles[0].asset, name:product.name, description:product.description,
+            swatches:clone(product.swatches || []), creator:product.author, owner:p.recipient, price:null, marketRev:0 })
+          product.issued++
+          r.results.assetId = id
+          r.results.delivery = 'item'
+        }
+      }
+      product.revision++
+      r.results.productId = product.id
       return
     }
     case 'makerAccess': {
@@ -181,6 +302,23 @@ function commitPhase(s, r, step) {
       return
     }
     case 'createSoul': {
+      if (r.kind === 'complete' && p.packQuote) {
+        const target = makerRelease(s,p.makerId,p.makerVersion)
+        if (!target || target.maker.status !== 'Published') throw new Error('The exact Maker release is unavailable for Complete.')
+        const packIds = Object.values(p.look || {}).map(packIdFor).filter(Boolean)
+        if (packIds.some(id => !s.packs.some(pack => pack.id === id && sourceMatches(pack,p)))) throw new Error('The selected Pack targets another Maker release.')
+        const quote = packCompletionQuote(s,actor,packIds)
+        if (quote.length !== p.packQuote.length || quote.some((row,i) => row.id !== p.packQuote[i].id)) throw new Error('Pack selection and fee quote differ.')
+        const amount = rounded(quote.reduce((sum,row) => sum + row.amount,0))
+        if (amount !== p.packFee || quote.some((q,i) => q.amount !== p.packQuote[i].amount)) throw new Error('A Pack completion quote changed. Review current access and quota.')
+        for (const row of quote) {
+          s.packUsage[row.id] ||= {}
+          s.packUsage[row.id][actor] = (s.packUsage[row.id][actor] || 0) + 1
+          const split = splitPrice({},'pack',row.amount)
+          credit(s,row.creator,split.seller)
+          credit(s,'protocol',split.protocol)
+        }
+      }
       r.results.soulId = appendSoul(s, p, actor)
       if (r.kind === 'complete') credit(s, p.sourceCreator, p.completeFee)
       if (s.drafts[actor + '/' + r.key]) s.drafts[actor + '/' + r.key].newDraft = false
@@ -213,13 +351,22 @@ function commitPhase(s, r, step) {
       verifyOwner(a, actor, p.marketRev)
       if (step.action !== 'delist' && (!Number.isFinite(p.price) || p.price <= 0)) throw new Error('Enter a valid positive listing price.')
       if (p.type === 'soul' && step.action !== 'delist' && p.price < (ownerAsset(s,'collection',a.collectionId)?.floor || 0)) throw new Error('The price is below the Collection member floor.')
-      if (p.type === 'item' && s.souls.some(soul => Object.values(soul.equippedItems).includes(a.id))) throw new Error('Unequip this component before listing it.')
+      if (p.type === 'item' && step.action === 'list') {
+        const occupied = s.souls.find(soul => Object.values(soul.equippedItems).includes(a.id))
+        if (occupied) {
+          const entry = Object.entries(occupied.equippedItems).find(([,id]) => id === a.id)
+          if (occupied.owner !== actor || occupied.price !== null || p.unequip?.soulId !== occupied.id || p.unequip?.revision !== occupied.revision || p.unequip?.key !== entry[0]) throw new Error('Equipment changed. Review the exact removal before listing.')
+          clearEquipmentSlot(occupied,entry[0])
+          const slot = equipmentSlots(occupied.tracks || defaultParts(),occupied.wardrobeDefinition).find(t => t.key === entry[0])
+          if (occupied.wardrobeDefinition?.explicitEquipment && slot?.required) occupied.equipment[slot.key] = slot.defaultItem
+          occupied.revision++
+        }
+      }
       if (p.type === 'collection' && !a.tradable) throw new Error('This right is permanently bound.')
       if (step.action === 'list' && p.type === 'soul' && a.equipment) {
-        a.equipment = Object.fromEntries(slots.map(k => [k, 'none']))
-        a.equippedItems = {}
-        a.equippedStyles = {}
-        a.equippedTints = {}
+        for (const track of equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)) {
+          if (track.equipment) clearEquipmentSlot(a,track.key)
+        }
         a.revision++
       }
       a.price = step.action === 'delist' ? null : p.price
@@ -243,6 +390,11 @@ function commitPhase(s, r, step) {
         a.loadouts = []
         a.libraryRevision++
         a.attachedPacks = []
+        if (a.equipment && a.wardrobeDefinition?.explicitEquipment) {
+          for (const slot of equipmentSlots(a.tracks,a.wardrobeDefinition)) {
+            if (slot.equipment && slot.required && a.equipment[slot.key] === 'none') a.equipment[slot.key] = slot.defaultItem
+          }
+        }
       }
       a.owner = actor
       a.price = null
@@ -253,6 +405,8 @@ function commitPhase(s, r, step) {
     }
     case 'equip':
     case 'attachPack':
+    case 'closeEquipment':
+    case 'reopenEquipment':
     case 'saveLoadout':
     case 'renameLoadout':
     case 'deleteLoadout':
@@ -269,6 +423,20 @@ function commitPhase(s, r, step) {
         if (!a || !canRead({ ...s, role: actor },a,'append-memory')) throw new Error('The append-memory grant has expired or changed.')
       } else verifyOwner(a, actor)
       if (a.epoch !== p.epoch) throw new Error('Soul ownership changed.')
+      if (['closeEquipment','reopenEquipment'].includes(step.action)) {
+        if (!a.original || a.price !== null || a.revision !== p.revision) throw new Error('The equipment source changed or the Soul is listed.')
+        const tracks = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)
+        if (step.action === 'closeEquipment') {
+          if (!a.equipment || tracks.some(t => t.equipment && a.equipment[t.key] && a.equipment[t.key] !== 'none')) throw new Error('Unequip all optional selections before closing.')
+          a.equipment = null
+          a.attachedPacks = []
+        } else {
+          if (a.equipment) throw new Error('An equipment binding already exists.')
+          a.equipment = Object.fromEntries(tracks.map(t => [t.key, t.equipment ? a.wardrobeDefinition?.explicitEquipment && t.required ? t.defaultItem : 'none' : a.original[t.key] || 'none']))
+          a.equippedStyles = Object.fromEntries(tracks.filter(t=>!t.equipment && a.styleRefs?.[t.key]).map(t=>[t.key,a.styleRefs[t.key]]))
+        }
+        a.revision++
+      }
       if (['equip', 'attachPack'].includes(step.action) && (!a.equipment || a.price !== null)) throw new Error('Wardrobe actions require an unlisted compatible Soul.')
       if (step.action.endsWith('Loadout') || step.action === 'renewLoadouts') {
         if (p.libraryRevision !== a.libraryRevision) throw new Error('Library revision changed. Query and rebase the saved request.')
@@ -286,13 +454,42 @@ function commitPhase(s, r, step) {
       }
       if (step.action === 'equip') {
         if (a.revision !== p.revision) throw new Error('Equipment revision changed. Refresh and review again.')
-        for (const id of Object.values(p.itemRefs || {})) {
-          const item = ownerAsset(s, 'item', id)
-          verifyOwner(item, actor)
-          if (item.price !== null || s.souls.some(other => other.id !== a.id && Object.values(other.equippedItems).includes(id))) {
-            throw new Error('Remove the item from its other equipment or listing first.')
+        const used = new Set()
+        const tracks = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)
+        for (const track of tracks) {
+          const key = track.key
+          const id = p.itemRefs?.[key]
+          const value = p.look[key] || 'none'
+          const styleKey = p.styles?.[key]
+          const unchanged = (a.equipment[key] || 'none') === value && (a.equippedItems[key] || '') === (id || '') && (a.equippedStyles?.[key] || '') === (styleKey || '')
+            && (a.equippedTints?.[key] || '') === (p.tints?.[key] || '')
+          if (!track.equipment) {
+            if (!unchanged) throw new Error(track.name + ' is fixed in the base appearance.')
+            continue
+          }
+          if (id) {
+            const item = ownerAsset(s,'item',id)
+            verifyOwner(item,actor)
+            const error = itemCompatibility(s,item,a,key)
+            if (error && !unchanged) throw new Error(error)
+            if (used.has(id) || item.price !== null || s.souls.some(other => other.id !== a.id && Object.values(other.equippedItems).includes(id))) throw new Error('A listed or occupied Item cannot be used in this slot.')
+            if (value !== (item.productId ? 'owned-' + id : item.style) || item.styles?.length && !item.styles.some(style => style.id === styleKey)) throw new Error('The Item style does not belong to this component.')
+            if (p.tints?.[key] && item.swatches && !item.swatches.some(c => c.value === p.tints[key])) throw new Error('This Component does not offer that color.')
+            used.add(id)
+          } else if (packIdFor(value)) {
+            const pack = s.packs.find(p => p.id === packIdFor(value))
+            if (!pack || !sourceMatches(pack,a) || !packOwned(s,actor,pack) || !a.attachedPacks.includes(pack.id)
+              || !packStyles(pack).some(style => style.slot === track.partKey && (value === pack.id || value === pack.id + '/' + style.id))) throw new Error('Open and attach the eligible Pack before selecting its Style.')
+          } else if (value === 'none') {
+            if (a.wardrobeDefinition?.explicitEquipment && track.required && !unchanged) throw new Error(track.name + ' requires its included default or another eligible style.')
+          } else {
+            const item = track.items.find(i => i.id === value)
+            if (!item?.styles.some(style => publicStyle(style) && (!styleKey || style.id === styleKey))) throw new Error('This Maker style is unavailable for ' + track.name + '.')
           }
         }
+        if (Object.keys(p.look).some(key => !tracks.some(t => t.key === key)) || Object.keys(p.itemRefs || {}).some(key => !tracks.some(t => t.key === key))) throw new Error('The equipment target contains an unknown slot.')
+        const selected = new Set(Object.entries(p.look).map(([key,value]) => key.split('@')[0] + ':' + value))
+        if (a.wardrobeDefinition?.rules?.some(([left,right]) => selected.has(left) && selected.has(right))) throw new Error('The Maker excludes this equipment combination.')
         a.equipment = clone(p.look)
         a.equippedItems = clone(p.itemRefs || {})
         a.equippedStyles = clone(p.styles || {})
@@ -300,8 +497,9 @@ function commitPhase(s, r, step) {
         a.revision++
       }
       if (step.action === 'attachPack') {
-        if (!s.packs.some(pack => pack.id === p.packId && pack.makerId === a.makerId && (pack.creator === actor || s.entitlements[actor + '/' + pack.id]))) throw new Error('An eligible Pack is required.')
-        if (!a.attachedPacks.includes(p.packId)) a.attachedPacks.push(p.packId)
+        if (!s.packs.some(pack => pack.id === p.packId && sourceMatches(pack,a) && packOwned(s,actor,pack))) throw new Error('An eligible Pack is required.')
+        if (a.attachedPacks.includes(p.packId)) throw new Error('This Pack is already attached.')
+        a.attachedPacks.push(p.packId)
       }
       if (step.action === 'sprite') a.sprites.push({ id: idFor(s, 'sprite'), ...p.sprite })
       if (step.action === 'spriteActive') {
@@ -424,7 +622,8 @@ export function layerSpec(look, parts = defaultParts(), styles = {}, itemRefs = 
     if (!part.visible || !itemKey || itemKey === 'none') return []
     const item = part.items.find(x => x.id === itemKey)
     const style = item?.styles.find(x => x.id === styles[part.key]) || item?.styles[0]
-    const fallback = names[part.key]?.[itemKey] && itemLayer(part.key, itemKey)
+    const sourcePart = part.partKey || part.key
+    const fallback = names[sourcePart]?.[itemKey] && itemLayer(sourcePart, itemKey)
     if (!style && !fallback) return []
     if (style?.visible === false || (style?.condition && !Object.entries(look).some(([key,value]) => keys.has(key) && `${key}:${value}` === style.condition))) return []
     return [{ slot: part.key, ...style, asset: style?.asset || fallback, ref: itemRefs[part.key] }]

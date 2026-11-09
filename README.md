@@ -39,3 +39,9 @@
 ## 原型边界
 
 Maker Editor 的 UI 外壳、Soulidity 的导航和表单原组件、Named loadouts 和 Sprite JSON 校验沿原前端。账本、角色、跨站接续、分段收据、受控外部 Item 配色、Pack 作者工作台和七层试穿比较使用本地适配。两站已有线上资产、授权及链上状态由正式产品负责；站内的 Community、Docs 与 Desktop 入口说明了外部交接。v3 中的长批次采用同一可逐批执行的模型，随附示例为两位有原始资料的角色。
+
+## v1.1 装备与 Pack
+
+[按角色验收表](ROLE-ACCEPTANCE.md) 把上传者、Maker 作者、装备发行者、Pack 作者、审核者、玩家、买家和二手持有人分开。现有 Soul 的详情会按持有及挂牌状态提供「预览／撤单／购买／配置」入口。Wayfinder 可直接试穿，再给同一 Soul 绑定分层配置。作者通过 Item Studio 分开创建 Product 定义和发行钱包 Item。Pack 市场与持有页分别显示报价和凭证，Maker 版本、一次性访问价与 Player Complete 费用和配额各自核对。
+
+额外跑 `node qa/equipment-browser.mjs` 走新旧角色视角，结果见 [equipment-result.json](qa/equipment-result.json)。本地独立数据保留 v1 存档。

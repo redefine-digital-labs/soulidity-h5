@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-11-09T05:24:58.634Z",
+  "target": "http://127.0.0.1:8751/",
+  "checks": [
+    {
+      "name": "Wayfinder exact deep link from listed seller to buyer, then same-Soul equipment",
+      "status": "pass",
+      "soul": "SOUL-WAYFINDER",
+      "owner": "buyer",
+      "source": "MAKER-00103"
+    },
+    {
+      "name": "User A uploads real PNGs in J24, rejects wrong dimensions, and keeps optional two-position wardrobe",
+      "status": "pass",
+      "soul": "SOUL-00108",
+      "source": "MAKER-00109"
+    },
+    {
+      "name": "Maker author uploads blank-canvas Layers, fixed/default/Slot policy, then publishes version",
+      "status": "pass",
+      "maker": "MAKER-00112"
+    },
+    {
+      "name": "Maker author publishes Base Product and issues a distinct Item to a wallet",
+      "status": "pass",
+      "product": "PRODUCT-00115",
+      "item": "ITEM-00117"
+    },
+    {
+      "name": "External author, Maker admission, seller listing, buyer delivery and exact wardrobe slot",
+      "status": "pass",
+      "product": "PRODUCT-00119",
+      "item": "ITEM-00122",
+      "soul": "SOUL-00126"
+    },
+    {
+      "name": "Item holder re-lists equipped Item atomically and incompatible Maker blocks use",
+      "status": "pass",
+      "item": "ITEM-00122",
+      "resaleBuyer": "player"
+    },
+    {
+      "name": "Independent paid Pack author, Maker approval, rejected and unknown purchase resume",
+      "status": "pass",
+      "pack": "PACK-00131",
+      "pass": "PASS-00134",
+      "request": "REQ-00133"
+    },
+    {
+      "name": "Pack buyer attaches to existing Soul, applies Style, then uses free and paid Player Complete",
+      "status": "pass",
+      "attachedSoul": "SOUL-00126",
+      "freeFee": 0,
+      "secondFee": 2
+    },
+    {
+      "name": "Fresh Wayfinder seller delists, cancels setup safely, and restores draft",
+      "status": "pass",
+      "soul": "SOUL-WAYFINDER",
+      "request": "REQ-00102",
+      "owner": "creator"
+    },
+    {
+      "name": "Existing v1 wallet state and narrow viewport readback",
+      "status": "pass",
+      "widths": [
+        390,
+        320
+      ],
+      "legacyPass": "player/PACK-ARCHIVE"
+    }
+  ],
+  "errors": []
+}

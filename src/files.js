@@ -104,3 +104,15 @@ export async function restoreDemoFiles(files) {
     return store.count()
   })
 }
+
+export async function readLayer(file, expected) {
+  if (!file || file.type !== 'image/png') throw new Error('Choose a PNG source file.')
+  if (file.size > 12 * 1024 * 1024) throw new Error('Choose a PNG under 12 MB.')
+  let bitmap
+  try { bitmap = await createImageBitmap(file) } catch { throw new Error('This PNG cannot be decoded.') }
+  const { width, height } = bitmap
+  bitmap.close()
+  if (width > 2048 || height > 2048 || width < 16 || height < 16) throw new Error('Use a canvas between 16 and 2048 px on each edge.')
+  if (expected && (expected.width !== width || expected.height !== height)) throw new Error('PNG must match the Maker canvas ' + expected.width + ' × ' + expected.height + ' px.')
+  return { asset:await storeFile(file), width, height, name:file.name, size:file.size }
+}

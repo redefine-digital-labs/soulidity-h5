@@ -29,7 +29,7 @@ export function useNativeLoadouts({ snapshot }) {
         sourceDefinitionId: isPack ? itemKey : soul.makerId, accessSubject: itemRef || soul.makerId }
     }),
   })
-  const rows = soul.loadouts.map(l => ({ ...l, selectionCount: Object.values(l.look).filter(v => v && v !== 'none').length, slotCount: trackKeys.length, content: content(l) }))
+  const rows = soul.loadouts.map(l => ({ ...l, selectionCount: trackKeys.filter(key => l.look[key] && l.look[key] !== 'none').length, slotCount: trackKeys.length, content: content(l) }))
   const operation = (kind, title, payload) => app.request({ key, kind, title, payload: { ...payload, id: soul.id, name: payload.name || soul.name, epoch: soul.epoch, libraryRevision: soul.libraryRevision },
     phases: [phase('Review private storage cost',.02),phase('Approve private library update',.02,kind)] })
   const command = cmd => {

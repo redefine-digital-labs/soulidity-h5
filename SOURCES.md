@@ -31,3 +31,9 @@
 ## 补设计与适配边界
 
 独立演示的共用钱包、请求和回执页面、可移植加密备份、跨品牌导航、资产卡交易结果、Pack 作者工作台、试穿 A/B/C 对照和局部无数据说明属于原型适配。原始 PNG 由 Canvas 按 Part 顺序实时合成。原成图固定保留，装备和已存搭配分别以修订和引用读取。原 v3 需要真实网络的许可、交易到期与存储行为，在这里使用可重放的演示阶段。Creator 和 Player 的品牌、编辑器和具体配置保留原入口，签名、上传和资产状态通过浏览器演示服务完成。
+
+## v1.1 依据
+
+- Creator 的 Fixed、Composable、Slot、Required default、容量、第三方准入与独立 Item 对照 `baseline/ac-exact/maker-workspace-v8-view.js` 的 Composable Items 区和 `maker-workspace-i18n.js`。外部 Product 的存储、认证、准入、钱包发行及生命周期对照 `maker-v8-composable-controller.js`。实现位于 `src/equipment-ui.jsx` 和 `src/equipment.js`。
+- Pack 独立访问政策、完成费用与额度来自 `baseline/ac-exact/maker-v8-pack-controller.js`。Wardrobe 内附加定义与装备分离，对照 `baseline/so-exact/web/components/souls/native-wardrobe.tsx`、J36/J36B 与 `screens/so31-pack-access.png`、`screens/so32-pack-content.png`。
+- 直接上传图层启用已有 Soul、公开只读试穿和将私有源激活为可复用版本属于原型扩展。Wayfinder 原成图仍用原 ZIP，演示 Signal overlay 由 `qa/wayfinder_overlays.py` 生成，来源在资产清单单列。配置后的私有源仍属于创建它的钱包，Soul 转售转移该 Soul 的使用权。

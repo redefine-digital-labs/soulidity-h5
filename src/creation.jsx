@@ -5,6 +5,9 @@ import { download, getFile, loadSample, storeFile } from './files'
 import { FlowBar } from './vendor/flow-bar'
 import { Art, Back, Badge, Button, CheckField, CoverPicker, Field, FileField, FormActions, Link, Meta, Notice, PageTitle, Row, TextContent, Tile, useApp } from './ui'
 import { TradeActions } from './trade'
+import { LayerSetup, layeredReady } from './equipment-ui'
+import { isSlot, starterSelection } from './equipment'
+import { Composition } from './ui'
 
 export const stages = {
   create: ['Basic Info','Living Content','Preview & Confirm','Pay Fee','Result'],
@@ -13,7 +16,7 @@ export const stages = {
   collection: ['Collection Info','Add Souls','Preview & Launch','Pay Fee','Result'],
   member: ['Basic Info','Living Content','Preview & Confirm','Pay Fee','Result'],
 }
-const defaults = { name: '', description: '', tags: 'oc, archive', cover: '', persona: '', memory: '', royalty: 5, skills: null, list: false, listPrice: 10, capacity: 8, floor: 4, tradable: true, members: [], batchMode: 'later', sourceType: 'JSON file', mapping: {} }
+const defaults = { name: '', description: '', tags: 'oc, archive', cover: '', persona: '', memory: '', royalty: 5, skills: null, list: false, listPrice: 10, capacity: 8, floor: 4, tradable: true, members: [], batchMode: 'later', sourceType: 'JSON file', mapping: {}, appearance:'cover', uploadedWardrobe:null }
 const memberDescription = ['An archive courier who preserves stories in the Neon Archive.','A route-finding companion who guides couriers through the Neon Archive.']
 async function exampleMember(i) {
   return { ...await loadSample(i), name: 'TINY ' + (i === 1 ? 'Starfarer' : 'Wayfinder'), description: memberDescription[i - 1], world: 'Neon Archive', tags: 'oc, archive', royalty: 5, origin: 'Collection member' }
@@ -75,6 +78,9 @@ export function Creation({ kind, target }) {
   const previewStep = kind === 'import' ? 3 : 2
   const current = Math.min(d.step, previewStep)
   const isCollection = kind === 'collection'
+  const canLayer = ['create','import','member','join'].includes(kind)
+  const layered = canLayer && d.appearance === 'layers'
+  const validAppearance = !layered || layeredReady(d.uploadedWardrobe)
   const joinedAlready = kind === 'join' && app.state.souls.some(s => s.nftId === originalNft.id)
   const setField = (key, value) => set({ [key]: value })
   const field = (label, key, props = {}) => <Field label={label} value={d[key]} onChange={v => setField(key,props.type === 'number' ? +v : v)} {...props} />
@@ -116,6 +122,8 @@ export function Creation({ kind, target }) {
   function next(e) {
     e.preventDefault()
     if (current === previewStep) return begin()
+    const appearanceStep = kind === 'import' ? 2 : 1
+    if (current === appearanceStep && !validate(validAppearance,'Enable the wardrobe and complete at least one Slot with an uploaded PNG.')) return
     if (kind === 'import') {
       if (current === 1 && !validate(d.source, 'Select and parse a valid source file.')) return
       if (current === 2 && !validate(d.name.trim() && d.cover && d.persona.trim() && d.memory.trim(), 'Complete the name, cover, persona, and founding memory.')) return
@@ -131,10 +139,11 @@ export function Creation({ kind, target }) {
   }
   function begin() {
     if (!eligible) return app.wallet()
-    if (d.list && !validate(Number.isFinite(d.listPrice) && d.listPrice > 0 && d.listPrice <= 100, 'Enter a listing price between 0 and 100 demo USDC.')) return
+    if (!validate(validAppearance,'Return to Living Content and complete the wardrobe setup.')) return
+    if (d.list && !layered && !validate(Number.isFinite(d.listPrice) && d.listPrice > 0 && d.listPrice <= 100, 'Enter a listing price between 0 and 100 demo USDC.')) return
     const origin = { create: 'Direct create', import: 'Import', join: 'Personal Join', member: 'Collection member', collection: 'Collection' }[kind]
     const common = { name: d.name.trim(), description: d.description, tags: d.tags, cover: d.cover, persona: d.persona, memory: d.memory, skills: d.skills, royalty: d.royalty, origin,
-      listPrice: d.list ? +d.listPrice : null }
+      listPrice: d.list && !layered ? +d.listPrice : null, ...(layered ? { uploadedWardrobe:d.uploadedWardrobe } : {}) }
     const payload = isCollection ? {
       ...common, capacity: d.capacity, floor: d.floor, tradable: d.tradable, members: d.batchMode === 'bulk' ? d.members : [], listPrice: d.tradable ? common.listPrice : null,
     } : { ...common, ...(kind === 'import' ? { sourceName: d.sourceName, mapping: d.mapping } : {}),
@@ -200,6 +209,12 @@ export function Creation({ kind, target }) {
           }} />
           {d.skills && <Button size="sm" variant="outline" onClick={() => setField('skills',null)}>Remove skills</Button>}
         </section>}
+        {canLayer && current === (kind === 'import' ? 2 : 1) && <section className="panel stack">
+          <Row><h3>Appearance &amp; wardrobe</h3><Badge>Prototype extension</Badge></Row>
+          <Field label="Appearance mode" value={d.appearance || 'cover'} options={[[ 'cover','Use the uploaded cover' ],['layers','Set up wardrobe from PNG layers']]} onChange={appearance => set({appearance,list:false})}/>
+          {layered ? <LayerSetup value={d.uploadedWardrobe} allowSample={kind === 'member'} onChange={uploadedWardrobe => set({uploadedWardrobe})} />
+            : <p className="muted">A cover shows one finished image. You can add a structured wardrobe with separate PNG layers during setup or later from the Soul detail.</p>}
+        </section>}
         {current === 1 && isCollection && <section className="panel stack">
           <Field label="Add members" value={d.batchMode} onChange={v => setField('batchMode',v)} options={[[ 'later','Launch empty · add members later' ],['bulk','Bulk create from a folder']]} />
           {d.batchMode === 'bulk' && <>
@@ -224,7 +239,12 @@ export function Creation({ kind, target }) {
             ...(isCollection ? [['Capacity',d.capacity],['Member floor',currency(d.floor)],['Collection Right',d.tradable ? 'Tradable' : 'Permanently bound'],['Members',d.batchMode === 'bulk' ? d.members.length : 0]] : [])]} />
           {isCollection ? d.batchMode === 'bulk' && d.members.map((m,i) => <details className="preview-detail" key={i}><summary>{i + 1} · {m.name} <Badge color="success">Ready</Badge></summary><div className="split"><Art src={m.cover} alt={m.name}/><div><pre>{m.persona}</pre><pre>{m.memory}</pre></div></div></details>)
             : <div className="fields two"><details className="preview-detail"><summary>Soul Character</summary><pre>{d.persona}</pre></details><details className="preview-detail"><summary>Founding Memory</summary><pre>{d.memory}</pre></details></div>}
-          {kind !== 'join' && (!isCollection || d.tradable) && <><CheckField label={isCollection ? 'List Collection Right at launch' : 'List this Soul at launch'} checked={d.list} onChange={v => setField('list',v)} />{d.list && field('Listing price (demo USDC)','listPrice',{type:'number',min:.01,max:100,step:.01,required:true})}</>}
+          {layered && <div className="stack">
+            <Notice variant="success">Wardrobe enabled for this Soul. The uploaded cover stays separate from the equipment preview.</Notice>
+            <Meta rows={[[ 'Equipment Parts',d.uploadedWardrobe.parts.filter(part => isSlot(part,d.uploadedWardrobe)).map(part => part.name).join(', ') ],['Source','Versioned private uploaded layers']]}/>
+            <div className="layer-preview"><Composition look={starterSelection(d.uploadedWardrobe.parts)} parts={d.uploadedWardrobe.parts} width={d.uploadedWardrobe.width} height={d.uploadedWardrobe.height} label="Initial equipment preview" /></div>
+          </div>}
+          {!layered && kind !== 'join' && (!isCollection || d.tradable) && <><CheckField label={isCollection ? 'List Collection Right at launch' : 'List this Soul at launch'} checked={d.list} onChange={v => setField('list',v)} />{d.list && field('Listing price (demo USDC)','listPrice',{type:'number',min:.01,max:100,step:.01,required:true})}</>}
           <Notice>Review storage and issuance as separate phases. Completed phases remain available if you pause or cancel a later review.</Notice>
         </section>}
         {error && <Notice variant="warning">{error}</Notice>}

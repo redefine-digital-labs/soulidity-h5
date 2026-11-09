@@ -78,6 +78,7 @@ try {
   })
   await check('Pack authoring, publication and Player eligibility',async () => {
     await goto('/ac/packs/' + maker)
+    await click('Use Expedition Pack sample')
     await click('Review Pack publication')
     await click('Publish Pack')
     await approve(2)
@@ -223,7 +224,7 @@ try {
     await click('View Soul')
     assert.equal(await page.getByTestId('detail-soul').textContent(),id)
     assert.equal((await storage()).requests.find(r=>r.id===request).receipts.length,2)
-    await page.getByText(/Wardrobe requires a composable Animacraft source/).waitFor()
+    await page.getByText(/Add aligned PNG layers and configure at least one slot/).waitFor()
     return { soul:id,request }
   })
   await check('Import invalid JSON, mapping, Living Content, issue and readback',async () => {
@@ -349,7 +350,9 @@ try {
     assert.equal(r.receipts.length,1)
     assert.equal(s.souls.find(s=>s.id===soul).owner,'buyer')
     assert.equal(s.souls.find(s=>s.id===soul).epoch,1)
-    assert(Object.values(s.souls.find(s=>s.id===soul).equipment).every(v=>v==='none'))
+    const sold = s.souls.find(s=>s.id===soul)
+    assert.equal(sold.equipment.body,'none'); assert.equal(sold.equipment.gear,'none')
+    assert.equal(sold.equipment.face,'default')
     assert(s.revenue.player > 15)
     await click('My Souls')
     await page.getByText(soul,{exact:true}).waitFor()

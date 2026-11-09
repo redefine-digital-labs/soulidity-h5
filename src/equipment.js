@@ -1,0 +1,109 @@
+export const slotPart = key => key.split('@')[0]
+export const isSlot = (part, data = {}) => data.explicitEquipment ? part.wardrobeMode === 'SLOT' : true
+export const capacityOf = part => part.wardrobeMode === 'SLOT' ? Number(part.capacity || 1) : 1
+export const publicStyle = style => style.visible !== false && !!style.asset
+export function wardrobeDefinition(data) {
+  return data && {
+    explicitEquipment: !!data.explicitEquipment, composable: data.composable,
+    itemAssetization: data.itemAssetization ?? true, admission: data.admission || 'OPEN',
+    width: data.width, height: data.height, colors: data.colors || [], rules:data.rules || [], parts: data.parts || [],
+  }
+}
+export function equipmentSlots(parts, definition = {}) {
+  return parts.flatMap(part => {
+    if (!isSlot(part,definition)) return [{ ...part, equipment: false }]
+    return Array.from({ length: capacityOf(part) }, (_,i) => ({
+      ...part, equipment: true, key: i ? part.key + '@' + (i+1) : part.key, partKey:part.key,
+      name: capacityOf(part) > 1 ? part.name + ' · ' + (i + 1) : part.name, required: !i && part.required,
+    }))
+  })
+}
+export function definitionErrors(data) {
+  if (!data?.composable || !data.explicitEquipment) return []
+  const parts = data.parts.filter(p => isSlot(p,data))
+  const errors = []
+  if (!parts.length) errors.push('Configure at least one Wardrobe Slot.')
+  for (const part of parts) {
+    const usable = part.items.some(i => i.styles.some(publicStyle))
+    if (!usable) errors.push(part.name + ' needs a visible PNG style.')
+    if (!Number.isInteger(+part.capacity) || +part.capacity < 1 || +part.capacity > 3) errors.push(part.name + ' needs capacity 1–3 in this demo.')
+    if (part.required && !part.items.some(i => i.id === part.defaultItem && i.styles.some(s => publicStyle(s) && !s.condition))) {
+      errors.push(part.name + ' needs an included unconditional default.')
+    }
+  }
+  return errors
+}
+export function starterSelection(parts) {
+  return Object.fromEntries(parts.map(p => [p.key,p.defaultItem || p.items.find(i => i.styles.some(publicStyle))?.id || 'none']))
+}
+export function makerRelease(state,id,version) {
+  const maker = state.makers.find(m => m.id === id)
+  const release = version ? maker?.versions.find(v => v.number === version) : maker?.versions.at(-1)
+  return release && { maker,release,data:release.data }
+}
+export const sourceMatches = (ref,soul) => ref.makerId === soul.makerId && (!ref.makerVersion || ref.makerVersion === soul.makerVersion)
+export function partOf(data,key) {
+  return data?.parts?.find(p => p.key === slotPart(key))
+}
+export function itemCompatibility(state,item,soul,key = item.slot) {
+  if (item.slot !== slotPart(key)) return 'Different Part'
+  if (item.makerId && !sourceMatches(item,soul)) return 'Different Maker or release'
+  if (!item.makerId && soul.wardrobeSource === 'Uploaded layers') return 'Choose a Component published for this uploaded source'
+  const definition = soul.wardrobeDefinition
+  const part = definition && partOf(definition,key)
+  if (definition && (!part || !isSlot(part,definition))) return 'This Part is fixed'
+  if (definition?.itemAssetization === false && item.type === 'Base Item') return 'Base item assets are disabled for this release'
+  if (item.productId) {
+    const product = state.products?.find(p => p.id === item.productId)
+    if (!product) return 'Product definition is unavailable'
+    if (product.type === 'External Item' && !['Open','Certified'].includes(product.admission)) return 'External Product requires Maker admission'
+  }
+  return ''
+}
+export function packStyles(pack) {
+  return pack.styles?.length ? pack.styles : pack.slots.map(slot => ({
+    id:'legacy-' + slot, slot, label:pack.styleName || pack.name, asset:pack.asset || './assets/layers/' + slot + '-' + pack.edition + '.png',
+  }))
+}
+export const packItemKey = (pack, style) => pack.styles?.length ? pack.id + '/' + style.id : pack.id
+export const packIdFor = key => typeof key === 'string' && key.startsWith('PACK-') ? key.split('/')[0] : null
+export function heldPackPass(state,role,id) {
+  const record = state.entitlements[role + '/' + id]
+  if (record === true) return { id:'PASS-' + id + '-' + role, packId:id, owner:role, migrated:true }
+  return record || null
+}
+export function makerAccess(state,role,makerId,version) {
+  const m = makerRelease(state,makerId,version)
+  return !!m && (!Number(m.data.accessFee) || m.maker.owner === role || !!state.entitlements[role + '/' + makerId + '/' + version])
+}
+export function packOwned(state,role,pack) {
+  if (!pack || pack.status !== 'Published') return false
+  if (pack.creator === role) return true
+  if (heldPackPass(state,role,pack.id)) return true
+  return pack.accessKind === 'INCLUDED_WITH_MAKER' && makerAccess(state,role,pack.makerId,pack.makerVersion)
+}
+export function packCompletionQuote(state,role,ids) {
+  const rows = [...new Set(ids)].map(id => {
+    const pack = state.packs.find(p => p.id === id)
+    if (!pack || !packOwned(state,role,pack)) throw new Error('A selected Pack is missing access in this wallet.')
+    const policy = pack.completion || { mode:'UNLIMITED_FREE' }
+    const used = state.packUsage?.[id]?.[role] || 0
+    const total = Object.values(state.packUsage?.[id] || {}).reduce((sum,count) => sum + count,0)
+    if (policy.totalCap && total >= policy.totalCap) throw new Error(pack.name + ' has reached its completion cap.')
+    const needsFee = policy.mode === 'PAID_EVERY_TIME' || policy.mode === 'FREE_QUOTA_THEN_PAID' && used >= policy.freeQuota
+    if (policy.mode === 'FREE_QUOTA_THEN_BLOCK' && used >= policy.freeQuota) throw new Error(pack.name + ' has no free completions left for this wallet.')
+    return { id, name:pack.name, creator:pack.creator, amount:needsFee ? Number(policy.price) : 0, used, remaining:policy.freeQuota ? Math.max(0,policy.freeQuota-used) : null }
+  })
+  return rows
+}
+export function packDraftErrors(d, validSlots) {
+  const errors = []
+  if (!d.name.trim()) errors.push('Enter a Pack name.')
+  if (!d.styles?.length || d.styles.some(s => !s.label.trim() || !s.asset || !validSlots.includes(s.slot))) errors.push('Add at least one PNG style for a compatible Part.')
+  if (d.accessKind === 'PAID' && (!Number.isFinite(+d.price) || +d.price <= 0 || +d.price > 100)) errors.push('Set a positive access price up to 100 demo USDC.')
+  const policy = d.completion
+  if (['PAID_EVERY_TIME','FREE_QUOTA_THEN_PAID'].includes(policy.mode) && (!(policy.price > 0) || policy.price > 100)) errors.push('Set a positive completion fee up to 100 demo USDC.')
+  if (policy.mode.startsWith('FREE_QUOTA') && (!Number.isInteger(policy.freeQuota) || policy.freeQuota < 1 || policy.freeQuota > 100)) errors.push('Free quota must be 1–100 per wallet.')
+  if (policy.totalCap && (!Number.isInteger(policy.totalCap) || policy.totalCap > 1000 || policy.totalCap < 0)) errors.push('Total completion cap must be 0–1,000.')
+  return errors
+}
