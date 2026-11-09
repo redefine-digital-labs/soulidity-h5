@@ -30,7 +30,7 @@ const dialog = page => page.getByRole('dialog', { name: 'Demo wallet' })
 const take = async (page, name) => {
   await page.locator('.toast').waitFor({ state: 'hidden' })
   await page.evaluate(() => Promise.all([...document.images].map(image => image.decode().catch(() => {}))))
-  await page.screenshot({ path: resolve(output, name + '.png'), fullPage: true })
+  await page.screenshot({ path: resolve(output, name + '.png'), fullPage: true, animations: 'disabled' })
 }
 async function connect(page, name) {
   await page.locator('.wallet-button').click()
