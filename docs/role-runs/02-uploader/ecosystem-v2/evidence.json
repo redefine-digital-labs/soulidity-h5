@@ -1,0 +1,698 @@
+{
+  "scope": "H5 demo only; each run starts with a separate browser ledger",
+  "entry": "/journeys/index.html#02-uploader",
+  "productCommit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "publicationCommit": "cc5cf99f71f1ae359f617a3e1f972f538744a93d",
+  "prototypeQA": {
+    "sceneCount": 52,
+    "h5SceneCount": 43,
+    "productionDesignCount": 9,
+    "viewportWidths": [
+      1440,
+      390,
+      320
+    ]
+  },
+  "runs": [
+    {
+      "run": "desktop",
+      "browser": "156.0.8078.80",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "paths": {
+        "s01": {
+          "id": "SOUL-00102",
+          "oc": "OC-00102",
+          "state": "STATE-00102",
+          "req": "REQ-00101",
+          "signed": "REQ-00101/2/2",
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "amount": 0.04
+            },
+            {
+              "ref": "REQ-00101/2/2",
+              "amount": 0.06
+            }
+          ],
+          "cover": {
+            "width": 1024,
+            "height": 1024,
+            "hash": "ee7a7e364172423afa6d96c88920177c42aa4b3a69b74bb0c0bf90cfc16fa831"
+          },
+          "characterSha256": "7919b39b979ccc945749cf847f9856aa4aa2df904876c7bca01f5c20ea14ef77",
+          "memorySha256": "cfa11618d01bc0c83d5cc53490986d0a54f3bcf141a1c91adb8e04b1cf679084",
+          "download": "soul.md",
+          "memoryMethod": "visible-text-equality",
+          "freshTab": true
+        },
+        "listing": {
+          "id": "SOUL-00104",
+          "req": "REQ-00103",
+          "price": 7,
+          "cover": {
+            "width": 1024,
+            "height": 1024,
+            "hash": "599e359e3761bffcb4ea9e11f485d0d0f483bb9a0752fed3fc2488793a3551a5"
+          }
+        },
+        "s02": {
+          "id": "SOUL-00106",
+          "req": "REQ-00105",
+          "amberReq": "REQ-00108",
+          "removeReq": "REQ-00109",
+          "revision": 3,
+          "baseOnly": "ead78915b81a12dbed31b5d8bec47d1a1a9b1c4c70b60505ecaeb7a17726977a",
+          "original": {
+            "width": 1024,
+            "height": 1024,
+            "hash": "b6c29770e7d799f92a0f16bdaa68f348b62e0a47b195f1dce22b2b4e331ed65c"
+          },
+          "maker": "MAKER-00107",
+          "cover": {
+            "width": 1024,
+            "height": 1024,
+            "hash": "b6c29770e7d799f92a0f16bdaa68f348b62e0a47b195f1dce22b2b4e331ed65c"
+          }
+        }
+      },
+      "observations": {
+        "cropFocus": {
+          "startFocus": {
+            "tag": "BUTTON",
+            "inDialog": true
+          },
+          "tabFocus": {
+            "text": "",
+            "inDialog": true
+          },
+          "escaped": true
+        },
+        "cancelFocus": {
+          "tag": "DIV",
+          "text": "🖼️Click to upload cover image1:1 crop · max 2MB · output 1024×1024",
+          "cover": true
+        },
+        "selectBeforeScroll": {
+          "scroll": 113,
+          "preview": {
+            "x": 399.625,
+            "y": 802.890625,
+            "width": 449.921875,
+            "height": 449.921875,
+            "top": 802.890625,
+            "right": 849.546875,
+            "bottom": 1252.8125,
+            "left": 399.625
+          },
+          "height": 960
+        }
+      },
+      "errors": [],
+      "shots": [
+        {
+          "file": "screens/d-00-role-entry.jpg",
+          "route": "#02-uploader",
+          "sha256": "47c272a6e7bffe381a1cc3c53ba9ea5a68e81f78ac50fcf76e6ed877acca070c"
+        },
+        {
+          "file": "screens/d-01-s01-disconnected.jpg",
+          "route": "#/so/create/create",
+          "sha256": "14485c5d5e25274bad2b4f975aef7e5a27dca1c9c218cb6163e4997ccc1e80b3"
+        },
+        {
+          "file": "screens/d-02-wide-crop.jpg",
+          "route": "#/so/create/create",
+          "sha256": "81092503cb14cad937eb2bec1c70bddc9100121f37f413dbc0287ac77638b066"
+        },
+        {
+          "file": "screens/d-02c-cover-file-card.jpg",
+          "route": "#/so/create/create",
+          "sha256": "f38888609d54b344e48e611f0fce5a3f232caad55919223178a340f4933bcf72"
+        },
+        {
+          "file": "screens/d-03-s01-content.jpg",
+          "route": "#/so/create/create",
+          "sha256": "16fe66740b782b90587022833647ecb9aa9293384b69fef1a7400cf1be3b2193"
+        },
+        {
+          "file": "screens/d-04-s01-preview.jpg",
+          "route": "#/so/create/create",
+          "sha256": "b29c640c7ad4947b36e22a7d14d1b6d42616079668779b5d38bb9c1a893b6b4f"
+        },
+        {
+          "file": "screens/d-05-s01-storage.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "eb092d25e4e32c8220c056cf2301d3aab10f356f8fffd5339077628e81524f28"
+        },
+        {
+          "file": "screens/d-05b-s01-cancelled.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "45de80954ff7f0769fb6bbc82f0067d4cd9e00bcd7ee0b7555a1d5a5385e4f04"
+        },
+        {
+          "file": "screens/d-06-s01-wrong-wallet.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "0942f6b31af4c9db2ac5f5d19f492062c0eb5abe70e55a745cb16a4313a840fc"
+        },
+        {
+          "file": "screens/d-05c-s01-mint.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "2f9e1d6e890fd8fb9df022170007f259d857ae4b52fc02860cf69e420128dca4"
+        },
+        {
+          "file": "screens/d-07-s01-declined.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "1c4cd1aa7ff80f78cdf16269c3253888bfc93e53b0eba0fe93c3324f5cd56e9e"
+        },
+        {
+          "file": "screens/d-08-s01-failed.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "e7f2a9aad912eb537e929ff6cd482a63887ff1dfe298b215b146260bc658a4c9"
+        },
+        {
+          "file": "screens/d-09-s01-unknown.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "2cbe593a441f5a4aa9e6e3c4273289234ccf7a00f563d684d8048d93b74794ae"
+        },
+        {
+          "file": "screens/d-10-s01-receipt.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "45b43dc16f121bec6f359de09a0ef9ba9fdbeb442ab939f5856031e1100e3ab1"
+        },
+        {
+          "file": "screens/d-11-s01-owned.jpg",
+          "route": "#/so/mine",
+          "sha256": "fc458cf6eee3546e2b274226d8f51df06f46ed694b91ecb46f71132e2a97badf"
+        },
+        {
+          "file": "screens/d-11b-s01-overview.jpg",
+          "route": "#/so/soul/SOUL-00102",
+          "sha256": "b22b95b01f092703b3dba065a3ee0ca5be0f1da3641465ba8cd5519325362555"
+        },
+        {
+          "file": "screens/d-12-s01-fresh-tab.jpg",
+          "route": "#/so/mine",
+          "sha256": "45e0d886ceb49fa248ca7d3e13d6d65e7ca5bd947b89193ef5620efa66e4d526"
+        },
+        {
+          "file": "screens/d-13-s01-owner-character.jpg",
+          "route": "#/so/soul/SOUL-00102/character",
+          "sha256": "fe4159ba4de181e17cdda87d2567dc876b7f539826f492a23edb34c0e73157d7"
+        },
+        {
+          "file": "screens/d-14-s01-owner-memory.jpg",
+          "route": "#/so/soul/SOUL-00102/memory",
+          "sha256": "d28c5a5951333a571d471443e6e98802fa4fcef9e70f9fe23d43497cff405466"
+        },
+        {
+          "file": "screens/d-15-s01-nonowner-content.jpg",
+          "route": "#/so/soul/SOUL-00102/character",
+          "sha256": "549828572cea5e3acdf5ded979aa68be6a8836910d6ee051cb13238c006fd1bb"
+        },
+        {
+          "file": "screens/d-16-s01-wardrobe-off.jpg",
+          "route": "#/so/soul/SOUL-00102/wardrobe",
+          "sha256": "9b81ddfae84f02ad07998bc20f1ffc3a9034936c563eb1043d347e2bb86f9915"
+        },
+        {
+          "file": "screens/d-27-s01-launch-quote.jpg",
+          "route": "#/so/create/create",
+          "sha256": "42bf6d6f494641e1a1f618cd6e2ae846fe9be544233ae366f17482637ae6d377"
+        },
+        {
+          "file": "screens/d-28-s01-listed-owned.jpg",
+          "route": "#/so/mine",
+          "sha256": "760847497f90340f265bf9b41bfdaae71659cab416c14495d7075da4a9854c9a"
+        },
+        {
+          "file": "screens/d-28b-s01-listing-controls.jpg",
+          "route": "#/so/soul/SOUL-00104/listing",
+          "sha256": "9fc623fea329a90cd5825b75f5dd02b69d3e4d011dfd0e4080031c9139b05bfb"
+        },
+        {
+          "file": "screens/d-18-s02-wrong-size.jpg",
+          "route": "#/so/create/create",
+          "sha256": "b02a964d10b3a7dbac1233d6c99e89b344256ac5060fb71221b8aaf701716c16"
+        },
+        {
+          "file": "screens/d-19-s02-required-default.jpg",
+          "route": "#/so/create/create",
+          "sha256": "bd73863f7fa66bdfe3deaa842c161c999cb9a30b961d754f6995e6f6b9f83c51"
+        },
+        {
+          "file": "screens/d-20-s02-layer-draft.jpg",
+          "route": "#/so/create/create",
+          "sha256": "1964f1c68f7d3a4ac5ddea5c5fa36aa43ab05cc4c92aabfd0232cb9b4ef8e470"
+        },
+        {
+          "file": "screens/d-21-s02-preview.jpg",
+          "route": "#/so/create/create",
+          "sha256": "47b8b90d24cc424b259bd9e7f030eec52d444358825df9c390fbd2acbf8ce993"
+        },
+        {
+          "file": "screens/d-21b-s02-storage.jpg",
+          "route": "#/request/REQ-00105",
+          "sha256": "092ce06bc91adba1be5a4d3a4691b62ba98c1ce3f129444c74f376a1121def72"
+        },
+        {
+          "file": "screens/d-22-s02-permanent.jpg",
+          "route": "#/request/REQ-00105",
+          "sha256": "ba6db51e085556e9fc83374ec61ca952490b0251a20501f16be10e6694bda23a"
+        },
+        {
+          "file": "screens/d-23-s02-receipt.jpg",
+          "route": "#/request/REQ-00105",
+          "sha256": "87cde367c36304309bd5413b0a8e962ec89069c37f9bbe951a7545d39b0e27d4"
+        },
+        {
+          "file": "screens/d-24-s02-owned.jpg",
+          "route": "#/so/mine",
+          "sha256": "b8e1bf4196864995cb6896a3968a6d21357353b4c04dc527a08e67ce99ee2e18"
+        },
+        {
+          "file": "screens/d-24b-s02-detail.jpg",
+          "route": "#/so/soul/SOUL-00106/wardrobe",
+          "sha256": "55a6642e0d8710d41cbf47b323540586232d2d5d06baed3d086e7e3e066c2c91"
+        },
+        {
+          "file": "screens/d-24c-s02-initial.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "e14add0c082296c57fa1fc6c392761d3079c6973e8cf52bf2c3e2e8572b02a11"
+        },
+        {
+          "file": "screens/d-25-s02-try-on.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "ed4f4043dbf5182249648cc03513a5dcc0015f2ca0498ee8401b87eec3485b00"
+        },
+        {
+          "file": "screens/d-26-s02-equipped.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "73b0734d92c0b2dee697e60f03fa704dface2906fdb0f2efa70817fad865f1ff"
+        },
+        {
+          "file": "screens/d-29-s02-empty.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "4d61d42a00a6aec6ddd42cec886779b15db4e0223011b013e643940c381d86e4"
+        },
+        {
+          "file": "screens/d-29b-s02-handoff.jpg",
+          "route": "#10-oc-grow/wardrobe?from=02-uploader/equipped",
+          "sha256": "ec46ae292a79c626f10e2da2e34fcf958c71f0a67ae71db5858785ec435f263a"
+        },
+        {
+          "file": "screens/d-29c-s02-handoff-owned.jpg",
+          "route": "#/so/mine",
+          "sha256": "340af2c665f52066b7e8d6f585b78706123a532879c0297748d15bd5161c35f7"
+        }
+      ]
+    },
+    {
+      "run": "mobile",
+      "browser": "156.0.8078.80",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "paths": {
+        "s01": {
+          "id": "SOUL-00102",
+          "oc": "OC-00102",
+          "state": "STATE-00102",
+          "req": "REQ-00101",
+          "signed": "REQ-00101/2/2",
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "amount": 0.04
+            },
+            {
+              "ref": "REQ-00101/2/2",
+              "amount": 0.06
+            }
+          ],
+          "cover": {
+            "width": 1024,
+            "height": 1024,
+            "hash": "ee7a7e364172423afa6d96c88920177c42aa4b3a69b74bb0c0bf90cfc16fa831"
+          },
+          "characterSha256": "7919b39b979ccc945749cf847f9856aa4aa2df904876c7bca01f5c20ea14ef77",
+          "memorySha256": "cfa11618d01bc0c83d5cc53490986d0a54f3bcf141a1c91adb8e04b1cf679084",
+          "download": "soul.md",
+          "memoryMethod": "visible-text-equality",
+          "freshTab": true
+        },
+        "listing": {
+          "id": "SOUL-00104",
+          "req": "REQ-00103",
+          "price": 7,
+          "cover": {
+            "width": 1024,
+            "height": 1024,
+            "hash": "599e359e3761bffcb4ea9e11f485d0d0f483bb9a0752fed3fc2488793a3551a5"
+          }
+        },
+        "s02": {
+          "id": "SOUL-00106",
+          "req": "REQ-00105",
+          "amberReq": "REQ-00108",
+          "removeReq": "REQ-00109",
+          "revision": 3,
+          "baseOnly": "ead78915b81a12dbed31b5d8bec47d1a1a9b1c4c70b60505ecaeb7a17726977a",
+          "original": {
+            "width": 1024,
+            "height": 1024,
+            "hash": "b6c29770e7d799f92a0f16bdaa68f348b62e0a47b195f1dce22b2b4e331ed65c"
+          },
+          "maker": "MAKER-00107",
+          "cover": {
+            "width": 1024,
+            "height": 1024,
+            "hash": "b6c29770e7d799f92a0f16bdaa68f348b62e0a47b195f1dce22b2b4e331ed65c"
+          }
+        }
+      },
+      "observations": {
+        "cropFocus": {
+          "startFocus": {
+            "tag": "BUTTON",
+            "inDialog": true
+          },
+          "tabFocus": {
+            "text": "",
+            "inDialog": true
+          },
+          "escaped": true
+        },
+        "cancelFocus": {
+          "tag": "DIV",
+          "text": "🖼️Click to upload cover image1:1 crop · max 2MB · output 1024×1024",
+          "cover": true
+        },
+        "selectBeforeScroll": {
+          "scroll": 284,
+          "preview": {
+            "x": 164.75,
+            "y": 498.875,
+            "width": 194.25,
+            "height": 194.25,
+            "top": 498.875,
+            "right": 359,
+            "bottom": 693.125,
+            "left": 164.75
+          },
+          "height": 844
+        }
+      },
+      "errors": [],
+      "shots": [
+        {
+          "file": "screens/m-00-role-entry.jpg",
+          "route": "#02-uploader",
+          "sha256": "6649a84dabf0192c8b154429052f4c1bcc114d6c203de2eeea3aeff269c247d4"
+        },
+        {
+          "file": "screens/m-01-s01-disconnected.jpg",
+          "route": "#/so/create/create",
+          "sha256": "32b541ae87f1faaa8d932412eaaa5a410b312cd64ea2ea79a88f4440d0dfe7b6"
+        },
+        {
+          "file": "screens/m-02-wide-crop.jpg",
+          "route": "#/so/create/create",
+          "sha256": "a5b1497d438c9c826983f0be1e9969a8bd3970fc7a12de1b468299260dacce18"
+        },
+        {
+          "file": "screens/m-02b-320-wide-crop.jpg",
+          "route": "#/so/create/create",
+          "sha256": "7025aa20f129b0322880aed0c6e50f82c4698932edfa123487132d725d24f91c"
+        },
+        {
+          "file": "screens/m-02c-cover-file-card.jpg",
+          "route": "#/so/create/create",
+          "sha256": "be9108f9afd6daad811ab3318c4be83b61f90cfde8380730193beb7b74a6717b"
+        },
+        {
+          "file": "screens/m-03-s01-content.jpg",
+          "route": "#/so/create/create",
+          "sha256": "f6f3682574a3247632b38190ed8a782a3cb689a22389c410e3f16469a1f4942c"
+        },
+        {
+          "file": "screens/m-04-s01-preview.jpg",
+          "route": "#/so/create/create",
+          "sha256": "1a8dc6418866d0b613f72dce731b8e0873e1a10ed50338cc7089a471845e5ca6"
+        },
+        {
+          "file": "screens/m-05-s01-storage.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "88927bbb9d74888ae245acd456eb29c01c9bbd98a8aab5819371ea4b9987b73f"
+        },
+        {
+          "file": "screens/m-05b-s01-cancelled.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "b8b2b696a8208c06dd7c09d2032937f9c140453434ecfa1e5dfac747d51f80e8"
+        },
+        {
+          "file": "screens/m-06-s01-wrong-wallet.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "82722157aa77ed71df12e53309b8916a5c8bed9af904cf0252c8f7456ae801d1"
+        },
+        {
+          "file": "screens/m-05c-s01-mint.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "e143e6ea217b5f1c3bb459f945ae3b6bbcd434655da149496dbd26de19725d23"
+        },
+        {
+          "file": "screens/m-07-s01-declined.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "0b560241f54965ad275cb1b5d8f488d2d0e60d94457a6dabf82c833a5fbfe471"
+        },
+        {
+          "file": "screens/m-08-s01-failed.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "317f04005c97664b7bdb620ab5edc89cef38caa870ff82dc88995e6fadb849b2"
+        },
+        {
+          "file": "screens/m-09-s01-unknown.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "f54005645c5882102c619e6c69cb813e752027095724d3105a8f866cd6c05e64"
+        },
+        {
+          "file": "screens/m-10-s01-receipt.jpg",
+          "route": "#/request/REQ-00101",
+          "sha256": "f47ef5e9824b10811b7e4b1bd7a7e2f71f2e40df0e1eb3ebce3e23a0ba9b6e9d"
+        },
+        {
+          "file": "screens/m-11-s01-owned.jpg",
+          "route": "#/so/mine",
+          "sha256": "af6e4300169fb65d194bc4f69a3926dd577a68a344993a0d88df3f408eecdc04"
+        },
+        {
+          "file": "screens/m-11b-s01-overview.jpg",
+          "route": "#/so/soul/SOUL-00102",
+          "sha256": "5afd13518e559a2d013e6a8d9cd4f104daded1818e3912fd283d7be1085a7e9e"
+        },
+        {
+          "file": "screens/m-12-s01-fresh-tab.jpg",
+          "route": "#/so/mine",
+          "sha256": "fa9c2fc37331feb88741e2ef25f83b7c3de0f4bd19e04a4e2948c0c25ec7b3c2"
+        },
+        {
+          "file": "screens/m-13-s01-owner-character.jpg",
+          "route": "#/so/soul/SOUL-00102/character",
+          "sha256": "66f4b057b3b9a9708fbddb048a05e362dadc8086c2090b6f5954d5fcc542646f"
+        },
+        {
+          "file": "screens/m-14-s01-owner-memory.jpg",
+          "route": "#/so/soul/SOUL-00102/memory",
+          "sha256": "52abb6165af600c8f53279077c2de60145c399bd4834a54cc3806fe96255ca32"
+        },
+        {
+          "file": "screens/m-15-s01-nonowner-content.jpg",
+          "route": "#/so/soul/SOUL-00102/character",
+          "sha256": "42086663adceda0716b9a2a60f2ab5f2ce6a174a22fd7360a88ed6e622b3494c"
+        },
+        {
+          "file": "screens/m-16-s01-wardrobe-off.jpg",
+          "route": "#/so/soul/SOUL-00102/wardrobe",
+          "sha256": "a759f6308e2b024475263a8784552b2cd15e80fd91791e6f676f2c160c4787dc"
+        },
+        {
+          "file": "screens/m-27-s01-launch-quote.jpg",
+          "route": "#/so/create/create",
+          "sha256": "c23e73ce8d9e9917d7bf3e6725235336a79628d226b0a844379b59c857af72cd"
+        },
+        {
+          "file": "screens/m-28-s01-listed-owned.jpg",
+          "route": "#/so/mine",
+          "sha256": "71dfca313db8a0ae2cc22c9b72bde94e8bd983c317bfdf4dec374dd78a74719e"
+        },
+        {
+          "file": "screens/m-28b-s01-listing-controls.jpg",
+          "route": "#/so/soul/SOUL-00104/listing",
+          "sha256": "eb5066dd3710170f64aaad0ab70226e275d33778b5a47b614707b72c337cbccd"
+        },
+        {
+          "file": "screens/m-18-s02-wrong-size.jpg",
+          "route": "#/so/create/create",
+          "sha256": "d60e9069ac7757dd46b73bf7a0cd66a97848dc6db34082111861e530990e3212"
+        },
+        {
+          "file": "screens/m-19-s02-required-default.jpg",
+          "route": "#/so/create/create",
+          "sha256": "5e4c44aea07dee351872f4db87a9de6211be8945d85ab339bd05db2e4c43518e"
+        },
+        {
+          "file": "screens/m-20-s02-layer-draft.jpg",
+          "route": "#/so/create/create",
+          "sha256": "fb0064fda1cb8b9b3de5507da055d6067adba8b67304a573a127742c36562013"
+        },
+        {
+          "file": "screens/m-21-s02-preview.jpg",
+          "route": "#/so/create/create",
+          "sha256": "7696f59afe94777ff7eeac69ef1ed9b387961f801da3715e0ea8856b49777cf8"
+        },
+        {
+          "file": "screens/m-21b-s02-storage.jpg",
+          "route": "#/request/REQ-00105",
+          "sha256": "ffa4a09e1fb4bdcd89b93ee4b5e71b07d1d856b583eb91fc7a4fd3a37a80d651"
+        },
+        {
+          "file": "screens/m-22-s02-permanent.jpg",
+          "route": "#/request/REQ-00105",
+          "sha256": "f8816b7083bd01070cc83eee7b75ca44f4b2026d9d191c54aecbfc1b659eefb0"
+        },
+        {
+          "file": "screens/m-23-s02-receipt.jpg",
+          "route": "#/request/REQ-00105",
+          "sha256": "20c4a536f1040504faec523ce09b7631c57fab5335edf96997862475f34df9f0"
+        },
+        {
+          "file": "screens/m-24-s02-owned.jpg",
+          "route": "#/so/mine",
+          "sha256": "b57f6810ddbcd17cdbfb21978865410bc443e62b289706ffc873e2cfe3c979e0"
+        },
+        {
+          "file": "screens/m-24b-s02-detail.jpg",
+          "route": "#/so/soul/SOUL-00106/wardrobe",
+          "sha256": "60f5d2e28ca38b62a02e079b095c383e97af4a75b56fa3b6c23c523f1e56035e"
+        },
+        {
+          "file": "screens/m-24c-s02-initial.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "fb3cb46eb9f808b49cf5c3a2a8d19cc656d6558dd6738fee6f7d257ce88f00ad"
+        },
+        {
+          "file": "screens/m-25-s02-try-on.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "975402ba6ac05106229cd703596e0ac47246979728c150e7581f7c92fa5cfe1d"
+        },
+        {
+          "file": "screens/m-26-s02-equipped.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "8b636f1a08bb270f762bb075230e54160560214efb4582b713c4834e1d0c0b65"
+        },
+        {
+          "file": "screens/m-26b-320-wardrobe.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "c4b5252fd1deaf160cc3ae6ccbab708be8fe212d06fc0fcc6549c8810ad03a03"
+        },
+        {
+          "file": "screens/m-29-s02-empty.jpg",
+          "route": "#/so/wardrobe/SOUL-00106",
+          "sha256": "e9a64a20bd6ef7be01bc438b5466944996f81bf10d515a21de581f290137d6dc"
+        },
+        {
+          "file": "screens/m-29b-s02-handoff.jpg",
+          "route": "#10-oc-grow/wardrobe?from=02-uploader/equipped",
+          "sha256": "d0534683ca43c09322e77e8d78050fdfe1b84606585fa968f9e0c12ff1ecdc37"
+        },
+        {
+          "file": "screens/m-29c-s02-handoff-owned.jpg",
+          "route": "#/so/mine",
+          "sha256": "b8b0ec0c6e3703504268ea2e17bc9caa413a4ec38da3c4089f28a37149bcbeee"
+        }
+      ]
+    },
+    {
+      "run": "policy-desktop",
+      "browser": "156.0.8078.80",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "paths": {
+        "policy": {
+          "id": "SOUL-00102",
+          "revision": 5,
+          "archived": "REQ-00108"
+        }
+      },
+      "observations": {},
+      "errors": [],
+      "shots": [
+        {
+          "file": "screens/d-31-s02-required-replaced.jpg",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "sha256": "2a0378b3522c22c3f7d950f4ccde432b07acd6da42a5b025433035f90cb0b15d"
+        },
+        {
+          "file": "screens/d-32-s02-second-position.jpg",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "sha256": "b215f17f4f072c4a1da8345d0a7e754d5470998c3d0e43d9b7acce8e4fa02e86"
+        },
+        {
+          "file": "screens/d-33-s02-default-restored.jpg",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "sha256": "e0eb905f2fa2d8e9e6e267641286f7423bdcd6cba46d7e2b58440bd220d6887d"
+        },
+        {
+          "file": "screens/d-34-s01-archived-paid.jpg",
+          "route": "#/request/REQ-00108",
+          "sha256": "8624e5ddb0cb4ba0382ad2fb1343466bd31937c4e4e7f77da510310d971d8499"
+        }
+      ]
+    },
+    {
+      "run": "policy-mobile",
+      "browser": "156.0.8078.80",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "paths": {
+        "policy": {
+          "id": "SOUL-00102",
+          "revision": 5,
+          "archived": "REQ-00108"
+        }
+      },
+      "observations": {},
+      "errors": [],
+      "shots": [
+        {
+          "file": "screens/m-31-s02-required-replaced.jpg",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "sha256": "8eefffc85b41d1f8101517a8963ac219fbf2d746409b186d574e532d7aad8deb"
+        },
+        {
+          "file": "screens/m-32-s02-second-position.jpg",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "sha256": "43f09c7ce47f5104716b8fc8e2124551bd2ca688b3da251194439cb4c62fadd3"
+        },
+        {
+          "file": "screens/m-33-s02-default-restored.jpg",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "sha256": "9a59d5b3e15477615b6e408af6383d3e00ed9c0eda631a4e6f64cb10310b80af"
+        },
+        {
+          "file": "screens/m-34-s01-archived-paid.jpg",
+          "route": "#/request/REQ-00108",
+          "sha256": "4c8dd6f59ea0783c01b100293e3912576bc6a4c8ca634738b73a43d44e86b29e"
+        }
+      ]
+    }
+  ]
+}
