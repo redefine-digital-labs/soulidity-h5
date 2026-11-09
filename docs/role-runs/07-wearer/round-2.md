@@ -1,5 +1,55 @@
 # 装备持有人 · 第二轮独立复验
 
+## 2026-11-09 夜间补跑 · 原修复候选与集成构建
+
+**重复占槽在第二格的钱包 Item 行被拦截：`Select Style` 已禁用。** 两个构建都没有打开款式弹窗、进入试穿或审核，也没有新增请求或修订。第一轮记录的同草稿移槽在这两个构建都不能照原步骤完成；实测需先保存卸下，再装进第二格。最终仍只有一个 Item 引用。
+
+### 构建与会话
+
+| 本地构建 | Git 提交 | 端口 | 实际 HTTP 响应的 SHA-256 |
+| --- | --- | --- | --- |
+| H5 v1.4.0 · 装备修复候选 | `d92cd1b0267db7e8e4d000b69c21810f387918a8` | `8907` | `app.js` `d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e`；`theme.css` `dcb0c794f7a2e75bf2c77bc357582a846ab62a58a00a167e018fbca8e8924ea5` |
+| H5 v1.4.0 · 后续集成基线 | `05c0cea16454531ff5a633e914e33830e9aaf287`（发布记录 `cc5cf99`） | `8908` | `app.js` `7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca`；`theme.css` `abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3` |
+
+两次实跑分别于 23:37:46 和 23:40:40（莫斯科时间）完成。分别从提交解包 `dist`，用本地 Python 静态服务直接提供原构建。每个构建使用新启动的 Chrome 156.0.8078.80 / Playwright；主流程和双格样例各用独立浏览器上下文，打开前无 Cookie 或站点存储，首次进入时无演示账本。以下状态和回执均来自本地 H5 演示账本。新截图默认取自集成构建。[第一轮四项待复验](round-1.md#第二轮待复验)
+
+### 1. 钱包入口、替换和卸下：通过
+
+以 `OC Owner` 操作 `SOUL-DEMO-TINY`（`MAKER-TINY · V1`）。从市场买入 `ITEM-GEAR-C`，再由 `Maker Creator` 发布 `Wearer Test Scope` 并发行 `ITEM-00105` 给 `OC Owner`。从 `My Souls → Components` 分别打开两件 Item，再进衣柜。
+
+| 操作 | 浏览器实测 |
+| --- | --- |
+| 穿戴 `ITEM-GEAR-C` | 试穿和钱包审核期间保留 `Archive Visor A`、修订 1。确认 `REQ-00106` 并刷新，Gear 为 `ITEM-GEAR-C`、`Equipped here`，修订 2。 |
+| 换成 `ITEM-00105` | 试穿及审批前仍为旧 Item、修订 2；确认 `REQ-00107` 后刷新，修订 3。新件显示 `Equipped here`，旧件显示 `In wallet`。[替换审核](round-2-replay/r2-replay-01-wallet-replacement-review.jpg) · [刷新读回](round-2-replay/r2-replay-02-replaced-and-reloaded.jpg) |
+| 卸下 `ITEM-00105` | `Unequip Gear` 在衣柜当页直接保存，`Query last equipment receipt` 可读到成功回执 `REQ-00108`。刷新后修订 4、`Current · Empty`；两件原 ID 都为 `In wallet`，持有人均为 `OC Owner`。[刷新读回](round-2-replay/r2-replay-03-unequipped-and-reloaded.jpg) |
+
+### 2. 同一 Item 重复占槽：拦截通过；移槽分两次保存
+
+按第一轮的双格样例，只预置 Gear 容量、第二个同版 Soul 和 `ITEM-GEAR-C` 的初始持有状态。后续都通过页面操作，按同一 Item ID 核对。
+
+1. 在 `Gear · 1` 试穿并确认 `ITEM-GEAR-C`（本隔离会话的 `REQ-00101`），修订 2。切到 `Gear · 2`，该 Item 显示 `Equipped in another slot`。此时 **`Select Style` 已禁用**。尝试点击后，没有弹窗、试穿、审核或新增请求，完整账本与点击前一致。第一格只试穿 Maker 样式再切到第二格时，也仍按第一格的已确认占用拦截。
+2. 取消试穿，点 `Unequip Gear · 1`，当页保存 `REQ-00102`（修订 3）。此时 Item 在第二格显示 `In wallet`，才能打开选款。选好后点 `Equip component`，当页保存 `REQ-00103`（修订 4）。刷新：第一格为空，第二格为 `ITEM-GEAR-C`，装备账本只有 `gear@2 → ITEM-GEAR-C` 一个引用。[移槽后刷新](round-2-replay/r2-replay-05-duplicate-moved-after-release.jpg)
+3. 到 `SOUL-AUDIT-OTHER` 选第一格，同一 Item 显示 `Equipped on another Soul`，`Select Style` 同样禁用。[另一 Soul 的拦截](round-2-replay/r2-replay-06-other-soul-blocked.jpg)
+
+![集成构建：第一格占用原 Item，第二格的 Select Style 已禁用](round-2-replay/r2-replay-04-duplicate-blocked-at-selection.jpg)
+
+[装备修复候选的同一步新截图](round-2-replay/d92cd1b-duplicate-blocked-at-selection.png)
+
+### 3. Item 和 Soul 的挂牌与撤单：通过
+
+| 操作 | 浏览器实测 |
+| --- | --- |
+| 重装 `ITEM-GEAR-C`（`REQ-00109`），在 Item 详情走 `Review unequip and list` | 报价指向 Starfarer 的 Gear 和同一 Item，审批前仍占槽。确认 `REQ-00110` 后 Gear 空、Body 仍为 A、修订 6；Item 仍归 `OC Owner`，显示 `Listed` 且禁用选款。撤单 `REQ-00111` 后仍是空槽、修订仍为 6，Item 回到 `In wallet` 并恢复选款。[卸下并挂牌报价](round-2-replay/r2-replay-07a-item-listing-quote.jpg) · [挂牌禁用](round-2-replay/r2-replay-07-listed-item.jpg) · [撤单后恢复](round-2-replay/r2-replay-07b-item-delisted.jpg) |
+| 重装该 Item（`REQ-00112`），挂牌 Starfarer | 集成构建从 `Owned → Sell` 打开报价，原修复候选从详情点 `List Soul`。报价列修订 7、`body · a` 和 `gear · ITEM-GEAR-C`；确认前仍占槽。确认 `REQ-00113` 后两个槽清空，修订 8；原封面、固定层及绑定 V1 保留，Item 回到钱包。[Soul 挂牌报价](round-2-replay/r2-replay-08-soul-listing-quote.jpg) |
+| 挂牌期间打开衣柜，再撤单 | 钱包 Item 的 `Select Style` 禁用；从 Item 详情不能进入该 Soul 的衣柜。Maker 的 `Phantom Scope B` 仍能试穿，`Equip selected` 和 `Review & apply look` 都禁用。刷新仍是空槽、修订 8。集成构建从 `Owned → Manage listing` 撤单（`REQ-00114`）后，Gear 仍为空、修订仍为 8，Item 恢复选款。[预览可见、提交禁用](round-2-replay/r2-replay-09-listed-soul-blocked.jpg) · [撤单后恢复](round-2-replay/r2-replay-09a-soul-delisted.jpg) |
+
+### 4. 窄屏与挂牌 Wayfinder：通过
+
+- **390 × 844**：从钱包 `ITEM-00105` 进入 Starfarer 衣柜，能滚动到审核提交按钮并确认，得到 `Apply equipment · Success`（`REQ-00115`）。[窄屏审核](round-2-replay/r2-replay-10-mobile-review.jpg) · [成功回执](round-2-replay/r2-replay-11-mobile-receipt.jpg)
+- **320 × 844**：从同一 Item 重进衣柜并刷新，Gear 仍为 `ITEM-00105`、`Equipped here`，修订 9。可打开款式弹窗再取消。两种宽度下检查到的衣柜、回执和选款弹窗都没有横向溢出。[320 px 选款](round-2-replay/r2-replay-12-mobile-320-style.jpg)
+- **挂牌 Wayfinder**：以 `Maker Creator` 从 `Wardrobe` 页签点 `Amber signal → Remove overlay`，画布先变为 Amber，再显示 `Try-on · No overlay`。刷新恢复默认 `Teal signal`，练习槽为空；挂牌价仍为 12 demo USDC，装备为空、修订 1。前后演示账本一致，没有新增装备请求。[Amber 试穿](round-2-replay/r2-replay-13-wayfinder-amber.jpg) · [移除叠层](round-2-replay/r2-replay-14-wayfinder-no-overlay.jpg) · [刷新恢复](round-2-replay/r2-replay-15-wayfinder-reload.jpg)
+
+
 ## 最终候选复验 · d92cd1b
 
 2026-11-09 18:38（莫斯科时间），用全新的 Chrome 156.0.8078.80 本地会话重跑 **v1.4.0** 最终候选 `d92cd1b0267db7e8e4d000b69c21810f387918a8`。Python 静态服务在 `127.0.0.1:8777` 提供该提交解包出的 `dist`。实际 HTTP 响应与提交中的文件指纹一致。[最终候选的本地衣柜](http://127.0.0.1:8777/#/so/wardrobe/SOUL-DEMO-TINY)
