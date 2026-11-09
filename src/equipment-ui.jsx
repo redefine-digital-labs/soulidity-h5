@@ -315,7 +315,7 @@ export function PackOffer({ id, market = false }) {
       {owned && compatible.map(s => <Button key={s.id} variant="outline" to={'/so/wardrobe/' + s.id + '/' + pack.id}>Open Wardrobe · {s.name}</Button>)}
     </section>
     <section className="panel stack"><h2>Pack contents</h2>
-      <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={owned || owner ? style.asset : undefined} subtitle={owned || owner ? 'Available for this release' : 'Preview unlocked with access'} />)}</div>
+      <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={published || owner ? style.asset : undefined} subtitle={owned || owner ? 'Available for this release' : 'Get Pack access to use this style'} />)}</div>
     </section>
   </main>
 }
