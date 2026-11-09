@@ -1,0 +1,83 @@
+[
+  {
+    "target": "independent-directory",
+    "width": 1440,
+    "errors": []
+  },
+  {
+    "target": "11-oc-import",
+    "width": 1440,
+    "errors": [],
+    "faults": [],
+    "downloads": [
+      {
+        "label": "下载示例 soul.md",
+        "url": "http://127.0.0.1:18823/docs/role-runs/11-oc-import/fixtures/soul.md",
+        "status": 200
+      },
+      {
+        "label": "打开示例 memory.md",
+        "url": "http://127.0.0.1:18823/docs/role-runs/11-oc-import/fixtures/memory.md",
+        "status": 200
+      }
+    ],
+    "fixtureReadFailures": 0,
+    "inheritedThemeStatus": 200,
+    "productIntegration": "awaiting-frozen-candidate",
+    "checkedBranch": "unknown → insufficient coverage; content readback"
+  },
+  {
+    "target": "independent-directory",
+    "width": 390,
+    "errors": []
+  },
+  {
+    "target": "11-oc-import",
+    "width": 390,
+    "errors": [],
+    "faults": [],
+    "downloads": [
+      {
+        "label": "下载示例 soul.md",
+        "url": "http://127.0.0.1:18823/docs/role-runs/11-oc-import/fixtures/soul.md",
+        "status": 200
+      },
+      {
+        "label": "打开示例 memory.md",
+        "url": "http://127.0.0.1:18823/docs/role-runs/11-oc-import/fixtures/memory.md",
+        "status": 200
+      }
+    ],
+    "fixtureReadFailures": 0,
+    "inheritedThemeStatus": 200,
+    "productIntegration": "awaiting-frozen-candidate",
+    "checkedBranch": "unknown → insufficient coverage; content readback"
+  },
+  {
+    "target": "independent-directory",
+    "width": 320,
+    "errors": []
+  },
+  {
+    "target": "11-oc-import",
+    "width": 320,
+    "errors": [],
+    "faults": [],
+    "downloads": [
+      {
+        "label": "下载示例 soul.md",
+        "url": "http://127.0.0.1:18823/docs/role-runs/11-oc-import/fixtures/soul.md",
+        "status": 200
+      },
+      {
+        "label": "打开示例 memory.md",
+        "url": "http://127.0.0.1:18823/docs/role-runs/11-oc-import/fixtures/memory.md",
+        "status": 200
+      }
+    ],
+    "fixtureReadFailures": 0,
+    "inheritedThemeStatus": 200,
+    "productIntegration": "awaiting-frozen-candidate",
+    "checkedBranch": "unknown → insufficient coverage; content readback"
+  }
+]

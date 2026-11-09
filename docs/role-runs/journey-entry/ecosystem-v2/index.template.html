@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soulidity × Animacraft 独立验收</title>
+<style>
+  :root { color-scheme: dark; background:#141026; color:#f2ebfb; font:16px/1.55 system-ui,sans-serif; }
+  body { margin:0 auto; padding:clamp(14px,4vw,36px); max-width:1100px; }
+  header { margin-bottom:24px; }
+  h1, h2 { line-height:1.25; }
+  h1 { font-size:clamp(1.6rem,4vw,2.2rem); }
+  a { color:#ddc5ff; }
+  .muted { color:#d0c1e0; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.2fr); gap:16px; }
+  .panel { min-width:0; border:1px solid #47385c; background:#211933; padding:16px; border-radius:12px; }
+  .panel h2 { margin:0 0 12px; }
+  label { display:block; margin-top:12px; }
+  select, input { width:100%; box-sizing:border-box; font:inherit; color:inherit; border:1px solid #796299; padding:9px; border-radius:7px; background:#17112c; }
+  details { border-top:1px solid #47385c; padding:10px 0; }
+  details summary { cursor:pointer; }
+  img { max-width:100%; height:auto; display:block; margin-top:10px; border-radius:6px; }
+  :focus-visible { outline:2px solid #c6a1ff; outline-offset:3px; }
+  p, li, h2 { overflow-wrap:anywhere; }
+  @media (max-width:680px) { .layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Soulidity × Animacraft 独立验收</h1>
+  <p id="counts" class="muted"></p>
+  <p>目录基线已核查。已收到的角色原型在对应情境下登记。新版 H5 待冻结。下方旧屏和旧入口用于对照。</p>
+  <p><a href="./handoff.md">验收交接</a> · <a href="./cases.md">新增子情境</a> · <a href="./coverage.json">覆盖数据</a></p>
+</header>
+<main class="layout">
+  <section class="panel" aria-label="选择验收情境">
+    <h2>情境目录</h2>
+    <label for="scope">筛选范围</label>
+    <select id="scope">
+      <option value="base">基线角色情境</option>
+      <option value="sub">新增子情境</option>
+      <option value="player">Player 状态矩阵</option>
+    </select>
+    <label for="search">搜索编号、角色或状态</label>
+    <input id="search" type="search" autocomplete="off">
+    <label for="scenario">选择情境</label>
+    <select id="scenario"></select>
+    <p id="matches" class="muted" aria-live="polite"></p>
+  </section>
+  <section class="panel" id="detail" aria-label="验收情境详情"></section>
+</main>
+<script type="application/json" id="data">{{COVERAGE}}</script>
+<script>
+  const data = JSON.parse(document.getElementById('data').textContent)
+  const byId = id => document.getElementById(id)
+  const add = (parent, tag, text, url) => {
+    const element = document.createElement(tag)
+    element.textContent = text
+    if (url) element.href = url
+    parent.append(element)
+    return element
+  }
+  const byScope = {
+    base: data.scenarios.filter(row => !row.parent),
+    sub: data.scenarios.filter(row => row.parent),
+    player: data.playerCells.map(row => ({
+      ...row, title: data.playerAxes.pack[row.pack].condition + ' × ' + data.playerAxes.item[row.item].condition,
+      entry: '钱包与当前 Maker Release 资格先通过。分别检查目标 Pack 与独立 Item 的对象、权限和版本。',
+      actions: [data.playerAxes.pack[row.pack].requiredSurface, data.playerAxes.item[row.item].requiredSurface],
+      boundary: '逐项核对费用、槽位、持有及锁定。按实际组合记录可达性和证据。',
+      classification: '待验证设计格', legacyScreens: [],
+    })),
+  }
+  const count = data.counts
+  byId('counts').textContent = count.atlasScenarios + ' 个角色情境 · ' + count.subScenarios
+    + ' 个新增子情境 · ' + count.legacyScreens + ' 屏历史画面 · ' + count.playerDesignCells + ' 个 Player 检查格'
+  const scope = byId('scope')
+  const search = byId('search')
+  const choice = byId('scenario')
+  const detail = byId('detail')
+
+  function render() {
+    detail.replaceChildren()
+    const row = byScope[scope.value].find(candidate => candidate.id === choice.value)
+    if (!row) { add(detail, 'p', '没有匹配的情境。'); return }
+    add(detail, 'h2', row.id + ' · ' + row.title)
+    add(detail, 'p', '主责 ' + row.owner + (row.classification ? ' · ' + row.classification : ''))
+    if (row.parent) add(detail, 'a', '回到 ' + row.parent, '#' + row.parent)
+    if (row.children?.length) {
+      const list = add(detail, 'ul', '')
+      for (const child of row.children) {
+        add(add(list, 'li', ''), 'a', child, '#' + child)
+      }
+    }
+    add(detail, 'h3', '进入条件')
+    add(detail, 'p', row.entry)
+    add(detail, 'h3', '操作和逐屏核对')
+    const steps = add(detail, 'ol', '')
+    for (const step of Array.isArray(row.actions) ? row.actions : row.actions.split(' → ')) add(steps, 'li', step)
+    add(detail, 'h3', '结果和恢复边界')
+    add(detail, 'p', row.boundary)
+    const artifact = data.intake.roleArtifacts.find(item => item.task === row.roleArtifact)
+    if (artifact) {
+      add(detail, 'h3', '已收角色原型')
+      add(detail, 'p', '提交 ' + artifact.artifactCommit.slice(0, 7) + ' · 已做独立抽查，待新候选复验')
+      add(add(detail, 'p', ''), 'a', '打开角色原型', artifact.prototypeEntry)
+      add(add(detail, 'p', ''), 'a', '查看抽查证据', artifact.auditEvidence)
+    }
+    add(detail, 'h3', '历史画面')
+    if (!row.legacyScreens.length) add(detail, 'p', '本轮索引暂无可关联旧屏。')
+    for (const key of row.legacyScreens) {
+      const screen = data.historicalScreens[key]
+      const item = add(detail, 'details', '')
+      add(item, 'summary', screen.title + ' · ' + screen.image.label)
+      add(item, 'p', '旧版 ' + screen.sourceGit.slice(0, 7) + ' · ' + screen.wallet)
+      add(add(item, 'p', ''), 'a', '打开该屏的旧目录', screen.directory)
+      add(add(item, 'p', ''), 'a', '打开该步旧 H5', screen.entry)
+      if (screen.routeNote) add(item, 'p', screen.routeNote)
+      const anchor = add(item, 'a', '看原尺寸', screen.image.url)
+      item.addEventListener('toggle', () => {
+        if (!item.open || item.querySelector('img')) return
+        const img = add(anchor, 'img', '')
+        img.src = screen.image.url
+        img.alt = screen.title + ' · ' + screen.image.label
+      })
+    }
+  }
+
+  function refresh(preferred) {
+    const query = search.value.trim().toLocaleLowerCase()
+    const matches = byScope[scope.value].filter(row =>
+      [row.id, row.title, row.owner, row.entry, row.classification].some(value =>
+        value?.toLocaleLowerCase().includes(query)))
+    choice.replaceChildren(...matches.map(row => new Option(row.id + ' · ' + row.title, row.id)))
+    if (matches.some(row => row.id === preferred)) choice.value = preferred
+    byId('matches').textContent = matches.length + ' 个情境'
+    render()
+  }
+
+  function useHash() {
+    const id = location.hash.slice(1)
+    const match = Object.keys(byScope).find(key => byScope[key].some(row => row.id === id))
+    if (match) { scope.value = match; search.value = '' }
+    refresh(id)
+  }
+
+  scope.addEventListener('change', () => refresh())
+  search.addEventListener('input', () => refresh(choice.value))
+  choice.addEventListener('change', () => { history.replaceState(null, '', '#' + choice.value); render() })
+  addEventListener('hashchange', useHash)
+  useHash()
+</script>
+</body>
+</html>

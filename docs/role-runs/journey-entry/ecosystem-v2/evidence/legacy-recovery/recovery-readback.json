@@ -1,0 +1,183 @@
+{
+  "environment": "historical-frozen-h5-simulated-wallet",
+  "chrome": "156.0.8078.80",
+  "productGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "origin": "http://127.0.0.1:8771",
+  "fingerprints": {
+    "app": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "theme": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+    "manifest": "7218f9910ed9707dddd753e10bb81127a64cc46b4ff1d134d5b6a10cafa5a580"
+  },
+  "runs": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "requestId": "REQ-00101",
+      "initial": {
+        "status": "review",
+        "signed": null,
+        "receipts": 0,
+        "amount": 0,
+        "owner": "creator",
+        "epoch": 0,
+        "buyerBalance": 100
+      },
+      "cancelled": {
+        "status": "cancelled",
+        "signed": null,
+        "receipts": 0,
+        "amount": 0,
+        "owner": "creator",
+        "epoch": 0,
+        "buyerBalance": 100
+      },
+      "rejected": {
+        "status": "rejected",
+        "signed": null,
+        "receipts": 0,
+        "amount": 0,
+        "owner": "creator",
+        "epoch": 0,
+        "buyerBalance": 100
+      },
+      "unknown": {
+        "status": "unknown",
+        "signed": "REQ-00101/1/1",
+        "receipts": 0,
+        "amount": 0,
+        "owner": "creator",
+        "epoch": 0,
+        "buyerBalance": 100
+      },
+      "final": {
+        "status": "complete",
+        "signed": null,
+        "receipts": 1,
+        "ref": "REQ-00101/1/1",
+        "amount": 12,
+        "owner": "buyer",
+        "epoch": 1,
+        "buyerBalance": 88
+      },
+      "screens": [
+        {
+          "step": "rejected",
+          "file": "rejected-1440.png",
+          "sha256": "dc91ec95d2f6b2dd71a58da8d761ba35a71ee49cd1f86c11b04915d4d019631f",
+          "route": "#/request/REQ-00101"
+        },
+        {
+          "step": "unknown",
+          "file": "unknown-1440.png",
+          "sha256": "6d31d6de494a1a2698eba3841915d099f02f2f4a6c8a9c7df82cdff4e5462241",
+          "route": "#/request/REQ-00101"
+        },
+        {
+          "step": "wrong-wallet",
+          "file": "wrong-wallet-1440.png",
+          "sha256": "4cf2cb427f29ecc57eae5ceeaa0cd85860d94d7f4c76af4fa909856aa8d29f35",
+          "route": "#/request/REQ-00101"
+        },
+        {
+          "step": "receipt",
+          "file": "receipt-1440.png",
+          "sha256": "462ac80b3b6d74de5fd7d89de362674e266b9e501495579acd721660642e6dd5",
+          "route": "#/request/REQ-00101"
+        }
+      ],
+      "notes": [
+        "Retry same request left signed reference, status, fees and ownership unchanged",
+        "Wrong wallet could not query",
+        "New context rehydrated browser-local state and recovered one receipt"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "requestId": "REQ-00101",
+      "initial": {
+        "status": "review",
+        "signed": null,
+        "receipts": 0,
+        "amount": 0,
+        "owner": "creator",
+        "epoch": 0,
+        "buyerBalance": 100
+      },
+      "cancelled": {
+        "status": "cancelled",
+        "signed": null,
+        "receipts": 0,
+        "amount": 0,
+        "owner": "creator",
+        "epoch": 0,
+        "buyerBalance": 100
+      },
+      "rejected": {
+        "status": "rejected",
+        "signed": null,
+        "receipts": 0,
+        "amount": 0,
+        "owner": "creator",
+        "epoch": 0,
+        "buyerBalance": 100
+      },
+      "unknown": {
+        "status": "unknown",
+        "signed": "REQ-00101/1/1",
+        "receipts": 0,
+        "amount": 0,
+        "owner": "creator",
+        "epoch": 0,
+        "buyerBalance": 100
+      },
+      "final": {
+        "status": "complete",
+        "signed": null,
+        "receipts": 1,
+        "ref": "REQ-00101/1/1",
+        "amount": 12,
+        "owner": "buyer",
+        "epoch": 1,
+        "buyerBalance": 88
+      },
+      "screens": [
+        {
+          "step": "rejected",
+          "file": "rejected-390.png",
+          "sha256": "433ffb657813c22806546498b94f748f05819807c9ed5d6fe12132ff8480fb76",
+          "route": "#/request/REQ-00101"
+        },
+        {
+          "step": "unknown",
+          "file": "unknown-390.png",
+          "sha256": "81e247adb70b347b4999f9f827650477bd4e0cafde651dc082400ae7c6c47b7c",
+          "route": "#/request/REQ-00101"
+        },
+        {
+          "step": "wrong-wallet",
+          "file": "wrong-wallet-390.png",
+          "sha256": "549c4780005673a3a89bd4dfd6aea1d9ed0d8c2f35f80a448629ddd5e234622c",
+          "route": "#/request/REQ-00101"
+        },
+        {
+          "step": "receipt",
+          "file": "receipt-390.png",
+          "sha256": "9ca5eca52e20dfd2f3bc18dd21e7649ac4910a3afe55f68a424beab9b36842b4",
+          "route": "#/request/REQ-00101"
+        }
+      ],
+      "notes": [
+        "Retry same request left signed reference, status, fees and ownership unchanged",
+        "Wrong wallet could not query",
+        "New context rehydrated browser-local state and recovered one receipt"
+      ]
+    }
+  ]
+}

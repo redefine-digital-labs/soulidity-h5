@@ -1,0 +1,28 @@
+{
+  "integration": {
+    "branch": "codex/ecosystem-v2-integration",
+    "lastObservedCommit": "cc5cf99",
+    "state": "awaiting-frozen-ecosystem-v2-build",
+    "required": ["commit", "freeze package SHA-256", "application and directory fingerprints", "role routes", "fixtures and wallet roles"]
+  },
+  "localPrototype": {
+    "productGit": "ffcd748dfe6721bc7f5cddc31fbca86c6624b7b5",
+    "environment": "local-simulated-h5",
+    "entry": "http://127.0.0.1:8772/journeys/index.html",
+    "evidence": "evidence/local-prototype/results.json",
+    "sceneIds": ["01-visitor", "03-maker", "04-player", "05-item-author", "07-wearer", "08-pack-author", "09-resale", "18-soul-seller"]
+  },
+  "roleArtifacts": [
+    {
+      "task": "11",
+      "caseIds": ["S03", "S04"],
+      "artifactCommit": "bce932390fe21cc65094e449dc94fea53a1a5acb",
+      "artifactPath": "docs/role-runs/11-oc-import/ecosystem-v2",
+      "prototypeEntry": "http://127.0.0.1:18823/docs/role-runs/11-oc-import/ecosystem-v2/prototype/index.html",
+      "environment": "interactive-design-and-legacy-evidence",
+      "pass1": "initial-independent-sample-reviewed",
+      "pass2": "awaiting-frozen-candidate",
+      "auditEvidence": "evidence/prototype-audit/prototype-readback.json"
+    }
+  ]
+}

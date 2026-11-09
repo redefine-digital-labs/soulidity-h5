@@ -1,0 +1,143 @@
+# 每行是旧目录的一屏及可用于审查的角色情境。关联表示画面参考。
+# 新版结果、负路径和版本覆盖见 coverage.json 和 handoff.md。
+01-visitor/market E01 E02
+01-visitor/listing E05 M03
+01-visitor/try-on E05
+01-visitor/quote M03
+01-visitor/receipt S10 M03 M06 M18
+01-visitor/setup S10 W01
+01-visitor/equipped W02
+02-uploader/cover S01
+02-uploader/content S01
+02-uploader/layers S02 W01
+02-uploader/preview S01 S02
+02-uploader/approval S01 S02 G08
+02-uploader/receipt S02 S08
+02-uploader/try-on W02
+02-uploader/equipped W02
+02-uploader/existing W01
+03-maker/register A01
+03-maker/v1 A06 A07
+03-maker/parts A03
+03-maker/slots A03 I10 W15
+03-maker/review A06 A07 G08
+03-maker/receipt A06 A07
+03-maker/v1-readback A07 P05
+04-player/license P01 P02 P03 P04 P05
+04-player/pack-locked P07 B08
+04-player/pack-buy P07 B08
+04-player/pack-style P08
+04-player/identity P12
+04-player/export P06 P10
+04-player/receipt P11 P12 G09
+04-player/wardrobe W02 P12 S08
+05-item-author/entry I01 I02 I03 I10
+05-item-author/artwork I01 I02 I03 I10
+05-item-author/publish I01 I02 I03
+05-item-author/pending I03 I04
+05-item-author/issue I01 I02 I08
+05-item-author/receipt I08
+05-item-author/equipped I08 W08 W09
+06-reviewer/queue I03 I04 B04
+06-reviewer/product I04 I10
+06-reviewer/approval I04 G08
+06-reviewer/return-product I03 I04
+06-reviewer/pack B02 B04 B05
+06-reviewer/revoke I05 W11
+06-reviewer/reinstall-blocked W11
+07-wearer/soul-entry W01 W02 W12
+07-wearer/receipt-wallet I08 I09 W08
+07-wearer/inventory I09 W03 W08 W15
+07-wearer/try-on W02 W08
+07-wearer/review W08 W09 G08
+07-wearer/equipped W02 W09
+07-wearer/replace W09 W10
+07-wearer/empty W09
+07-wearer/revoked W11
+08-pack-author/entry B01 B02
+08-pack-author/project B01 B02
+08-pack-author/artwork B01 B02
+08-pack-author/terms B03
+08-pack-author/publish B01 B02 B03
+08-pack-author/pending B02 B04 B05
+08-pack-author/offer B03 P07
+08-pack-author/complete P08 P10 P12
+09-resale/seller-pack W04 W05 W06 M03
+09-resale/listing M01 M03 W12
+09-resale/fresh-quote M03 M05
+09-resale/delivery S10 M03 M06 M18 G09
+09-resale/wallets S10 S11 M14 M18 E04
+09-resale/wardrobe S10 W02 W13
+10-oc-grow/wardrobe E03 S08 W01 W02
+10-oc-grow/layers W01
+10-oc-grow/enable W01 G08
+10-oc-grow/try-and-replace W02 W09
+10-oc-grow/save W13
+10-oc-grow/refresh W13 G10
+10-oc-grow/apply W13
+10-oc-grow/owner-gate W13 C09 E04
+11-oc-import/source S03 S04
+11-oc-import/invalid S03 S04
+11-oc-import/map S03
+11-oc-import/preview S03
+11-oc-import/resume S03 G09 G10
+11-oc-import/receipt S03 M06
+11-oc-import/holding S03 S08 E03
+11-oc-import/readback S03
+12-nft-join/entry S05
+12-nft-join/select S05 S06
+12-nft-join/content S05
+12-nft-join/review S05 S06
+12-nft-join/approval S05 G08
+12-nft-join/recover S05 G09 G10
+12-nft-join/receipt S05
+12-nft-join/linked S05 S08
+13-collection-author/info Q01 Q02
+13-collection-author/members Q02
+13-collection-author/review Q02 G08
+13-collection-author/resume Q02 G10
+13-collection-author/query Q02 G09
+13-collection-author/receipt Q02 Q04
+13-collection-author/right Q05 Q06
+13-collection-author/add Q03 Q06
+14-collection-right/market Q05 Q06
+14-collection-right/detail Q05 Q06
+14-collection-right/quote Q05 Q06
+14-collection-right/receipt Q06
+14-collection-right/wallet Q03 Q06
+14-collection-right/member Q04 M03 M12
+14-collection-right/earnings Q06 M12
+14-collection-right/withdraw M13
+15-memory-collaborator/grant C03 C05
+15-memory-collaborator/grant-review C03
+15-memory-collaborator/handoff C03 C05
+15-memory-collaborator/compose C05
+15-memory-collaborator/append C05 G08
+15-memory-collaborator/receipt C05
+15-memory-collaborator/readback C01 C05
+15-memory-collaborator/revoked C09
+16-content-reader/locked C02 C07
+16-content-reader/quote C07
+16-content-reader/sign C07 G08
+16-content-reader/recover C07 G09 G10
+16-content-reader/receipt C07 C08
+16-content-reader/read C07 C08
+16-content-reader/owner-grant C03 C04
+16-content-reader/read-grant C04
+16-content-reader/expiry C09 C15
+17-component-trader/market M07 M08 M16 M17
+17-component-trader/detail I09 M16 M17
+17-component-trader/buy M16 M17
+17-component-trader/inventory I09 M16 M17
+17-component-trader/style W08 M16 M17
+17-component-trader/equipped W09 W10
+17-component-trader/relist M07 M08 M09
+17-component-trader/resold M07 M08 M16 M17
+18-soul-seller/manage M01 W12
+18-soul-seller/listing M01
+18-soul-seller/sign M01 G08
+18-soul-seller/delist M02
+18-soul-seller/reprice M02 M05
+18-soul-seller/buyer-quote M03 M05
+18-soul-seller/delivery S10 S11 M03 M18
+18-soul-seller/settlement M10 M13 M14

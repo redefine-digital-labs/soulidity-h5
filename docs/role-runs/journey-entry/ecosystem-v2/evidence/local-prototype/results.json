@@ -1,0 +1,95 @@
+{
+  "origin": "http://127.0.0.1:8772/",
+  "fingerprints": {
+    "app": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2",
+    "theme": "734d1e09169d080a4c8257116003ffcaa1bf64820fa728dd061ad3f92b614d46",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+    "manifest": "8443e4d4e0d8798d2cdf3b3c925fd89554488f8d702878cbd369738f5ae2d6cb"
+  },
+  "results": [
+    {
+      "id": "01-visitor",
+      "passed": true,
+      "entry": "/?journey=01-visitor#/so/market",
+      "readback": {
+        "setUp": "SOUL-WAYFINDER",
+        "inherited": "SOUL-DEMO-PREVIEW",
+        "owner": "buyer"
+      }
+    },
+    {
+      "id": "03-maker",
+      "passed": true,
+      "entry": "/?journey=03-maker#/ac/studio",
+      "readback": {
+        "maker": "MAKER-TINY",
+        "version": 2,
+        "paidAccess": "REQ-00102",
+        "completedV2": "SOUL-00104",
+        "oldSoulVersion": 1,
+        "privateReceipt": "wallet-gated"
+      }
+    },
+    {
+      "id": "04-player",
+      "passed": true,
+      "entry": "/?journey=04-player#/ac/player/MAKER-TINY/v1",
+      "readback": {
+        "baseSoul": "SOUL-00102",
+        "expandedSoul": "SOUL-00106",
+        "pass": "PASS-00104"
+      }
+    },
+    {
+      "id": "05-item-author",
+      "passed": true,
+      "entry": "/?journey=05-item-author#/ac/items/MAKER-TINY/v1",
+      "readback": {
+        "product": "PRODUCT-00102",
+        "item": "ITEM-00104",
+        "controller": "buyer",
+        "recipient": "player"
+      }
+    },
+    {
+      "id": "07-wearer",
+      "passed": true,
+      "entry": "/?journey=07-wearer#/so/wardrobe/SOUL-DEMO-TINY",
+      "readback": {
+        "soulId": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "08-pack-author",
+      "passed": true,
+      "entry": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+      "readback": {
+        "packId": "PACK-00102",
+        "pass": "PASS-00104",
+        "soul": "SOUL-00106"
+      }
+    },
+    {
+      "id": "09-resale",
+      "passed": true,
+      "entry": "/?journey=09-resale#/so/market",
+      "readback": {
+        "stale": "REQ-00101",
+        "current": "REQ-00103",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": true,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "readback": {
+        "soul": "SOUL-DEMO-TINY",
+        "item": "ITEM-BODY-B",
+        "proceeds": 13.37
+      }
+    }
+  ],
+  "faults": []
+}
