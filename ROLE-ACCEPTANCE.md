@@ -24,3 +24,13 @@
 - [Creator Studio](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/ac/studio)、[Item Studio](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/ac/items)、[Pack 市场](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/market/packs)。
 
 精确的测试断言、视口和结果分别在 `qa/equipment-result.json` 和 `qa/browser-result.json`。本轮的个人上传开启路径是原型扩展，Maker 端采用原 Composable Items 的术语和顺序。
+
+## 状态冲突检查
+
+| 当前状态 | 可继续的操作 | 持久化结果 |
+| --- | --- | --- |
+| 设置草稿或试穿 | 返回、取消、换图或换款 | 已确认的 Soul 与当前装备保留 |
+| Soul 确认开启换装 | 换装、卸下、保存、重新挂牌 | 换装能力永久保留。空槽是正常状态，固定底图继续显示 |
+| Maker 发布可换装版本 | 修改后续版本的槽与准入 | 旧 Soul 继续使用绑定版本。固定草稿的历史检查点保留为只读 |
+| 装备请求签后结果未知 | 用原钱包查询或恢复 | 同一资产的冲突挂牌和换装先等原请求确认 |
+| Soul 转售 | 新持有人用同一 Soul 和绑定来源开始换装 | 原封面、身份和永久换装能力随 Soul；独立装备、私有搭配及付费 Pack 凭证各自结算 |

@@ -240,7 +240,7 @@ export function Creation({ kind, target }) {
           {isCollection ? d.batchMode === 'bulk' && d.members.map((m,i) => <details className="preview-detail" key={i}><summary>{i + 1} · {m.name} <Badge color="success">Ready</Badge></summary><div className="split"><Art src={m.cover} alt={m.name}/><div><pre>{m.persona}</pre><pre>{m.memory}</pre></div></div></details>)
             : <div className="fields two"><details className="preview-detail"><summary>Soul Character</summary><pre>{d.persona}</pre></details><details className="preview-detail"><summary>Founding Memory</summary><pre>{d.memory}</pre></details></div>}
           {layered && <div className="stack">
-            <Notice variant="success">Wardrobe enabled for this Soul. The uploaded cover stays separate from the equipment preview.</Notice>
+            <Notice variant="success">Wardrobe stays enabled after creation. The uploaded cover stays separate from the equipment preview.</Notice>
             <Meta rows={[[ 'Equipment Parts',d.uploadedWardrobe.parts.filter(part => isSlot(part,d.uploadedWardrobe)).map(part => part.name).join(', ') ],['Source','Versioned private uploaded layers']]}/>
             <div className="layer-preview"><Composition look={starterSelection(d.uploadedWardrobe.parts)} parts={d.uploadedWardrobe.parts} width={d.uploadedWardrobe.width} height={d.uploadedWardrobe.height} label="Initial equipment preview" /></div>
           </div>}

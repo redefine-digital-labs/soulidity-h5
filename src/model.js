@@ -1,4 +1,4 @@
-import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerRelease, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, sourceMatches, starterSelection, wardrobeDefinition } from './equipment.js'
+import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -73,7 +73,7 @@ export function initialState() {
   other.marketRev = 1
   return {
     version: 1, seq: 100, role: 'creator', connected: true,
-    makers: [{ id: starter.id, owner: 'creator', status: 'Published', draft: starter, versions: [{ number: 1, data: starter, at: '2026-10-30T12:00:00Z' }], history: [] }],
+    makers: [{ id: starter.id, owner: 'creator', status: 'Published', draft: clone(starter), versions: [{ number: 1, data: starter, at: '2026-10-30T12:00:00Z' }], history: [] }],
     packs: [{ id: 'PACK-ARCHIVE', name: 'Archive Expedition Pack', makerId: starter.id, makerVersion:1, creator: 'creator', price: 4, slots: ['gear'], edition: 'c', description: 'Expedition Gear C for the TINY wardrobe.', status: 'Published' }],
     souls: [sample, other], items: clone(itemSeeds),
     collections: [{ id: 'COLL-ARCHIVE', name: 'TINY Archive Couriers', cover: ART.way, description: 'Archive couriers of the Neon Archive.', capacity: 6, floor: 4, royalty: 5,
@@ -94,6 +94,17 @@ export function newSoul(id, p, owner) {
 export function upgradeState(s) {
   s.products ||= []
   s.packUsage ||= {}
+  for (const maker of s.makers) syncMakerWardrobeDraft(maker)
+  for (const soul of s.souls) {
+    if (!soul.original || soul.equipment) continue
+    // Repair a v1.1 empty binding without changing this Soul's enabled source.
+    const tracks = equipmentSlots(soul.tracks || defaultParts(),soul.wardrobeDefinition)
+    soul.equipment = Object.fromEntries(tracks.map(t => [
+      t.key, t.equipment ? soul.wardrobeDefinition?.explicitEquipment && t.required ? t.defaultItem : 'none' : soul.original[t.key] || 'none',
+    ]))
+    soul.equippedStyles = Object.fromEntries(tracks.filter(t => !t.equipment && soul.styleRefs?.[t.key]).map(t => [t.key,soul.styleRefs[t.key]]))
+    soul.revision++
+  }
   return s
 }
 export function ownerAsset(s, type, id) {
@@ -101,10 +112,28 @@ export function ownerAsset(s, type, id) {
 }
 const inProgress = r => !['complete', 'archived'].includes(r.status)
 export const activeRequest = (s, key, actor = s.role) => s.requests.find(r => r.actor === actor && r.key === key && inProgress(r))
+function equipmentMutationTargets(record) {
+  const p = record.payload
+  if (['equip','attachPack','enableWardrobe'].includes(record.kind)) {
+    return ['soul/' + p.id,...Object.values(p.itemRefs || {}).map(id => 'item/' + id)]
+  }
+  if (['list','reprice','delist','buy'].includes(record.kind) && ['soul','item'].includes(p.type)) {
+    return [p.type + '/' + p.id,...(p.unequip ? ['soul/' + p.unequip.soulId] : [])]
+  }
+  return []
+}
+function assertNoUnknownEquipmentConflict(state,record) {
+  const keys = equipmentMutationTargets(record)
+  if (!keys.length) return
+  const conflicting = state.requests.find(r => r.id !== record.id && r.status === 'unknown'
+    && equipmentMutationTargets(r).some(key => keys.includes(key)))
+  if (conflicting) throw new Error('A signed request is pending for this asset. Query the original request with its preparing wallet first.')
+}
 export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) {
   if (!s.connected) throw new Error('Connect a demo wallet to continue.')
   const current = activeRequest(s, key)
   if (current) return current
+  assertNoUnknownEquipmentConflict(s,{ kind,payload })
   const record = { id: idFor(s, 'request'), actor: s.role, key, kind, title, payload: clone(payload), phases: clone(phases),
     returnTo, cursor: 0, results: {}, status: 'review', attempts: 1, queries: 0, receipts: [], createdAt: new Date().toISOString() }
   s.requests.unshift(record)
@@ -182,10 +211,12 @@ function commitPhase(s, r, step) {
       const m = s.makers.find(x => x.id === p.makerId && x.owner === actor)
       if (!m || m.versions.length !== p.priorVersion) throw new Error('The Maker version changed.')
       if (m.status === 'Private source') throw new Error('Activate the exact source version from its Soul first.')
+      if (makerWardrobeLocked(m) && !p.data.composable) throw new Error('Wardrobe is permanent for this Maker. Publish a composable version.')
       const errors = definitionErrors(p.data)
       if (errors.length) throw new Error(errors[0])
       m.versions.push({ number: m.versions.length + 1, data: p.data, at: new Date().toISOString() })
       m.status = 'Published'
+      syncMakerWardrobeDraft(m)
       r.results.makerId = m.id
       r.results.version = m.versions.length
       return
@@ -403,10 +434,11 @@ function commitPhase(s, r, step) {
       r.results.delivery = p.type
       return
     }
-    case 'equip':
-    case 'attachPack':
     case 'closeEquipment':
     case 'reopenEquipment':
+      throw new Error('Wardrobe stays enabled. Change or remove individual selections from the Wardrobe.')
+    case 'equip':
+    case 'attachPack':
     case 'saveLoadout':
     case 'renameLoadout':
     case 'deleteLoadout':
@@ -423,20 +455,6 @@ function commitPhase(s, r, step) {
         if (!a || !canRead({ ...s, role: actor },a,'append-memory')) throw new Error('The append-memory grant has expired or changed.')
       } else verifyOwner(a, actor)
       if (a.epoch !== p.epoch) throw new Error('Soul ownership changed.')
-      if (['closeEquipment','reopenEquipment'].includes(step.action)) {
-        if (!a.original || a.price !== null || a.revision !== p.revision) throw new Error('The equipment source changed or the Soul is listed.')
-        const tracks = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)
-        if (step.action === 'closeEquipment') {
-          if (!a.equipment || tracks.some(t => t.equipment && a.equipment[t.key] && a.equipment[t.key] !== 'none')) throw new Error('Unequip all optional selections before closing.')
-          a.equipment = null
-          a.attachedPacks = []
-        } else {
-          if (a.equipment) throw new Error('An equipment binding already exists.')
-          a.equipment = Object.fromEntries(tracks.map(t => [t.key, t.equipment ? a.wardrobeDefinition?.explicitEquipment && t.required ? t.defaultItem : 'none' : a.original[t.key] || 'none']))
-          a.equippedStyles = Object.fromEntries(tracks.filter(t=>!t.equipment && a.styleRefs?.[t.key]).map(t=>[t.key,a.styleRefs[t.key]]))
-        }
-        a.revision++
-      }
       if (['equip', 'attachPack'].includes(step.action) && (!a.equipment || a.price !== null)) throw new Error('Wardrobe actions require an unlisted compatible Soul.')
       if (step.action.endsWith('Loadout') || step.action === 'renewLoadouts') {
         if (p.libraryRevision !== a.libraryRevision) throw new Error('Library revision changed. Query and rebase the saved request.')
@@ -580,6 +598,7 @@ export function advance(s, requestId, command) {
     return r
   }
   if (r.status !== 'review' && !(r.status === 'unknown' && command === 'settle')) throw new Error('Resume the original request first.')
+  if (command === 'confirm' || command === 'unknown') assertNoUnknownEquipmentConflict(s,r)
   if (['cancelled', 'rejected', 'failed', 'unknown'].includes(command)) {
     r.status = command
     if (command === 'unknown') r.signed = `${r.id}/${r.cursor + 1}/${r.attempts}`

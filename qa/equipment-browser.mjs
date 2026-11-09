@@ -158,7 +158,7 @@ try {
     await choosePart('Trail signal','Wardrobe Slot')
     await pick('Trail signal capacity','2')
     await click('Continue')
-    await see('Wardrobe enabled for this Soul. The uploaded cover stays separate from the equipment preview.')
+    await see('Wardrobe stays enabled after creation. The uploaded cover stays separate from the equipment preview.')
     await click('Review fees & continue')
     const id = await approved('Create Soul',2)
     await click('Open Wardrobe')
@@ -183,6 +183,7 @@ try {
     await click('Create OC Maker'); maker=req()
     await tab('Composable Items')
     assert.equal(await page.getByRole('switch',{name:'Enable Soul wardrobe'}).getAttribute('aria-checked'),'false')
+    await click('Save')
     await tab('Components')
     await click('Add Part')
     await fill('Part name','Fixed base')
@@ -212,7 +213,13 @@ try {
     const published=(await store()).makers.find(m=>m.id===maker).versions[0].data
     assert.equal(published.parts[0].wardrobeMode,'FIXED')
     assert.equal(published.parts[1].capacity,2)
-    return {maker}
+    await go('/ac/maker/' + maker + '/composable')
+    assert(await page.getByRole('switch',{name:'Enable Soul wardrobe'}).isDisabled())
+    await click('History')
+    await see('Fixed checkpoint · view only')
+    assert.equal(await button('Restore as draft').count(),1)
+    await click('Close')
+    return {maker,wardrobeLocked:true}
   })
   await check('Maker author publishes Base Product and issues a distinct Item to a wallet',async()=>{
     await go('/ac/items/' + maker)
@@ -343,7 +350,7 @@ try {
     await role('Market Buyer'); await go('/so/pack/' + pack); await see('Access held'); await see('New claims paused')
     return {attachedSoul:previousSoul,freeFee:free.payload.packFee,secondFee:paid.payload.packFee}
   })
-  await check('Fresh Wayfinder seller delists, cancels setup safely, and restores draft',async()=>{
+  await check('Fresh seller cancels and resumes Wayfinder setup, then permanent wardrobe survives removal and sale',async()=>{
     await context.close(); await open(390)
     await go('/so/soul/SOUL-WAYFINDER')
     await click('Delist'); await click('Continue to wallet review'); await approved('Delist Soul')
@@ -355,12 +362,25 @@ try {
     await approve(); await click('Cancel review'); await page.reload()
     await click('Resume original request'); assert.equal(req(),request); await approved('Set up wardrobe')
     await click('Open Wardrobe'); await click('Unequip Signal overlay'); await applyLook(); await click('Return to original page')
-    await click('Close empty equipment binding'); await approved('Close empty equipment binding'); await click('Return to original page')
-    await click('Create Soul equipment'); await approved('Create Soul equipment'); await click('Return to original page')
+    await see('Wardrobe is enabled. Equipment slots are empty, and fixed layers stay visible.')
+    assert.equal(await button('Close empty equipment binding').count(),0)
+    await page.reload(); await see('Wardrobe is enabled. Equipment slots are empty, and fixed layers stay visible.')
+    await click('Teal signal'); await click('Review & apply look'); await click('Review equipment request')
+    const equipRequest=req()
+    await pick('Simulated wallet response','unknown'); await approve(); await see('Result unknown')
+    await go('/so/soul/SOUL-WAYFINDER'); await click('List Soul'); await click('Continue to wallet review')
+    await see('A signed request is pending for this asset. Query the original request with its preparing wallet first.')
+    await go('/request/' + equipRequest); await click('Query original transaction'); await result('Apply equipment')
+    await go('/so/soul/SOUL-WAYFINDER'); await click('List Soul'); await click('Continue to wallet review'); await approved('List Soul')
+    await role('Market Buyer'); await go('/so/soul/SOUL-WAYFINDER')
+    await click('Buy Soul'); await click('Prepare purchase request'); await approved('Buy Soul')
+    await click('View asset'); await click('Open Wardrobe')
+    await see('Wardrobe is enabled. Equipment slots are empty, and fixed layers stay visible.')
+    await click('Teal signal'); await applyLook(); await click('Return to original page')
     const w=(await store()).souls.find(s=>s.id==='SOUL-WAYFINDER')
-    assert.equal(w.equipment.base,'base'); assert.equal(w.equipment.signal,'none')
+    assert.equal(w.equipment.base,'base'); assert.equal(w.equipment.signal,'teal')
     await screen('wayfinder-reopened')
-    return {soul:w.id,request,owner:w.owner}
+    return {soul:w.id,request,owner:w.owner,permanent:true}
   })
   await check('Existing v1 wallet state and narrow viewport readback',async()=>{
     await context.close()
@@ -372,12 +392,19 @@ try {
     delete legacy.souls[0].wardrobeDefinition
     delete legacy.souls[0].tracks
     legacy.souls[0].equipment.body='b'
+    legacy.souls.unshift({
+      ...structuredClone(legacy.souls[0]),id:'SOUL-LEGACY-CLOSED',stateId:'STATE-LEGACY-CLOSED',
+      equipment:null,revision:9,
+    })
     await page.addInitScript(value=>{
       if(!localStorage.getItem('ac-so-journey-v1')) localStorage.setItem('ac-so-journey-v1',JSON.stringify(value))
     },legacy)
     await go('/so/wardrobe/SOUL-DEMO-TINY')
     await see('Current · Arctic Vanguard B')
     await screen('mobile-wardrobe')
+    await go('/so/wardrobe/SOUL-LEGACY-CLOSED')
+    await see('Wardrobe is enabled. Equipment slots are empty, and fixed layers stay visible.')
+    await see('Equipment revision 10')
     await go('/so/mine/packs'); await see('Archive Expedition Pack')
     await screen('mobile-pack-access')
     await page.setViewportSize({width:320,height:844})

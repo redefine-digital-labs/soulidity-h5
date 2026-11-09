@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-09T05:24:58.634Z",
+  "checkedAt": "2026-11-09T05:31:26.990Z",
   "target": "http://127.0.0.1:8751/",
   "checks": [
     {
@@ -18,7 +18,8 @@
     {
       "name": "Maker author uploads blank-canvas Layers, fixed/default/Slot policy, then publishes version",
       "status": "pass",
-      "maker": "MAKER-00112"
+      "maker": "MAKER-00112",
+      "wardrobeLocked": true
     },
     {
       "name": "Maker author publishes Base Product and issues a distinct Item to a wallet",
@@ -54,11 +55,12 @@
       "secondFee": 2
     },
     {
-      "name": "Fresh Wayfinder seller delists, cancels setup safely, and restores draft",
+      "name": "Fresh seller cancels and resumes Wayfinder setup, then permanent wardrobe survives removal and sale",
       "status": "pass",
       "soul": "SOUL-WAYFINDER",
       "request": "REQ-00102",
-      "owner": "creator"
+      "owner": "buyer",
+      "permanent": true
     },
     {
       "name": "Existing v1 wallet state and narrow viewport readback",

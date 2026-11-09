@@ -20,6 +20,7 @@ export function TradeActions({ asset, type }) {
   const [op, setOp] = useState('')
   const [price, setPrice] = useState('')
   const [scope, setScope] = useState('all')
+  const [error,setError] = useState('')
   const own = app.state.connected && asset.owner === app.state.role
   const label = typeLabel[type]
   const listed = asset.price !== null
@@ -32,12 +33,13 @@ export function TradeActions({ asset, type }) {
   const split = op === 'buy' ? splitPrice(asset,type) : op !== 'delist' && Number(price) > 0 ? splitPrice(asset,type,Number(price)) : null
   const remove = type === 'soul' && asset.equipment && op === 'list'
     ? Object.entries(asset.equipment).filter(([key,v]) => equipmentKeys.has(key) && v && v !== 'none').map(([slot,item]) => slot + ' · ' + (asset.equippedItems[slot] || item)) : []
-  function choose(action) { setPrice(asset.price ?? Math.max(baseFloor,10)); setOp(action); setScope('all') }
+  function choose(action) { setPrice(asset.price ?? Math.max(baseFloor,10)); setOp(action); setScope('all'); setError('') }
   function review(e) {
     e.preventDefault()
+    setError('')
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
     const quote = { id: asset.id, type, name: asset.name, price: op === 'buy' ? asset.price : Number(price), seller: asset.owner, marketRev: asset.marketRev, split, remove, ...(op === 'list' && unequip ? { unequip,remove:[itemInUse.name + ' · ' + occupiedKey + ' · ' + asset.id] } : {}) }
-    app.request({ key: 'market/' + asset.id, kind: op, title: verbs[op] + ' ' + label, payload: quote,
+    app.request({ key: 'market/' + asset.id, kind: op, title: verbs[op] + ' ' + label, payload: quote, onError:setError,
       phases: [phase(verbs[op] + ' ' + label, op === 'buy' ? asset.price : .02, op)] })
   }
   return <>
@@ -59,6 +61,7 @@ export function TradeActions({ asset, type }) {
         {split && <Meta rows={[[op === 'buy' ? 'Buyer pays' : 'Asking price',currency(split.price)],['Soul creator royalty',currency(split.creator)],['Maker royalty',currency(split.source)],['Collection royalty',currency(split.collection)],['Protocol fee',currency(split.protocol)],['Seller proceeds',currency(split.seller)]]} />}
         {op === 'delist' && <Notice>Delisting retains the existing owner. Equipment previously removed stays in inventory.</Notice>}
         {op === 'buy' && <Notice>{type === 'collection' ? 'You receive the Collection Right and future Collection royalties. Member ownership and add-member permissions remain separate.' : type === 'item' ? 'The Component is delivered to My Souls → Components. Equip it separately on a compatible Soul.' : 'The Soul is delivered to My Souls and the buyer becomes its current owner.'}</Notice>}
+        {error && <Notice variant="warning">{error}</Notice>}
         <FormActions onBack={() => setOp('')} back="Cancel"><Button type="submit">{op === 'buy' ? 'Prepare purchase request' : 'Continue to wallet review'}</Button></FormActions>
       </form>
     </Modal>}

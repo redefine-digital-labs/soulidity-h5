@@ -5,7 +5,7 @@ import { ART, activeRequest, basicLook, currency, defaultParts, idFor, makerDraf
 import { Art, Badge, Back, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, TextContent, Tile, exportPNG, paint, useApp } from './ui'
 import { download, getFile, loadSample, readLayer, storeFile } from './files'
 import { completionLabels, CompositionPolicy, requestPackAccess } from './equipment-ui'
-import { definitionErrors, isSlot, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, starterSelection, wardrobeDefinition } from './equipment'
+import { definitionErrors, isSlot, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, starterSelection, wardrobeDefinition } from './equipment'
 import { renderMakerEditorShell } from './vendor/maker-editor-shell'
 
 export function MakerLibrary() {
@@ -109,6 +109,7 @@ export function MakerEditor({ id }) {
   if (!m) return <main className="wrap"><Notice>Maker unavailable.</Notice><Button to="/ac/studio">Creator Studio</Button></main>
   const d = m.draft
   const editable = app.state.connected && m.owner === app.state.role
+  const wardrobeLocked = makerWardrobeLocked(m)
   const part = d.parts.find(p => p.key === partKey) || d.parts[0]
   const item = part?.items.find(x => x.id === itemKey) || part?.items[0]
   const style = item?.styles.find(x => x.id === styleKey) || item?.styles[0]
@@ -180,7 +181,7 @@ export function MakerEditor({ id }) {
       <Button variant="outline" disabled={!ruleLeft || !ruleRight || ruleLeft === ruleRight || d.rules.some(([a,b]) => [a,b].includes(ruleLeft) && [a,b].includes(ruleRight))} onClick={() => save(d => d.rules.push([ruleLeft,ruleRight]))}>Add exclusion</Button>
       {d.rules.map(([a,b],i) => <Row key={a + b}><small>{ruleChoices.find(t => t[0] === a)?.[1] || a} × {ruleChoices.find(t => t[0] === b)?.[1] || b}</small><Button size="sm" variant="outline" onClick={() => save(d => d.rules.splice(i,1))}>Remove</Button></Row>)}
       <Button variant="outline" onClick={() => setTab('composable')}>Configure Composable Items</Button></>,
-    composable: <><CompositionPolicy data={d} locked={d.composable && !d.explicitEquipment} onChange={patch => save(d => Object.assign(d,patch))} />
+    composable: <><CompositionPolicy data={d} enablementLocked={wardrobeLocked} locked={d.composable && !d.explicitEquipment} onChange={patch => save(d => Object.assign(d,patch))} />
       {d.composable && !d.explicitEquipment && <Notice>The supplied template has legacy wardrobe settings. Configure explicit Part behavior for the next release.</Notice>}
       {d.composable && !d.explicitEquipment && <Button variant="outline" onClick={() => save(d => {
         d.explicitEquipment = true
@@ -218,13 +219,14 @@ export function MakerEditor({ id }) {
       </div>}
       right={<fieldset className="stack studio-fieldset" disabled={!editable}><span className="eyebrow">{toolTabMap[tab]}</span>{tools[tab]}</fieldset>} />
     {dialog === 'preflight' && <Modal title="Publish preflight" label="CREATOR STUDIO" onClose={() => setDialog('')}>
+      {d.composable && !wardrobeLocked && <Notice variant="warning">Publishing this composable version permanently enables Wardrobe for the Maker. Later releases can change the configuration for new Souls.</Notice>}
       <div className="list">{preflight.map(([label,ok]) => <div className="inline-item" key={label}><span>{label}</span><Badge color={ok ? 'success' : 'danger'}>{ok ? 'Ready' : 'Needs attention'}</Badge></div>)}</div>
       <FormActions onBack={() => setDialog('')}><Button onClick={publish} disabled={!editable || preflight.some(([,ok]) => !ok)}>Continue to publish</Button></FormActions>
     </Modal>}
     {dialog === 'history' && <Modal title="Version History" label="LOCAL CHECKPOINTS" onClose={() => setDialog('')}>
       <div className="list">{!m.history.length && !m.versions.length && <Notice>Save a checkpoint to restore it later.</Notice>}
         {[...m.history.map((h,i) => ({...h, label: 'Checkpoint ' + (m.history.length - i)})),...m.versions.slice().reverse().map(v => ({...v, label: 'Published V' + v.number}))].map((h,i) => <div className="inline-item" key={i}><span><strong>{h.label}</strong><small>{h.at.slice(0,10)}</small></span>
-          <Button size="sm" variant="outline" disabled={!editable} onClick={() => { save((d,m) => { m.history.unshift({ at: new Date().toISOString(), data: structuredClone(d) }); m.draft = structuredClone(h.data) }, 'Version restored to draft'); setDialog('') }}>Restore as draft</Button></div>)}</div>
+          {wardrobeLocked && !h.data.composable ? <Badge>Fixed checkpoint · view only</Badge> : <Button size="sm" variant="outline" disabled={!editable} onClick={() => { save((d,m) => { m.history.unshift({ at: new Date().toISOString(), data: structuredClone(d) }); m.draft = structuredClone(h.data) }, 'Version restored to draft'); setDialog('') }}>Restore as draft</Button>}</div>)}</div>
     </Modal>}
     {dialog === 'manage' && <Modal title="Manage Maker" onClose={() => setDialog('')}>
       <Meta rows={[[ 'Maker ID',m.id ], ['Lifecycle',m.status], ['Published versions',m.versions.length], ['Latest asset targets',m.versions.at(-1)?.data.parts.map(p => p.key).join(', ') || '—']]} />

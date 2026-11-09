@@ -129,7 +129,7 @@ export function ItemDetail({ id }) {
 }
 const soulTabs = [['info','Overview'],['character','Soul Character'],['memory','Memory'],['skills','Skills'],['sprite','Sprite'],['access','Access']]
 const scopes = [['character','Soul Character'],['memory','Memory'],['append-memory','Append Memory'],['skills','Skills'],['sprite','Sprite'],['audio','Audio']]
-const soulMutation = (app, soul, kind, title, payload = {}, amount = .02) => app.request({ key: kind + '/' + soul.id, kind, title,
+const soulMutation = (app, soul, kind, title, payload = {}, amount = .02, onError) => app.request({ onError, key: kind + '/' + soul.id, kind, title,
   payload: { id: soul.id, name: soul.name, epoch: soul.epoch, ...payload }, phases: [phase(title,amount,kind)] })
 async function saveReference(ref, name, flash) {
   try { download(name,await getFile(ref)) } catch(e) { flash(e.message) }
@@ -161,8 +161,8 @@ export function SoulDetail({ id, section }) {
         <Row><Button variant="outline" onClick={async () => {
           try { await navigator.clipboard.writeText(s.id); app.flash('Soul ID copied') } catch { app.flash(s.id) }
         }}><Copy size={14}/> Copy Soul ID</Button><Button variant="outline" to="/requests">Content recovery</Button></Row>
-        <div className="panel compact stack"><Row><Layers size={17}/><h3>Wardrobe &amp; equipment</h3><Badge color={s.original ? 'success' : 'muted'}>{s.original ? s.equipment ? 'Equipment active' : 'Binding closed' : 'Uploaded cover'}</Badge></Row>
-          {s.original ? <><p className="muted">The original artwork is kept separately from current equipment and saved looks.</p>{owner ? <Button variant="outline" to={'/so/wardrobe/' + s.id}>View equipment and saved looks</Button> : <p className="muted">The current owner can use this wardrobe.</p>}</>
+        <div className="panel compact stack"><Row><Layers size={17}/><h3>Wardrobe &amp; equipment</h3><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Uploaded cover'}</Badge></Row>
+          {s.original ? <><p className="muted">Wardrobe stays enabled for this Soul. The original artwork, current equipment and saved looks are separate.</p>{owner ? <Button variant="outline" to={'/so/wardrobe/' + s.id}>View equipment and saved looks</Button> : <p className="muted">The current owner can use this wardrobe.</p>}</>
             : <><p className="muted">A finished cover is a single image. Add aligned PNG layers and configure at least one slot to equip this same Soul.</p>
               {owner ? s.price !== null ? <Notice>Delist this Soul above to enable wardrobe setup.</Notice> : <Button variant="outline" to={'/so/wardrobe-setup/' + s.id}>Set up equipment layers</Button>
                 : s.price !== null ? <p className="muted">The buyer can set up equipment after taking ownership.</p> : <Button variant="outline" onClick={app.wallet}>Connect current owner</Button>}</>}
@@ -374,9 +374,6 @@ export function Wardrobe({ id, initialPack }) {
     {s && <Button to={'/so/wardrobe-setup/' + id}>Set up wardrobe</Button>}</main>
   if (!app.state.connected || app.state.role !== s.owner) return <main className="wrap narrow">
     <Back to={'/so/soul/' + id}>Soul details</Back><PageTitle title="Wardrobe" subtitle={s.name}/><Notice>Connect the current owner to view or change equipped appearance.</Notice><Button onClick={app.wallet}>Switch demo wallet</Button></main>
-  if (!s.equipment) return <main className="wrap narrow"><Back to={'/so/soul/' + id}>Soul details</Back>
-    <PageTitle title="Wardrobe" subtitle={s.name + ' · ' + id}/><Notice>The equipment binding is closed. Recreate it using the same source and Soul ID.</Notice>
-    <Button disabled={s.price !== null} onClick={() => soulMutation(app,s,'reopenEquipment','Create Soul equipment',{revision:s.revision})}>Create Soul equipment</Button></main>
   return <WardrobeControls key={s.id + '/' + s.epoch + '/' + s.revision + '/' + initialPack} soul={s} initialPack={initialPack}/>
 }
 function WardrobeControls({ soul, initialPack }) {
@@ -384,6 +381,7 @@ function WardrobeControls({ soul, initialPack }) {
   const [mode,setMode] = useState('current')
   const [trial,setTrial] = useState(null)
   const [review,setReview] = useState(false)
+  const [applyError,setApplyError] = useState('')
   const [picking,setPicking] = useState(null)
   const [pack,setPack] = useState(initialPack?.startsWith('PACK-') ? initialPack : '')
   const [packOpen,setPackOpen] = useState(!!initialPack?.startsWith('PACK-'))
@@ -403,7 +401,7 @@ function WardrobeControls({ soul, initialPack }) {
   const source = makerRelease(app.state,soul.makerId,soul.makerVersion)
   const width = soul.wardrobeDefinition?.width || 800, height = soul.wardrobeDefinition?.height || 800
   const sourcePending = activeRequest(app.state,'activate-source/' + soul.makerId)
-  const closable = slots.every(t => !current.look[t.key] || current.look[t.key] === 'none')
+  const empty = slots.every(t => !current.look[t.key] || current.look[t.key] === 'none')
   const pending = activeRequest(app.state,'equip/' + soul.id)
   const completed = app.state.requests.find(r => r.actor === app.state.role && r.key === 'equip/' + soul.id && r.status === 'complete')
   const attachmentPending = activeRequest(app.state,'attachPack/' + soul.id)
@@ -433,10 +431,11 @@ function WardrobeControls({ soul, initialPack }) {
     setTrial(prepared); setMode('current')
   }
   function apply() {
+    setApplyError('')
     soulMutation(app,soul,'equip','Apply equipment',{
       look:trial.look, itemRefs:trial.itemRefs, styles:trial.styles, tints:trial.tints, revision:soul.revision,
       changes:tracks.filter(t => trial.look[t.key] !== current.look[t.key] || trial.itemRefs[t.key] !== current.itemRefs[t.key] || trial.styles[t.key] !== current.styles[t.key] || trial.tints[t.key] !== current.tints[t.key]).map(t => t.name + ' → ' + selectionName(t,trial.look[t.key])),
-    })
+    },.02,setApplyError)
   }
   const snapshot = { soulId:soul.id, stateId:soul.stateId, owner:roles[soul.owner].address, ownershipEpoch:soul.epoch, listed:soul.price != null, equipment:soul.equipment, release:{writesEnabled:true} }
   const readback = () => { setTrial(null); app.act(() => {},'Current equipment read from the demo ledger.') }
@@ -455,8 +454,8 @@ function WardrobeControls({ soul, initialPack }) {
         : <div className={'wardrobe-figures ' + (trial ? 'compare' : '')}>
           <figure className="wardrobe-figure">{composition(current,'Current equipped appearance')}<figcaption><Badge color="success">Current</Badge> Confirmed equipment · revision {soul.revision}</figcaption></figure>
           {trial && <figure className="wardrobe-figure">{composition(trial,'Try-on appearance')}<figcaption><Badge color="gold">Try-on</Badge> Unsaved preview</figcaption></figure>}</div>}
-      {closable && soul.price === null && !pending && !trial && <Button variant="outline" onClick={() => soulMutation(app,soul,'closeEquipment','Close empty equipment binding',{revision:soul.revision})}>Close empty equipment binding</Button>}
-      {trial && <FormActions onBack={() => setTrial(null)} back="Cancel try-on"><Button disabled={soul.price != null} onClick={() => setReview(true)}>Review &amp; apply look</Button></FormActions>}
+      {empty && <Notice>Wardrobe is enabled. Equipment slots are empty, and fixed layers stay visible.</Notice>}
+      {trial && <FormActions onBack={() => setTrial(null)} back="Cancel try-on"><Button disabled={soul.price != null} onClick={() => {setApplyError('');setReview(true)}}>Review &amp; apply look</Button></FormActions>}
     </section>
     {soul.price != null && <Notice variant="warning">This Soul is listed. Delist it before changing equipment.</Notice>}
     {source?.maker.status === 'Private source' && <section className="panel stack">
@@ -519,7 +518,7 @@ function WardrobeControls({ soul, initialPack }) {
         </>}
         <div className="divider"/>
         <LoadoutContext.Provider value={{ soul,trackKeys:keys }}><NativeLoadouts snapshot={snapshot} blocked={!!pending} canApply={soul.price == null} onApply={async content => {
-          compare(content); setReview(true)
+          compare(content); setApplyError(''); setReview(true)
         }} /></LoadoutContext.Provider>
       </section>
     </div>
@@ -528,6 +527,7 @@ function WardrobeControls({ soul, initialPack }) {
       <div className="split"><div className="stack">{composition(trial,'Review appearance')}</div><div className="stack">
         {tracks.map(t => <div className="inline-item" key={t.key}><span><strong>{t.name}</strong><small>{selectionName(t,current.look[t.key])} → {selectionName(t,trial.look[t.key])}</small></span>{(trial.look[t.key] !== current.look[t.key] || trial.itemRefs[t.key] !== current.itemRefs[t.key] || trial.styles[t.key] !== current.styles[t.key] || trial.tints[t.key] !== current.tints[t.key]) && <Badge color="gold">Changed</Badge>}</div>)}
       </div></div>
+      {applyError && <Notice variant="warning">{applyError}</Notice>}
       <FormActions onBack={() => setReview(false)}><Button onClick={apply}>Review equipment request</Button></FormActions>
     </Modal>}
     {picking && <Modal title="Select component Style and color" onClose={() => setPicking(null)}>

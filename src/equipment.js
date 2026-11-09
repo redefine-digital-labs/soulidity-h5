@@ -41,6 +41,20 @@ export function makerRelease(state,id,version) {
   const release = version ? maker?.versions.find(v => v.number === version) : maker?.versions.at(-1)
   return release && { maker,release,data:release.data }
 }
+export const makerWardrobeLocked = maker => !!maker.versions.some(v => v.data.composable)
+export function syncMakerWardrobeDraft(maker) {
+  if (maker.draft.composable || !makerWardrobeLocked(maker)) return
+  const published = maker.versions.findLast(v => v.data.composable).data
+  const draft = maker.draft
+  draft.composable = true
+  draft.explicitEquipment = !!published.explicitEquipment
+  draft.admission = published.admission
+  draft.itemAssetization = published.itemAssetization
+  draft.parts = draft.parts.map(p => {
+    const old = published.parts.find(part => part.key === p.key)
+    return old ? { ...p,wardrobeMode:old.wardrobeMode,capacity:old.capacity,defaultItem:old.defaultItem } : p
+  })
+}
 export const sourceMatches = (ref,soul) => ref.makerId === soul.makerId && (!ref.makerVersion || ref.makerVersion === soul.makerVersion)
 export function partOf(data,key) {
   return data?.parts?.find(p => p.key === slotPart(key))

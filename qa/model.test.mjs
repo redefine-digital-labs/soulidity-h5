@@ -141,3 +141,49 @@ test('An External Product needs Maker admission before issuance, and another ver
   assert.equal(advance(s,fresh,'confirm').status,'complete')
   assert.match(itemCompatibility(s,s.items[0],{...s.souls[0],makerVersion:2}),/Different Maker or release/)
 })
+
+test('Published Maker wardrobe cannot return to fixed through a saved request',() => {
+  const s=initialState()
+  const maker=s.makers[0]
+  const before=maker.versions.length
+  const id=review(s,'publishMaker',{makerId:maker.id,priorVersion:before,data:{...maker.draft,composable:false}},[phase('Publish',.06,'publishMaker')]).id
+  assert.match(advance(s,id,'confirm').error,/permanent for this Maker/)
+  assert.equal(s.makers[0].versions.length,before)
+  assert.equal(s.balances.creator,100)
+})
+test('Older close requests cannot disable a wardrobe and repair of a closed binding is stable',async()=>{
+  const { upgradeState }=await import('../src/model.js')
+  const s=initialState()
+  const a=s.souls[0]
+  s.role='player'
+  a.equipment=null
+  upgradeState(s); upgradeState(s)
+  assert.equal(a.revision,2)
+  assert.equal(a.equipment.face,'default')
+  assert.equal(a.equipment.gear,'none')
+  const id=review(s,'closeEquipment',{id:a.id,revision:a.revision,epoch:a.epoch},[phase('Close',.02,'closeEquipment')]).id
+  assert.match(advance(s,id,'confirm').error,/Wardrobe stays enabled/)
+  assert(a.equipment)
+})
+test('An unknown signed equipment change blocks an overlapping sale until original readback',()=>{
+  const s=initialState()
+  s.role='player'
+  const a=s.souls[0]
+  const eq=review(s,'equip',{id:a.id,epoch:a.epoch,revision:a.revision,look:{...a.equipment,gear:'b'}},[phase('Equip',.02,'equip')]).id
+  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev}
+  const sale=review(s,'list',quote,[phase('List',.02,'list')]).id
+  advance(s,eq,'unknown')
+  assert.throws(()=>advance(s,sale,'confirm'),/Query the original request/)
+  assert.equal(advance(s,eq,'query').status,'complete')
+  assert.equal(advance(s,sale,'confirm').status,'complete')
+  assert.equal(s.souls[0].equipment.face,'default')
+  assert.equal(s.souls[0].equipment.gear,'none')
+  assert(s.souls[0].original)
+})
+
+test('The seeded Maker draft is independent of the published wardrobe release on first edit',()=>{
+  const s=initialState()
+  const maker=s.makers[0]
+  maker.draft.parts[1].wardrobeMode='FIXED'
+  assert.equal(maker.versions[0].data.parts[1].wardrobeMode,'SLOT')
+})

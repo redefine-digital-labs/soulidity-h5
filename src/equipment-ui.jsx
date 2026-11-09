@@ -6,18 +6,19 @@ import { readLayer } from './files'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, useApp } from './ui'
 
 const partMode = part => part.wardrobeMode === 'SLOT' ? 'SLOT' : 'FIXED'
-export function CompositionPolicy({ data, onChange, locked = false, fixedKeys = [] }) {
+export function CompositionPolicy({ data, onChange, locked = false, enablementLocked = false, fixedKeys = [] }) {
   const setPart = (key,patch) => onChange({ parts:data.parts.map(p => p.key === key ? { ...p,...patch } : p) })
   const slots = data.composable ? data.parts.filter(p => isSlot(p,data)) : []
   const errors = definitionErrors(data)
   return <div className="stack" aria-label="Composable Items settings">
     <section className={'policy-toggle ' + (data.composable ? 'enabled' : '')}>
       <div><Badge color={data.composable ? 'success' : 'muted'}>{data.composable ? 'Enabled' : 'Disabled'}</Badge><h3>Enable Soul wardrobe</h3><p className="muted">Choose which Parts stay fixed and which become equipment Slots.</p></div>
-      <button type="button" role="switch" className="switch-control" aria-label="Enable Soul wardrobe" aria-checked={!!data.composable} disabled={locked} onClick={() => {
+      <button type="button" role="switch" className="switch-control" aria-label="Enable Soul wardrobe" aria-checked={!!data.composable} disabled={locked || enablementLocked} onClick={() => {
         const on = !data.composable
         onChange({ composable:on, explicitEquipment:true, parts:data.parts.map(p => ({ ...p, wardrobeMode:p.wardrobeMode || 'FIXED', capacity:p.capacity || 1 })) })
       }}><span />{data.composable ? 'On' : 'Off'}</button>
     </section>
+    {enablementLocked && <Notice variant="success">Wardrobe is permanently enabled for this Maker. Part and admission changes apply to later releases.</Notice>}
     {data.composable && <>
       <Field label="Third-party Item admission" value={data.admission || 'DISABLED'} options={[[ 'DISABLED','Disabled' ],['CERTIFIED','Certified only'],['OPEN','Certified + open']]} onChange={v => onChange({ admission:v })} disabled={locked} />
       <CheckField label="Allow independently owned Item assets" checked={data.itemAssetization} onChange={v => onChange({ itemAssetization:v })} disabled={locked} />
@@ -119,12 +120,15 @@ export function WardrobeSetup({ id }) {
       : soul.price !== null ? <Notice variant="warning">Delist this Soul before setting up equipment. <Link to={'/so/soul/' + id}>Return to listing controls</Link></Notice>
       : <>
         <Notice>Prototype extension · This setup creates a private, versioned layered source. The existing Soul ID, original cover and Living Content stay with this Soul.</Notice>
-        <section className="panel stack"><LayerSetup value={value} allowSample={id === 'SOUL-WAYFINDER'} onChange={v => app.act(s => { s.drafts[draftKey] = v })} />
+        <section className="panel stack">
+          {pending && <Notice>Resume uses the reviewed setup. Stop the original request from Saved requests before editing it.</Notice>}
+          <fieldset disabled={!!pending}><LayerSetup value={value} allowSample={id === 'SOUL-WAYFINDER'} onChange={v => app.act(s => { s.drafts[draftKey] = v })} /></fieldset>
           <FormActions onBack={() => app.nav('/so/soul/' + id)} back="Save and exit">
             {pending ? <Button to={'/request/' + pending.id}>Resume wardrobe setup</Button> : <Button disabled={!layeredReady(value)} onClick={() => setReview(true)}>Review wardrobe setup</Button>}
           </FormActions></section>
       </>}
     {review && <Modal title="Review uploaded wardrobe" label="SAME SOUL" onClose={() => setReview(false)}>
+      <Notice variant="warning">Once confirmed, Wardrobe stays enabled for this Soul. The owner can change or remove equipment at any time while it is unlisted.</Notice>
       <Meta rows={[[ 'Soul ID',soul.id ],['Original cover','Retained'],['Canvas',value.width + ' × ' + value.height],['Equipment Parts',value.parts.filter(p => isSlot(p,value)).map(p => p.name).join(', ')] ]}/>
       <FormActions onBack={() => setReview(false)}><Button onClick={() => app.request({key,kind:'enableWardrobe',title:'Set up wardrobe',
         payload:{ id:soul.id,name:soul.name,epoch:soul.epoch,data:value },phases:[phase('Review layer storage',.04),phase('Create equipment state for this Soul',.06,'enableWardrobe')] })}>Create Soul equipment</Button></FormActions>

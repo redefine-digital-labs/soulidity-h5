@@ -45,3 +45,5 @@ Maker Editor 的 UI 外壳、Soulidity 的导航和表单原组件、Named loado
 [按角色验收表](ROLE-ACCEPTANCE.md) 把上传者、Maker 作者、装备发行者、Pack 作者、审核者、玩家、买家和二手持有人分开。现有 Soul 的详情会按持有及挂牌状态提供「预览／撤单／购买／配置」入口。Wayfinder 可直接试穿，再给同一 Soul 绑定分层配置。作者通过 Item Studio 分开创建 Product 定义和发行钱包 Item。Pack 市场与持有页分别显示报价和凭证，Maker 版本、一次性访问价与 Player Complete 费用和配额各自核对。
 
 额外跑 `node qa/equipment-browser.mjs` 走新旧角色视角，结果见 [equipment-result.json](qa/equipment-result.json)。本地独立数据保留 v1 存档。
+
+v1.2 在确认开启后永久保留 Wardrobe。草稿与试穿可以取消；空槽、挂牌和转售仍保留固定底图及换装能力。Creator 在首个可换装版本发布后锁定该开关。若装备请求的签名结果未知，需先查询原请求，再继续同一资产的冲突操作。

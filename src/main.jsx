@@ -63,11 +63,17 @@ function App() {
   function act(fn, success) {
     try { const result = update(fn); if (success) flash(success); return result } catch (e) { flash(e.message); return null }
   }
-  function request(spec) {
+  function request({ onError, ...spec }) {
     if (!state.connected) { setModal('wallet'); return null }
-    const r = act(s => makeRequest(s, { ...spec, returnTo: spec.returnTo || route }))
-    if (r) nav('/request/' + r.id)
-    return r
+    try {
+      const r = update(s => makeRequest(s,{ ...spec, returnTo:spec.returnTo || route }))
+      nav('/request/' + r.id)
+      return r
+    } catch (error) {
+      if (onError) onError(error.message)
+      else flash(error.message)
+      return null
+    }
   }
   const [, brand, view, id, extra] = route.split('/')
   const requestRecord = brand === 'request' ? state.requests.find(r => r.id === view) : null
@@ -100,7 +106,7 @@ function App() {
       }}><div><WalletIdentity role={key} /><small>{role.caption}</small></div><span>{currency(state.balances[key])}</span></button>)}</div>
       {state.connected && <FormActions><Button variant="outline" onClick={() => { act(s => { s.connected = false }, 'Demo wallet disconnected'); setModal(null) }}>Disconnect</Button></FormActions>}
     </Modal>}
-    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.1" onClose={() => setModal(null)}>
+    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.2" onClose={() => setModal(null)}>
       <Notice>All balances, requests and content in this preview are browser-local simulations.</Notice>
       <div className="list"><Button variant="outline" to="/requests">Saved requests and recovery</Button><Button variant="outline" to="/so/linked/guide">Journey guide</Button>
       <Button variant="danger" onClick={() => setModal('reset')}><RotateCcw size={15} /> Reset demo</Button></div>
@@ -139,7 +145,7 @@ function Header({ ac, onSettings }) {
   </>
 }
 function Footer({ ac }) {
-  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.1</span></div>
+  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.2</span></div>
     <Row><Link to="/so/linked/guide">Demo guide</Link><Link to="/ac/templates">Animacraft</Link><Link to="/so/home">Soulidity</Link><Link to="/so/docs">Resources</Link></Row></footer>
 }
 function Home() {
@@ -309,6 +315,7 @@ function RequestPage({ record: r }) {
       {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ]]} />}
       {r.error && <Notice variant="warning">{r.error}</Notice>}
       {!final && r.status !== 'archived' && <>
+        {(r.kind === 'enableWardrobe' || p.uploadedWardrobe) && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
         <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
