@@ -1,0 +1,23 @@
+#prototype { padding-top: 22px; }
+#prototype button, #prototype .ui-button { border: 1px solid var(--ui-border); border-radius: 8px; padding: 8px 12px; }
+#prototype .primary { color: var(--ui-action-text); background: var(--ui-action); border-color: var(--ui-action); }
+#prototype button:disabled { opacity: .55; }
+#prototype .v4-player-header { align-items: flex-start; flex-wrap: wrap; }
+#prototype .player-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+#prototype .art-frame { position: relative; aspect-ratio: 1; isolation: isolate; }
+#prototype .art-frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#prototype .pack-figure { width: min(120px,100%); background: var(--ui-bg); border-radius: 8px; }
+#prototype .prose-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+#prototype .ui-button { display: inline-flex; max-width: 100%; white-space: normal; }
+#prototype .player-inspector { min-width: 0; }
+#prototype .row { flex-wrap: wrap; }
+#prototype dt,#prototype dd,#prototype code { overflow-wrap: anywhere; }
+#prototype .compact p { margin: 0; }
+#prototype .choice { display: grid; gap: 3px; }
+#prototype .choice select { max-width: 100%; padding: 6px; border: 1px solid var(--ui-border); border-radius: 6px; background: var(--ui-surface); }
+#prototype ol { list-style: decimal; padding-inline-start: 1.6rem; }
+#prototype [aria-current=step] { font-weight: bold; color: var(--ui-action); }
+@media (max-width:760px) {
+  #prototype .player-grid,#prototype .prose-grid { grid-template-columns: 1fr; }
+  #prototype .v4-player-header { padding: 12px; }
+}

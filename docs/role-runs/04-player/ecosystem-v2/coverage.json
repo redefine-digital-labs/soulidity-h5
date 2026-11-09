@@ -1,0 +1,4553 @@
+{
+  "atlas": "0b3cfce9846f7b82834777f15490f33134bb15ab",
+  "h5Baseline": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "status": "First audit of prototype wiring and H5 baseline evidence. Independent frozen candidate not supplied.",
+  "auditedPrototypeStates": 389,
+  "stories": [
+    {
+      "id": "P01.a",
+      "title": "匿名发现与连接",
+      "level": "H5",
+      "setup": "未连接，TINY V1 已发布，公开许可",
+      "end": "同一个 V1 开始编辑。",
+      "guard": "公开画面仅显示允许公开的素材。",
+      "screens": [
+        {
+          "name": "Templates",
+          "route": "/ac/templates",
+          "action": "Open Player",
+          "prototype": "prototype/#P01.a/1",
+          "next": "prototype/#P01.a/2"
+        },
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Connect demo wallet",
+          "prototype": "prototype/#P01.a/2",
+          "next": "prototype/#P01.a/3"
+        },
+        {
+          "name": "Connect demo wallet",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Select OC Owner",
+          "prototype": "prototype/#P01.a/3",
+          "next": "prototype/#P01.a/4"
+        },
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Start making",
+          "prototype": "prototype/#P01.a/4",
+          "next": "prototype/#P01.a/5"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Return to Templates",
+          "prototype": "prototype/#P01.a/5",
+          "next": "prototype/#P01.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P01.b",
+      "title": "未发布或已归档的直链",
+      "level": "H5 + 设计",
+      "setup": "匿名或连接钱包，准确 Release 不可供 Player 使用",
+      "end": "回到可用模板，原直链保留对象和原因。",
+      "guard": "不进入编辑和签名。原发行物单独查。",
+      "screens": [
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Open Templates",
+          "prototype": "prototype/#P01.b/1",
+          "next": "prototype/#P01.b/2"
+        },
+        {
+          "name": "Templates",
+          "route": "/ac/templates",
+          "action": "Browse published releases",
+          "prototype": "prototype/#P01.b/2",
+          "next": "prototype/#P01.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P02.a",
+      "title": "免费 Maker 基础玩法",
+      "level": "H5",
+      "setup": "OC Owner，TINY V1 已发布，默认无 Pack",
+      "end": "原角色可直接生成并进入同一 Soul；0.04 + 0.06 demo USDC。",
+      "guard": "不创建 Pack Pass 或用量。",
+      "screens": [
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Start making",
+          "prototype": "prototype/#P02.a/1",
+          "next": "prototype/#P02.a/2"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P02.a/2",
+          "next": "prototype/#P02.a/3"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Player Complete",
+          "prototype": "prototype/#P02.a/3",
+          "next": "prototype/#P02.a/4"
+        },
+        {
+          "name": "Store the selected OC artwork and content",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P02.a/4",
+          "next": "prototype/#P02.a/5"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P02.a/5",
+          "next": "prototype/#P02.a/6"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "My Souls",
+          "prototype": "prototype/#P02.a/6",
+          "next": "prototype/#P02.a/7"
+        },
+        {
+          "name": "My Souls · Owned",
+          "route": "/so/mine",
+          "action": "Manage",
+          "prototype": "prototype/#P02.a/7",
+          "next": "prototype/#P02.a/8"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Wardrobe",
+          "prototype": "prototype/#P02.a/8",
+          "next": "prototype/#P02.a/9"
+        },
+        {
+          "name": "Wardrobe capability",
+          "route": "/so/soul/{soulId}/wardrobe",
+          "action": "Open Wardrobe",
+          "prototype": "prototype/#P02.a/9",
+          "next": "prototype/#P02.a/10"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Return to Player",
+          "prototype": "prototype/#P02.a/10",
+          "next": "prototype/#P02.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P03.a",
+      "title": "买 Maker 资格并回原版",
+      "level": "H5",
+      "setup": "OC Owner，有付费 Maker 发布版但无该版访问记录",
+      "end": "取得目标 Maker 资格，在同钱包、同版本继续。",
+      "guard": "购买是一次性；不并入本次 Complete。",
+      "screens": [
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Get Maker access",
+          "prototype": "prototype/#P03.a/1",
+          "next": "prototype/#P03.a/2"
+        },
+        {
+          "name": "Review Maker access",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P03.a/2",
+          "next": "prototype/#P03.a/3"
+        },
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Start making",
+          "prototype": "prototype/#P03.a/3",
+          "next": "prototype/#P03.a/4"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View saved recipe",
+          "prototype": "prototype/#P03.a/4",
+          "next": "prototype/#P03.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P03.b",
+      "title": "Maker 购买取消、未知与查原单",
+      "level": "H5",
+      "setup": "付费 Maker 审核中，目标和钱包已锁定",
+      "end": "原请求成功才解锁；拒签可继续原审核。",
+      "guard": "未知期间不重复创建或扣款。查询失败时保留原单与错误。",
+      "screens": [
+        {
+          "name": "Review Maker access",
+          "route": "/request/{requestId}",
+          "action": "Cancel review",
+          "prototype": "prototype/#P03.b/1",
+          "next": "prototype/#P03.b/2"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Resume original request",
+          "prototype": "prototype/#P03.b/2",
+          "next": "prototype/#P03.b/3"
+        },
+        {
+          "name": "Review Maker access",
+          "route": "/request/{requestId}",
+          "action": "Sign · result unknown",
+          "prototype": "prototype/#P03.b/3",
+          "next": "prototype/#P03.b/4"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Query original transaction",
+          "prototype": "prototype/#P03.b/4",
+          "next": "prototype/#P03.b/5"
+        },
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Start making",
+          "prototype": "prototype/#P03.b/5",
+          "next": "prototype/#P03.b/6"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Return to Maker",
+          "prototype": "prototype/#P03.b/6",
+          "next": "prototype/#P03.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P04.a",
+      "title": "已持精确资格重开",
+      "level": "H5 + v8",
+      "setup": "同钱包的目标版本记录和已保存配方；作者资格单列",
+      "end": "复用已取得的资格和对应草稿。",
+      "guard": "H5 作者快捷；v8 证明需要精确类型化 Pass，不能把角色标签当证明。",
+      "screens": [
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Start making",
+          "prototype": "prototype/#P04.a/1",
+          "next": "prototype/#P04.a/2"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P04.a/2",
+          "next": "prototype/#P04.a/3"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P04.a/3",
+          "next": "prototype/#P04.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P04.b",
+      "title": "错误钱包",
+      "level": "H5",
+      "setup": "当前钱包与原草稿或请求不匹配",
+      "end": "仅在正确钱包重开对应对象。",
+      "guard": "原付费记录不共享。支持的网络另见 P04.d。",
+      "screens": [
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Connect preparing wallet",
+          "prototype": "prototype/#P04.b/1",
+          "next": "prototype/#P04.b/2"
+        },
+        {
+          "name": "Connect demo wallet",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Select the preparing wallet",
+          "prototype": "prototype/#P04.b/2",
+          "next": "prototype/#P04.b/3"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Resume original request",
+          "prototype": "prototype/#P04.b/3",
+          "next": "prototype/#P04.b/4"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P04.b/4",
+          "next": "prototype/#P04.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P04.c",
+      "title": "旧版停止新 Complete",
+      "level": "H5 + v8",
+      "setup": "原 Soul 已存在，目标 Release 当前停止新发行",
+      "end": "仍可按权限读原始结果和对应来源。",
+      "guard": "停新发行时不可绕行；旧素材能否再渲染依权限和可得性。",
+      "screens": [
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Open original receipt",
+          "prototype": "prototype/#P04.c/1",
+          "next": "prototype/#P04.c/2"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "My Souls",
+          "prototype": "prototype/#P04.c/2",
+          "next": "prototype/#P04.c/3"
+        },
+        {
+          "name": "My Souls · Owned",
+          "route": "/so/mine",
+          "action": "Manage",
+          "prototype": "prototype/#P04.c/3",
+          "next": "prototype/#P04.c/4"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "View original export",
+          "prototype": "prototype/#P04.c/4",
+          "next": "prototype/#P04.c/1"
+        }
+      ]
+    },
+    {
+      "id": "P04.d",
+      "title": "网络不支持",
+      "level": "设计",
+      "setup": "真实签名环境，钱包正确但网络与目标 Release 不一致",
+      "end": "切网后重新定位精确目标并校验原钱包。",
+      "guard": "H5 无真实网络开关；同名 ID 或历史余额不能放行。",
+      "screens": [
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Check supported network",
+          "prototype": "prototype/#P04.d/1",
+          "next": "prototype/#P04.d/2"
+        },
+        {
+          "name": "Connect demo wallet",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Switch to the supported network",
+          "prototype": "prototype/#P04.d/2",
+          "next": "prototype/#P04.d/3"
+        },
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck release and eligibility",
+          "prototype": "prototype/#P04.d/3",
+          "next": "prototype/#P04.d/4"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P04.d/4",
+          "next": "prototype/#P04.d/1"
+        }
+      ]
+    },
+    {
+      "id": "P05.a",
+      "title": "V1 权限遇到 V2",
+      "level": "H5 + v8",
+      "setup": "同钱包有 V1 资格，V2 新权限未买；另 Maker 同理",
+      "end": "保留 V1 配方；若去 V2 需获取 V2 资格并开启自己的草稿。",
+      "guard": "锁定 root、版本和内容承诺。历史产物不换版。",
+      "screens": [
+        {
+          "name": "Published releases",
+          "route": "/ac/templates/releases",
+          "action": "Open V2 Player",
+          "prototype": "prototype/#P05.a/1",
+          "next": "prototype/#P05.a/2"
+        },
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Return to V1",
+          "prototype": "prototype/#P05.a/2",
+          "next": "prototype/#P05.a/3"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View original selection",
+          "prototype": "prototype/#P05.a/3",
+          "next": "prototype/#P05.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P06.a",
+      "title": "PNG 与 Recipe JSON 只下载",
+      "level": "H5",
+      "setup": "已许可，配方可渲染，选择输出尺寸与背景",
+      "end": "两个本地文件源于同一选配，账本与附件库没有新增。",
+      "guard": "断开需要重连再下载；配方不得越权恢复受保护素材。",
+      "screens": [
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P06.a/1",
+          "next": "prototype/#P06.a/2"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Download PNG",
+          "prototype": "prototype/#P06.a/2",
+          "next": "prototype/#P06.a/3"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recipe JSON",
+          "prototype": "prototype/#P06.a/3",
+          "next": "prototype/#P06.a/4"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P06.a/4",
+          "next": "prototype/#P06.a/5"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Return to Templates",
+          "prototype": "prototype/#P06.a/5",
+          "next": "prototype/#P06.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P06.b",
+      "title": "断开后回原钱包",
+      "level": "H5",
+      "setup": "草稿含 Pack 样式，已记下两类下载指纹",
+      "end": "同钱包重连后重新导出并逐字节比对。",
+      "guard": "断开无新附件、请求或 Soul；错钱包没有 Pack 和原草稿。",
+      "screens": [
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P06.b/1",
+          "next": "prototype/#P06.b/2"
+        },
+        {
+          "name": "Connect demo wallet",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Select OC Owner",
+          "prototype": "prototype/#P06.b/2",
+          "next": "prototype/#P06.b/3"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Download PNG",
+          "prototype": "prototype/#P06.b/3",
+          "next": "prototype/#P06.b/4"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recipe JSON",
+          "prototype": "prototype/#P06.b/4",
+          "next": "prototype/#P06.b/5"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P06.b/5",
+          "next": "prototype/#P06.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.a",
+      "title": "付费 Pack 看清后购买",
+      "level": "H5 + DLC 候选",
+      "setup": "目标 Pack 已发布，与同一 Maker V1 匹配，未拥有",
+      "end": "得到当前钱包的精确 Pass，尚未选择；旧配方不变。",
+      "guard": "旧 H5 未购详情仅锁定描述；带样图、原版直返和隔离选用为候选。",
+      "screens": [
+        {
+          "name": "Expansion Packs",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Pack details",
+          "prototype": "prototype/#P07.a/1",
+          "next": "prototype/#P07.a/2"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Review Pack purchase",
+          "prototype": "prototype/#P07.a/2",
+          "next": "prototype/#P07.a/3"
+        },
+        {
+          "name": "Review Pack purchase",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P07.a/3",
+          "next": "prototype/#P07.a/4"
+        },
+        {
+          "name": "Pack access receipt",
+          "route": "/request/{requestId}",
+          "action": "Return to V1 Player",
+          "prototype": "prototype/#P07.a/4",
+          "next": "prototype/#P07.a/5"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Show Pack Styles",
+          "prototype": "prototype/#P07.a/5",
+          "next": "prototype/#P07.a/6"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Back to Pack details",
+          "prototype": "prototype/#P07.a/6",
+          "next": "prototype/#P07.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.b",
+      "title": "免费领取",
+      "level": "H5",
+      "setup": "同版本、可免费领取，未领 Pass",
+      "end": "0.00 获取 Pass，原选配与使用计数不变。",
+      "guard": "免费获取不保证 Complete 免费。",
+      "screens": [
+        {
+          "name": "Expansion Packs",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Pack details",
+          "prototype": "prototype/#P07.b/1",
+          "next": "prototype/#P07.b/2"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Claim free Pack",
+          "prototype": "prototype/#P07.b/2",
+          "next": "prototype/#P07.b/3"
+        },
+        {
+          "name": "Review Pack purchase",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P07.b/3",
+          "next": "prototype/#P07.b/4"
+        },
+        {
+          "name": "Pack access receipt",
+          "route": "/request/{requestId}",
+          "action": "Return to V1 Player",
+          "prototype": "prototype/#P07.b/4",
+          "next": "prototype/#P07.b/5"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Show Pack Styles",
+          "prototype": "prototype/#P07.b/5",
+          "next": "prototype/#P07.b/6"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Back to Pack details",
+          "prototype": "prototype/#P07.b/6",
+          "next": "prototype/#P07.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.c",
+      "title": "随 Maker 资格内含",
+      "level": "H5 + v8",
+      "setup": "精确 Maker 资格有效，Pack 内含",
+      "end": "能打开当前 Pack，不产生重复付款。",
+      "guard": "H5 由 Maker 权限派生；v8 仍核对精确 Maker Pass 与 Pack Pass 流程。",
+      "screens": [
+        {
+          "name": "Expansion Packs",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Pack details",
+          "prototype": "prototype/#P07.c/1",
+          "next": "prototype/#P07.c/2"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Show Pack Styles",
+          "prototype": "prototype/#P07.c/2",
+          "next": "prototype/#P07.c/3"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Back to Pack details",
+          "prototype": "prototype/#P07.c/3",
+          "next": "prototype/#P07.c/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.d",
+      "title": "Pack 取消与签名未知",
+      "level": "H5",
+      "setup": "未付 Pack 审核已创建，精确报价可恢复",
+      "end": "只在原回执确认后到帐，仍需手动选用。",
+      "guard": "期间可继续基础配方；不把未明交易当 Pass。",
+      "screens": [
+        {
+          "name": "Review Pack purchase",
+          "route": "/request/{requestId}",
+          "action": "Cancel review",
+          "prototype": "prototype/#P07.d/1",
+          "next": "prototype/#P07.d/2"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Resume original request",
+          "prototype": "prototype/#P07.d/2",
+          "next": "prototype/#P07.d/3"
+        },
+        {
+          "name": "Review Pack purchase",
+          "route": "/request/{requestId}",
+          "action": "Sign · result unknown",
+          "prototype": "prototype/#P07.d/3",
+          "next": "prototype/#P07.d/4"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Query original transaction",
+          "prototype": "prototype/#P07.d/4",
+          "next": "prototype/#P07.d/5"
+        },
+        {
+          "name": "Pack access receipt",
+          "route": "/request/{requestId}",
+          "action": "Return to V1 Player",
+          "prototype": "prototype/#P07.d/5",
+          "next": "prototype/#P07.d/6"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Show Pack Styles",
+          "prototype": "prototype/#P07.d/6",
+          "next": "prototype/#P07.d/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.e",
+      "title": "Pack 报价变更或停售",
+      "level": "H5",
+      "setup": "旧购买审核未确认，价格/修订或新申领状态已改变",
+      "end": "旧报价不付款；可售才重新审核。",
+      "guard": "已有 Pass 要走 B08，不能用停售推导已失效。",
+      "screens": [
+        {
+          "name": "Review Pack purchase",
+          "route": "/request/{requestId}",
+          "action": "Review updated quote",
+          "prototype": "prototype/#P07.e/1",
+          "next": "prototype/#P07.e/2"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "All Expansion Packs",
+          "prototype": "prototype/#P07.e/2",
+          "next": "prototype/#P07.e/3"
+        },
+        {
+          "name": "Expansion Packs",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Open current Pack offer",
+          "prototype": "prototype/#P07.e/3",
+          "next": "prototype/#P07.e/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.f",
+      "title": "仅新申领暂停",
+      "level": "H5",
+      "setup": "正确版本、尚无 Pass，当前商品停止新申领",
+      "end": "保留基础配方，未购买者可继续基础玩法。",
+      "guard": "没有新购买动作；已有有效 Pass 去 B08.a。",
+      "screens": [
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "All Expansion Packs",
+          "prototype": "prototype/#P07.f/1",
+          "next": "prototype/#P07.f/2"
+        },
+        {
+          "name": "Expansion Packs",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue with base Maker",
+          "prototype": "prototype/#P07.f/2",
+          "next": "prototype/#P07.f/3"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P07.f/3",
+          "next": "prototype/#P07.f/4"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P07.f/4",
+          "next": "prototype/#P07.f/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.g",
+      "title": "Pack 等待准入",
+      "level": "H5 + v8",
+      "setup": "Maker 可玩，目标 Pack 尚未获该版准入",
+      "end": "基础玩法可继续；包获准后才能重新打开获取入口。",
+      "guard": "前往包作者或审核方的私有动作须有各自控制权。",
+      "screens": [
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View admission status",
+          "prototype": "prototype/#P07.g/1",
+          "next": "prototype/#P07.g/2"
+        },
+        {
+          "name": "Expansion Packs",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue with base Maker",
+          "prototype": "prototype/#P07.g/2",
+          "next": "prototype/#P07.g/3"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Return to Expansion Packs",
+          "prototype": "prototype/#P07.g/3",
+          "next": "prototype/#P07.g/1"
+        }
+      ]
+    },
+    {
+      "id": "P08.a",
+      "title": "已买未选与实际选用",
+      "level": "H5 + DLC 候选",
+      "setup": "当前钱包已持 Pass，Gear 仍为 Phantom Scope B",
+      "end": "仅手选替换 Gear；恢复基础 Gear 后移除该 Pack 的 Complete 行。",
+      "guard": "相同 Pack 两个不同部位时只计一次；同槽冲突须先处理。",
+      "screens": [
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Show Pack Styles",
+          "prototype": "prototype/#P08.a/1",
+          "next": "prototype/#P08.a/2"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Select Expedition Gear C",
+          "prototype": "prototype/#P08.a/2",
+          "next": "prototype/#P08.a/3"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P08.a/3",
+          "next": "prototype/#P08.a/4"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P08.a/4",
+          "next": "prototype/#P08.a/5"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Restore Phantom Scope B",
+          "prototype": "prototype/#P08.a/5",
+          "next": "prototype/#P08.a/6"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P08.a/6",
+          "next": "prototype/#P08.a/7"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recipe JSON",
+          "prototype": "prototype/#P08.a/7",
+          "next": "prototype/#P08.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P08.b",
+      "title": "两 Pack 已买与跨部位组合",
+      "level": "H5 + 设计",
+      "setup": "合格双槽测试 Release，两个实际可用 Pack",
+      "end": "逐 Pack 合计费用，一次成功只按选用 Pack 增一次。",
+      "guard": "同一发布多款去重；已买但未选与失败均不计使用。",
+      "screens": [
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Select styles in distinct Parts",
+          "prototype": "prototype/#P08.b/1",
+          "next": "prototype/#P08.b/2"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P08.b/2",
+          "next": "prototype/#P08.b/3"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Player Complete",
+          "prototype": "prototype/#P08.b/3",
+          "next": "prototype/#P08.b/4"
+        },
+        {
+          "name": "Store the selected OC artwork and content",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P08.b/4",
+          "next": "prototype/#P08.b/5"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P08.b/5",
+          "next": "prototype/#P08.b/6"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "My Souls",
+          "prototype": "prototype/#P08.b/6",
+          "next": "prototype/#P08.b/7"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Open Wardrobe",
+          "prototype": "prototype/#P08.b/7",
+          "next": "prototype/#P08.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.a",
+      "title": "独立 Base Item 选入与释放",
+      "level": "v8 设计",
+      "setup": "兼容槽、Base Included 门槛、钱包持精确未锁实例",
+      "end": "同实例出入槽；钱包持有与锁状态各自可查。",
+      "guard": "Base 样式本身不是实例。H5 Player 缺这一入口。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review Item placement",
+          "prototype": "prototype/#P09.a/1",
+          "next": "prototype/#P09.a/2"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Equip this Item",
+          "prototype": "prototype/#P09.a/2",
+          "next": "prototype/#P09.a/3"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review equipped Item",
+          "prototype": "prototype/#P09.a/3",
+          "next": "prototype/#P09.a/4"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Unequip",
+          "prototype": "prototype/#P09.a/4",
+          "next": "prototype/#P09.a/5"
+        },
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Read same Item ID",
+          "prototype": "prototype/#P09.a/5",
+          "next": "prototype/#P09.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.b",
+      "title": "独立 External Item 与 Pack 共用",
+      "level": "v8 设计",
+      "setup": "兼容双槽，Open/Certified 当前有效，实例归自己",
+      "end": "两个槽各一个来源。确认核对象及有效权限，按真实回执核验锁和交付。",
+      "guard": "H5 Player 仅能基础/Pack；v8 合同可证选择，目标客户端和终态锁转移待确认。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review Item placement",
+          "prototype": "prototype/#P09.b/1",
+          "next": "prototype/#P09.b/2"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Equip this Item",
+          "prototype": "prototype/#P09.b/2",
+          "next": "prototype/#P09.b/3"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Select Pack Style in another Part",
+          "prototype": "prototype/#P09.b/3",
+          "next": "prototype/#P09.b/4"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review original attempt",
+          "prototype": "prototype/#P09.b/4",
+          "next": "prototype/#P09.b/5"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Read result and lock",
+          "prototype": "prototype/#P09.b/5",
+          "next": "prototype/#P09.b/6"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "My Souls",
+          "prototype": "prototype/#P09.b/6",
+          "next": "prototype/#P09.b/7"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Check delivered and excluded objects",
+          "prototype": "prototype/#P09.b/7",
+          "next": "prototype/#P09.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.c",
+      "title": "锁在另一 Soul 或另一 Loadout",
+      "level": "v8 设计",
+      "setup": "持 Item，原目标有精确占用记录",
+      "end": "有权人从原目标卸下并读回同 Item ID，再在 Player 重验。",
+      "guard": "无权、原目标挂牌、原签名未知时不跨目标解锁或重复装备。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View locked target",
+          "prototype": "prototype/#P09.c/1",
+          "next": "prototype/#P09.c/2"
+        },
+        {
+          "name": "Manage original target",
+          "route": "/so/soul/{soulId}/wardrobe",
+          "action": "Review unequip at original target",
+          "prototype": "prototype/#P09.c/2",
+          "next": "prototype/#P09.c/3"
+        },
+        {
+          "name": "Manage original target",
+          "route": "/so/soul/{soulId}/wardrobe",
+          "action": "Return to Player",
+          "prototype": "prototype/#P09.c/3",
+          "next": "prototype/#P09.c/4"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck availability",
+          "prototype": "prototype/#P09.c/4",
+          "next": "prototype/#P09.c/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.d",
+      "title": "挂牌或交易托管",
+      "level": "v8 设计",
+      "setup": "Item 已挂牌或由交易托管持有",
+      "end": "合法撤单/托管退回后重验归属与锁。",
+      "guard": "已成交转交给买家，卖家不能直接选。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View listing or custody",
+          "prototype": "prototype/#P09.d/1",
+          "next": "prototype/#P09.d/2"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Manage own listing",
+          "prototype": "prototype/#P09.d/2",
+          "next": "prototype/#P09.d/3"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Return to inventory",
+          "prototype": "prototype/#P09.d/3",
+          "next": "prototype/#P09.d/4"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck owner and lock",
+          "prototype": "prototype/#P09.d/4",
+          "next": "prototype/#P09.d/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.e",
+      "title": "来源、固定部位与冲突",
+      "level": "v8 设计",
+      "setup": "持实例，但目标 Maker、版本、承诺、Part、槽规则至少一项不匹配",
+      "end": "按实际原因换正确目标或保留原配方。",
+      "guard": "固定 Part 不接独立 Item，官方 Pack 在 v8 可按专属规则进入；不拿多图层当容量。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Show compatibility",
+          "prototype": "prototype/#P09.e/1",
+          "next": "prototype/#P09.e/2"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Choose compatible target",
+          "prototype": "prototype/#P09.e/2",
+          "next": "prototype/#P09.e/3"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review selections",
+          "prototype": "prototype/#P09.e/3",
+          "next": "prototype/#P09.e/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.f",
+      "title": "商品定义和他人实例",
+      "level": "v8 设计",
+      "setup": "只有 Product 定义、实例属于他人或独立钱包",
+      "end": "合法发行或购买后的同一实例才能进一步校验。",
+      "guard": "商品控制人不因此持所有实例。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View Product / switch wallet",
+          "prototype": "prototype/#P09.f/1",
+          "next": "prototype/#P09.f/2"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View authorized acquisition route",
+          "prototype": "prototype/#P09.f/2",
+          "next": "prototype/#P09.f/3"
+        },
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck wallet holdings",
+          "prototype": "prototype/#P09.f/3",
+          "next": "prototype/#P09.f/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.g",
+      "title": "外部准入变化与历史装备",
+      "level": "H5 衣柜 + v8 设计",
+      "setup": "同一 Product/Item，待审/暂停/归档/撤销或当前有历史占用",
+      "end": "历史和锁可读，持有人合法释放，重新选用走当前准入。",
+      "guard": "阻断新选择与新证明。不能许诺历史受保护图层一定可重取。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View current admission",
+          "prototype": "prototype/#P09.g/1",
+          "next": "prototype/#P09.g/2"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Open original target",
+          "prototype": "prototype/#P09.g/2",
+          "next": "prototype/#P09.g/3"
+        },
+        {
+          "name": "Manage original target",
+          "route": "/so/soul/{soulId}/wardrobe",
+          "action": "Review unequip",
+          "prototype": "prototype/#P09.g/3",
+          "next": "prototype/#P09.g/4"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck after release",
+          "prototype": "prototype/#P09.g/4",
+          "next": "prototype/#P09.g/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.h",
+      "title": "Item 锁在另一 Player Loadout",
+      "level": "v8 设计",
+      "setup": "当前钱包持同一实例；锁指向另一 Loadout ID 和修订",
+      "end": "只有原目标成功释放并刷新锁后，当前配方可再审核。",
+      "guard": "原 Loadout 失联时保留锁与恢复入口。真实客户端与回执映射待集成。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Open original loadout",
+          "prototype": "prototype/#P09.h/1",
+          "next": "prototype/#P09.h/2"
+        },
+        {
+          "name": "Open original loadout",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review unequip in that loadout",
+          "prototype": "prototype/#P09.h/2",
+          "next": "prototype/#P09.h/3"
+        },
+        {
+          "name": "Open original loadout",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Return to current draft",
+          "prototype": "prototype/#P09.h/3",
+          "next": "prototype/#P09.h/4"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck exact instance",
+          "prototype": "prototype/#P09.h/4",
+          "next": "prototype/#P09.h/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.i",
+      "title": "未装备 Item 遇准入或生命周期阻断",
+      "level": "v8 设计",
+      "setup": "实例归当前钱包，未锁，准入或商品状态不允许新装",
+      "end": "原实例仍按钱包持有状态展示。通过实时检查的另一实例可继续。",
+      "guard": "等待批准或合法恢复后可再核；归档/撤销不默认可恢复。",
+      "screens": [
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View current admission",
+          "prototype": "prototype/#P09.i/1",
+          "next": "prototype/#P09.i/2"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Back to available Items",
+          "prototype": "prototype/#P09.i/2",
+          "next": "prototype/#P09.i/3"
+        },
+        {
+          "name": "Wallet Items",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Select another eligible Item",
+          "prototype": "prototype/#P09.i/3",
+          "next": "prototype/#P09.i/4"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck compatibility",
+          "prototype": "prototype/#P09.i/4",
+          "next": "prototype/#P09.i/1"
+        }
+      ]
+    },
+    {
+      "id": "P09.j",
+      "title": "槽已占用或规则冲突",
+      "level": "v8 设计",
+      "setup": "实例可用，但该槽已有选配，或该组合违反规则",
+      "end": "保留原槽，或从原目标确认释放后重验。",
+      "guard": "若目标规则仍不满足，禁提交；两份互斥选择不能同时进入配方。",
+      "screens": [
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review existing selection",
+          "prototype": "prototype/#P09.j/1",
+          "next": "prototype/#P09.j/2"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Keep current selection or review removal",
+          "prototype": "prototype/#P09.j/2",
+          "next": "prototype/#P09.j/3"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck after release",
+          "prototype": "prototype/#P09.j/3",
+          "next": "prototype/#P09.j/1"
+        }
+      ]
+    },
+    {
+      "id": "P10.a",
+      "title": "可付报价与精确计数",
+      "level": "H5",
+      "setup": "符合规则的已选 Pack，测试免费/每次付费/免费后付费",
+      "end": "免费余额、单次价、精确分账和使用行可读，成功一次计一次。",
+      "guard": "协议与作者费按环境显示。购买价与 Complete 分开。",
+      "screens": [
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P10.a/1",
+          "next": "prototype/#P10.a/2"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Player Complete",
+          "prototype": "prototype/#P10.a/2",
+          "next": "prototype/#P10.a/3"
+        },
+        {
+          "name": "Store the selected OC artwork and content",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P10.a/3",
+          "next": "prototype/#P10.a/4"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P10.a/4",
+          "next": "prototype/#P10.a/5"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "Review phase receipts",
+          "prototype": "prototype/#P10.a/5",
+          "next": "prototype/#P10.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P10.b",
+      "title": "每钱包免费用尽或总量封顶",
+      "level": "H5",
+      "setup": "已选 Pack，免费用尽停止/总量封顶，不是报价未知",
+      "end": "改用合格样式或去掉受限 Pack 后重新审阅。",
+      "guard": "不能用付款绕过免费用尽停止或总量封顶。",
+      "screens": [
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P10.b/1",
+          "next": "prototype/#P10.b/2"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P10.b/2",
+          "next": "prototype/#P10.b/3"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Remove affected Pack style",
+          "prototype": "prototype/#P10.b/3",
+          "next": "prototype/#P10.b/4"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review revised quote",
+          "prototype": "prototype/#P10.b/4",
+          "next": "prototype/#P10.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P10.c",
+      "title": "提交前规则/报价变更或余额不足",
+      "level": "H5 + v8",
+      "setup": "原报价已冻结，发起后规则、额度、金额或余额发生变化",
+      "end": "已确认的第一段留在原回执，受阻阶段不发行也不扣其费用。",
+      "guard": "保留原快照；按当下环境恢复或重审，未知先查原签名。",
+      "screens": [
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Player Complete",
+          "prototype": "prototype/#P10.c/1",
+          "next": "prototype/#P10.c/2"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Check original request",
+          "prototype": "prototype/#P10.c/2",
+          "next": "prototype/#P10.c/3"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Review current quote",
+          "prototype": "prototype/#P10.c/3",
+          "next": "prototype/#P10.c/4"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P10.c/4",
+          "next": "prototype/#P10.c/1"
+        }
+      ]
+    },
+    {
+      "id": "P11.a",
+      "title": "取消、拒签、失败后继续",
+      "level": "H5",
+      "setup": "已保存原 Complete 请求，持原钱包",
+      "end": "成功只补未确认阶段，已确认存储不重复扣。",
+      "guard": "确认失败独立显示原因与重试机会。失败与拒签不等同。",
+      "screens": [
+        {
+          "name": "Store the selected OC artwork and content",
+          "route": "/request/{requestId}",
+          "action": "Cancel review",
+          "prototype": "prototype/#P11.a/1",
+          "next": "prototype/#P11.a/2"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Resume original request",
+          "prototype": "prototype/#P11.a/2",
+          "next": "prototype/#P11.a/3"
+        },
+        {
+          "name": "Store the selected OC artwork and content",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P11.a/3",
+          "next": "prototype/#P11.a/4"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Decline signature",
+          "prototype": "prototype/#P11.a/4",
+          "next": "prototype/#P11.a/5"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Resume original request",
+          "prototype": "prototype/#P11.a/5",
+          "next": "prototype/#P11.a/6"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P11.a/6",
+          "next": "prototype/#P11.a/7"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "Review phase receipts",
+          "prototype": "prototype/#P11.a/7",
+          "next": "prototype/#P11.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P11.b",
+      "title": "签名未知后刷新并查原单",
+      "level": "H5",
+      "setup": "第二阶段已经签名，结果未读到；原请求可定位",
+      "end": "刷新、查询沿原请求和签名；仅确认后进入同 ID。",
+      "guard": "若仍未知则留在原请求；已发行待索引只读同一回执。",
+      "screens": [
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Sign · result unknown",
+          "prototype": "prototype/#P11.b/1",
+          "next": "prototype/#P11.b/2"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Query original transaction",
+          "prototype": "prototype/#P11.b/2",
+          "next": "prototype/#P11.b/3"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "My Souls",
+          "prototype": "prototype/#P11.b/3",
+          "next": "prototype/#P11.b/4"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "View same Soul",
+          "prototype": "prototype/#P11.b/4",
+          "next": "prototype/#P11.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P11.c",
+      "title": "编辑发生在冻结审核之后",
+      "level": "H5",
+      "setup": "已有原请求，新草稿改了选择、姓名或 Living Content",
+      "end": "可继续原快照，或在符合状态时结束旧审核再为新稿报价。",
+      "guard": "不能把已签未知申请归档并重发；双标签孤立 PNG 另有复验。",
+      "screens": [
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Resume Player Complete",
+          "prototype": "prototype/#P11.c/1",
+          "next": "prototype/#P11.c/2"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "View original snapshot",
+          "prototype": "prototype/#P11.c/2",
+          "next": "prototype/#P11.c/3"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Continue editing",
+          "prototype": "prototype/#P11.c/3",
+          "next": "prototype/#P11.c/4"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review edits after retiring old review",
+          "prototype": "prototype/#P11.c/4",
+          "next": "prototype/#P11.c/1"
+        }
+      ]
+    },
+    {
+      "id": "P11.d",
+      "title": "跨设备与已发行待读回",
+      "level": "H5 备份 + v8",
+      "setup": "原签名、回执或加密备份，准备钱包正确",
+      "end": "找回原结果；待索引时保留原 ID 和状态。",
+      "guard": "只有实际支持的备份/恢复提供能力，不能据本地 demo 宣称钱包链上恢复。",
+      "screens": [
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Restore original request",
+          "prototype": "prototype/#P11.d/1",
+          "next": "prototype/#P11.d/2"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Query original transaction",
+          "prototype": "prototype/#P11.d/2",
+          "next": "prototype/#P11.d/3"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "Read same Soul",
+          "prototype": "prototype/#P11.d/3",
+          "next": "prototype/#P11.d/4"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Open original receipt",
+          "prototype": "prototype/#P11.d/4",
+          "next": "prototype/#P11.d/1"
+        }
+      ]
+    },
+    {
+      "id": "P11.e",
+      "title": "确认失败与修复再继续",
+      "level": "H5",
+      "setup": "原 Complete 已有第一段回执；第二段失败且无成功发行",
+      "end": "可重试时只补第二段，原存储回执和费用保持可查。",
+      "guard": "配方或报价已失效则先重新审核，不把失败当作未读回。",
+      "screens": [
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Read confirmed failure",
+          "prototype": "prototype/#P11.e/1",
+          "next": "prototype/#P11.e/2"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Resume original request",
+          "prototype": "prototype/#P11.e/2",
+          "next": "prototype/#P11.e/3"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P11.e/3",
+          "next": "prototype/#P11.e/4"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "Read phase receipts",
+          "prototype": "prototype/#P11.e/4",
+          "next": "prototype/#P11.e/1"
+        }
+      ]
+    },
+    {
+      "id": "P11.f",
+      "title": "已发行待索引或内容接续",
+      "level": "v8 设计",
+      "setup": "已从可信回执读出同一 Soul ID，索引或内容步骤尚未完成",
+      "end": "从原操作恢复读回或后续内容，已知 Soul ID 始终一致。",
+      "guard": "发行终态后没有重铸按钮。H5 两段与原生后续内容同步的阶段不能互换。",
+      "screens": [
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "Open same Soul by ID",
+          "prototype": "prototype/#P11.f/1",
+          "next": "prototype/#P11.f/2"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Refresh original readback",
+          "prototype": "prototype/#P11.f/2",
+          "next": "prototype/#P11.f/3"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Continue with same Soul",
+          "prototype": "prototype/#P11.f/3",
+          "next": "prototype/#P11.f/1"
+        }
+      ]
+    },
+    {
+      "id": "P12.a",
+      "title": "发行后用起来与旧版来源",
+      "level": "H5",
+      "setup": "Complete 成功，钱包现持同一 Soul",
+      "end": "同一 Soul/OC 可接续内容与永久衣柜，原成图与当前穿搭分开。",
+      "guard": "卡片外只有 Manage 和 Sell/Manage listing。",
+      "screens": [
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "My Souls",
+          "prototype": "prototype/#P12.a/1",
+          "next": "prototype/#P12.a/2"
+        },
+        {
+          "name": "My Souls · Owned",
+          "route": "/so/mine",
+          "action": "Manage",
+          "prototype": "prototype/#P12.a/2",
+          "next": "prototype/#P12.a/3"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Wardrobe",
+          "prototype": "prototype/#P12.a/3",
+          "next": "prototype/#P12.a/4"
+        },
+        {
+          "name": "Wardrobe capability",
+          "route": "/so/soul/{soulId}/wardrobe",
+          "action": "Open Wardrobe",
+          "prototype": "prototype/#P12.a/4",
+          "next": "prototype/#P12.a/5"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "View original export",
+          "prototype": "prototype/#P12.a/5",
+          "next": "prototype/#P12.a/6"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Return to original receipt",
+          "prototype": "prototype/#P12.a/6",
+          "next": "prototype/#P12.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P12.b",
+      "title": "已挂牌与换手后接续",
+      "level": "H5 + 设计",
+      "setup": "原 Soul 已挂牌，或同一 Soul 转给 Market Buyer",
+      "end": "交割后仍是原 Soul、Maker Release 与原封面，现持有人按规格管理。",
+      "guard": "独立 Pack Pass/Item 按各自交割，旧持有人不能继续写。",
+      "screens": [
+        {
+          "name": "My Souls · Owned",
+          "route": "/so/mine",
+          "action": "Manage",
+          "prototype": "prototype/#P12.b/1",
+          "next": "prototype/#P12.b/2"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Read Wardrobe capability",
+          "prototype": "prototype/#P12.b/2",
+          "next": "prototype/#P12.b/3"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Manage listing or switch owner",
+          "prototype": "prototype/#P12.b/3",
+          "next": "prototype/#P12.b/4"
+        },
+        {
+          "name": "My Souls · Owned",
+          "route": "/so/mine",
+          "action": "Manage as current owner",
+          "prototype": "prototype/#P12.b/4",
+          "next": "prototype/#P12.b/5"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Read same Soul ID",
+          "prototype": "prototype/#P12.b/5",
+          "next": "prototype/#P12.b/1"
+        }
+      ]
+    },
+    {
+      "id": "B08.a",
+      "title": "已有 Pass 遇 H5 停售",
+      "level": "H5",
+      "setup": "同钱包已有 Pass，Pack Published，但新申领 offerPaused",
+      "end": "既有资格可选用，单独按当前使用报价校验。",
+      "guard": "只关新买，保留付款记录与草稿。",
+      "screens": [
+        {
+          "name": "Pack access receipt",
+          "route": "/request/{requestId}",
+          "action": "Open Pack release",
+          "prototype": "prototype/#B08.a/1",
+          "next": "prototype/#B08.a/2"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Show Pack Styles",
+          "prototype": "prototype/#B08.a/2",
+          "next": "prototype/#B08.a/3"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Select style",
+          "prototype": "prototype/#B08.a/3",
+          "next": "prototype/#B08.a/4"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review Complete",
+          "prototype": "prototype/#B08.a/4",
+          "next": "prototype/#B08.a/1"
+        }
+      ]
+    },
+    {
+      "id": "B08.b",
+      "title": "v8 暂停、归档或撤销准入",
+      "level": "v8 设计",
+      "setup": "仍有历史 Pass 或旧配方，Release/准入证明已失效",
+      "end": "历史凭证和已合法取得的原始成图可按权限读；当前新选择或 Complete 受阻。",
+      "guard": "移除款式不自动删除已附定义。定义证明仍失效时保持阻断；暂停恢复后重验，合法重建路径待确认。",
+      "screens": [
+        {
+          "name": "Pack access receipt",
+          "route": "/request/{requestId}",
+          "action": "Check live eligibility",
+          "prototype": "prototype/#B08.b/1",
+          "next": "prototype/#B08.b/2"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "View historical selection",
+          "prototype": "prototype/#B08.b/2",
+          "next": "prototype/#B08.b/3"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Remove or replace affected selection",
+          "prototype": "prototype/#B08.b/3",
+          "next": "prototype/#B08.b/4"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review revised recipe",
+          "prototype": "prototype/#B08.b/4",
+          "next": "prototype/#B08.b/1"
+        }
+      ]
+    },
+    {
+      "id": "B08.c",
+      "title": "控制权转移和父版更新",
+      "level": "v8 设计",
+      "setup": "旧 Pack Pass 指向不可变 Release，Maker 或 Pack 控制者已变更",
+      "end": "不改 Pass 主体、父版或配方，重新核验当前 ACTIVE、准入与费用。",
+      "guard": "控制 Cap 只改变写权限；旧 Pass 不迁移至新版。",
+      "screens": [
+        {
+          "name": "Pack access receipt",
+          "route": "/request/{requestId}",
+          "action": "Check live eligibility",
+          "prototype": "prototype/#B08.c/1",
+          "next": "prototype/#B08.c/2"
+        },
+        {
+          "name": "Published releases",
+          "route": "/ac/templates/releases",
+          "action": "Open original Maker version",
+          "prototype": "prototype/#B08.c/2",
+          "next": "prototype/#B08.c/3"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Recheck original Pass",
+          "prototype": "prototype/#B08.c/3",
+          "next": "prototype/#B08.c/4"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Select if currently eligible",
+          "prototype": "prototype/#B08.c/4",
+          "next": "prototype/#B08.c/1"
+        }
+      ]
+    },
+    {
+      "id": "B08.d",
+      "title": "v8 暂停后恢复再核验",
+      "level": "v8 设计",
+      "setup": "原 Pass 仍在。控制者已使 Release 恢复 ACTIVE，准入须实时复验",
+      "end": "在实际证明恢复后才可选择和重新报价。",
+      "guard": "若准入、附加定义或认证仍失效，保留历史并走 B08.b。",
+      "screens": [
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Check live eligibility",
+          "prototype": "prototype/#B08.d/1",
+          "next": "prototype/#B08.d/2"
+        },
+        {
+          "name": "Pack contents",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Show Pack Styles if eligible",
+          "prototype": "prototype/#B08.d/2",
+          "next": "prototype/#B08.d/3"
+        },
+        {
+          "name": "Pack styles",
+          "route": "/ac/player/MAKER-TINY/v1/PACK-ARCHIVE",
+          "action": "Select compatible style",
+          "prototype": "prototype/#B08.d/3",
+          "next": "prototype/#B08.d/4"
+        },
+        {
+          "name": "Complete fee review",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Review current Complete",
+          "prototype": "prototype/#B08.d/4",
+          "next": "prototype/#B08.d/1"
+        }
+      ]
+    }
+  ],
+  "states": {
+    "packs": [
+      {
+        "id": "PK00",
+        "label": "Base Maker",
+        "status": "当前配方无目标 Pack 及其费用。",
+        "action": "Open base Player",
+        "story": "P02.a",
+        "detail": []
+      },
+      {
+        "id": "PK01",
+        "label": "Free claim",
+        "status": "未领，领取确认前无 Pass。",
+        "action": "Claim free Pack",
+        "story": "P07.b",
+        "detail": []
+      },
+      {
+        "id": "PK02",
+        "label": "Access required",
+        "status": "4.00 demo USDC 一次性；款式可浏览。",
+        "action": "Pack details",
+        "story": "P07.a",
+        "detail": []
+      },
+      {
+        "id": "PK03",
+        "label": "Pending readback",
+        "status": "未读回购买结果，继续基础玩法。",
+        "action": "Query original request",
+        "story": "P07.d",
+        "detail": [
+          [
+            "PK03.a",
+            "免费领取结果未知；继续查询同一请求",
+            "P07.d"
+          ],
+          [
+            "PK03.b",
+            "付费购买结果未知；显示一次性费用，不重复签",
+            "P07.d"
+          ]
+        ]
+      },
+      {
+        "id": "PK04",
+        "label": "Included with Maker",
+        "status": "精确版 Maker 资格带来 Pack 使用来源，当前未选。",
+        "action": "Show Pack Styles",
+        "story": "P07.c",
+        "detail": []
+      },
+      {
+        "id": "PK05",
+        "label": "Claimed · not selected",
+        "status": "已领免费 Pass；当前配方、Complete 费用与用量不变。",
+        "action": "Show Pack Styles",
+        "story": "P07.b",
+        "detail": []
+      },
+      {
+        "id": "PK06",
+        "label": "Purchased · not selected",
+        "status": "已有本钱包 Pass；Gear 仍为 Phantom Scope B。",
+        "action": "Show Pack Styles",
+        "story": "P08.a",
+        "detail": []
+      },
+      {
+        "id": "PK07",
+        "label": "In use · eligible",
+        "status": "样式已入配方；按实际准确 Release 核价、去重。",
+        "action": "Review Complete",
+        "story": "P10.a",
+        "detail": [
+          [
+            "PK07.a",
+            "无限免费：一次性获取与使用分账独立",
+            "P10.a"
+          ],
+          [
+            "PK07.b",
+            "每次付费：按本次实际使用价格核价",
+            "P10.a"
+          ],
+          [
+            "PK07.c",
+            "免费额度仍有剩余：0.00 且成功后扣一次额度",
+            "P10.a"
+          ],
+          [
+            "PK07.d",
+            "免费用完后付费：显示已转为按次价格",
+            "P10.a"
+          ],
+          [
+            "PK07.e",
+            "同包多 Style 去重，多包逐行相加",
+            "P08.b"
+          ]
+        ]
+      },
+      {
+        "id": "PK08",
+        "label": "In use · Complete blocked",
+        "status": "配方仍保留，先按原因重审或调配方。",
+        "action": "Review blocker",
+        "story": "P10.b",
+        "detail": [
+          [
+            "PK08.a",
+            "每钱包额度耗尽后停止；只能移除受阻选择",
+            "P10.b"
+          ],
+          [
+            "PK08.b",
+            "全局总发行量封顶；不能补款解锁",
+            "P10.b"
+          ],
+          [
+            "PK08.c",
+            "报价/修订过期；保留原请求与已付阶段后重审",
+            "P10.c"
+          ],
+          [
+            "PK08.d",
+            "余额不足；核对当前钱包或退出报价，不扣未确认阶段",
+            "P10.c"
+          ]
+        ]
+      },
+      {
+        "id": "PK09",
+        "label": "Incompatible Pass",
+        "status": "旧凭证可查；当前目标无资格。",
+        "action": "Check exact source",
+        "story": "P05.a",
+        "detail": [
+          [
+            "PK09.a",
+            "错钱包：可回购买钱包；不把 Pass 搬过来",
+            "P04.b"
+          ],
+          [
+            "PK09.b",
+            "错 Maker：回 Pass 绑定的 Maker",
+            "P05.a"
+          ],
+          [
+            "PK09.c",
+            "错版本/承诺：回原版本，或为当前版另取得资格",
+            "P05.a"
+          ]
+        ]
+      },
+      {
+        "id": "PK10",
+        "label": "New claims paused",
+        "status": "未持有效凭证，当前不可领取或购买。",
+        "action": "View offer status",
+        "story": "P07.e",
+        "detail": [
+          [
+            "PK10.a",
+            "H5 仅停售，未购者不可买，已有者走 B08.a",
+            "P07.f"
+          ],
+          [
+            "PK10.b",
+            "未获准入的包不进入公开可选列表，保留可披露对象状态",
+            "P07.g"
+          ]
+        ]
+      },
+      {
+        "id": "PK11",
+        "label": "Historical access · blocked",
+        "status": "凭证与当前准入分别显示；不把历史配方当可提交。",
+        "action": "Check live eligibility",
+        "story": "B08.b",
+        "detail": [
+          [
+            "PK11.a",
+            "v8 Release 暂停：恢复 ACTIVE 后重验",
+            "B08.d"
+          ],
+          [
+            "PK11.b",
+            "v8 Release 归档：从编辑配方移除并查看旧结果",
+            "B08.b"
+          ],
+          [
+            "PK11.c",
+            "v8 准入撤销：保留原凭证，阻断新选择/完成证明",
+            "B08.b"
+          ],
+          [
+            "PK11.d",
+            "内容凭据或访问证明不可用：检查原版本与认证，按实际权限读回",
+            "B08.b"
+          ]
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "id": "EQ00",
+        "label": "Base and Pack only",
+        "status": "钱包未使用独立实例。",
+        "action": "Open base Player",
+        "story": "P02.a",
+        "detail": []
+      },
+      {
+        "id": "EQ01",
+        "label": "Base Item · available",
+        "status": "实例归当前钱包、未锁，目标槽和 Included 门槛合格。",
+        "action": "Review Item placement",
+        "story": "P09.a",
+        "detail": []
+      },
+      {
+        "id": "EQ02",
+        "label": "External Item · available",
+        "status": "同钱包、未锁、目标槽合格，当前 Open 或 Certified。",
+        "action": "Review Item placement",
+        "story": "P09.b",
+        "detail": [
+          [
+            "EQ02.a",
+            "Open：验证目标开放和实例来源",
+            "P09.b"
+          ],
+          [
+            "EQ02.b",
+            "Certified：核对应准入对象与版本",
+            "P09.b"
+          ]
+        ]
+      },
+      {
+        "id": "EQ03",
+        "label": "Equipped here",
+        "status": "配方与锁同时指向原实例；可审阅、在原目标释放。",
+        "action": "Review equipped Item",
+        "story": "P09.b",
+        "detail": []
+      },
+      {
+        "id": "EQ04",
+        "label": "Locked on a Soul",
+        "status": "锁目标为已有 Soul 和明确槽位；仅能在原目标按权限处理。",
+        "action": "View locked Soul",
+        "story": "P09.c",
+        "detail": []
+      },
+      {
+        "id": "EQ05",
+        "label": "Locked in another loadout",
+        "status": "同一 Item 锁在另一配方；不在新配方释放。",
+        "action": "Open original loadout",
+        "story": "P09.h",
+        "detail": []
+      },
+      {
+        "id": "EQ06",
+        "label": "Listing or custody",
+        "status": "交易期间禁止新装；先确认订单、托管和当前持有人。",
+        "action": "View listing or custody",
+        "story": "P09.d",
+        "detail": [
+          [
+            "EQ06.a",
+            "自有挂牌：先合法撤单，确认同实例释放",
+            "P09.d"
+          ],
+          [
+            "EQ06.b",
+            "托管中：核对真实订单/能力及可退出状态",
+            "P09.d"
+          ],
+          [
+            "EQ06.c",
+            "已成交：旧钱包只读原历史，新持有人重验",
+            "P09.f"
+          ]
+        ]
+      },
+      {
+        "id": "EQ07",
+        "label": "Source mismatch",
+        "status": "无法提交到当前准确 Root、版本或内容承诺。",
+        "action": "Compare releases",
+        "story": "P09.e",
+        "detail": [
+          [
+            "EQ07.a",
+            "不同 Root：显示来源和目标，不给本槽提交",
+            "P09.e"
+          ],
+          [
+            "EQ07.b",
+            "不同 Maker 版本：用原发布版或选匹配实例",
+            "P09.e"
+          ],
+          [
+            "EQ07.c",
+            "承诺不匹配：停提交，读取真实认证；版本号相同也不能放行",
+            "P09.e"
+          ]
+        ]
+      },
+      {
+        "id": "EQ08",
+        "label": "Incompatible Part or rule",
+        "status": "核对部位、固定、容量或组合条件。",
+        "action": "Review compatibility",
+        "story": "P09.e",
+        "detail": [
+          [
+            "EQ08.a",
+            "不同 Part：换兼容槽",
+            "P09.e"
+          ],
+          [
+            "EQ08.b",
+            "固定 Part 或行为禁用：无独立 Item 选用入口",
+            "P09.e"
+          ],
+          [
+            "EQ08.c",
+            "槽容量满：明确释放/替换，不做双占用",
+            "P09.j"
+          ],
+          [
+            "EQ08.d",
+            "组合规则冲突：保留原选配，说明冲突部位",
+            "P09.j"
+          ]
+        ]
+      },
+      {
+        "id": "EQ09",
+        "label": "Admission or lifecycle blocked",
+        "status": "未装，不可新装。显示精确当前政策。",
+        "action": "View current admission",
+        "story": "P09.i",
+        "detail": [
+          [
+            "EQ09.a",
+            "待审/未准入：显示状态，等真实审核",
+            "P09.i"
+          ],
+          [
+            "EQ09.b",
+            "暂停：恢复后重验；不要偷偷重新装",
+            "P09.i"
+          ],
+          [
+            "EQ09.c",
+            "归档：退出新装；已发对象归属另查",
+            "P09.i"
+          ],
+          [
+            "EQ09.d",
+            "撤销：新装备和新证明阻断，原已装转 EQ10",
+            "P09.i"
+          ]
+        ]
+      },
+      {
+        "id": "EQ10",
+        "label": "Historical equipped Item",
+        "status": "显示旧占用和当前资格；原有合规退出单独判断。",
+        "action": "Open original target",
+        "story": "P09.g",
+        "detail": []
+      },
+      {
+        "id": "EQ11",
+        "label": "Other holder or Product only",
+        "status": "独立实例尚未归当前钱包。",
+        "action": "View authorized acquisition",
+        "story": "P09.f",
+        "detail": [
+          [
+            "EQ11.a",
+            "其他钱包持实例：只查可公开信息，切到持有钱包重验",
+            "P09.f"
+          ],
+          [
+            "EQ11.b",
+            "只有 Product：到合法发行或市场，不当库存",
+            "P09.f"
+          ]
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "PK03.a",
+      "parent": "PK03",
+      "label": "免费领取结果未知；继续查询同一请求",
+      "story": "P07.d"
+    },
+    {
+      "id": "PK03.b",
+      "parent": "PK03",
+      "label": "付费购买结果未知；显示一次性费用，不重复签",
+      "story": "P07.d"
+    },
+    {
+      "id": "PK07.a",
+      "parent": "PK07",
+      "label": "无限免费：一次性获取与使用分账独立",
+      "story": "P10.a"
+    },
+    {
+      "id": "PK07.b",
+      "parent": "PK07",
+      "label": "每次付费：按本次实际使用价格核价",
+      "story": "P10.a"
+    },
+    {
+      "id": "PK07.c",
+      "parent": "PK07",
+      "label": "免费额度仍有剩余：0.00 且成功后扣一次额度",
+      "story": "P10.a"
+    },
+    {
+      "id": "PK07.d",
+      "parent": "PK07",
+      "label": "免费用完后付费：显示已转为按次价格",
+      "story": "P10.a"
+    },
+    {
+      "id": "PK07.e",
+      "parent": "PK07",
+      "label": "同包多 Style 去重，多包逐行相加",
+      "story": "P08.b"
+    },
+    {
+      "id": "PK08.a",
+      "parent": "PK08",
+      "label": "每钱包额度耗尽后停止；只能移除受阻选择",
+      "story": "P10.b"
+    },
+    {
+      "id": "PK08.b",
+      "parent": "PK08",
+      "label": "全局总发行量封顶；不能补款解锁",
+      "story": "P10.b"
+    },
+    {
+      "id": "PK08.c",
+      "parent": "PK08",
+      "label": "报价/修订过期；保留原请求与已付阶段后重审",
+      "story": "P10.c"
+    },
+    {
+      "id": "PK08.d",
+      "parent": "PK08",
+      "label": "余额不足；核对当前钱包或退出报价，不扣未确认阶段",
+      "story": "P10.c"
+    },
+    {
+      "id": "PK09.a",
+      "parent": "PK09",
+      "label": "错钱包：可回购买钱包；不把 Pass 搬过来",
+      "story": "P04.b"
+    },
+    {
+      "id": "PK09.b",
+      "parent": "PK09",
+      "label": "错 Maker：回 Pass 绑定的 Maker",
+      "story": "P05.a"
+    },
+    {
+      "id": "PK09.c",
+      "parent": "PK09",
+      "label": "错版本/承诺：回原版本，或为当前版另取得资格",
+      "story": "P05.a"
+    },
+    {
+      "id": "PK10.a",
+      "parent": "PK10",
+      "label": "H5 仅停售，未购者不可买，已有者走 B08.a",
+      "story": "P07.f"
+    },
+    {
+      "id": "PK10.b",
+      "parent": "PK10",
+      "label": "未获准入的包不进入公开可选列表，保留可披露对象状态",
+      "story": "P07.g"
+    },
+    {
+      "id": "PK11.a",
+      "parent": "PK11",
+      "label": "v8 Release 暂停：恢复 ACTIVE 后重验",
+      "story": "B08.d"
+    },
+    {
+      "id": "PK11.b",
+      "parent": "PK11",
+      "label": "v8 Release 归档：从编辑配方移除并查看旧结果",
+      "story": "B08.b"
+    },
+    {
+      "id": "PK11.c",
+      "parent": "PK11",
+      "label": "v8 准入撤销：保留原凭证，阻断新选择/完成证明",
+      "story": "B08.b"
+    },
+    {
+      "id": "PK11.d",
+      "parent": "PK11",
+      "label": "内容凭据或访问证明不可用：检查原版本与认证，按实际权限读回",
+      "story": "B08.b"
+    },
+    {
+      "id": "EQ02.a",
+      "parent": "EQ02",
+      "label": "Open：验证目标开放和实例来源",
+      "story": "P09.b"
+    },
+    {
+      "id": "EQ02.b",
+      "parent": "EQ02",
+      "label": "Certified：核对应准入对象与版本",
+      "story": "P09.b"
+    },
+    {
+      "id": "EQ06.a",
+      "parent": "EQ06",
+      "label": "自有挂牌：先合法撤单，确认同实例释放",
+      "story": "P09.d"
+    },
+    {
+      "id": "EQ06.b",
+      "parent": "EQ06",
+      "label": "托管中：核对真实订单/能力及可退出状态",
+      "story": "P09.d"
+    },
+    {
+      "id": "EQ06.c",
+      "parent": "EQ06",
+      "label": "已成交：旧钱包只读原历史，新持有人重验",
+      "story": "P09.f"
+    },
+    {
+      "id": "EQ07.a",
+      "parent": "EQ07",
+      "label": "不同 Root：显示来源和目标，不给本槽提交",
+      "story": "P09.e"
+    },
+    {
+      "id": "EQ07.b",
+      "parent": "EQ07",
+      "label": "不同 Maker 版本：用原发布版或选匹配实例",
+      "story": "P09.e"
+    },
+    {
+      "id": "EQ07.c",
+      "parent": "EQ07",
+      "label": "承诺不匹配：停提交，读取真实认证；版本号相同也不能放行",
+      "story": "P09.e"
+    },
+    {
+      "id": "EQ08.a",
+      "parent": "EQ08",
+      "label": "不同 Part：换兼容槽",
+      "story": "P09.e"
+    },
+    {
+      "id": "EQ08.b",
+      "parent": "EQ08",
+      "label": "固定 Part 或行为禁用：无独立 Item 选用入口",
+      "story": "P09.e"
+    },
+    {
+      "id": "EQ08.c",
+      "parent": "EQ08",
+      "label": "槽容量满：明确释放/替换，不做双占用",
+      "story": "P09.j"
+    },
+    {
+      "id": "EQ08.d",
+      "parent": "EQ08",
+      "label": "组合规则冲突：保留原选配，说明冲突部位",
+      "story": "P09.j"
+    },
+    {
+      "id": "EQ09.a",
+      "parent": "EQ09",
+      "label": "待审/未准入：显示状态，等真实审核",
+      "story": "P09.i"
+    },
+    {
+      "id": "EQ09.b",
+      "parent": "EQ09",
+      "label": "暂停：恢复后重验；不要偷偷重新装",
+      "story": "P09.i"
+    },
+    {
+      "id": "EQ09.c",
+      "parent": "EQ09",
+      "label": "归档：退出新装；已发对象归属另查",
+      "story": "P09.i"
+    },
+    {
+      "id": "EQ09.d",
+      "parent": "EQ09",
+      "label": "撤销：新装备和新证明阻断，原已装转 EQ10",
+      "story": "P09.i"
+    },
+    {
+      "id": "EQ11.a",
+      "parent": "EQ11",
+      "label": "其他钱包持实例：只查可公开信息，切到持有钱包重验",
+      "story": "P09.f"
+    },
+    {
+      "id": "EQ11.b",
+      "parent": "EQ11",
+      "label": "只有 Product：到合法发行或市场，不当库存",
+      "story": "P09.f"
+    }
+  ],
+  "combos": [
+    {
+      "id": "PK00/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P02.a",
+      "variants": [],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.a",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.b",
+      "variants": [
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.b",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.c",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.h",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.d",
+      "variants": [
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.e",
+      "variants": [
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.e",
+      "variants": [
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.i",
+      "variants": [
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.g",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK00/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P02.a",
+      "item": "P09.f",
+      "variants": [
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P02.a",
+      "variants": [],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.a",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.b",
+      "variants": [
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.b",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.c",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.h",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.d",
+      "variants": [
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.e",
+      "variants": [
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.e",
+      "variants": [
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.i",
+      "variants": [
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.g",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK01/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.f",
+      "variants": [
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P02.a",
+      "variants": [],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.a",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.b",
+      "variants": [
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.b",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.c",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.h",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.d",
+      "variants": [
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.e",
+      "variants": [
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.e",
+      "variants": [
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.i",
+      "variants": [
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.g",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK02/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.a",
+      "item": "P09.f",
+      "variants": [
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P02.a",
+      "variants": [
+        "PK03.a",
+        "PK03.b"
+      ],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.a",
+      "variants": [
+        "PK03.a",
+        "PK03.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.b",
+      "variants": [
+        "PK03.a",
+        "PK03.b",
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.b",
+      "variants": [
+        "PK03.a",
+        "PK03.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.c",
+      "variants": [
+        "PK03.a",
+        "PK03.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.h",
+      "variants": [
+        "PK03.a",
+        "PK03.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.d",
+      "variants": [
+        "PK03.a",
+        "PK03.b",
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.e",
+      "variants": [
+        "PK03.a",
+        "PK03.b",
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.e",
+      "variants": [
+        "PK03.a",
+        "PK03.b",
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.i",
+      "variants": [
+        "PK03.a",
+        "PK03.b",
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.g",
+      "variants": [
+        "PK03.a",
+        "PK03.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK03/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.d",
+      "item": "P09.f",
+      "variants": [
+        "PK03.a",
+        "PK03.b",
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P02.a",
+      "variants": [],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.a",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.b",
+      "variants": [
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.b",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.c",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.h",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.d",
+      "variants": [
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.e",
+      "variants": [
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.e",
+      "variants": [
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.i",
+      "variants": [
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.g",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK04/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.c",
+      "item": "P09.f",
+      "variants": [
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P02.a",
+      "variants": [],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.a",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.b",
+      "variants": [
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.b",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.c",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.h",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.d",
+      "variants": [
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.e",
+      "variants": [
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.e",
+      "variants": [
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.i",
+      "variants": [
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.g",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK05/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.b",
+      "item": "P09.f",
+      "variants": [
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P02.a",
+      "variants": [],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.a",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.b",
+      "variants": [
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.b",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.c",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.h",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.d",
+      "variants": [
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.e",
+      "variants": [
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.e",
+      "variants": [
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.i",
+      "variants": [
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.g",
+      "variants": [],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK06/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P08.a",
+      "item": "P09.f",
+      "variants": [
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P02.a",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e"
+      ],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.a",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.b",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e",
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.b",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "unreachable when both are current selections; use distinct Parts or explicitly release/replace",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.c",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.h",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.d",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e",
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.e",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e",
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.e",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e",
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.i",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e",
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.g",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "unreachable when both are current selections; use distinct Parts or explicitly release/replace",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK07/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.a",
+      "item": "P09.f",
+      "variants": [
+        "PK07.a",
+        "PK07.b",
+        "PK07.c",
+        "PK07.d",
+        "PK07.e",
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P02.a",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d"
+      ],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.a",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.b",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d",
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.b",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "unreachable when both are current selections; use distinct Parts or explicitly release/replace",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.c",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.h",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.d",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d",
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.e",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d",
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.e",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d",
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.i",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d",
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.g",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "unreachable when both are current selections; use distinct Parts or explicitly release/replace",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK08/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P10.b",
+      "item": "P09.f",
+      "variants": [
+        "PK08.a",
+        "PK08.b",
+        "PK08.c",
+        "PK08.d",
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P02.a",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c"
+      ],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.a",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.b",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c",
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.b",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.c",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.h",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.d",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c",
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.e",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c",
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.e",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c",
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.i",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c",
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.g",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK09/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P05.a",
+      "item": "P09.f",
+      "variants": [
+        "PK09.a",
+        "PK09.b",
+        "PK09.c",
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P02.a",
+      "variants": [
+        "PK10.a",
+        "PK10.b"
+      ],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.a",
+      "variants": [
+        "PK10.a",
+        "PK10.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.b",
+      "variants": [
+        "PK10.a",
+        "PK10.b",
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.b",
+      "variants": [
+        "PK10.a",
+        "PK10.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.c",
+      "variants": [
+        "PK10.a",
+        "PK10.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.h",
+      "variants": [
+        "PK10.a",
+        "PK10.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.d",
+      "variants": [
+        "PK10.a",
+        "PK10.b",
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.e",
+      "variants": [
+        "PK10.a",
+        "PK10.b",
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.e",
+      "variants": [
+        "PK10.a",
+        "PK10.b",
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.i",
+      "variants": [
+        "PK10.a",
+        "PK10.b",
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.g",
+      "variants": [
+        "PK10.a",
+        "PK10.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK10/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "P07.e",
+      "item": "P09.f",
+      "variants": [
+        "PK10.a",
+        "PK10.b",
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ00",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P02.a",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d"
+      ],
+      "evidence": "H5 where supported; inspect journey",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ01",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.a",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ02",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.b",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d",
+        "EQ02.a",
+        "EQ02.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ03",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.b",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "unreachable when both are current selections; use distinct Parts or explicitly release/replace",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ04",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.c",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ05",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.h",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ06",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.d",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d",
+        "EQ06.a",
+        "EQ06.b",
+        "EQ06.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ07",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.e",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d",
+        "EQ07.a",
+        "EQ07.b",
+        "EQ07.c"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ08",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.e",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d",
+        "EQ08.a",
+        "EQ08.b",
+        "EQ08.c",
+        "EQ08.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ09",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.i",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d",
+        "EQ09.a",
+        "EQ09.b",
+        "EQ09.c",
+        "EQ09.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ10",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.g",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "unreachable when both are current selections; use distinct Parts or explicitly release/replace",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    },
+    {
+      "id": "PK11/EQ11",
+      "layout": "same workspace with separate Pack and Item panels",
+      "player": "B08.b",
+      "item": "P09.f",
+      "variants": [
+        "PK11.a",
+        "PK11.b",
+        "PK11.c",
+        "PK11.d",
+        "EQ11.a",
+        "EQ11.b"
+      ],
+      "evidence": "design; native support varies by deployment",
+      "samePart": "candidate validation by exact Part, compatibility and locks",
+      "check": "Judge each object independently. Fees count only selected Packs. Native attached definitions can still require proof when unused."
+    }
+  ]
+}

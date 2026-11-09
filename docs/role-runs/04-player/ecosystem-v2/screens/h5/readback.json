@@ -1,0 +1,98 @@
+{
+  "baseline": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "fingerprint": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+  "browser": "156.0.8078.80",
+  "observations": [
+    {
+      "width": 1440,
+      "packRequest": "REQ-00101",
+      "pass": "PASS-00102",
+      "completeRequest": "REQ-00103",
+      "soul": "SOUL-00104",
+      "fees": [
+        0.04,
+        0.06
+      ],
+      "png": "88461ab22bbaf2cdfe98e6ae71f57faa49df3812dd4f9c3ff3d9de3906fb2ca9",
+      "recipe": "c427fee06a750fee277063213dc837bf441a943a33aa5c853781f674ec9558e5",
+      "beforeDisconnect": {
+        "files": 0,
+        "orphan": 0,
+        "requests": 1,
+        "souls": 2
+      },
+      "final": {
+        "files": 1,
+        "orphan": 0,
+        "requests": 2,
+        "souls": 3
+      }
+    },
+    {
+      "width": 390,
+      "packRequest": "REQ-00101",
+      "pass": "PASS-00102",
+      "completeRequest": "REQ-00103",
+      "soul": "SOUL-00104",
+      "fees": [
+        0.04,
+        0.06
+      ],
+      "png": "88461ab22bbaf2cdfe98e6ae71f57faa49df3812dd4f9c3ff3d9de3906fb2ca9",
+      "recipe": "c427fee06a750fee277063213dc837bf441a943a33aa5c853781f674ec9558e5",
+      "beforeDisconnect": {
+        "files": 0,
+        "orphan": 0,
+        "requests": 1,
+        "souls": 2
+      },
+      "final": {
+        "files": 1,
+        "orphan": 0,
+        "requests": 2,
+        "souls": 3
+      }
+    },
+    {
+      "scenario": "simultaneous Complete",
+      "before": {
+        "files": 0,
+        "orphan": 0,
+        "requests": 0,
+        "souls": 2
+      },
+      "after": {
+        "files": 2,
+        "orphan": 1,
+        "requests": 1,
+        "souls": 2
+      },
+      "final": {
+        "files": 2,
+        "orphan": 1,
+        "requests": 1,
+        "souls": 3
+      },
+      "baseFees": [
+        0.04,
+        0.06
+      ],
+      "attachedPacks": []
+    },
+    {
+      "scenario": "H5 pauses new claims",
+      "pack": "PACK-ARCHIVE",
+      "pass": "PASS-00102",
+      "holderCanUse": true,
+      "newBuyerCanPurchase": false,
+      "unused": {
+        "request": "REQ-00104",
+        "fees": [
+          0.04,
+          0.06
+        ],
+        "attachedPacks": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "origin": "http://127.0.0.1:8793/",
+  "fingerprints": {
+    "app": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "theme": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+    "manifest": "7218f9910ed9707dddd753e10bb81127a64cc46b4ff1d134d5b6a10cafa5a580"
+  },
+  "results": [
+    {
+      "id": "04-player",
+      "passed": true,
+      "entry": "/?journey=04-player#/ac/player/MAKER-TINY/v1",
+      "readback": {
+        "soul": "SOUL-00104",
+        "pass": "PASS-00102"
+      }
+    },
+    {
+      "id": "05-item-author",
+      "passed": true,
+      "entry": "/?journey=05-item-author#/ac/items/MAKER-TINY/v1",
+      "readback": {
+        "product": "PRODUCT-00102",
+        "next": "06-reviewer",
+        "handoff": "REQ-00103"
+      }
+    },
+    {
+      "id": "06-reviewer",
+      "passed": true,
+      "entry": "/?journey=06-reviewer#/ac/items/MAKER-TINY/v1",
+      "readback": {
+        "assetId": "ITEM-00103",
+        "delivery": "item",
+        "productId": "PRODUCT-DEMO-SIGNAL"
+      }
+    },
+    {
+      "id": "07-wearer",
+      "passed": true,
+      "entry": "/?journey=07-wearer#/so/wardrobe/SOUL-DEMO-TINY",
+      "readback": {
+        "soulId": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "08-pack-author",
+      "passed": true,
+      "entry": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+      "readback": {
+        "packId": "PACK-00102",
+        "pass": "PASS-00105",
+        "soul": "SOUL-00107"
+      }
+    },
+    {
+      "id": "12-nft-join",
+      "passed": true,
+      "entry": "/?journey=12-nft-join#/so/create/join",
+      "readback": {
+        "soul": "SOUL-00102",
+        "nft": "NFT-STARFARER-001"
+      }
+    }
+  ],
+  "faults": []
+}
