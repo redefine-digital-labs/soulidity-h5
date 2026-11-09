@@ -1,0 +1,15 @@
+/* Local navigation and focus only. Panels, layout, typography and palette use the H5 stylesheet. */
+.prototype-header { border-bottom: 1px solid var(--ui-border); }
+.prototype-header .wrap { flex-direction: row; padding-block: 12px; }
+.prototype-header a { color: var(--ui-brand-text); }
+.prototype-header span { color: var(--ui-muted); }
+#screen { padding-top: 20px; }
+#screen h1 { font-size: clamp(1.4rem, 5vw, 2.15rem); }
+#screen .notice { padding: 12px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); }
+#screen .form-actions > * { white-space: normal; min-height: 42px; text-align: left; }
+#screen .jump { margin-top: 2px; }
+#screen .jump select { width: 100%; }
+#screen .evidence img { width: 100%; height: auto; border-radius: 8px; margin-top: 8px; }
+#screen .cover { width: 82px; height: 82px; object-fit: cover; border-radius: 8px; }
+#screen dd { min-width: 0; overflow-wrap: anywhere; }
+#screen a:focus-visible, #screen select:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
