@@ -87,9 +87,9 @@
 
 ### T07 · 在持仓里找到这次迁入的卡片
 
-在 **My Souls → Souls** 找到 **Lantern Keeper**，卡片有原封面、简介和 **Import** 标签。点这张卡的 **Manage**，核对回执里的 Soul ID。若找不到，用顶部钱包切回 **OC Owner**，再点 **Refresh**。也可从原请求的回执点 **View Soul**。[T08 角色详情](#t08) · [T06 回执](#t06)
+在 **My Souls → Owned** 找到 **Lantern Keeper**，持仓行显示原封面、Import 来源和 Soul ID。点该行的 **Manage**，核对回执里的 Soul ID。若找不到，用顶部钱包切回 **OC Owner**，再点 **Refresh**。也可从原请求的回执点 **View Soul**。[T08 角色详情](#t08) · [T06 回执](#t06)
 
-![T07 沿用：My Souls 中带 Import 标签的 Lantern Keeper 和 Manage](prototypes/07-my-souls.png)
+![T07 当前 H5 实拍，Lantern Keeper 的 Import 来源、Manage 和 Sell](prototypes/07-my-souls.png)
 
 <a id="t08"></a>
 

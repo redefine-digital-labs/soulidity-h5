@@ -1,5 +1,6 @@
 const target = (file, extras = {}) => ({ image: 'round-3-prototypes/' + file, imageKind: 'target', ...extras })
 const proposed = (file, extras = {}) => ({ image: "prototypes/" + file, imageKind: "target", ...extras })
+const observed = (image, extras = {}) => ({ image, imageKind: 'observed', ...extras })
 const baseline = (file, extras = {}) => ({ image: "screens/" + file, imageKind: "baseline", ...extras })
 const at = (route, routeNote, extras = {}) => ({ route, routeNote, ...extras })
 const role = (id, name, route, wallet, goal, steps) => ({ id, name, route, wallet, goal, steps })
@@ -20,9 +21,10 @@ const nft = 'NFT Holder'
 export const imageLabels = {
   target: '目标画面',
   baseline: 'v1.4 历史实跑截图',
+  observed: '当前 H5 实拍',
   pending: '画面待补',
 }
-export const verification = '全站候选版第二轮待验。目标画面与 v1.4 历史实跑可在角色报告中对照。'
+export const verification = '画面标签区分当前 H5 实拍、目标画面和历史实跑。角色报告提供操作与证据。'
 
 export const roles = [
   role('01-visitor', '已连接钱包的访客', '/so/market', buyer,
@@ -43,9 +45,9 @@ export const roles = [
       step('preview', '复核预览和存储', '对照原封面与初始外观，核对存储及发行两段费用并先批准存储。', '原请求显示第一阶段已确认。', target('02b-preview-and-storage.jpg')),
       step('approval', '批准创建和永久衣柜', '在原请求中批准正式创建。', '创建一个 Soul 并启用可操作的槽位。', target('03-permanent-creation-review.jpg', at('/requests', generated))),
       step('receipt', '从回执打开同一衣柜', '核对回执中的 Soul 与 OC ID，从回执进入新衣柜。', '衣柜打开在刚创建的资产上。', target('04-create-receipt-open-wardrobe.jpg', at('/requests', generated))),
-      step('try-on', '试穿并比较当前外观', '在该 Soul 的 Wardrobe 选槽和候选，核对替换前后。', '候选变化可见，确认前当前装扮保持原值。', target('05-mobile-try-on.jpg', at('/so/mine', generated))),
-      step('equipped', '替换、刷新和卸下', '确认替换后刷新，再卸下所选装备。', '保存的 Amber 能读回；卸下后空槽、固定层和永久衣柜可核对。', target('06-mobile-refreshed-amber.jpg', at('/so/mine', generated, { handoffs: [to('10-oc-grow', 'wardrobe', '自用 OC 养成者 · 继续用同一衣柜', '保留 OC Owner，打开刚创建的 Soul。')] }))),
-      step('existing', '给已有 Soul 后补衣柜', '从已拥有的 Soul 的 Wardrobe 开始。若在挂牌，先处理撤单，再核对原 ID 和封面。', '同一个 Soul 进入分层设置，完成后沿用前面的试穿和读回步骤。', target('08-existing-unlisted-entry.jpg', at('/so/mine', '此分支需同钱包持有一个尚未配置衣柜的 Soul。'))),
+      step('try-on', '试穿并比较当前外观', '从 My Souls → Owned 点该 Soul 的 Manage，在详情点 Open Wardrobe，再选槽和候选对比。', '候选变化可见，确认前当前装扮保持原值。', target('05-mobile-try-on.jpg', at('/so/mine', generated))),
+      step('equipped', '替换、刷新和卸下', '确认替换后刷新，再卸下所选装备。', '保存的 Amber 能读回；卸下后空槽、固定层和永久衣柜可核对。', target('06-mobile-refreshed-amber.jpg', at('/so/mine', '在 Owned 对刚创建的 Soul 点 Manage，再从详情打开衣柜。', { handoffs: [to('10-oc-grow', 'wardrobe', '自用 OC 养成者 · 继续用同一衣柜', '保留 OC Owner，打开刚创建的 Soul。')] }))),
+      step('existing', '给已有 Soul 后补衣柜', '从 Owned 点该 Soul 的 Manage。若已挂牌，先通过 Manage listing 撤单，再从详情点 Set up wardrobe，核对原 ID 和封面。', '同一个 Soul 进入分层设置，完成后沿用前面的试穿和读回步骤。', target('08-existing-unlisted-entry.jpg', at('/so/mine', '此分支需同钱包持有一个尚未配置衣柜的 Soul。'))),
     ]),
   role('03-maker', 'Maker 作者', '/ac/studio', maker,
     '使用原 Maker 编辑器发布可用版本，从 V2 回执进入 Player，并检查已有 Soul 的 V1 绑定。', [
@@ -55,7 +57,7 @@ export const roles = [
       step('slots', '设定槽、容量和准入', '打开 Composable Items，区分固定层和槽，核对默认款与准入。', '草稿显示准确目标槽；已有 V1 绑定保持原配置。', target('03-composable-slots.jpg', at('/ac/studio', generated))),
       step('review', '通过预检并复核发布', '补齐缺失默认、素材和费用，核对即将发布的版本，再分段批准。', '审核显示同一 Maker 和版本，成功时两段均有回执。', target('05-v2-ready-for-wallet.jpg', at('/ac/studio', generated))),
       step('receipt', '从 V2 回执交接公开版本', '用作者钱包打开发布回执，记下 Maker ID 和 V2。也可以在回执打开 Player 后直接在许可中切钱包。', 'OC Owner 用同一 Maker ID 和版本打开公开 Player，核对 V2 许可和设置。', target('06-published-v2-receipt.jpg', at('/requests', '使用 Maker Creator 钱包打开自己的发布回执。', { handoffs: [to('04-player', 'license', 'Player · 选择公开版本', '切到 OC Owner 后打开当前步骤入口，在公开版本页选择作者给出的 Maker ID 和 V2，再进入 Player。', { route: '/ac/templates/releases', wallet: owner })] }))),
-      step('v1-readback', '回到旧 Soul 核对 V1', '用 OC Owner 打开前面创建的 V1 Soul，实际换一个槽后刷新。', '旧 Soul 仍读回原 Maker V1 和新装扮。', target('08-old-soul-v1-wardrobe.jpg', at('/so/mine', generated, { wallet: owner }))),
+      step('v1-readback', '回到旧 Soul 核对 V1', '用 OC Owner 在 Owned 找到前面创建的 V1 Soul，点 Manage → Open Wardrobe。实际换一个槽后刷新。', '旧 Soul 仍读回原 Maker V1 和新装扮。', target('08-old-soul-v1-wardrobe.jpg', at('/so/mine', generated, { wallet: owner }))),
     ]),
   role('04-player', 'Player', player, owner,
     '核对 Maker 许可与 Pack 权益，完成和导出 OC，再在 Soulidity 使用同一个角色的衣柜。', [
@@ -66,7 +68,7 @@ export const roles = [
       step('identity', '填写身份与内容', '填写角色名、描述、Persona 和 Memory。', '重开同一版本后，草稿仍属于当前钱包。', target('04b-identity-and-content.jpg', at(player))),
       step('export', '导出与核对 Complete', '在 Preview & export 下载 PNG 或 Recipe；再单独发起 Complete 审核。', '审核显示锁定的配方与两段费用。', target('05-export-separate-actions.jpg', at(player))),
       step('receipt', '从原请求回执打开 OC', '依次确认存储和发行，再从原请求进入 My Souls。', '回执显示新 Soul 与 OC ID。', target('06b-complete-receipt.jpg', at('/requests', generated))),
-      step('wardrobe', '为同一 OC 实际换装', '打开新 Soul 的 Wardrobe，换 Body 后刷新，再回看原成图。', '换过的 Body 和原有 Pack Gear 可读回，原成图单独查看。', target('07-same-oc-in-wardrobe.jpg', at('/so/mine', generated, { handoffs: [to('07-wearer', 'inventory', '装备持有人 · 在衣柜选槽', '保留当前钱包与刚完成的 Soul。', { route: '/so/mine' })] }))),
+      step('wardrobe', '为同一 OC 实际换装', '在 Owned 点新 Soul 的 Manage，在详情点 Open Wardrobe。换 Body 后刷新，再回看原成图。', '换过的 Body 和原有 Pack Gear 可读回，原成图单独查看。', target('07-same-oc-in-wardrobe.jpg', at('/so/mine', generated, { handoffs: [to('07-wearer', 'inventory', '装备持有人 · 在衣柜选槽', '保留当前钱包。在 Owned 对刚完成的 Soul 点 Manage，再从详情点 Open Wardrobe。', { route: '/so/mine' })] }))),
     ]),
   role('05-item-author', '装备作者', itemStudio, owner,
     '从已发布版本发出 Product，经准入后发行独立 Item，由收件钱包完成穿戴。官方 Base 由 Maker 控制钱包发布。', [
@@ -117,12 +119,12 @@ export const roles = [
       step('listing', '确认卖家挂牌和卸下范围', '在同一个 Soul 上确认挂牌，查看独立 Item、pass 与槽的去向。', '挂牌后买家从同一资产核对报价。', target('p03-seller-authorize.jpg', at(starfarer, '先完成卖家准备，或从 18 的挂牌步骤接续。', { wallet: owner }))),
       step('fresh-quote', '买家核对当前报价', '以 Market Buyer 从挂牌详情核对现价、费用和交付。旧价作废时打开新的报价。', '买家可以复核改价后的同一个 Soul，再签署新请求。', target('p04-buyer-review.jpg', at(starfarer, '此步需要 OC Owner 已挂牌 SOUL-DEMO-TINY。'))),
       step('delivery', '确认同一 Soul 的交付', '批准新报价，从回执进详情，比较原成图和空装备槽。', '买家获得同一 Soul 和永久 V1 衣柜，原成图可看。', target('p05-delivery.jpg', at('/requests', generated, { handoffs: [to('07-wearer', 'inventory', '装备持有人 · 用买家钱包打开衣柜', '保留 Market Buyer，从交割回执进同一 Soul。', { wallet: buyer })] }))),
-      step('wallets', '分别查两边钱包', '买家核对收到的 Soul，卖家核对留在原钱包的 pass、独立 Item 和历史回执。', '资产与钱包凭证的归属可分别读回。', target('p06-wallets.jpg', at('/so/mine', '在同一浏览器切换两个演示钱包。', { wallet: buyer + ' → ' + owner }))),
+      step('wallets', '分别查两边钱包', '买家在 Owned 找到收到的 Soul，经 Manage → Open Wardrobe 查空槽。切回卖家后查 Pack access、Components 和 Activity。', '资产与钱包凭证的归属可分别读回。', observed('round-3-prototypes/p06-wallets.jpg', at('/so/mine', '在同一浏览器切换两个演示钱包。', { wallet: buyer + ' → ' + owner }))),
       step('wardrobe', '买家实际换装并保存搭配', '切回 Market Buyer，在买到的 Soul 衣柜使用可用的 Maker 款，保存新搭配并刷新。', '买家的外观及新搭配保留，卖家的付费 pass 仍归卖家。', target('p09-buyer-uses-wardrobe.jpg', at(wardrobe, '先完成交割，再用 Market Buyer 打开买入的 Starfarer。'))),
     ]),
   role('10-oc-grow', '自用 OC 养成者', '/so/create/create', owner,
     '为自己的同一个 Soul 配衣柜、反复换装并管理私有搭配，还能独立回看原图和维护角色内容。', [
-      step('wardrobe', '从自己的 Soul 进入衣柜', '创建或在 My Souls 打开自己的 Soul，核对 Soul ID、原封面和 Wardrobe。', '出现同一资产的设置或打开衣柜入口。', proposed('P01-wardrobe-entry.png', at('/so/mine', '已有 Soul 可从钱包接续；新用户先从本角色 H5 起点创建。'))),
+      step('wardrobe', '从自己的 Soul 进入衣柜', '在 My Souls → Owned 对自己的 Soul 点 Manage，核对 Soul ID 和原封面。在详情选择 Set up wardrobe 或 Open Wardrobe。', '出现同一资产的设置或打开衣柜入口。', proposed('P01-wardrobe-entry.png', at('/so/mine', '已有 Soul 可从钱包接续；新用户先从本角色 H5 起点创建。'))),
       step('layers', '设置可换槽与固定底图', '为尚未配置的 Soul 上传分层 PNG，选默认款，核对效果和图层顺序。', '原封面与合成预览可分别核对。', proposed('P02-layer-policy.png', at('/so/mine', generated))),
       step('enable', '批准永久启用', '复核同一 Soul 和两段费用，从原请求确认。', '回到原 Soul，衣柜可用，原封面仍可读回。', proposed('P03-permanent-approval.png', at('/requests', generated))),
       step('try-and-replace', '试穿并实际替换', '选目标槽和候选，核对预览再确认更换。', '当前立绘与槽位读回新款，原封面仍在。', proposed('P04-try-on-and-loadouts.png', at('/so/mine', generated))),
@@ -142,8 +144,8 @@ export const roles = [
       step('preview', '预览将发行的 OC', '核对角色名、原封面、来源文件及映射后资料。', '能判断哪个角色会被发行；完整映射摘要属于目标设计。', proposed('04-preview-mapping.png')),
       step('resume', '查询同一笔待查发行', '批准存储后，若发行签名结果未知，从 Saved requests 用原钱包查询。', '已确认的存储收据和原发行请求继续有效。', proposed('05-issue-unknown.png', at('/requests', generated))),
       step('receipt', '核对成功回执与 My Souls', '发行成功后点 View Soul 或 My Souls，打开导入角色。', '两个阶段已确认，钱包持有同一个 Soul。', proposed('06-receipt-success.png', at('/requests', generated))),
-      step('holding', '从 My Souls 打开导入角色', '在 OC Owner 的 My Souls 找到回执所示角色并打开详情。', '持仓卡可辨识 Import 来源，并指向同一 Soul。', proposed('07-my-souls.png', at('/so/mine', generated))),
-      step('readback', '在详情读回原始资料', '从 My Souls 打开导入角色，核对角色名、内容及来源文件。', '能继续使用同一 Soul；逐项字段映射的详情展示待复验。', proposed('08-overview-mapping.png', at('/so/mine', generated, { handoffs: [to('10-oc-grow', 'wardrobe', '自用 OC 养成者 · 使用刚迁入的 Soul', '保留 OC Owner 和导入回执中的 Soul ID。')] }))),
+      step('holding', '从 My Souls 打开导入角色', '在 OC Owner 的 My Souls → Owned 找到回执所示角色，点该行的 Manage。', '持仓卡可辨识 Import 来源，并指向同一 Soul。', observed('prototypes/07-my-souls.png', at('/so/mine', generated))),
+      step('readback', '在详情读回原始资料', '从 My Souls → Owned 点该角色的 Manage，核对角色名、内容及来源文件。', '能继续使用同一 Soul；逐项字段映射的详情展示待复验。', proposed('08-overview-mapping.png', at('/so/mine', generated, { handoffs: [to('10-oc-grow', 'wardrobe', '自用 OC 养成者 · 使用刚迁入的 Soul', '保留 OC Owner 和导入回执中的 Soul ID。')] }))),
     ]),
   role('12-nft-join', '将现有 NFT 关联为 Soul 的持有人', '/so/create/join', nft,
     '用 NFT Holder 给已有 NFT 关联 Soul，从同一回执读回原 NFT 与新 Soul，以及角色和记忆。', [
@@ -154,7 +156,7 @@ export const roles = [
       step('approval', '分开核对存储与发行', '确认存储和正式发行两段，核对原 NFT 仍是同一对象。', '同一请求能读到前一阶段及待确认金额。', proposed('05-two-phase-review.png', at('/requests', generated))),
       step('recover', '签后待查用原钱包查询', '若结果未知，打开 Saved requests 查询原签名。', '继续同一个请求，已确认阶段可读回。', proposed('06-query-original.png', at('/requests', generated))),
       step('receipt', '确认关联回执', '分段确认后，从原回执打开新关联的 Soul。', '回执能核对新 Soul ID 和原 NFT ID。', proposed('07-join-receipt.png', at('/requests', generated))),
-      step('linked', '核对同一 Soul 和原 NFT', '重开新 Soul，读 Overview、Soul Character 和 Memory。', '原 NFT 的 ID 和原钱包持有状态保留，新 Soul 中可读到已发行的内容。', proposed('08-linked-soul.png', at('/so/mine', generated, { handoffs: [to('10-oc-grow', 'wardrobe', '自用 OC 养成者 · 继续管理关联 Soul', '保留 NFT Holder，继续用刚关联的 Soul；衣柜按该 Soul 的实际状态配置。', { wallet: nft })] }))),
+      step('linked', '核对同一 Soul 和原 NFT', '在 Owned 点新 Soul 的 Manage，读 Overview、Soul Character 和 Memory。', '原 NFT 的 ID 和原钱包持有状态保留，新 Soul 中可读到已发行的内容。', proposed('08-linked-soul.png', at('/so/mine', generated, { handoffs: [to('10-oc-grow', 'wardrobe', '自用 OC 养成者 · 继续管理关联 Soul', '保留 NFT Holder，继续用刚关联的 Soul；衣柜按该 Soul 的实际状态配置。', { wallet: nft })] }))),
     ]),
   role('13-collection-author', 'Collection 系列发行者', '/so/create/collection', owner,
     '创建系列与成员，恢复部分完成的原批次，交接 Right 后验证创建者仍可添加成员。', [
@@ -215,10 +217,10 @@ export const roles = [
   role('18-soul-seller', 'Soul 卖家', starfarer, owner,
     '从持有人管理页挂牌、撤单与改价，确认买家交割，再在卖家钱包核对留存资产和收益。', [
       step('manage', '检查准备出售的同一个 Soul', '以 OC Owner 打开 Starfarer 管理，核对永久衣柜、当前装备、Pack 和私有搭配。', '知道将出售的 Soul ID 和当前槽的状态。', proposed('01-seller-overview.png')),
-      step('listing', '复核挂牌及卸装影响', '输入挂牌价，核对要卸下的槽、钱包保留的 Item 和 Pack pass。', '签名前仍是原装扮，确认后挂单和卸装一起生效。', proposed('02-listing-impact.png')),
+      step('listing', '复核挂牌及卸装影响', '在 Owned 对 Starfarer 点 Sell。输入挂牌价，核对要卸下的槽、钱包保留的 Item 和 Pack pass，再继续钱包审核。', '签名前仍是原装扮，确认后挂单和卸装一起生效。', proposed('02-listing-impact.png', at('/so/mine', '使用 OC Owner，在 Owned 对未挂牌的 Starfarer 点 Sell。'))),
       step('sign', '确认挂牌或取消审核', '在准备请求的钱包确认对象与费用。可先取消验证旧装扮仍在，再回原资产审核。', '成功后当前挂牌可买，Gear 与 Body 按实际卸装清单更新。', proposed('03-wallet-approval.png', at('/requests', generated))),
-      step('delist', '验证撤单，再为成交重新挂牌', '用当前卖家钱包撤单，回到同一 Soul，检查衣柜后重新挂牌。', '撤单恢复持有人操作；先前卸下的件仍留钱包。', proposed('04-delist-receipt.png')),
-      step('reprice', '改价并交给买家重新核价', '请买家先在同一挂牌留存旧报价，再切回 OC Owner 改价。', '新价格读回，旧买家报价失效。', proposed('05-change-price.png', at(starfarer, '沿用同一 Soul，买家准备旧报价后再由卖家改价。', { handoffs: [to('09-resale', 'fresh-quote', '二手 Soul 买家 · 核对同一挂牌的新报价', '切 Market Buyer，保留同一 Soul ID，再开新的报价。')] }))),
+      step('delist', '验证撤单，再为成交重新挂牌', '用卖家钱包在 Owned 点 Manage listing → Delist。撤单后经 Manage 检查衣柜，再从 Owned 点 Sell。', '撤单恢复持有人操作；先前卸下的件仍留钱包。', proposed('04-delist-receipt.png', at('/so/mine', '使用 OC Owner，在已挂牌的 Starfarer 行点 Manage listing。'))),
+      step('reprice', '改价并交给买家重新核价', '请买家先在同一挂牌留存旧报价，再切回 OC Owner，从 Owned 的 Manage listing 点 Change price。', '新价格读回，旧买家报价失效。', proposed('05-change-price.png', at('/so/mine', '沿用同一 Soul，买家准备旧报价后再由卖家改价。', { handoffs: [to('09-resale', 'fresh-quote', '二手 Soul 买家 · 核对同一挂牌的新报价', '切 Market Buyer，保留同一 Soul ID，再开新的报价。')] }))),
       step('buyer-quote', '买家重新核对当前报价', '切 Market Buyer，先检查旧请求失败，再从同一 Soul 开新报价。', '旧请求未扣费，新报价显示正确现价与交付范围。', proposed('06-refresh-buyer-quote.png', at(starfarer, '先保留旧报价并由卖家改价。', { wallet: buyer }))),
       step('delivery', '买家接收同一 Soul 和永久衣柜', '以 Market Buyer 批准准确报价，从回执打开该 Soul。', '买家持有同一 Soul，V1、原成图和永久衣柜仍可用。', proposed('07-fresh-purchase.png', at(starfarer, '先让 OC Owner 完成挂牌。', { wallet: buyer, handoffs: [to('09-resale', 'delivery', '二手 Soul 买家 · 查交付回执', '保留 Market Buyer，并在刚买入的 Soul 打开衣柜。')] }))),
       step('settlement', '卖家核对留存与成交收益', '切回 OC Owner，核对 Components、Pack access 与 Activity。提取后从原请求及余额读回。', '独立 Item 和 pass 仍在卖家钱包，成交收益和提取各有状态。', proposed('08-seller-settlement.png', at('/so/mine/activity'))),

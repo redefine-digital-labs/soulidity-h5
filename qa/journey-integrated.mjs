@@ -67,6 +67,17 @@ function controls(page) {
   }
   return { page, button, click, link, field, fill, pick, see, title, db, go, request, role, approve, settle, tab, file, layout }
 }
+async function holding(c,id) {
+  await c.go('/so/mine/souls')
+  const row = c.page.locator('.portfolio-row').filter({has:c.page.getByText(id,{exact:true})})
+  await row.waitFor()
+  return row
+}
+async function manage(c,id) {
+  const row = await holding(c,id)
+  await row.getByRole('button',{name:'Manage',exact:true}).click()
+  assert.equal(await c.page.getByTestId('detail-soul').textContent(),id)
+}
 const wayfinder = '/so/soul/SOUL-WAYFINDER'
 const tiny = '/so/soul/SOUL-DEMO-TINY'
 const wardrobe = '/so/wardrobe/SOUL-DEMO-TINY'
@@ -169,7 +180,7 @@ const flows = {
     await c.see('Aligned layer OC')
     await c.click('Review fees & continue')
     const r = await c.settle('Create Soul',2)
-    await c.click('View Soul')
+    await manage(c,r.results.soulId)
     await c.click('Set up wardrobe')
     await uploadLayers(c,'Trail signal')
     await c.click('Review wardrobe setup')
@@ -276,7 +287,7 @@ const flows = {
     await c.go('/request/' + request)
     const r = await c.settle('Player Complete',2)
     assert.notEqual(r.payload.description,'Edited after reviewing the frozen request')
-    await c.click('Open in Soulidity')
+    await manage(c,r.results.soulId)
     await c.click('Open Wardrobe')
     const row = (await c.db()).souls.find(s => s.id === r.results.soulId)
     assert.equal(row.makerVersion,1)
@@ -508,23 +519,25 @@ const flows = {
     await c.see(/Could not parse replacement.json/)
     await c.click('Continue')
     await c.see('Select and parse a valid source file.')
-    await c.file('Source file',{ name:'oc-migration.json',mimeType:'application/json',buffer:Buffer.from('{"title":"Migrated Courier","bio":"Existing OC from the Archive.","unmapped":"Old sheet"}') })
-    await c.see('Parsed 3 fields from oc-migration.json.')
+    await c.file('Source file','docs/role-runs/11-oc-import/fixtures/lantern-keeper-oc.json')
+    await c.see('Parsed 3 fields from lantern-keeper-oc.json.')
     await c.click('Continue')
     assert.equal(await c.field('Soul Name').inputValue(),'')
     assert.equal(await c.field('Description').inputValue(),'')
-    await c.pick('Map title','name')
-    await c.pick('Map bio','description')
+    await c.pick('Map character_title','name')
+    await c.pick('Map short_bio','description')
     await c.click('Load sample content')
     await c.page.waitForFunction(() => document.querySelector('textarea')?.value.includes('Core Truths') || [...document.querySelectorAll('textarea')].some(el => el.value.includes('Core Truths')))
     const soul = await createSoul(c,'Import Soul')
-    await c.click('View Soul')
+    const imported = await holding(c,soul)
+    await c.page.screenshot({path:evidence + '/11-import-owned.png',animations:'disabled'})
+    await imported.getByRole('button',{name:'Manage',exact:true}).click()
     await c.page.getByText('Imported field mapping',{exact:true}).click()
     await c.see('Skipped')
-    await c.see('oc-migration.json')
+    await c.see('lantern-keeper-oc.json')
     assert.equal(await c.page.getByTestId('detail-soul').textContent(),soul)
     await c.role('Market Buyer')
-    assert.equal(await c.page.getByText('oc-migration.json',{exact:true}).count(),0)
+    assert.equal(await c.page.getByText('lantern-keeper-oc.json',{exact:true}).count(),0)
     assert.equal(await c.page.getByText('Imported field mapping',{exact:true}).count(),0)
     return { soul }
   },
@@ -682,12 +695,18 @@ const flows = {
     await c.fill('Loadout name','Before the sale')
     await c.click('Save current loadout')
     const savedLook = await c.settle('Save current loadout',2)
-    await c.go(tiny)
-    const listed = await list(c,'List Soul','List Soul','14')
+    const sellerHolding = await holding(c,'SOUL-DEMO-TINY')
+    await sellerHolding.getByRole('button',{name:'Sell',exact:true}).click()
+    await c.fill('Listing price (demo USDC)','14')
+    await c.click('Continue to wallet review')
+    const listed = await c.settle('List Soul')
     await c.click('View asset')
     await c.role('Market Buyer')
     await buy(c,'Soul')
-    await c.click('View asset')
+    const buyerHolding = await holding(c,'SOUL-DEMO-TINY')
+    await c.page.locator('.toast').waitFor({state:'hidden'})
+    await c.page.screenshot({path:evidence + '/09-resale-buyer-owned.jpg',animations:'disabled',quality:90})
+    await buyerHolding.getByRole('button',{name:'Manage',exact:true}).click()
     await c.click('Open Wardrobe')
     await c.see(/Equipment slots are empty/)
     await c.role('OC Owner')

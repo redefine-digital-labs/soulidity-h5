@@ -2,7 +2,9 @@
 
 2026-11-09 · Soulidity H5 v1.4.0 · 角色工作树 `codex/role-18-soul-seller`
 
-**起点** [TINY Starfarer 管理详情](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/soul/SOUL-DEMO-TINY) · [本地同路由](http://127.0.0.1:8808/#/so/soul/SOUL-DEMO-TINY)。打开顶栏钱包，切到 **OC Owner**（`0xa1a1…a1a1`），从 **My Souls → Souls → TINY Starfarer → Manage** 进入。新账本默认连接 Maker Creator，切到持有人后才出现 **Open Wardrobe** 和 **List Soul**。
+**起点** [TINY Starfarer 管理详情](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/soul/SOUL-DEMO-TINY) · [本地同路由](http://127.0.0.1:8808/#/so/soul/SOUL-DEMO-TINY)。打开顶栏钱包，切到 **OC Owner**（`0xa1a1…a1a1`），从 **My Souls → Owned → TINY Starfarer → Manage** 进入。新账本默认连接 Maker Creator，切到持有人后才出现 **Open Wardrobe** 和 **List Soul**。
+
+当前 H5 在 Owned 的未挂牌行提供 **Sell**，打开既有挂牌表单，再由卖家继续钱包审核。挂牌后用 **Manage listing** 定位同一 Soul 的 **Change price** 与 **Delist**。下文保留 v1.4.0 实跑的详情路径。
 
 卖家要先核对出售范围，再用同一个 Soul 完成挂牌、撤单、改价、成交和提现。只有当前持有的 OC Owner 能管理这笔挂牌。**Market Buyer**（`0xd4d4…d4d4`）只在报价与交付时接手，成交后回 OC Owner 核对资产和收益。金额均为浏览器演示账本中的 demo USDC。
 

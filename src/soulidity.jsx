@@ -76,14 +76,14 @@ function PortfolioRow({ asset, summary, status, actions, note }) {
 
 function SoulHolding({ soul }) {
   const listed = soul.price != null
+  const detail = assetRoute('soul',soul.id)
   return <PortfolioRow asset={soul} summary={soul.origin}
     status={soul.original ? <Badge color="success">Wardrobe enabled</Badge> : !listed && <Badge>Held</Badge>}
     actions={<>
-      <Button size="sm" variant="outline" to={'/so/soul/' + soul.id}>Manage</Button>
-      {soul.original ? <Button size="sm" variant={listed ? 'outline' : 'teal'} to={'/so/wardrobe/' + soul.id}>{listed ? 'View Wardrobe' : 'Wardrobe'}</Button>
-        : !listed && <Button size="sm" variant="outline" to={'/so/wardrobe-setup/' + soul.id}>Set up wardrobe</Button>}
+      <Button size="sm" variant="outline" to={detail}>Manage</Button>
+      <Button size="sm" variant="outline" to={detail + (listed ? '/listing' : '/sell')}>{listed ? 'Manage listing' : 'Sell'}</Button>
     </>}
-    note={listed && (soul.original ? 'Equipment is read-only while listed. Delist in Manage to edit.' : 'Delist in Manage to set up Wardrobe.')}/>
+    note={listed && (soul.original ? 'Equipment is read-only while listed. Delist in Manage listing to edit.' : 'Delist in Manage listing to set up Wardrobe.')}/>
 }
 
 function CollectionHoldings({ collections, role }) {
@@ -211,12 +211,20 @@ export function SoulDetail({ id, section }) {
   const s = ownerAsset(app.state,'soul',id)
   const [wayfinderPreview,setWayfinderPreview] = useState(false)
   const previewPanel = useRef(null)
+  const tradePanel = useRef(null)
+  const tradeEntry = section === 'sell' || section === 'listing'
+  const owner = app.state.connected && app.state.role === s?.owner
   const inlineTryOn = s?.id === 'SOUL-WAYFINDER' && !s.original && section === 'wardrobe'
   useEffect(() => {
     if (inlineTryOn) previewPanel.current?.scrollIntoView({block:'start'})
   },[inlineTryOn])
+  useEffect(() => {
+    const panel = tradePanel.current
+    if (!tradeEntry || !panel) return
+    panel.scrollIntoView({block:'center'})
+    if (!panel.querySelector('dialog[open]')) panel.focus({preventScroll:true})
+  },[id,section,tradeEntry,owner])
   if (!s) return <main className="wrap"><Notice>Soul unavailable. Check the original receipt or open My Souls.</Notice><Button to="/so/mine">My Souls</Button></main>
-  const owner = app.state.connected && app.state.role === s.owner
   const tab = soulTabs.some(([id]) => id === section) ? section : 'info'
   const wardrobePath = '/so/soul/' + s.id + '/wardrobe'
   const wayfinder = s.id === 'SOUL-WAYFINDER' && !s.original
@@ -232,7 +240,17 @@ export function SoulDetail({ id, section }) {
           {tab !== 'wardrobe' && (wayfinder || !owner || (!s.original && s.price !== null)) && <Button variant="outline" to={wardrobePath}><Layers size={16}/> {wayfinder ? 'Try Wardrobe' : 'View Wardrobe status'}</Button>}
           {tab !== 'wardrobe' && wayfinder && <Button variant="outline" onClick={() => setWayfinderPreview(true)}><Layers size={16}/> Preview Wayfinder equipment</Button>}<BookmarkButton id={s.id} type="soul" /></Row>
         {owner && s.price != null && <p className="muted">{s.original ? 'Equipment is read-only while listed. Delist to edit.' : 'Delist to set up Wardrobe.'}</p>}
-        <div id="soul-trade"><TradeActions asset={s} type="soul" /></div>
+        <div id="soul-trade" ref={tradePanel} tabIndex={tradeEntry ? -1 : undefined} role={tradeEntry ? 'region' : undefined}
+          aria-label={tradeEntry ? 'Soul trading' : undefined}>
+          {tradeEntry && !owner ? <div className="stack">
+            <Notice>Connect the current holder to manage this Soul’s listing.</Notice>
+            <Row><Button variant="outline" onClick={app.wallet}>Switch demo wallet</Button><Button variant="outline" to={assetRoute('soul',id)}>Open Soul details</Button></Row>
+          </div> : <>
+            {section === 'sell' && s.price != null && <Notice>This Soul is already listed.</Notice>}
+            {section === 'listing' && s.price == null && <Notice>This Soul is currently unlisted.</Notice>}
+            <TradeActions key={id + '/' + (tradeEntry ? section : 'detail')} asset={s} type="soul" prepareListing={section === 'sell'} />
+          </>}
+        </div>
       </div>
     </section>
     <Tabs values={soulTabs} active={tab} onChange={t => app.nav('/so/soul/' + s.id + '/' + t)} />

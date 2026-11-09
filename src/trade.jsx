@@ -15,13 +15,8 @@ export function BookmarkButton({ id, type }) {
     phases: [phase('Review private bookmark update',.01,'bookmark')],
   })}><Bookmark size={14} fill={saved ? 'currentColor' : 'none'} />{saved ? 'Bookmarked' : 'Bookmark'}</Button>
 }
-export function TradeActions({ asset, type }) {
+export function TradeActions({ asset, type, prepareListing = false }) {
   const app = useApp()
-  const [op, setOp] = useState('')
-  const [reviewed,setReviewed] = useState(null)
-  const [price, setPrice] = useState('')
-  const [scope, setScope] = useState('all')
-  const [error,setError] = useState('')
   const own = app.state.connected && asset.owner === app.state.role
   const label = typeLabel[type]
   const listed = asset.price !== null
@@ -33,21 +28,30 @@ export function TradeActions({ asset, type }) {
   const placementIssue = type === 'item' && externalPlacementIssue(app.state,asset)
   const equipmentKeys = type === 'soul' && new Set(equipmentSlots(asset.tracks || defaultParts(),asset.wardrobeDefinition).filter(t => t.equipment).map(t => t.key))
   const baseFloor = type === 'soul' && asset.collectionId ? app.state.collections.find(c => c.id === asset.collectionId)?.floor || .01 : .01
+  const askingPrice = asset.price ?? Math.max(baseFloor,10)
+  const [reviewed,setReviewed] = useState(() => prepareListing && own && !listed && !pending ? snapshot('list') : null)
+  const [price, setPrice] = useState(askingPrice)
+  const [scope, setScope] = useState('all')
+  const [error,setError] = useState('')
+  const op = reviewed?.action
   const target = reviewed?.asset || asset
   const reviewedUse = reviewed?.unequip
   const changed = !!reviewed && (target.marketRev !== asset.marketRev || target.owner !== asset.owner
     || op === 'list' && (target.revision !== asset.revision || JSON.stringify(unequip) !== JSON.stringify(reviewedUse)))
-  const split = op === 'buy' ? splitPrice(target,type) : op !== 'delist' && Number(price) > 0 ? splitPrice(target,type,Number(price)) : null
+  const split = op === 'buy' ? splitPrice(target,type) : op && op !== 'delist' && Number(price) > 0 ? splitPrice(target,type,Number(price)) : null
   const remove = type === 'soul' && target.equipment && op === 'list'
     ? Object.entries(target.equipment).filter(([key,v]) => equipmentKeys.has(key) && v && v !== 'none').map(([slot,item]) => slot + ' · ' + (target.equippedItems[slot] || item)) : []
+  function snapshot(action) {
+    return { action,asset:structuredClone(asset),unequip,soulName:itemInUse?.name }
+  }
   function choose(action) {
-    setReviewed({ asset:structuredClone(asset),unequip,soulName:itemInUse?.name })
-    setPrice(asset.price ?? Math.max(baseFloor,10)); setOp(action); setScope('all'); setError('')
+    setReviewed(snapshot(action))
+    setPrice(askingPrice); setScope('all'); setError('')
   }
   function review(e) {
     e.preventDefault()
     setError('')
-    if (changed) return
+    if (changed || pending) return
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
     const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, marketRev: target.marketRev, split, remove,
       ...(op === 'list' && soulEquipment ? { equipmentRevision:target.revision,ownershipEpoch:target.epoch } : {}),
@@ -65,7 +69,7 @@ export function TradeActions({ asset, type }) {
         : listed && <Button variant="gold" onClick={() => app.state.connected ? choose('buy') : app.wallet()}>Buy {label} <ArrowRight size={15}/></Button>)}
       {itemInUse && own && <small className="muted">Currently equipped on {itemInUse.name}. Review the exact removal when listing.</small>}
     </div>
-    {op && <Modal title={op === 'buy' ? 'Review purchase' : op === 'delist' ? 'Review delisting' : op === 'reprice' ? 'Update listing price' : 'List ' + label} label="DIGITAL ENTITY MARKETPLACE" onClose={() => setOp('')}>
+    {op && !pending && <Modal title={op === 'buy' ? 'Review purchase' : op === 'delist' ? 'Review delisting' : op === 'reprice' ? 'Update listing price' : 'List ' + label} label="DIGITAL ENTITY MARKETPLACE" onClose={() => setReviewed(null)}>
       <form className="stack" onSubmit={review}>
         <Meta rows={[[ 'Asset',asset.name ],['Object ID',asset.id],['Asset type',label],['Seller',roles[target.owner].name],['Payment','Demo USDC'],...(target.makerId ? [['Maker release',target.makerId + ' · V' + target.makerVersion]] : []),
           ...(target.productId ? [['Item Product',target.productId],['Part',target.slot]] : []), ...(op === 'list' && soulEquipment ? [['Equipment revision',target.revision]] : [])]} />
@@ -79,7 +83,7 @@ export function TradeActions({ asset, type }) {
         {op === 'buy' && placementIssue && <Notice variant="warning">{placementIssue} You can hold or trade this Item. New equipment placements are blocked.</Notice>}
         {changed && <Notice variant="warning">The asset or equipment changed while this review was open. Close it and open a current review.</Notice>}
         {error && <Notice variant="warning">{error}</Notice>}
-        <FormActions onBack={() => setOp('')} back="Cancel"><Button type="submit" disabled={changed}>{op === 'buy' ? 'Prepare purchase request' : 'Continue to wallet review'}</Button></FormActions>
+        <FormActions onBack={() => setReviewed(null)} back="Cancel"><Button type="submit" disabled={changed}>{op === 'buy' ? 'Prepare purchase request' : 'Continue to wallet review'}</Button></FormActions>
       </form>
     </Modal>}
   </>
