@@ -35,7 +35,10 @@ const owner = 'OC Owner'
 const creator = 'Maker Creator'
 const buyer = 'Market Buyer'
 const nft = 'NFT Holder'
-const revisedChecks = process.env.JOURNEY_REVISED_CHECKS === '1'
+const portfolioChecks = process.env.JOURNEY_PORTFOLIO_CHECKS === '1'
+const revisedChecks = portfolioChecks || process.env.JOURNEY_REVISED_CHECKS === '1'
+const componentHolding = portfolioChecks ? '.portfolio-component' : '.tile'
+const soulHolding = portfolioChecks ? '.portfolio-row' : '.tile'
 
 async function isolated() {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
@@ -172,6 +175,88 @@ async function enableWayfinder(c) {
   await c.confirm('Set up wardrobe', 2)
   await c.click('Open Wardrobe')
 }
+function portfolioRow(c, id) {
+  return c.page().locator('.portfolio-row').filter({ hasText: id })
+}
+async function readPortfolioWidths(c, caseName, ids) {
+  await c.go('/so/mine')
+  await c.button('Owned (' + ids.length + ')').waitFor()
+  const page = c.page()
+  const original = page.viewportSize()
+  const widths = []
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 })
+    const list = page.getByRole('region', { name: 'Souls you hold' })
+    const rows = list.locator('.portfolio-row')
+    assert.equal(await rows.count(), ids.length)
+    const measurements = await rows.evaluateAll(elements => elements.map(row => {
+      const rect = row.getBoundingClientRect()
+      const parent = row.parentElement.getBoundingClientRect()
+      const thumb = row.querySelector('.portfolio-thumb').getBoundingClientRect()
+      const actions = [...row.querySelectorAll('button')].map(button => {
+        const bounds = button.getBoundingClientRect()
+        return { name: button.textContent, inside: bounds.left >= rect.left && bounds.right <= rect.right }
+      })
+      const heading = row.querySelector('h3')
+      const headingStyle = getComputedStyle(heading)
+      return { id: row.querySelector('code').textContent, title: heading.textContent,
+        titleFits: heading.scrollWidth === heading.clientWidth,
+        titleLines: Math.round(heading.clientHeight / parseFloat(headingStyle.lineHeight)),
+        width: Math.round(rect.width), parentWidth: Math.round(parent.width),
+        thumbWidth: thumb.width, thumbHeight: thumb.height, actions }
+    }))
+    assert.deepEqual(measurements.map(row => row.id).sort(), [...ids].sort())
+    for (const row of measurements) {
+      assert.equal(row.width, row.parentWidth, row.id)
+      assert.equal(row.thumbWidth, 44)
+      assert.equal(row.thumbHeight, 44)
+      assert(row.titleFits, row.id + ' title overflows')
+      assert(row.actions.every(action => action.inside), row.id + ' action overflows')
+      assert.equal(row.actions.filter(action => action.name === 'Manage').length, 1)
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+    const screenshot = 'portfolio-' + caseName + '-' + width + '.png'
+    await page.screenshot({ path: resolve(output, screenshot), fullPage: true })
+    widths.push({ width, screenshot, rows: measurements })
+  }
+  await page.setViewportSize(original)
+  c.checks.push({ id: 'portfolio-' + caseName, status: 'pass', widths })
+}
+async function wardrobeGate(c, id, reason) {
+  for (const route of ['/so/wardrobe/', '/so/wardrobe-setup/']) {
+    await c.go(route + id)
+    await c.see(reason)
+    assert.equal(await c.button('Set up wardrobe').count(), 0)
+    assert.equal(await c.button('Review wardrobe setup').count(), 0)
+    assert.equal(await c.button('Unlock private loadouts').count(), 0)
+  }
+}
+async function checkDisconnectedPortfolio(c, ordinary) {
+  const page = c.page()
+  await c.go('/so/mine')
+  const original = page.viewportSize()
+  await page.setViewportSize({ width: 320, height: 844 })
+  await page.locator('.wallet-button').click()
+  await page.getByRole('dialog', { name: 'Demo wallet' }).getByRole('button', { name: 'Disconnect', exact: true }).click()
+  await c.see(/to read its asset portfolio/)
+  assert.equal(await page.locator('.portfolio-row').count(), 0)
+  const menu = page.getByRole('button', { name: 'Open menu' })
+  const bounds = await menu.boundingBox()
+  const menuRight = bounds.x + bounds.width
+  const screenshot = 'portfolio-disconnected-header-320.png'
+  await page.screenshot({ path: resolve(output, screenshot) })
+  await menu.click()
+  const menuList = page.locator('header').getByRole('link', { name: 'Market', exact: true }).locator('..')
+  const order = await menuList.getByRole('link').allTextContents()
+  assert.deepEqual(order, ['Market', 'Community', 'Create Soul', 'Create Collection', 'Import Soul', 'Expand to Soul', 'Docs'])
+  await wardrobeGate(c, ordinary, /Connect the current owner/)
+  await wardrobeGate(c, 'SOUL-DEMO-TINY', /Connect the current owner/)
+  c.checks.push({ id: 'portfolio-disconnected-320', status: menuRight <= 320 ? 'pass' : 'blocked',
+    ...(menuRight > 320 && { severity: 'P2' }), viewport: 320, menuRight, order, screenshot })
+  await c.switchWallet(owner)
+  await page.setViewportSize(original)
+}
+
 async function grant(c, scope, recipient) {
   await c.go(wayfinder + '/access')
   await c.click('Use ' + recipient + ' address')
@@ -211,7 +296,18 @@ const flows = [
     roles: ['02-uploader', '10-oc-grow'],
     async run(c, pass) {
       await c.openFromDirectory('02-uploader')
-      await c.field('Soul Name').fill('R2 Layered Signal')
+      const ordinaryName = portfolioChecks
+        ? 'The Night Archive Courier Who Keeps Every Lost Signal and Its Original Map'
+        : 'R2 Layered Signal'
+      if (portfolioChecks) {
+        await readPortfolioWidths(c, 'single', ['SOUL-DEMO-TINY'])
+        await c.switchWallet(buyer)
+        await readPortfolioWidths(c, 'empty', [])
+        await c.see('Your issued and purchased Souls appear here.')
+        await c.switchWallet(owner)
+        await c.go('/so/create/create')
+      }
+      await c.field('Soul Name').fill(ordinaryName)
       await c.page().locator('input[type="file"]').first().setInputFiles('dist/assets/oc/oc-look-b.png')
       await c.click('Use this crop')
       if (!process.env.JOURNEY_FAST_CROP) await c.see(/1024 × 1024.*cropped/)
@@ -219,6 +315,41 @@ const flows = [
       await prepareContent(c)
       const id = await issueSoul(c, 'Create Soul')
       const before = await c.soul(id)
+      if (portfolioChecks) {
+        assert.equal(before.name, ordinaryName)
+        await readPortfolioWidths(c, 'multiple-long-name', ['SOUL-DEMO-TINY', id])
+        const page = c.page()
+        const desktop = page.viewportSize()
+        await page.setViewportSize({ width: 320, height: 844 })
+        await portfolioRow(c, id).getByRole('button', { name: 'Manage', exact: true }).click()
+        assert.equal(await page.getByTestId('detail-soul').textContent(), id)
+        await c.listing('List Soul', 'List Soul', '10.75')
+        await c.go('/so/mine')
+        const ordinary = portfolioRow(c, id)
+        await ordinary.getByText('Listed', { exact: true }).waitFor()
+        assert.match(await ordinary.innerText(), /10.75/)
+        await ordinary.getByText('Delist in Manage to set up Wardrobe.').waitFor()
+        assert.equal(await ordinary.getByRole('button', { name: /Wardrobe/i }).count(), 0)
+        await page.screenshot({ path: resolve(output, 'portfolio-ordinary-listed-320.png'), fullPage: true })
+        await wardrobeGate(c, id, /Delist this Soul before setting up equipment/)
+        await page.getByRole('link', { name: 'Return to listing controls' }).click()
+        await c.click('Delist')
+        await c.click('Continue to wallet review')
+        await c.confirm('Delist Soul')
+        await c.go('/so/mine')
+        await ordinary.getByRole('button', { name: 'Set up wardrobe' }).click()
+        assert.equal(new URL(page.url()).hash, '#/so/wardrobe-setup/' + id)
+        await c.heading('Set up wardrobe')
+        await page.screenshot({ path: resolve(output, 'portfolio-ordinary-delisted-320.png'), fullPage: true })
+        await page.setViewportSize(desktop)
+        await c.switchWallet(buyer)
+        await wardrobeGate(c, id, /Connect the current owner/)
+        await wardrobeGate(c, 'SOUL-DEMO-TINY', /Connect the current owner/)
+        await c.switchWallet(owner)
+        await checkDisconnectedPortfolio(c, id)
+        c.checks.push({ id: 'portfolio-ordinary-list-delist', status: 'pass', soul: id, coverPreserved: before.cover === (await c.soul(id)).cover })
+        await c.go('/so/soul/' + id)
+      }
       await c.click('Set up wardrobe')
       await c.field('Upload base PNG').setInputFiles('dist/assets/oc/oc-wayfinder.png')
       await c.click('Add layer Part')
@@ -283,6 +414,11 @@ const flows = [
     async run(c, pass) {
       await c.openFromDirectory('03-maker')
       await c.go(maker)
+      if (portfolioChecks) {
+        await c.page().getByRole('tab', { name: 'Commerce' }).click()
+        await c.field('Access fee').fill('2.35')
+        await c.field('Player Complete fee').fill('0.25')
+      }
       await c.click('Publish')
       await c.click('Continue to publish')
       const release = await c.confirm('Publish Maker', 2)
@@ -290,45 +426,93 @@ const flows = [
       assert.equal(release.results.version, 2)
       await c.save('03-maker', 'v2-publish-receipt')
       await c.follow('03-maker', 'receipt', '04-player', 'license')
-      if (revisedChecks) {
-        const directoryShot = '03-maker-directory-handoff.png'
-        await c.directory.screenshot({ path: resolve(output, directoryShot), fullPage: true })
+      const pinned = '/ac/player/' + release.results.makerId + '/v' + release.results.version
+      let accessReceipt
+      if (portfolioChecks) {
+        await c.click('Open in Player')
+        assert.equal(new URL(c.page().url()).hash, '#' + pinned)
+        await c.go(maker)
+        await c.page().getByRole('tab', { name: 'Maker Info' }).click()
+        const draftName = 'Private independent R2 draft'
+        await c.field('Maker name').fill(draftName)
         await c.switchWallet(owner)
-        await c.openStep()
-        await c.heading('Saved requests')
-        const arrival = new URL(c.page().url()).hash
-        assert.equal(arrival, '#/requests')
-        assert.equal(await c.page().getByText(release.id, { exact: false }).count(), 0)
-        await c.save('03-maker', 'handoff-buyer-saved-requests', 320)
         await c.go('/request/' + release.id)
         await c.see('Switch to the preparing demo wallet')
         assert.equal(await c.button('Open in Player').count(), 0)
         await c.save('03-maker', 'direct-receipt-wallet-gate', 320)
-        c.checks.push({
-          id: 'IR-M03-02', status: 'blocked', severity: 'P1', receipt: release.id,
-          wallet: owner, arrival, receiptIsolation: 'pass', directoryShot,
-        })
-        await c.switchWallet(creator)
-        await c.heading('Publish Maker · Success')
-      }
-      await c.click('Open in Player')
-      const pinned = new URL(c.page().url()).hash.slice(1)
-      assert.match(pinned, /\/v2$/)
-      const picker = c.page().getByRole('dialog').getByRole('button', { name: 'Switch demo wallet' })
-      if (await picker.count()) {
-        await c.save('03-maker', 'wallet-switch-in-pinned-license', 320)
-        await c.switchWallet(owner)
+        await c.go('/requests')
+        await c.heading('Saved requests')
+        assert.equal(await c.page().getByText(release.id, { exact: false }).count(), 0)
+        await c.openStep()
+        await c.heading('Published Maker releases')
+        assert.equal(new URL(c.page().url()).hash, '#/ac/templates/releases')
+        assert.equal(await c.page().locator('.wallet-button').textContent(), owner)
+        assert(await c.button('Open exact release in Player').isDisabled())
+        await c.field('Maker ID').selectOption(release.results.makerId)
+        await c.field('Published version').selectOption(String(release.results.version))
+        assert(!((await c.page().locator('main').innerText()).includes(draftName)))
+        await c.save('03-maker', 'public-v2-selection', 320)
+        await c.click('Open exact release in Player')
         assert.equal(new URL(c.page().url()).hash, '#' + pinned)
+        const beforeAccess = (await c.db()).balances.player
+        await c.click('Get Maker access')
+        accessReceipt = await c.confirm('Maker access')
+        assert.deepEqual(accessReceipt.payload, { makerId: release.results.makerId, version: 2 })
+        assert.equal(accessReceipt.receipts[0].amount, 2.35)
+        assert.equal((await c.db()).balances.player, Math.round((beforeAccess - 2.35) * 100) / 100)
+        await c.click('Return to original page')
         await startPlayer(c)
       } else {
-        await c.save('03-maker', 'old-pinned-license', 320)
-        await c.page().getByRole('dialog').getByRole('button', { name: 'Close' }).click()
-        assert.match(c.page().url(), /#\/ac\/templates$/)
-        await c.switchWallet(owner)
-        await startPlayer(c, pinned)
+        if (revisedChecks) {
+          const directoryShot = '03-maker-directory-handoff.png'
+          await c.directory.screenshot({ path: resolve(output, directoryShot), fullPage: true })
+          await c.switchWallet(owner)
+          await c.openStep()
+          await c.heading('Saved requests')
+          const arrival = new URL(c.page().url()).hash
+          assert.equal(arrival, '#/requests')
+          assert.equal(await c.page().getByText(release.id, { exact: false }).count(), 0)
+          await c.save('03-maker', 'handoff-buyer-saved-requests', 320)
+          await c.go('/request/' + release.id)
+          await c.see('Switch to the preparing demo wallet')
+          assert.equal(await c.button('Open in Player').count(), 0)
+          await c.save('03-maker', 'direct-receipt-wallet-gate', 320)
+          c.checks.push({
+            id: 'IR-M03-02', status: 'blocked', severity: 'P1', receipt: release.id,
+            wallet: owner, arrival, receiptIsolation: 'pass', directoryShot,
+          })
+          await c.switchWallet(creator)
+          await c.heading('Publish Maker · Success')
+        }
+        await c.click('Open in Player')
+        assert.equal(new URL(c.page().url()).hash, '#' + pinned)
+        const picker = c.page().getByRole('dialog').getByRole('button', { name: 'Switch demo wallet' })
+        if (await picker.count()) {
+          await c.save('03-maker', 'wallet-switch-in-pinned-license', 320)
+          await c.switchWallet(owner)
+          assert.equal(new URL(c.page().url()).hash, '#' + pinned)
+          await startPlayer(c)
+        } else {
+          await c.save('03-maker', 'old-pinned-license', 320)
+          await c.page().getByRole('dialog').getByRole('button', { name: 'Close' }).click()
+          assert.match(c.page().url(), /#\/ac\/templates$/)
+          await c.switchWallet(owner)
+          await startPlayer(c, pinned)
+        }
       }
       const oc = await completePlayer(c)
       assert.equal(oc.payload.makerVersion, 2)
+      if (portfolioChecks) {
+        const delivered = await c.soul(oc.results.soulId)
+        assert.equal(delivered.makerId, release.results.makerId)
+        assert.equal(delivered.makerVersion, 2)
+        assert.equal(delivered.owner, 'player')
+        assert.equal(oc.payload.completeFee, .25)
+        await c.save('03-maker', 'oc-owner-v2-delivery', 390)
+        c.checks.push({ id: 'IR-M03-02', status: 'pass', receipt: release.id, maker: delivered.makerId,
+          version: delivered.makerVersion, soul: delivered.id, wallet: owner, access: accessReceipt.id,
+          accessFee: accessReceipt.receipts[0].amount, completeFee: oc.payload.completeFee })
+      }
       await c.click('Open Wardrobe')
       await c.heading('Wardrobe')
       const oldSoul = await c.soul('SOUL-DEMO-TINY')
@@ -411,7 +595,7 @@ const flows = [
         await c.openStep()
         assert.equal(new URL(c.page().url()).hash, '#/so/mine/components')
       } else await c.go('/so/mine/components')
-      const tile = c.page().locator('.tile').filter({ hasText: 'R2 Certified Signal' })
+      const tile = c.page().locator(componentHolding).filter({ hasText: 'R2 Certified Signal' })
       await tile.waitFor()
       if (revisedChecks) await tile.getByRole('link', { name: 'View', exact: true }).click()
       else await c.go('/so/item/' + id)
@@ -439,14 +623,14 @@ const flows = [
       if (revisedChecks) {
         await c.openStep()
         assert.equal(new URL(c.page().url()).hash, '#/so/mine/components')
-        await c.page().locator('.tile').filter({ hasText: 'R2 Certified Signal' })
+        await c.page().locator(componentHolding).filter({ hasText: 'R2 Certified Signal' })
           .getByRole('link', { name: 'View', exact: true }).click()
         assert.equal(new URL(c.page().url()).hash, '#/so/item/' + id)
         await c.see(/Currently equipped on TINY Starfarer/)
         await c.see(/External Product admission was revoked/)
         await c.save('06-reviewer', 'revoked-item-shows-equipped-soul', 320)
         await c.page().locator('header').getByRole('link', { name: 'My Souls', exact: true }).click()
-        await c.page().locator('.tile').filter({ hasText: 'TINY Starfarer' })
+        await c.page().locator(soulHolding).filter({ hasText: 'TINY Starfarer' })
           .getByRole('button', { name: 'Wardrobe', exact: true }).click()
         assert.equal(new URL(c.page().url()).hash, '#' + wardrobe)
       } else await c.go(wardrobe)
@@ -531,6 +715,12 @@ const flows = [
       await c.openFromDirectory('18-soul-seller')
       const id = 'SOUL-DEMO-TINY'
       const initial = await c.soul(id)
+      if (portfolioChecks) {
+        await c.go('/so/item/ITEM-BODY-B')
+        await c.see(/Connect the wallet holding this Component/)
+        assert.equal(await c.button('TINY Starfarer · Wardrobe').count(), 0)
+        await c.save('18-soul-seller', 'nonowner-component-gate', 320)
+      }
       await c.go('/so/pack/PACK-ARCHIVE')
       await c.click('Review Pack purchase')
       const pack = await c.confirm('Purchase Pack access')
@@ -557,14 +747,38 @@ const flows = [
       await c.see(/Slots to remove:.*ITEM-BODY-B/)
       await c.click('Cancel')
       assert.equal((await c.soul(id)).equippedItems.body, body.results.assetId)
-      await c.listing('List Soul', 'List Soul', '11')
-      await c.click('View asset')
+      const firstListing = await c.listing('List Soul', 'List Soul', '11')
+      if (portfolioChecks) {
+        await c.go('/so/mine')
+        const holding = portfolioRow(c, id)
+        await holding.getByText('Wardrobe enabled', { exact: true }).waitFor()
+        await holding.getByText('Listed', { exact: true }).waitFor()
+        await holding.getByText('Equipment is read-only while listed. Delist in Manage to edit.').waitFor()
+        await holding.getByRole('button', { name: 'View Wardrobe', exact: true }).click()
+        await c.see(/Equipment is read-only while this Soul is listed/)
+        const frozenSoul = await c.soul(id)
+        await c.click('Gear slot')
+        await c.click('Phantom Scope B')
+        assert(await c.button(/^(Equip selected|Replace selected)$/).isDisabled())
+        assert.deepEqual(await c.soul(id), frozenSoul)
+        await c.save('18-soul-seller', 'listed-wardrobe-read-only', 320)
+        await c.page().getByRole('link', { name: 'Return to listing controls to delist' }).click()
+      } else await c.click('View asset')
       await c.click('Delist')
       await c.click('Continue to wallet review')
       await c.confirm('Delist Soul')
       await c.click('View asset')
       assert.equal((await c.soul(id)).price, null)
       assert.equal((await c.soul(id)).owner, 'player')
+      if (portfolioChecks) {
+        await c.go('/so/mine')
+        await portfolioRow(c, id).getByRole('button', { name: 'Wardrobe', exact: true }).click()
+        await c.click('Gear slot')
+        await c.click('Phantom Scope B')
+        assert(await c.button(/^(Equip selected|Replace selected)$/).isEnabled())
+        await c.save('18-soul-seller', 'delisted-wardrobe-can-equip', 320)
+        await c.go(starfarer)
+      }
       await c.listing('List Soul', 'List Soul', '11')
       await c.openFromDirectory('09-resale')
       await c.go(starfarer)
@@ -596,14 +810,36 @@ const flows = [
       assert.equal(order.payload.price, 12.25)
       assert.equal((await c.db()).requests.find(request => request.id === old.split('/').at(-1)).receipts.length, 0)
       await c.follow('09-resale', 'delivery', '07-wearer', 'inventory')
-      await c.click('View asset')
-      await c.click('Open Wardrobe')
+      if (portfolioChecks) {
+        await c.go('/so/mine')
+        await c.button('Owned (1)').waitFor()
+        assert.equal(await portfolioRow(c, id).locator('.portfolio-thumb img').getAttribute('src'), initial.cover)
+        await c.save('09-resale', 'buyer-same-soul-holding', 320)
+        await portfolioRow(c, id).getByRole('button', { name: 'Wardrobe', exact: true }).click()
+      } else {
+        await c.click('View asset')
+        await c.click('Open Wardrobe')
+      }
       await c.see(/Equipment slots are empty/)
       const acquired = await c.soul(id)
       assert.equal(acquired.cover, initial.cover)
       assert.equal(acquired.makerVersion, 1)
       assert.equal(acquired.owner, 'buyer')
       assert.equal(acquired.loadouts.length, 0)
+      if (portfolioChecks) {
+        for (const field of ['cover', 'ocId', 'makerId', 'makerVersion', 'original']) {
+          assert.deepEqual(acquired[field], initial[field], field)
+        }
+        await c.go('/so/mine/components')
+        assert.equal(await c.page().locator('.portfolio-component').filter({ hasText: body.results.assetId }).count(), 0)
+        await c.go('/so/mine/packs')
+        assert.equal(await c.page().getByText(pack.results.passId, { exact: true }).count(), 0)
+        for (const request of [oldLook, firstListing, pack, body]) {
+          await c.go('/request/' + request.id)
+          await c.see('Switch to the preparing demo wallet')
+        }
+        await c.go(wardrobe)
+      }
       await useWardrobe(c, 'Gear', 'Phantom Scope B')
       await c.click('Gear slot')
       await c.see('Current · Phantom Scope B')
@@ -619,12 +855,28 @@ const flows = [
       await c.save('09-resale', 'same-soul-new-buyer-look', 320)
       pass('09-resale', { soul: id, paid: order.payload.price, revision: (await c.soul(id)).revision })
       await c.switchWallet(owner)
+      if (portfolioChecks) {
+        await c.go('/so/mine')
+        await c.button('Owned (0)').waitFor()
+        assert.equal(await portfolioRow(c, id).count(), 0)
+        await c.save('18-soul-seller', 'seller-holding-removed', 320)
+        await wardrobeGate(c, id, /Connect the current owner/)
+        await c.go('/request/' + order.id)
+        await c.see('Switch to the preparing demo wallet')
+      }
       await c.go('/so/mine/packs')
       await c.see(pack.results.passId)
       await c.go('/so/mine/components')
       await c.see(body.results.assetId)
       await c.go('/request/' + oldLook.id)
       await c.heading('Save current loadout · Success')
+      if (portfolioChecks) {
+        await c.go('/request/' + firstListing.id)
+        await c.heading('List Soul · Success')
+        c.checks.push({ id: 'portfolio-permanent-list-delist-sale', status: 'pass', soul: id,
+          oc: acquired.ocId, maker: acquired.makerId, version: acquired.makerVersion,
+          item: body.results.assetId, pack: pack.results.passId, sellerHistory: oldLook.id, buyerReceipt: order.id })
+      }
       await c.go('/so/mine/activity')
       const revenue = (await c.db()).revenue.player
       assert(revenue > 0)
@@ -915,6 +1167,33 @@ async function checkMakerFee() {
     await c.openFromDirectory('03-maker')
     await c.go(maker)
     await c.page().getByRole('tab', { name: 'Commerce' }).click()
+    if (portfolioChecks) {
+      const cases = []
+      for (const [field, value, file] of [
+        ['Access fee', '-1', 'negative-access-preflight'],
+        ['Player Complete fee', '-2', 'negative-complete-preflight'],
+      ]) {
+        const valid = await c.field(field).inputValue()
+        await c.field(field).fill(value)
+        const before = await c.db()
+        await c.click('Publish')
+        const preflight = c.page().getByRole('dialog', { name: 'Publish preflight' })
+        const errorRow = preflight.getByText(new RegExp('^' + field + ' ·')).locator('..')
+        await errorRow.getByText('Needs attention', { exact: true }).waitFor()
+        assert.equal(await preflight.getByText('Needs attention', { exact: true }).count(), 1)
+        assert(await c.button('Continue to publish').isDisabled())
+        const after = await c.db()
+        assert.deepEqual(after.balances, before.balances)
+        assert.deepEqual(after.requests, before.requests)
+        assert.deepEqual(after.makers.map(row => row.versions), before.makers.map(row => row.versions))
+        await c.save('03-maker', file, 390)
+        cases.push({ field, value, walletBalance: after.balances.creator, requests: after.requests.length,
+          releaseCount: after.makers.find(row => row.id === 'MAKER-TINY').versions.length })
+        await c.click('Back')
+        await c.field(field).fill(valid)
+      }
+      return { id: 'IR-M03-01', status: 'pass', stoppedAt: 'preflight', cases }
+    }
     await c.field('Access fee').fill('-1')
     await c.save('03-maker', 'negative-access-fee')
     await c.click('Publish')
