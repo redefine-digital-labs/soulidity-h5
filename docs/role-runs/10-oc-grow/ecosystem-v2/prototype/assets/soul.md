@@ -1,0 +1,1 @@
+Wayfinder keeps a field journal and follows quiet routes through the Neon Archive.
