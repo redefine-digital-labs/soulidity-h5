@@ -59,10 +59,11 @@
 | --- | --- | --- |
 | [P01 买 Pack](round-3-prototypes/p01-pack-offer.jpg) | OC Owner 在 Pack 入口看到精确 V1、兼容 Soul、一次性 4.00 和单列的 Player Complete。点 **Review Pack purchase**。 | 确认后发到 OC Owner 钱包；Gear 预览按已有 access 解锁。沿用 v1.4 报价、已确认 Starfarer 原画；双栏摘要为建议。 |
 | [P02 卖家穿戴和保存](round-3-prototypes/p02-seller-equipped.jpg) | 从回执进入 Wardrobe，附加、装备 Pack Gear 和独立 Body，保存搭配。看到槽位、立绘、Attached 和 pass ID。 | 两槽确认为修订 4，`Seller Expedition` 可查看；J35/J38、原 v1.4 装备板与真实图层。将当前搭配与穿戴结果并列为建议。 |
-| [P03 挂牌授权](round-3-prototypes/p03-seller-authorize.jpg) | **List Soul → Authorize**。一处核对 Soul、两槽去向、买家总价和独立挂牌动作费，可返回价格或签名。 | 确认才卸装，钱包保留凭证和独立装备。用 J44/J45 的步骤、风险卡和含费价格层级；逐行标去向为建议。 |
-| [P04 买家复核 390px](round-3-prototypes/p04-buyer-review.jpg) | 从市场打开同一 Soul，复核当前 **13.75 demo USDC**。按钮复述金额，区分包含的分账和接手范围。 | 资产、钱包和金额无歧义，再进入签名；390 高 844 时主按钮底 y721。采用 J43 的总额与按钮层级，保留演示含费模型。 |
-| [P05 交付及现有外观](round-3-prototypes/p05-delivery.jpg) | 确认或查询成功后显示实际付款、同一 Soul、原封面、V1、空槽和实时外观。点 **Open Wardrobe** 或 **My Souls**。 | 新持有人收到同一资产并进入可用衣柜。复用 v1.4 回执与当前外观，首屏并列展示是建议。 |
+| [P03 挂牌授权](round-3-prototypes/p03-seller-authorize.jpg) | OC Owner 以 **10.00 demo USDC** 挂牌，授权前核对 Soul、两槽去向和挂牌动作费。 | 确认才卸装，钱包保留凭证和独立装备。用 J44/J45 的步骤、风险卡和含费价格层级。逐行标去向为建议。 |
+| [P03B 卖家改价](round-3-prototypes/p03b-seller-reprice.jpg) | 仍由 OC Owner 在同一挂牌点 **Change price**，将 **10.00** 改为 **13.75 demo USDC** 并确认。左侧为确认前，右侧为确认后的挂牌。 | 挂牌新价生效，原 10.00 买家报价作废。已保存旧报价的买家从 P07 的陈旧报价分支点 **Review updated quote** 进入 P04。沿用 J46 改价。作废提示为建议。 |
+| [P04 买家重新核价 390px](round-3-prototypes/p04-buyer-review.jpg) | 买家看到卖家已改价、原 10.00 报价已过期。复核同一 Soul 的新价 **13.75 demo USDC**、含费分账和接手范围。 | 买家明确核对并重新签名。390×844 首屏可见复述新金额的主按钮。采用 J43 的总额与按钮层级，保留演示含费模型。 |
+| [P05 交付与原封面](round-3-prototypes/p05-delivery.jpg) | 回执显示已付 **13.75 demo USDC**，以同一 Starfarer 的 **Original export** 为主图。旁边独立显示当前 Body 和 Gear 均为空，固定层保留。可切换当前装备外观，或点 **Open Wardrobe**。 | 原封面和当前装备分别可辨。买家接手同一 Soul、V1 永久衣柜与空槽，独立 Item 和 Pack pass 归卖家。复用 v1.4 原封面、外观切换和回执，版面整合为建议。 |
 | [P06 分别检查两边钱包](round-3-prototypes/p06-wallets.jpg) | My Souls 用各自钱包分别打开，画板并列对照两次视图。买家查空装备库和新衣柜，卖家查 pass、独立 Item 和自己的回执。 | 两次切钱包各看自己的状态。沿用原 My Souls 分类和 v1.4 权限，侧向对照仅为画板表达。 |
 | [P09 买家装备并保存新搭配](round-3-prototypes/p09-buyer-uses-wardrobe.jpg) | 买家进衣柜，选自己可用的 Maker Body/Gear，应用并保存。可查看搭配、卸下装备或继续保存。 | 刷新后立绘、修订 8 与 `Buyer First Look` 一致，付费 Pack 仍显示 Access required。复用现有装备板和真实图层。 |
-| [P07 陈旧报价与签名待查](round-3-prototypes/p07-recovery.jpg) | 同一购买的两个互斥分支。陈旧报价显示 10.00→13.75 与未扣款，点 **Review updated quote**。待查显示原引用，点 **Query original transaction**。 | 陈旧报价只通过新审核成交；已签只结算一次。沿用 J45 的刷新和 C25/C26 的固定请求查询。买家一键归档并重审是建议。 |
+| [P07 陈旧报价与签名待查](round-3-prototypes/p07-recovery.jpg) | 卖家在 P03B 改价后，保存旧价的买家走左侧。新价签名结果待查时走右侧。陈旧报价显示 10.00→13.75 与未扣款，点 **Review updated quote**。待查显示原引用，点 **Query original transaction**。 | 陈旧报价只通过新审核成交；已签只结算一次。沿用 J45 的刷新和 C25/C26 的固定请求查询。买家一键归档并重审是建议。 |
 | [P08 Right 购买和版税收益](round-3-prototypes/p08-collection-right.jpg) | 购买摘要强调 Right 的 18.00 和未来 5%。Wayfinder 售出后，到 Activity 看到该笔 +0.60，成员归 OC Owner，Add member 仍归 Maker Creator。 | 版税报价与到款相等，成员持有权与管理权限分开。沿用 C24/C25 的交易摘要；Activity 可追溯的版税事件为建议。 |
