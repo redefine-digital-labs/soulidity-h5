@@ -35,6 +35,7 @@ const owner = 'OC Owner'
 const creator = 'Maker Creator'
 const buyer = 'Market Buyer'
 const nft = 'NFT Holder'
+const revisedChecks = process.env.JOURNEY_REVISED_CHECKS === '1'
 
 async function isolated() {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
@@ -43,6 +44,7 @@ async function isolated() {
   await directory.goto(mount.href)
   const evidence = []
   const transitions = []
+  const checks = []
   let page
   const walletLabel = () => page.locator('.wallet-button')
   const button = name => page.getByRole('button', { name, exact: typeof name === 'string' }).first()
@@ -65,16 +67,19 @@ async function isolated() {
     await page.getByRole('dialog', { name: 'Demo wallet' }).getByRole('button', { name: new RegExp(name) }).click()
     await page.waitForFunction(expected => document.querySelector('.wallet-button')?.textContent === expected, name)
   }
-  const openFromDirectory = async id => {
-    await directory.locator('#role-select').selectOption(id)
-    const launch = directory.locator('#role-route')
-    await directory.waitForFunction(role => new URL(document.getElementById('role-route').href).searchParams.get('journey') === role, id)
-    const [opened] = await Promise.all([context.waitForEvent('page'), launch.click()])
+  const openJourneyLink = async link => {
+    const [opened] = await Promise.all([context.waitForEvent('page'), link.click()])
     if (page) await page.close()
     page = opened
     await page.locator('#main-content main').first().waitFor()
     return page
   }
+  const openFromDirectory = async id => {
+    await directory.locator('#role-select').selectOption(id)
+    await directory.waitForFunction(role => new URL(document.getElementById('role-route').href).searchParams.get('journey') === role, id)
+    return openJourneyLink(directory.locator('#role-route'))
+  }
+  const openStep = () => openJourneyLink(directory.locator('#step-route'))
   const follow = async (from, step, target, targetStep) => {
     const source = '#' + from + '/' + step
     await directory.goto(new URL(source, mount).href)
@@ -121,7 +126,7 @@ async function isolated() {
     await page.setViewportSize(previous)
     evidence.push({ id, url: new URL(page.url()).hash, wallet: await walletLabel().textContent(), layout, files: [stem + '-desktop.png', stem + '-' + width + '.png'] })
   }
-  return { context, directory, evidence, transitions, openFromDirectory, follow, switchWallet, button, click, see, heading, field, go, db, soul, confirm, purchase, listing, save, page: () => page }
+  return { context, directory, evidence, transitions, checks, openFromDirectory, openStep, follow, switchWallet, button, click, see, heading, field, go, db, soul, confirm, purchase, listing, save, page: () => page }
 }
 
 async function prepareContent(c) {
@@ -285,6 +290,27 @@ const flows = [
       assert.equal(release.results.version, 2)
       await c.save('03-maker', 'v2-publish-receipt')
       await c.follow('03-maker', 'receipt', '04-player', 'license')
+      if (revisedChecks) {
+        const directoryShot = '03-maker-directory-handoff.png'
+        await c.directory.screenshot({ path: resolve(output, directoryShot), fullPage: true })
+        await c.switchWallet(owner)
+        await c.openStep()
+        await c.heading('Saved requests')
+        const arrival = new URL(c.page().url()).hash
+        assert.equal(arrival, '#/requests')
+        assert.equal(await c.page().getByText(release.id, { exact: false }).count(), 0)
+        await c.save('03-maker', 'handoff-buyer-saved-requests', 320)
+        await c.go('/request/' + release.id)
+        await c.see('Switch to the preparing demo wallet')
+        assert.equal(await c.button('Open in Player').count(), 0)
+        await c.save('03-maker', 'direct-receipt-wallet-gate', 320)
+        c.checks.push({
+          id: 'IR-M03-02', status: 'blocked', severity: 'P1', receipt: release.id,
+          wallet: owner, arrival, receiptIsolation: 'pass', directoryShot,
+        })
+        await c.switchWallet(creator)
+        await c.heading('Publish Maker · Success')
+      }
       await c.click('Open in Player')
       const pinned = new URL(c.page().url()).hash.slice(1)
       assert.match(pinned, /\/v2$/)
@@ -371,14 +397,25 @@ const flows = [
       const issued = await c.confirm('Issue owned Item')
       const id = issued.results.assetId
       assert.equal((await c.db()).items.find(item => item.id === id).owner, 'player')
+      if (revisedChecks) {
+        const receipt = c.page().locator('#main-content')
+        await c.see(/Connect OC Owner in My Souls → Components/)
+        assert.match(await receipt.innerText(), /Issued to\s+OC Owner/)
+        await c.see(id)
+      }
       await c.save('05-item-author', 'receipt-to-recipient')
       pass('05-item-author', { product: productId, item: id, issuer: 'buyer', recipient: 'player' })
       await c.follow('05-item-author', 'receipt', '07-wearer', 'receipt-wallet')
       await c.switchWallet(owner)
-      await c.go('/so/mine/components')
+      if (revisedChecks) {
+        await c.openStep()
+        assert.equal(new URL(c.page().url()).hash, '#/so/mine/components')
+      } else await c.go('/so/mine/components')
       const tile = c.page().locator('.tile').filter({ hasText: 'R2 Certified Signal' })
       await tile.waitFor()
-      await c.go('/so/item/' + id)
+      if (revisedChecks) await tile.getByRole('link', { name: 'View', exact: true }).click()
+      else await c.go('/so/item/' + id)
+      assert.equal(new URL(c.page().url()).hash, '#/so/item/' + id)
       await c.click('TINY Starfarer · Wardrobe')
       await c.click('Select Style')
       await c.click('Try component')
@@ -399,7 +436,20 @@ const flows = [
       await c.confirm('Revoke Product admission')
       await c.follow('06-reviewer', 'revoke', '07-wearer', 'revoked')
       await c.switchWallet(owner)
-      await c.go(wardrobe)
+      if (revisedChecks) {
+        await c.openStep()
+        assert.equal(new URL(c.page().url()).hash, '#/so/mine/components')
+        await c.page().locator('.tile').filter({ hasText: 'R2 Certified Signal' })
+          .getByRole('link', { name: 'View', exact: true }).click()
+        assert.equal(new URL(c.page().url()).hash, '#/so/item/' + id)
+        await c.see(/Currently equipped on TINY Starfarer/)
+        await c.see(/External Product admission was revoked/)
+        await c.save('06-reviewer', 'revoked-item-shows-equipped-soul', 320)
+        await c.page().locator('header').getByRole('link', { name: 'My Souls', exact: true }).click()
+        await c.page().locator('.tile').filter({ hasText: 'TINY Starfarer' })
+          .getByRole('button', { name: 'Wardrobe', exact: true }).click()
+        assert.equal(new URL(c.page().url()).hash, '#' + wardrobe)
+      } else await c.go(wardrobe)
       await c.click('Gear slot')
       assert.equal((await c.soul('SOUL-DEMO-TINY')).equippedItems.gear, id)
       await c.click('Unequip Gear')
@@ -416,6 +466,21 @@ const flows = [
     roles: ['08-pack-author'],
     async run(c, pass) {
       await c.openFromDirectory('08-pack-author')
+      if (revisedChecks) {
+        const draft = 'Unpublished Ember Map 081a373'
+        await c.switchWallet(creator)
+        await c.go(maker)
+        await c.page().getByRole('tab', { name: 'Maker Info' }).click()
+        await c.field('Maker name').fill(draft)
+        assert.equal((await c.db()).makers.find(row => row.id === 'MAKER-TINY').draft.name, draft)
+        await c.switchWallet(owner)
+        await c.go('/ac/packs/MAKER-TINY/v999')
+        await c.heading('Maker release unavailable')
+        assert.doesNotMatch(await c.page().locator('#main-content').innerText(), /Unpublished Ember Map/)
+        await c.save('08-pack-author', 'v999-public-fallback', 320)
+        await c.click('Open V1 Pack Studio')
+        assert.equal(new URL(c.page().url()).hash, '#/ac/packs/MAKER-TINY/v1')
+      }
       await c.click('Use Expedition Pack sample')
       await c.field('Pack name').fill('R2 Courier Expansion')
       await c.page().getByText('Access & completion', { exact: true }).click()
@@ -512,8 +577,20 @@ const flows = [
       await c.follow('18-soul-seller', 'reprice', '09-resale', 'fresh-quote')
       await c.switchWallet(buyer)
       await c.go(old)
-      await c.click('Approve and continue')
+      if (revisedChecks) {
+        await c.see(/Current price: 12.25/)
+        assert.equal(await c.button('Approve and continue').count(), 0)
+        await c.save('09-resale', 'stale-quote-before-any-approval', 320)
+      } else await c.click('Approve and continue')
+      const viewport = c.page().viewportSize()
+      if (revisedChecks) {
+        await c.page().setViewportSize({ width: 320, height: 844 })
+        await c.button('Review updated quote').scrollIntoViewIfNeeded()
+        await c.page().screenshot({ path: resolve(output, '09-resale-direct-requote-button-320.png') })
+      }
       await c.click('Review updated quote')
+      assert.equal(new URL(c.page().url()).hash, '#' + starfarer)
+      if (revisedChecks) await c.page().setViewportSize(viewport)
       const order = await c.purchase('Soul')
       assert.equal(order.results.assetId, id)
       assert.equal(order.payload.price, 12.25)
@@ -566,15 +643,34 @@ const flows = [
       await c.click('Continue')
       await c.field('Source file').setInputFiles('docs/role-runs/11-oc-import/fixtures/old-candidate.json')
       await c.see(/Parsed .*old-candidate\.json/)
+      if (revisedChecks) {
+        await c.click('Continue')
+        await c.field('Soul Name').fill('Obsolete OC 081a373')
+        await c.field('Description').fill('Old description 081a373')
+        await prepareContent(c)
+        const draft = (await c.db()).drafts['player/creation/import']
+        assert(draft.name && draft.description && draft.cover && draft.persona && draft.memory && draft.skills)
+        await c.click('Change source')
+      }
       await c.field('Source file').setInputFiles('docs/role-runs/11-oc-import/fixtures/broken-replacement.json')
       await c.see(/Could not parse broken-replacement\.json/)
       await c.click('Continue')
       await c.see('Select and parse a valid source file.')
+      if (revisedChecks) {
+        const draft = (await c.db()).drafts['player/creation/import']
+        for (const key of ['source', 'sourceName', 'name', 'description', 'cover', 'persona', 'memory', 'skills']) assert(!draft[key], key)
+        assert.deepEqual(draft.mapping, {})
+        await c.save('11-oc-import', 'old-source-cleared', 320)
+      }
       await c.field('Source file').setInputFiles('docs/role-runs/11-oc-import/fixtures/lantern-keeper-oc.json')
       await c.see(/Parsed .*lantern-keeper-oc\.json/)
       await c.click('Continue')
       const fixture = JSON.parse(await readFile('docs/role-runs/11-oc-import/fixtures/lantern-keeper-oc.json', 'utf8'))
       const [nameField, descriptionField] = Object.keys(fixture)
+      if (revisedChecks) {
+        assert.equal(await c.field('Soul Name').inputValue(), '')
+        assert.equal(await c.field('Description').inputValue(), '')
+      }
       await c.field('Map ' + nameField).selectOption('name')
       await c.field('Map ' + descriptionField).selectOption('description')
       await c.page().locator('input[type="file"]').first().setInputFiles('dist/assets/oc/oc-wayfinder.png')
@@ -588,6 +684,11 @@ const flows = [
       assert.equal((await c.soul(id)).name, fixture[nameField])
       assert((await c.soul(id)).cover.startsWith('local:'))
       await c.save('11-oc-import', 'mapped-fields-from-correct-source', 320)
+      if (revisedChecks) {
+        await c.switchWallet(buyer)
+        assert.equal(await c.page().getByText('Imported field mapping', { exact: true }).count(), 0)
+        assert.equal(await c.page().getByText('lantern-keeper-oc.json', { exact: true }).count(), 0)
+      }
       pass('11-oc-import', { soul: id, source: 'lantern-keeper-oc.json' })
     },
   },
@@ -602,7 +703,19 @@ const flows = [
       await c.click(/TINY Starfarer Original/)
       await c.click('Continue')
       await prepareContent(c)
-      const id = await issueSoul(c, 'Personal Join')
+      let id
+      if (revisedChecks) {
+        await c.click('Continue')
+        await c.click('Review fees & continue')
+        await c.see('NFT-STARFARER-001')
+        const receipt = await c.confirm('Personal Join', 2)
+        await c.see('NFT-STARFARER-001')
+        assert.equal(receipt.payload.nftId, 'NFT-STARFARER-001')
+        await c.save('12-nft-join', 'original-nft-on-issuance-receipt', 320)
+        await c.click('View Soul')
+        id = receipt.results.soulId
+        assert.equal(await c.page().getByTestId('detail-soul').textContent(), id)
+      } else id = await issueSoul(c, 'Personal Join')
       const linked = await c.soul(id)
       assert.equal(linked.nftId, 'NFT-STARFARER-001')
       assert.equal(linked.owner, 'nft')
@@ -630,8 +743,23 @@ const flows = [
       await c.field('Collection royalty (%)').fill('6')
       await c.click('Continue')
       await c.field('Add members').selectOption('bulk')
-      await c.field('Choose member folder').setInputFiles('dist/assets/members')
+      const membersInput = c.field('Choose member folder')
+      await membersInput.setInputFiles('dist/assets/members')
       await c.see('2. TINY Wayfinder')
+      if (revisedChecks) {
+        const invalid = resolve(output, 'invalid-member-batch')
+        await mkdir(invalid, { recursive: true })
+        await writeFile(resolve(invalid, 'template.csv'), 'Soul Name,Description,Tags,Royalty\nMissing assets,,,5\n')
+        await membersInput.setInputFiles(invalid)
+        await c.see(/Row 1 requires a name and a numbered folder/)
+        assert.deepEqual((await c.db()).drafts['player/creation/collection'].members, [])
+        assert.equal(await c.page().getByText('2. TINY Wayfinder', { exact: true }).count(), 0)
+        await c.click('Continue')
+        await c.see('Load members that fit the Collection capacity.')
+        await c.save('13-collection-author', 'invalid-batch-clears-members', 320)
+        await membersInput.setInputFiles('dist/assets/members')
+        await c.see('2. TINY Wayfinder')
+      }
       await c.click('Continue')
       await c.page().getByRole('checkbox', { name: 'List Collection Right at launch' }).check()
       await c.field('Listing price (demo USDC)').fill('15')
@@ -781,6 +909,50 @@ const flows = [
   },
 ]
 
+async function checkMakerFee() {
+  const c = await isolated()
+  try {
+    await c.openFromDirectory('03-maker')
+    await c.go(maker)
+    await c.page().getByRole('tab', { name: 'Commerce' }).click()
+    await c.field('Access fee').fill('-1')
+    await c.save('03-maker', 'negative-access-fee')
+    await c.click('Publish')
+    const review = c.button('Continue to publish')
+    await c.save('03-maker', 'negative-access-preflight')
+    if (await review.isDisabled()) return { id: 'IR-M03-01', status: 'pass', stoppedAt: 'preflight' }
+    await review.click()
+    const published = await c.confirm('Publish Maker', 2)
+    const { makerId, version } = published.results
+    const release = (await c.db()).makers.find(row => row.id === makerId).versions.find(row => row.number === version)
+    assert.equal(release.data.accessFee, -1)
+    await c.save('03-maker', 'negative-access-published')
+    await c.switchWallet(buyer)
+    const balance = (await c.db()).balances.buyer
+    await c.go('/ac/player/' + makerId + '/v' + version)
+    await c.click('Get Maker access')
+    await c.page().waitForURL(url => /^#\/request\//.test(url.hash))
+    const requestId = new URL(c.page().url()).hash.split('/').at(-1)
+    await c.click('Approve and continue')
+    await c.see('Confirmed failure')
+    const state = await c.db()
+    const request = state.requests.find(row => row.id === requestId)
+    assert.equal(request.phases[0].amount, -1)
+    assert.equal(request.status, 'failed')
+    assert.equal(request.receipts.length, 0)
+    assert.equal(state.balances.buyer, balance)
+    await c.save('03-maker', 'negative-access-buyer-failure', 320)
+    return { id: 'IR-M03-01', status: 'blocked', severity: 'P1', makerId, version,
+      publishReceipt: published.id, request: request.id, price: -1, error: request.error,
+      receipts: request.receipts.length, balanceBefore: balance, balanceAfter: state.balances.buyer }
+  } catch (error) {
+    return { id: 'IR-M03-01', status: 'needs-review', issue: error.message, url: c.page()?.url() }
+  } finally {
+    results.push({ roles: [], screenshots: c.evidence, handoffs: [], checks: [], errors: [] })
+    await c.context.close()
+  }
+}
+
 const results = []
 const selected = new Set((process.env.JOURNEY_FILTER ?? '').split(',').filter(Boolean))
 const pending = flows.filter(flow => !selected.size || flow.roles.some(id => selected.has(id)))
@@ -802,7 +974,7 @@ try {
         entries.set(id, { id, status: 'needs-review', issue: error.message, stack: error.stack, url: page?.url(), screenshot: artifact })
       }
     } finally {
-      const report = { roles: [...entries.values()], screenshots: c.evidence, handoffs: c.transitions, errors }
+      const report = { roles: [...entries.values()], screenshots: c.evidence, handoffs: c.transitions, checks: c.checks, errors }
       results.push(report)
       console.log(JSON.stringify(report.roles.map(({ id, status, issue }) => ({ id, status, issue: issue?.split('\n')[0] }))))
       await c.context.close()
@@ -811,11 +983,17 @@ try {
   for (let offset = 0; offset < pending.length; offset += 3) {
     await Promise.all(pending.slice(offset, offset + 3).map(run))
   }
+  if (revisedChecks && (!selected.size || selected.has('03-maker') || selected.has('maker-fee'))) {
+    const fee = await checkMakerFee()
+    results.at(-1).checks.push(fee)
+    console.log(JSON.stringify(fee))
+  }
 } finally {
   const report = { origin: origin.href, commit: freeze.commit, fingerprints, browser: browser.version(), results }
   const suffix = selected.size ? '-' + [...selected].join('-') : ''
   await writeFile(resolve(output, 'product-round-2' + suffix + '.json'), JSON.stringify(report, null, 2) + '\n')
   const failed = results.some(group => group.errors.length || group.roles.some(role => role.status !== 'pass')
+    || group.checks.some(check => check.status !== 'pass')
     || group.screenshots.some(shot => shot.layout.page > shot.layout.viewport))
   if (failed) process.exitCode = 1
   await browser.close()
