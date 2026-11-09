@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q01–Q04 · Collection 角色走查</title>
+<style>
+  :root {color-scheme:light dark;font:16px/1.55 system-ui,sans-serif}
+  body {margin:0 auto;max-width:1150px;padding:20px}
+  h1 {font-size:clamp(1.5rem,5vw,2.1rem);margin:0 0 8px}
+  h2 {font-size:1.25rem;margin:10px 0 4px}
+  p {margin:0 0 10px}
+  nav,.controls,.pickers {display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
+  label {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;max-width:100%}
+  select {font:inherit;min-width:0;width:100%;max-width:100%}
+  .controls a {display:inline-block;max-width:100%;box-sizing:border-box;padding:5px 10px;border:1px solid currentColor;border-radius:6px;overflow-wrap:anywhere}
+  .controls .primary {font-weight:700}
+  .meta {border-inline-start:3px solid GrayText;padding-inline-start:10px}
+  figure {margin:16px 0}
+  figcaption {margin-bottom:6px;font-size:.9rem}
+  figure a {display:block;max-width:100%}
+  img {display:block;width:auto;max-width:100%;height:auto}
+  a:focus-visible,select:focus-visible {outline:2px solid LinkText;outline-offset:3px}
+  @media(max-width:500px) {body{padding:12px}}
+</style>
+<script defer src="./data.js"></script>
+<script defer src="./viewer.js"></script>
+</head>
+<body>
+<main>
+  <h1>Collection · Q01–Q04</h1>
+  <p>选一个子情境，按画面下的动作顺序检查。每张产品画面注明取自旧产品基线、共用状态，还是待集成设计。</p>
+  <nav aria-label="配套记录">
+    <a href="../journey.md">完整旅程与使用结果</a>
+    <a href="../coverage.md">状态覆盖</a>
+    <a href="../handoff.md">集成与独立验收</a>
+    <a href="http://127.0.0.1:8913/journeys/index.html#13-collection-author">本轮 H5 入口</a>
+  </nav>
+  <div class="pickers">
+    <label>子情境<select id="flow"></select></label>
+    <label>步骤<select id="step"></select></label>
+  </div>
+  <section aria-labelledby="title">
+    <h2 id="title" tabindex="-1"></h2>
+    <p id="premise"></p>
+    <p id="result"></p>
+    <div id="controls" class="controls" aria-label="步骤动作"></div>
+    <p id="next-action" class="meta"></p>
+    <figure>
+      <figcaption id="caption"></figcaption>
+      <a id="original" target="_blank" rel="noopener"><img id="visual" alt=""></a>
+    </figure>
+  </section>
+  <noscript><p>请启用 JavaScript，或用 Markdown 旅程查看文件链接。</p></noscript>
+</main>
+</body>
+</html>
