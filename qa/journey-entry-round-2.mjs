@@ -35,7 +35,8 @@ const owner = 'OC Owner'
 const creator = 'Maker Creator'
 const buyer = 'Market Buyer'
 const nft = 'NFT Holder'
-const portfolioChecks = process.env.JOURNEY_PORTFOLIO_CHECKS === '1'
+const ownedTradeChecks = process.env.JOURNEY_OWNED_TRADE_CHECKS === '1'
+const portfolioChecks = ownedTradeChecks || process.env.JOURNEY_PORTFOLIO_CHECKS === '1'
 const revisedChecks = portfolioChecks || process.env.JOURNEY_REVISED_CHECKS === '1'
 const componentHolding = portfolioChecks ? '.portfolio-component' : '.tile'
 const soulHolding = portfolioChecks ? '.portfolio-row' : '.tile'
@@ -83,6 +84,12 @@ async function isolated() {
     return openJourneyLink(directory.locator('#role-route'))
   }
   const openStep = () => openJourneyLink(directory.locator('#step-route'))
+  const directoryStep = async (role, step) => {
+    await directory.goto(new URL('#' + role + '/' + step, mount).href)
+    await directory.waitForFunction(({ role, step }) =>
+      document.getElementById('role-select')?.value === role && document.getElementById('step-select')?.value === step,
+    { role, step })
+  }
   const follow = async (from, step, target, targetStep) => {
     const source = '#' + from + '/' + step
     await directory.goto(new URL(source, mount).href)
@@ -129,7 +136,7 @@ async function isolated() {
     await page.setViewportSize(previous)
     evidence.push({ id, url: new URL(page.url()).hash, wallet: await walletLabel().textContent(), layout, files: [stem + '-desktop.png', stem + '-' + width + '.png'] })
   }
-  return { context, directory, evidence, transitions, checks, openFromDirectory, openStep, follow, switchWallet, button, click, see, heading, field, go, db, soul, confirm, purchase, listing, save, page: () => page }
+  return { context, directory, evidence, transitions, checks, openFromDirectory, openStep, directoryStep, follow, switchWallet, button, click, see, heading, field, go, db, soul, confirm, purchase, listing, save, page: () => page }
 }
 
 async function prepareContent(c) {
@@ -178,11 +185,65 @@ async function enableWayfinder(c) {
 function portfolioRow(c, id) {
   return c.page().locator('.portfolio-row').filter({ hasText: id })
 }
+async function ownedAction(c, id, action) {
+  const route = '/so/soul/' + id
+  const suffix = action === 'Sell' ? '/sell' : action === 'Manage listing' ? '/listing' : ''
+  await portfolioRow(c, id).getByRole('button', { name: action, exact: true }).click()
+  await c.page().waitForURL(url => url.hash === '#' + route + suffix)
+  assert.equal(await c.page().getByTestId('detail-soul').textContent(), id)
+  if (action === 'Manage listing') {
+    const panel = c.page().getByRole('region', { name: 'Soul trading' })
+    await panel.waitFor()
+    await c.page().waitForFunction(() => document.activeElement?.id === 'soul-trade')
+    assert(await panel.getByRole('button', { name: 'Change price', exact: true }).isVisible())
+    assert(await panel.getByRole('button', { name: 'Delist', exact: true }).isVisible())
+  }
+}
+async function prepareOwnedSell(c, id, seller) {
+  const before = await c.db()
+  await ownedAction(c, id, 'Sell')
+  const dialog = c.page().getByRole('dialog', { name: 'List Soul', exact: true })
+  await dialog.getByText(id, { exact: true }).waitFor()
+  await dialog.getByText(seller, { exact: true }).waitFor()
+  assert.deepEqual(await c.db(), before, 'Opening Sell must leave the ledger intact')
+}
+async function tradeGate(c, id) {
+  const before = await c.db()
+  for (const suffix of ['/sell', '/listing']) {
+    await c.go('/so/soul/' + id + suffix)
+    const panel = c.page().getByRole('region', { name: 'Soul trading' })
+    await panel.getByText(/Connect the current holder/).waitFor()
+    assert.equal(await c.page().getByTestId('detail-soul').textContent(), id)
+    assert.deepEqual(await panel.getByRole('button').allTextContents(), ['Switch demo wallet', 'Open Soul details'])
+    assert.equal(await c.page().getByRole('dialog', { name: 'List Soul', exact: true }).count(), 0)
+  }
+  assert.deepEqual(await c.db(), before)
+}
+async function directoryOwned(c, role, step, observed = false) {
+  await c.directoryStep(role, step)
+  const link = c.directory.locator('#step-route')
+  await link.waitFor()
+  assert.equal(new URL(await link.getAttribute('href'), mount).hash, '#/so/mine')
+  if (observed) {
+    assert.equal(await c.directory.locator('#image-kind').textContent(), '当前 H5 实拍')
+    const image = c.directory.locator('#image')
+    await image.evaluate(img => img.decode())
+    assert(await image.evaluate(img => img.naturalWidth > 0))
+    const file = 'directory-' + role + '-' + step + '.png'
+    await c.directory.screenshot({ path: resolve(output, file), fullPage: true })
+    c.checks.push({ id: 'directory-' + role + '/' + step, status: 'pass', route: '#/so/mine',
+      image: await image.getAttribute('src'), screenshot: file })
+  }
+  await c.openStep()
+  assert.equal(new URL(c.page().url()).hash, '#/so/mine')
+  await c.heading('My Souls')
+}
 async function readPortfolioWidths(c, caseName, ids) {
   await c.go('/so/mine')
   await c.button('Owned (' + ids.length + ')').waitFor()
   const page = c.page()
   const original = page.viewportSize()
+  const holdings = new Map((await c.db()).souls.map(soul => [soul.id, soul]))
   const widths = []
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 })
@@ -193,7 +254,7 @@ async function readPortfolioWidths(c, caseName, ids) {
       const rect = row.getBoundingClientRect()
       const parent = row.parentElement.getBoundingClientRect()
       const thumb = row.querySelector('.portfolio-thumb').getBoundingClientRect()
-      const actions = [...row.querySelectorAll('button')].map(button => {
+      const actions = [...row.querySelectorAll('button, a[href]')].map(button => {
         const bounds = button.getBoundingClientRect()
         return { name: button.textContent, inside: bounds.left >= rect.left && bounds.right <= rect.right }
       })
@@ -203,7 +264,7 @@ async function readPortfolioWidths(c, caseName, ids) {
         titleFits: heading.scrollWidth === heading.clientWidth,
         titleLines: Math.round(heading.clientHeight / parseFloat(headingStyle.lineHeight)),
         width: Math.round(rect.width), parentWidth: Math.round(parent.width),
-        thumbWidth: thumb.width, thumbHeight: thumb.height, actions }
+        thumbWidth: thumb.width, thumbHeight: thumb.height, actions, text: row.innerText }
     }))
     assert.deepEqual(measurements.map(row => row.id).sort(), [...ids].sort())
     for (const row of measurements) {
@@ -213,6 +274,17 @@ async function readPortfolioWidths(c, caseName, ids) {
       assert(row.titleFits, row.id + ' title overflows')
       assert(row.actions.every(action => action.inside), row.id + ' action overflows')
       assert.equal(row.actions.filter(action => action.name === 'Manage').length, 1)
+      if (ownedTradeChecks) {
+        const asset = holdings.get(row.id)
+        assert.deepEqual(row.actions.map(action => action.name), ['Manage', asset.price == null ? 'Sell' : 'Manage listing'])
+        assert.equal(row.title, asset.name)
+        assert(row.text.includes(asset.origin))
+        if (asset.original) assert(row.text.includes('Wardrobe enabled'))
+        if (asset.price != null) {
+          assert.match(row.text, /Listed/)
+          assert(row.text.includes(asset.price.toFixed(2) + ' demo USDC'))
+        } else if (!asset.original) assert(row.text.includes('Held'))
+      }
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     const screenshot = 'portfolio-' + caseName + '-' + width + '.png'
@@ -251,8 +323,15 @@ async function checkDisconnectedPortfolio(c, ordinary) {
   assert.deepEqual(order, ['Market', 'Community', 'Create Soul', 'Create Collection', 'Import Soul', 'Expand to Soul', 'Docs'])
   await wardrobeGate(c, ordinary, /Connect the current owner/)
   await wardrobeGate(c, 'SOUL-DEMO-TINY', /Connect the current owner/)
+  let tradeGateScreenshot
+  if (ownedTradeChecks) {
+    await tradeGate(c, ordinary)
+    await tradeGate(c, 'SOUL-DEMO-TINY')
+    tradeGateScreenshot = '02-uploader-disconnected-trade-gate-320.png'
+    await page.screenshot({ path: resolve(output, tradeGateScreenshot), fullPage: true })
+  }
   c.checks.push({ id: 'portfolio-disconnected-320', status: menuRight <= 320 ? 'pass' : 'blocked',
-    ...(menuRight > 320 && { severity: 'P2' }), viewport: 320, menuRight, order, screenshot })
+    ...(menuRight > 320 && { severity: 'P2' }), viewport: 320, menuRight, order, screenshot, tradeGateScreenshot })
   await c.switchWallet(owner)
   await page.setViewportSize(original)
 }
@@ -321,23 +400,36 @@ const flows = [
         const page = c.page()
         const desktop = page.viewportSize()
         await page.setViewportSize({ width: 320, height: 844 })
-        await portfolioRow(c, id).getByRole('button', { name: 'Manage', exact: true }).click()
-        assert.equal(await page.getByTestId('detail-soul').textContent(), id)
-        await c.listing('List Soul', 'List Soul', '10.75')
+        if (ownedTradeChecks) {
+          await prepareOwnedSell(c, id, owner)
+          await c.field('Listing price (demo USDC)').fill('10.75')
+          await c.click('Continue to wallet review')
+          await c.confirm('List Soul')
+        } else {
+          await ownedAction(c, id, 'Manage')
+          await c.listing('List Soul', 'List Soul', '10.75')
+        }
         await c.go('/so/mine')
         const ordinary = portfolioRow(c, id)
         await ordinary.getByText('Listed', { exact: true }).waitFor()
         assert.match(await ordinary.innerText(), /10.75/)
-        await ordinary.getByText('Delist in Manage to set up Wardrobe.').waitFor()
+        await ordinary.getByText(ownedTradeChecks ? 'Delist in Manage listing to set up Wardrobe.' : 'Delist in Manage to set up Wardrobe.').waitFor()
         assert.equal(await ordinary.getByRole('button', { name: /Wardrobe/i }).count(), 0)
         await page.screenshot({ path: resolve(output, 'portfolio-ordinary-listed-320.png'), fullPage: true })
+        if (ownedTradeChecks) await readPortfolioWidths(c, 'listed-ordinary', ['SOUL-DEMO-TINY', id])
         await wardrobeGate(c, id, /Delist this Soul before setting up equipment/)
-        await page.getByRole('link', { name: 'Return to listing controls' }).click()
+        if (ownedTradeChecks) {
+          await c.go('/so/mine')
+          await ownedAction(c, id, 'Manage listing')
+        } else await page.getByRole('link', { name: 'Return to listing controls' }).click()
         await c.click('Delist')
         await c.click('Continue to wallet review')
         await c.confirm('Delist Soul')
         await c.go('/so/mine')
-        await ordinary.getByRole('button', { name: 'Set up wardrobe' }).click()
+        if (ownedTradeChecks) {
+          await ownedAction(c, id, 'Manage')
+          await c.click('Set up wardrobe')
+        } else await ordinary.getByRole('button', { name: 'Set up wardrobe' }).click()
         assert.equal(new URL(page.url()).hash, '#/so/wardrobe-setup/' + id)
         await c.heading('Set up wardrobe')
         await page.screenshot({ path: resolve(output, 'portfolio-ordinary-delisted-320.png'), fullPage: true })
@@ -345,6 +437,7 @@ const flows = [
         await c.switchWallet(buyer)
         await wardrobeGate(c, id, /Connect the current owner/)
         await wardrobeGate(c, 'SOUL-DEMO-TINY', /Connect the current owner/)
+        if (ownedTradeChecks) await tradeGate(c, id)
         await c.switchWallet(owner)
         await checkDisconnectedPortfolio(c, id)
         c.checks.push({ id: 'portfolio-ordinary-list-delist', status: 'pass', soul: id, coverPreserved: before.cover === (await c.soul(id)).cover })
@@ -630,8 +723,13 @@ const flows = [
         await c.see(/External Product admission was revoked/)
         await c.save('06-reviewer', 'revoked-item-shows-equipped-soul', 320)
         await c.page().locator('header').getByRole('link', { name: 'My Souls', exact: true }).click()
-        await c.page().locator(soulHolding).filter({ hasText: 'TINY Starfarer' })
-          .getByRole('button', { name: 'Wardrobe', exact: true }).click()
+        if (ownedTradeChecks) {
+          await ownedAction(c, 'SOUL-DEMO-TINY', 'Manage')
+          await c.click('Open Wardrobe')
+        } else {
+          await c.page().locator(soulHolding).filter({ hasText: 'TINY Starfarer' })
+            .getByRole('button', { name: 'Wardrobe', exact: true }).click()
+        }
         assert.equal(new URL(c.page().url()).hash, '#' + wardrobe)
       } else await c.go(wardrobe)
       await c.click('Gear slot')
@@ -742,19 +840,57 @@ const flows = [
       await c.field('Loadout name').fill('R2 seller look')
       await c.click('Save current loadout')
       const oldLook = await c.confirm('Save current loadout', 2)
-      await c.go(starfarer)
-      await c.click('List Soul')
+      if (ownedTradeChecks) {
+        await directoryOwned(c, '18-soul-seller', 'listing')
+        await prepareOwnedSell(c, id, owner)
+        await c.save('18-soul-seller', 'sell-before-wallet-review', 320)
+      } else {
+        await c.go(starfarer)
+        await c.click('List Soul')
+      }
       await c.see(/Slots to remove:.*ITEM-BODY-B/)
       await c.click('Cancel')
       assert.equal((await c.soul(id)).equippedItems.body, body.results.assetId)
-      const firstListing = await c.listing('List Soul', 'List Soul', '11')
+      let firstListing
+      if (ownedTradeChecks) {
+        await c.go(starfarer)
+        const beforeRequest = await c.db()
+        await c.click('List Soul')
+        await c.field('Listing price (demo USDC)').fill('11')
+        await c.click('Continue to wallet review')
+        await c.page().waitForURL(url => /^#\/request\//.test(url.hash))
+        const prior = new URL(c.page().url()).hash
+        const pendingState = await c.db()
+        const pending = pendingState.requests.find(row => row.id === prior.split('/').at(-1))
+        assert.equal(pending.payload.id, id)
+        assert.equal(pending.payload.price, 11)
+        assert.equal(pending.receipts.length, 0)
+        assert.deepEqual(pendingState.balances, beforeRequest.balances)
+        assert.equal((await c.soul(id)).price, null)
+        await c.go('/so/mine')
+        await ownedAction(c, id, 'Sell')
+        assert.equal(await c.page().getByRole('dialog', { name: 'List Soul', exact: true }).count(), 0)
+        await c.button('Resume market request').waitFor()
+        assert.deepEqual(await c.db(), pendingState)
+        await c.save('18-soul-seller', 'sell-resumes-original-request', 320)
+        await c.click('Resume market request')
+        assert.equal(new URL(c.page().url()).hash, prior)
+        firstListing = await c.confirm('List Soul')
+        assert.equal(firstListing.id, pending.id)
+        c.checks.push({ id: 'owned-sell-recovery', status: 'pass', request: pending.id, soul: id,
+          preparedPrice: pending.payload.price, initialReceipts: 0, approvedReceipts: firstListing.receipts.length })
+      } else firstListing = await c.listing('List Soul', 'List Soul', '11')
       if (portfolioChecks) {
         await c.go('/so/mine')
         const holding = portfolioRow(c, id)
         await holding.getByText('Wardrobe enabled', { exact: true }).waitFor()
         await holding.getByText('Listed', { exact: true }).waitFor()
-        await holding.getByText('Equipment is read-only while listed. Delist in Manage to edit.').waitFor()
-        await holding.getByRole('button', { name: 'View Wardrobe', exact: true }).click()
+        await holding.getByText(ownedTradeChecks ? 'Equipment is read-only while listed. Delist in Manage listing to edit.' : 'Equipment is read-only while listed. Delist in Manage to edit.').waitFor()
+        if (ownedTradeChecks) {
+          await readPortfolioWidths(c, 'listed-permanent', [id])
+          await ownedAction(c, id, 'Manage')
+          await c.click('View Wardrobe')
+        } else await holding.getByRole('button', { name: 'View Wardrobe', exact: true }).click()
         await c.see(/Equipment is read-only while this Soul is listed/)
         const frozenSoul = await c.soul(id)
         await c.click('Gear slot')
@@ -762,7 +898,20 @@ const flows = [
         assert(await c.button(/^(Equip selected|Replace selected)$/).isDisabled())
         assert.deepEqual(await c.soul(id), frozenSoul)
         await c.save('18-soul-seller', 'listed-wardrobe-read-only', 320)
-        await c.page().getByRole('link', { name: 'Return to listing controls to delist' }).click()
+        if (ownedTradeChecks) {
+          await c.go(starfarer + '/sell')
+          await c.see('This Soul is already listed.')
+          assert.equal(await c.page().getByRole('dialog', { name: 'List Soul', exact: true }).count(), 0)
+          await c.button('Change price').waitFor()
+          await c.button('Delist').waitFor()
+          await c.save('18-soul-seller', 'old-sell-route-listed', 320)
+          await c.switchWallet(buyer)
+          await tradeGate(c, id)
+          await c.switchWallet(owner)
+          await directoryOwned(c, '18-soul-seller', 'delist')
+          await ownedAction(c, id, 'Manage listing')
+          await c.save('18-soul-seller', 'manage-listing-controls', 320)
+        } else await c.page().getByRole('link', { name: 'Return to listing controls to delist' }).click()
       } else await c.click('View asset')
       await c.click('Delist')
       await c.click('Continue to wallet review')
@@ -772,22 +921,45 @@ const flows = [
       assert.equal((await c.soul(id)).owner, 'player')
       if (portfolioChecks) {
         await c.go('/so/mine')
-        await portfolioRow(c, id).getByRole('button', { name: 'Wardrobe', exact: true }).click()
+        if (ownedTradeChecks) {
+          await c.go(starfarer + '/listing')
+          await c.see('This Soul is currently unlisted.')
+          assert.equal(await c.button('Change price').count(), 0)
+          assert.equal(await c.button('Delist').count(), 0)
+          await c.button('List Soul').waitFor()
+          await c.save('18-soul-seller', 'old-listing-route-unlisted', 320)
+          await c.go('/so/mine')
+          await ownedAction(c, id, 'Manage')
+          await c.click('Open Wardrobe')
+        } else await portfolioRow(c, id).getByRole('button', { name: 'Wardrobe', exact: true }).click()
         await c.click('Gear slot')
         await c.click('Phantom Scope B')
         assert(await c.button(/^(Equip selected|Replace selected)$/).isEnabled())
         await c.save('18-soul-seller', 'delisted-wardrobe-can-equip', 320)
         await c.go(starfarer)
       }
-      await c.listing('List Soul', 'List Soul', '11')
+      if (ownedTradeChecks) {
+        await c.go('/so/mine')
+        await prepareOwnedSell(c, id, owner)
+        await c.field('Listing price (demo USDC)').fill('11')
+        await c.click('Continue to wallet review')
+        await c.confirm('List Soul')
+      } else await c.listing('List Soul', 'List Soul', '11')
       await c.openFromDirectory('09-resale')
       await c.go(starfarer)
       await c.click('Buy Soul')
       await c.click('Prepare purchase request')
       const old = new URL(c.page().url()).hash.slice(1)
       await c.switchWallet(owner)
-      await c.go(starfarer)
+      if (ownedTradeChecks) {
+        await directoryOwned(c, '18-soul-seller', 'reprice')
+        await ownedAction(c, id, 'Manage listing')
+      } else await c.go(starfarer)
       await c.listing('Change price', 'Update price Soul', '12.25')
+      if (ownedTradeChecks) {
+        await c.go('/so/mine')
+        await portfolioRow(c, id).getByText('12.25 demo USDC', { exact: true }).waitFor()
+      }
       await c.follow('18-soul-seller', 'reprice', '09-resale', 'fresh-quote')
       await c.switchWallet(buyer)
       await c.go(old)
@@ -811,11 +983,23 @@ const flows = [
       assert.equal((await c.db()).requests.find(request => request.id === old.split('/').at(-1)).receipts.length, 0)
       await c.follow('09-resale', 'delivery', '07-wearer', 'inventory')
       if (portfolioChecks) {
-        await c.go('/so/mine')
+        if (ownedTradeChecks) await directoryOwned(c, '09-resale', 'wallets', true)
+        else await c.go('/so/mine')
         await c.button('Owned (1)').waitFor()
         assert.equal(await portfolioRow(c, id).locator('.portfolio-thumb img').getAttribute('src'), initial.cover)
         await c.save('09-resale', 'buyer-same-soul-holding', 320)
-        await portfolioRow(c, id).getByRole('button', { name: 'Wardrobe', exact: true }).click()
+        if (ownedTradeChecks) {
+          await prepareOwnedSell(c, id, buyer)
+          await c.save('09-resale', 'new-owner-sell-preparation', 320)
+          await c.click('Cancel')
+          await c.go(starfarer + '/listing')
+          await c.see('This Soul is currently unlisted.')
+          assert.equal(await c.button('Change price').count(), 0)
+          assert.equal(await c.button('Delist').count(), 0)
+          await c.go('/so/mine')
+          await ownedAction(c, id, 'Manage')
+          await c.click('Open Wardrobe')
+        } else await portfolioRow(c, id).getByRole('button', { name: 'Wardrobe', exact: true }).click()
       } else {
         await c.click('View asset')
         await c.click('Open Wardrobe')
@@ -861,6 +1045,12 @@ const flows = [
         assert.equal(await portfolioRow(c, id).count(), 0)
         await c.save('18-soul-seller', 'seller-holding-removed', 320)
         await wardrobeGate(c, id, /Connect the current owner/)
+        if (ownedTradeChecks) {
+          await tradeGate(c, id)
+          await c.save('18-soul-seller', 'former-owner-trade-gate', 320)
+          c.checks.push({ id: 'owned-trade-handover', status: 'pass', soul: id, buyerReceipt: order.id,
+            buyer: acquired.owner, seller: initial.owner, routes: ['/sell', '/listing'] })
+        }
         await c.go('/request/' + order.id)
         await c.see('Switch to the preparing demo wallet')
       }
@@ -930,6 +1120,11 @@ const flows = [
       if (!process.env.JOURNEY_FAST_CROP) await c.see(/1024 × 1024.*cropped/)
       await prepareContent(c)
       const id = await issueSoul(c, 'Import Soul')
+      if (ownedTradeChecks) {
+        await directoryOwned(c, '11-oc-import', 'holding', true)
+        await portfolioRow(c, id).getByText(fixture[nameField], { exact: true }).waitFor()
+        await ownedAction(c, id, 'Manage')
+      }
       await c.page().getByText('Imported field mapping', { exact: true }).click()
       await c.see('lantern-keeper-oc.json')
       await c.see('Skipped')

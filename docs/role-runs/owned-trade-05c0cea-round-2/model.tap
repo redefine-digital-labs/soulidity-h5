@@ -1,0 +1,116 @@
+
+> animacraft-soulidity-full-journey-h5@1.4.0 test
+> node --test qa/model.test.mjs
+
+TAP version 13
+# Subtest: Collection resumes the saved batch without recreating issued members
+ok 1 - Collection resumes the saved batch without recreating issued members
+  ---
+  duration_ms: 3.209334
+  type: 'test'
+  ...
+# Subtest: A stale quote rolls back both payment and delivery
+ok 2 - A stale quote rolls back both payment and delivery
+  ---
+  duration_ms: 0.260084
+  type: 'test'
+  ...
+# Subtest: Full preview uses seven source PNGs and changes only chosen tracks
+ok 3 - Full preview uses seven source PNGs and changes only chosen tracks
+  ---
+  duration_ms: 0.703916
+  type: 'test'
+  ...
+# Subtest: A Collection Right sale changes only right ownership and preserves creator
+ok 4 - A Collection Right sale changes only right ownership and preserves creator
+  ---
+  duration_ms: 0.31525
+  type: 'test'
+  ...
+# Subtest: Current wallet sees an allowed scope while expired and unrelated scopes stay closed
+ok 5 - Current wallet sees an allowed scope while expired and unrelated scopes stay closed
+  ---
+  duration_ms: 0.223875
+  type: 'test'
+  ...
+# Subtest: Proceeds reconcile to the quoted buyer price
+ok 6 - Proceeds reconcile to the quoted buyer price
+  ---
+  duration_ms: 0.361542
+  type: 'test'
+  ...
+# Subtest: Private uploaded source keeps the existing Soul identity and original cover
+ok 7 - Private uploaded source keeps the existing Soul identity and original cover
+  ---
+  duration_ms: 1.440709
+  type: 'test'
+  ...
+# Subtest: A signed Pack access request settles once and stays with the buying wallet
+ok 8 - A signed Pack access request settles once and stays with the buying wallet
+  ---
+  duration_ms: 0.688459
+  type: 'test'
+  ...
+# Subtest: Pack access does not apply equipment until that exact definition is attached
+ok 9 - Pack access does not apply equipment until that exact definition is attached
+  ---
+  duration_ms: 1.411083
+  type: 'test'
+  ...
+# Subtest: An External Product needs Maker admission before issuance, and another version is ineligible
+ok 10 - An External Product needs Maker admission before issuance, and another version is ineligible
+  ---
+  duration_ms: 1.27675
+  type: 'test'
+  ...
+# Subtest: Published Maker wardrobe cannot return to fixed through a saved request
+ok 11 - Published Maker wardrobe cannot return to fixed through a saved request
+  ---
+  duration_ms: 0.401458
+  type: 'test'
+  ...
+# Subtest: Older close requests cannot disable a wardrobe and repair of a closed binding is stable
+ok 12 - Older close requests cannot disable a wardrobe and repair of a closed binding is stable
+  ---
+  duration_ms: 0.608583
+  type: 'test'
+  ...
+# Subtest: An unknown signed equipment change blocks an overlapping sale until original readback
+ok 13 - An unknown signed equipment change blocks an overlapping sale until original readback
+  ---
+  duration_ms: 0.641375
+  type: 'test'
+  ...
+# Subtest: The seeded Maker draft is independent of the published wardrobe release on first edit
+ok 14 - The seeded Maker draft is independent of the published wardrobe release on first edit
+  ---
+  duration_ms: 0.098292
+  type: 'test'
+  ...
+# Subtest: Revocation and archive cannot be reversed with a fresh Product request
+ok 15 - Revocation and archive cannot be reversed with a fresh Product request
+  ---
+  duration_ms: 1.375042
+  type: 'test'
+  ...
+# Subtest: Maker access belongs to a wallet and the release in the quote
+ok 16 - Maker access belongs to a wallet and the release in the quote
+  ---
+  duration_ms: 0.293125
+  type: 'test'
+  ...
+# Subtest: Invalid Maker fees block new and legacy publish requests before charging
+ok 17 - Invalid Maker fees block new and legacy publish requests before charging
+  ---
+  duration_ms: 2.933875
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.964208
