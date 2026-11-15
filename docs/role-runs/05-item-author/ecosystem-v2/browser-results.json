@@ -1,0 +1,107 @@
+{
+  "browser": "Chrome 156.0.8078.80",
+  "desktop": [
+    1440,
+    970
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "runs": {
+    "baseline": {
+      "commit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+      "origin": "http://127.0.0.1:8795/",
+      "sha": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+      "results": {
+        "legacy-open": {
+          "pid": "PRODUCT-00102",
+          "request": "REQ-00101",
+          "phases": [
+            "Register and store the PNG sources",
+            "Certify the stored PNG styles",
+            "Publish Product definition"
+          ],
+          "admit": "REQ-00103",
+          "issue": "REQ-00104",
+          "iid": "ITEM-00105"
+        },
+        "legacy-certified": {
+          "pid": "PRODUCT-00108",
+          "request": "REQ-00107",
+          "phases": [
+            "Register and store the PNG sources",
+            "Certify the stored PNG styles",
+            "Publish Product definition"
+          ],
+          "certReq": "REQ-00109",
+          "certIssue": "REQ-00110",
+          "certItem": "ITEM-00111",
+          "legacyWrongVersion": true
+        },
+        "controlled-revocation-migration": {
+          "product": "PRODUCT-00102",
+          "oldItem": "ITEM-00113",
+          "oldSecondRequest": "REQ-00112",
+          "oldRevoke": "REQ-00114",
+          "legacyBlocked": true,
+          "candidateNewIssuanceEnabled": true,
+          "candidateNewPlacementEnabled": true,
+          "receiptOwnershipRetained": true
+        }
+      },
+      "errors": []
+    },
+    "candidate": {
+      "commit": "ffcd748dfe6721bc7f5cddc31fbca86c6624b7b5",
+      "origin": "http://127.0.0.1:8796/",
+      "sha": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2",
+      "results": {
+        "candidate-base": {
+          "pid": "PRODUCT-00102",
+          "request": "REQ-00101",
+          "phases": [
+            "Register and store the PNG sources",
+            "Publish Product definition"
+          ],
+          "baseReq": "REQ-00103",
+          "baseItem": "ITEM-00104",
+          "pauseBase": "REQ-00106",
+          "pausedNewIssueBlocked": true,
+          "pausedNewPlacementAllowed": true
+        },
+        "candidate-external": {
+          "pid": "PRODUCT-00110",
+          "request": "REQ-00109",
+          "phases": [
+            "Register and store the PNG sources",
+            "Publish Product definition"
+          ],
+          "recovery": "REQ-00111",
+          "extItem": "ITEM-00112",
+          "pause": "REQ-00114",
+          "resume": "REQ-00116",
+          "archive": "REQ-00118",
+          "pausedExistingStayed": true,
+          "newPlacementsBlocked": true,
+          "archiveHolder": "OC Owner"
+        },
+        "wrong-target": {
+          "pid": "PRODUCT-00122",
+          "request": "REQ-00121",
+          "phases": [
+            "Register and store the PNG sources",
+            "Publish Product definition"
+          ],
+          "wrongReq": "REQ-00123",
+          "wrongItem": "ITEM-00124",
+          "expectedSlots": [
+            "Body"
+          ],
+          "v1WardrobeUnavailable": true
+        }
+      },
+      "errors": []
+    }
+  }
+}

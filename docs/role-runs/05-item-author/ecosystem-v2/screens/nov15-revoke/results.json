@@ -1,0 +1,33 @@
+{
+  "mode": "revocation",
+  "origin": "http://127.0.0.1:8795/",
+  "sha": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+  "cssSha": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+  "chrome": "157.0.8103.78",
+  "capturedAt": "2026-11-15T15:43:21.109Z",
+  "results": {
+    "C03-J16": {
+      "pid": "PRODUCT-00102",
+      "request": "REQ-00101",
+      "phases": [
+        "Register and store the PNG sources",
+        "Certify the stored PNG styles",
+        "Publish Product definition"
+      ],
+      "admitted": "REQ-00103",
+      "issue": "REQ-00104",
+      "iid": "ITEM-00105",
+      "revoke": "REQ-00107",
+      "listing": "REQ-00109",
+      "purchase": "REQ-00110",
+      "soul": "SOUL-DEMO-TINY",
+      "revisionBeforeRevocation": 2,
+      "revisionAfterRemoval": 3,
+      "seller": "OC Owner",
+      "holder": "Market Buyer",
+      "productController": "OC Owner",
+      "buyerPrice": "10.00 demo USDC"
+    }
+  },
+  "errors": []
+}

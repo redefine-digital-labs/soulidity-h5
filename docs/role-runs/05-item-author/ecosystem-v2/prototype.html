@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="animacraft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · 装备商品、发行与收件</title>
+  <link rel="icon" href="assets/soulidity.svg">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script defer src="scenarios.js"></script>
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <a class="skip" href="#scene">跳到当前画面</a>
+  <header class="site-header"><div class="header-inner atlas-header">
+    <span class="brand"><span class="brand-mark"></span><strong>Animacraft × Soulidity</strong></span>
+    <span class="muted">05 · 装备商品、发行与收件</span>
+    <span id="wallet" class="wallet-button"></span>
+  </div></header>
+  <div class="demo-bar"><div><strong>角色原型 · 仅切换示例画面</strong><span>实际截图与设计补图区分标记</span><a href="README.md">阅读实跑记录</a></div></div>
+  <main class="wrap atlas-layout">
+    <aside class="panel stack">
+      <label class="field" for="case-select">角色子情境<select id="case-select"></select></label>
+      <p id="summary" class="muted"></p>
+      <ol id="steps" class="atlas-steps" aria-label="当前旅程步骤"></ol>
+      <details><summary>实测截图与边界</summary><p id="provenance"></p><div id="evidence" class="stack"></div></details>
+    </aside>
+    <article id="scene" class="stack" tabindex="-1" aria-live="polite"></article>
+  </main>
+  <footer class="footer"><span>05 · 角色原型 v2</span><span>所示费用为候选演示值，原 v8 报价单独标注</span></footer>
+</body>
+</html>
