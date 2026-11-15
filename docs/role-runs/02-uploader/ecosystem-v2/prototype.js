@@ -8,6 +8,7 @@ const wardrobe = '#/so/wardrobe/SOUL-00106';
 const shared = 'S01 · 原生建档';
 const recover = 'S01 · 权限与恢复';
 const layers = 'S02 · 图层与衣柜';
+const existing = 'S02 · 已有 Soul 后开';
 const production = '生产门禁 · 设计补图';
 
 const shots = [
@@ -54,6 +55,14 @@ const shots = [
   ['s02-required',layers,'必选槽替换后可还原','#/so/wardrobe/SOUL-00102','31-s02-required-replaced','独立夹具。第一位置为必选槽；替换后显示 Restore included default，不能卸成空。',['Restore included default','s02-restored'],['检查第二位置','s02-position']],
   ['s02-position',layers,'同 Part 的可选第二位置','#/so/wardrobe/SOUL-00102','32-s02-second-position','独立夹具。第二位置独立选款，可卸空；第一位置保留默认。',['卸下第二位置','s02-restored']],
   ['s02-restored',layers,'按位恢复并保留固定底图','#/so/wardrobe/SOUL-00102','33-s02-default-restored','第一位置回 Teal，第二位置 Empty，固定层保留。四次装备操作后修订 5。',['回 S02 创建入口','s02-layers']],
+  ['s02-later-off',existing,'普通 Soul 的衣柜可配置','#/so/soul/SOUL-00102/wardrobe','01-owned-wardrobe-off','从创建回执进 Owned，Manage 后打开同一对象的 Wardrobe。Setup available 表示尚未开启。',['Set up wardrobe → 审核','s02-later-review'],['看创建时开启','s02-layers']],
+  ['s02-later-review',existing,'审核同一 Soul 的永久开启','#/so/wardrobe-setup/SOUL-00102','02-review-permanent','上传固定底图、Teal 与 Amber。审核后的 Back → Save and exit 保留草稿，Soul 与费用状态保持原样。',['Create Soul equipment','s02-later-storage'],['Back → Save and exit','s02-later-off']],
+  ['s02-later-storage',existing,'先存储，再创建衣柜状态','#/request/REQ-00103','03-layer-storage','第一段 0.04 仅存储，第二段 0.06 才创建同一 Soul 的装备状态。完成时绑定上传 V1，回执可打开 Wardrobe。',['两段确认 → Open Wardrobe','s02-later-try']],
+  ['s02-later-try',existing,'比较当前 Teal 与试穿 Amber','#/so/wardrobe/SOUL-00102','04-try-on','使用上传来源的原样式，通过当前槽保存。保存一次收 0.02 demo USDC。',['Replace selected','s02-later-equipped']],
+  ['s02-later-equipped',existing,'刷新读回实际装备','#/so/wardrobe/SOUL-00102','05-equipped','当前显示 Amber，装备修订 2。该样式来自绑定的 Maker，钱包独立 Item 需另外发行取得。',['Unequip Trail signal','s02-later-empty']],
+  ['s02-later-empty',existing,'卸空后仍为永久衣柜','#/so/wardrobe/SOUL-00102','06-empty','刷新显示空槽、修订 3、固定层。选 Teal 并 Equip selected，再从角色 10 打开原 Soul。',['再装 Teal → 角色 10','s02-later-handoff']],
+  ['s02-later-handoff',existing,'角色 10 重开同一 Soul','#/so/soul/SOUL-00102/wardrobe','07-handoff','目录接续 OC Owner；Owned → Manage → Wardrobe 仍永久开启。打开衣柜为 Teal、修订 4；两份原内容仍可读。',['查精确上传 V1 的发行资格','s02-later-item'],['回当前装备','s02-later-equipped']],
+  ['s02-later-item',existing,'绑定上传 V1 的独立发行门禁','#/ac/items/MAKER-00104/v1','08-pinned-release-disabled','从发布来源回执进入同一 V1 的 Item Studio。原策略关闭 Base 实例化和 External 准入，审核禁用。用另有兼容权利的精确 Release 接续独立装备测试。',['回当前 Soul','s02-later-handoff']],
 ];
 
 const planned = [
@@ -127,11 +136,12 @@ function render(focus) {
   } else {
     const figure = make('figure');
     const picture = make('picture');
+    const gallery = scene.group === existing ? '2026-11-15/' : 'screens/';
     const narrow = make('source');
     narrow.media = '(max-width:720px)';
-    narrow.srcset = 'screens/m-'+scene.photo+'.jpg';
+    narrow.srcset = gallery+'m-'+scene.photo+'.jpg';
     const img = make('img');
-    img.src = 'screens/d-'+scene.photo+'.jpg';
+    img.src = gallery+'d-'+scene.photo+'.jpg';
     img.alt = scene.title+'的实际 H5 画面';
     picture.append(narrow,img);
     figure.append(picture,make('figcaption','点击下方操作切换状态。截图中的钱包和资产编号来自本轮本地账本。'));
