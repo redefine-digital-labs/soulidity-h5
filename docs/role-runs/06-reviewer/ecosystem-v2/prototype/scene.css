@@ -1,0 +1,33 @@
+.journey-grid {display:grid;grid-template-columns:minmax(16rem,22%) minmax(0,1fr);gap:20px;align-items:start}
+#screen,.scene-layout>*,.scene-data {min-width:0;overflow-wrap:anywhere}
+#screen .section-heading {margin-bottom:0}
+.navigator {position:sticky;top:12px}
+#steps {padding:0;list-style:none;gap:7px}
+#steps a {display:block;padding:7px 9px;border-radius:8px}
+#steps a[aria-current=step] {background:var(--ui-soft-action);color:var(--ui-action-label);font-weight:700}
+.scene-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.preview-art {margin:0;max-width:410px}
+.preview-art .asset {aspect-ratio:1;position:relative;overflow:hidden;border:1px solid var(--ui-border);border-radius:12px;background:repeating-conic-gradient(var(--ui-surface-muted) 0 25%,var(--ui-surface) 0 50%) 0 0/18px 18px}
+.preview-art .asset>img {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.preview-art figcaption {padding-top:8px}
+.scene-data .meta dd {min-width:0;overflow-wrap:anywhere}
+.scene-actions {gap:8px;flex-wrap:wrap}
+.scene-actions a,.scene-actions button {white-space:normal}
+.scene-alert {border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface-muted);padding:12px 14px;line-height:1.5}
+.scene-alert[data-tone=warning] {border-left:4px solid #bd8027}
+.scene-alert[data-tone=success] {border-left:4px solid #379f89}
+.scene-alert p {margin:0}
+.h5-button {display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-surface);color:var(--ui-text);font-weight:650;padding:8px 14px;min-height:42px}
+.h5-button.primary {background:var(--ui-action);color:var(--ui-action-text);border-color:transparent}
+.h5-button.danger {background:var(--ui-danger,#b23b54);color:white;border-color:transparent}
+.h5-button:disabled {opacity:.5;cursor:not-allowed}
+@media(max-width:740px) {
+  .journey-grid,.scene-layout {grid-template-columns:1fr}
+  .navigator {position:static}
+  #steps {display:flex;gap:4px;flex-wrap:wrap}
+  #steps a {padding:5px 8px}
+  .site-header .header-inner {grid-template-columns:minmax(0,1fr);gap:5px;padding-bottom:7px}
+  .site-header .header-inner>.brand {grid-area:1/1;justify-self:start;max-width:none}
+  .site-header .header-inner>.header-actions {grid-area:2/1;justify-content:flex-start;flex-wrap:wrap}
+  .site-header .header-inner>.top-links {grid-area:3/1;justify-content:flex-start;padding:0}
+}

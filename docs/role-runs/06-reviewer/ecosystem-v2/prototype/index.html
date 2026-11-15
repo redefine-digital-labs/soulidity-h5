@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="animacraft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>06 · Pack 与 External Product 准入原型</title>
+  <link rel="stylesheet" href="h5-theme.css">
+  <link rel="stylesheet" href="scene.css">
+  <script type="module" src="viewer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#scene-title">跳到当前画面</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#B04.01"><span class="brand-mark" aria-hidden="true"></span><span><strong id="brand-title">Animacraft</strong><small>Maker · Pack · Wardrobe</small></span></a>
+      <nav class="top-links" aria-label="资料">
+        <a href="../README.md">旅程说明</a><a href="../coverage.md">覆盖清单</a><a href="../handoff.md">验收交接</a>
+      </nav>
+      <div class="row header-actions"><span class="wallet-button" id="wallet"></span></div>
+    </div>
+  </header>
+  <div class="demo-bar"><div><strong>交互原型</strong><span id="basis"></span><a href="../screens/">实跑截图</a></div></div>
+  <main class="wrap journey-grid">
+    <aside aria-label="角色状态">
+      <section class="panel stack navigator">
+        <label class="field"><span>06 · 角色子情境</span><select id="scenario"></select></label>
+        <a class="back" id="h5-entry" target="_blank" rel="noopener">打开对应 H5 入口 ↗</a>
+        <ol id="steps" class="stack" aria-label="本情境的画面"></ol>
+      </section>
+    </aside>
+    <article class="stack" id="screen">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="stage"></p><h1 class="page-title" tabindex="-1" id="scene-title"></h1><p class="page-copy" id="goal"></p></div>
+      </div>
+      <section class="panel stack" id="scene" aria-labelledby="scene-title"></section>
+      <p class="muted" id="scope"></p>
+    </article>
+  </main>
+  <footer class="footer"><div><strong>06 · Maker 准入审核</strong><span>设计预演 · 不执行钱包或链上操作</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "chrome": "157.0.8103.78",
+  "counts": {
+    "320": 82,
+    "390": 82,
+    "1440": 82
+  },
+  "scenarios": 36,
+  "linkedFiles": 39,
+  "keyboard": true,
+  "errors": []
+}

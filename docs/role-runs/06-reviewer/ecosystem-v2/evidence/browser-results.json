@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-15T15:50:28.363Z",
+  "chrome": "157.0.8103.78",
+  "fingerprints": {
+    "historical": {
+      "app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca"
+    },
+    "candidate": {
+      "app.js": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2"
+    }
+  },
+  "results": {
+    "issuedAndWornAfterV2": {
+      "pid": "PRODUCT-00102",
+      "request": "REQ-00101",
+      "phases": [
+        "Register and store the PNG sources",
+        "Certify the stored PNG styles",
+        "Publish Product definition"
+      ],
+      "admit": "REQ-00103",
+      "issuance": "REQ-00104",
+      "iid": "ITEM-00105",
+      "soul": "SOUL-DEMO-TINY",
+      "makerRelease": "REQ-00106",
+      "oldGear": "ITEM-00105"
+    },
+    "revokedHistorical": {
+      "product": "PRODUCT-00102",
+      "item": "ITEM-00105",
+      "revoke": "REQ-00108",
+      "holder": "player",
+      "retainedBeforeRemoval": true,
+      "blockedAfterRemoval": true
+    },
+    "candidateMigration": {
+      "product": "PRODUCT-00102",
+      "item": "ITEM-00105",
+      "soul": "SOUL-DEMO-TINY",
+      "holder": "player",
+      "recordStillRevoked": true,
+      "sameItemActuallyReinstalled": true,
+      "candidateIssuance": "REQ-00111",
+      "newItem": "ITEM-00112",
+      "newItemHolder": "player"
+    }
+  },
+  "errors": []
+}
