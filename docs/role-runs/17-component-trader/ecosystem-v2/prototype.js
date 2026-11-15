@@ -5,7 +5,7 @@ const screenNames = {
   proof: '校验证据', quote: '交易审核', sign: '钱包确认', receipt: '读回原请求',
   holdings: '按钱包读回', use: '使用结果', history: '查原历史', stale: '重审最新状态',
   wrongWallet: '准备钱包不符', recovery: '查询或恢复原请求', blocked: '当前动作受限',
-  fulfillment: '核对履约范围', order: '读取独立订单', reauthorize: '重新审核原意图'
+  wardrobe: '衣柜与目标槽', style: '选择款式', fulfillment: '核对履约范围', order: '读取独立订单', reauthorize: '重新审核原意图'
 }
 const forward = {
   entry: '打开本路径', inspect: '继续核对', source: '核对已发布来源', policy: '预检策略',
@@ -96,6 +96,8 @@ function body(path, screen) {
     sign: [['当前钱包', path.wallet], ['交易范围', path.object], ['交易费用', path.fee], ['确认后', path.result]],
     receipt: [['样例结果', path.result], ['对象', path.object], ['用原凭证核对', resolution]],
     holdings: [['钱包', path.wallet], ['对照对象', path.object], ['持有 / 出仓读回', path.result]],
+    wardrobe: [['当前钱包', path.wallet]],
+    style: [['本次对象', path.object]],
     use: [['本次对象', path.object], ['实际使用目标', path.result], ['权利条件', condition]],
     history: [['原对象', path.object], ['原记录与终态', path.result], ['查询入口', resolution]],
     stale: [['阻断原因', condition], ['当前应做', resolution]],
@@ -109,7 +111,7 @@ function body(path, screen) {
   const part = document.createDocumentFragment()
   const inputs = fields(path, screen)
   if (inputs.childElementCount) part.append(inputs)
-  part.append(rows(summary[screen]))
+  part.append(rows([...summary[screen], ...(path.view?.[screen]?.rows || [])]))
   if (path.sample && ['receipt','holdings','use','history'].includes(screen)) {
     part.append(notice(path.sample.join(' · ')))
   }
@@ -127,16 +129,16 @@ function link(text, target, style = '') {
 }
 
 function hero(path, screen) {
-  const show = ['entry', 'inspect', 'source', 'policy', 'holdings', 'use'].includes(screen)
+  const show = ['entry', 'inspect', 'source', 'policy', 'holdings', 'wardrobe', 'style', 'use'].includes(screen)
   if (!show) return null
   const img = node('img')
-  const [file, alt] = screen === 'use' && path.scene.startsWith('item')
+  const [file, alt] = screen === 'use' && path.scene.startsWith('item') && !path.assetLabel
     ? ['oc-look-a.png', 'TINY Starfarer 原始立绘']
     : art[path.scene]
   img.src = 'assets/' + file
-  img.alt = alt
+  img.alt = path.assetLabel || alt
   const content = node('div')
-  content.append(node('h2', path.object), node('p', '原 H5 素材 · ' + alt + '。实例与链上状态见本页标记。'))
+  content.append(node('h2', path.object), node('p', '原 H5 素材 · ' + img.alt + '。实例与链上状态见本页标记。'))
   const box = node('div', '', 'hero')
   box.append(img, content)
   return box
@@ -185,7 +187,7 @@ function render(focus = false) {
       if (screen === 'sign') label = 'Approve and continue'
       if (screen === 'receipt' && next === 'holdings') label = 'My Souls → Components'
     }
-    actions.append(link(label + ' → ' + screenNames[next], target(next), 'button ' + (screen === 'sign' ? 'trade' : 'primary')))
+    actions.append(link((path.view?.[screen]?.action || label) + ' → ' + screenNames[next], target(next), 'button ' + (screen === 'sign' ? 'trade' : 'primary')))
   }
   if (screen === 'blocked') {
     const unavailable = node('button', path.verb || '提交当前动作', 'button')
@@ -213,12 +215,13 @@ function render(focus = false) {
     crossLinks.append(picker)
   }
   if (path.id.startsWith('M')) {
-    crossLinks.append(link('打开冻结 H5 角色入口', 'http://127.0.0.1:8847/journeys/index.html#17-component-trader'))
+    crossLinks.append(link('打开已发布 H5 角色入口', 'https://soulidity-18-role-journeys-h5.hixiaopai.chatgpt.site/journeys/index.html#17-component-trader'))
   }
   const evidence = get('native-evidence')
-  evidence.hidden = !path.evidence
-  if (path.evidence) {
-    const src = 'screens/' + path.evidence
+  const capture = path.view?.[screen]?.evidence || path.evidence
+  evidence.hidden = !capture
+  if (capture) {
+    const src = 'screens/' + capture
     get('native-link').href = src
     get('native-image').src = src
   } else {

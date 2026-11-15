@@ -1,0 +1,69 @@
+{
+  "chrome": "157.0.8103.78",
+  "binding": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "fingerprints": {
+    "app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "journeys/index.html": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "journeys/catalog.json": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8"
+  },
+  "results": [
+    {
+      "width": 1440,
+      "productId": "PRODUCT-00105",
+      "itemId": "ITEM-00108",
+      "soulId": "SOUL-00102",
+      "original": "SOUL-DEMO-TINY",
+      "requests": {
+        "publish": "REQ-00103",
+        "productPublication": "REQ-00104",
+        "approval": "REQ-00106",
+        "issuance": "REQ-00107",
+        "listing": "REQ-00109",
+        "complete": "REQ-00101",
+        "purchase": "REQ-00110",
+        "equip": "REQ-00111",
+        "revoke": "REQ-00112",
+        "unequip": "REQ-00113",
+        "relist": "REQ-00114",
+        "resale": "REQ-00115"
+      },
+      "sourceVersion": 1,
+      "soulCreatedBeforeV2": true,
+      "latestMaker": 2,
+      "revocationsRemainInstalled": true,
+      "matchingNewHolderBlocked": true,
+      "revocationsResold": true,
+      "afterRevision": 3,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "productId": "PRODUCT-00105",
+      "itemId": "ITEM-00108",
+      "soulId": "SOUL-00102",
+      "original": "SOUL-DEMO-TINY",
+      "requests": {
+        "publish": "REQ-00103",
+        "productPublication": "REQ-00104",
+        "approval": "REQ-00106",
+        "issuance": "REQ-00107",
+        "listing": "REQ-00109",
+        "complete": "REQ-00101",
+        "purchase": "REQ-00110",
+        "equip": "REQ-00111",
+        "revoke": "REQ-00112",
+        "unequip": "REQ-00113",
+        "relist": "REQ-00114",
+        "resale": "REQ-00115"
+      },
+      "sourceVersion": 1,
+      "soulCreatedBeforeV2": true,
+      "latestMaker": 2,
+      "revocationsRemainInstalled": true,
+      "matchingNewHolderBlocked": true,
+      "revocationsResold": true,
+      "afterRevision": 3,
+      "pageErrors": []
+    }
+  ]
+}

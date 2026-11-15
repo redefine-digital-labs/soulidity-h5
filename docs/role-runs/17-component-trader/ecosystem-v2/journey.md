@@ -51,3 +51,5 @@
 角色一审在 1440 与 390 检查了目录中的每个情境、目标画面和可区分条件，复核深链接、回退、跨角色同对象接续和刷新恢复。320 另核关键审核与门禁。候选链上验证和独立二审见 [交接](handoff.md)。
 
 v8 源码锚点为 Animacraft 原基线 `65b4218012b54c37966a5ad88e803a9d66185ff4` 的 `physical_v8.move`、`runtime_v8.move`、`output_v8.move`、`market_v8.move`。本机文件 SHA-256 分别为 `eb1a8ebac58b1e64c7a6da6b869e94d0f221d21a961862b43e52ae0dd4350bcf`、`3f4dc15af214f6777cfd42306e596ef5a9e64c07db9535fab842bbb21e6745dd`、`74222fa9284976db0a831774c822b3987c48957c8a974cdf4ca347650734e7d7`、`082faf8fac39a60b103ef322116eab10e638aa1a6ab79a72154a74c055742b95`。Native Physical 本机拆包文件指纹为 `15ca4e3ffbd580cee11dc50928206f3cc4080e7631ddd74c956b02fdd846e686`。原 H5 素材来源参照 [SOURCES.md](../../../../SOURCES.md)。
+
+2026-11-15 补审把 Maker 新版后旧 Soul 穿戴与准入撤销分开验证。旧 V1 Soul 在 V2 发布前已经创建，撤销后买方也使用 V1 和同一个 Gear 部位，以排除版本不兼容的干扰。[复跑步骤、回执和截图](diagnostics-2026-11-15.md) · [清单映射](coverage.md#2026-11-15-验收清单映射)

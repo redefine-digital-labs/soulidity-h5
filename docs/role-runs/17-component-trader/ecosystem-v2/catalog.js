@@ -486,3 +486,65 @@ for (const path of paths) {
   if (path.id.startsWith('H01.')) path.evidence = 'r13-maker-studio.jpg'
   if (path.id.startsWith('H02.')) path.evidence = 'r14-pack-studio.jpg'
 }
+
+const relayItem = 'Amber Signal V1 · ITEM-00108 · PRODUCT-00105 · MAKER-TINY V1 / Gear'
+const relaySoul = 'TINY V1 Relay · SOUL-00102 · Market Buyer · MAKER-TINY V1'
+
+add('M17.08','Maker 已发 V2 后给原 V1 Soul 穿戴','h5','Market Buyer',componentMarket,relayItem,
+  '原 V1 Soul 已创建。Maker Creator 后发 V2。角色 05 发布 V1 Gear Product，角色 06 准入，发行同一实例给 Maker Creator 挂牌。',
+  '5.00 demo USDC 买入。保存一次装备费 0.02 demo USDC。',
+  '同一 Item 入 V1 Gear，原 Soul 与绑定 V1 可读回，衣柜修订 1 → 2。',
+  '购买不确定先查原请求。版本不符回 Item 的 Source 与 Soul 的 Bound Maker release 对照。',
+  'entry source quote sign receipt holdings wardrobe style use',{
+    verb:'Buy Component',scene:'item-external',assetLabel:'Amber Signal V1',next:'M09.06',evidence:'r15-v1-equipped-after-v2-1440.jpg',
+    view:{
+      entry:{action:'从 Components 市场打开 V1 Gear',rows:[['先建原 Soul',relaySoul],['已发新版','MAKER-TINY V2']]},
+      source:{action:'核对 V1 Product 与实例后去报价',rows:[['候选目标','原 V1 Gear，Maker 最新为 V2'],['角色交接','05 发 PRODUCT-00105，06 审准入，17 按 ITEM-00108 买入']]},
+      holdings:{action:'View → TINY V1 Relay · Wardrobe',rows:[['买入回执','REQ-00110 · Market Buyer · 同一 Item']]},
+      wardrobe:{action:'Gear → Select Style',rows:[['目标',relaySoul],['当前选择','Gear · Archive Visor A · 修订 1'],['可装备','钱包所持 ITEM-00108']]},
+      style:{action:'Equip component',rows:[['Style / Color','Amber signal / Original'],['费用','0.02 demo USDC'],['返回','取消选款回同一 Gear，原选择保留']]},
+      use:{rows:[['刷新后的 Gear',relaySoul+' · ITEM-00108 · Equipped here'],['装备回执','REQ-00111 · 修订 2']]}
+    }
+  })
+
+add('M09.06','撤销后先读已装，再卸下到钱包','h5','Maker Creator → Market Buyer',soulGear,relayItem,
+  'Market Buyer 与 Maker Creator 是不同角色。前者持 Item 与原 V1 Soul，后者在同一 Product 上批准永久撤销。',
+  '卸下保存费 0.02 demo USDC；尚无成交。',
+  '撤销时已装引用与修订 2 保留。卸下后 Gear 空、修订 3，同一 Item 回当前钱包，Select Style 禁用。',
+  '取消或退出确认保留在撤销前的对应状态。已撤销时回原 Gear 卸下，重新安装仍按当前准入拦截。',
+  'entry source lock quote holdings blocked',{
+    verb:'Select Style',scene:'item-external',assetLabel:'Amber Signal V1',next:'M17.07',evidence:'r17-revoked-detached-1440.jpg',
+    view:{
+      entry:{action:'打开同一个 Product'},
+      source:{action:'Review revocation → Continue to wallet review → Approve and continue',rows:[['撤销回执','REQ-00112 · Maker Creator'],['接续钱包','切回 Market Buyer → 原 Wardrobe → Gear'],['目标','PRODUCT-00105 · MAKER-TINY V1']]},
+      lock:{evidence:'r16-revoked-existing-1440.jpg',action:'核对原 Gear 后选择卸下',rows:[['当前外观','原 V1 Gear 仍穿戴 ITEM-00108 · 修订 2']]},
+      quote:{action:'Unequip Gear → 原页确认并读回',rows:[['动作范围',relaySoul+' · Gear · 修订 2'],['结果','Gear 空，Item 留在原钱包。H5 在原页直接确认。']]},
+      holdings:{action:'刷新 Gear，尝试打开 Select Style',rows:[['卸装回执','REQ-00113 · 修订 3'],['占用','无装备引用，原 Item In wallet']]},
+      blocked:{rows:[['当前状态','选择按钮禁用，原因是 Product 已撤销。仍可从 Item details 上架。']]}
+    }
+  })
+
+add('M17.07','转卖已撤销实例，接收方同版仍禁用','h5','Market Buyer → OC Owner',componentMarket,relayItem,
+  '原 Item 已卸下，挂牌可用。买家原 TINY Starfarer（SOUL-DEMO-TINY）也绑定 V1，未挂牌且 Gear 可用。',
+  '挂牌费 0.02，买家支付 9.00 demo USDC。禁用选择不产生装备费。',
+  '买家持同一 ID，Product 仍 Revoked。兼容的 V1 Gear 也不能装。卖家的原 V1 Soul 仍可管理，Gear 空。',
+  '买入或挂牌待确认时查原请求。买家可保留或合法交易 Item。撤销下不能通过换魂或换钱包来恢复穿戴。',
+  'entry inspect quote sign receipt holdings blocked',{
+    verb:'Buy Component',scene:'item-external',assetLabel:'Amber Signal V1',evidence:'r19-compatible-revoked-390.jpg',
+    view:{
+      entry:{action:'Item details → List Component → 9.00 → 审核',rows:[['已卸装',relaySoul+' · Gear 空']]},
+      inspect:{action:'批准挂牌 → 切 OC Owner → 从市场找同一 Item',rows:[['挂牌回执','REQ-00114 · Market Buyer']]},
+      quote:{evidence:'r18-revoked-resale-quote-390.jpg',action:'Prepare purchase request',rows:[['收件钱包','OC Owner'],['限制','已撤销，买入后仍禁止新装']]},
+      receipt:{rows:[['转卖回执','REQ-00115 · OC Owner · ITEM-00108']]},
+      holdings:{action:'My Souls → Manage → TINY Starfarer → Open Wardrobe → Gear',rows:[['持有','OC Owner · ITEM-00108 同一实例']]},
+      blocked:{rows:[['禁止原因','External Product admission was revoked for this release.'],['对照','双方均为 MAKER-TINY V1 / Gear；与 M17.02 版本不符是两条分支。']]}
+    }
+  })
+
+Object.assign(paths.find(path=>path.id==='M09.03'), {
+  title:'Base 卸装报价的修订已过期',
+  object:'TINY Starfarer · SOUL-DEMO-TINY · V1 · Body / ITEM-BODY-B',
+  gate:'审核后 Body 的装备修订或占用变更，旧报价不能确认移除。',
+  result:'从 Refresh listing review 返回原 Item，核对当前 Body 与修订再准备。',
+  scene:'item-base', next:null
+})

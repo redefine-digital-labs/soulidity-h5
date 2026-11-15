@@ -90,9 +90,10 @@
 | [M08.05](index.html#M08.05/entry) | 撤回同一 External 挂牌 | H5 源码 | 入口 → 详情 → 审核 → 签名 → 回执 → 持有 | 原 ID 回到卖家未挂牌状态。准入仍须重读，旧槽需要重新选择。 |
 | [M09.01](index.html#M09.01/entry) | 装备中原子卸下并上架 | H5 实测 | 入口 → 锁与托管 → 审核 → 签名 → 回执 → 使用 | 确认时 Gear 空、衣柜修订 3，Item Listed。买家确认后才交付。Body、Soul ID、原图、永久衣柜留在原 Soul。 |
 | [M09.02](index.html#M09.02/entry) | 另一配方持锁，按原 Loadout 解锁 | v8 候选 | 入口 → 锁与托管 → 审核 → 签名 → 回执 → 持有 | 通过原 Loadout 退出才可按同一 ID 上架；原子 PTB 要由适配方实证。 |
-| [M09.03](index.html#M09.03/entry) | 卸装报价的修订已过期 | H5 实测 | 入口 → 锁与托管 → 审核 → 重审 → 详情 | 从 Refresh listing review 返回原 Item，核对当前 Gear 与修订再准备。 |
+| [M09.03](index.html#M09.03/entry) | Base 卸装报价的修订已过期 | H5 实测 | 入口 → 锁与托管 → 审核 → 重审 → 详情 | 从 Refresh listing review 返回原 Item，核对当前 Body 与修订再准备。 |
 | [M09.04](index.html#M09.04/entry) | 上架中的 Item 无法选款 | H5 实测 | 入口 → 锁与托管 → 门禁 | 撤单读回原 Item，打开原 Soul 再选 Gear，永久衣柜仍可用。 |
 | [M09.05](index.html#M09.05/entry) | 所属 Soul 正在挂牌或已换手 | H5 源码 | 入口 → 锁与托管 → 门禁 | Owned 卡保留 Manage 与 Manage listing / Sell。合法撤单后从同一 Soul 的 Manage 开衣柜。 |
+| [M09.06](index.html#M09.06/entry) | 准入撤销后保留旧装，卸下后不可再装 | H5 旧基线专项诊断 | 入口 → 来源 → 已装 → 卸下审核 → 持有 → 禁用 | 同一 Item 留原钱包，Gear 为空，衣柜修订只随卸下增加。 |
 | [M16.01](index.html#M16.01/entry) | 购买兼容 Base 并实际穿戴 | H5 实测 | 入口 → 详情 → 审核 → 签名 → 回执 → 持有 → 使用 | 买入同 Item，Components → View → TINY Starfarer · Wardrobe，刷新 Gear/Body 行核对实际占用（本例 Body）。 |
 | [M16.02](index.html#M16.02/entry) | 凭 Maker Pass 领取官方 Base Item | v8 候选 | 入口 → 资格 → 审核 → 签名 → 回执 → 持有 → 使用 | 一次领取生成独立 Base Item。钱包可读回新 ID，随后按 Gear/Body、版本和占用实际使用。 |
 | [M16.03](index.html#M16.03/entry) | Base 同定义持有冲突 | v8 候选 | 入口 → 资格 → 门禁 | 原 Item 和原挂牌照原终态读回。查看已持 Item 后可使用。 |
@@ -103,6 +104,8 @@
 | [M17.04](index.html#M17.04/entry) | Product 暂停、归档、待审或缺失 | H5 源码 | 入口 → 来源 → 门禁 | 已发行真件的持有、历史和可退出动作分别读回。新装入口显示具体拒绝原因。 |
 | [M17.05](index.html#M17.05/entry) | 交易恢复与错钱包 | H5 实测 | 入口 → 审核 → 错钱包 → 恢复 → 已确认未生效后重审 → 回执 → 持有 | 原请求成功时同 ID 到账；未知期间不创建第二件、不二次付款。 |
 | [M17.06](index.html#M17.06/entry) | Part 固定、错槽或缺 Maker access | H5 源码 | 入口 → 资格 → 门禁 | 已有实例可以查看与合法交易。只有可用 Soul / Gear 显示选款。 |
+| [M17.07](index.html#M17.07/entry) | 撤销后交易交付给同版 Soul 持有人 | H5 旧基线专项诊断 | 入口 → 详情 → 报价 → 签名 → 回执 → 持有 → 禁用 | 同一 Item 到 OC Owner。V1 与 Gear 均相符，仍因撤销而禁止安装。 |
+| [M17.08](index.html#M17.08/entry) | V2 发布后给此前已创建的 V1 Soul 穿戴 V1 Item | H5 旧基线专项诊断 | 入口 → 来源 → 报价 → 签名 → 回执 → 持有 → 衣柜 → 选款 → 使用 | 同一 Soul、V1 绑定、Gear、同一 Item 与保存回执刷新后可验证。 |
 
 同屏条件使用情境号和条件键定位。原因、结果或可继续动作变化时展开核对。
 
@@ -119,3 +122,25 @@
 - H07.02 [已消耗终态](index.html#H07.02/history/used) · [旧持有人或旧 epoch](index.html#H07.02/history/old-wallet) · [挂牌托管](index.html#H07.02/history/custody)
 - H09.03 [卖家自购](index.html#H09.03/history/self) · [抢先成交或已撤回](index.html#H09.03/history/closed) · [当前市场条件变化](index.html#H09.03/history/drift)
 - H10.02 [过期](index.html#H10.02/history/expired) · [错券或错钱包](index.html#H10.02/history/wrong-target) · [已兑换](index.html#H10.02/history/used) · [超量或售罄](index.html#H10.02/history/over-cap)
+
+## 2026-11-15 验收清单映射
+
+编号来自 [Drive 验收清单](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit) 的本地构建数据 `drive-acceptance/data.json`，SHA-256 `afe964c56ff987f8107a3b68474326cbdee52e21d1da0280f19ca634559bea07`。本轮未能通过 connector 读在线表。这里只登记本任务的证据和差距，Drive 状态由独立验收统一核对。清单 J17 为 Physical 用途验收，原规格另用 J32 编号。
+
+| 清单 | 本任务子情境与证据 | 当前结论与接续 |
+| --- | --- | --- |
+| R05 · 装备三类权属 | M07.01、M08.01、M09.01–.05、M16.02–.03。[原 Item 转卖](screens/r06-resale.png) · [旧占用过期](screens/r12-stale-equipment.png) | 独立实例持有、占用、拆出与交付有旧 H5 诊断。Reference 仅查可核来源/选择，Soul-bound 可从装束移除，是否随 Soul 交割由实际协议决定，Free 独立 ID 可按持有和交易规则退出。Reference 与 Soul-bound 的真实原生交付由 07、09、18 按目标谱系核对；v8 的 Base claim 仍为候选设计 |
+| R07 / C03 · 撤销与历史 | M09.06、M08.02、M17.03、M17.07。[已装](screens/r16-revoked-existing-1440.jpg) · [卸下](screens/r17-revoked-detached-1440.jpg) · [同版买家禁用](screens/r19-compatible-revoked-390.jpg) | 已证明旧 H5 中撤销与版本不匹配是两个原因。05 发、06 撤销、07 原 Soul 卸下、17 交易并在买方同版 Soul 读回。新冻结候选要复跑此组合 |
+| J04 · 发到真正使用 | M17.01、M17.08。[原 V1 Gear 上的同一实例](screens/r15-v1-equipped-after-v2-1440.jpg) | 05、06、07、17 按 Product、Item、Soul 三个 ID 连线。旧 H5 发、挂牌、买和使用已连通；新候选待验 |
+| J05 · 替换与退出 | M09.01–.06、M08.05。[撤销后卸下](screens/r17-revoked-detached-1440.jpg) · [审旧修订](screens/r12-stale-equipment.png) | 接 07 的替换与占用结果，独立核原实例还在、卸下去向和费用。候选解锁与挂牌组合是否原子仍需真实适配 |
+| J16 · 组件交易领取 | M07.01–.04、M08.01–.05、M16.01–.04、M17.01–.08 | Base/External 买卖和拆出见历史 H5 实跑与本轮诊断。v8 Base 领取、重复持有和托管退出待签名适配与独立回执 |
+| J17 · Physical 完整用途 | H01–H10 全部子情境。[候选设计与交接](handoff.md) | 策略、发行、证物化、托管、消耗有候选依据与可点样例。Physical 整条实际旅程、独立券和链外服务仍待证，买入或链上销毁不能替代发货/核销 |
+| R01 / R09 / C09 · 权利与控制交接 | M08.01–.04、M17.08、H01.01、H02.02、H06.04、H09.04 | 支持 03、05、08 等主责。逐项读 Product controller、Item holder、Pack 控制/Pass 与分账主体 |
+| R03 / J02 · 自上传永久衣柜 | 接 02、07、10，同一上传 Soul 进入 Manage。M09.05 验挂牌状态，H05.03 验证据边界 | 由上游提供同一 Soul、开启前后回执、固定层与槽。自上传原图不能推定 Canonical Complete 资格；本组只接收实际合格的独立实例或物化证据 |
+| R04 / J06 / J07 / C01 · 付费 Pack 后卖 Soul | 接 04、07、08、09、18。对照 H02、H04.02、H05.02、H09.04；M09.05 是独立 Item 与 Soul 的交界 | 成交分别读卖家所持 Pass、独立 Item、新主人权限、旧已应用样式与附加状态；按精确版本判定。新的组合读回由各主责共同执行。Physical 实例与凭证另查 |
+| R06 / C02 · 新版和旧 Soul | M17.02、M17.08。[V1 成功](screens/r15-v1-equipped-after-v2-1440.jpg) · [错版本](screens/r07-version-390.png) | 03 与 07 交接准确 Release。原 Soul 保持 V1 可换 V1 项，新版不改绑 |
+| R02 / C06 / U02 · Owned 卡与挂牌 | M09.05、M17.07。[同一原 Soul](screens/r09-soul.png) | 与 07、09、10、18 对照旧/新主人。原卡只留 Manage 与 Sell / Manage listing，具体功能从同一 Soul 进入 |
+| R10 / C10 · 冲突和覆盖 | [轴和不可达边界](#不可达与待证) · [待决规则](handoff.md#需要明确的版本或规则) | 按真实权限/对象/版本/终态枚举差异，按同屏规则复用，保留版本冲突及未开放能力 |
+| U01 / U03 / U08 · 每屏素材、下一步和证据 | [原型](index.html) · [原 Maker Studio](screens/r13-maker-studio.jpg) · [原 Pack Studio](screens/r14-pack-studio.jpg) | 补图有下一屏、回退、门禁原因及交接链接。真实旧 H5 截图、候选设计与履约待证分别标明 |
+| U04 / U05 / U06 / U07 · 审核与恢复 | M09.01、M09.03、M16.04、M17.05、M17.07、H04.04、H07.01。[未知](screens/r03-unknown.png) · [320 挂牌](screens/r05-list-320.png) | 旧基线诊断覆盖错钱包、取消、失败、未知和读回。最终审核缺 Soul ID、修订、成交钱包去向；候选实签和 1440/390/320 独立复验待集成 |
+| A01–A06 · 审计和回归 | [专项步骤与证据](diagnostics-2026-11-15.md) · [交接清单](handoff.md#交给独立验收) | A01 本组补审已执行；Physical 待实际可用。A02/A03 等新冻结版及双向证据，A04 按修复及受影响链路复验，A05 用版本与原交易定位，A06 由总控和验收收口 |
