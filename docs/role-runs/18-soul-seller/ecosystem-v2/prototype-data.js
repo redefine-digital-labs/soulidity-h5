@@ -47,7 +47,8 @@ const journeys = [
         },
         "shot": "evidence/h02-list-review-390.png",
         "links": {
-          "已有付费 Pack 或 Item": "M01.03/1"
+          "已有付费 Pack 或 Item": "M01.03/1",
+          "已购 Pack 的三种状态": "M01.05/1"
         }
       },
       {
@@ -174,7 +175,10 @@ const journeys = [
           "Wallet pass": "PASS-00102"
         },
         "shot": null,
-        "links": {}
+        "links": {
+          "只买 Pass 未附加": "M01.05/1",
+          "已附加未装备": "M01.06/1"
+        }
       },
       {
         "title": "核对清单与归属",
@@ -246,6 +250,140 @@ const journeys = [
         "shot": null,
         "links": {
           "返回持仓": "M01.01/1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "M01.05",
+    "title": "只买 Pass、未附加 Pack 后卖 Soul",
+    "status": "H5 实测",
+    "route": "#/so/mine → Manage → Open Wardrobe",
+    "wallet": "OC Owner → Market Buyer → OC Owner",
+    "obj": "TINY Starfarer · SOUL-DEMO-TINY",
+    "axes": [
+      "当前 seller → buyer",
+      "Soul 换手，Pass 归买过的原钱包",
+      "未挂牌 → Listed → Sold",
+      "4.00 买 Access，取消附加零确认",
+      "Gear 仍是 Maker 默认",
+      "MAKER-TINY V1 / PACK-ARCHIVE",
+      "10.00 本体挂牌",
+      "未附加定义，挂牌与成交均无 Pack 附加需移除。"
+    ],
+    "goal": "对照钱包资格、当前 Soul 附加和实际装备后再出售本体。",
+    "accept": "挂牌仅列默认 Body 与 Gear，买家不获得原 Pass。买家能在同一 Soul 装备原绑定 V1 的 Maker 样式。原卖家在钱包读回 PASS-00102 和 9.55 收益。无 Pack Complete 消耗。",
+    "source": "05c0cea · 2026-11-15 独立新账本",
+    "screens": [
+      {
+        "title": "先核 Pack 钱包资格",
+        "kind": "持仓",
+        "action": "在衣柜点 Find paid and free Packs，购买 Archive Expedition Pack 并确认 4.00。回执经 Open Pack release → Open Wardrobe · TINY Starfarer。",
+        "effect": "原钱包获得 PASS-00102。购买时未改变任何槽。",
+        "button": "Open Wardrobe · TINY Starfarer",
+        "facts": {
+          "Pack": "PACK-ARCHIVE",
+          "Pass": "PASS-00102",
+          "父版": "MAKER-TINY · V1"
+        },
+        "shot": null,
+        "links": {}
+      },
+      {
+        "title": "Access held · Gear 尚未装备 Pack",
+        "kind": "Soul",
+        "action": "打开 Attach Pack definition 的钱包审核，点 Cancel review，再回衣柜。",
+        "effect": "Gear 仍是原 Maker Style。取消后余额与装备保持原样。",
+        "button": "返回 Owned 挂牌",
+        "facts": {
+          "Gear": "Maker Gear a",
+          "Pack UI": "Access held"
+        },
+        "shot": "evidence/2026-11-15/h21-pass-not-attached-390.png",
+        "links": {}
+      },
+      {
+        "title": "Owned → Sell · 本体 10.00",
+        "kind": "挂牌表单",
+        "action": "对同一行点 Sell，核对旧默认 Body 和 Gear。继续钱包审核并确认，再把同一 ID 给 09。",
+        "effect": "确认挂牌才卸下两槽。未附加定义，挂牌与成交均无 Pack 附加需移除。",
+        "button": "交给 09 并查收",
+        "facts": {
+          "Listing price": "10.00 demo USDC",
+          "卸下": "Body · a，Gear · a",
+          "Pack Style": "未在卸装清单"
+        },
+        "shot": null,
+        "links": {
+          "交给 09 并查收": "M14.05/1",
+          "查看 Pack 已装备的对照": "M01.03/1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "M01.06",
+    "title": "已买且已附加、未装备 Pack 后卖 Soul",
+    "status": "H5 实测",
+    "route": "#/so/mine → Manage → Open Wardrobe",
+    "wallet": "OC Owner → Market Buyer → OC Owner",
+    "obj": "TINY Starfarer · SOUL-DEMO-TINY",
+    "axes": [
+      "当前 seller → buyer",
+      "Soul 换手，Pass 归买过的原钱包",
+      "未挂牌 → Listed → Sold",
+      "4.00 买 Access，0.02 附加",
+      "Gear 仍是 Maker 默认",
+      "MAKER-TINY V1 / PACK-ARCHIVE",
+      "10.00 本体挂牌",
+      "Pack 定义在挂牌时仍附加。成交后，旧定义随原持有期结束而清除。"
+    ],
+    "goal": "对照钱包资格、当前 Soul 附加和实际装备后再出售本体。",
+    "accept": "挂牌仅列默认 Body 与 Gear，买家不获得原 Pass。买家能在同一 Soul 装备原绑定 V1 的 Maker 样式。原卖家在钱包读回 PASS-00102 和 9.55 收益。无 Pack Complete 消耗。",
+    "source": "05c0cea · 2026-11-15 独立新账本",
+    "screens": [
+      {
+        "title": "先核 Pack 钱包资格",
+        "kind": "持仓",
+        "action": "在衣柜点 Find paid and free Packs，购买 Archive Expedition Pack 并确认 4.00。回执经 Open Pack release → Open Wardrobe · TINY Starfarer。",
+        "effect": "原钱包获得 PASS-00102。购买时未改变任何槽。",
+        "button": "Open Wardrobe · TINY Starfarer",
+        "facts": {
+          "Pack": "PACK-ARCHIVE",
+          "Pass": "PASS-00102",
+          "父版": "MAKER-TINY · V1"
+        },
+        "shot": null,
+        "links": {}
+      },
+      {
+        "title": "Attached · Gear 尚未装备 Pack",
+        "kind": "Soul",
+        "action": "确认 Attach Pack definition 并回衣柜。保持原 Gear。",
+        "effect": "Gear 仍是原 Maker Style。附加确认费用 0.02。",
+        "button": "返回 Owned 挂牌",
+        "facts": {
+          "Gear": "Maker Gear a",
+          "Pack UI": "Attached"
+        },
+        "shot": "evidence/2026-11-15/h21-attached-not-equipped-1440.png",
+        "links": {}
+      },
+      {
+        "title": "Owned → Sell · 本体 10.00",
+        "kind": "挂牌表单",
+        "action": "对同一行点 Sell，核对旧默认 Body 和 Gear。继续钱包审核并确认，再把同一 ID 给 09。",
+        "effect": "确认挂牌才卸下两槽。Pack 定义在挂牌时仍附加。成交后，旧定义随原持有期结束而清除。",
+        "button": "交给 09 并查收",
+        "facts": {
+          "Listing price": "10.00 demo USDC",
+          "卸下": "Body · a，Gear · a",
+          "Pack Style": "未在卸装清单"
+        },
+        "shot": null,
+        "links": {
+          "交给 09 并查收": "M14.05/1",
+          "查看 Pack 已装备的对照": "M01.03/1"
         }
       }
     ]
@@ -2582,6 +2720,83 @@ const journeys = [
     ]
   },
   {
+    "id": "M14.05",
+    "title": "付费 Pack 转售后，买家实际使用同一 V1 衣柜",
+    "status": "H5 实测",
+    "route": "#/so/soul/SOUL-DEMO-TINY",
+    "wallet": "Market Buyer → OC Owner",
+    "obj": "TINY Starfarer · SOUL-DEMO-TINY",
+    "axes": [
+      "当前 buyer，后切原 seller",
+      "同一 Soul 换手，Pass 仍在原钱包",
+      "持有期 0 → 1",
+      "买 Soul 10.00，换装另扣 0.02",
+      "空 Gear → 已装 V1 Phantom Scope B",
+      "MAKER-TINY V1",
+      "签收、入仓、实装",
+      "刷新验证，回卖家钱包"
+    ],
+    "goal": "买家取得同一 Soul 后真正使用永久 V1 衣柜，再交回卖家对账。",
+    "accept": "新旧账户的 Pack 权益隔离。买方刷新可读回已装 V1 样式与原封面，卖方旧直链受阻，收入与 Pass 回原钱包。",
+    "source": "05c0cea · 2026-11-15 独立新账本",
+    "screens": [
+      {
+        "title": "09 · Buy Soul",
+        "kind": "报价",
+        "action": "切 Market Buyer，打开卖家提供的同一 ID。点 Buy Soul，核对 10.00 后准备购买请求。",
+        "effect": "报价对象为同一 Soul，装备与权益按所选路径核对。",
+        "button": "Prepare purchase request",
+        "facts": {
+          "Buyer pays": "10.00 demo USDC",
+          "Seller proceeds": "9.05 demo USDC"
+        },
+        "shot": null,
+        "links": {}
+      },
+      {
+        "title": "签收并打开衣柜",
+        "kind": "钱包审核",
+        "action": "确认原买单，经 My Souls → Owned → Manage → Open Wardrobe。",
+        "effect": "持有期 1，Gear 为空。选择 PACK-ARCHIVE 显示 Access required。",
+        "button": "打开 Gear slot",
+        "facts": {
+          "Pack": "Access required",
+          "当前 owner": "Market Buyer"
+        },
+        "shot": "evidence/2026-11-15/h22-buyer-pack-required-1440.png",
+        "links": {}
+      },
+      {
+        "title": "装备 V1 的 Phantom Scope B",
+        "kind": "Soul",
+        "action": "点 Gear slot → Phantom Scope B → Equip selected，刷新后再打开 Gear。",
+        "effect": "读到 Current · Phantom Scope B，买家余额 89.98；原图和 Maker V1 绑定可读。",
+        "button": "切回 OC Owner 查收益",
+        "facts": {
+          "装备费用": "0.02 demo USDC",
+          "Source": "MAKER-TINY · V1"
+        },
+        "shot": "evidence/2026-11-15/h23-buyer-uses-v1-1440.png",
+        "links": {}
+      },
+      {
+        "title": "原卖家 Activity",
+        "kind": "收益",
+        "action": "切 OC Owner，打开 Pack access 与 Activity。旧挂牌管理提示切当前持有人。",
+        "effect": "卖家可提 9.55；Pass 仍是 PASS-00102。",
+        "button": "对照提现交互（另一个 11.46 账本）",
+        "facts": {
+          "Sale proceeds": "9.05 demo USDC",
+          "Soul creator royalty": "0.50 demo USDC"
+        },
+        "shot": "evidence/2026-11-15/h24-seller-earnings-1440.png",
+        "links": {
+          "对照提现交互（另一个 11.46 账本）": "M13.01/1"
+        }
+      }
+    ]
+  },
+  {
     "id": "S11.01",
     "title": "前持有人查看合法历史",
     "status": "H5 实测",
@@ -2669,6 +2884,77 @@ const journeys = [
         "shot": null,
         "links": {
           "回原回执": "S11.01/1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S11.03",
+    "title": "换手后旧 Grant 和已付费访问的历史读回",
+    "status": "H5 实测",
+    "route": "#/so/soul/SOUL-DEMO-TINY/access",
+    "wallet": "OC Owner → NFT Holder → Market Buyer → NFT Holder",
+    "obj": "TINY Starfarer · SOUL-DEMO-TINY",
+    "axes": [
+      "旧 owner、被授权/付费 wallet、当前 buyer",
+      "同 Soul 换手，交易回执有各自准备钱包",
+      "持有期 0 → 1",
+      "赠予 Character Grant＋2.00 Memory 访问",
+      "旧读取失效，内容原件仍在",
+      "05c0cea H5 当期权限",
+      "本体成交清理旧 grants 和报价",
+      "旧付款回执可查，禁止旧读写"
+    ],
+    "goal": "确认交易后旧持有人与旧读者没有沿用旧代际权限，同时原付费回执仍能找回。",
+    "accept": "NFT Holder 原可下载 Character、可读 Memory。成交后刷新两个 scope 均受限，旧 Memory 价格消失，原成功回执可打开。Market Buyer 仍能读取原 Memory；旧卖家不能配置新授权。真实退款与续期另按冻结合约核对。",
+    "source": "05c0cea · 2026-11-15 独立新账本",
+    "screens": [
+      {
+        "title": "卖家配置独立的读权限与报价",
+        "kind": "Soul",
+        "action": "用 OC Owner 在 Access 给 NFT Holder 授权 Soul Character，并设 Memory 2.00、24 小时。",
+        "effect": "Grant 与付费选项各有请求。这两种都不授予持有或追加权。",
+        "button": "切 NFT Holder",
+        "facts": {},
+        "shot": null,
+        "links": {}
+      },
+      {
+        "title": "旧读者实际读取",
+        "kind": "历史",
+        "action": "切 NFT Holder，在 Character 核对 Download soul.md；到 Memory 点 Buy reading access → Prepare access request → Approve and continue。",
+        "effect": "原 REQ-00104 成功后可读取 Founding memory，余额 98.00。",
+        "button": "卖家挂牌并交给 09",
+        "facts": {
+          "Scope": "Soul Character（Grant） / Memory（已购）"
+        },
+        "shot": "evidence/2026-11-15/h25-content-access-before-sale-1440.png",
+        "links": {}
+      },
+      {
+        "title": "成交后旧读者刷新",
+        "kind": "限制",
+        "action": "卖家回 Owned → Sell，Market Buyer 按 10.00 购买同一 Soul。新持有人读回原 Founding memory。切 NFT Holder 刷新并分别打开 Character、Memory。",
+        "effect": "旧钱包两处都受限，原购买价按钮消失。原卖家不再能 Authorize 或 Save pricing。",
+        "button": "查原购买请求",
+        "facts": {
+          "持有期": "0 → 1",
+          "当前 owner": "Market Buyer"
+        },
+        "shot": "evidence/2026-11-15/h26-content-access-after-sale-1440.png",
+        "links": {}
+      },
+      {
+        "title": "旧已付款回执仍可读",
+        "kind": "回执",
+        "action": "NFT Holder 通过 Activity / 原请求打开 REQ-00104。切到 OC Owner 后打开同一买家请求，会提示使用原准备钱包。",
+        "effect": "购买回执仍为成功，旧读者余额仍 98.00。原访问费与新 Soul 成交分别入账。",
+        "button": "回卖家与买家交割",
+        "facts": {},
+        "shot": null,
+        "links": {
+          "回卖家与买家交割": "M14.01/2",
+          "核对候选旧授权规则": "S11.02/1"
         }
       }
     ]
