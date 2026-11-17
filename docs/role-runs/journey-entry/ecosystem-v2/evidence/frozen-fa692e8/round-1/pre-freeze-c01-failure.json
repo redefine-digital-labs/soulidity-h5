@@ -1,0 +1,20 @@
+{
+  "origin": "http://127.0.0.1:8932/",
+  "fingerprints": {
+    "app": "b5d5e7a3197b90b750f885780d681c1c31c4c1fe33560487132757469363f3f2",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+    "manifest": "8a32ea541986343374be4d1b290dbce05f85f483df23567de1c2c1be725888c2"
+  },
+  "results": [
+    {
+      "id": "18-soul-seller",
+      "passed": false,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "error": "locator.waitFor: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Unsaved preview', { exact: true }).first() to be visible\u001b[22m\n",
+      "at": "http://127.0.0.1:8932/#/so/wardrobe/SOUL-DEMO-TINY/ITEM-00115"
+    }
+  ],
+  "faults": []
+}
