@@ -15,6 +15,13 @@
 1. [导入门禁、CSV 与映射预览](patches/01-import-source-and-review.patch) 更新 `src/creation.jsx` 与角色 11 集成脚本。空源、解析中和坏档时禁用上传步骤的 Continue。单角色 CSV 须恰有一条数据行、列数匹配且列头非空不重复。多行给出拆分后重传的动作。预览使用原 Meta 组件显示源键、映射目标、最终值和 Skip。编辑后值标明覆盖，由用户单独提供的值显示无映射来源，最终请求仍按既有字段序列化。
 2. [交割清单的穿戴名称](patches/02-wardrobe-delivery-names.patch) 更新 `src/trade.jsx` 与 `src/main.jsx`。用原 Soul 的槽和绑定来源解析样式名，交割 Item 用快照名称和 ID，Pack 按同源及槽解析对应样式。源记录缺失时保留显示原引用。成交判定、原请求快照和签前数据结构继续使用原 ID。
 
-两份补丁合并的隔离构建 app.js SHA-256 为 `c0ec89aae11f40b64235f2d9c196233e213e6b307b568d759dd3c868d73f4869`，目录和素材沿用早期角色入口。1440 与 390 都验证多行 CSV 拒绝、单行 CSV 能映射、JSON 错映射纠正、坏档重开仍禁用、预览标注编辑后的简介、同一原签名恢复。卖家和买家确认里都读到 **Lantern signal · Amber signal**。买家确认换成 Teal 后重开原成交回执，仍读到该次交付时的 Amber。独立 Item 与 Pack 的交割名称解析仍需由相应主责样本回归。[补丁读回](import-patch-evidence/run.json) · [390 CSV 拒绝](import-patch-evidence/01-multi-row-csv-blocked-390.jpg) · [390 映射预览](import-patch-evidence/02-mapping-review-390.jpg) · [1440 交割清单](import-patch-evidence/03-readable-seller-delivery-1440.jpg)
+两份补丁合并的隔离构建 app.js SHA-256 为 `c0ec89aae11f40b64235f2d9c196233e213e6b307b568d759dd3c868d73f4869`，目录和素材沿用早期角色入口。1440 与 390 都验证多行 CSV 拒绝、单行 CSV 能映射、JSON 错映射纠正、坏档重开仍禁用、预览标注编辑后的简介、同一原签名恢复。卖家和买家确认里都读到 **Lantern signal · Amber signal**。买家确认换成 Teal 后重开原成交回执，仍读到该次交付时的 Amber。[补丁读回](import-patch-evidence/run.json) · [390 CSV 拒绝](import-patch-evidence/01-multi-row-csv-blocked-390.jpg) · [390 映射预览](import-patch-evidence/02-mapping-review-390.jpg) · [1440 交割清单](import-patch-evidence/03-readable-seller-delivery-1440.jpg)
 
-本轮证明现有冻结件上的角色 11 主线、缺陷与修复构建行为。A04 仍需共享集成纳入补丁后用新冻结包复跑，再由独立验收统一登记。付费 Pack 正例、独立装备交割和历史准入撤销使用其他主责的兼容样本。同源旧对象的 S04 写入和旧交易查询仍依赖真实的原对象、操作及权限证据。
+### 兼容 Pack 和 Item 的名称回归
+
+独立验收已在原 `fa692e8` 完成 Pack 与 C03 两轮业务验证。显示补丁复跑用同一归档副本，只替换为上述 app.js。复用 `fa692e8` 的 `qa/journey-integrated.mjs 18-soul-seller C03` 和独立验收的 320px 收纳脚本，在挂牌、买方报价与成交回执读取 `Soul delivery` 区域的 Paid Packs、Wardrobe Items 和 Current appearance 三行，对照下列名称和清单状态。各用例使用新的浏览器上下文。[原冻结包两轮结果](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b45/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)
+
+- **C01，1440px。** 卖方挂牌、买方报价和买家换装后重开的 `REQ-00122` 原回执均显示 **Archive Expedition Pack · PASS-00104**、**Arctic Vanguard B · ITEM-BODY-B · Worn** 和 **Expedition Gear C · ITEM-GEAR-C · Stored**。成交穿戴显示 Pack 样式和已穿 Item。原选件、已取回件及只试穿件的归属断言通过。[业务读回](import-patch-evidence/delivery-labels/c01-c03-worn.json) · [换装后重开的原回执](import-patch-evidence/delivery-labels/C01-historical-receipt-labels.jpg)
+- **C03，390px 与 320px。** 历史撤销的 **06 C03 Revocation Signal · ITEM-00105** 实装时列为 Worn 并显示在 Current appearance。先卸下后交割的变体列为 Stored，Current appearance 保留原基础外观。两种报价和各自成交回执的名称、状态吻合。买家收原 Item，卸装后仍禁止重装。[390 买方报价](import-patch-evidence/delivery-labels/C03-buyer-worn-delivery.jpg) · [320 买方报价](import-patch-evidence/delivery-labels/C03-stored-buyer-quote-320.jpg) · [320 读回](import-patch-evidence/delivery-labels/c03-stored.json)
+
+角色 11 的问题关闭仍需共享集成纳入补丁、用新版完整冻结包复跑并由独立验收登记。同源旧对象的 S04 写入和旧交易查询仍依赖真实的原对象、操作及权限证据。

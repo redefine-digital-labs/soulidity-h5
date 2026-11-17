@@ -58,4 +58,4 @@
 
 角色 11 已直接解包 `fa692e894aa3e8ac562912f68478d678920de0a7`、核七项指纹并从真实角色目录在 1440 和 390 走完两钱包。原签名恢复和新规则下的同一 Soul／穿戴交割已复验，发现多行 CSV 静默首行、坏档按钮、发行前映射摘要和交割样式名四项缺口。详见 [冻结复验](freeze-fa692e8-audit.md)。
 
-集成可对该提交先运行 `git apply --check`，接受后应用两个独立补丁并重构建。两份补丁在隔离构建完成导入和对账回归。正式候选纳入后，独立任务在同一新冻结包从 11 入口复验 J09、J02、J07、C06/C07、U05、U06、U08。相邻角色的 C01/C03 要按兼容对象补查实际 Item 和 Pack 样式在交割清单的名称，并保留原请求对账。[导入补丁](patches/01-import-source-and-review.patch) · [交割展示补丁](patches/02-wardrobe-delivery-names.patch)
+集成可对该提交先运行 `git apply --check`，接受后应用两个独立补丁并重构建。两份补丁在隔离构建完成导入和对账回归。独立验收在原版已完成 Pack 与撤销 Item 的业务覆盖。角色 11 复用该版夹具，在隔离的补丁构建验证 C01/C03 的交割名称及快照一致性，覆盖已穿、收纳和付费 Pack。正式候选纳入后，独立任务在同一新冻结包从 11 入口复验 J09、J02、J07、C06/C07、U05、U06、U08，并保留 C01/C03 同标的的名称回归。[导入补丁](patches/01-import-source-and-review.patch) · [交割展示补丁](patches/02-wardrobe-delivery-names.patch) · [兼容样本回归](freeze-fa692e8-audit.md#兼容-pack-和-item-的名称回归)
