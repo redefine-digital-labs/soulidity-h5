@@ -13,6 +13,7 @@ const phases = [phase1, ['Issuance receipt', 'REQ-00101/2/2 · 0.06 demo USDC']]
 const h5 = 'H5 画面与控件可复用'
 const design = '目标设计 · 待集成复验'
 const gated = '目标设计 · 真实能力待核'
+const nextRules = '2026-11-17 规则 · 新版冻结验收待完成'
 export const scenes = {
   start: {
     id:'S03 · S04', title:'Choose Source', basis:design,
@@ -325,7 +326,7 @@ export const scenes = {
     id:'S03.10-a', title:'Wardrobe · current equipment', basis:h5,
     rows:[['Soul ID','SOUL-00102'],['Current','Amber signal · 修订 2，刷新后保留'],['Receipt','REQ-00105']],
     evidence:'../evidence-2026-11-17/02-seller-applied-after-refresh-1440.jpg',
-    actions:[['返回同一 Soul','manage'],['查看同一 Soul 的持仓','owned']],
+    actions:[['返回同一 Soul','manage'],['查看同一 Soul 的持仓','owned'],['按新规则审阅交割','next-rules-list']],
   },
   listed: {
     id:'S03.10-b', title:'Wardrobe · listed', basis:h5,
@@ -385,6 +386,63 @@ export const scenes = {
     rows:[['Current wallet','OC Owner · 原持有人'],['Current Soul owner','Market Buyer'],['Soul ID','SOUL-00102'],['Access','私人人格与导入映射不可见']],
     evidence:'../evidence-2026-11-17/05-former-owner-locked-1440.jpg',
     actions:[['切回当前持有人','buyer-manage'],['返回旅程入口','start']],
+  },
+  'next-rules-list': {
+    id:'S03.10-d', title:'Sell · Soul delivery', basis:nextRules,
+    body:'挂售价前核对同一个 Soul 的衣柜。要保留的可取回装备先取回钱包，再重新审阅。当前例只有自上传样式。',
+    rows:[wallet,['Soul ID','SOUL-00102'],['Wardrobe','Permanently enabled'],['Current appearance','Lantern signal · Amber signal'],['Paid Packs','None · 无匹配购买'],['Wardrobe Items','None · 使用来源样式'],['售价 / 挂牌费','10.00 / 0.02 demo USDC（演示）']],
+    evidence:'../restart-evidence/03-seller-delivery-1440.jpg',
+    evidenceLabel:'集成工作区应用快照。快照仍显示内部样式 ID。',
+    actions:[['确认挂牌 · 保留当前穿戴','next-rules-listed'],['Cancel · 返回原衣柜','wardrobe-applied']],
+  },
+  'next-rules-listed': {
+    id:'S03.10-b', title:'Wardrobe · listed with Amber signal', basis:nextRules,
+    rows:[wallet,['Soul ID','SOUL-00102'],['Current','Amber signal · 只读'],['Manage listing','先撤单再修改，撤单保留 Amber']],
+    disabled:'Replace selected',
+    actions:[['Manage listing · 撤单','next-rules-delist'],['切到 Market Buyer · 审阅','next-rules-buy']],
+  },
+  'next-rules-delist': {
+    id:'S03.10-b', title:'Delist Soul · keep current appearance', basis:nextRules,
+    rows:[wallet,['Soul ID','SOUL-00102'],['Current','Amber signal · 确认后恢复可操作'],['费用','0.02 demo USDC（演示）']],
+    actions:[['确认撤单 · 回衣柜','wardrobe-applied'],['Cancel review','next-rules-listed']],
+  },
+  'next-rules-buy': {
+    id:'S03.10-d', title:'Buy Soul · Soul delivery', basis:nextRules,
+    rows:[['Wallet','Market Buyer'],['Soul ID','SOUL-00102'],['Wardrobe','Permanently enabled'],['Current appearance','Lantern signal · Amber signal'],['Paid Packs','None · 无匹配购买'],['Wardrobe Items','None · 使用来源样式'],['价格','10.00 demo USDC（演示）']],
+    evidence:'../restart-evidence/04-buyer-same-delivery-1440.jpg',
+    evidenceLabel:'集成工作区应用快照。快照仍显示内部样式 ID。',
+    actions:[['确认买入 · My Souls','next-rules-owned'],['Cancel review','next-rules-listed']],
+  },
+  'next-rules-owned': {
+    id:'S03.10-d', title:'My Souls · buyer', basis:nextRules,
+    rows:[['Wallet','Market Buyer'],['Soul ID','SOUL-00102'],['Wardrobe','Enabled']],
+    actions:[['Manage','next-rules-manage'],['Sell','buyer-sell']],
+  },
+  'next-rules-manage': {
+    id:'S03.10-d', title:'Lantern Keeper · Overview', basis:nextRules, content:true,
+    rows:[['Wallet','Market Buyer'],['Soul ID','SOUL-00102'],source,...fixed],
+    actions:[['Open Wardrobe','next-rules-applied'],['My Souls','next-rules-owned']],
+  },
+  'next-rules-applied': {
+    id:'S03.10-d', title:'Wardrobe · inherited Amber signal', basis:nextRules,
+    rows:[['Wallet','Market Buyer'],['Soul ID','SOUL-00102'],['Release','MAKER-00104 · V1'],['Current','Amber signal · 原穿戴']],
+    evidence:'../restart-evidence/05-buyer-inherited-amber-390.jpg',
+    evidenceLabel:'集成工作区应用快照，买家接收后第一次打开衣柜。',
+    actions:[['Replace selected · Teal signal','next-rules-replaced'],['检查不兼容的 Pack','next-rules-pack-block'],['查看原持有人权限','previous-owner'],['Overview','next-rules-manage']],
+  },
+  'next-rules-replaced': {
+    id:'S03.10-d', title:'Wardrobe · saved Teal signal', basis:nextRules,
+    rows:[['Soul ID','SOUL-00102'],['Wallet','Market Buyer'],['Current','Teal signal · 修订 4'],['Receipt','REQ-00110 · 0.02 demo USDC']],
+    evidence:'../restart-evidence/06-buyer-applied-after-refresh-390.jpg',
+    evidenceLabel:'集成工作区应用快照，保存穿戴后刷新。',
+    actions:[['Overview','next-rules-manage'],['查看原持有人权限','previous-owner']],
+  },
+  'next-rules-pack-block': {
+    id:'S03.10-e', title:'Pack · compatible Soul required', basis:nextRules,
+    rows:[['Current wallet','Market Buyer'],['Owned Soul','SOUL-00102 · 私人 Maker 来源 V1'],['Pack','PACK-ARCHIVE · MAKER-TINY V1'],['Result','需要创建或取得匹配版本的 Soul']],
+    evidence:'../restart-evidence/07-pack-incompatible-390.jpg',
+    evidenceLabel:'集成工作区应用快照，无兼容 Soul 时的购买入口。',
+    actions:[['返回现有 Soul 的衣柜','next-rules-applied']],
   },
   legacy: {
     id:'S04.02 · S04.03 · S04.04', title:'Verify original asset', basis:gated,
