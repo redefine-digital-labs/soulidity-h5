@@ -295,6 +295,10 @@ function PaidPackTarget({ pack, initialSoulId }) {
     soul.owner === app.state.role && !paidPackCompatibility(app.state,pack,soul)) : []
   const [targetId, selectTarget] = useState(initialSoulId || '')
   const target = compatible.find(soul => soul.id === targetId)
+  const requestedSoul = app.state.connected && app.state.souls.find(soul =>
+    soul.id === targetId && soul.owner === app.state.role)
+  const targetIssue = app.state.connected && targetId && !target &&
+    (requestedSoul ? paidPackCompatibility(app.state,pack,requestedSoul) : 'This Soul is unavailable to the connected wallet.')
   const pass = target && soulPackPass(target,pack.id)
   const pending = target && activeRequest(app.state,packAccessKey(pack.id,target.id))
   const priorWalletPass = app.state.connected && heldPackPass(app.state,app.state.role,pack.id)
@@ -302,6 +306,7 @@ function PaidPackTarget({ pack, initialSoulId }) {
   const player = '/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1)
   return <div className="stack">
     <p>Buy this Pack once for an existing compatible Soul. It stays with that Soul if ownership changes.</p>
+    {targetIssue && <Notice variant="warning">{targetIssue}</Notice>}
     {priorWalletPass && <Notice>An earlier wallet purchase appears in Saved requests. It has no Soul assignment.</Notice>}
     {!app.state.connected ? <Row><Button variant="outline" onClick={app.wallet}>Connect demo wallet</Button></Row> : compatible.length ? <>
       <Field label="Compatible Soul" value={target?.id || ''} onChange={selectTarget} options={[
