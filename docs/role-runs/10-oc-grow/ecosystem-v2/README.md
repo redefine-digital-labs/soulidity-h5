@@ -19,3 +19,7 @@ python3 -m http.server 8861 --bind 127.0.0.1 --directory docs/role-runs/10-oc-gr
 ![设计样机 · 匿名访问明确选定的 Showcase 快照](screens/design-showcase.png)
 
 旧报告仍可单独打开。[原任务旅程](../journey.md) · [此前冻结候选报告](../rerun-integrated-2026-11-09.md)
+
+## 2026-11-17 接续
+
+[53 项验收清单映射](coverage.md#2026-11-17--53-项验收清单映射) · [新增分镜](journeys.md#2026-11-17-接续分镜) · [冻结 H5、历史行为与实拍](continuation-2026-11-17.md) · [集成接续条件](handoff.md#2026-11-17--接续状态)

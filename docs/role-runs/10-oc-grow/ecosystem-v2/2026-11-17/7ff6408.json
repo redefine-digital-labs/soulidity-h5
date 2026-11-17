@@ -1,0 +1,96 @@
+{
+  "commit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+  "origin": "http://127.0.0.1:8865/",
+  "build": {
+    "app": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+    "entry": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+  },
+  "chrome": "157.0.8103.79",
+  "results": {
+    "C02": {
+      "entry": "/?journey=03-maker#/ac/maker/MAKER-TINY",
+      "passed": true,
+      "details": {
+        "id": "SOUL-DEMO-TINY",
+        "release": "REQ-00101",
+        "maker": "MAKER-TINY",
+        "before": 1,
+        "bound": 1,
+        "published": 2,
+        "rev": 2,
+        "configuredFees": {
+          "access": 2.35,
+          "playerComplete": 0.25
+        },
+        "publicationCharges": [
+          0.04,
+          0.06
+        ]
+      },
+      "browserErrors": []
+    },
+    "C01": {
+      "entry": "/?journey=09-resale#/so/pack/PACK-ARCHIVE",
+      "passed": true,
+      "details": {
+        "id": "SOUL-DEMO-TINY",
+        "pass": "PASS-00102",
+        "passFee": 4,
+        "attachment": "REQ-00103",
+        "save": "REQ-00105",
+        "listing": "REQ-00107",
+        "purchase": "REQ-00108",
+        "salePrice": 14,
+        "epoch": 1,
+        "buyerCurrent": "b"
+      },
+      "browserErrors": []
+    },
+    "J04-C03": {
+      "entry": "/?journey=05-item-author#/ac/items/MAKER-TINY/v1",
+      "passed": true,
+      "details": {
+        "id": "SOUL-DEMO-TINY",
+        "product": "PRODUCT-00102",
+        "productRequest": "REQ-00101",
+        "approval": null,
+        "item": "ITEM-00104",
+        "issuance": "REQ-00103",
+        "changed": "REQ-00108",
+        "changeType": "Product controller archive",
+        "makerRevocationAvailable": false,
+        "removal": "REQ-00109",
+        "itemListing": "REQ-00110",
+        "itemBuy": "REQ-00111",
+        "itemPrice": 6,
+        "finalHolder": "buyer",
+        "controller": "player"
+      },
+      "browserErrors": []
+    },
+    "J02-C06": {
+      "entry": "/?journey=10-oc-grow#/so/create/create",
+      "passed": true,
+      "details": {
+        "id": "SOUL-00102",
+        "state": "STATE-00102",
+        "source": "MAKER-00104",
+        "setup": "REQ-00103",
+        "saved": "REQ-00106",
+        "listing": "REQ-00108",
+        "memory": "REQ-00109",
+        "delist": "REQ-00111",
+        "rev": 4,
+        "original": "ee7a7e364172423afa6d96c88920177c42aa4b3a69b74bb0c0bf90cfc16fa831",
+        "optionalPublication": "REQ-00113",
+        "externalOnUploadedSource": "worn",
+        "product": "PRODUCT-00115",
+        "item": "ITEM-00117",
+        "issue": "REQ-00116",
+        "wornRevision": 5
+      },
+      "browserErrors": []
+    }
+  }
+}

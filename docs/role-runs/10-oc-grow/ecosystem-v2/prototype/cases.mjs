@@ -1,5 +1,5 @@
 export const soul = 'SOUL-00102'
-export const actors = { owner:'OC Owner', buyer:'Market Buyer', public:'Visitor', former:'Former holder', agent:'Scoped collaborator' }
+export const actors = { owner:'OC Owner', maker:'Maker Creator', buyer:'Market Buyer', public:'Visitor', former:'Former holder', agent:'Scoped collaborator' }
 export const families = {
   E03: ['找回已有 Soul','My Souls → Owned / Activity','OWNED / RECOVERY'],
   S08: ['管理已持有 Soul','My Souls → Manage → Overview','SOUL WORKSPACE'],
@@ -235,5 +235,41 @@ export const cases = [
     review('Skill record · Delete / purge','核对指定 Kind、历史索引、记录摘要和当前 revision，再选操作。',[action('模拟标记删除','C14.04/2'),action('核对 purge 交付','C14.04/3'),action('Gate 不可用','C14.02/2')],{rows:[['Kind','skill'],['对象','已存版本与准确索引'],['费用','生产由真实存储和链上报价决定']]}),
     read('Record marked deleted','候选删除会标记原记录，保留历史定位与原回执。',[action('查合法历史','C12.01/1')],{rows:[['原记录','同 name / version / index'],['当前可读','按已删除状态拒绝新取']]}),
     fault('Purge delivery requires a supported producer','候选 purge 会取出保留的 Blob。生产者须把实际资源交给合法当前所有者，等待真实端到端回执。',[action('返回技能记录','C14.04/1')],{status:'Delivery unverified'}),
+  ]),
+  route('S08.06','挂牌期间追加 Memory，撤单后再装备','owner','三版 H5 预检','同一自上传 Soul 已永久开启衣柜并有一次换装。','挂牌时可以追加并读回 Memory。撤单后可以重新穿戴，原图可独立打开。','从 My Souls 的 Manage listing 撤单后回同一 Wardrobe。','挂牌确认为装备清空点。挂牌期间装备写受限，内容写按自身权限审阅。',[
+    read('Listed · Wardrobe','挂牌确认后原先穿戴的 Amber 已卸下，Equip selected 不可用。',[action('打开 Memory'),action('查看永久开关','S08.07/1')],{rows:[['挂牌','REQ-00108 · 12 demo USDC'],['装备写入','挂牌期间禁用'],['My Souls','Manage / Manage listing']]}),
+    read('Listed · Memory','当前 OC Owner 追加新条目，并在同一 Soul 读到该条目。',[action('撤单并回衣柜')],{rows:[['Memory','REQ-00109'],['挂牌','仍有效']],capture:'7ff6408-C06-listed-memory'}),
+    read('Delisted · 重新穿戴','撤单后回衣柜保持卸下，重新确认 Amber 后刷新读回 revision 4。',[action('查看自上传来源','S08.07/1')],{rows:[['撤单','REQ-00111'],['当前搭配','Amber · revision 4'],['原图','与启用前同摘要']]}),
+  ]),
+  route('S08.07','原生上传与同来源独立实例','owner','05c0cea 与冻结 H5 对照','以角色 10 创建入口上传一张对齐底图和两种可换样式。','原 Soul 永久启用衣柜。候选可在精确发布源发行实例给 OC Owner 并实际穿戴。','部分确认后从 Saved requests 继续同一请求。发布和发行走各自审阅。','同一 Soul、State、来源 V1 与原图。核对私有自用、可选发布、独立 Product 和 Item。',[
+    review('Set up Wardrobe · 永久开启','第一个存储阶段确认后关闭审阅，刷新后从 Saved requests 找回原请求。第二阶段确认后才永久生效。',[action('继续 REQ-00103')],{status:'阶段恢复',rows:[['原请求','REQ-00103'],['已确认','存储阶段 1'],['待确认','永久开启阶段']]}),
+    read('Wardrobe · 私有上传已读回','同一 Soul 使用私有图层来源。默认 Teal 可以换为 Amber，保存和刷新后读回。',[action('查看可选发布'),action('查看挂牌后的权限','S08.06/1')],{rows:[['State','STATE-00102'],['来源','MAKER-00104 · V1 · Private source'],['保存搭配','REQ-00106']],capture:'7ff6408-J02-saved-390'}),
+    read('Publish wardrobe source','可选发布以 REQ-00113 确认。用目标构建的精确 MAKER-00104 V1 比较资格。',[action('查看候选的发行与穿戴','S08.07/5'),action('查看发布基线门禁','S08.07/4')],{rows:[['发布','REQ-00113'],['目标 Release','MAKER-00104 V1']]}),
+    fault('05c0cea · V1 External admission Disabled','基线发布源的 External admission 为 Disabled。External 产品的 Review Item Product 灰置。',[action('查看候选路径','S08.07/5'),action('回私有衣柜','S08.07/2')],{actor:'maker',status:'External blocked'}),
+    review('7ff6408 · Issue Item','Maker Creator 创建精确匹配 Release 和 Signal 槽的 External Product，然后向 OC Owner 发行。',[action('切 OC Owner 打开实例')],{actor:'maker',rows:[['Product','PRODUCT-00115'],['发行','REQ-00116'],['Item','ITEM-00117']]}),
+    read('Components · 同一 Soul 已穿戴','从 My Souls 的 Components 打开实例，选择 Wayfinder 的 Wardrobe 并确认 Equip component。刷新后保持该实例和原图。',[action('查看另一来源的收件与退出','W13.10/1')],{rows:[['Item','ITEM-00117'],['目标','SOUL-00102 · MAKER-00104 V1'],['装备修订','5']],capture:'7ff6408-J02-same-uploaded-source-item'}),
+  ]),
+  route('W13.08','买付费 Pack 后出售同一 Soul','owner','三版 H5 预检','OC Owner 持有 SOUL-DEMO-TINY，可购买并使用付费 Pack。','买家接同一 Soul 并实际换装。卖家刷新后仍可查钱包 Pass。','按买家成交回执回同一 Wardrobe，按卖家账户入口查询 Pass。','区分钱包 Pass、附加引用、当前穿戴和私人库。挂牌与成交各记录时点。',[
+    review('Buy access · PACK-ARCHIVE','购买后钱包获得 Pass，另确认 Attach to Soul。',[action('看附加后穿戴并保存')],{soul:'SOUL-DEMO-TINY',rows:[['Pass','PASS-00102 · 4 demo USDC'],['附加','REQ-00103']]}),
+    read('Wardrobe · Pack 已穿戴','当前画面使用该 Pack，Private look 已写入当前持有期待用。',[action('查看挂牌确认')],{soul:'SOUL-DEMO-TINY',rows:[['私有保存','REQ-00105'],['现用装备','PACK-ARCHIVE']],capture:'7ff6408-C01-saved'}),
+    read('Listed · 14 demo USDC','卖家挂牌确认后 Pack 穿戴清空，附加引用保留至成交。',[action('切 Market Buyer 买入并穿戴')],{soul:'SOUL-DEMO-TINY',rows:[['挂牌','REQ-00107'],['挂牌价','14 demo USDC']]}),
+    read('Buyer workspace · Phantom Scope B','买家从市场买入，同一 Soul 进入持有期 1。刷新后读到新穿戴，旧私有库及附加均为空。',[action('切回卖家查 Pass')],{actor:'buyer',soul:'SOUL-DEMO-TINY',rows:[['成交','REQ-00108'],['绑定','MAKER-TINY V1'],['换装','Phantom Scope B']],capture:'7ff6408-C01-buyer-use'}),
+    read('Seller · 钱包 Pass 仍在','原 OC Owner 可查看同一 Pass。买家的 Soul 无法作为卖家应用目标。',[action('回到买家工作台','W13.08/4')],{actor:'former',soul:'SOUL-DEMO-TINY',rows:[['钱包 Pass','PASS-00102'],['原 Soul 的持有人','Market Buyer']],capture:'7ff6408-C01-seller-pass'}),
+  ]),
+  route('W13.09','发布 V2 后旧 V1 Soul 继续穿戴','maker','冻结 H5 预检 · V1 正反匹配','Maker Creator 控制精确 MAKER-TINY V1。OC Owner 持有已绑定 V1 的旧 Soul。','发布 V2 后，旧 Soul 仍能穿戴 V1 兼容样式并刷新读回。','从新发布回执检查 V2。切实际 OC Owner 回旧 Soul 的 Wardrobe。','独立检查最高发布版本与旧 Soul 绑定版本，确认同原封面和原成图。',[
+    review('Publish release · MAKER-TINY V2','从 Maker 工作台 Commerce 审阅下一版本，确认 V2 发布并打开 V2 Player。',[action('确认发布并核对版本')],{soul:'SOUL-DEMO-TINY',rows:[['发布','REQ-00101'],['版本','1 → 2']]}),
+    read('Release v2 · Player 入口','新 Release 已可打开。沿旧持有人的工作台读 SOUL-DEMO-TINY。',[action('切 OC Owner 回 V1 衣柜')],{soul:'SOUL-DEMO-TINY',rows:[['新发布','MAKER-TINY V2'],['旧绑定','V1']],capture:'7ff6408-C02-version'}),
+    read('Wardrobe · V1 兼容样式读回','从旧 Soul 穿戴 Phantom Scope B，刷新读回装备 revision 2 和 V1 明确绑定。继续到同一冻结包的 V1／V2 独立装备对照。',[action('查看冻结包 Pack／Item 兼容'),action('回 Maker 发布结果','W13.09/2')],{actor:'owner',soul:'SOUL-DEMO-TINY',rows:[['旧 Soul 绑定','MAKER-TINY V1'],['穿戴','Phantom Scope B · revision 2']],capture:'7ff6408-C02-v1-readback'}),
+    read('7ff6408 · 旧 V1 Soul 的 Pack 与 Item','发布 V2 后生成准确的两版 Pack 和 Item。旧衣柜只列 V1 Pack，阻止 V2 Item，实际穿戴 V1 Item 并刷新读回。',[action('回旧 V1 衣柜','W13.09/3')],{actor:'owner',soul:'SOUL-DEMO-TINY',rows:[['V1','PACK-ARCHIVE / ITEM-00110'],['V2','PACK-00106 / ITEM-00114']],capture:'7ff6408-C02-v1-soul-equipped-after-v2'}),
+  ]),
+  route('W13.10','旧 Maker 撤销与候选 Product 归档','owner','冻结 H5 · 历史撤销与新 Product 归档','独立实例已真实发行给 OC Owner，且确认穿戴、保存私有引用。','旧版撤销准入和候选归档各自检查保留、退出、应用门禁与实例转让。','按构建选择对应控制入口，回同一 Soul 并卸下，再用原实例交易。','独立 Item 的持有人、装备槽和 Product 控制者单独验证。',[
+    read('External Item · Issued and equipped','基线和冻结构建都从精确 MAKER-TINY V1 Product 向 OC Owner 发出对应实例，再到目标 Soul 的 Gear 实际穿戴。',[action('走基线 Maker 撤销'),action('走新 Product 归档','W13.10/4'),action('查看历史撤销迁移','W13.10/7')],{soul:'SOUL-DEMO-TINY',rows:[['Product','PRODUCT-00102'],['基线 Item','ITEM-00105'],['候选 Item','ITEM-00104']]}),
+    read('05c0cea · Revoked · 已装保留','Maker Creator 对已批准的 External Product 确认撤销。刷新后已有 Gear 和画布保持。',[action('卸下后验证再装门禁')],{soul:'SOUL-DEMO-TINY',rows:[['准入撤销','REQ-00109'],['实例','ITEM-00105']],capture:'05c0cea-C03-retained'}),
+    fault('05c0cea · Revoked · 再装受阻','卸下归还同一实例。槽的 Select Style 与私有搭配的应用审核均受门禁限制。',[action('查看独立实例成交','W13.10/6'),action('查看候选归档','W13.10/4')],{soul:'SOUL-DEMO-TINY',status:'Admission revoked',rows:[['卸下','REQ-00110']],capture:'05c0cea-C03-reapply-blocked'}),
+    read('7ff6408 · Product 控制者归档','Maker Creator 侧无 Review revocation。由 Product 控制者确认 Archive 后，刷新的 Soul 仍显示已装实例。',[action('卸下后验证再装门禁'),action('查看旧 Maker 撤销','W13.10/2')],{soul:'SOUL-DEMO-TINY',rows:[['归档','REQ-00108'],['实例','ITEM-00104']],capture:'7ff6408-C03-retained'}),
+    fault('7ff6408 · Archived · 再装受阻','卸下后同一 Item 回到原钱包。私有搭配重放及实例再装审核均不可用。',[action('查看独立实例成交'),action('查看基线门禁','W13.10/3')],{soul:'SOUL-DEMO-TINY',status:'Product archived',rows:[['卸下','REQ-00109']],capture:'7ff6408-C03-reapply-blocked'}),
+    read('Component 成交 · Item 与 Product 分别核对','Market Buyer 以 6 demo USDC 买下同一实例。Product 仍由 OC Owner 控制，原 Soul 的 Gear 保持空。',[action('查看历史撤销迁移','W13.10/7'),action('回到起点','W13.10/1')],{actor:'buyer',soul:'SOUL-DEMO-TINY',rows:[['基线成交','REQ-00112'],['候选成交','REQ-00111'],['Product Controller','OC Owner']],capture:'7ff6408-C03-item-trade'}),
+    read('7ff6408 · 迁入历史 Revoked','冻结包载入基线旧账本。刷新时原 Gear 仍在，卸下归还同一 Item，恢复历史标记后禁止再装和新发行。',[action('转手给有同源 V1 的买家')],{soul:'SOUL-DEMO-TINY',rows:[['历史撤销','REQ-00108'],['Item','ITEM-00105']],capture:'7ff6408-C03-old-equipment-preserved'}),
+    fault('7ff6408 · 买家仍受历史撤销限制','Market Buyer 独立购买原 Item。打开自己的 MAKER-TINY V1 衣柜，Gear 明确显示 admission revoked，Select Style 保持禁用。',[action('回到迁移判断','W13.10/7')],{actor:'buyer',soul:'SOUL-00111',status:'Admission revoked',rows:[['成交','REQ-00113 · 9.50 demo USDC'],['目标','SOUL-00111 · MAKER-TINY V1']],capture:'7ff6408-C03-compatible-new-holder-still-blocked'}),
   ]),
 ]

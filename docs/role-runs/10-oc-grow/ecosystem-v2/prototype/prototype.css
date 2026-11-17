@@ -47,3 +47,5 @@
 .atlas-actions a.atlas-primary:hover { background:var(--ui-action-hover); color:var(--ui-action-text); }
 .atlas-looks .atlas-portrait { width:min(100%,460px); }
 .atlas-looks figcaption + .atlas-portrait { margin-top:16px; }
+
+.atlas-evidence { display: block; max-width: 100%; height: auto; margin-top: 0.75rem; }

@@ -44,7 +44,7 @@ function bar(ctx, actions=ctx.scene.actions) {
 
 function title(ctx, label) {
   return '<header class="atlas-head"><div><span class="eyebrow">'+esc(label || families[ctx.item.id.split('.')[0]][2])+'</span>'+
-    '<h1>'+esc(ctx.scene.title)+'</h1></div>'+tag(soul)+'</header>'
+    '<h1>'+esc(ctx.scene.title)+'</h1></div>'+tag(ctx.scene.state.soul || soul)+'</header>'
 }
 
 function portfolio(ctx) {
@@ -124,7 +124,10 @@ function request(ctx, kind) {
   return '<div class="panel stack atlas-panel">'+title(ctx,kind==='receipt'?'RESULT / READBACK':'REVIEW REQUEST')+
     tag(st.status || (kind==='receipt'?'Readback':kind==='gate'?'Restricted':'Review'),kind!=='gate')+
     message(detail,kind==='gate')+(st.rows?rows(st.rows.map(([k,v])=>[k,k==='变更'&&ctx.item.id==='W13.01'?'仅增加引用 '+state.name:v])):'')+
-    (st.look?'<div class="atlas-frame">'+portrait(st.look,'试穿预览')+'</div>':'')+bar(ctx)+'</div>'
+    (st.look?'<div class="atlas-frame">'+portrait(st.look,'试穿预览')+'</div>':'')+bar(ctx)+
+    (st.capture?'<details class="atlas-disclosure"><summary>查看 '+esc(st.capture.split('-')[0])+
+      ' H5 实拍</summary><a href="../2026-11-17/'+esc(st.capture)+'.jpg"><img class="atlas-evidence" loading="lazy" src="../2026-11-17/'+
+      esc(st.capture)+'.jpg" alt="'+esc(ctx.scene.title)+'的 H5 实拍"></a></details>':'')+'</div>'
 }
 
 const character = 'Wayfinder keeps a field journal and follows quiet routes through the Neon Archive.'

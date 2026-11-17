@@ -579,3 +579,99 @@
 **反向与恢复** 版本或哈希不匹配重读，Gate 不支持时维持只读，不转交给未知钱包。
 
 **验收** H5 Remove package 只清当前指针。候选删除标记、保留存储资源与实际取回分开验。
+
+
+## 2026-11-17 接续分镜
+
+[冻结构建、回执及实拍](continuation-2026-11-17.md)。上传分支使用 SOUL-00102，Pack、版本和撤销分支主要使用 SOUL-DEMO-TINY。历史实例转手后，买家同版本验证使用 SOUL-00111。
+
+### S08.06 · 挂牌期间追加 Memory，撤单后再装备
+
+同一自上传 Soul 已永久开启衣柜并有一次换装。 默认钱包为 **OC Owner**。从 **My Souls → Manage → Overview** 进入。
+
+| 屏 | 钱包和画面 | 操作与结果 | 按钮与下一屏 |
+| --- | --- | --- | --- |
+| [S08.06/1](prototype/index.html#S08.06/1) | OC Owner · Listed · Wardrobe | 挂牌确认后原先穿戴的 Amber 已卸下，Equip selected 不可用。 | **打开 Memory** → [S08.06/2](prototype/index.html#S08.06/2) · **查看永久开关** → [S08.07/1](prototype/index.html#S08.07/1) |
+| [S08.06/2](prototype/index.html#S08.06/2) | OC Owner · Listed · Memory | 当前 OC Owner 追加新条目，并在同一 Soul 读到该条目。 | **撤单并回衣柜** → [S08.06/3](prototype/index.html#S08.06/3) |
+| [S08.06/3](prototype/index.html#S08.06/3) | OC Owner · Delisted · 重新穿戴 | 撤单后回衣柜保持卸下，重新确认 Amber 后刷新读回 revision 4。 | **查看自上传来源** → [S08.07/1](prototype/index.html#S08.07/1) |
+
+**使用结果** 挂牌时可以追加并读回 Memory。撤单后可以重新穿戴，原图可独立打开。
+
+**退出和恢复** 从 My Souls 的 Manage listing 撤单后回同一 Wardrobe。
+
+**验收** 挂牌确认为装备清空点。挂牌期间装备写受限，内容写按自身权限审阅。
+
+### S08.07 · 原生上传与同来源独立实例
+
+以角色 10 创建入口上传一张对齐底图和两种可换样式。 默认钱包为 **OC Owner**。从 **My Souls → Manage → Overview** 进入。
+
+| 屏 | 钱包和画面 | 操作与结果 | 按钮与下一屏 |
+| --- | --- | --- | --- |
+| [S08.07/1](prototype/index.html#S08.07/1) | OC Owner · Set up Wardrobe · 永久开启 | 第一个存储阶段确认后关闭审阅，刷新后从 Saved requests 找回原请求。第二阶段确认后才永久生效。 | **继续 REQ-00103** → [S08.07/2](prototype/index.html#S08.07/2) |
+| [S08.07/2](prototype/index.html#S08.07/2) | OC Owner · Wardrobe · 私有上传已读回 | 同一 Soul 使用私有图层来源。默认 Teal 可以换为 Amber，保存和刷新后读回。 | **查看可选发布** → [S08.07/3](prototype/index.html#S08.07/3) · **查看挂牌后的权限** → [S08.06/1](prototype/index.html#S08.06/1) |
+| [S08.07/3](prototype/index.html#S08.07/3) | OC Owner · Publish wardrobe source | 可选发布以 REQ-00113 确认。用目标构建的精确 MAKER-00104 V1 比较资格。 | **查看候选的发行与穿戴** → [S08.07/5](prototype/index.html#S08.07/5) · **查看发布基线门禁** → [S08.07/4](prototype/index.html#S08.07/4) |
+| [S08.07/4](prototype/index.html#S08.07/4) | Maker Creator · 05c0cea · V1 External admission Disabled | 基线发布源的 External admission 为 Disabled。External 产品的 Review Item Product 灰置。 | **查看候选路径** → [S08.07/5](prototype/index.html#S08.07/5) · **回私有衣柜** → [S08.07/2](prototype/index.html#S08.07/2) |
+| [S08.07/5](prototype/index.html#S08.07/5) | Maker Creator · 7ff6408 · Issue Item | Maker Creator 创建精确匹配 Release 和 Signal 槽的 External Product，然后向 OC Owner 发行。 | **切 OC Owner 打开实例** → [S08.07/6](prototype/index.html#S08.07/6) |
+| [S08.07/6](prototype/index.html#S08.07/6) | OC Owner · Components · 同一 Soul 已穿戴 | 从 My Souls 的 Components 打开实例，选择 Wayfinder 的 Wardrobe 并确认 Equip component。刷新后保持该实例和原图。 | **查看另一来源的收件与退出** → [W13.10/1](prototype/index.html#W13.10/1) |
+
+**使用结果** 原 Soul 永久启用衣柜。候选可在精确发布源发行实例给 OC Owner 并实际穿戴。
+
+**退出和恢复** 部分确认后从 Saved requests 继续同一请求。发布和发行走各自审阅。
+
+**验收** 同一 Soul、State、来源 V1 与原图。核对私有自用、可选发布、独立 Product 和 Item。
+
+### W13.08 · 买付费 Pack 后出售同一 Soul
+
+OC Owner 持有 SOUL-DEMO-TINY，可购买并使用付费 Pack。 默认钱包为 **OC Owner**。从 **Soul → Wardrobe → Named loadouts** 进入。
+
+| 屏 | 钱包和画面 | 操作与结果 | 按钮与下一屏 |
+| --- | --- | --- | --- |
+| [W13.08/1](prototype/index.html#W13.08/1) | OC Owner · Buy access · PACK-ARCHIVE | 购买后钱包获得 Pass，另确认 Attach to Soul。 | **看附加后穿戴并保存** → [W13.08/2](prototype/index.html#W13.08/2) |
+| [W13.08/2](prototype/index.html#W13.08/2) | OC Owner · Wardrobe · Pack 已穿戴 | 当前画面使用该 Pack，Private look 已写入当前持有期待用。 | **查看挂牌确认** → [W13.08/3](prototype/index.html#W13.08/3) |
+| [W13.08/3](prototype/index.html#W13.08/3) | OC Owner · Listed · 14 demo USDC | 卖家挂牌确认后 Pack 穿戴清空，附加引用保留至成交。 | **切 Market Buyer 买入并穿戴** → [W13.08/4](prototype/index.html#W13.08/4) |
+| [W13.08/4](prototype/index.html#W13.08/4) | Market Buyer · Buyer workspace · Phantom Scope B | 买家从市场买入，同一 Soul 进入持有期 1。刷新后读到新穿戴，旧私有库及附加均为空。 | **切回卖家查 Pass** → [W13.08/5](prototype/index.html#W13.08/5) |
+| [W13.08/5](prototype/index.html#W13.08/5) | Former holder · Seller · 钱包 Pass 仍在 | 原 OC Owner 可查看同一 Pass。买家的 Soul 无法作为卖家应用目标。 | **回到买家工作台** → [W13.08/4](prototype/index.html#W13.08/4) |
+
+**使用结果** 买家接同一 Soul 并实际换装。卖家刷新后仍可查钱包 Pass。
+
+**退出和恢复** 按买家成交回执回同一 Wardrobe，按卖家账户入口查询 Pass。
+
+**验收** 区分钱包 Pass、附加引用、当前穿戴和私人库。挂牌与成交各记录时点。
+
+### W13.09 · 发布 V2 后旧 V1 Soul 继续穿戴
+
+Maker Creator 控制精确 MAKER-TINY V1。OC Owner 持有已绑定 V1 的旧 Soul。 默认钱包为 **Maker Creator**。从 **Soul → Wardrobe → Named loadouts** 进入。
+
+| 屏 | 钱包和画面 | 操作与结果 | 按钮与下一屏 |
+| --- | --- | --- | --- |
+| [W13.09/1](prototype/index.html#W13.09/1) | Maker Creator · Publish release · MAKER-TINY V2 | 从 Maker 工作台 Commerce 审阅下一版本，确认 V2 发布并打开 V2 Player。 | **确认发布并核对版本** → [W13.09/2](prototype/index.html#W13.09/2) |
+| [W13.09/2](prototype/index.html#W13.09/2) | Maker Creator · Release v2 · Player 入口 | 新 Release 已可打开。沿旧持有人的工作台读 SOUL-DEMO-TINY。 | **切 OC Owner 回 V1 衣柜** → [W13.09/3](prototype/index.html#W13.09/3) |
+| [W13.09/3](prototype/index.html#W13.09/3) | OC Owner · Wardrobe · V1 兼容样式读回 | 从旧 Soul 穿戴 Phantom Scope B，刷新读回装备 revision 2 和 V1 明确绑定。继续到同一冻结包的 V1／V2 独立装备对照。 | **查看冻结包 Pack／Item 兼容** → [W13.09/4](prototype/index.html#W13.09/4) · **回 Maker 发布结果** → [W13.09/2](prototype/index.html#W13.09/2) |
+| [W13.09/4](prototype/index.html#W13.09/4) | OC Owner · 7ff6408 · 旧 V1 Soul 的 Pack 与 Item | 发布 V2 后生成准确的两版 Pack 和 Item。旧衣柜只列 V1 Pack，阻止 V2 Item，实际穿戴 V1 Item 并刷新读回。 | **回旧 V1 衣柜** → [W13.09/3](prototype/index.html#W13.09/3) |
+
+**使用结果** 发布 V2 后，旧 Soul 仍能穿戴 V1 兼容样式并刷新读回。
+
+**退出和恢复** 从新发布回执检查 V2。切实际 OC Owner 回旧 Soul 的 Wardrobe。
+
+**验收** 独立检查最高发布版本与旧 Soul 绑定版本，确认同原封面和原成图。
+
+### W13.10 · 旧 Maker 撤销与候选 Product 归档
+
+独立实例已真实发行给 OC Owner，且确认穿戴、保存私有引用。 默认钱包为 **OC Owner**。从 **Soul → Wardrobe → Named loadouts** 进入。
+
+| 屏 | 钱包和画面 | 操作与结果 | 按钮与下一屏 |
+| --- | --- | --- | --- |
+| [W13.10/1](prototype/index.html#W13.10/1) | OC Owner · External Item · Issued and equipped | 基线和冻结构建都从精确 MAKER-TINY V1 Product 向 OC Owner 发出对应实例，再到目标 Soul 的 Gear 实际穿戴。 | **走基线 Maker 撤销** → [W13.10/2](prototype/index.html#W13.10/2) · **走新 Product 归档** → [W13.10/4](prototype/index.html#W13.10/4) · **查看历史撤销迁移** → [W13.10/7](prototype/index.html#W13.10/7) |
+| [W13.10/2](prototype/index.html#W13.10/2) | OC Owner · 05c0cea · Revoked · 已装保留 | Maker Creator 对已批准的 External Product 确认撤销。刷新后已有 Gear 和画布保持。 | **卸下后验证再装门禁** → [W13.10/3](prototype/index.html#W13.10/3) |
+| [W13.10/3](prototype/index.html#W13.10/3) | OC Owner · 05c0cea · Revoked · 再装受阻 | 卸下归还同一实例。槽的 Select Style 与私有搭配的应用审核均受门禁限制。 | **查看独立实例成交** → [W13.10/6](prototype/index.html#W13.10/6) · **查看候选归档** → [W13.10/4](prototype/index.html#W13.10/4) |
+| [W13.10/4](prototype/index.html#W13.10/4) | OC Owner · 7ff6408 · Product 控制者归档 | Maker Creator 侧无 Review revocation。由 Product 控制者确认 Archive 后，刷新的 Soul 仍显示已装实例。 | **卸下后验证再装门禁** → [W13.10/5](prototype/index.html#W13.10/5) · **查看旧 Maker 撤销** → [W13.10/2](prototype/index.html#W13.10/2) |
+| [W13.10/5](prototype/index.html#W13.10/5) | OC Owner · 7ff6408 · Archived · 再装受阻 | 卸下后同一 Item 回到原钱包。私有搭配重放及实例再装审核均不可用。 | **查看独立实例成交** → [W13.10/6](prototype/index.html#W13.10/6) · **查看基线门禁** → [W13.10/3](prototype/index.html#W13.10/3) |
+| [W13.10/6](prototype/index.html#W13.10/6) | Market Buyer · Component 成交 · Item 与 Product 分别核对 | Market Buyer 以 6 demo USDC 买下同一实例。Product 仍由 OC Owner 控制，原 Soul 的 Gear 保持空。 | **查看历史撤销迁移** → [W13.10/7](prototype/index.html#W13.10/7) · **回到起点** → [W13.10/1](prototype/index.html#W13.10/1) |
+| [W13.10/7](prototype/index.html#W13.10/7) | OC Owner · 7ff6408 · 迁入历史 Revoked | 冻结包载入基线旧账本。刷新时原 Gear 仍在，卸下归还同一 Item，恢复历史标记后禁止再装和新发行。 | **转手给有同源 V1 的买家** → [W13.10/8](prototype/index.html#W13.10/8) |
+| [W13.10/8](prototype/index.html#W13.10/8) | Market Buyer · 7ff6408 · 买家仍受历史撤销限制 | Market Buyer 独立购买原 Item。打开自己的 MAKER-TINY V1 衣柜，Gear 明确显示 admission revoked，Select Style 保持禁用。 | **回到迁移判断** → [W13.10/7](prototype/index.html#W13.10/7) |
+
+**使用结果** 旧版撤销准入和候选归档各自检查保留、退出、应用门禁与实例转让。
+
+**退出和恢复** 按构建选择对应控制入口，回同一 Soul 并卸下，再用原实例交易。
+
+**验收** 独立 Item 的持有人、装备槽和 Product 控制者单独验证。
