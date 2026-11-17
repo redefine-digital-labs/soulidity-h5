@@ -12,7 +12,7 @@ import { Navbar } from './vendor/soulidity-navbar'
 import { FlowBar } from './vendor/flow-bar'
 import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
 
-import { equipmentSlots } from './equipment'
+import { equipmentSlots, isPaidPack, soulPackCompatible } from './equipment'
 import scenes from './journey-scenes.json'
 
 const names = Object.entries(roles)
@@ -135,7 +135,7 @@ function App() {
     player: <Player key={id + '/' + extra + '/' + detail} id={id} pinned={extra} initialPack={detail} />, items:<ItemStudio key={id + '/' + extra} id={id} pinned={extra} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} targetId={extra} />, docs: <Resource page="ac-docs" />,
   }
   const so = {
-    home: <Home />, market: <Market section={id} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} />,
+    home: <Home />, market: <Market section={id} packId={extra} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} packId={detail} />,
     wardrobe: <Wardrobe id={id} initialPack={extra} />, 'wardrobe-setup': <WardrobeSetup key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} market targetId={extra} />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
     collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: <Resource page="community" />,
     docs: <Resource page="so-docs" />, linked: <Resource page={id} />,
@@ -281,8 +281,15 @@ function Resource({ page }) {
       <Row>{ac ? <External to="https://animacraft.soulidity.ai/#docs">Animacraft Docs</External> : <><External to="https://soulidity.ai/resources">Soulidity Resources</External><External to="https://soulidity.ai/community">Community</External><External to="https://soulidity.ai/download">Desktop download</External></>}</Row></section>
   </main>
 }
-function resultLinks(record) {
+function resultLinks(record, state) {
   const r = record.results
+  const packId = record.returnTo?.match(/^\/ac\/player\/[^/]+\/v\d+\/([^/]+)$/)?.[1]
+    || record.returnTo?.match(/^\/so\/soul\/[^/]+\/[^/]+\/([^/]+)$/)?.[1]
+  const pack = packId && state.packs.find(candidate => candidate.id === packId)
+  const soul = ownerAsset(state,'soul',r.soulId || (record.payload.type === 'soul' && r.assetId))
+  const canContinue = pack?.status === 'Published' && !pack.offerPaused && isPaidPack(pack)
+    && state.connected && soul?.owner === state.role && soul.price == null && soulPackCompatible(pack,soul)
+  const packLinks = canContinue ? [['Continue to Pack offer','/so/pack/' + pack.id + '/' + soul.id]] : []
   if (r.productId) return [...(r.assetId ? [['Open issued Item','/so/item/' + r.assetId],['Wallet Components','/so/mine/components']] : []),
     ['Open Item Product','/ac/product/' + r.productId],['Return to original page',record.returnTo]]
   if (record.kind === 'packAccess' && r.soulId) {
@@ -303,10 +310,16 @@ function resultLinks(record) {
     if (record.kind === 'buyContent') return [['Read unlocked content',record.returnTo],['Return to original page',record.returnTo],['View Soul','/so/soul/' + r.soulId]]
     if (record.kind === 'grant' && record.payload.scopes.includes('append-memory')) return [['Open Memory','/so/soul/' + r.soulId + '/memory'],['Return to original page',record.returnTo]]
     if (record.kind === 'memory') return [['Open Memory','/so/soul/' + r.soulId + '/memory'],['Return to original page',record.returnTo]]
-    if (record.kind === 'complete') return [['Open in Soulidity','/so/soul/' + r.soulId],['My Souls','/so/mine'],['Return to Player',record.returnTo],['Back to Maker','/ac/maker/' + record.payload.makerId]]
+    if (record.kind === 'complete') {
+      return [
+        ...packLinks,
+        ['Open in Soulidity','/so/soul/' + r.soulId],['My Souls','/so/mine'],
+        ['Return to Player',record.returnTo],['Back to Maker','/ac/maker/' + record.payload.makerId],
+      ]
+    }
     return [['View Soul','/so/soul/' + r.soulId],...(record.payload.uploadedWardrobe ? [['Open Wardrobe','/so/wardrobe/' + r.soulId]] : []),['My Souls','/so/mine'],['Return to original page',record.returnTo]]
   }
-  if (r.assetId) return [['View ' + (r.delivery === 'collection' ? 'Collection Right' : 'asset'), '/so/' + (record.payload.type === 'collection' ? 'collection' : record.payload.type) + '/' + r.assetId], ['My Souls','/so/mine']]
+  if (r.assetId) return [...packLinks,['View ' + (r.delivery === 'collection' ? 'Collection Right' : 'asset'), '/so/' + (record.payload.type === 'collection' ? 'collection' : record.payload.type) + '/' + r.assetId], ['My Souls','/so/mine']]
   return [['Return to original page',record.returnTo]]
 }
 export function RecoveryBackup({ record }) {
@@ -381,7 +394,7 @@ function RequestPage({ record: r }) {
     if (cmd === 'resume' && next?.status === 'unknown') app.flash('The original signature is still pending. Query it to recover the receipt.')
     if (['confirm','resume','query'].includes(cmd)) setOutcome('confirm')
   }
-  const links = final ? resultLinks(r) : []
+  const links = final ? resultLinks(r,app.state) : []
   const flow = stages[r.kind]
   const staleListing = r.status === 'failed' && r.errorCode === 'STALE_EQUIPMENT_QUOTE'
   const staleQuote = !final && !['archived','unknown'].includes(r.status) && requestQuoteIssue(app.state,r)
