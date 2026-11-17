@@ -1,0 +1,42 @@
+{
+  "officialOrigin": "https://www.soulidity.ai",
+  "browser": "157.0.8103.79",
+  "scope": "Read-only disconnected browser. No wallet connection or signature.",
+  "attempts": [
+    {
+      "path": "/market",
+      "stage": "first direct navigation",
+      "passed": false,
+      "waitUntil": "domcontentloaded",
+      "timeoutMs": 15000,
+      "error": "page.goto: Timeout 15000ms exceeded.",
+      "source": "preceding read-only browser run"
+    },
+    {
+      "path": "/market",
+      "observedAt": "2026-11-17T17:17:44.695Z",
+      "waitUntil": "commit",
+      "timeoutMs": 25000,
+      "status": 200,
+      "passed": false,
+      "error": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main').first() to be visible\u001b[22m\n",
+      "url": "https://www.soulidity.ai/market"
+    },
+    {
+      "path": "/my-souls",
+      "observedAt": "2026-11-17T17:18:00.502Z",
+      "waitUntil": "commit",
+      "timeoutMs": 25000,
+      "status": 200,
+      "headings": [],
+      "buttons": [],
+      "url": "https://www.soulidity.ai/my-souls",
+      "screenshot": "my-souls-390.png",
+      "passed": false,
+      "observation": "Screenshot visually inspected. Header is rendered but main is still Loading; business page was not verified.",
+      "verification": "loading-shell-only"
+    }
+  ],
+  "faults": [],
+  "businessUiVerified": false
+}

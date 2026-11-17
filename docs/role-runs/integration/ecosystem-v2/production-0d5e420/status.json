@@ -1,0 +1,38 @@
+{
+  "scope": "H5 behavior and UI handoff to official frontend, SDK and contract engineering",
+  "officialOrigin": "https://www.soulidity.ai",
+  "h5ProductCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "firstRoundEvidence": "ffe1b2767c81cb03dde69295f699215480f565de",
+  "secondRoundEvidence": "c1a0ab2",
+  "releasePreparation": "ce73db24568f70fb8bb3a66ae8f9e0da7bcad5cc",
+  "officialCandidateSource": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/source",
+  "officialCandidateBaseCommit": "e8afd0a2193cf2c7c0a8a23c23f5f4db2a4b3bc2",
+  "handoffFiles": [
+    "README.md",
+    "route-map.json",
+    "acceptance-cases.json",
+    "source-readback.json",
+    "official-readback.json",
+    "browser-readback.json"
+  ],
+  "progress": {
+    "h5ProductBehavior": "reference pinned to two accepted rounds",
+    "productionPublicAssetIdentity": "verified",
+    "fourJourneyMapping": "recorded",
+    "counterexamples": 26,
+    "officialSourceReceived": true,
+    "officialFrontendSdkContractCandidate": "being implemented by original responsible engineering chats",
+    "candidateBrowserReplay": "awaiting built candidate",
+    "disconnectedCurrentSiteUi": "market timeout and my-souls loading shell recorded",
+    "mainnetPaidTransactionReceipts": "awaiting exact unsigned transaction parameters and authorized holder signatures"
+  },
+  "responsibleChats": {
+    "integration": "01a1c121-e8cb-7021-9fee-dfa7b7d5f843",
+    "officialEngineering": "01a148ad-a1f7-7c90-972e-73f22405bb81",
+    "wardrobeEquipment": "01a14990-feee-76e0-862a-3437225f666f",
+    "tradeSettlement": "01a14991-0105-78b0-b492-42aef68f1cba",
+    "packContractSdk": "01a14990-fcef-7300-803f-ec769f9f04de",
+    "release": "01a1c0dc-6642-7c71-899c-2b12c919a245"
+  },
+  "preparedUnsignedTransactions": []
+}

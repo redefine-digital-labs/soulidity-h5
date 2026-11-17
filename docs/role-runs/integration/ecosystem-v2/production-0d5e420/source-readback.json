@@ -1,0 +1,223 @@
+{
+  "observedAt": "2026-11-17T20:17:43.714686+03:00",
+  "canonicalCrossCheck": {
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/SoulidityWorkspace/repositories/soulidity-contracts",
+    "head": "e3cd2e055b148631ab25999539efb975cd0b1493",
+    "files": [
+      {
+        "path": "web/app/souls/[id]/sell/page.tsx",
+        "sha256": "5f17a57605a5bf729e4058ff216ea3dbcb55396d4051f983b86ba3d9d5e2f25c",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-selected-soul-sale.ts",
+        "sha256": "09841db8c61a56ab0a136f0fc54c24fdfd98a1a751a722dc562b89cf9ab3c965",
+        "matchesHead": true
+      }
+    ]
+  },
+  "demoSource": {
+    "commit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+    "files": {
+      "src/model.js": "24845f6102366ea83720de5f07e01338342eb243b3f1120d1e67bb15383082cd",
+      "src/equipment.js": "20bf41fceeb469bc5dab7d7959ed51c50fdbff802e75c8754662531a3c76fce6",
+      "src/equipment-ui.jsx": "bbca468eab31cc79d552541d816e26de2fe4386877b6cb1470afe47b30b221e3",
+      "src/soulidity.jsx": "e7c71e53dd7fcf3d5d4c0de86973e95f0c0ba2ace2754e057bd70e5f5571ea44",
+      "src/trade.jsx": "78bed1bce0f97cf8fa5364a3ec0ccb42058556ceda7bb66e095251aa06d54559",
+      "qa/journey-integrated.mjs": "31b723c6461973cd703cc73034b75255a19f8e12d1681fd141a0fe46d92ae652"
+    }
+  },
+  "relationshipToLive": "Source baseline and live asset identity are separately recorded. An exact production build/source correspondence remains to be supplied by official engineering.",
+  "historicalVerifiedProduct": {
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity \u5408\u7ea6/release/sprint-01/verified-product",
+    "head": "ed4da60c5d793bddb2dc29284966dd971ec2a13d",
+    "files": [
+      {
+        "path": "web/app/market/page.tsx",
+        "sha256": "a735af87348f673308706ef4894ad98e69f266e56d086021243e50a8122bc1c9",
+        "matchesHead": true
+      },
+      {
+        "path": "web/app/souls/[id]/page.tsx",
+        "sha256": "b63f71c61dbea0a82395e84c2bf14fa254e1bfbe9bcadf9e0e1606eaf70e893b",
+        "matchesHead": true
+      },
+      {
+        "path": "web/app/souls/[id]/sell/page.tsx",
+        "sha256": "5f17a57605a5bf729e4058ff216ea3dbcb55396d4051f983b86ba3d9d5e2f25c",
+        "matchesHead": true
+      },
+      {
+        "path": "web/app/souls/[id]/buy/page.tsx",
+        "sha256": "66b238f10df2d8a3e18f00fc91e2e714d5e1b118fb7fd0db67229212a4080317",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/native-wardrobe.tsx",
+        "sha256": "323d1e94e4862522478d0eda9dc21923f6b67d2e395ea4b12c7dca66a1b2ad69",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/native-equipment-preview.tsx",
+        "sha256": "d8eb94ce45b5e22b3a229e3e6b9d027c7d5c4670eb202a7be4caa896c50e4f18",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/native-original-preview.tsx",
+        "sha256": "6c8b9c535e70d0f1012c307188fb2c5b746ddb0f03adb49cbd0f476e26caae15",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/native-listing-quote.tsx",
+        "sha256": "a9d6bfd08111215523bd5af8f69ce2f787fb8608453daf6fa7073a8cb066ad5b",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-equipment-pack.ts",
+        "sha256": "65ca72b9454ca9890fd649b957a1504c640eb604ab864d9d6cdf261e8da263ed",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/equipment-eligibility.ts",
+        "sha256": "24ba55615a22f9ca34008990a1e8f5c81b4e82986a8516ac1d80ea5d60837e2b",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-selected-soul-sale.ts",
+        "sha256": "09841db8c61a56ab0a136f0fc54c24fdfd98a1a751a722dc562b89cf9ab3c965",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-market-list-snapshot.ts",
+        "sha256": "fec07278e9bc1fcd0349e2a8000fad7913934e0ca09e6fc28f9f3a68974651a9",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-receive.ts",
+        "sha256": "f432d4f685450604176707a1dad76576908be7d7b7e826ff8ebb6fcbe271fbe3",
+        "matchesHead": true
+      },
+      {
+        "path": "packages/soulidity-sdk/src/tx/animacraft-selected-soul-sale-v8.ts",
+        "sha256": "60a78c3879022fa19cd21828c645d38e44043f8519ad79dbf1f5d0cb257d1b3c",
+        "matchesHead": true
+      },
+      {
+        "path": "move/soulidity/sources/animacraft_equipment_adapter_v8.move",
+        "sha256": "01dad02dfd2483479fc4e0ed39bc2d1b4ac7f7391b170c44e9207509862256aa",
+        "matchesHead": true
+      }
+    ]
+  },
+  "officialEngineeringSource": {
+    "observedAt": "2026-11-17T20:19:28.297784+03:00",
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/source",
+    "head": "e8afd0a2193cf2c7c0a8a23c23f5f4db2a4b3bc2",
+    "files": [
+      {
+        "path": "web/app/market/page.tsx",
+        "sha256": "850183442c6461ca696b22fb2873ceec6b42f11a5a55fc0e702a1619db17a9ec",
+        "headSha256": "850183442c6461ca696b22fb2873ceec6b42f11a5a55fc0e702a1619db17a9ec",
+        "matchesHead": true
+      },
+      {
+        "path": "web/app/souls/[id]/page.tsx",
+        "sha256": "fc853b432fc1af36efb5a4cde76f16cbe820a2943bb0eee433ecb29d7a5fa5a1",
+        "headSha256": "fc853b432fc1af36efb5a4cde76f16cbe820a2943bb0eee433ecb29d7a5fa5a1",
+        "matchesHead": true
+      },
+      {
+        "path": "web/app/souls/[id]/sell/page.tsx",
+        "sha256": "17938055748c0dcba18e86a585d994a5bdcc0e90d0a62b7c62b624fc2935a563",
+        "headSha256": "17938055748c0dcba18e86a585d994a5bdcc0e90d0a62b7c62b624fc2935a563",
+        "matchesHead": true
+      },
+      {
+        "path": "web/app/souls/[id]/buy/page.tsx",
+        "sha256": "6daba4f64757f747e1a664ca41b87bb296cbb23a995fe71faf92d985d1a9a25d",
+        "headSha256": "6daba4f64757f747e1a664ca41b87bb296cbb23a995fe71faf92d985d1a9a25d",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/native-wardrobe.tsx",
+        "sha256": "8f0cbded172f7ba42e9bc719aaea99e06af6b73ef185427d26731a4ff5d92d4a",
+        "headSha256": "8f0cbded172f7ba42e9bc719aaea99e06af6b73ef185427d26731a4ff5d92d4a",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/native-equipment-preview.tsx",
+        "sha256": "232acd6e910c4e6069a72b5937961e15e8adfad792af2fc843154335cfad633c",
+        "headSha256": "232acd6e910c4e6069a72b5937961e15e8adfad792af2fc843154335cfad633c",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/native-original-preview.tsx",
+        "sha256": "645385ab11feb098f7f6a717969101e314ed985c5c96d9cff54b9e023269d276",
+        "headSha256": "645385ab11feb098f7f6a717969101e314ed985c5c96d9cff54b9e023269d276",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/native-listing-quote.tsx",
+        "sha256": "a9d6bfd08111215523bd5af8f69ce2f787fb8608453daf6fa7073a8cb066ad5b",
+        "headSha256": "a9d6bfd08111215523bd5af8f69ce2f787fb8608453daf6fa7073a8cb066ad5b",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-equipment-pack.ts",
+        "sha256": "65ca72b9454ca9890fd649b957a1504c640eb604ab864d9d6cdf261e8da263ed",
+        "headSha256": "65ca72b9454ca9890fd649b957a1504c640eb604ab864d9d6cdf261e8da263ed",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/equipment-eligibility.ts",
+        "sha256": "24ba55615a22f9ca34008990a1e8f5c81b4e82986a8516ac1d80ea5d60837e2b",
+        "headSha256": "24ba55615a22f9ca34008990a1e8f5c81b4e82986a8516ac1d80ea5d60837e2b",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-selected-soul-sale.ts",
+        "sha256": "09841db8c61a56ab0a136f0fc54c24fdfd98a1a751a722dc562b89cf9ab3c965",
+        "headSha256": "09841db8c61a56ab0a136f0fc54c24fdfd98a1a751a722dc562b89cf9ab3c965",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-market-list-snapshot.ts",
+        "sha256": "fec07278e9bc1fcd0349e2a8000fad7913934e0ca09e6fc28f9f3a68974651a9",
+        "headSha256": "fec07278e9bc1fcd0349e2a8000fad7913934e0ca09e6fc28f9f3a68974651a9",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/animacraft/native-receive.ts",
+        "sha256": "f432d4f685450604176707a1dad76576908be7d7b7e826ff8ebb6fcbe271fbe3",
+        "headSha256": "f432d4f685450604176707a1dad76576908be7d7b7e826ff8ebb6fcbe271fbe3",
+        "matchesHead": true
+      },
+      {
+        "path": "packages/soulidity-sdk/src/tx/animacraft-selected-soul-sale-v8.ts",
+        "sha256": "60a78c3879022fa19cd21828c645d38e44043f8519ad79dbf1f5d0cb257d1b3c",
+        "headSha256": "60a78c3879022fa19cd21828c645d38e44043f8519ad79dbf1f5d0cb257d1b3c",
+        "matchesHead": true
+      },
+      {
+        "path": "move/soulidity/sources/animacraft_equipment_adapter_v8.move",
+        "sha256": "01dad02dfd2483479fc4e0ed39bc2d1b4ac7f7391b170c44e9207509862256aa",
+        "headSha256": "01dad02dfd2483479fc4e0ed39bc2d1b4ac7f7391b170c44e9207509862256aa",
+        "matchesHead": true
+      },
+      {
+        "path": "web/components/souls/scoped-native-wardrobe.tsx",
+        "sha256": "8cb9842b7144fb7ce94d4519cab9c0be364a5aaf341d2fd0fc3fa57af4faae38",
+        "headSha256": "8cb9842b7144fb7ce94d4519cab9c0be364a5aaf341d2fd0fc3fa57af4faae38",
+        "matchesHead": true
+      },
+      {
+        "path": "web/lib/soulidity/browser-wardrobe-release.ts",
+        "sha256": "cf4b41b18d295db6d1f08ddc1c6a741c93278d0739a162a0347dd79b390a9189",
+        "headSha256": "cf4b41b18d295db6d1f08ddc1c6a741c93278d0739a162a0347dd79b390a9189",
+        "matchesHead": true
+      }
+    ],
+    "originReportedByOwner": "Copied from current production j24-h5-website-journeys-20261110.ZbGx7SYt/source for deployment dpl_HDf7bk4wFT42ENC9cqkryWJ3mUow.",
+    "deployedBuildCorrespondence": "Current public entry hash is separately verified. New candidate build and exact source-to-build proof await official engineering."
+  }
+}

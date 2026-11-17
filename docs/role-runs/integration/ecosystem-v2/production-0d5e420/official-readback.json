@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-11-17T20:18:08.406660+03:00",
+  "host": "https://www.soulidity.ai",
+  "scope": "Public HTTP GET. Routes serve SPA HTML. UI rendering and chain transactions require separate evidence.",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "htmlSha256": "facfbd4541897eeaa53cbe8148dbd729437500e05748e7aa9946cf920f870eb6",
+      "entry": "/assets/index-CBtk3R9Y.js"
+    },
+    {
+      "path": "/market",
+      "status": 200,
+      "htmlSha256": "facfbd4541897eeaa53cbe8148dbd729437500e05748e7aa9946cf920f870eb6",
+      "entry": "/assets/index-CBtk3R9Y.js"
+    },
+    {
+      "path": "/my-souls",
+      "status": 200,
+      "htmlSha256": "facfbd4541897eeaa53cbe8148dbd729437500e05748e7aa9946cf920f870eb6",
+      "entry": "/assets/index-CBtk3R9Y.js"
+    },
+    {
+      "path": "/integrations/animacraft",
+      "status": 200,
+      "htmlSha256": "facfbd4541897eeaa53cbe8148dbd729437500e05748e7aa9946cf920f870eb6",
+      "entry": "/assets/index-CBtk3R9Y.js"
+    }
+  ],
+  "asset": {
+    "path": "/assets/index-CBtk3R9Y.js",
+    "status": 200,
+    "sha256": "d72e2baaa12d01872694c12e69d1ec7c5ec936d99008bc57419109ba3c87ade0"
+  },
+  "matchesRecordedProduction": true
+}

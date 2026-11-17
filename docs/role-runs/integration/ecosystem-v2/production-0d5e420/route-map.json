@@ -1,0 +1,95 @@
+{
+  "schema": "soulidity.h5.production-handoff.v1",
+  "observedAt": "2026-11-17T20:19:28.297784+03:00",
+  "h5Commit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "officialOrigin": "https://www.soulidity.ai",
+  "officialEngineeringSource": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/source",
+  "officialSourceBaseCommit": "e8afd0a2193cf2c7c0a8a23c23f5f4db2a4b3bc2",
+  "routeSyntax": "H5 uses hash routes. Production SPA uses pathname routes from web/app. Soul detail Wardrobe uses component state and needs candidate deep-link confirmation.",
+  "journeys": [
+    {
+      "id": "paid-pack",
+      "h5Routes": [
+        "#/so/market/packs",
+        "#/so/pack/{packId}/{soulId}"
+      ],
+      "productionRoutes": [
+        "/market",
+        "/souls/{id}"
+      ],
+      "productionPackPurchaseRoute": null,
+      "status": "purchase entry and chain adapter required",
+      "ui": [
+        "PackOffer",
+        "NativeWardrobePanel",
+        "ScopedNativeWardrobe"
+      ],
+      "reuse": [
+        "web/lib/animacraft/native-equipment-pack.ts",
+        "web/lib/animacraft/equipment-eligibility.ts",
+        "web/lib/soulidity/browser-wardrobe-release.ts"
+      ],
+      "change": "Bind the paid entitlement to the existing exact compatible Soul; revalidate owner and release at execution; inherit after transfer."
+    },
+    {
+      "id": "wardrobe-delivery",
+      "h5Routes": [
+        "#/so/wardrobe/{soulId}",
+        "#/so/soul/{soulId}/sell",
+        "#/so/soul/{soulId}"
+      ],
+      "productionRoutes": [
+        "/my-souls",
+        "/souls/{id}",
+        "/souls/{id}/sell",
+        "/souls/{id}/sell/authorize",
+        "/souls/{id}/buy"
+      ],
+      "status": "existing sale scope conflicts with approved delivery",
+      "reuse": [
+        "web/components/souls/native-wardrobe.tsx",
+        "web/components/souls/native-listing-quote.tsx",
+        "web/components/souls/native-listing-recovery.tsx",
+        "web/components/souls/native-purchase-recovery.tsx"
+      ],
+      "change": "Preserve the Soul-bound inventory, paid Pass and worn instances during listing and sale. Requote after custody or price changes."
+    },
+    {
+      "id": "revocation",
+      "h5Routes": [
+        "#/ac/product/{productId}",
+        "#/so/wardrobe/{soulId}"
+      ],
+      "productionRoutes": [
+        "/souls/{id}"
+      ],
+      "productionAdmissionControllerRoute": null,
+      "status": "current admission checks exist; historical carry and issuance ABI need verification",
+      "reuse": [
+        "web/lib/animacraft/equipment-eligibility.ts",
+        "web/lib/animacraft/native-equipment.ts",
+        "move/soulidity/sources/animacraft_equipment_adapter_v8.move"
+      ],
+      "change": "Keep legitimate historical wear readable through transfer. Recheck current admission only for new equip and issuance, warn before removal."
+    },
+    {
+      "id": "public-showcase",
+      "h5Routes": [
+        "#/so/soul/{soulId}/wardrobe"
+      ],
+      "productionRoutes": [
+        "/souls/{id}"
+      ],
+      "productionShowcaseDeepLink": null,
+      "status": "owner toggle, persistent state and public preview integration required",
+      "reuse": [
+        "web/components/souls/native-original-preview.tsx",
+        "web/components/souls/native-equipment-preview.tsx",
+        "web/components/souls/scoped-native-wardrobe.tsx"
+      ],
+      "change": "Only current owner toggles. Public try-on requires an open listed Soul and public source. Sale closes the Showcase atomically; preview never changes custody or wear."
+    }
+  ],
+  "migration": "Preserve existing PackPassV8 BCS and recovery receipts. No automatic assignment of old wallet Passes to an arbitrary Soul.",
+  "onchainEvidenceStatus": "pending exact mainnet candidate and object map"
+}

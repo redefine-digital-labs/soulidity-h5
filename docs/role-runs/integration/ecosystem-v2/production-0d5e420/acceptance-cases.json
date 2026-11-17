@@ -1,0 +1,417 @@
+{
+  "schema": "soulidity.production.pack-showcase.cases.v1",
+  "productRuleCommit": "6942c3c54d2c2b8a7663789d860715e2a1765962",
+  "reference": "0d5e420 H5 demo behavior. These expected outcomes require actual contract and official UI verification.",
+  "realObjectMap": {
+    "network": "mainnet",
+    "walletA": null,
+    "walletB": null,
+    "soulS1": null,
+    "secondCompatibleSoulS2": null,
+    "makerRelease": null,
+    "paidPackRelease": null,
+    "originalPass": null,
+    "walletOnlyI1": null,
+    "storedI2": null,
+    "wornI3": null,
+    "returnedI4": null,
+    "productAdmission": null,
+    "paymentCoinType": null,
+    "priceAtomic": null,
+    "gasBudgetAtomic": null
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "journey": "paid-pack",
+      "given": "A 尚无兼容 Soul",
+      "action": "浏览付费 Pack",
+      "expected": "无可签购买，链上无授权和扣款",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "P02",
+      "journey": "paid-pack",
+      "given": "A 指定 B 当前持有的 Soul",
+      "action": "准备和执行付费 Pack 购买",
+      "expected": "持有者验证拒绝，状态不变",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "P03",
+      "journey": "paid-pack",
+      "given": "A 持有 Maker V1 的 Soul",
+      "action": "为它买只匹配 V2 的 Pack",
+      "expected": "精确来源或 Part 校验拒绝",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "P04",
+      "journey": "paid-pack",
+      "given": "A 有同版 S1 与 S2",
+      "action": "给 S1 买同一 Pack",
+      "expected": "Pass 只授权 S1，S2 无使用资格",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "P05",
+      "journey": "paid-pack",
+      "given": "S1 已购买",
+      "action": "重复新请求购买同一资格",
+      "expected": "按合约去重，原回执仍可查询，不重复扣款",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "P06",
+      "journey": "paid-pack",
+      "given": "签前取消或签后结果未知",
+      "action": "取消后续办或按原摘要查询",
+      "expected": "取消不扣款，未知结果保持原交易身份并读回一次",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "P07",
+      "journey": "paid-pack",
+      "given": "A 的 S1 已有 Pass",
+      "action": "把同一 S1 卖给 B，B 换装并冷刷新",
+      "expected": "原 Pass 可用，保留原付款记录，B 无第二笔购买",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "P08",
+      "journey": "paid-pack",
+      "given": "旧钱包 Pass 缺少明确 Soul 指派",
+      "action": "载入升级后的钱包和旧请求",
+      "expected": "保留原 Pass 和收据，未授权任意 Soul",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "P09",
+      "journey": "paid-pack",
+      "given": "另一钱包或 ownership epoch 已变化",
+      "action": "执行准备好的购买",
+      "expected": "链上当前持有者检查拒绝",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "W01",
+      "journey": "wardrobe-delivery",
+      "given": "A 的 S1 和四个明确 Item",
+      "action": "I1 只试穿，I2 收纳，I3 实穿，I4 入衣柜再取回",
+      "expected": "只有 I2/I3 实际归 S1，I1/I4 留 A 钱包",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "W02",
+      "journey": "wardrobe-delivery",
+      "given": "S1 有 Pass、I2/I3 和固定搭配",
+      "action": "挂牌及 B 买前确认",
+      "expected": "双方读回同一版本、同一交付清单及穿戴位置",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "W03",
+      "journey": "wardrobe-delivery",
+      "given": "S1 已挂牌",
+      "action": "直接改穿戴或取回已报价 Item",
+      "expected": "按合约冻结规则拒绝，先撤单后再调整",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "W04",
+      "journey": "wardrobe-delivery",
+      "given": "B 已准备旧报价",
+      "action": "A 撤单取回一件、改价再挂牌",
+      "expected": "旧报价在合约执行时拒绝，B 复核新清单和金额",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "W05",
+      "journey": "wardrobe-delivery",
+      "given": "B 以最新报价成交 S1",
+      "action": "双方冷刷新、B 装收纳件并切回原 Pack",
+      "expected": "S1、原 Pass、I2/I3 与原穿戴准确，I1/I4 仍在 A 钱包",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "W06",
+      "journey": "wardrobe-delivery",
+      "given": "可取回与永久绑定装备并存",
+      "action": "尝试取回各类 Item",
+      "expected": "可取回件真实入当前主人钱包，永久绑定件按既定规则拒绝",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "W07",
+      "journey": "wardrobe-delivery",
+      "given": "同一 Soul 的交易超时或重复恢复",
+      "action": "用原交易摘要读回 A/B 与钱款",
+      "expected": "原对象及 settlement 一致，拒绝旧持有者后续管理",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "R01",
+      "journey": "revocation",
+      "given": "C03 原准入有效时已穿 I3，随后撤销",
+      "action": "A/B 买卖同一 S1 后冷刷新",
+      "expected": "保持相同穿戴实例，不因转手重新发行或重新装",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "R02",
+      "journey": "revocation",
+      "given": "已撤销的原穿戴 I3",
+      "action": "确认提示后主动卸下，再尝试重装",
+      "expected": "先提示，卸下保留真实归属，新装因当前准入被拒绝",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "R03",
+      "journey": "revocation",
+      "given": "已撤销的 I2 仅收纳",
+      "action": "随 S1 成交后 B 尝试穿戴",
+      "expected": "交付同实例，但新装仍受限",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "R04",
+      "journey": "revocation",
+      "given": "撤销前的旧 Product 与发行请求",
+      "action": "撤销后继续新发行或旧请求执行",
+      "expected": "按对应合约谱系拒绝新发行，原发行回执仍能查",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "S01",
+      "journey": "public-showcase",
+      "given": "S1 有真实来源与可公开样式",
+      "action": "A 开关，B 尝试改开关，A ownership epoch 改变后重试旧请求",
+      "expected": "仅当前主人可持久化状态，旧主人/旧 epoch 拒绝",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "S02",
+      "journey": "public-showcase",
+      "given": "S1 已挂牌且开橱窗",
+      "action": "B 用公开样式只读试穿再刷新",
+      "expected": "余额、Pass、Item 归属、实穿和保存状态不变，预览恢复",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "S03",
+      "journey": "public-showcase",
+      "given": "S1 已关窗、已撤单或无公开来源",
+      "action": "访客直链访问试穿",
+      "expected": "按当前状态和内容权限拒绝公共试穿",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "S04",
+      "journey": "public-showcase",
+      "given": "S1 开窗且有原 Pass 和衣柜",
+      "action": "B 买入 S1",
+      "expected": "同一次真实交割关闭橱窗，B 仍能用自己的衣柜",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "S05",
+      "journey": "public-showcase",
+      "given": "B 接手后再次挂牌",
+      "action": "A 直链访问原公开橱窗",
+      "expected": "保持关闭，只有 B 可主动重新打开",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    },
+    {
+      "id": "S06",
+      "journey": "public-showcase",
+      "given": "320px 与 390px 手机",
+      "action": "从真实市场与详情进入各业务",
+      "expected": "标签、授权状态、确认清单和操作可见可用",
+      "status": "awaiting-production-candidate",
+      "requiredEvidence": [
+        "official origin and deployed entry hash",
+        "candidate source and ABI pins",
+        "same object IDs and versions before and after",
+        "transaction digest and actual effects or chain rejection",
+        "cold UI readback in A and B"
+      ]
+    }
+  ],
+  "signaturePreparation": "Populate the real object map, exact asset/currency/amount, gas quote/budget and simulation before presenting each concrete unsigned transaction to its authorized holder.",
+  "rejectionAccounting": "For submitted failed chain transactions, record actual gas separately from purchase/listing amounts; rejection must not produce the rejected business entitlement or duplicate payment."
+}
