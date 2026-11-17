@@ -17,17 +17,19 @@ import { equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, itemC
 function Tabs({ values, active, onChange }) {
   return <TabStrip className="product-tabs" tabs={values.map(([id,label]) => ({ id,label }))} activeId={active} onChange={onChange} />
 }
-function AssetTile({ asset, type, badge, children }) {
-  return <Tile to={assetRoute(type,asset.id)} src={asset.cover} title={asset.name} subtitle={asset.description || asset.id} badge={badge || typeLabel[type]}>
-    <span className="asset-caption">{asset.price != null ? <strong>{currency(asset.price)}</strong> : <code>{asset.id}</code>}</span>{children || <Link className="small-link" to={assetRoute(type,asset.id)}>View <ChevronRight size={14}/></Link>}
+function AssetTile({ asset, type, badge, children, href }) {
+  const destination = href || assetRoute(type,asset.id)
+  return <Tile to={destination} src={asset.cover} title={asset.name} subtitle={asset.description || asset.id} badge={badge || typeLabel[type]}>
+    <span className="asset-caption">{asset.price != null ? <strong>{currency(asset.price)}</strong> : <code>{asset.id}</code>}</span>{children || <Link className="small-link" to={destination}>View <ChevronRight size={14}/></Link>}
   </Tile>
 }
-const marketTabs = [['souls','Souls'],['collections','Collections'],['components','Components'],['packs','Expansion Packs']]
+const marketTabs = [['souls','Souls'],['collections','Collections'],['components','Components'],['packs','Packs']]
 const marketTypes = { souls: 'soul', collections: 'collection', components: 'item', packs:'pack' }
-export function Market({ section }) {
+export function Market({ section, matchingPackId }) {
   const app = useApp()
   const tab = marketTypes[section] ? section : 'souls'
   const type = marketTypes[tab]
+  const matchingPack = tab === 'souls' && app.state.packs.find(pack => pack.id === matchingPackId)
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState('Newest')
   const [filters, showFilters] = useState(false)
@@ -36,12 +38,16 @@ export function Market({ section }) {
   const max = filter.max ? +filter.max : Infinity
   const set = (k,v) => setFilter(s => ({ ...s,[k]:v }))
   const matching = app.state[tab === 'components' ? 'items' : tab].filter(a => a.price != null && (tab !== 'packs' || a.status === 'Published' && !a.offerPaused) &&
-    a.price >= min && a.price <= max && (!filter.creator || a.creator === filter.creator) && (!filter.origin || tab !== 'souls' || a.origin === filter.origin) &&
+    (!matchingPack || soulPackCompatible(matchingPack,a)) && a.price >= min && a.price <= max && (!filter.creator || a.creator === filter.creator) && (!filter.origin || tab !== 'souls' || a.origin === filter.origin) &&
     [a.name,a.description,a.tags,a.type,a.id].some(s => s?.toLowerCase().includes(search.trim().toLowerCase())))
   if (sort !== 'Newest') matching.sort((a,b) => sort === 'Lowest price' ? a.price-b.price : b.price-a.price)
   return <main className="wrap market">
     <PageTitle label="SOUL MARKET" title="Digital Entity Marketplace" subtitle="Browse and collect AI agents, digital personas, Collection Rights and standalone Components."
       action={<Row><Button variant="outline" to="/so/mine">My Souls</Button><Button to="/so/create/create"><Plus size={15}/> Create Soul</Button></Row>} />
+    {matchingPack && <section className="panel stack"><h2>Souls compatible with {matchingPack.name}</h2>
+      <p>These listed Souls support this Pack’s Maker version and Parts. After receiving one, buy the Pack separately for that Soul.</p>
+      <Row><Button variant="outline" to={'/ac/player/' + matchingPack.makerId + '/v' + (matchingPack.makerVersion ?? 1) + '/' + matchingPack.id}>Create a compatible Soul</Button>
+        <Button variant="outline" to={'/so/pack/' + matchingPack.id}>Back to Pack</Button></Row></section>}
     <div className="market-toolbar"><label className="search-field"><Search size={17}/><input aria-label="Search market" placeholder={'Search ' + tab + '…'} value={search} onChange={e => setSearch(e.target.value)}/></label>
       <Field aria-label="Sort market" label="Sort" value={sort} options={['Newest','Lowest price','Highest price']} onChange={setSort} /><Button variant="outline" onClick={() => showFilters(!filters)}><SlidersHorizontal size={15}/> Filters</Button></div>
     {filters && <section className="panel filter-panel">
@@ -55,7 +61,7 @@ export function Market({ section }) {
     {tab === 'collections' && <Notice>Collection Right listings transfer royalty rights. Individual member Souls have their own listings.</Notice>}
     {tab === 'components' && <Notice>Standalone Components deliver to the buyer wallet. Equipment is managed separately on a compatible Soul.</Notice>}
     {tab === 'packs' && <Notice>Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules.</Notice>}
-    <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} />)}</div>
+    <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} href={matchingPack ? '/so/soul/' + a.id + '/pack/' + matchingPack.id : undefined} />)}</div>
     {!matching.length && <section className="panel empty"><Search size={25}/><h3>No matching listings</h3><p>Change the search or filters to see other assets.</p></section>}
   </main>
 }

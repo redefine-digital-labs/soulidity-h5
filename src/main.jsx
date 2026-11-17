@@ -12,19 +12,20 @@ import { Navbar } from './vendor/soulidity-navbar'
 import { FlowBar } from './vendor/flow-bar'
 import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
 
-import { equipmentSlots } from './equipment'
+import { equipmentSlots, isPaidPack, soulPackCompatible } from './equipment'
 import scenes from './journey-scenes.json'
 
 const names = Object.entries(roles)
 const defaultPath = '/ac/templates'
+const initialSession = () => ({ ...initialState(), connected:false })
 function readState() {
   const value = localStorage.getItem(STORAGE_KEY)
-  if (!value) return initialState()
+  if (!value) return initialSession()
   try {
     const s = JSON.parse(value)
     if (s.version === 1 && Array.isArray(s.requests)) return upgradeState(s)
   } catch {}
-  return initialState()
+  return initialSession()
 }
 const currentPath = () => location.hash.slice(1).split('?')[0] || defaultPath
 function enterJourney() {
@@ -135,7 +136,7 @@ function App() {
     player: <Player key={id + '/' + extra + '/' + detail} id={id} pinned={extra} initialPack={detail} />, items:<ItemStudio key={id + '/' + extra} id={id} pinned={extra} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} targetId={extra} />, docs: <Resource page="ac-docs" />,
   }
   const so = {
-    home: <Home />, market: <Market section={id} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} />,
+    home: <Home />, market: <Market section={id} matchingPackId={extra} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} />,
     wardrobe: <Wardrobe id={id} initialPack={extra} />, 'wardrobe-setup': <WardrobeSetup key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} market targetId={extra} />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
     collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: <Resource page="community" />,
     docs: <Resource page="so-docs" />, linked: <Resource page={id} />,
@@ -164,7 +165,7 @@ function App() {
     {modal === 'reset' && <Modal title="Reset the demo?" onClose={() => setModal('settings')}>
       <p>This clears this preview’s saved creations, holdings, requests and uploaded local files in this browser.</p>
       <FormActions onBack={() => setModal('settings')} back="Keep demo"><Button variant="danger" onClick={async () => {
-        try { await clearLocal(); localStorage.removeItem(STORAGE_KEY); setState(initialState()); nav(defaultPath, true); flash('Demo reset') }
+        try { await clearLocal(); localStorage.removeItem(STORAGE_KEY); setState(initialSession()); nav(defaultPath, true); flash('Demo reset') }
         catch (e) { flash(e.message) }
       }}>Reset demo</Button></FormActions>
     </Modal>}
@@ -281,6 +282,15 @@ function Resource({ page }) {
       <Row>{ac ? <External to="https://animacraft.soulidity.ai/#docs">Animacraft Docs</External> : <><External to="https://soulidity.ai/resources">Soulidity Resources</External><External to="https://soulidity.ai/community">Community</External><External to="https://soulidity.ai/download">Desktop download</External></>}</Row></section>
   </main>
 }
+function receivedPackLinks(record, state) {
+  if (record.kind !== 'buy' || record.payload.type !== 'soul') return []
+  const packId = record.returnTo?.match(/^\/so\/soul\/[^/]+\/pack\/([^/]+)$/)?.[1]
+  const pack = state.packs.find(candidate => candidate.id === packId)
+  const soul = ownerAsset(state,'soul',record.results.assetId)
+  if (!state.connected || soul?.owner !== state.role || soul.price != null
+    || pack?.status !== 'Published' || pack.offerPaused || !isPaidPack(pack) || !soulPackCompatible(pack,soul)) return []
+  return [['Continue to Pack offer','/so/pack/' + pack.id + '/' + soul.id]]
+}
 function resultLinks(record) {
   const r = record.results
   if (r.productId) return [...(r.assetId ? [['Open issued Item','/so/item/' + r.assetId],['Wallet Components','/so/mine/components']] : []),
@@ -381,7 +391,7 @@ function RequestPage({ record: r }) {
     if (cmd === 'resume' && next?.status === 'unknown') app.flash('The original signature is still pending. Query it to recover the receipt.')
     if (['confirm','resume','query'].includes(cmd)) setOutcome('confirm')
   }
-  const links = final ? resultLinks(r) : []
+  const links = final ? [...receivedPackLinks(r,app.state),...resultLinks(r)] : []
   const flow = stages[r.kind]
   const staleListing = r.status === 'failed' && r.errorCode === 'STALE_EQUIPMENT_QUOTE'
   const staleQuote = !final && !['archived','unknown'].includes(r.status) && requestQuoteIssue(app.state,r)
