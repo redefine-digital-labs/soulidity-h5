@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-11-17T17:32:41.897585+00:00",
+  "scope": "Unfrozen implementation readback; not final contract acceptance",
+  "source": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/release/contract-journey/contract-verification/pack-soul-candidate-20261117",
+  "sourceBaseline": "635d4ace22725ffd34bf054b1d643693e5f54951",
+  "contractOwnerChat": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
+  "items": [
+    {
+      "id": "M01",
+      "mappedCases": [
+        "W05",
+        "R01"
+      ],
+      "status": "working-tree-fix-present-awaiting-vm-and-frozen-candidate",
+      "problem": "After transfer, replacing loadout Maker access without updating non-assetized Base selection subjects and commitments prevents matching current proof reads.",
+      "ownerAcknowledged": true,
+      "makerAccessPolicy": "Buyer must satisfy independent Maker access rules with own exact root/pass; no automatic transfer or bypass.",
+      "workingTreeReadback": {
+        "path": "move/animacraft_v8_runtime/sources/runtime_v8.move",
+        "sha256": "d20b0a7d06c7e6f9ba314614d108d5e491fc34fa64b5f8fa41b82c239d835f8e",
+        "function": "refresh_soul_wardrobe_maker_access_v1",
+        "functionSha256": "8e842d05a8d4c005a4b04203a7210c5d5de7b8e0e82e5416a746b9d1efc8fe5a",
+        "requiredCodePresent": [
+          "core_treasury::assert_maker_access_pass_v8(root, access, ctx.sender())",
+          "assert_root_compatibility(",
+          "selection.access_subject = new_pass",
+          "selection.pricing_commitment = new_commitment",
+          "equipment.revision = equipment.revision + 1",
+          "recompute_loadout(equipment)"
+        ]
+      },
+      "expectedValidation": [
+        "Buyer exact MakerPass/root refreshes only matching non-assetized Base access_subject and pricing_commitment; keeps style, slot and asset unchanged.",
+        "Owned Base Item ID remains the stable selection anchor.",
+        "Wrong buyer, wrong root and wrong MakerPass reject.",
+        "Buyer public and protected Base proofs succeed under new own qualification; stale revision or old seller proof rejects.",
+        "Receiving/proof/return/finish combinations satisfy both native update and child-object return obligations."
+      ],
+      "vmEvidence": null,
+      "frozenCommit": null,
+      "productionReceipts": []
+    }
+  ]
+}

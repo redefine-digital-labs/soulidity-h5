@@ -33,7 +33,12 @@
     "officialFrontendSdkContractCandidate": "being implemented by original responsible engineering chats",
     "candidateBrowserReplay": "awaiting built candidate",
     "disconnectedCurrentSiteUi": "market timeout and my-souls loading shell recorded",
-    "mainnetPaidTransactionReceipts": "awaiting exact unsigned transaction parameters and authorized holder signatures"
+    "mainnetPaidTransactionReceipts": "awaiting exact unsigned transaction parameters and authorized holder signatures",
+    "contractImplementationReadback": {
+      "evidence": "implementation-readback.json",
+      "buyerMakerAccessIssue": "owner acknowledged; synchronization and commitment recomputation present in working tree",
+      "vmAndFrozenCandidate": "pending"
+    }
   },
   "responsibleChats": {
     "integration": "01a1c121-e8cb-7021-9fee-dfa7b7d5f843",

@@ -34,3 +34,5 @@ H5 的 setShowcase 校验当前持有者和持有 epoch，执行 Soul 买入时�
 本次官网 HTTP 入口读回通过。Chrome 157 首次直接访问 /market 在 15 秒内未达到 DOMContentLoaded，重试收到 HTTP 200 后等待 main 超时；/my-souls 则读到页头和 Loading，实拍已人工核对，业务页尚未验证。现场留在 [浏览器读回](browser-readback.json) 与 [390px 实拍](my-souls-390.png)。正式候选浏览器验收继续实际验证渲染、四条业务和 320/390 px。 [当前工作状态](status.json)
 
 正式前端第一次入口增量已独立复核：Soul 目标选择器、衣柜直链和详情回归共 **78/78** 通过，六个输入文件在运行前后散列一致。该源码仍在实施，组件测试采用读取与钱包替身，四路径链上验收仍等待配套候选。见 [增量复核记录](frontend-iteration-1/README.md)。
+
+买方换用自身 Maker 资格后的非实例化 Base 穿戴读取已完成一次合约交叉核对。负责人确认原 selection 资格引用需要随之同步，工作树中已出现对应同步和 commitment 重算；正反 VM、protected witness 与 Receiving 组合验证尚待提交。该项继续遵守 Maker 资格独立规则，见 [实施中读回与待验证项](implementation-readback.json)。
