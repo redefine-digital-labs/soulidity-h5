@@ -1,5 +1,9 @@
 # 付费 Pack、衣柜与 Soul 交割
 
+首轮和独立第二轮均通过同一冻结 H5。源码为 `fa692e894aa3e8ac562912f68478d678920de0a7`，原归档有 352 个文件，SHA-256 为 `f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c`。独立轮重新解包，在单独端口核对七项 HTTP 指纹，对应第一轮和第二轮的 18 条业务结果完全一致。 [冻结清单](freeze.json) · [独立复验](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)
+
+首轮在桌面、390px 和 320px 检查了共 17 条角色旅程、C03 历史撤销用例、126 步、14 处目录交接、47 个 H5 链接、61 个生态情境与 Q17 私人收藏的换钱包隔离及刷新恢复。20 项模型检查通过。独立轮另通过 390px 付费 Pack 精确购买和 320px 的历史撤销件收纳后交割。 [本地 H5](http://127.0.0.1:8933/journeys/index.html) · [生态入口](http://127.0.0.1:8933/journeys/ecosystem/index.html) · [模型检查](round-1/model.tap)
+
 依据产品决定 `6942c3c`。新 H5 的按钮和票据统一称 Pack。上轮 `7ff6408` 的运行与截图保留在原冻结和原目录。 [产品规则](https://github.com/redefine-digital-labs/soulidity-h5/blob/6942c3c/docs/ecosystem-roles/Soul-Pack-%E8%A1%A3%E6%9F%9C%E4%B8%8E%E4%BA%A4%E5%89%B2.md)
 
 两个演示钱包使用同一浏览器账本。A 为 OC Owner，B 为 Market Buyer。每条路径从新浏览器上下文开始。钱款、签名与对象 ID 由演示账本生成。

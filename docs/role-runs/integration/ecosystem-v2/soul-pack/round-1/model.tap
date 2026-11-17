@@ -1,0 +1,134 @@
+
+> animacraft-soulidity-full-journey-h5@1.4.0 test
+> node --test qa/model.test.mjs
+
+TAP version 13
+# Subtest: Collection resumes the saved batch without recreating issued members
+ok 1 - Collection resumes the saved batch without recreating issued members
+  ---
+  duration_ms: 3.102666
+  type: 'test'
+  ...
+# Subtest: A stale quote rolls back both payment and delivery
+ok 2 - A stale quote rolls back both payment and delivery
+  ---
+  duration_ms: 0.269625
+  type: 'test'
+  ...
+# Subtest: Full preview uses seven source PNGs and changes only chosen tracks
+ok 3 - Full preview uses seven source PNGs and changes only chosen tracks
+  ---
+  duration_ms: 0.703042
+  type: 'test'
+  ...
+# Subtest: A Collection Right sale changes only right ownership and preserves creator
+ok 4 - A Collection Right sale changes only right ownership and preserves creator
+  ---
+  duration_ms: 0.440416
+  type: 'test'
+  ...
+# Subtest: Current wallet sees an allowed scope while expired and unrelated scopes stay closed
+ok 5 - Current wallet sees an allowed scope while expired and unrelated scopes stay closed
+  ---
+  duration_ms: 0.485333
+  type: 'test'
+  ...
+# Subtest: Proceeds reconcile to the quoted buyer price
+ok 6 - Proceeds reconcile to the quoted buyer price
+  ---
+  duration_ms: 0.049459
+  type: 'test'
+  ...
+# Subtest: Private uploaded source keeps the existing Soul identity and original cover
+ok 7 - Private uploaded source keeps the existing Soul identity and original cover
+  ---
+  duration_ms: 1.068292
+  type: 'test'
+  ...
+# Subtest: A signed paid Pack purchase settles once on the exact Soul and preserves old wallet receipts
+ok 8 - A signed paid Pack purchase settles once on the exact Soul and preserves old wallet receipts
+  ---
+  duration_ms: 0.629792
+  type: 'test'
+  ...
+# Subtest: A saved paid Pack quote cannot settle after an offer change or Soul transfer
+ok 9 - A saved paid Pack quote cannot settle after an offer change or Soul transfer
+  ---
+  duration_ms: 0.422042
+  type: 'test'
+  ...
+# Subtest: Paid Pack style requires the exact Soul pass and is unavailable in Player Complete
+ok 10 - Paid Pack style requires the exact Soul pass and is unavailable in Player Complete
+  ---
+  duration_ms: 1.244625
+  type: 'test'
+  ...
+# Subtest: A third-party author can publish and issue directly for a compatible slot
+ok 11 - A third-party author can publish and issue directly for a compatible slot
+  ---
+  duration_ms: 1.147208
+  type: 'test'
+  ...
+# Subtest: A compatible third-party Pack is published and purchasable immediately
+ok 12 - A compatible third-party Pack is published and purchasable immediately
+  ---
+  duration_ms: 0.996458
+  type: 'test'
+  ...
+# Subtest: Saved approval requests retire without fees and legacy revocation still gates issuance and placement
+ok 13 - Saved approval requests retire without fees and legacy revocation still gates issuance and placement
+  ---
+  duration_ms: 0.373375
+  type: 'test'
+  ...
+# Subtest: Published Maker wardrobe cannot return to fixed through a saved request
+ok 14 - Published Maker wardrobe cannot return to fixed through a saved request
+  ---
+  duration_ms: 0.336625
+  type: 'test'
+  ...
+# Subtest: Older close requests cannot disable a wardrobe and repair of a closed binding is stable
+ok 15 - Older close requests cannot disable a wardrobe and repair of a closed binding is stable
+  ---
+  duration_ms: 0.293292
+  type: 'test'
+  ...
+# Subtest: An unknown signed equipment change blocks an overlapping sale until original readback
+ok 16 - An unknown signed equipment change blocks an overlapping sale until original readback
+  ---
+  duration_ms: 0.682083
+  type: 'test'
+  ...
+# Subtest: The seeded Maker draft is independent of the published wardrobe release on first edit
+ok 17 - The seeded Maker draft is independent of the published wardrobe release on first edit
+  ---
+  duration_ms: 0.103458
+  type: 'test'
+  ...
+# Subtest: Only the Product controller can change lifecycle and archived Items can trade
+ok 18 - Only the Product controller can change lifecycle and archived Items can trade
+  ---
+  duration_ms: 0.964167
+  type: 'test'
+  ...
+# Subtest: Maker access belongs to a wallet and the release in the quote
+ok 19 - Maker access belongs to a wallet and the release in the quote
+  ---
+  duration_ms: 0.388667
+  type: 'test'
+  ...
+# Subtest: Invalid Maker fees block new and legacy publish requests before charging
+ok 20 - Invalid Maker fees block new and legacy publish requests before charging
+  ---
+  duration_ms: 3.497292
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.021334
