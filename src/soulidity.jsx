@@ -59,7 +59,10 @@ export function Market({ section, packId }) {
     {tab === 'packs' && <Notice>Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules.</Notice>}
     {returnPack && <Notice>These Souls support {returnPack.name}. Buy a Soul, then continue from its receipt to purchase the Pack separately. <Link to={'/so/pack/' + returnPack.id}>Return to Pack</Link></Notice>}
     <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} to={returnPack ? '/so/soul/' + a.id + '/info/' + returnPack.id : undefined} />)}</div>
-    {!matching.length && <section className="panel empty"><Search size={25}/><h3>No matching listings</h3><p>Change the search or filters to see other assets.</p></section>}
+    {!matching.length && <section className="panel empty"><Search size={25}/><h3>{returnPack ? 'No compatible Souls are listed' : 'No matching listings'}</h3>
+      <p>{returnPack ? 'Create a Soul with this Pack’s Maker release, then return to buy the Pack.' : 'Change the search or filters to see other assets.'}</p>
+      {returnPack && <Button to={'/ac/player/' + returnPack.makerId + '/v' + (returnPack.makerVersion ?? 1) + '/' + returnPack.id}>Create a compatible Soul</Button>}
+    </section>}
   </main>
 }
 const holdingTabs = [['souls','Owned'],['collections','Collections'],['components','Components'],['packs','Pack access'],['activity','Activity'],['bookmarks','Bookmarks']]
