@@ -1,6 +1,6 @@
 {
   "schema": "soulidity.production-pack.release-state.v1",
-  "observedAt": "2026-11-17T18:26:33.255974+00:00",
+  "observedAt": "2026-11-17T18:31:24.728868+00:00",
   "authorization": {
     "thread": "01a1be38-2e58-77d3-8399-3f4b86bf525a",
     "turn": "01a1ea7a-cc1f-7281-ab2c-dd8c18b88599",
@@ -107,11 +107,14 @@
     "baseline-rollback-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "contract-0a26128-handoff.json": "890701907ddea17f64e6fc67052056b1fcb66551f1ebbbc99d29ac6b32f972bb",
     "current-expected.json": "a4b5a7af95b886741d640f9720382197eb1ced0651a7e10501736e52a587ccf1",
-    "first-round-execution.md": "bffe5bda859a8e1b1a2ca11536d8fb11f4433dd2ca3ad37ba4a80572f01e0be8",
+    "first-round-execution.md": "5c854d1f7bca65935b6d1204a60e551842fd614601470a9278e2d6f96b296738",
     "immutable-current-browser-assets.json": "1c17588cdb4e18a515814d0c6c477a3b3ad0b598489303b5ade48321f8a442c6",
-    "management-a4e7b45-handoff.json": "f11f753f7194a5e0e6d4fd315eb52196a2232e9e2cf1cca33c26727feaa1702c",
+    "management-a4e7b45-handoff.json": "52c2d2c4c83b9ae6d13d7734560fe1f43f8ce218dc0a890ab2e7eefd044dbf97",
     "official-assets-live.json": "7bfc61d8ab634c27cce34dfb5d7556f2cf5b6c66b5470815653eb69d61bb66ec",
     "original-four-blobs-management-readback.json": "ca80ea70dc45426b27be22e5077ca62a8f40c2d4b67f846d8bc6b655d9cc8004",
+    "original-item-and-baseline-review.md": "1d0f5eae65bf957761ab59a867b201161291f0bdaec484528427aba463f192de",
+    "original-player-item-preflight-live.json": "04ce9a1a63bfe7fec25556c07e2bf84f0725d4371aaab7563c8b7be08701ee7c",
+    "original-player-item-preflight-query.json": "aaf9bbe559b8b49642c36b478375fd6d6597877cc81782b5a54427c18195772b",
     "p1-kiosk-chain-live.json": "fe0a2b7267920b339b8fce35c82ed7594be9bb6cbd0519ef0b13da436fd5e898",
     "p1-kiosk-chain-query.json": "5aedfa63fe8110371675c1b72271cdaafa2fa5331e29e42b0380c780776e0442",
     "pack-feb7-freeze-readback.json": "a2c7ddd766330d077de907dfca1f3b6345018a9305eb6429aaadd12a42ccbd0e",
@@ -248,7 +251,14 @@
       "handoff": "management-a4e7b45-handoff.json",
       "patchSha256": "af41f960b6312ca614faf084227eef6c8e526c8fbd4f484089153c7ed07bc57e",
       "targetedPassed": 2184,
-      "finalWebsiteFullRegressionPending": true
+      "finalWebsiteFullRegressionPending": true,
+      "fullWeb": {
+        "passed": 11811,
+        "failed": 3,
+        "baselineReproduced": true,
+        "finalWebsiteDispositionPending": true,
+        "review": "original-item-and-baseline-review.md"
+      }
     }
   },
   "firstRoundExecution": {
@@ -301,5 +311,17 @@
     "distinctBlobs": 4,
     "protectedDecryptionAccepted": false,
     "coldReopenAccepted": false
+  },
+  "originalPlayerItemPreflight": {
+    "checkpoint": 346298035,
+    "evidence": "original-player-item-preflight-live.json",
+    "review": "original-item-and-baseline-review.md",
+    "baseItem": "0x529a7c762afe7d6865a6e33aeaa72a600d37378b9c502536d96654afc298a9a0",
+    "originalPlayer": "0x42091adaa7dc8a9b7ebda561f25991547dd529e0a7c5e302083507b87c3b05f6",
+    "baseEquipLockRevision": "5",
+    "playerCurrentRevision": "6",
+    "baseUnlockRequiredBeforeDeposit": true,
+    "unlocked": false,
+    "deposited": false
   }
 }

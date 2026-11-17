@@ -1,7 +1,7 @@
 {
   "schema": "soulidity.h5.clarity.prerelease.v1",
   "observedAt": "2026-11-17T18:10:45.643720+00:00",
-  "status": "ARCHIVE_IDENTITY_VERIFIED_AWAITING_FIRST_AND_SECOND_ACCEPTANCE",
+  "status": "WITHHELD_ACTION_COPY_MISMATCH_AWAITING_NEW_FREEZE",
   "productCommit": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
   "productBranch": "codex/h5-clarity-20261117",
   "archivePath": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/h5-clarity-integration/outputs/clarity-unified-freeze-1/preview.tar.gz",
@@ -49,5 +49,16 @@
   "sourceRepositoryPushed": false,
   "hostingMetadataOnlyDifference": true,
   "stageTime": "2026-11-17T18:14:25.111852+00:00",
-  "firstAcceptanceEvidenceCommit": "f90da95"
+  "firstAcceptanceEvidenceCommit": "f90da95",
+  "publicationAllowed": false,
+  "withdrawalReason": "Saved outfit Apply to Soul enters preview; text incorrectly implies one direct saved wallet operation",
+  "withdrawalObservedAt": "2026-11-17T18:31:24.724687+00:00",
+  "withdrawalSource": {
+    "thread": "01a1c121-d3ac-71a1-9bc6-8015e3a4ea39",
+    "case": "CL06",
+    "finding": "Independent second round: saved outfit action enters unsaved preview while copy claims direct application",
+    "remaining21CasesEvidenceReportedCollected": true
+  },
+  "sourceCheckoutNoLongerRepresentsThisCandidate": true,
+  "sourceCheckoutReplacedByProductCommit": "c3d332edac88f84b0260119f76fe4c850c588214"
 }

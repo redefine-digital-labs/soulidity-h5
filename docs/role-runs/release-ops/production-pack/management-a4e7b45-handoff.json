@@ -1,5 +1,5 @@
 {
-  "status": "FROZEN_CANDIDATE_FULL_REGRESSION_RUNNING",
+  "status": "FROZEN_VALIDATED_WITH_BASELINE_FAILURES",
   "source": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/source",
   "baseline": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-h5-website-journeys-20261110.ZbGx7SYt/source",
   "scope": [
@@ -15,7 +15,7 @@
   "actualOriginalSoulReadback": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/release/contract-journey/contract-verification/pack-soul-candidate-20261117/evidence/pack-soul/original-soul-mainnet-readback.json",
   "historicalStaticTupleApplicable": false,
   "currentStatus": "IMPLEMENTED_SDK_READER_UI_TESTING",
-  "updatedAt": "2026-11-17T18:22:22.101405+00:00",
+  "updatedAt": "2026-11-17T18:27:32.883794+00:00",
   "branch": "codex/wardrobe-management-20261117",
   "commit": "a4e7b45957d2bc441ee41f33ec58830c81cc3aea",
   "peerReaderCommit": "a3170c7535ee3b9478e9f75119cdfc01cbdccab8",
@@ -104,8 +104,21 @@
       }
     },
     "fullWeb": {
-      "status": "RUNNING",
-      "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/full-web-committed.log"
+      "status": "COMPLETE_WITH_EXISTING_BASELINE_FAILURES",
+      "testFiles": 490,
+      "filesPassed": 487,
+      "filesFailed": 3,
+      "testsPassed": 11811,
+      "testsFailed": 3,
+      "failureNames": [
+        "tests/new-web/collection-create-ui.test.ts > web collection create regression guards > reflects soul listing outcome on the single-soul success page",
+        "tests/new-web/private-bookmark-pages.test.tsx > My Souls preserves owned/listed card actions and the original portfolio summary",
+        "tests/new-web/success-effect-loop-regressions.test.ts > success effect loop regression guards > guards create gas success writes against provider rerenders"
+      ],
+      "evidence": {
+        "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/full-web-committed.log",
+        "sha256": "cab0859d6b6ead68013522a35b12b21a8b448009b381519dfd8c60d63adebdcf"
+      }
     },
     "baselineFailures": [
       "private-bookmark-pages.test.tsx: Listed on Sui copy assertion",
@@ -126,7 +139,8 @@
       "sdk": "Both root and web @soulidity/sdk resolve this candidate packages/soulidity-sdk",
       "animacraftWorkspace": "Explicit original producer peer directory",
       "desktopSeal": "Desktop node_modules resolves existing web dependencies"
-    }
+    },
+    "sourceCommittedAndUnmodified": true
   },
   "actualOriginalLineage": {
     "readback": {

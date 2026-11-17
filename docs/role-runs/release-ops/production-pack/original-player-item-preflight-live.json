@@ -1,0 +1,181 @@
+{
+  "checkedAt": "2026-11-17T18:29:46.790750+00:00",
+  "readOnly": true,
+  "endpoint": "https://graphql.mainnet.sui.io/graphql",
+  "response": {
+    "data": {
+      "chainIdentifier": "4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S",
+      "checkpoint": {
+        "sequenceNumber": 346298035,
+        "digest": "2q8izRfK2sPjN4AYHcUfuLXEaJz6Ris7bVTZWh4hJgkg",
+        "timestamp": "2026-11-17T18:29:45.106Z"
+      },
+      "base": {
+        "address": "0x529a7c762afe7d6865a6e33aeaa72a600d37378b9c502536d96654afc298a9a0",
+        "version": 1076811454,
+        "digest": "CcCsjtaa7b9NUVBw2cukaockizy5PWCiCMSmTUWk9h5J",
+        "owner": {
+          "__typename": "AddressOwner",
+          "address": {
+            "address": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f"
+          }
+        },
+        "asMoveObject": {
+          "contents": {
+            "type": {
+              "repr": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::OwnedBaseItemV8"
+            },
+            "json": {
+              "id": "0x529a7c762afe7d6865a6e33aeaa72a600d37378b9c502536d96654afc298a9a0",
+              "version": "8",
+              "root_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+              "root_version": "1",
+              "root_content_commitment": "LCdEKlh41XYLgk1ocBbqVUV536WkKnRNURm07UPuZcI=",
+              "definition_registry_id": "0x15b2ab00b04f042126f164efb04fb1be608feb5549c51387ee355db1e6186ffe",
+              "pack_registry_id": "0x79f4f053d12c0ea4e9378382148cf23301f8474bf9190abea1dcacff1ea12023",
+              "base_registry_id": "0xc680f6364c0ebbfe78488940fcf5d0bfdf0b12c16e4dd460048c25d987552f75",
+              "part_key": "base",
+              "item_key": "default",
+              "item_payload_commitment": "qmY8b49DqDQfrF8VNj8ofG+gCknRmFwi8SvfmNWWQfI=",
+              "holder": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+              "ownership_epoch": "0",
+              "transferable": true,
+              "equip_lock": {
+                "loadout_id": "0x42091adaa7dc8a9b7ebda561f25991547dd529e0a7c5e302083507b87c3b05f6",
+                "equip_revision": "5",
+                "selection_index": "0"
+              }
+            }
+          }
+        }
+      },
+      "player": {
+        "address": "0x42091adaa7dc8a9b7ebda561f25991547dd529e0a7c5e302083507b87c3b05f6",
+        "version": 1076811454,
+        "digest": "DNZmASmsmZ5SiDig49ky5PLVMSyr7c5BLx9BAc8mPD3w",
+        "owner": {
+          "__typename": "AddressOwner",
+          "address": {
+            "address": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f"
+          }
+        },
+        "asMoveObject": {
+          "contents": {
+            "type": {
+              "repr": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::MakerLoadoutV8"
+            },
+            "json": {
+              "id": "0x42091adaa7dc8a9b7ebda561f25991547dd529e0a7c5e302083507b87c3b05f6",
+              "version": "8",
+              "root_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+              "root_version": "1",
+              "root_content_commitment": "LCdEKlh41XYLgk1ocBbqVUV536WkKnRNURm07UPuZcI=",
+              "definition_registry_id": "0x15b2ab00b04f042126f164efb04fb1be608feb5549c51387ee355db1e6186ffe",
+              "pack_registry_id": "0x79f4f053d12c0ea4e9378382148cf23301f8474bf9190abea1dcacff1ea12023",
+              "maker_access_pass_id": "0x115b7e355773acf50f715f4eff0aafd279c93918df1c9a29cbd5d891fb8e7f28",
+              "maker_access_commitment": "VtG9xhmvcbY/JpKjOhSjkrszI59ayGEIRM524mL30wE=",
+              "holder": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+              "revision": "6",
+              "attached_pack_definitions": [],
+              "definition_slots": [
+                {
+                  "source_definition_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+                  "part_key": "base",
+                  "profile_commitment": "kaGEAbX1I1HKz2CniMzJvtuK20xgVfoWqKoKIboPNPw=",
+                  "start": "0",
+                  "capacity": "1"
+                },
+                {
+                  "source_definition_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+                  "part_key": "gear",
+                  "profile_commitment": "A0h3oNzfgO6boFTy3jvRp/K0L0OYYLcvEeDCqjsd3W8=",
+                  "start": "1",
+                  "capacity": "1"
+                }
+              ],
+              "selections": [
+                {
+                  "selection_index": "0",
+                  "part_key": "base",
+                  "item_key": "default",
+                  "style_key": "default",
+                  "color_channel_key": null,
+                  "swatch_key": null,
+                  "layer_track_key": "base-track",
+                  "asset_blob_id": "vGSoiFf4QiIsnkolTef54l7NMtcLKU6dwkR2pf2kR-MBAQADAA",
+                  "asset_sha256": "+qwWD/1OP4ZDK1mX8BnSTyZ98KNsv2C90ufXzRSxGxk=",
+                  "asset_content_commitment": "a/ktJ79fcJOmuryFbpD9TqJ/4J/hs5LFfMqzonxthi8=",
+                  "source_class": 0,
+                  "source_definition_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+                  "source_semantic_id": "",
+                  "access_subject": "0x529a7c762afe7d6865a6e33aeaa72a600d37378b9c502536d96654afc298a9a0",
+                  "source_epoch": "0",
+                  "pricing_commitment": "bUCL53qOdxY4RiV53yrq2NwEDyTG6cBjJwXYJ97uhBY=",
+                  "protected": false,
+                  "seal_binding_commitment": ""
+                },
+                {
+                  "selection_index": "1",
+                  "part_key": "gear",
+                  "item_key": "violet-ring",
+                  "style_key": "violet-ring-default",
+                  "color_channel_key": null,
+                  "swatch_key": null,
+                  "layer_track_key": "gear-track",
+                  "asset_blob_id": "8-LlPe52tNorwhGH1nAsZ8UO_5ipyPxTVFoTTB9NPIM",
+                  "asset_sha256": "6DvGgkH2NkjnrvlJ+0sJLSiYHvVD0PGnXFmItUCDYak=",
+                  "asset_content_commitment": "6DvGgkH2NkjnrvlJ+0sJLSiYHvVD0PGnXFmItUCDYak=",
+                  "source_class": 2,
+                  "source_definition_id": "0xdc192efe36c691e870cf4578104ea50a80d14d3fde4a24f520cda6dbbc93a665",
+                  "source_semantic_id": "",
+                  "access_subject": "0xcdb46a06ea1329f0722a318ffc5ad34fe1b48f1f8cbfbe30e0135fda71eff1a3",
+                  "source_epoch": "0",
+                  "pricing_commitment": "rNQoWL1j8w0qg8RJrpCf+LFWl122vggv6p0L2/8kfZ8=",
+                  "protected": false,
+                  "seal_binding_commitment": ""
+                }
+              ],
+              "selection_count": "2",
+              "commitment": "Ljncai8tRLRio2l34lsq4J1+6t2Z6ptcg8JkEywOt5Y="
+            }
+          }
+        }
+      },
+      "azure": {
+        "address": "0x150866407857133d6fa7392cb9a96003885836e0b89084ecbedde3f64fc3d9c2",
+        "version": 1076811454,
+        "digest": "2hu3GUB7E7GFqiuawTtmbA5c3DomCpE4AbV3mL8driCZ",
+        "owner": {
+          "__typename": "AddressOwner",
+          "address": {
+            "address": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f"
+          }
+        },
+        "asMoveObject": {
+          "contents": {
+            "type": {
+              "repr": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::OwnedBaseItemV8"
+            },
+            "json": {
+              "id": "0x150866407857133d6fa7392cb9a96003885836e0b89084ecbedde3f64fc3d9c2",
+              "version": "8",
+              "root_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+              "root_version": "1",
+              "root_content_commitment": "LCdEKlh41XYLgk1ocBbqVUV536WkKnRNURm07UPuZcI=",
+              "definition_registry_id": "0x15b2ab00b04f042126f164efb04fb1be608feb5549c51387ee355db1e6186ffe",
+              "pack_registry_id": "0x79f4f053d12c0ea4e9378382148cf23301f8474bf9190abea1dcacff1ea12023",
+              "base_registry_id": "0xc680f6364c0ebbfe78488940fcf5d0bfdf0b12c16e4dd460048c25d987552f75",
+              "part_key": "gear",
+              "item_key": "azure",
+              "item_payload_commitment": "6pcZDPpj2tv1dSaAePepsVWXP7o7lNAzCsaynOMVxuY=",
+              "holder": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+              "ownership_epoch": "0",
+              "transferable": true,
+              "equip_lock": null
+            }
+          }
+        }
+      }
+    }
+  }
+}
