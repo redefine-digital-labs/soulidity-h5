@@ -21,7 +21,7 @@ for(const [group,name] of Object.entries(groups)){
 select.addEventListener('change',()=>{location.hash=h(select.value)})
 function render(){
   const [id,stepText]=location.hash.slice(1).split('/')
-  const scene=byId[id]||byId['B02.01']
+  const scene=byId[id]||byId['B02.06']
   const n=Math.max(1,Math.min(scene.steps.length,Math.trunc(Number(stepText))||1))
   const step=scene.steps[n-1]
   const next=scene.steps[n]
@@ -33,10 +33,10 @@ function render(){
     } else el.removeAttribute('aria-current')
   }
   const src=step.frame?'screens/'+step.frame+'.jpg':''
-  const mobileFrame = /^(m|x390-)/.test(step.frame)
+  const mobileFrame = /^(m|x390-|paid-390-)/.test(step.frame)
   const frame=src?
     '<figure><div class="capture-window" tabindex="0" aria-label="可滚动原界面截图"><img class="'+(mobileFrame?'mobile-frame':'')+'" src="'+src+'" alt="'+text(step.title)+'"></div><figcaption>'+
-    (step.frame.startsWith('b')?'已发布 H5 · 历史回放':step.frame.startsWith('x') ? '集成构建 7ec8ccf · '+(mobileFrame?'390':'1440')+' px' : mobileFrame?'候选 H5 · 390 px':'候选 H5 · 1440 px')+
+    (step.frame.startsWith('b')?'已发布 H5 · 历史回放':step.frame.startsWith('paid-') ? '08 角色构建 f53147b · '+(mobileFrame?'390':'1440')+' px' : step.frame.startsWith('x') ? '集成构建 7ec8ccf · '+(mobileFrame?'390':'1440')+' px' : mobileFrame?'候选 H5 · 390 px':'候选 H5 · 1440 px')+
     ' · <a href="'+src+'" target="_blank" rel="noopener">查看原始截图 ↗</a></figcaption></figure>'
     : design(scene,step,n)
   const control='<section class="audit-controls panel" aria-label="当前步骤"><span class="audit-caption">步骤 '+n+' / '+scene.steps.length+'</span><h2>'+text(step.title)+'</h2><p>'+text(step.effect)+'</p>'+
