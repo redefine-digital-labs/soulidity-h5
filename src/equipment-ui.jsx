@@ -118,7 +118,7 @@ export function WardrobeSetup({ id }) {
       : soul.original ? <Notice variant="success">This Soul has a wardrobe. <Link to={'/so/wardrobe/' + id}>{soul.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Link></Notice>
       : soul.price !== null ? <Notice variant="warning">Delist this Soul before setting up equipment. <Link to={'/so/soul/' + id}>Return to listing controls</Link></Notice>
       : <>
-        <Notice>Prototype extension · This setup creates a private, versioned layered source. The existing Soul ID, original cover and Living Content stay with this Soul.</Notice>
+        <Notice>Enable a permanent wardrobe for this Soul using your aligned PNG layers. You can change its equipment afterwards.</Notice>
         <section className="panel stack">
           {pending && <Notice>Resume uses the reviewed setup. Stop the original request from Saved requests before editing it.</Notice>}
           <fieldset disabled={!!pending}><LayerSetup value={value} allowSample={id === 'SOUL-WAYFINDER'} onChange={v => app.act(s => { s.drafts[draftKey] = v })} /></fieldset>
@@ -299,9 +299,9 @@ export function PackOffer({ id, market = false, targetId }) {
   const app = useApp()
   const selection = targetId || ''
   const pack = app.state.packs.find(p => p.id === id)
-  if (!pack) return <main className="wrap"><Notice>Pack release unavailable.</Notice></main>
+  if (!pack) return <main className="wrap"><Notice>Pack release unavailable.</Notice><Button to="/so/market/packs">Browse Packs</Button></main>
   const owned = app.state.connected && packOwned(app.state,app.state.role,pack)
-  const pass = heldPackPass(app.state,app.state.role,pack.id)
+  const pass = app.state.connected && heldPackPass(app.state,app.state.role,pack.id)
   const owner = app.state.connected && pack.creator === app.state.role
   const pending = !isPaidPack(pack) && activeRequest(app.state,packAccessKey(pack))
   const published = pack.status === 'Published'

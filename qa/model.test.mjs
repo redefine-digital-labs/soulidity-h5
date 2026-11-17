@@ -70,6 +70,65 @@ test('Proceeds reconcile to the quoted buyer price',() => {
   assert.equal(Math.round((p.creator + p.source + p.collection + p.protocol + p.seller) * 10000),170000)
 })
 
+test('Soul purchase display remains the original snapshot after the buyer edits the wardrobe',() => {
+  const state = initialState()
+  const soul = state.souls[0]
+  const body = state.items.find(item => item.id === 'ITEM-BODY-B')
+  body.owner = soul.owner
+  body.price = null
+  body.wardrobeSoulId = soul.id
+  soul.equippedItems.body = body.id
+  soul.equipment.body = body.style
+  soul.price = 10
+  soul.marketRev++
+  state.role = 'buyer'
+  const order = review(state,'buy',{
+    id:soul.id,type:'soul',seller:soul.owner,price:10,marketRev:soul.marketRev,
+    wardrobeDelivery:wardrobeDelivery(state,soul),
+  },[phase('Buy Soul',10,'buy')])
+  const original = structuredClone(order.payload.assetSnapshot)
+  assert.equal(original.worn.find(slot => slot.id === body.id).name,'Arctic Vanguard B')
+  assert.equal(advance(state,order.id,'confirm').status,'complete')
+  const held = state.souls.find(row => row.id === soul.id)
+  held.name = 'Buyer’s new name'
+  held.cover = './assets/oc/oc-wayfinder.png'
+  held.equipment.body = 'none'
+  held.equippedItems = {}
+  const changedItem = state.items.find(item => item.id === body.id)
+  changedItem.name = 'Changed current Item name'
+  changedItem.cover = './assets/layers/body-c.png'
+  const saved = state.requests.find(request => request.id === order.id)
+  assert.deepEqual(saved.results.assetSnapshot,original)
+  assert.equal(saved.results.wardrobeDelivery.items.find(item => item.id === body.id).position,'body')
+  assert.equal(saved.receipts.length,1)
+})
+
+test('A cover-only Soul receipt retains its portrait after the new owner renames it and enables a wardrobe',() => {
+  const state = initialState()
+  const soul = state.souls.find(row => row.id === 'SOUL-WAYFINDER')
+  state.role = 'buyer'
+  const request = review(state,'buy',{
+    id:soul.id,type:'soul',name:soul.name,seller:soul.owner,price:soul.price,marketRev:soul.marketRev,
+  },[phase('Buy Soul',soul.price,'buy')])
+  const portrait = structuredClone(request.payload.assetSnapshot)
+  assert.equal(portrait.name,'TINY Wayfinder')
+  assert.equal(portrait.cover,soul.cover)
+  assert.equal(portrait.appearance,null)
+  assert.equal(request.payload.wardrobeDelivery,undefined)
+  assert.equal(advance(state,request.id,'confirm').status,'complete')
+  const held = state.souls.find(row => row.id === soul.id)
+  held.name = 'New holder’s Wayfinder'
+  held.cover = './assets/oc/oc-look-b.png'
+  held.original = structuredClone(basicLook)
+  held.equipment = structuredClone(lookB)
+  held.revision++
+  const receipt = state.requests.find(row => row.id === request.id)
+  assert.deepEqual(receipt.results.assetSnapshot,portrait)
+  assert.equal(receipt.results.wardrobeDelivery,undefined)
+  assert.equal(receipt.results.assetId,soul.id)
+  assert.equal(receipt.receipts.length,1)
+})
+
 test('Private uploaded source keeps the existing Soul identity and original cover',() => {
   const s=initialState()
   const a=s.souls.find(s=>s.id==='SOUL-WAYFINDER')
@@ -370,4 +429,30 @@ test('Invalid Maker fees block new and legacy publish requests before charging',
       assert.equal(state.makers[0].versions.length,1)
     }
   }
+})
+
+test('Seller and buyer use the listing snapshot even after the excluded Item changes wallets', () => {
+  const state = initialState()
+  state.role = 'player'
+  const soul = state.souls[0]
+  const gear = state.items.find(item => item.id === 'ITEM-GEAR-C')
+  Object.assign(gear,{owner:'player',price:null,wardrobeSoulId:soul.id})
+  const returning = review(state,'moveWardrobeItem',{id:soul.id,epoch:soul.epoch,revision:soul.revision,
+    itemId:gear.id,itemRevision:gear.marketRev,direction:'return'},[phase('Return',.02,'moveWardrobeItem')])
+  assert.equal(advance(state,returning.id,'confirm').status,'complete')
+  const current = state.souls[0]
+  const listing = review(state,'list',{id:current.id,type:'soul',price:14,marketRev:current.marketRev,
+    wardrobeDelivery:wardrobeDelivery(state,current)},[phase('List',.02,'list')])
+  assert.equal(advance(state,listing.id,'confirm').status,'complete')
+  const snapshot = structuredClone(state.souls[0].listingPresentation)
+  assert.deepEqual(snapshot.returnedItems.map(item => item.id),[gear.id])
+  state.items.find(item => item.id === gear.id).owner = 'nft'
+  state.role = 'buyer'
+  const asset = state.souls[0]
+  const purchase = review(state,'buy',{id:asset.id,type:'soul',seller:'player',price:14,marketRev:asset.marketRev,
+    wardrobeDelivery:wardrobeDelivery(state,asset)},[phase('Buy',14,'buy')])
+  assert.deepEqual(purchase.payload.assetSnapshot,snapshot)
+  assert.equal(advance(state,purchase.id,'confirm').status,'complete')
+  assert.deepEqual(state.requests.find(request => request.id === purchase.id).results.assetSnapshot,snapshot)
+  assert.deepEqual(state.requests.find(request => request.id === listing.id).payload.assetSnapshot,snapshot)
 })

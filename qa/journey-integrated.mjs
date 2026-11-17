@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { buyerReview, buyerReceipt, historicalReceipt } from './buyer-clarity-checks.mjs'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -1066,9 +1067,11 @@ const flows = {
     assert.equal(await c.button('Approve and continue').count(),0)
     await c.click('Review updated quote')
     await c.click('Buy Soul')
+    await buyerReview(c,evidence,listed)
     await capture(c,'C01-buyer-delivery')
     await c.click('Prepare purchase request')
     const sale = await c.settle('Buy Soul')
+    const receiptSnapshot = await buyerReceipt(c,evidence,sale,listed)
     assert.equal(sale.results.assetId,soulId)
     assert.deepEqual(sale.results.wardrobeDelivery,listed.payload.wardrobeDelivery)
     await manage(c,soulId)
@@ -1091,6 +1094,8 @@ const flows = {
     await c.click('Equip component')
     await currentItem(c,gearItem,'gear')
     await capture(c,'C01-buyer-used-stored-item')
+    await historicalReceipt(c,evidence,sale,receiptSnapshot)
+    await c.click('Gear slot')
     await c.click('Archive Expedition Pack')
     await c.click('Replace selected')
     await c.page.reload()
@@ -1229,7 +1234,7 @@ async function run(scene) {
       await c.layout()
       await page.screenshot({path:evidence + '/' + scene.id + '-entry-' + width + '.png'})
     }
-    await page.setViewportSize({width:['02-uploader','07-wearer','09-resale','15-memory-collaborator','16-content-reader'].includes(scene.id) ? 390 : 1440,height:900})
+    await page.setViewportSize({width:Number(process.env.BUYER_CLARITY_WIDTH) || (['02-uploader','07-wearer','09-resale','15-memory-collaborator','16-content-reader'].includes(scene.id) ? 390 : 1440),height:900})
     const readback = await flows[scene.id](c)
     await c.layout()
     await page.screenshot({path:evidence + '/' + scene.id + '-outcome.png'})

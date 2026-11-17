@@ -1,3 +1,5 @@
+import { SoulSaleSummary } from './soul-sale-summary'
+import { SoulSellerSummary, SoulSellerCosts } from './soul-sale-seller'
 import { WardrobeDeliveryDetails } from './trade'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -17,14 +19,15 @@ import scenes from './journey-scenes.json'
 
 const names = Object.entries(roles)
 const defaultPath = '/ac/templates'
+const initialSession = () => ({ ...initialState(), connected:false })
 function readState() {
   const value = localStorage.getItem(STORAGE_KEY)
-  if (!value) return initialState()
+  if (!value) return initialSession()
   try {
     const s = JSON.parse(value)
     if (s.version === 1 && Array.isArray(s.requests)) return upgradeState(s)
   } catch {}
-  return initialState()
+  return initialSession()
 }
 const currentPath = () => location.hash.slice(1).split('?')[0] || defaultPath
 function enterJourney() {
@@ -164,7 +167,7 @@ function App() {
     {modal === 'reset' && <Modal title="Reset the demo?" onClose={() => setModal('settings')}>
       <p>This clears this preview’s saved creations, holdings, requests and uploaded local files in this browser.</p>
       <FormActions onBack={() => setModal('settings')} back="Keep demo"><Button variant="danger" onClick={async () => {
-        try { await clearLocal(); localStorage.removeItem(STORAGE_KEY); setState(initialState()); nav(defaultPath, true); flash('Demo reset') }
+        try { await clearLocal(); localStorage.removeItem(STORAGE_KEY); setState(initialSession()); nav(defaultPath, true); flash('Demo reset') }
         catch (e) { flash(e.message) }
       }}>Reset demo</Button></FormActions>
     </Modal>}
@@ -319,6 +322,7 @@ function resultLinks(record, state) {
     }
     return [['View Soul','/so/soul/' + r.soulId],...(record.payload.uploadedWardrobe ? [['Open Wardrobe','/so/wardrobe/' + r.soulId]] : []),['My Souls','/so/mine'],['Return to original page',record.returnTo]]
   }
+  if (record.kind === 'buy' && r.delivery === 'soul') return [...packLinks,['Manage Soul','/so/soul/' + r.assetId],['My Souls','/so/mine'],...(r.wardrobeDelivery ? [['Open Wardrobe','/so/wardrobe/' + r.assetId]] : [])]
   if (r.assetId) return [...packLinks,['View ' + (r.delivery === 'collection' ? 'Collection Right' : 'asset'), '/so/' + (record.payload.type === 'collection' ? 'collection' : record.payload.type) + '/' + r.assetId], ['My Souls','/so/mine']]
   return [['Return to original page',record.returnTo]]
 }
@@ -381,6 +385,9 @@ function RequestPage({ record: r }) {
     <Button variant="outline" to="/requests">Saved requests</Button>
   </main>
   const final = r.status === 'complete'
+  const soulPurchase = r.kind === 'buy' && r.payload.type === 'soul'
+  const soulListing = r.payload.type === 'soul' && ['list','reprice','delist'].includes(r.kind)
+  const soulTrade = soulListing || soulPurchase
   const step = r.phases[r.cursor]
   const p = r.payload
   const product = p.productId && app.state.products.find(row => row.id === p.productId)
@@ -407,8 +414,16 @@ function RequestPage({ record: r }) {
     <PageTitle title={final ? r.title + ' · Success' : r.title} label={final ? 'RECEIPT' : 'WALLET REVIEW'} subtitle={roles[r.actor].name} />
     <section className="panel stack">
       <Row><Badge color={final ? 'success' : r.status === 'unknown' ? 'gold' : 'purple'}>{labels[r.status]}</Badge><span className="muted">{r.cursor} of {r.phases.length} confirmed</span></Row>
-      {(p.soulName || p.name) && <h2>{p.soulName || p.name}</h2>}
-      <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} />
+      {!soulTrade && (p.soulName || p.name) && <h2>{p.soulName || p.name}</h2>}
+      {soulPurchase ? <SoulSaleSummary
+        presentation={final ? r.results.assetSnapshot || p.assetSnapshot : p.assetSnapshot}
+        name={p.name} price={p.price} split={p.split} seller={p.seller}
+        delivery={final ? r.results.wardrobeDelivery || p.wardrobeDelivery : p.wardrobeDelivery} historical={final}/>
+        : soulListing ? <SoulSellerSummary presentation={p.assetSnapshot} delivery={p.wardrobeDelivery} name={p.name} seller={p.seller} historical={final}>
+          {r.kind !== 'delist' && <Meta rows={[[ 'Listing price',currency(p.price) ]]}/>}
+          <SoulSellerCosts split={p.split} earnings={p.sellerEarnings} action={r.kind} fee={r.phases[0].amount} confirmed={final}/>
+        </SoulSellerSummary> : <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} presentation={p.assetSnapshot}/>}
+
       <details className="preview-detail"><summary>Object and request details</summary><div className="stack compact">
       <Meta rows={[[ 'Request',r.id ],...(p.id ? [['Object ID',p.id]] : []),...(p.soulId ? [['Target Soul ID',p.soulId]] : []),...(p.equipmentRevision != null ? [['Reviewed equipment revision',p.equipmentRevision]] : [])]} />
       {r.results.soulId && <Meta rows={[[ 'Soul ID', <code data-testid="result-soul">{r.results.soulId}</code> ], ['OC ID', app.state.souls.find(a => a.id === r.results.soulId)?.ocId || '—']]} />}
@@ -431,7 +446,7 @@ function RequestPage({ record: r }) {
       {r.kind === 'packAccess' && <Meta rows={[[ 'Pack release',p.packId ],...(p.makerId ? [['Maker release',p.makerId + ' · V' + p.makerVersion]] : [])]}/>}
       </div></details>
       {issuedTo && p.recipient !== r.actor && <Notice>Connect {issuedTo} in My Souls → Components to open the delivered Item from that wallet. This receipt remains with {roles[r.actor].name}.</Notice>}
-      {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [{price:r.kind === 'buy' ? 'Buyer pays' : 'Asking price',seller:'Sale proceeds',creator:'Soul creator royalty',source:'Maker royalty',collection:'Collection royalty',protocol:'Protocol fee'}[key] || key, currency(val)])} />}
+      {p.split && !soulTrade && <Meta rows={Object.entries(p.split).map(([key,val]) => [{price:r.kind === 'buy' ? 'Buyer pays' : 'Asking price',seller:'Sale proceeds',creator:'Soul creator royalty',source:'Maker royalty',collection:'Collection royalty',protocol:'Protocol fee'}[key] || key, currency(val)])} />}
       {staleQuote && <Notice variant="warning">{staleQuote} This phase has no confirmed payment. {currentAsset?.price != null && 'Current price: ' + currency(currentAsset.price) + '.'}{currentPack?.offerPaused && ' New claims are paused.'}</Notice>}
       {r.error && r.error !== staleQuote && <Notice variant="warning">{r.error}</Notice>}
       {!final && r.status !== 'archived' && <>
