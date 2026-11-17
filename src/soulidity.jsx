@@ -62,7 +62,7 @@ export function Market({ section, matchingPackId }) {
     {tab === 'components' && <Notice>Standalone Components deliver to the buyer wallet. Equipment is managed separately on a compatible Soul.</Notice>}
     {tab === 'packs' && <Notice>Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules.</Notice>}
     <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} href={matchingPack ? '/so/soul/' + a.id + '/pack/' + matchingPack.id : undefined} />)}</div>
-    {!matching.length && <section className="panel empty"><Search size={25}/><h3>No matching listings</h3><p>Change the search or filters to see other assets.</p></section>}
+    {!matching.length && <section className="panel empty"><Search size={25}/><h3>{matchingPack ? 'No compatible Souls listed' : 'No matching listings'}</h3><p>{matchingPack ? 'Create a compatible Soul above or return to the Pack to choose one you already hold.' : 'Change the search or filters to see other assets.'}</p></section>}
   </main>
 }
 const holdingTabs = [['souls','Owned'],['collections','Collections'],['components','Components'],['packs','Pack access'],['activity','Activity'],['bookmarks','Bookmarks']]
