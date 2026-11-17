@@ -67,17 +67,30 @@ function storyboard(hash) {
   const next = s.id + '/' + (index === s.steps.length - 1 ? 1 : index + 2)
   const back = s.id + '/' + index
   const listed = s.id === 'P12.b' && index === 0
+  const transfer = s.id === 'P12.c'
+  const relay = transfer || s.id === 'P05.b'
+  const revoked = s.id === 'P09.k'
+  const handoffRows = revoked && ['wardrobe','item','itemPurchase','buyerWardrobe'].includes(kind) ? [['Item fixture','ITEM-00120 · MAKER-TINY V1 · Gear'],['Admission','Revoked'],
+    ['Status',index === 0 ? 'Equipped on SOUL-00104' : index === 6 ? 'Held by OC Owner · new placement blocked' : 'Unequipped · available for sale'],
+    ...(kind === 'itemPurchase' ? [['Buyer pays','5.00 demo USDC']] : [])]
+    : transfer && kind === 'sellReview' ? [['Soul fixture','SOUL-00104 · MAKER-TINY V1'],['Remove at listing','Gear · PACK-ARCHIVE'],['Pack attachment','Clears at purchase'],['Access pass','Seller wallet'],['Listing fee','0.02 demo USDC']]
+    : transfer && kind === 'buyReview' ? [['Soul fixture','SOUL-00104 · MAKER-TINY V1'],['Buyer pays','10.00 demo USDC'],['Delivered','Same Soul, original art and permanent Wardrobe'],['Pack access','Buyer must acquire its own qualification']]
+    : relay && kind === 'buyerWardrobe' ? [['Soul fixture','SOUL-00104 · MAKER-TINY V1'],['Current selection','Phantom Scope B · preview'],['Pack target','Only V1 Pack appears'],['New use','Fresh authorization for the current wallet']]
+    : relay && ['result','manage','owned','wardrobe','wardrobeTab'].includes(kind) ? [['Soul fixture','SOUL-00104 · MAKER-TINY V1'],['Latest Maker release','V2'],['Current owner',transfer && index >= 7 ? 'Market Buyer' : 'OC Owner'],['Wardrobe','Permanently enabled']]
+    : relay && kind === 'source' ? [['V1 Pack','PACK-ARCHIVE · eligible for V1'],['V2 Pack','Different release · absent from the V1 chooser']]
+    : null
   const usePack = s.id === 'P06.b' || s.id === 'P10.a' || s.id === 'P08.a' && index >= 2 && index <= 4 ||
     s.id === 'P08.b' && index >= 1 || s.id === 'P09.b' && index >= 3
   view.innerHTML = '<div class="stack">' +
     select('选择旅程', stories.map(story => [story.id,story.id + ' · ' + story.title]), s.id, 'story') +
     page(heading, s.id + ' · ' + (index + 1) + '/' + s.steps.length, '<div class="player-grid">' +
-      '<section class="player-canvas stack">' + badge('来源素材 · 视觉样例') + art(usePack ? 'c' : 'b') + '</section>' +
+      '<section class="player-canvas stack">' + badge('来源素材 · 视觉样例') + art(usePack || transfer && index < 4 || s.id === 'P05.b' && index < 4 || revoked && index === 0 ? 'c' : 'b') + '</section>' +
       '<section class="player-inspector stack"><h2>' + escapeHtml(s.title) + '</h2>' + badge(s.level + ' · 设计步骤') +
       '<p>' + escapeHtml(body) + '</p>' + '<code>' + escapeHtml(route) + '</code>' +
-      summary(kind,s) + notice(s.guard) +
+      (handoffRows ? rows(handoffRows) : summary(kind,s)) + notice(s.guard) +
       '<div class="row">' + (index ? link('上一屏',back) : '') +
-      (kind === 'owned' ? '<a class="ui-button" href="' + escapeHtml('http://127.0.0.1:8793/#/so/soul/' + fixtureSoul + (listed ? '/listing' : '/sell')) + '">' + (listed ? 'Manage listing' : 'Sell') + '</a>' : '') +
+      (kind === 'owned' && transfer ? link('Manage','P12.a/3') : '') +
+      (kind === 'owned' && !transfer ? '<a class="ui-button" href="' + escapeHtml('http://127.0.0.1:8793/#/so/soul/' + fixtureSoul + (listed ? '/listing' : '/sell')) + '">' + (listed ? 'Manage listing' : 'Sell') + '</a>' : '') +
       (button === 'Download PNG' || button === 'Recipe JSON'
         ? '<button class="primary" id="sample-download">' + escapeHtml(button) + '</button>'
         : link(button,next,true)) +

@@ -2,7 +2,18 @@
   "atlas": "0b3cfce9846f7b82834777f15490f33134bb15ab",
   "h5Baseline": "05c0cea16454531ff5a633e914e33830e9aaf287",
   "status": "First audit of prototype wiring and H5 baseline evidence. Independent frozen candidate not supplied.",
-  "auditedPrototypeStates": 389,
+  "continuation": {
+    "date": "2026-11-17",
+    "h5Commit": "e272e25c77d5982c87e3b03c18e0b6afb172f670",
+    "evidence": "continuation-2026-11-17.md",
+    "acceptance": "acceptance-map.md",
+    "handoffs": {
+      "C01": "P12.c",
+      "C02": "P05.b",
+      "C03": "P09.k"
+    }
+  },
+  "auditedPrototypeStates": 412,
   "stories": [
     {
       "id": "P01.a",
@@ -416,6 +427,58 @@
           "action": "View original selection",
           "prototype": "prototype/#P05.a/3",
           "next": "prototype/#P05.a/1"
+        }
+      ]
+    },
+    {
+      "id": "P05.b",
+      "title": "Maker 更新后旧 Soul 继续用 V1",
+      "level": "旧冻结 H5 补验 + 设计",
+      "setup": "03 已发布 V2，07 当前持有 V1 Complete 产物。两版各有独立 Pack 和 Gear Item",
+      "end": "旧 Soul 继续保存 V1 Gear，原封面可读。V2 Pack 不进入 V1 选择器，同槽 V2 Item 也没有可装备的旧 Soul。",
+      "guard": "准确核 Root、版本和内容承诺。",
+      "screens": [
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Wardrobe",
+          "prototype": "prototype/#P05.b/1",
+          "next": "prototype/#P05.b/2"
+        },
+        {
+          "name": "Wardrobe capability",
+          "route": "/so/soul/{soulId}/wardrobe",
+          "action": "Open Wardrobe",
+          "prototype": "prototype/#P05.b/2",
+          "next": "prototype/#P05.b/3"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Browse Pack access",
+          "prototype": "prototype/#P05.b/3",
+          "next": "prototype/#P05.b/4"
+        },
+        {
+          "name": "Source and eligibility",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Return to compatible Gear",
+          "prototype": "prototype/#P05.b/4",
+          "next": "prototype/#P05.b/5"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Equip selected",
+          "prototype": "prototype/#P05.b/5",
+          "next": "prototype/#P05.b/6"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Read saved Gear after refresh",
+          "prototype": "prototype/#P05.b/6",
+          "next": "prototype/#P05.b/1"
         }
       ]
     },
@@ -1302,6 +1365,65 @@
       ]
     },
     {
+      "id": "P09.k",
+      "title": "已撤销实例卸下并换手",
+      "level": "旧冻结 H5 补验 + 设计",
+      "setup": "旧 V1 Soul 的 Gear 已实际装备。Maker Creator 撤销该 Product 准入",
+      "end": "同一实例由 Market Buyer 转给 OC Owner。受让钱包持另一只匹配 V1 Soul，仍不能选择已撤销装备。",
+      "guard": "旧冻结允许卸下和转售。新候选使用历史夹具时，按真实修订、持有和准入读回。",
+      "screens": [
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Unequip Gear",
+          "prototype": "prototype/#P09.k/1",
+          "next": "prototype/#P09.k/2"
+        },
+        {
+          "name": "Review Item placement",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "List Component",
+          "prototype": "prototype/#P09.k/2",
+          "next": "prototype/#P09.k/3"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Approve listing",
+          "prototype": "prototype/#P09.k/3",
+          "next": "prototype/#P09.k/4"
+        },
+        {
+          "name": "Connect demo wallet",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Switch to OC Owner",
+          "prototype": "prototype/#P09.k/4",
+          "next": "prototype/#P09.k/5"
+        },
+        {
+          "name": "Review Component purchase",
+          "route": "/so/item/{itemId}",
+          "action": "Prepare purchase request",
+          "prototype": "prototype/#P09.k/5",
+          "next": "prototype/#P09.k/6"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Approve purchase",
+          "prototype": "prototype/#P09.k/6",
+          "next": "prototype/#P09.k/7"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Read current compatibility",
+          "prototype": "prototype/#P09.k/7",
+          "next": "prototype/#P09.k/1"
+        }
+      ]
+    },
+    {
       "id": "P10.a",
       "title": "可付报价与精确计数",
       "level": "H5",
@@ -1758,6 +1880,86 @@
           "action": "Read same Soul ID",
           "prototype": "prototype/#P12.b/5",
           "next": "prototype/#P12.b/1"
+        }
+      ]
+    },
+    {
+      "id": "P12.c",
+      "title": "用付费 Pack Complete 后出售同一 Soul",
+      "level": "旧冻结 H5 补验 + 设计",
+      "setup": "OC Owner 已买 V1 Pack 并手选 Gear。Complete 回执带同一 Soul、原成图和 Pack 选择",
+      "end": "买家收到同一 Soul 和永久衣柜，可保存 V1 基础 Gear。附加随成交重置，原图和原配方保留，原 Pass 留卖家。",
+      "guard": "取消挂牌审核时保留原装备与附加。卖家重开旧页按当前 owner 校验。此处费用和附加规则取旧 H5。",
+      "screens": [
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "My Souls",
+          "prototype": "prototype/#P12.c/1",
+          "next": "prototype/#P12.c/2"
+        },
+        {
+          "name": "My Souls · Owned",
+          "route": "/so/mine",
+          "action": "Sell",
+          "prototype": "prototype/#P12.c/2",
+          "next": "prototype/#P12.c/3"
+        },
+        {
+          "name": "Review Soul listing",
+          "route": "/so/soul/{soulId}/sell",
+          "action": "Continue to wallet review",
+          "prototype": "prototype/#P12.c/3",
+          "next": "prototype/#P12.c/4"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue to list",
+          "prototype": "prototype/#P12.c/4",
+          "next": "prototype/#P12.c/5"
+        },
+        {
+          "name": "Connect demo wallet",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Switch to Market Buyer and open listing",
+          "prototype": "prototype/#P12.c/5",
+          "next": "prototype/#P12.c/6"
+        },
+        {
+          "name": "Review purchase",
+          "route": "/so/soul/{soulId}",
+          "action": "Prepare purchase request",
+          "prototype": "prototype/#P12.c/6",
+          "next": "prototype/#P12.c/7"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P12.c/7",
+          "next": "prototype/#P12.c/8"
+        },
+        {
+          "name": "Manage same Soul",
+          "route": "/so/soul/{soulId}",
+          "action": "Open Wardrobe",
+          "prototype": "prototype/#P12.c/8",
+          "next": "prototype/#P12.c/9"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Equip selected",
+          "prototype": "prototype/#P12.c/9",
+          "next": "prototype/#P12.c/10"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Read saved Gear after refresh",
+          "prototype": "prototype/#P12.c/10",
+          "next": "prototype/#P12.c/1"
         }
       ]
     },

@@ -5,9 +5,15 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
 const origin = new URL(process.env.H5_URL || 'http://127.0.0.1:8793/')
+const builds = {
+  '05c0cea16454531ff5a633e914e33830e9aaf287':'7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca',
+  'e272e25c77d5982c87e3b03c18e0b6afb172f670':'5bbd450ddd3c977b6ca2c5f067bf6ee0f89761112d4d7368f0c985441151b687',
+}
+const baseline = process.env.H5_COMMIT || Object.keys(builds)[0]
+assert(builds[baseline],'Unknown H5 commit')
+assert(baseline === Object.keys(builds)[0] || process.env.EVIDENCE_DIR,'Specify a separate evidence directory for another build')
 const out = process.env.EVIDENCE_DIR || fileURLToPath(new URL('./screens/h5/',import.meta.url))
-const baseline = '05c0cea16454531ff5a633e914e33830e9aaf287'
-const fingerprint = '7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca'
+const fingerprint = builds[baseline]
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const response = await fetch(new URL('app.js',origin))
 assert(response.ok)

@@ -1,0 +1,89 @@
+{
+  "origin": "http://127.0.0.1:8874/",
+  "fingerprints": {
+    "app": "5bbd450ddd3c977b6ca2c5f067bf6ee0f89761112d4d7368f0c985441151b687",
+    "theme": "5d6a3eff0f99c62d626590ca358fa11565839be574debbec1ef57f0969427ff3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "a2b53b5c21039ae7962ce8c3b611cb617201ec029f077b95e8a6026a435e7a9e"
+  },
+  "results": [
+    {
+      "id": "02-uploader",
+      "passed": true,
+      "entry": "/?journey=02-uploader#/so/create/create",
+      "readback": {
+        "soul": "SOUL-00102",
+        "source": "MAKER-00104"
+      }
+    },
+    {
+      "id": "04-player",
+      "passed": true,
+      "entry": "/?journey=04-player#/ac/player/MAKER-TINY/v1",
+      "readback": {
+        "soul": "SOUL-00104",
+        "pass": "PASS-00102"
+      }
+    },
+    {
+      "id": "05-item-author",
+      "passed": true,
+      "entry": "/?journey=05-item-author#/ac/items/MAKER-TINY/v1",
+      "readback": {
+        "product": "PRODUCT-00102",
+        "next": "06-reviewer",
+        "handoff": "REQ-00103"
+      }
+    },
+    {
+      "id": "06-reviewer",
+      "passed": true,
+      "entry": "/?journey=06-reviewer#/ac/items/MAKER-TINY/v1",
+      "readback": {
+        "assetId": "ITEM-00103",
+        "delivery": "item",
+        "productId": "PRODUCT-DEMO-SIGNAL"
+      }
+    },
+    {
+      "id": "08-pack-author",
+      "passed": true,
+      "entry": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+      "readback": {
+        "packId": "PACK-00102",
+        "pass": "PASS-00105",
+        "soul": "SOUL-00107"
+      }
+    },
+    {
+      "id": "12-nft-join",
+      "passed": true,
+      "entry": "/?journey=12-nft-join#/so/create/join",
+      "readback": {
+        "soul": "SOUL-00102",
+        "nft": "NFT-STARFARER-001"
+      }
+    },
+    {
+      "id": "17-component-trader",
+      "passed": true,
+      "entry": "/?journey=17-component-trader#/so/market/components",
+      "readback": {
+        "item": "ITEM-BODY-B",
+        "soul": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": true,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "readback": {
+        "soul": "SOUL-DEMO-TINY",
+        "item": "ITEM-BODY-B",
+        "pass": "PASS-00102",
+        "proceeds": 13.37
+      }
+    }
+  ],
+  "faults": []
+}
