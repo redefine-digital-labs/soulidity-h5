@@ -1,10 +1,10 @@
 {
   "scope": "H5 clarity unified implementation and two-round replay",
-  "updatedAt": "2026-11-17T18:32:50.309837+00:00",
+  "updatedAt": "2026-11-17T18:38:23.893016+00:00",
   "branch": "codex/h5-clarity-20261117",
   "baseline": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
   "productionHandoffPreservedAt": "fdc4495489b0bd82d3381a4b98f4610662b9a63c",
-  "status": "candidate-2-awaiting-independent-second-round",
+  "status": "two-round-passed-awaiting-private-publication",
   "freeze": {
     "date": "2026-11-17",
     "baseCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
@@ -33,12 +33,14 @@
     "report": "candidate-2/round-1/report.json"
   },
   "secondRound": {
-    "status": "authorized-candidate-2-same-archive-replay",
+    "status": "passed",
     "caseCommit": "fcb7809ff956417e2d3b1ef5529902b97dc59ff7",
-    "cases": 22
+    "cases": 22,
+    "report": "candidate-2/round-2/report.json",
+    "independentOrigin": "http://127.0.0.1:8982/"
   },
   "publication": {
-    "status": "awaiting-two-round-passed-freeze",
+    "status": "authorized-two-round-passed-freeze",
     "responsibleChat": "01a1c0dc-6642-7c71-899c-2b12c919a245",
     "privateSite": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
     "preservedOriginalSite": "appgprj_6af135775d548191bbc1cfe47e361d58"
