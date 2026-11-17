@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Bookmark, Box, ChevronRight, Copy, Download, Layers, Plus, RefreshCcw, Search, SlidersHorizontal, Wallet } from 'lucide-react'
-import { ART, activeRequest, advance, basicLook, canRead, currency, defaultParts, lookB, makeRequest, names, ownerAsset, phase, roles, splitPrice, verifyEquipmentTarget } from './model'
+import { ART, activeRequest, advance, basicLook, canRead, currency, defaultParts, lookB, makeRequest, names, ownerAsset, phase, roles, setShowcase, showcaseSource, splitPrice, verifyEquipmentTarget } from './model'
 import { download, getFile, storeFile } from './files'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, TextContent, Tile, useApp } from './ui'
 import { FilterTabs } from './vendor/filter-tabs'
@@ -12,7 +12,7 @@ import { LoadoutContext } from './loadout-adapter'
 import { EquipmentBoard } from './equipment-board'
 import { RecoveryBackup } from './main'
 import { requestMakerAccess } from './equipment-ui'
-import { equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, isSlot, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, packStyles, packUsableOnSoul, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches } from './equipment'
+import { equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, packStyles, packUsableOnSoul, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches } from './equipment'
 
 function Tabs({ values, active, onChange }) {
   return <TabStrip className="product-tabs" tabs={values.map(([id,label]) => ({ id,label }))} activeId={active} onChange={onChange} />
@@ -54,7 +54,7 @@ export function Market({ section }) {
     <div className="section-line"><span>{matching.length} active {matching.length === 1 ? 'listing' : 'listings'}</span><Button size="sm" variant="ghost" onClick={() => app.act(() => {},'Market readback refreshed')}><RefreshCcw size={14}/> Refresh</Button></div>
     {tab === 'collections' && <Notice>Collection Right listings transfer royalty rights. Individual member Souls have their own listings.</Notice>}
     {tab === 'components' && <Notice>Standalone Components deliver to the buyer wallet. Equipment is managed separately on a compatible Soul.</Notice>}
-    {tab === 'packs' && <Notice>Expansion Packs grant wallet access to one Maker release. Independently owned Components have a separate market.</Notice>}
+    {tab === 'packs' && <Notice>Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules.</Notice>}
     <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} />)}</div>
     {!matching.length && <section className="panel empty"><Search size={25}/><h3>No matching listings</h3><p>Change the search or filters to see other assets.</p></section>}
   </main>
@@ -223,10 +223,11 @@ export function SoulDetail({ id, section }) {
   const tradeEntry = section === 'sell' || section === 'listing'
   const owner = app.state.connected && app.state.role === s?.owner
   const bound = makerRelease(app.state,s?.makerId,s?.makerVersion)
-  const preview = s?.original && s.price != null && bound?.maker.status === 'Published'
-    && bound.data.parts.some(part => part.visible !== false && isSlot(part,bound.data) && part.items.some(item => item.styles.some(publicStyle)))
-    && (!Number(bound.data.accessFee) || app.state.connected && makerAccess(app.state,app.state.role,s.makerId,s.makerVersion))
-    ? bound.data : null
+  const showcase = showcaseSource(app.state,s)
+  const showcaseOpen = s?.showcaseOpen === true
+  const canTry = showcase && showcaseOpen && s.price != null
+    && (!Number(showcase.accessFee) || app.state.connected && makerAccess(app.state,app.state.role,s.makerId,s.makerVersion))
+  const preview = canTry ? showcase : null
   useEffect(() => {
     if (section === 'wardrobe' && preview) previewPanel.current?.scrollIntoView({block:'start'})
   },[id,section,preview])
@@ -240,14 +241,15 @@ export function SoulDetail({ id, section }) {
   const tab = soulTabs.some(([id]) => id === section) ? section : 'info'
   const wardrobePath = '/so/soul/' + s.id + '/wardrobe'
   const latestVersion = bound?.maker.versions.at(-1)?.number
+  const showcaseBadge = <Badge color={showcaseOpen ? 'teal' : 'muted'}>{showcaseOpen ? 'Showcase open' : 'Showcase closed'}</Badge>
   return <main className="wrap">
     <Back to={owner ? '/so/mine' : '/so/market'}>{owner ? 'My Souls' : 'Market'}</Back>
     <section className="panel asset-head"><Art src={s.cover} alt={s.name + ' original artwork'} />
-      <div className="stack"><Row><Badge color="teal">{s.origin}</Badge><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Wardrobe not enabled'}</Badge>{s.activeSprite && <Badge color="success">Active Sprite</Badge>}{s.collectionId && <Link className="small-link" to={'/so/collection/' + s.collectionId}>Collection member <ChevronRight size={13}/></Link>}</Row>
+      <div className="stack"><Row><Badge color="teal">{s.origin}</Badge><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Wardrobe not enabled'}</Badge>{tab !== 'wardrobe' && s.original && (owner || s.price != null) && showcaseBadge}{s.activeSprite && <Badge color="success">Active Sprite</Badge>}{s.collectionId && <Link className="small-link" to={'/so/collection/' + s.collectionId}>Collection member <ChevronRight size={13}/></Link>}</Row>
         <h1>{s.name}</h1><p>{s.description}</p><Meta rows={[[ 'Soul ID',<code data-testid="detail-soul">{s.id}</code> ],['OC ID',s.ocId],['Current owner',roles[s.owner].name]]} />
         <Row>{tab !== 'wardrobe' && s.original && owner && <Button to={'/so/wardrobe/' + s.id}><Layers size={16}/> {s.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Button>}
           {tab !== 'wardrobe' && !s.original && owner && s.price === null && <Button to={'/so/wardrobe-setup/' + s.id}><Layers size={16}/> Set up wardrobe</Button>}
-          {tab !== 'wardrobe' && preview && !owner && <Button variant="outline" to={wardrobePath}><Layers size={16}/> Try Wardrobe</Button>}
+          {tab !== 'wardrobe' && preview && !owner && <Button variant="outline" to={wardrobePath}><Layers size={16}/> Try on styles</Button>}
           <BookmarkButton id={s.id} type="soul" /></Row>
         {owner && s.price != null && <p className="muted">{s.original ? 'Equipment is read-only while listed. Delist to edit.' : 'Delist to set up Wardrobe.'}</p>}
         <div id="soul-trade" ref={tradePanel} tabIndex={tradeEntry ? -1 : undefined} role={tradeEntry ? 'region' : undefined}
@@ -276,7 +278,7 @@ export function SoulDetail({ id, section }) {
           try { await navigator.clipboard.writeText(s.id); app.flash('Soul ID copied') } catch { app.flash(s.id) }
         }}><Copy size={14}/> Copy Soul ID</Button><Button variant="outline" to="/requests">Content recovery</Button></Row>
         <div className="panel compact stack"><Row><Layers size={17}/><h3>Wardrobe &amp; equipment</h3><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Wardrobe not enabled'}</Badge></Row>
-          {s.original ? <><p className="muted">Wardrobe stays enabled for this Soul. The original artwork, current equipment and saved looks are separate.</p>{!owner && <Link to={wardrobePath}>View Wardrobe status</Link>}</>
+          {s.original ? <><p className="muted">Wardrobe stays enabled for this Soul. The original artwork, current equipment and saved looks are separate.</p><Link to={wardrobePath}>{owner ? 'Manage Showcase' : 'View Wardrobe status'}</Link></>
             : <><p className="muted">A finished cover is a single image. Add aligned PNG layers and configure at least one slot to equip this same Soul.</p>
               {owner ? s.price !== null ? <Notice>Delist this Soul above to enable wardrobe setup.</Notice> : <Button variant="outline" to={'/so/wardrobe-setup/' + s.id}>Set up equipment layers</Button>
                 : s.price !== null ? <p className="muted">This Soul has no wardrobe. Its new holder can set one up after purchase.</p> : <Button variant="outline" onClick={app.wallet}>Connect current owner</Button>}</>}
@@ -285,7 +287,6 @@ export function SoulDetail({ id, section }) {
       {tab === 'wardrobe' && <>
         <Row><Layers size={19}/><h2>Wardrobe &amp; equipment</h2><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Permanently enabled' : 'Wardrobe not enabled'}</Badge></Row>
         {preview && <ListedWardrobePreview data={preview} />}
-        {s.original && s.price != null && !preview && <Notice>Wardrobe is enabled for this Soul. Its layers are not available for public try-on.</Notice>}
         {s.original ? <>
           <Meta rows={[[ 'Bound Maker release',s.makerId + ' · V' + s.makerVersion ],['Equipment revision',s.revision],['Status',s.price === null ? 'Held by current owner' : 'Listed · equipment read-only']]} />
           <p>Wardrobe, the original artwork and the bound release stay with this Soul. The current owner can change or remove individual selections and keep private saved looks.</p>
@@ -296,6 +297,16 @@ export function SoulDetail({ id, section }) {
           : <Notice>Use Delist above to enable setup.</Notice>
           : <><Notice>{s.price === null ? 'The current owner can set up or use this Wardrobe.' : 'Buy this Soul to become its current holder and manage its Wardrobe.'}</Notice>
             <Button variant="outline" onClick={app.wallet}>Switch demo wallet</Button></>}
+        {s.original && (owner || s.price != null) && <section className="panel compact stack" aria-label="Public Showcase">
+          <Row><h3>Public Showcase</h3>{showcaseBadge}</Row>
+          {owner ? <>
+            <p className="muted">Open the Showcase to let visitors try published styles while this Soul is listed. You can close it at any time. A sale closes the Showcase for the new owner.</p>
+            {!showcaseOpen && !showcase && <Notice>Publish a wardrobe source with public styles to open this Showcase.</Notice>}
+            <Row><Button variant="outline" disabled={!showcaseOpen && !showcase} onClick={() => app.act(state => setShowcase(state,{
+              id:s.id, epoch:s.epoch, actor:app.state.role, open:!showcaseOpen,
+            }))}>{showcaseOpen ? 'Close Showcase' : 'Open Showcase'}</Button></Row>
+          </> : !preview && <p className="muted">{showcaseOpen ? 'Public try-on for this listing requires access to its Maker release and published styles.' : 'The current owner has kept the Showcase closed. You can still buy the Soul and use its wardrobe.'}</p>}
+        </section>}
         <Link to="/so/linked/roles">Wardrobe rules</Link>
       </>}
       {tab === 'character' && <><h2>Soul Character</h2>{canRead(app.state,s,'character') ? <><pre>{s.persona || 'No persona document.'}</pre>{s.persona && <Button variant="outline" onClick={() => download('soul.md',s.persona,'text/markdown')}><Download size={14}/> Download soul.md</Button>}</> : <Locked soul={s} scope="character" />}</>}
@@ -330,7 +341,7 @@ function ListedWardrobePreview({ data }) {
     if (pick) styles[track.key] = pick.style
   }
   return <div className="split align-start">
-    <Composition look={look} parts={tracks} styles={styles} width={data.width} height={data.height} label="Public wardrobe try-on" />
+    <Composition look={look} parts={tracks} styles={styles} width={data.width} height={data.height} label="Public Showcase try-on" />
     <div className="stack">
       <h3>Try on published styles</h3>
       <p className="muted">This preview uses styles from the bound Maker release. Your choices stay here and do not change the Soul or its owner’s equipment.</p>

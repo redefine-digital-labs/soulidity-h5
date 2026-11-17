@@ -89,7 +89,7 @@ export function newSoul(id, p, owner) {
     ...clone(p), id, stateId: 'STATE-' + id.slice(5), ocId: p.ocId || 'OC-' + id.slice(5),
     owner, creator: p.creator || owner, epoch: 0, price: null, marketRev: 0,
     original: look, equipment: look && clone(look), revision: 1, equippedItems: {}, equippedStyles: p.styleRefs || {}, equippedTints: {}, attachedPacks: clone(p.attachedPacks || []),
-    packPasses: {}, loadouts: [], libraryRevision: 0, sprites: [], activeSprite: null,
+    packPasses: {}, showcaseOpen: false, loadouts: [], libraryRevision: 0, sprites: [], activeSprite: null,
     memories: p.memory ? [{ id: 'founding', text: p.memory }] : [], grants: [], accessPrices: {}, skills: p.skills || null,
   }
 }
@@ -299,6 +299,22 @@ function spend(s, actor, amount) {
 }
 function verifyOwner(asset, actor, version) {
   if (!asset || asset.owner !== actor || (version !== undefined && asset.marketRev !== version)) throw new Error('Ownership or listing has changed. Query the receipt, then refresh your quote.')
+}
+export function showcaseSource(state, soul) {
+  if (!soul?.original) return null
+  const source = makerRelease(state,soul.makerId,soul.makerVersion)
+  if (source?.maker.status !== 'Published') return null
+  const hasPublicStyle = source.data.parts.some(part => part.visible !== false && isSlot(part,source.data)
+    && part.items.some(item => item.styles.some(publicStyle)))
+  return hasPublicStyle ? source.data : null
+}
+export function setShowcase(state, { id, epoch, actor, open }) {
+  const soul = ownerAsset(state,'soul',id)
+  if (!soul || !state.connected || state.role !== actor || soul.owner !== actor || soul.epoch !== epoch) {
+    throw new Error('Connect the current owner to change this Showcase.')
+  }
+  if (open && !showcaseSource(state,soul)) throw new Error('Opening a Showcase requires a published wardrobe source with public styles.')
+  soul.showcaseOpen = open
 }
 function bindWardrobe(s, soul, data, actor) {
   const errors = definitionErrors(data)
@@ -604,6 +620,7 @@ function commitPhase(s, r, step) {
       credit(s, 'protocol', split.protocol)
       if (p.type === 'soul') {
         a.epoch++
+        a.showcaseOpen = false
         a.grants = []
         a.accessPrices = {}
         a.loadouts = []

@@ -21,6 +21,14 @@ try {
   const response = await page.goto(entry.href)
   assert.equal(response.status(), 200)
   await page.locator('#viewer').waitFor()
+  await page.getByText('第二轮复验通过',{ exact:true }).waitFor()
+  const acceptanceLink = page.getByRole('link',{ name:'验收记录', exact:true })
+  const acceptance = await desktop.newPage()
+  const acceptanceUrl = new URL(await acceptanceLink.getAttribute('href'),entry)
+  assert.equal(acceptanceUrl.origin,entry.origin)
+  assert.equal((await acceptance.goto(acceptanceUrl.href)).status(),200)
+  await acceptance.getByRole('heading',{ name:'第二轮验收记录' }).waitFor()
+  await acceptance.close()
   const loadJSON = async name => {
     const response = await page.request.get(new URL(name, entry).href)
     assert.equal(response.status(), 200)
@@ -157,6 +165,8 @@ try {
     const phone = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true })
     const mobilePage = await phone.newPage()
     mobilePage.on('pageerror', error => pageErrors.push(error.message))
+    await mobilePage.goto(acceptanceUrl.href)
+    assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth), width)
     const checked = []
     for (const role of catalog.roles) {
       await mobilePage.goto(new URL('#' + role.id + '/' + role.steps.at(-1).id, entry).href)

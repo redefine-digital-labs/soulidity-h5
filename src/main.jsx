@@ -39,14 +39,14 @@ function enterJourney() {
   if (addPreview) {
     const source = initialState().souls[0]
     const listing = newSoul('SOUL-DEMO-PREVIEW', {
-      name:'TINY Trail Scout',description:'A listed Soul with a wardrobe already enabled.',cover:source.cover,
+      name:'TINY Trail Scout',description:'A trail scout from the Neon Archive.',cover:source.cover,
       origin:source.origin,makerId:source.makerId,makerVersion:source.makerVersion,
       sourceCreator:source.sourceCreator,look:source.original,tracks:source.tracks,wardrobeDefinition:source.wardrobeDefinition,
     },'creator')
     for (const slot of equipmentSlots(listing.tracks,listing.wardrobeDefinition)) {
       if (slot.equipment) listing.equipment[slot.key] = 'none'
     }
-    state.souls.push({ ...listing,price:14,marketRev:1 })
+    state.souls.push({ ...listing,price:14,marketRev:1,showcaseOpen:true })
   }
   if (!scene) {
     if (addPreview) localStorage.setItem(STORAGE_KEY, JSON.stringify(state))

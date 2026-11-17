@@ -52,7 +52,7 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
   assert(!sceneSource || scenes.length === roles.length, 'Expected a launch scenario for each role')
   const byRole = new Map(roles.map(role => [role.id, role]))
   const byScene = new Map(scenes.map(scene => [scene.id, scene]))
-  const files = ['index.html', 'styles.css', 'viewer.js']
+  const files = ['index.html', 'styles.css', 'viewer.js', 'wardrobe-acceptance.html']
   for (const file of files) addFile(file, 'journeys/' + file)
   for (const file of ['index.html','viewer.js','ecosystem.css']) addFile('ecosystem/' + file, 'journeys/ecosystem/' + file)
   const pathIds = new Set()

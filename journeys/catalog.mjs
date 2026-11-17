@@ -11,6 +11,7 @@ const to = (to, at, label, note, context = {}) => ({ to, at, label, note, ...con
 const generated = '从入口完成前置操作，再从自己的回执或钱包进入本步的同一对象。'
 const wayfinder = '/so/soul/SOUL-WAYFINDER'
 const starfarer = '/so/soul/SOUL-DEMO-TINY'
+const trailScout = '/so/soul/SOUL-DEMO-PREVIEW'
 const player = '/ac/player/MAKER-TINY/v1'
 const wardrobe = '/so/wardrobe/SOUL-DEMO-TINY'
 const itemStudio = '/ac/items/MAKER-TINY/v1'
@@ -30,15 +31,16 @@ export const verification = '画面标签区分当前 H5 实拍、目标画面�
 
 export const roles = [
   role('01-visitor', '已连接钱包的访客', '/so/market', buyer,
-    '先看挂牌的衣柜状态。已开启且有可公开试穿的样式时，可在购买前试穿；未开启的 Soul 成交后由新持有人设置。', [
-      step('market', '在市场区分两种挂牌', '点「打开 H5 起点」进入演示市场，用 Market Buyer 比较 TINY Wayfinder 和 TINY Trail Scout。', 'Wayfinder 未开启衣柜，Trail Scout 已开启衣柜。', target('01a-connect-wallet.jpg')),
-      step('listing', '未开启 · 打开 Wayfinder 挂牌', '打开 Wayfinder，查看原封面、身份与报价。', '详情显示衣柜未开启、原封面和买入入口。', observed('round-3-screens/wardrobe-off-listed.jpg', at(wayfinder))),
-      step('quote', '未开启 · 核对 Wayfinder 报价', '点 Buy Soul，核对同一 Wayfinder 的现价和交付。', '报价对应当前挂牌和当前买家。', observed('round-3-screens/wardrobe-off-quote.jpg', at(wayfinder))),
-      step('receipt', '未开启 · 确认购买', '签署原购买请求，从回执打开同一个 Soul。', 'Market Buyer 成为持有人，衣柜状态仍是未开启。', observed('round-3-screens/wardrobe-off-receipt.jpg', at('/requests', '从同钱包的 Saved requests 继续刚才的购买请求。'))),
-      step('setup', '未开启 · 由新持有人设置', '从买入的 Wayfinder 详情点 Set up wardrobe，选用示例分层 PNG 或上传自己的分层素材，再分段确认。', '同一 SOUL-WAYFINDER 保留原封面并开启衣柜。', observed('round-3-screens/wardrobe-off-owner.jpg', at(wayfinder, '先用 Market Buyer 买入 Wayfinder。'))),
-      step('equipped', '未开启 · 开启后读回装扮', '点 Open Wardrobe，选择样式并刷新。', '当前装扮和原封面可分别核对。', observed('round-3-screens/wardrobe-off-equipped.jpg', at('/so/wardrobe/SOUL-WAYFINDER', '先完成此 Soul 的设置。'))),
-      step('try-on', '已开启 · 试穿 Trail Scout', '从角色 H5 起点打开挂牌的 TINY Trail Scout，点 Try Wardrobe，选 Gear 和一个公开样式。', '试穿仅改变当前预览。此 Soul 已有衣柜。', observed('round-3-screens/wardrobe-on-preview.jpg', at('/so/soul/SOUL-DEMO-PREVIEW/wardrobe'))),
-      step('open-existing', '已开启 · 买入后直接打开衣柜', '买入 Trail Scout，从回执打开同一 Soul，然后点 Open Wardrobe。', '原有衣柜随 Soul 保留，买家可以管理自己的装备。', observed('round-3-screens/wardrobe-on-buyer.jpg', at('/so/soul/SOUL-DEMO-PREVIEW', '先从角色 H5 起点载入并买入 Trail Scout。'))),
+    '浏览挂牌。只有挂牌 Soul 的橱窗已开启且有可公开试穿的样式时，才能临时试穿；衣柜由持有人管理。', [
+      step('market', '在市场比较 Wayfinder 与 Trail Scout', '点「打开 H5 起点」进入演示市场，用 Market Buyer 打开两条挂牌。', 'Wayfinder 只有单图封面；Trail Scout 有衣柜，且演示橱窗已开启。', observed('round-3-screens/current-market.png')),
+      step('listing', '只有封面 · 打开 Wayfinder', '打开 Wayfinder，查看同一 Soul 的原封面、身份和挂牌价。', '没有试穿入口，仍可直接买入。', observed('round-3-screens/current-wardrobe-off-listed.jpg', at(wayfinder))),
+      step('quote', '只有封面 · 核对报价', '点 Buy Soul，核对同一 Wayfinder 的现价和交付。', '报价对应当前挂牌和当前买家。', observed('round-3-screens/current-wardrobe-off-quote.jpg', at(wayfinder))),
+      step('receipt', '只有封面 · 买入并查收', '签署购买请求，从回执打开同一个 Soul。', 'Market Buyer 成为持有人，Wayfinder 仍只有原封面。', observed('round-3-screens/current-wardrobe-off-receipt.jpg', at('/requests', '从同钱包的 Saved requests 继续刚才的购买请求。'))),
+      step('setup', '买入后 · 由持有人设置衣柜', '从买入的 Wayfinder 详情点 Set up wardrobe，或接续装备持有人旅程。', '已开通的衣柜供持有人使用，橱窗仍关闭。', observed('round-3-screens/current-wardrobe-off-owner.jpg', at(wayfinder, '先用 Market Buyer 买入 Wayfinder。', { handoffs: [to('07-wearer', 'setup', '装备持有人 · 为同一 Soul 设置衣柜', '保留 Market Buyer 与刚买入的 Wayfinder。', { route: wayfinder, wallet: buyer })] }))),
+      step('equipped', '设置后 · 持有人核对装扮', '从同一个 Wayfinder 点 Open Wardrobe，选择样式并刷新。', '已保存的装扮和原封面可分别核对。', observed('round-3-screens/current-wardrobe-off-equipped.jpg', at('/so/wardrobe/SOUL-WAYFINDER', '先完成 Wayfinder 衣柜设置。'))),
+      step('try-on', '橱窗开启 · 试穿 Trail Scout', '以 Market Buyer 打开仍挂牌的 TINY Trail Scout，点 Try on styles，在 Gear 选择一个已发布的公开样式。', '试穿只改变当次预览，离开后不会保存或改动 Soul 的实际穿戴。', observed('round-3-screens/current-wardrobe-on-preview.jpg', at(trailScout, '先从角色起点载入 Trail Scout。需保持挂牌、橱窗已开启，且当前钱包符合来源的访问规则。'))),
+      step('open-existing', '买入后 · 打开原有衣柜', '买入 Trail Scout，从回执打开同一 Soul，再点 Open Wardrobe。', '原有衣柜随 Soul 保留。橱窗随成交关闭，由新持有人决定是否再开放。', observed('round-3-screens/current-wardrobe-on-buyer.jpg', at(trailScout, '先从角色起点载入并买入 Trail Scout。'))),
+      step('showcase-closed', '对照 · 有衣柜但橱窗关闭', '在未成交的 Trail Scout 上，切 Maker Creator 到详情 Wardrobe 点 Close Showcase，再切回 Market Buyer 查看同一挂牌。', '挂牌和买入照常；Try on styles 消失，持有人的衣柜和已保存装扮仍在。', observed('round-3-screens/current-wardrobe-showcase-visitor-closed.jpg', at(trailScout + '/wardrobe', '以尚未成交的 Trail Scout 单独复验。若该演示 Soul 已买入，可用干净的演示账本重新走这一支。', { wallet: maker + ' → ' + buyer }))),
     ]),
   role('02-uploader', '上传者', '/so/create/create', owner,
     '上传原画与分层，为新 Soul 或现有 Soul 永久开启衣柜，完成换装和刷新读回。', [
@@ -83,8 +85,8 @@ export const roles = [
       step('receipt', '核对独立 Item 与收件钱包', '在发行回执核对独立 Item ID 和收件钱包。', '收件人的 Components 出现同一个 Item。', observed('round-3-screens/external-receipt.jpg', at('/requests', generated, { handoffs: [to('07-wearer', 'receipt-wallet', '装备持有人 · 到收件钱包查件', '切到回执所示收件钱包，打开 Components 中同一 Item。')] }))),
     ]),
   role('07-wearer', '装备持有人', wardrobe, owner,
-    '从 Soul 或钱包进入兼容衣柜，试穿、替换、卸下，读回立绘、槽位、Item 与回执。', [
-      step('soul-entry', '从同一 Soul 打开衣柜', '从 Soul 详情的 Wardrobe 打开实际衣柜。', '确认资产、V1 来源和当前占用槽。', target('01-soul-entry.png', at(starfarer + '/wardrobe'))),
+    '持有人在自己的衣柜穿戴和管理装备。挂牌后可单独开放橱窗，供其他人试穿公开样式。', [
+      step('soul-entry', '从同一 Soul 打开衣柜', '从 Owned 对同一 Soul 点 Manage，打开详情的 Wardrobe。已有衣柜点 Open Wardrobe；只有封面时走「设置衣柜」。', '管理的是同一 Soul 的实际外观与装备。', target('01-soul-entry.png', at(starfarer + '/wardrobe', '当前步骤打开演示 Starfarer；接续买家时从 Owned 打开刚买入的 Soul。'))),
       step('receipt-wallet', '从收件钱包找到独立 Item', '在 Components 打开收件回执中的 Item，查看兼容 Soul。', 'ID 与发行回执一致，可进入适用部位。', target('01b-wallet-entry.png', at(components, '沿用发行回执中的收件钱包和 Item ID。', { wallet: 'OC Owner（或发行回执所示收件钱包）' }))),
       step('inventory', '选中目标槽与样式', '在同一个 Soul 打开 Gear，查看钱包组件和 Maker 样式，选 Item。', '已穿戴项、可选库存与拟穿戴样式可辨认。', target('02-inventory.png', at(wardrobe, '此链接打开演示 Starfarer。接自其他旅程时从对方的同一 Soul 进入。'))),
       step('try-on', '比较试穿前后', '试穿所选项，核对当前和候选外观。', '只改变候选预览，确认前保留现有装备。', target('03-try-on.png')),
@@ -92,6 +94,8 @@ export const roles = [
       step('equipped', '读回立绘与装备回执', '确认后重开衣柜，查槽、钱包行、立绘和交易回执。', '都指向同一个穿戴结果。', target('05-equipped.png')),
       step('replace', '替换成第二件装备', '在同槽选第二件，复核前后 ID 并确认。', '新 Item 出现在槽和画布；旧 Item 留在衣柜收纳。', target('07-replaced.png')),
       step('empty', '卸下后刷新核对空槽', '卸下 Gear 并确认，再刷新。', 'Gear 为空，固定层和其他槽保留，原 Item 留在衣柜收纳，仍可按规则取回钱包。', target('09-empty.png')),
+      step('setup', '只有封面 · 设置衣柜', '以持有人打开尚未配置衣柜、未挂牌的 Soul，点 Set up wardrobe。选用示例或上传分层 PNG，按请求分段确认。', '同一 Soul 保留 ID 和原封面，之后可 Open Wardrobe；橱窗保持关闭。', observed('round-3-screens/current-wardrobe-off-owner.jpg', at(wayfinder, '示例：先用 Market Buyer 买入只有原封面的 Wayfinder；其他持有人应进入自己的未挂牌 Soul。', { wallet: buyer }))),
+      step('showcase', '可选 · 管理橱窗', '在 Soul 详情的 Wardrobe，由当前持有人点 Open Showcase 或 Close Showcase。橱窗开启后，用访客钱包查看该挂牌的公开样式；关闭后再查一次。', '开启需有已发布的公开样式，访客只能在挂牌期间试穿；切换不改实际穿戴。', observed('round-3-screens/current-wardrobe-showcase-owner-open.jpg', at(trailScout + '/wardrobe', '演示 Trail Scout 已挂牌且橱窗初始开启，由 Maker Creator 管理；从卖家旅程接续时使用同一 Soul 及其持有人。', { wallet: maker + ' → ' + buyer }))),
     ]),
   role('08-pack-author', 'Pack 作者', '/ac/packs/MAKER-TINY', owner,
     '为已发布 Maker 的兼容槽位创作 Pack，为精确版本设置一次性价格或免费规则。', [
@@ -103,11 +107,11 @@ export const roles = [
       step('offer', '作者查看发布结果', '用作者钱包从回执打开发布的同一个 Pack，核对父版本和条款。', '记录 Pack release ID，交给 Player 从同一版本查看。', observed('round-3-screens/pack-published.jpg', at('/requests', '从作者的发布回执打开 Pack。', { handoffs: [to('04-player', 'pack-locked', 'Player · 查看兼容 Pack', '保留发布回执中的 Pack 和父版本。在该版本的 Player 打开 Expansion Packs。', { route: player, wallet: buyer })] }))),
     ]),
   role('09-resale', 'Soul 买家', '/so/market', buyer,
-    '查看市场挂牌，确认报价，买入并在 Owned 查到同一个 Soul。', [
-      step('listing', '查看市场挂牌', '在 Market 打开已挂牌的 Soul，例如 TINY Wayfinder。', '详情显示同一个 Soul、当前持有人和挂牌价。', observed('round-3-screens/buyer-market.jpg')),
-      step('fresh-quote', '核对购买报价', '从详情点 Buy Soul，核对价格、分账和交付清单，留意穿戴、收纳和已购 Pack。', '旧报价失效时从同一挂牌打开新报价。', integrated('C01-buyer-delivery.jpg', at(wayfinder, '默认 Wayfinder 尚无衣柜。接自卖家时打开交接中的同一 Soul。'))),
-      step('delivery', '确认购买', '用 Market Buyer 签署当前购买请求，打开购买回执。', '回执确认交付同一个 Soul。', observed('round-3-screens/buyer-confirmed.jpg', at('/requests', '在当前买家钱包的 Saved requests 打开刚才的购买请求。'))),
-      step('wallets', '在 Owned 查收同一 Soul', '用 Market Buyer 对成交回执中的 Soul 点 Manage。衣柜已开启时打开原衣柜，刷新核对当前穿戴、收纳和 Pack。', '可直接使用该 Soul 已买的 Pack。', integrated('C01-buyer-wardrobe-readback.jpg', at('/so/mine'))),
+    '查看挂牌，确认报价，买入并在 Owned 查到同一个 Soul。橱窗开启时也可先试穿。', [
+      step('listing', '查看市场挂牌', '在 Market 打开已挂牌的 Soul，例如只有原封面的 TINY Wayfinder。若挂牌开放橱窗，可先试穿再回到同一挂牌。', '详情显示资产、持有人和挂牌价；试穿不影响购买。', observed('round-3-screens/current-buyer-market.jpg', { handoffs: [to('01-visitor', 'try-on', '访客 · 看橱窗试穿示例', 'Trail Scout 是独立的试穿示例。看完可返回自己的原挂牌。', { route: trailScout, wallet: buyer })] })),
+      step('fresh-quote', '核对购买报价', '从详情点 Buy Soul，核对资产 ID、价格、分账和实际交付内容。', '旧报价失效时从同一挂牌打开新报价。', observed('round-3-screens/current-buyer-quote.jpg', at(wayfinder, '接自卖家时，打开交接中的同一 Soul。'))),
+      step('delivery', '确认购买', '用 Market Buyer 签署当前购买请求，打开购买回执。', '回执确认交付同一个 Soul。', observed('round-3-screens/current-buyer-confirmed.jpg', at('/requests', '在当前买家钱包的 Saved requests 打开刚才的购买请求。'))),
+      step('wallets', '在 Owned 查收同一 Soul', '用 Market Buyer 对成交回执中的 Soul 点 Manage。需要管理装扮时，按该 Soul 的衣柜状态接续持有人旅程。', '已配置的衣柜保留；只有原封面的 Soul 仍可由新持有人设置。橱窗在成交后关闭。', observed('round-3-screens/current-buyer-owned.jpg', at('/so/mine', undefined, { handoffs: [to('07-wearer', 'soul-entry', '装备持有人 · 管理刚买入的 Soul', '保留 Market Buyer 与回执中的 Soul ID。在 Owned 打开同一资产。', { route: '/so/mine', wallet: buyer })] }))),
     ]),
   role('10-oc-grow', '自用 OC 养成者', '/so/create/create', owner,
     '为自己的同一个 Soul 配衣柜、反复换装并管理私有搭配，还能独立回看原图和维护角色内容。', [
@@ -201,10 +205,10 @@ export const roles = [
       step('resold', '新买家买入并核对两边资产', '切 OC Owner 买同一 Item，再分别打开两个钱包。', 'Item 到新钱包；原 Soul 仍由 Market Buyer 持有。V2 Item 在 OC Owner 的 V1 衣柜不可穿。', proposed('t08-delivered.png', at('/so/market/components', generated, { wallet: owner + ' → ' + buyer }))),
     ]),
   role('18-soul-seller', 'Soul 卖家', starfarer, owner,
-    '从持有人管理页挂牌、撤单和改价，完成成交后核对卖家收益。', [
+    '从持有人管理页挂牌、撤单和改价，成交后核对收益。有衣柜的 Soul 可选择开放橱窗。', [
       step('manage', '检查准备出售的同一个 Soul', '以 OC Owner 从 Owned 打开 Starfarer，核对 Soul ID 和持有人。', '确认出售对象和当前持有人。', historic('screens/seller-soul.jpg')),
-      step('listing', '挂牌前核对交付清单', '先从衣柜取回要保留的 Item，再在 Owned 点 Sell。核对当前穿戴、收纳和已购付费 Pack。', '挂牌后穿戴及收纳保留，同一份清单供买方核对。', integrated('C01-seller-delivery.jpg', at('/so/mine', '用 OC Owner 打开未挂牌的 Starfarer。'))),
-      step('sign', '确认挂牌或取消审核', '用准备请求的钱包确认对象、费用和交付清单。取消后可回同一资产继续。', '确认后挂牌可买，当前装备和衣柜资产保持原样。', integrated('C01-seller-delivery.jpg', at('/requests', generated))),
+      step('listing', '挂牌前核对交付清单', '若有要保留的 Item，先从衣柜取回；再在 Owned 点 Sell，核对同一 Soul 的交付内容。', '已有衣柜以及留在衣柜的穿戴和收纳随同一 Soul 保留。', observed('screens/current-seller-list-quote.jpg', at('/so/mine', '用 OC Owner 打开未挂牌的 Starfarer。'))),
+      step('sign', '确认挂牌或取消审核', '用卖家钱包确认对象、费用和交付清单。如需给买家试穿，在同一 Soul 的 Wardrobe 另行开放橱窗。', '橱窗默认关闭。关闭橱窗仍可卖出；成交后橱窗关闭，已配置的衣柜随 Soul 保留。', observed('screens/current-seller-wallet-review.jpg', at('/requests', generated, { handoffs: [to('07-wearer', 'showcase', '装备持有人 · 可选开放橱窗', '用 OC Owner，保留同一个 Starfarer。挂牌后有合资格的公开样式才可供访客试穿。', { route: starfarer + '/wardrobe', wallet: owner + ' → ' + buyer })] }))),
       step('delist', '验证撤单，再为成交重新挂牌', '用卖家钱包在 Owned 点 Manage listing → Delist。确认后返回 Owned 查看同一行。', '该 Soul 停止挂牌，Owned 行恢复 Sell。', historic('screens/seller-delist.jpg', at('/so/mine', '使用 OC Owner，在已挂牌的 Starfarer 行点 Manage listing。'))),
       step('reprice', '改价并交给买家重新核价', '在 Owned 的挂牌行点 Manage listing → Change price，填写新价格并确认。', '新价格读回，旧买家报价失效。', historic('screens/seller-reprice.jpg', at('/so/mine', '使用 OC Owner，在已挂牌的 Starfarer 行点 Manage listing。', { handoffs: [to('09-resale', 'fresh-quote', 'Soul 买家 · 核对同一挂牌的新报价', '切 Market Buyer，保留同一 Soul ID，再开新的报价。', { route: starfarer, wallet: buyer })] }))),
       step('settlement', '卖家核对成交收益', '切回 OC Owner，查看 Activity 中的成交收益。提取后从原请求及余额读回。', '可以核对成交收益和提取状态。', historic('screens/seller-proceeds.jpg', at('/so/mine/activity'))),
