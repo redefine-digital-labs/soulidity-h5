@@ -36,3 +36,5 @@ H5 的 setShowcase 校验当前持有者和持有 epoch，执行 Soul 买入时�
 正式前端第一次入口增量已独立复核：Soul 目标选择器、衣柜直链和详情回归共 **78/78** 通过，六个输入文件在运行前后散列一致。该源码仍在实施，组件测试采用读取与钱包替身，四路径链上验收仍等待配套候选。见 [增量复核记录](frontend-iteration-1/README.md)。
 
 买方换用自身 Maker 资格后的非实例化 Base 穿戴读取已完成一次合约交叉核对。负责人确认原 selection 资格引用需要随之同步，工作树中已出现对应同步和 commitment 重算；正反 VM、protected witness 与 Receiving 组合验证尚待提交。该项继续遵守 Maker 资格独立规则，见 [实施中读回与待验证项](implementation-readback.json)。
+
+同一记录还保留两项负责人已确认、工作树已修的联动：M02 将历史已穿戴 External 的读取与新装准入分开，同时保留原锁、实例、来源和托管身份校验；M03 在 Base/External 返回衣柜前强制核对原父装备、selection、class 与 epoch，阻止同钱包错父 loadout 的锁被带回原衣柜。当前仅完成源码交叉读回，两项实际 VM 正反例及最终冻结候选均待验证。

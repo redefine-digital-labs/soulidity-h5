@@ -36,7 +36,13 @@
     "mainnetPaidTransactionReceipts": "awaiting exact unsigned transaction parameters and authorized holder signatures",
     "contractImplementationReadback": {
       "evidence": "implementation-readback.json",
-      "buyerMakerAccessIssue": "owner acknowledged; synchronization and commitment recomputation present in working tree",
+      "items": [
+        "M01 buyer Maker access selection refresh",
+        "M02 retained revoked External proof and custody authority",
+        "M03 Base/External return rejects different loadout locks"
+      ],
+      "ownerAcknowledged": 3,
+      "workingTreeFixesRead": 3,
       "vmAndFrozenCandidate": "pending"
     }
   },

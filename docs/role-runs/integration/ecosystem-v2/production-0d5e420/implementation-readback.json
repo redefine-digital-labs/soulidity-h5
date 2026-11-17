@@ -39,6 +39,62 @@
       "vmEvidence": null,
       "frozenCommit": null,
       "productionReceipts": []
+    },
+    {
+      "id": "M02",
+      "mappedCases": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "status": "working-tree-fix-present-awaiting-vm-and-frozen-candidate",
+      "problem": "The old external selection proof rechecks current admission/lifecycle and wallet holder, rejecting original revoked wear and stable custody holder anchors.",
+      "observationType": "Source call-chain analysis and owner acknowledgment; no independent VM execution",
+      "ownerAcknowledged": true,
+      "workingTreeReadback": {
+        "path": "move/animacraft_v8_runtime/sources/runtime_v8.move",
+        "sha256": "4b85effdceb5997c09f5180287edb75f2d307258ae7d91bac9da89c5cebae594",
+        "function": "public fun prove_external_selection_v8",
+        "functionSha256": "8e22978ec56ac26954ed7cb610af49458691de68d16a04636387f55d2032cee1"
+      },
+      "expectedValidation": [
+        "Exact already-worn custody Item proves successfully after admission/product revocation and Soul transfer.",
+        "Read proof retains exact registry/product/Item commitment, custody parent, slot lock, source epoch and current Maker qualification checks.",
+        "Active new equipment remains possible under the correct current owner and custody operation.",
+        "After unequip, a new equip is rejected for revoked admission or inactive lifecycle.",
+        "Unrelated wallet Item, wrong parent, wrong slot or stale epoch cannot use the retained-wear proof branch."
+      ],
+      "vmEvidence": null,
+      "frozenCommit": null,
+      "productionReceipts": []
+    },
+    {
+      "id": "M03",
+      "mappedCases": [
+        "W01",
+        "W02",
+        "W05"
+      ],
+      "status": "working-tree-fix-present-awaiting-vm-and-frozen-candidate",
+      "problem": "A same-wallet receive operation could equip a custody Item into another ordinary Player loadout and return it to the original wardrobe, leaving custody and equip lock assigned to different parents.",
+      "observationType": "Source-code inferred PTB counterexample acknowledged by owner; no independent VM execution",
+      "ownerAcknowledged": true,
+      "workingTreeReadback": {
+        "path": "move/animacraft_v8_runtime/sources/runtime_v8.move",
+        "sha256": "4b85effdceb5997c09f5180287edb75f2d307258ae7d91bac9da89c5cebae594",
+        "function": "public fun return_soul_wardrobe_base_v1",
+        "functionSha256": "68266f7a1b6343f1ef883219c572f552fb421be58505c6d23912e9040489e9e2"
+      },
+      "expectedValidation": [
+        "For both Base and External, receive(S1), equip(other Player loadout), return(S1), finish rejects the entire PTB.",
+        "Both return functions check original equipment ID, exact Item selection subject, source class and instance epoch before consuming the return obligation.",
+        "Receiving, equipping and returning to the same wardrobe succeeds with the matching original selection.",
+        "Unchanged stored Item with no equip lock may return to its original wardrobe."
+      ],
+      "vmEvidence": null,
+      "frozenCommit": null,
+      "productionReceipts": []
     }
-  ]
+  ],
+  "updatedAt": "2026-11-17T17:38:14.389116+00:00"
 }
