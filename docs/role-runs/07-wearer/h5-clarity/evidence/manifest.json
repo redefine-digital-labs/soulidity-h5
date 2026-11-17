@@ -2,7 +2,7 @@
   "sourceBase": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
   "sourceCommits": [
     "1c4f5a18a67a5d06ec9cba094a703c8e678ebca5",
-    "d238497"
+    "d238497d8bcf502cc76ada7656742775678e3b58"
   ],
   "fingerprints": {
     "app.js": "eb3265cca476a379cea0bd214f53067aeacae9bff181d6599a6f0e44e7d4007a",
@@ -37,5 +37,6 @@
     "evidence/before-390/01-inventory-before.jpg": "c272ec548bc35e9c3c698ba4cbcacf8b631bf48259b58b873a91526bef452439",
     "evidence/before-390/02-selection-before.jpg": "3954063be059cf252f6b3edf961cbddd339eb14827c1809dfae7aac142e1065f",
     "evidence/before-390/03-preview-before.jpg": "60fcc2f5fda19fa507d29ef009e5bceb3ff982eb61b85fd9c5f62a7760579e2c"
-  }
+  },
+  "previewBuildCommit": "fbe6755a0d3c3ef93999cfdd1c382827a9f072c1"
 }
