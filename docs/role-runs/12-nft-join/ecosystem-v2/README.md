@@ -40,3 +40,5 @@ node docs/role-runs/12-nft-join/ecosystem-v2/audit-prototype.mjs
 | Account 重绑 | S13.04/01、S13.05/01 | [空旧配对审阅](screens/p-s13-rebind.png) · [320 非空阻断](screens/p-s13-nonempty-320.png) |
 
 原工作树的 [上一轮旅程](../journey.md) 保留，原产品手册入口与流程 P01–P18 见 [v3 索引](../../../../v3-index.json)。
+
+2026-11-17 补测关联 Soul 的实际图层上传、永久开启、穿戴、清空与刷新，并登记了初始穿戴及卸下费用两处差异。 [复验记录](follow-up-2026-11-15/README.md) · [验收清单逐项映射](coverage.md#验收清单映射)

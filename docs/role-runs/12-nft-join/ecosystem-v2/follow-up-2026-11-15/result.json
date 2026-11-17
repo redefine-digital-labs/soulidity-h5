@@ -1,0 +1,393 @@
+{
+  "baseline": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "fingerprints": {
+    "app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "journeys/index.html": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb"
+  },
+  "origin": "http://127.0.0.1:8822/",
+  "date": "2026-11-17",
+  "environment": "published H5 replay · simulated wallets",
+  "runs": [
+    {
+      "width": 1440,
+      "original": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": null,
+        "equipment": null,
+        "revision": 1,
+        "price": null
+      },
+      "activated": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-332a45c5": "style-c40e72a2"
+        },
+        "equipment": {
+          "base": "base",
+          "part-332a45c5": "style-c40e72a2"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 1,
+        "price": null
+      },
+      "equipped": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-332a45c5": "style-c40e72a2"
+        },
+        "equipment": {
+          "base": "base",
+          "part-332a45c5": "style-c40e72a2"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 3,
+        "price": null
+      },
+      "empty": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-332a45c5": "style-c40e72a2"
+        },
+        "equipment": {
+          "base": "base",
+          "part-332a45c5": "none"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 4,
+        "price": null
+      },
+      "joinRequest": "REQ-00101",
+      "setupRequest": "REQ-00103",
+      "equipRequest": "REQ-00106",
+      "setupReceipts": [
+        {
+          "ref": "REQ-00103/1/1",
+          "actor": "nft",
+          "action": "Review layer storage",
+          "kind": "enableWardrobe",
+          "amount": 0.04,
+          "at": "2026-11-17T05:00:27.096Z",
+          "requestId": "REQ-00103",
+          "asset": "SOUL-00102"
+        },
+        {
+          "ref": "REQ-00103/2/1",
+          "actor": "nft",
+          "action": "Create equipment state for this Soul",
+          "kind": "enableWardrobe",
+          "amount": 0.06,
+          "at": "2026-11-17T05:00:27.211Z",
+          "requestId": "REQ-00103",
+          "asset": "SOUL-00102"
+        }
+      ],
+      "slotChanges": [
+        {
+          "ref": "REQ-00107/1/1",
+          "amount": 0.02,
+          "action": "Unequip Trail signal"
+        },
+        {
+          "ref": "REQ-00106/1/1",
+          "amount": 0.02,
+          "action": "Apply equipment"
+        },
+        {
+          "ref": "REQ-00105/1/1",
+          "amount": 0.02,
+          "action": "Unequip Trail signal"
+        }
+      ],
+      "balance": 99.74,
+      "handoff": {
+        "route": "#10-oc-grow/wardrobe?from=12-nft-join/linked",
+        "wallet": "NFT Holder",
+        "sameSoul": "SOUL-00102"
+      },
+      "initialOptionalSlot": {
+        "key": "part-332a45c5",
+        "configuredDefault": "",
+        "initialItem": "style-c40e72a2"
+      },
+      "cancelledAfterStorage": true,
+      "wrongWalletGate": true,
+      "screenshots": "1440-*"
+    },
+    {
+      "width": 390,
+      "original": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": null,
+        "equipment": null,
+        "revision": 1,
+        "price": null
+      },
+      "activated": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-d1e86b9c": "style-67b3faf2"
+        },
+        "equipment": {
+          "base": "base",
+          "part-d1e86b9c": "style-67b3faf2"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 1,
+        "price": null
+      },
+      "equipped": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-d1e86b9c": "style-67b3faf2"
+        },
+        "equipment": {
+          "base": "base",
+          "part-d1e86b9c": "style-67b3faf2"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 3,
+        "price": null
+      },
+      "empty": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-d1e86b9c": "style-67b3faf2"
+        },
+        "equipment": {
+          "base": "base",
+          "part-d1e86b9c": "none"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 4,
+        "price": null
+      },
+      "joinRequest": "REQ-00101",
+      "setupRequest": "REQ-00103",
+      "equipRequest": "REQ-00106",
+      "setupReceipts": [
+        {
+          "ref": "REQ-00103/1/1",
+          "actor": "nft",
+          "action": "Review layer storage",
+          "kind": "enableWardrobe",
+          "amount": 0.04,
+          "at": "2026-11-17T05:00:29.384Z",
+          "requestId": "REQ-00103",
+          "asset": "SOUL-00102"
+        },
+        {
+          "ref": "REQ-00103/2/1",
+          "actor": "nft",
+          "action": "Create equipment state for this Soul",
+          "kind": "enableWardrobe",
+          "amount": 0.06,
+          "at": "2026-11-17T05:00:29.499Z",
+          "requestId": "REQ-00103",
+          "asset": "SOUL-00102"
+        }
+      ],
+      "slotChanges": [
+        {
+          "ref": "REQ-00107/1/1",
+          "amount": 0.02,
+          "action": "Unequip Trail signal"
+        },
+        {
+          "ref": "REQ-00106/1/1",
+          "amount": 0.02,
+          "action": "Apply equipment"
+        },
+        {
+          "ref": "REQ-00105/1/1",
+          "amount": 0.02,
+          "action": "Unequip Trail signal"
+        }
+      ],
+      "balance": 99.74,
+      "handoff": {
+        "route": "#10-oc-grow/wardrobe?from=12-nft-join/linked",
+        "wallet": "NFT Holder",
+        "sameSoul": "SOUL-00102"
+      },
+      "initialOptionalSlot": {
+        "key": "part-d1e86b9c",
+        "configuredDefault": "",
+        "initialItem": "style-67b3faf2"
+      },
+      "cancelledAfterStorage": true,
+      "wrongWalletGate": true,
+      "screenshots": "390-*"
+    },
+    {
+      "width": 320,
+      "original": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": null,
+        "equipment": null,
+        "revision": 1,
+        "price": null
+      },
+      "activated": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-2cf54e3b": "style-d12bc47c"
+        },
+        "equipment": {
+          "base": "base",
+          "part-2cf54e3b": "style-d12bc47c"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 1,
+        "price": null
+      },
+      "equipped": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-2cf54e3b": "style-d12bc47c"
+        },
+        "equipment": {
+          "base": "base",
+          "part-2cf54e3b": "style-d12bc47c"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 3,
+        "price": null
+      },
+      "empty": {
+        "id": "SOUL-00102",
+        "owner": "nft",
+        "nftId": "NFT-STARFARER-001",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Personal Join",
+        "original": {
+          "base": "base",
+          "part-2cf54e3b": "style-d12bc47c"
+        },
+        "equipment": {
+          "base": "base",
+          "part-2cf54e3b": "none"
+        },
+        "makerId": "MAKER-00104",
+        "makerVersion": 1,
+        "revision": 4,
+        "price": null
+      },
+      "joinRequest": "REQ-00101",
+      "setupRequest": "REQ-00103",
+      "equipRequest": "REQ-00106",
+      "setupReceipts": [
+        {
+          "ref": "REQ-00103/1/1",
+          "actor": "nft",
+          "action": "Review layer storage",
+          "kind": "enableWardrobe",
+          "amount": 0.04,
+          "at": "2026-11-17T05:00:31.616Z",
+          "requestId": "REQ-00103",
+          "asset": "SOUL-00102"
+        },
+        {
+          "ref": "REQ-00103/2/1",
+          "actor": "nft",
+          "action": "Create equipment state for this Soul",
+          "kind": "enableWardrobe",
+          "amount": 0.06,
+          "at": "2026-11-17T05:00:31.733Z",
+          "requestId": "REQ-00103",
+          "asset": "SOUL-00102"
+        }
+      ],
+      "slotChanges": [
+        {
+          "ref": "REQ-00107/1/1",
+          "amount": 0.02,
+          "action": "Unequip Trail signal"
+        },
+        {
+          "ref": "REQ-00106/1/1",
+          "amount": 0.02,
+          "action": "Apply equipment"
+        },
+        {
+          "ref": "REQ-00105/1/1",
+          "amount": 0.02,
+          "action": "Unequip Trail signal"
+        }
+      ],
+      "balance": 99.74,
+      "handoff": {
+        "route": "#10-oc-grow/wardrobe?from=12-nft-join/linked",
+        "wallet": "NFT Holder",
+        "sameSoul": "SOUL-00102"
+      },
+      "initialOptionalSlot": {
+        "key": "part-2cf54e3b",
+        "configuredDefault": "",
+        "initialItem": "style-d12bc47c"
+      },
+      "cancelledAfterStorage": true,
+      "wrongWalletGate": true,
+      "screenshots": "320-*"
+    }
+  ]
+}

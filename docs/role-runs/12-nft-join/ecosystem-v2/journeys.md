@@ -2,7 +2,7 @@
 
 本目录与可点击原型使用相同的子编号和画面编号。带「确认演练」的操作只切换设计状态。前提、费用与权限以所标证据层为准。各情境的验收点适用于本情境所列环境。 [原型入口](README.md) · [覆盖](coverage.md)
 
-**S05**　[S05.01](#s0501) · [S05.02](#s0502) · [S05.03](#s0503) · [S05.04](#s0504) · [S05.05](#s0505) · [S05.06](#s0506) · [S05.07](#s0507)
+**S05**　[S05.01](#s0501) · [S05.02](#s0502) · [S05.03](#s0503) · [S05.04](#s0504) · [S05.05](#s0505) · [S05.06](#s0506) · [S05.07](#s0507) · [S05.08](#s0508)
 **S06**　[S06.01](#s0601) · [S06.02](#s0602) · [S06.03](#s0603) · [S06.04](#s0604) · [S06.05](#s0605) · [S06.06](#s0606) · [S06.07](#s0607)
 **S07**　[S07.01](#s0701) · [S07.02](#s0702) · [S07.03](#s0703) · [S07.04](#s0704) · [S07.05](#s0705) · [S07.06](#s0706) · [S07.07](#s0707)
 **S12**　[S12.01](#s1201) · [S12.02](#s1202) · [S12.03](#s1203) · [S12.04](#s1204) · [S12.05](#s1205) · [S12.06](#s1206) · [S12.07](#s1207)
@@ -27,7 +27,7 @@
 | [S05.01/05](prototype/index.html#S05.01/05) Issue Soul layer | 1 of 2 confirmed。Original NFT = NFT-STARFARER-001；持有人 / 准备钱包 = NFT Holder · 0xb2b2b2b2…b2b2b2；Request = REQ-00101；Storage receipt = REQ-00101/1/1；Fee = 0.06 demo USDC。此阶段成功才登记新 Soul 与原 NFT 的关系。 | Back → [S05.01/04](prototype/index.html#S05.01/04) · Approve and continue → [S05.01/06](prototype/index.html#S05.01/06) · Decline signature → [S05.02/02](prototype/index.html#S05.02/02) · Confirmed failure → [S05.03/01](prototype/index.html#S05.03/01) · Sign · result unknown → [S05.04/01](prototype/index.html#S05.04/01) |
 | [S05.01/06](prototype/index.html#S05.01/06) Personal Join · Success | 结果读回。Original NFT = NFT-STARFARER-001；持有人 / 准备钱包 = NFT Holder · 0xb2b2b2b2…b2b2b2；Soul ID = SOUL-00102；Request = REQ-00101；Storage receipt = REQ-00101/1/1；Issuance receipt = REQ-00101/2/1。两段均已确认；同一模拟账本只有一个关联 Soul。 | Back → [S05.01/05](prototype/index.html#S05.01/05) · View Soul → [S05.01/07](prototype/index.html#S05.01/07) |
 | [S05.01/07](prototype/index.html#S05.01/07) TINY Starfarer | 结果读回。Original NFT = NFT-STARFARER-001；持有人 / 准备钱包 = NFT Holder · 0xb2b2b2b2…b2b2b2；Soul ID = SOUL-00102；State = STATE-00102；Source = Personal Join；Wardrobe = Setup available。刷新保留关联。打开 Soul Character 或 Memory 读取内容。Manage → Wardrobe 可在同一 Soul 继续配置。 | Open original Join receipt → [S05.01/06](prototype/index.html#S05.01/06) · Wardrobe · 交接 10 → [S05.01/08](prototype/index.html#S05.01/08) |
-| [S05.01/08](prototype/index.html#S05.01/08) Wardrobe & equipment | 结果读回。Soul ID = SOUL-00102；Current owner = NFT Holder · 0xb2b2b2b2…b2b2b2；Wardrobe = Setup available。角色 10 先管理这一个 Soul。按真实来源和能力审核开启；已永久开启的衣柜无关闭动作。 | Back → [S05.01/07](prototype/index.html#S05.01/07) · Overview → [S05.01/07](prototype/index.html#S05.01/07) |
+| [S05.01/08](prototype/index.html#S05.01/08) Wardrobe & equipment | 结果读回。Soul ID = SOUL-00102；Current owner = NFT Holder · 0xb2b2b2b2…b2b2b2；Wardrobe = Setup available。角色 10 先管理这一个 Soul。按真实来源和能力审核开启；已永久开启的衣柜无关闭动作。 | Back → [S05.01/07](prototype/index.html#S05.01/07) · Set up wardrobe → [S05.08/01](prototype/index.html#S05.08/01) · Overview → [S05.01/07](prototype/index.html#S05.01/07) |
 
 ## S05.02
 
@@ -125,6 +125,10 @@
 | --- | --- | --- |
 | [S05.07/01](prototype/index.html#S05.07/01) No current registered Account | 准备。原 NFT = 继续保留原 ID 与当前归属；Account = 无已登记配对。先确定可支持的创建及登记组合。按候选原包、原费和原请求继续。 | Review Account setup → [S13.01/02](prototype/index.html#S13.01/02) |
 | [S05.07/02](prototype/index.html#S05.07/02) Continue original Join | 结果读回。Account = 当前已证明的 Account / Kiosk / Cap；当前阶段 = 已登记；待原存储或 MINT。新配对可重开读回。之后检查原 NFT 实际托管、原支付证书和原请求。 | Continue original Join → [S05.06/01](prototype/index.html#S05.06/01) |
+
+## S05.08
+
+从关联成功的同一 Soul 配置图层和永久衣柜，再穿戴及卸下。实际按钮、状态、费用和结果见 [运行记录与逐屏路线](follow-up-2026-11-15/README.md)。[目标原型](prototype/index.html#S05.08/01)
 
 ## S06.01
 

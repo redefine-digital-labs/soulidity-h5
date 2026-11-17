@@ -53,7 +53,7 @@ export const journeys = [
     '两段费用 0.04 / 0.06；最终余额 99.90，唯一 Soul；刷新和 My Souls → Manage 同 ID。',{
       '01':selectNft,'02':content,'03':preview,'04':storage,'05':issuance,'06':joinReceipt,'07':joinResult,
       '08':complete('Wardrobe & equipment',[['Soul ID',soul],['Current owner',wallet],['Wardrobe','Setup available']],
-        '角色 10 先管理这一个 Soul。按真实来源和能力审核开启；已永久开启的衣柜无关闭动作。',[go('Overview','07')])
+        '角色 10 先管理这一个 Soul。按真实来源和能力审核开启；已永久开启的衣柜无关闭动作。',[go('Set up wardrobe','S05.08/01'),hop('Overview','07')])
     }),
   start('S05.02','审核取消与钱包拒签',modeH5,recovery,wallet,req,
     '取消发生在存储审核，拒签样例发生在存储已确认后的发行。','回到原预览或原请求，只审核尚未完成的阶段。',
@@ -114,6 +114,29 @@ export const journeys = [
         '先确定可支持的创建及登记组合。按候选原包、原费和原请求继续。',[go('Review Account setup','S13.01/02')]),
       '02':complete('Continue original Join',[['Account',pair],['当前阶段','已登记；待原存储或 MINT']],
         '新配对可重开读回。之后检查原 NFT 实际托管、原支付证书和原请求。',[go('Continue original Join','S05.06/01')])
+    }),
+  start('S05.08','关联 Soul · 上传图层并永久开启衣柜',modeH5,discover + ' → Wardrobe',wallet,soul+' / '+nft,
+    '同一关联 Soul、未挂牌、准备钱包仍持有；拣选匹配画布的底图和零件 PNG。',
+    '启用后用同一 Soul 穿戴和卸下。刷新再查长期启用状态、原来源和内容。',
+    '确认前可保存退出，已付存储可续同一审核。取消不能永久开启。现行 No default 会自动穿第一款，初始状态待确认口径。',{
+      '01':scene('Set up wardrobe','上传图层',[...holdRows,['Soul ID',soul],['操作','上传底图和同画布 PNG；配置可选槽']],
+        '沿用图层编辑器。固定底图保留，Trail signal 可作为可选 Wardrobe Slot。',[go('Review wardrobe setup','02'),hop('Save and exit','S05.01/07')],{art:true}),
+      '02':scene('Review uploaded wardrobe','永久开启审核',[['Soul ID',soul],['原封面/内容','保留'],['收费','存储 0.04 + 启用 0.06 demo USDC']],
+        '确认后衣柜持续有效。持有人可在未挂牌时更换或卸下装备。',[go('Create Soul equipment','03'),hop('Save and exit','S05.01/07')]),
+      '03':scene('Review layer storage','0 of 2 confirmed',[['对象',soul],['存储','0.04 demo USDC']],
+        '先审核存储，再单独确认永久开启。',[go('Approve and continue','04')]),
+      '04':scene('Create equipment state for this Soul','1 of 2 confirmed',[['对象',soul],['已确认存储','0.04 demo USDC'],['启用费','0.06 demo USDC']],
+        '付完存储后仍可取消本段。从原请求恢复时跳过已确认存储。',[go('Approve and continue','06'),hop('Cancel review','05')]),
+      '05':gate('Review cancelled',[['Soul ID',soul],['衣柜','尚未启用'],['存储','已确认']],
+        '刷新后续办原审核。',[go('Resume original request','04')]),
+      '06':complete('Current equipped appearance',[...holdRows,['Soul ID',soul],['来源','Uploaded layers · 私有 V1'],['实际初始结果','05c0cea 的 No default 仍自动穿第一款'],['卸下费用','0.02 demo USDC']],
+        '先卸下第一款，再从同一库存选择 Northern signal。初始自动选择的规则由 07/10 与集成确认。',[go('Unequip Trail signal','07'),hop('Overview','S05.01/07')],{art:true}),
+      '07':complete('Empty slots · Wardrobe enabled',[['Soul ID',soul],['固定层','保留'],['当前槽','空']],
+        '刷新后仍保留衣柜。选择同源款式，先审核变更和费用再提交。',[go('Review & apply look','08'),hop('Overview','S05.01/07')]),
+      '08':scene('Review equipment changes','选用审核',[['Soul ID',soul],['Trail signal','空 → Northern signal'],['Fee','0.02 demo USDC']],
+        '套用后确认。成功页回到同一衣柜，从当前装备读回新选择。',[go('Approve and continue','09')]),
+      '09':complete('Current · Northern signal',[...holdRows,['Soul ID',soul],['当前槽','实际穿戴 · 刷新可读'],['卸下费用','0.02 demo USDC']],
+        '作品和选择属于同一 Soul。卸下后继续使用已开启衣柜，前往其它来源的资格另查。',[go('Unequip Trail signal','07'),hop('Overview','S05.01/07')])
     }),
   start('S06.01','错钱包与未连接',modeH5,join,'未连接 / OC Owner → NFT Holder',nft,
     '当前没有原 NFT 的控制证据。','连接合格钱包后回到原选择；错钱包打不开准备钱包的私有请求或内容。',
