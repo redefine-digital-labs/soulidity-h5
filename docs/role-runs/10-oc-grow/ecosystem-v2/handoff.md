@@ -39,3 +39,12 @@
 | 10-C、10-D · R08、J13、J14、U08 | 还需 Showcase 发布／撤回状态、素材许可与控制交割政策及实物候选。内容生产冷开仍需受支持的网络、真实合约/Gate、Walrus/Seal 与 owner 验收账号。独立任务核对是否已在新冻结版本可达。 |
 
 J17 Physical 按角色 17 的状态表交发布。冻结 H5 已验证的独立 Item 可装备和转售。J17 的发行、资格、消耗与链外履约仍需部署与可签样例，见[角色 17 交接](https://github.com/redefine-digital-labs/soulidity-h5/blob/0ce36b0ef65d1146f53308b6ffb7e472f52511a9/docs/role-runs/17-component-trader/ecosystem-v2/handoff.md)。
+
+## 产品重启轮 · 集成和独立验收
+
+- 角色 10 用[自上传 S08.08](prototype/index.html#S08.08/1)与[成交 S08.09](prototype/index.html#S08.09/1)交稿。两个入口分别把准确自上传回执与买方成交回执带进同一 Soul 的 Owned → Manage。卡外保留 Manage 和 Sell／Manage listing。已挂牌先撤单再改归属。
+- 02/05/07 向工作台交准确的来源 V1 和实际接收实例；08/09/17/18 接准确 Soul ID、付费 Pack、卖方和买方同清单、当前穿戴与收纳。历史撤销件须让买家在卸下前看到提示，卸下再核新装及取回。
+- 15/16 接买家当前钱包、同一 Soul、Kind 与原内容版本。公开 Showcase 发布／撤回、旧展示控制权继承及素材公开许可仍需产品与发布确认。
+- 集成登记新规则构建、归档和双钱包首轮。独立验收对同一冻结包复跑，Drive 写入这次的新结果；历史 `7ff6408` 继续用于基线对照。[入口、关键回执与证据](pack-restart-2026-11-17.md)
+
+冻结包现为 `fa692e8`。本角色另解包并核对原归档、历史夹具与七项 HTTP 指纹，实跑角色 02、03、10、15、16、18 及历史 C03。买家在同一成交后的 Soul 读回和追加 Memory，旧钱包权限也已补查。[冻结记录、回执和手机实拍](pack-restart-2026-11-17.md#冻结-h5-fa692e8-的角色复跑)

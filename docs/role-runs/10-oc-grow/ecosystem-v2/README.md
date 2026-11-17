@@ -23,3 +23,7 @@ python3 -m http.server 8861 --bind 127.0.0.1 --directory docs/role-runs/10-oc-gr
 ## 2026-11-17 接续
 
 [53 项验收清单映射](coverage.md#2026-11-17--53-项验收清单映射) · [新增分镜](journeys.md#2026-11-17-接续分镜) · [冻结 H5、历史行为与实拍](continuation-2026-11-17.md) · [集成接续条件](handoff.md#2026-11-17--接续状态)
+
+## 产品重启轮 · 当前规则
+
+从[原上传回执](prototype/index.html#S08.08/1)、[付费 Pack](prototype/index.html#W13.11/1)或[双钱包交割](prototype/index.html#S08.09/1)打开当前稿。按精确 Soul ID 查工作台、装备归属、内容及展示资格。[双钱包执行单、清单映射和补验证据](pack-restart-2026-11-17.md)

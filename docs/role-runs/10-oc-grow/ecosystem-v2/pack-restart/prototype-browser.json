@@ -1,0 +1,26 @@
+{
+  "browser": "157.0.8103.79",
+  "runs": [
+    {
+      "width": 1440,
+      "screens": 48,
+      "purchaseAndOwnershipPaths": true,
+      "legacyContentAndShowcase": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "screens": 48,
+      "purchaseAndOwnershipPaths": true,
+      "legacyContentAndShowcase": true,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "screens": 48,
+      "purchaseAndOwnershipPaths": true,
+      "legacyContentAndShowcase": true,
+      "errors": []
+    }
+  ]
+}

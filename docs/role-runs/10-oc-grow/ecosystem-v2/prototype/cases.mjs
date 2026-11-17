@@ -1,3 +1,5 @@
+import { packCases } from './pack-cases.mjs'
+
 export const soul = 'SOUL-00102'
 export const actors = { owner:'OC Owner', maker:'Maker Creator', buyer:'Market Buyer', public:'Visitor', former:'Former holder', agent:'Scoped collaborator' }
 export const families = {
@@ -272,4 +274,5 @@ export const cases = [
     read('7ff6408 · 迁入历史 Revoked','冻结包载入基线旧账本。刷新时原 Gear 仍在，卸下归还同一 Item，恢复历史标记后禁止再装和新发行。',[action('转手给有同源 V1 的买家')],{soul:'SOUL-DEMO-TINY',rows:[['历史撤销','REQ-00108'],['Item','ITEM-00105']],capture:'7ff6408-C03-old-equipment-preserved'}),
     fault('7ff6408 · 买家仍受历史撤销限制','Market Buyer 独立购买原 Item。打开自己的 MAKER-TINY V1 衣柜，Gear 明确显示 admission revoked，Select Style 保持禁用。',[action('回到迁移判断','W13.10/7')],{actor:'buyer',soul:'SOUL-00111',status:'Admission revoked',rows:[['成交','REQ-00113 · 9.50 demo USDC'],['目标','SOUL-00111 · MAKER-TINY V1']],capture:'7ff6408-C03-compatible-new-holder-still-blocked'}),
   ]),
+  ...packCases({action, route, step, read, review, fault, owned, work, wardrobe}),
 ]

@@ -675,3 +675,15 @@ Maker Creator 控制精确 MAKER-TINY V1。OC Owner 持有已绑定 V1 的旧 So
 **退出和恢复** 按构建选择对应控制入口，回同一 Soul 并卸下，再用原实例交易。
 
 **验收** 独立 Item 的持有人、装备槽和 Product 控制者单独验证。
+
+## 2026-11-17 产品重启轮 · 当前规则分镜
+
+| 旅程 | 起点、关键操作与结果 |
+| --- | --- |
+| S08.08 上传后管理原 Soul | [原创建回执](prototype/index.html#S08.08/1) → [Owned](prototype/index.html#S08.08/2) → [Manage](prototype/index.html#S08.08/3) → [分阶段永久开启](prototype/index.html#S08.08/5) → [刷新后的衣柜](prototype/index.html#S08.08/7)。可从[原请求继续](prototype/index.html#S08.08/8)。 |
+| W13.11 对准确 Soul 购买 Pack | [选目标](prototype/index.html#W13.11/1) → [付款确认](prototype/index.html#W13.11/2) → [同一 Soul 已购使用](prototype/index.html#W13.11/3)。切至[第二只兼容 Soul](prototype/index.html#W13.11/4)、[错钱包](prototype/index.html#W13.11/5)、[错版本](prototype/index.html#W13.11/6)，或[查询原签后结果](prototype/index.html#W13.11/7)。 |
+| S08.09 两钱包读回 | [卖家衣柜](prototype/index.html#S08.09/1) → [转入并穿戴](prototype/index.html#S08.09/20)／[收纳](prototype/index.html#S08.09/21) → [首次报价](prototype/index.html#S08.09/3) → [撤单取回](prototype/index.html#S08.09/5) → [卖家最新清单](prototype/index.html#S08.09/6) ↔ [买家审阅](prototype/index.html#S08.09/8) → [原成交回执](prototype/index.html#S08.09/10) → [买家同 ID 的 Manage](prototype/index.html#S08.09/12) → [衣柜](prototype/index.html#S08.09/13) → [实际穿戴原收纳件](prototype/index.html#S08.09/22) → [回已购 Pack](prototype/index.html#S08.09/15) → [原钱包查回执](prototype/index.html#S08.09/16)。 |
+| W13.12 历史撤销 | [买家交付清单](prototype/index.html#W13.12/1) → [原 Gear 仍在](prototype/index.html#W13.12/2) → [卸下与重装限制](prototype/index.html#W13.12/3) → [同一件留在衣柜](prototype/index.html#W13.12/4)／[取回后仍禁新装](prototype/index.html#W13.12/5)。 |
+| S08.10、W14.05 内容与展示 | [买家当前钱包](prototype/index.html#S08.10/1) → [同一资产 Memory 授权](prototype/index.html#S08.10/2)或[公开展示控制资格待核](prototype/index.html#W14.05/1)。[前持有人](prototype/index.html#S08.10/3)读取相应权限。 |
+
+[角色两钱包复跑和证据](pack-restart-2026-11-17.md)

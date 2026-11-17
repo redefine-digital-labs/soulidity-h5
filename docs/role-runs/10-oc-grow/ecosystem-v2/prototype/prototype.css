@@ -49,3 +49,9 @@
 .atlas-looks figcaption + .atlas-portrait { margin-top:16px; }
 
 .atlas-evidence { display: block; max-width: 100%; height: auto; margin-top: 0.75rem; }
+
+.atlas-ledger-panel .atlas-meta { margin-top:0; gap:4px 14px; }
+.atlas-ledger-panel .atlas-meta div { padding:3px 0; border:0; background:none; }
+@media(max-width:700px) {
+  .atlas-wardrobe-layout figure { order:1; }
+}

@@ -17,7 +17,7 @@ const state = { name:'Teal Patrol', memory:'Owner note · north route mapped.', 
 
 function getRoute() {
   const [id,n] = location.hash.slice(1).split('/')
-  const item = byId.get(id) || cases[0]
+  const item = byId.get(id) || byId.get('S08.08')
   const index = Math.min(Math.max((Number(n) || 1)-1,0),item.steps.length-1)
   const withdrawn = item.id==='W14.02' && index===0 && sessionStorage.getItem('role10.showcase.withdrawn')==='true'
   return {item,index,scene:withdrawn ? byId.get('W14.03').steps[2] : item.steps[index]}
@@ -53,8 +53,8 @@ function portfolio(ctx) {
   return title(ctx,'ASSET PORTFOLIO')+
     '<div class="panel stack"><div class="row"><h2>Souls you hold</h2>'+tag(st.indexing?'索引待更新':'Owned',true)+'</div>'+
     message(detail)+(st.indexing?'': '<article class="panel compact atlas-owned">'+
-      photo('oc-wayfinder.png','Wayfinder 原始封面')+'<div><h3>Wayfinder · Field Journal</h3><p class="muted"><code>'+soul+'</code></p>'+
-      '<div class="atlas-badge-wrap">'+tag('Direct create')+tag(st.listed?'Listed':'Held',true)+tag('Wardrobe enabled')+'</div></div>'+
+      photo(st.artwork || 'oc-wayfinder.png','Soul 原始封面')+'<div><h3>'+esc(st.name || 'Wayfinder · Field Journal')+'</h3><p class="muted"><code>'+esc(st.soul || soul)+'</code></p>'+
+      '<div class="atlas-badge-wrap">'+tag(st.origin || 'Direct create')+tag(st.listed?'Listed':'Held',true)+tag(st.disabledWardrobe?'Cover only':'Wardrobe enabled')+'</div></div>'+
       bar(ctx,cardActions)+'</article>')+bar(ctx,actions.filter(a=>!cardActions.includes(a)))+'</div>'
 }
 
@@ -67,12 +67,13 @@ function lookup(ctx) {
 
 function workspace(ctx) {
   const {scene:{state:st,detail},actor}=ctx
-  return '<a class="back" href="#E03.01/1">← My Souls</a><section class="panel asset-head">'+
-    photo('oc-wayfinder.png','Wayfinder 原始封面')+'<div class="stack">'+title(ctx,'SOUL WORKSPACE')+
-    '<div class="atlas-badge-wrap">'+tag('Direct create')+tag(st.listed?'Listed':st.indexing?'索引待更新':'Held',true)+
+  return '<a class="back" href="#'+esc(st.back || 'E03.01/1')+'">← My Souls</a><section class="panel asset-head">'+
+    photo(st.artwork || 'oc-wayfinder.png','Soul 原始封面')+'<div class="stack">'+title(ctx,'SOUL WORKSPACE')+
+    '<div class="atlas-badge-wrap">'+tag(st.origin || 'Direct create')+tag(st.listed?'Listed':st.indexing?'索引待更新':'Held',true)+
     tag(st.disabledWardrobe?'Setup available':'Permanently enabled')+'</div>'+
-    rows([['State object','STATE-00102'],['OC ID','OC-00102'],['当前持有人',actors[actor]],['持有期',st.epoch ?? 0],
-      ['持有证明',st.holding || '直接持有'],['绑定来源',st.disabledWardrobe?'封面模式':'MAKER-00104 · V1 · Private source']])+
+    rows([['State object',st.stateId || 'STATE-00102'],...(st.origin==='Animacraft'?[]:[['OC ID','OC-00102']]),
+      ['当前持有人',actors[actor]],['持有期',st.epoch ?? 0],['持有证明',st.holding || '直接持有'],
+      ['绑定来源',st.disabledWardrobe?'封面模式':(st.source || 'MAKER-00104 · V1 · Private source')]])+
     message(detail)+bar(ctx)+'</div></section>'
 }
 
@@ -182,7 +183,34 @@ function showcase(ctx) {
     bar(ctx)+'</div></div></section>'
 }
 
-const screens={owned:portfolio,lookup,workspace,layers,wardrobe,review:ctx=>request(ctx,'review'),gate:ctx=>request(ctx,'gate'),
+function book(key, heading, entries) {
+  return '<section class="panel compact stack atlas-ledger-panel" aria-label="'+esc(key)+'"><h3>'+esc(heading)+'</h3>'+
+    (entries.length?rows(entries):'<p class="muted">无</p>')+'</section>'
+}
+
+function wardrobeLedger(ctx) {
+  const {scene:{state:st,detail}}=ctx
+  return title(ctx,'WARDROBE')+'<section class="panel stack">'+message(detail)+
+    '<div class="atlas-badge-wrap">'+tag('Permanently enabled',true)+(st.listed?tag('Listed · Read only'):'')+'</div>'+
+    '<div class="atlas-looks atlas-wardrobe-layout"><figure>'+photo(st.artwork,'原始封面')+'<figcaption>Original cover</figcaption></figure>'+
+    '<div class="stack">'+book('Current equipment','当前穿戴',st.worn)+
+    book('Wardrobe Items','衣柜内实例',st.items)+book('Paid Packs','已购付费 Pack',st.pack?[st.pack]:[])+
+    (st.walletItems?book('Wallet Items','保留在钱包',st.walletItems):'')+'</div></div>'+
+    bar(ctx)+'</section>'
+}
+
+function delivery(ctx) {
+  const {scene:{state:st,detail}}=ctx
+  const delivery=st.delivery
+  return '<div class="panel stack atlas-panel">'+title(ctx,'SOUL MARKET')+message(detail)+
+    rows([['当前钱包',actors[ctx.actor]],['Release',st.source],['报价',st.price]])+
+    '<section class="stack" aria-label="Soul delivery"><h2>Soul delivery</h2>'+tag('Permanently enabled',true)+
+    book('Paid Packs','已购付费 Pack',delivery.pack?[delivery.pack]:[])+book('Wardrobe Items','衣柜内实例',delivery.items)+
+    book('Current equipment','当前穿戴',delivery.worn)+'</section>'+bar(ctx)+'</div>'
+}
+
+const historical = new Set(['S08.03','S08.04','S08.06','S08.07','W13.04','W13.05','W13.06','W13.08','W13.09','W13.10'])
+const screens={wardrobeLedger,delivery,owned:portfolio,lookup,workspace,layers,wardrobe,review:ctx=>request(ctx,'review'),gate:ctx=>request(ctx,'gate'),
   receipt:ctx=>request(ctx,'receipt'),content,sprite,skills,showcase}
 
 function render(focus=false) {
@@ -190,7 +218,7 @@ function render(focus=false) {
   const actor=scene.state.actor || item.actor
   document.title=item.id+' · '+scene.title+' · Soulidity'
   $('wallet').textContent=actors[actor]
-  $('level').textContent='设计原型 · 依据 '+item.level
+  $('level').textContent=(historical.has(item.id)?'历史构建对照 · ':'设计原型 · ')+item.level
   $('case-select').value=item.id
   $('step-links').innerHTML=item.steps.map((state,i)=>
     '<a class="'+btnClass(false)+'" href="#'+item.id+'/'+(i+1)+'"'+(i===index?' aria-current="step"':'')+
