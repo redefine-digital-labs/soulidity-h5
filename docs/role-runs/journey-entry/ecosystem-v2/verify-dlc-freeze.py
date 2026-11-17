@@ -17,6 +17,7 @@ FILES = {
     "manifest": "journeys/manifest.json",
     "ecosystemEntry": "journeys/ecosystem/index.html",
     "ecosystemCatalog": "journeys/ecosystem/catalog.json",
+    "index": "index.html",
 }
 
 
@@ -38,6 +39,7 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--origin", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--files", type=Path)
     args = parser.parse_args()
 
     url = urlsplit(args.origin)
@@ -52,7 +54,16 @@ def main():
 
     file_paths = set()
     checked = {}
-    core = {FILES[name]: expected for name, expected in freeze["fingerprints"].items()}
+    archive_files = {}
+    inventory = json.loads(args.files.read_text()) if args.files else None
+    core = {}
+    for name, expected in freeze["fingerprints"].items():
+        path = FILES.get(name)
+        if path is None:
+            matches = [path for path, checksum in (inventory or {}).items() if checksum == expected]
+            check(len(matches) == 1, f"Cannot identify frozen path for {name}")
+            path = matches[0]
+        core[path] = expected
     additional = freeze.get("additionalFingerprints", {})
     check(not core.keys() & additional.keys(), "Additional fingerprints overlap core paths.")
     expected_by_path = {**core, **additional}
@@ -64,11 +75,16 @@ def main():
                 continue
             check(member.isfile() and str(path) not in file_paths, f"Invalid archive file {path}")
             file_paths.add(str(path))
-            if str(path) in expected_by_path:
+            if inventory or str(path) in expected_by_path:
                 with archive.extractfile(member) as stream:
-                    checked[str(path)] = digest(stream)
+                    checksum = digest(stream)
+                archive_files[str(path)] = checksum
+                if str(path) in expected_by_path:
+                    checked[str(path)] = checksum
     check(checked == expected_by_path, "Archive file fingerprints differ from freeze.")
-    check(len(file_paths) == freeze["archiveFileCount"], "Archive file count differs from freeze.")
+    check(len(file_paths) == freeze.get("archiveFileCount", freeze.get("files")), "Archive file count differs from freeze.")
+    if inventory is not None:
+        check(archive_files == inventory, "Archive files differ from the full inventory.")
 
     for web_path, expected in expected_by_path.items():
         expected_url = urljoin(args.origin, web_path)

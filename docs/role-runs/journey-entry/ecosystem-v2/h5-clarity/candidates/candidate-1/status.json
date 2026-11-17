@@ -1,0 +1,8 @@
+{
+  "status": "archive-preflight-complete-awaiting-integrated-first-round",
+  "sourceCommit": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
+  "archiveSha256": "b0b1c70a809b873ea5d34684948416549e051936ded6b53e3626f5bab9996c9a",
+  "archiveFileCount": 372,
+  "independentOrigin": "http://127.0.0.1:8981/",
+  "formalSecondRoundStarted": false
+}
