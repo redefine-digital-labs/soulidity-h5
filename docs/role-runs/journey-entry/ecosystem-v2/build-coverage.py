@@ -135,6 +135,17 @@ def main():
     player = [{"id": f"{pack}/{item}", "pack": pack, "item": item, "owner": "04",
                "status": "unverified-design-cell", "candidate": None}
               for pack in axes["pack"] for item in axes["item"]]
+    checklist_rows = [
+        {"id": row[0], "sheetRow": sheet_row, "roleScenarios": row[1], "review": row[2]}
+        for sheet_row, row in enumerate(
+            (row for row in md_rows(HERE / intake["checklist"]["map"]) if re.fullmatch("[RJCUA][0-9]{2}", row[0])),
+            start=8,
+        )
+    ]
+    expected_ids = [f"{prefix}{index:02d}" for prefix, count in
+                    (("R", 10), ("J", 19), ("C", 10), ("U", 8), ("A", 6))
+                    for index in range(1, count + 1)]
+    assert [row["id"] for row in checklist_rows] == expected_ids
     base_rows = [row for row in scenarios.values() if "parent" not in row]
     assert len(base_rows) == 168
     coverage = {
@@ -148,6 +159,7 @@ def main():
         },
         "candidate": None,
         "intake": intake,
+        "checklistRows": checklist_rows,
         "counts": {
             "atlasScenarios": len(base_rows), "subScenarios": len(scenarios) - len(base_rows),
             "atlasByBasis": dict(Counter(row["basis"] for row in base_rows)),

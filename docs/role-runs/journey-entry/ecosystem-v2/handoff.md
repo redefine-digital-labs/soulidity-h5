@@ -55,3 +55,25 @@
 4. 发布任务分别验正式钱包/只读证据和回滚门禁。任何演示余额、签名、ID 或浏览器截图仍归模拟环境。
 
 收件表中的 `candidate` 目前为空。后续每条候选至少登记 `roleId`、`artifactCommit`、`prototypeEntry`、`imagePath` 与 `imageSha256`、`h5Route`、`h5Commit` 和 `auditEvidence`。组装规则使用 `pass1` 与 `pass2` 分别记录，生产验证另列。验收分支仅交接，台账更新由总控和集成汇总。
+
+## 2026-11-17 · 冻结就绪与五条重点链
+
+[53 项清单映射](checklist-2026-11-17.md) · [Drive「验收清单」](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1200377591)
+
+| 集成要交的输入 | 当前就绪情况与位置 |
+| --- | --- |
+| 冻结入口 | 未交付。集成工作树 `role-audit-worktrees/ecosystem-v2-integration` 的本地入口文件在 `dist/journeys/index.html`，目录新增内容仍处于工作区。新冻结后由集成在本分支 `docs/role-runs/integration/ecosystem-v2/handoff.md` 登记 HTTP 地址和实际接续路由。18↔09 应从该入口依次到卖家挂牌、买家报价、原回执，再从 07/10 的 Manage 打开同一 Soul 并回 18 Activity。 |
+| 构建与指纹 | 未冻结。可见检查基点是 `7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f`，Git 中 `dist/app.js` SHA-256 为 `3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7`。当日第二份独立工作区快照的 app 为 `43788c478b5b85365226571a8653b23f71d32d0a5e9597f06e147005f223a27f`。集成需登记可核对的 Git、归档位置及 SHA、app/theme/入口/catalog/manifest 五项指纹。 |
+| 可执行夹具 | C03 可先用本分支 `replay-c03.mjs` 重建旧账本。02、05、17、18 已提交各自的演示步骤和回执，下表可定位。新候选还缺五条链统一的入口、可重置账本、角色钱包和对象策略。集成将其纳入同一归档的夹具清单。18 的原生整包、Channel、真实收入与暂停退出另缺已部署 callable、Coin、托管及合法测试钱包。 |
+
+| 重点 | 一审读回与精确来源 | 冻结后接续 |
+| --- | --- | --- |
+| R03/J02 自上传 Soul 永久开启 | 02 在历史 `05c0cea` 以 OC Owner 创建 SOUL-00102 / OC-00102 / STATE-00102、从后开审核返回、保存并重新进入，然后执行 REQ-00103。0.04 存储成功后仍未开启，0.06 发行阶段后绑 MAKER-00104 V1，原 ID 和封面保持。旧版此 Release 不开放独立装备。 [02 实测与原型](https://github.com/redefine-digital-labs/soulidity-h5/blob/ebf7bb695ae41f667a316e64a9a2ffb6cf481763/docs/role-runs/02-uploader/ecosystem-v2/continuation-2026-11-15.md) | 02→10→02。从原创建回执到 Owned / Manage / Wardrobe，验取消与恢复、两段收费、卸空仍启用、重新打开以及原操作回执。 |
+| J04/J16 装备发行到真正穿戴 | 05 在本地 `ffcd748` 从兼容自上传 Soul 的 V1 Signal 直发 PRODUCT-00107 → ITEM-00109 给 OC Owner，重载保持 Gear 结果，卸下仍持实例。17 的独立 Component 旧版证据单列。 [05 三组测试](https://github.com/redefine-digital-labs/soulidity-h5/blob/0b97ee716a008b42137776ac20f272f03641ab49/docs/role-runs/05-item-author/ecosystem-v2/continuation-2026-11-15.md) · [17 旧版链路](https://github.com/redefine-digital-labs/soulidity-h5/blob/0ce36b0ef65d1146f53308b6ffb7e472f52511a9/docs/role-runs/17-component-trader/ecosystem-v2/diagnostics-2026-11-15.md) | 02/10→05→07→17。新兼容 Release 装备由作者直接提供，校验 Maker 发布设置、槽、版本和收件钱包。拒签、错版与裁切失败按实际结果复验。 |
+| R04/C01 付费 Pack 后卖 Soul | 18 旧 `05c0cea`。SOUL-DEMO-TINY 的三份独立账本分别只购、已附加未装备、实际已装。前两份买方付 10.00 获同一 Soul，PASS-00102 留 OC Owner。已附加分支挂牌时仍附加，成交时清理。现有报价未明确列两阶段的附加状态与买家可用范围。 [18 分支与回执](https://github.com/redefine-digital-labs/soulidity-h5/blob/a2a97e7ae1a865bb1c88098a278aa5786fb03c37/docs/role-runs/18-soul-seller/ecosystem-v2/continuation-2026-11-15.md) | 04/08→07→18→09→07/10→18。区分 Pass、定义附加、实际 Gear、独立 Item 与私有搭配，核双方报价、同 ID、余额、持有与实际使用。一般买卖可直接开始。 |
+| R06/C02 Maker 新版下旧 Soul 换装 | 05 本地 `ffcd748` 实测 MAKER-TINY V2 Item 被旧 V1 Body 拦截，V1 Gear 仍可实际装。17 在历史 `05c0cea` 实测同版本 Gear 成功。 | 03/04/08→07。补同一 Maker 的 V1/V2 两个 Pack 和可用/不可用槽，核准确版本、源配置、新报价及旧对象不改绑。 |
+| R07/C03 旧撤销后已装、卸下、再装 | 06 的 `17e7ff9` 已有复现。11 月 17 日实跑旧 V1 SOUL-DEMO-TINY、PRODUCT-00102、ITEM-00105、撤销 REQ-00108，旧版仍读旧装，卸下后禁装。迁入 ffcd748 与 7ec8ccf 的应用构建均实际重装，且用 REQ-00111 新发 ITEM-00112，Revoked 仍保留。独立取样的未冻结工作构建保留 Revoked，选样和新发按钮均禁用。 [06 原证据](https://github.com/redefine-digital-labs/soulidity-h5/blob/17e7ff9e5bb6056adc127a081e8aaea4898116be/docs/role-runs/06-reviewer/ecosystem-v2/evidence/browser-results.json) · [ffcd748 独立证据](evidence/c03-2026-11-17/ffcd748/browser-results.json) · [7ec8ccf 独立证据](evidence/c03-2026-11-17/7ec8ccf/browser-results.json) · [工作构建证据](evidence/c03-2026-11-17/integration-working/browser-results.json) | **待冻结复验。** 06/05/07/17 在同包验未发、已发未装、已装读回、卸下、重装、应用旧搭配、旧签名继续、合格买家转手。冻结结果须同时覆盖新作者直发与旧撤销。 |
+
+C03 的模拟迁移先在旧版 UI 构造交易历史，只将测试 PNG 的地址换成两个版本中逐字节相同的内置 PNG。复验以各次 HTTP 应用指纹为准。7ec8ccf 比对使用 Git 中的 app 和 theme，沿用本地静态素材。工作构建检查到 UI 禁用，签名执行层和新冻结全站仍待复验。旧 05c0cea 的 App 与原封存指纹一致。原 Animacraft v8 Runtime 在源码 `runtime_v8.move` 中保留精确的 Pack 准入和撤销操作，适用该协议版本时另给门禁证据。
+
+以 18 和 09 双向回查为例，卖家提供同一挂牌的 Soul ID、价格与所有权代际。买家从角色入口核价、成交，经原回执打开 Owned / Manage，读取衣柜状态，随后切回卖家读原回执与收益。若买前改价、撤单或已签未知，按 G08.03、G09.01–04 查原请求与下一步。有效证据包括环境、钱包、对象、截图、前后归属和报价，随候选冻结更新。

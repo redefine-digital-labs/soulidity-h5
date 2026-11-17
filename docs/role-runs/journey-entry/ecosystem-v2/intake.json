@@ -1,21 +1,44 @@
 {
   "integration": {
     "branch": "codex/ecosystem-v2-integration",
-    "lastObservedCommit": "cc5cf99",
+    "lastObservedCommit": "7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f",
     "state": "awaiting-frozen-ecosystem-v2-build",
-    "required": ["commit", "freeze package SHA-256", "application and directory fingerprints", "role routes", "fixtures and wallet roles"]
+    "required": [
+      "commit",
+      "freeze package SHA-256",
+      "application and directory fingerprints",
+      "role routes",
+      "fixtures and wallet roles"
+    ],
+    "lastObservedCommittedAppSha256": "3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7",
+    "workingBuildAppSha256": "43788c478b5b85365226571a8653b23f71d32d0a5e9597f06e147005f223a27f",
+    "freezeEntry": null,
+    "freezeArtifact": null,
+    "freezeFixtures": null
   },
   "localPrototype": {
     "productGit": "ffcd748dfe6721bc7f5cddc31fbca86c6624b7b5",
     "environment": "local-simulated-h5",
     "entry": "http://127.0.0.1:8772/journeys/index.html",
     "evidence": "evidence/local-prototype/results.json",
-    "sceneIds": ["01-visitor", "03-maker", "04-player", "05-item-author", "07-wearer", "08-pack-author", "09-resale", "18-soul-seller"]
+    "sceneIds": [
+      "01-visitor",
+      "03-maker",
+      "04-player",
+      "05-item-author",
+      "07-wearer",
+      "08-pack-author",
+      "09-resale",
+      "18-soul-seller"
+    ]
   },
   "roleArtifacts": [
     {
       "task": "11",
-      "caseIds": ["S03", "S04"],
+      "caseIds": [
+        "S03",
+        "S04"
+      ],
       "artifactCommit": "bce932390fe21cc65094e449dc94fea53a1a5acb",
       "artifactPath": "docs/role-runs/11-oc-import/ecosystem-v2",
       "prototypeEntry": "http://127.0.0.1:18823/docs/role-runs/11-oc-import/ecosystem-v2/prototype/index.html",
@@ -24,5 +47,17 @@
       "pass2": "awaiting-frozen-candidate",
       "auditEvidence": "evidence/prototype-audit/prototype-readback.json"
     }
-  ]
+  ],
+  "checklist": {
+    "url": "https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1200377591",
+    "sheet": "验收清单",
+    "range": "A8:K60",
+    "map": "checklist-2026-11-17.md",
+    "reviewDate": "2026-11-17"
+  },
+  "c03IndependentComparison": {
+    "ffcd748": "evidence/c03-2026-11-17/ffcd748/browser-results.json",
+    "7ec8ccf": "evidence/c03-2026-11-17/7ec8ccf/browser-results.json",
+    "integration-working": "evidence/c03-2026-11-17/integration-working/browser-results.json"
+  }
 }
