@@ -277,4 +277,39 @@ const incompatibleCases = [
     [go('查看交割核对','B04.13/offer')]),
 ]
 
-export const scenarios = [...packCases,directPack,sellPackSoul,...itemApprovalCases,...itemRevocationCases,...incompatibleCases]
+const newC03Basis = '产品规则 7e4d2be · 新冻结复验待收'
+const newC03Cases = [
+  scene('I05.08','历史撤销 · 已装随 Soul 交割',newC03Basis,'OC Owner → Market Buyer','/so/mine/souls',
+    '原 Revoked Item 随同一 Soul 保留当前穿戴。',
+    '验收：卖家挂牌和买家确认展示同一 Gear 实例。成交并刷新后，买家看到相同 Item、Style 和精确 V1。',
+    [
+      screen('worn','卖家原穿戴','旧穿戴继续有效','从 Owned 进入同一 Soul 的 Wardrobe。Gear 仍引用该实例。',trace,
+        [btn('回 Owned 并查看 Sell 交付','list')],{route:oldWardrobe,art:'tealWorn'}),
+      screen('list','卖家交付','Sell · 保留当前穿戴','挂牌冻结衣柜范围。卖家想保留可取回的装备时，先退出挂牌并在衣柜取回钱包。',trace,
+        [btn('查看买方确认','buy'),go('查看取回钱包分支','I05.10/check')]),
+      screen('buy','买方确认','Buy Soul · 同一交付范围','准确 Soul、已开衣柜和同一 Gear 实例显示在买方确认页。',trace,
+        [btn('查看买家衣柜读回','received')],{wallet:'Market Buyer',route:'/so/soul/SOUL-DEMO-TINY'}),
+      screen('received','买家刷新','保留同一 Gear 实例','买家从 Owned 打开同一 Soul。若主动卸下，按当前准入核验新装。',trace,
+        [btn('查看主动卸下确认','I05.09/confirm')],{wallet:'Market Buyer',route:oldWardrobe,art:'tealWorn'}),
+    ]),
+  scene('I05.09','历史撤销 · 卸下后衣柜收纳',newC03Basis,'当前 Soul 持有人',oldWardrobe,
+    '区别卸下和取回。已卸下但仍归衣柜的实例随 Soul 转移。',
+    '验收：卸下前提示无法新装。卖家与买家清单显示收纳，买家可见实例且新装受阻。',
+    [
+      screen('confirm','不可逆确认','Unequip Gear','该 Product 的准入已撤销。确认后库存仍在衣柜，再装需通过当前准入。',trace,
+        [btn('确认并看收纳结果','stored'),go('取消并保留原穿戴','I05.08/worn')],{tone:'warning'}),
+      screen('stored','衣柜收纳','Gear 未装 · 原 Item 在衣柜','用同一 Soul 和 Item 核对状态。挂牌后的买家在衣柜看见原实例。',trace,
+        [lock('Select Style'),go('分开查看取回钱包','I05.10/check')],{tone:'warning'}),
+    ]),
+  gate('I05.10','历史撤销 · 取回后留卖家钱包',newC03Basis,'OC Owner',oldWardrobe,
+    '在挂牌前执行独立取回动作，保留原 Item 及原钱包。',
+    [...trace,['交割','买方确认清单排除此 Item']],
+    '已取回的实例留在原钱包，仍不能新装备。买家只接收 Soul 与实际交付的衣柜内容。',
+    '重新装备旧 Item',[go('查看保留穿戴的对照','I05.08/worn')]),
+  gate('I05.11','历史 Revoked Product · 新发行门禁',newC03Basis,'Market Buyer · Product 控制者','/ac/product/PRODUCT-00102',
+    '用同钱包区分旧撤销记录和兼容新 Product 直发。',trace,
+    '原请求 REQ-00108 保留成功撤销回执。旧 Product 无新发行，用另一条普通兼容新 Product 检查直发。',
+    'Review issuance',[go('查看兼容直发','I04.08/publish')]),
+]
+
+export const scenarios = [...packCases,directPack,sellPackSoul,...itemApprovalCases,...itemRevocationCases,...newC03Cases,...incompatibleCases]
