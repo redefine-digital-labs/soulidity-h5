@@ -1,0 +1,46 @@
+{
+  "browser": "157.0.8103.79",
+  "routes": [
+    {
+      "id": "C03.07",
+      "soul": "SOUL-00102",
+      "steps": 11,
+      "width": 1440
+    },
+    {
+      "id": "C09.08",
+      "soul": "SOUL-WAYFINDER",
+      "steps": 5,
+      "width": 1440
+    },
+    {
+      "id": "C03.07",
+      "soul": "SOUL-00102",
+      "steps": 11,
+      "width": 390
+    },
+    {
+      "id": "C09.08",
+      "soul": "SOUL-WAYFINDER",
+      "steps": 5,
+      "width": 390
+    },
+    {
+      "id": "C03.07",
+      "soul": "SOUL-00102",
+      "steps": 11,
+      "width": 320
+    },
+    {
+      "id": "C09.08",
+      "soul": "SOUL-WAYFINDER",
+      "steps": 5,
+      "width": 320
+    }
+  ],
+  "errors": [],
+  "outcomes": [
+    "Source Soul ID stays on all frames",
+    "Edited draft follows review, original transaction query and holder readback"
+  ]
+}

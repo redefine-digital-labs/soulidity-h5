@@ -11,6 +11,10 @@ const ENTRY = 'Wayfinder field log: the lantern at Meridian Dock was relit. Meet
 const OWNER_ROUTE = '/so/soul/SOUL-WAYFINDER/access'
 const MEMORY_ROUTE = '/so/soul/SOUL-WAYFINDER/memory'
 const REQUEST_ROUTE = '/requests'
+const CREATED_ID = 'SOUL-00102'
+const CREATED_NAME = 'Meridian Observatory 15'
+const CREATED_ROUTE = '/so/soul/' + CREATED_ID + '/access'
+const CREATED_ENTRY = 'Meridian Observatory log: the northern lamp is ready.'
 const AGENT_ROUTE = '原 Web /account/pets 与受支持客户端；Agent 内容工作台为设计'
 const H5 = 'H5 05c0cea 实测有对应行为'
 const GAP = 'H5 已核对；含待实现交互'
@@ -74,6 +78,22 @@ const casebook = [
     step('review','Review grant update',OWNER,'按当前授权和容量判断能否继续。真正增加容量需要独立交易核价。',
       [['确认前','重读当前 scope 与期望范围'],['交易','按实际候选确认']], 'Review target outcome'),
     unavailable(OWNER,'新授权待当前候选验收。','原有合法范围继续按链上快照判断。')),
+  flow('C03.07','自建 Soul 从持有人交给追加者和读者',GAP,CREATED_ROUTE,
+    '从 My Souls 手动接续已实测。集成目录交接须传递实际 Soul ID 和当前钱包，两个 Grant 及内容原文都归同一对象。',
+    step('access','My Souls · Manage',NEW_OWNER,'从创建回执进入 My Souls，认准自己上传创建的 Soul。',
+      [['对象',CREATED_ID],['卡片动作','Manage · Sell']], 'Manage → Access'),
+    step('access','Grant access',NEW_OWNER,'在该 Soul 内给 Market Buyer 授权。站内接续也按原 ID 进入。',
+      [['收件人',COLLABORATOR],['作用域',WRITE],['费用',FEE]], 'Authorize',{scope:WRITE}),
+    review('Authorize scoped content access',NEW_OWNER,WRITE),
+    {...compose(WRITE),message:'切 Market Buyer 后核对同一 Soul。只能追加，创始内容仍受限。',draft:CREATED_ENTRY},
+    {...appendReview(),preview:CREATED_ENTRY},
+    {...appended(),next:'Open Memory → 切回持有人'},
+    {...readback(NEW_OWNER),next:'回 Access → Revoke all',preview:CREATED_ENTRY},
+    review('Revoke all access',NEW_OWNER,WRITE,FEE,'撤销原追加行。已有 Memory 1 保留在该 Soul。'),
+    step('access','Grant access',NEW_OWNER,'在同一 Access 单独授予读取，再交给角色 16 的受邀读者。',
+      [['收件人',COLLABORATOR],['当前新增',READ],['追加','已撤销']], 'Authorize',{scope:READ}),
+    review('Authorize scoped content access',NEW_OWNER,READ),
+    {...readback(COLLABORATOR,false),preview:CREATED_ENTRY}),
   flow('C05.01','仅追加并由持有人读回',H5,MEMORY_ROUTE,
     '买家可写，Memory 历史保持锁定；Maker Creator 读取新增记录，持有人收入不变。',
     compose(WRITE,COLLABORATOR,'允许追加；读取需另授权。旧记录和提交后的正文不会在此钱包的历史中显示。'),
@@ -160,6 +180,18 @@ const casebook = [
     '准确区分有效授权、不可读取的版本与存储不可达。撤销、到期和换手均不会代替版本删除。',
     step('history','Memory version status',OWNER,'同一个 kind/name/version 由内容维护线核对版本记录。',[['授权','当前仍有效'],['版本','需核对 deleted/purged 状态']], 'Check exact version'),
     unavailable(COLLABORATOR,'此版本不再可读。','若实际原因是删除、清理或存储失败，返回各自恢复入口。')),
+  flow('C09.08','成交后从旧付费回执检查当前读取权限',GAP,REQUEST_ROUTE,
+    '旧回执可由付款钱包查阅，打开同一 Memory 时须重判资格。新 owner 仍可读回正文；旧读者无新增扣款。',
+    step('history','Memory',COLLABORATOR,'成交前，Market Buyer 持独立追加 Grant 和 24 小时付费读取。',
+      [['付费读取','2.50 demo USDC'],['追加费用',FEE],['原读取请求','REQ-00104']], '查看交割回执',{preview:CREATED_ENTRY}),
+    step('receipt','Buy Soul · Success',NEW_OWNER,'以新 owner 接收原 Soul，阅读权限按新的持有期生效。',
+      [['Soul ID','SOUL-WAYFINDER'],['持有期','0 → 1'],['成交费用','12.00 demo USDC']], 'View asset → Memory'),
+    {...readback(NEW_OWNER),next:'切回付款钱包 → Saved requests',preview:CREATED_ENTRY},
+    step('receipt','Purchase content access · Success',COLLABORATOR,
+      '目标回执保留历史支付和原指向，并显示当前读取资格已失效。现有 H5 按钮仍写作 Read unlocked content。',
+      [['原读取请求','REQ-00104'],['历史付款','2.50 demo USDC'],['当前权限','读取受限']], 'Open Memory'),
+    unavailable(COLLABORATOR,'已进入同一 Soul 的 Memory。按当前 owner 和资格重新检查。',
+      '读取及追加受限，原付款留在 Saved requests。')),
   flow('C11.01','独立 Agent 只运行已获支持的读取',SOURCE,AGENT_ROUTE,
     '以 Agent 地址核 Grant、网络、目标和精确版本。只读承诺取决于目标实现真实隔离，禁止把通用 Memory 位标成链上只读。',
     step('agent','Agent · 检查实际能力',AGENT,'运行前先读已注册 Agent 地址和当前 scope，比较客户端允许的动作和链上范围。',[['目标','Memory · default · v1'],['动作','读取'],['链上位','SCOPE_MEMORY；读写隔离待证']], 'Resolve access'),

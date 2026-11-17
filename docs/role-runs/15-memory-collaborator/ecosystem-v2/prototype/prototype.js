@@ -89,6 +89,10 @@ function render() {
       updateHash(journey.id,Math.min(index+1,journey.steps.length-1))
     }
   }
+  const isCreated = journey.id === 'C03.07'
+  document.getElementById('object-name').textContent = isCreated ? CREATED_NAME : 'TINY Wayfinder'
+  document.getElementById('object-id').textContent = isCreated ? CREATED_ID : 'SOUL-WAYFINDER'
+  document.querySelector('#object img').alt = isCreated ? CREATED_NAME + ' 提交的封面' : 'TINY Wayfinder 原封面'
   caseSelect.value = journey.id
   document.getElementById('wallet').textContent = current.wallet
   document.getElementById('basis').textContent = journey.basis
@@ -114,7 +118,9 @@ function render() {
     controls.append(action('Return to original page',()=>updateHash(journey.id,Math.max(0,index-1))))
     if (outcome==='unknown') {
       controls.append(action('Query original transaction',()=>{
-        if (current.title==='Append memory' && current.wallet===COLLABORATOR) {
+        if (journey.id === 'C03.07' && current.title === 'Append memory') {
+          next()
+        } else if (current.title==='Append memory' && current.wallet===COLLABORATOR) {
           if (drafts.has(journey.id)) drafts.set('C05.03',drafts.get(journey.id))
           updateHash('C05.03',2)
         }

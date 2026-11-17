@@ -38,3 +38,13 @@
 - 同快照 `web/app/resources/{memory-architecture,agent-integration,desktop-companion}/page.tsx`，`web/app/account/pets/_components/{PetCard,PetGrantDialog}.tsx`，`desktop/apps/desktop/src/main/{agent-runtime,agent-unlink,agent-reset-identity}.ts`。这些是原入口、Agent 作用域、接口与退出的依据。未在本轮执行相应部署。
 - 拆包候选 `release/sprint-01/contract-source/move/soulidity_content/{sources/authorization.move,sources/permissions.move,sources/paid_access.move}`，`soulidity_content_kinds/sources/content_kind_registry.move` 和 `soulidity_v1/sources/access.move`。核对同一默认 scope 对 `seal_approve_delegate`、`append_content_as_delegate`、`delete_content_as_delegate` 的关系。
 - 原生产就绪边界见设计项目《Soulidity 与 Animacraft 首发发布清单》及《第一轮 J24 真钱包复跑执行单与工程评估》。现有真钱包证据覆盖直接创建和持有人原文读回，没有作为本轮委托、追加或 Agent 的生产放行凭据。
+
+## 11 月 17 日交接
+
+清单主责为 **R08、J14、J15、J18、C07**。共用审计行和相邻角色依赖见 [验收清单映射](coverage.md#验收清单映射)。新证据在 [续验报告](continuation-2026-11-17.md)，其中 C03.07 和 C09.08 保持角色的原父编号。Drive 状态由独立验收任务处理。
+
+| 缺口 | 集成动作与验收 |
+| --- | --- |
+| 10 → 15 → 16 的自建对象丢失 | 05c0cea 目录两个产品入口打开 `SOUL-WAYFINDER`，而本轮实际创建的是 `SOUL-00102`。集成入口传递实际 Soul ID、当前账本和预期操作；沿 10 的 Owned **Manage** → 15 的 Access → 16 的读取做双向核对。先核对象和当前持有人，角色目录的标签不切换实际钱包。 |
+| 原已付回执显示 **Read unlocked content** | 05c0cea 中原付款回执仍是成功，但交割后入口落回同 ID 的受限 Memory。由 15／16 提供状态，18／09 接交割。目标回执保留历史支付，按当前权限显示结果并提供中性的 **Open Memory**。独立复验用当前 owner、前 owner、原付费／追加钱包分别冷重开，确认原请求唯一且余额无新增扣费。 |
+| 第二轮新冻结候选与真实 Agent | 集成工作树当前有角色目录工作文件，未找到供本角色验收的新冻结版本清单。需提供 Git 和构建/入口/目录哈希、动态产品入口及同一账本夹具。C11／X07 还需真实客户端/API/合约版本、合法身份、可验证权限和退出回执。 |

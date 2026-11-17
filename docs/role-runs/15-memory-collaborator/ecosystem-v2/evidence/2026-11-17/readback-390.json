@@ -1,0 +1,89 @@
+{
+  "release": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "origin": "http://127.0.0.1:8915/",
+  "width": 390,
+  "height": 844,
+  "timezone": "Europe/Moscow",
+  "hashes": {
+    "app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "theme.css": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+    "journeys/index.html": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "journeys/catalog.json": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8"
+  },
+  "checks": {
+    "selfCreated": {
+      "id": "SOUL-00102",
+      "createRequest": "REQ-00101",
+      "appendGrant": "REQ-00103",
+      "appendRequest": "REQ-00105",
+      "revoked": "REQ-00107",
+      "readGrant": "REQ-00108",
+      "cardActions": [
+        "Manage",
+        "Sell"
+      ],
+      "founding": "Private founding memory for Meridian Observatory.",
+      "entryText": "Meridian Observatory log: the northern lamp is ready.",
+      "directoryTo15": "/so/soul/SOUL-WAYFINDER/access",
+      "directoryTo16": "/so/soul/SOUL-WAYFINDER/access",
+      "appPath": "/so/soul/SOUL-00102/memory",
+      "balances": {
+        "owner": 99.84,
+        "collaborator": 99.98
+      }
+    },
+    "paidReaderAfterSale": {
+      "id": "SOUL-WAYFINDER",
+      "quote": "REQ-00103",
+      "paid": "REQ-00104",
+      "appended": "REQ-00106",
+      "sale": "REQ-00108",
+      "priorEpoch": 0,
+      "newEpoch": 1,
+      "roles": {
+        "priorOwner": "Maker Creator",
+        "purchaser": "OC Owner",
+        "priorPaidReader": "Market Buyer"
+      },
+      "oldReceiptAction": "Read unlocked content",
+      "oldReceiptDestination": "/so/soul/SOUL-WAYFINDER/memory",
+      "currentRead": "restricted",
+      "memoryCount": 2,
+      "buyerBalance": 97.48
+    }
+  },
+  "screenshots": [
+    {
+      "file": "390-directory-handoff-to-fixture.png",
+      "route": "15-memory-collaborator/grant?from=10-oc-grow/owner-gate",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "file": "390-new-soul-holder-readback.png",
+      "route": "/so/soul/SOUL-00102/memory",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "file": "390-new-soul-delegated-readback.png",
+      "route": "/so/soul/SOUL-00102/memory",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "file": "390-old-paid-receipt.png",
+      "route": "/request/REQ-00104",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "file": "390-old-paid-receipt-destination.png",
+      "route": "/so/soul/SOUL-WAYFINDER/memory",
+      "viewport": 390,
+      "document": 390
+    }
+  ],
+  "errors": [],
+  "browser": "157.0.8103.79"
+}

@@ -2,7 +2,7 @@
 
 **目标。** 从持有人的同一 Soul 发出有限授权，让正确的钱包或受支持的代理用到该能力。区分读取、追加、撤销、到期、换手和代理退出。以同一对象、具体原文、权限读回及原请求作为完成条件。
 
-[打开可点击原型](prototype/index.html) · [本机预览](http://127.0.0.1:8916/prototype/) · [覆盖与不可达](coverage.md) · [集成交接与独立验收](handoff.md)
+[打开可点击原型](prototype/index.html) · [本机预览](http://127.0.0.1:8916/prototype/) · [覆盖与不可达](coverage.md) · [11 月 17 日新增实测](continuation-2026-11-17.md) · [集成交接与独立验收](handoff.md)
 
 ## 版本与入口
 
@@ -112,6 +112,27 @@ H5 已核对；含待实现交互。入口 `/so/soul/SOUL-WAYFINDER/access`。�
 | [3 · Memory](prototype/index.html#C03.06/3)<br>Maker Creator | 到达结果，回本情境起点 | 新授权待当前候选验收。<br>结果 · 原有合法范围继续按链上快照判断。 |
 
 **验收** · 候选要以原槽位、容量和控制代际校验更新。预检失效后重新读回并审查范围；禁止覆盖别人的并行授权。
+
+### C03.07 · 自建 Soul 从持有人交给追加者和读者
+
+H5 已核对；含待实现交互。入口 `/so/soul/SOUL-00102/access`。 [本轮实测和已知缺口](continuation-2026-11-17.md)
+
+| 画面及操作者 | 操作与去向 | 当前状态、约束或结果 |
+| --- | --- | --- |
+| [1 · My Souls · Manage](prototype/index.html#C03.07/1)<br>OC Owner | **Manage → Access** → 第 2 屏 | 从创建回执进入 My Souls，认准自己上传创建的 Soul。<br>对象 · SOUL-00102；卡片动作 · Manage · Sell |
+| [2 · Grant access](prototype/index.html#C03.07/2)<br>OC Owner | **Authorize** → 第 3 屏 | 在该 Soul 内给 Market Buyer 授权。站内接续也按原 ID 进入。<br>收件人 · Market Buyer；作用域 · Append Memory · 追加；费用 · 0.02 demo USDC |
+| [3 · Authorize scoped content access](prototype/index.html#C03.07/3)<br>OC Owner | **Approve and continue** → 第 4 屏 | 核对当前钱包、同一对象及有效范围。<br>作用域 · Append Memory · 追加；费用 · 0.02 demo USDC |
+| [4 · Memory](prototype/index.html#C03.07/4)<br>Market Buyer | **Append memory** → 第 5 屏 | 切 Market Buyer 后核对同一 Soul。只能追加，创始内容仍受限。<br>当前范围 · Append Memory · 追加；追加费用 · 0.02 demo USDC |
+| [5 · Append memory](prototype/index.html#C03.07/5)<br>Market Buyer | **Approve and continue** → 第 6 屏 | 核对本次新正文。钱包确认后再从原回执打开同一 Soul。<br>当前范围 · Append Memory · 追加；费用 · 0.02 demo USDC |
+| [6 · Append memory · Success](prototype/index.html#C03.07/6)<br>Market Buyer | **Open Memory → 切回持有人** → 第 7 屏 | 确认完成。原钱包可查回执，回到同一 Soul 后按当前读取权限显示历史。<br>结果 · 1 of 1 confirmed；付款钱包 · Market Buyer；费用 · 0.02 demo USDC；新增记录 · Memory 1 |
+| [7 · Memory](prototype/index.html#C03.07/7)<br>OC Owner | **回 Access → Revoke all** → 第 8 屏 | 展开 Memory 1 读回原文。刷新后仍能在同一 Soul 找到新增版本。<br>读取 · Granted；追加 · Granted；条数 · Founding memory + Memory 1 |
+| [8 · Revoke all access](prototype/index.html#C03.07/8)<br>OC Owner | **Approve and continue** → 第 9 屏 | 撤销原追加行。已有 Memory 1 保留在该 Soul。<br>作用域 · Append Memory · 追加；费用 · 0.02 demo USDC |
+| [9 · Grant access](prototype/index.html#C03.07/9)<br>OC Owner | **Authorize** → 第 10 屏 | 在同一 Access 单独授予读取，再交给角色 16 的受邀读者。<br>收件人 · Market Buyer；当前新增 · Memory · 读取；追加 · 已撤销 |
+| [10 · Authorize scoped content access](prototype/index.html#C03.07/10)<br>OC Owner | **Approve and continue** → 第 11 屏 | 核对当前钱包、同一对象及有效范围。<br>作用域 · Memory · 读取；费用 · 0.02 demo USDC |
+| [11 · Memory](prototype/index.html#C03.07/11)<br>Market Buyer | 到达结果，回本情境起点 | 展开 Memory 1 读回原文。刷新后仍能在同一 Soul 找到新增版本。<br>读取 · Granted；追加 · Restricted；条数 · Founding memory + Memory 1 |
+
+**验收** · 从 My Souls 手动接续已实测。集成目录交接须传递实际 Soul ID 和当前钱包，两个 Grant 及内容原文都归同一对象。
+
 
 ## C05 · 只追加与操作恢复
 
@@ -370,6 +391,21 @@ H5 05c0cea 实测有对应行为。入口 `/requests`。起点为 **OC Owner**�
 | [2 · Memory](prototype/index.html#C09.07/2)<br>Market Buyer | 到达结果，回本情境起点 | 此版本不再可读。<br>结果 · 若实际原因是删除、清理或存储失败，返回各自恢复入口。 |
 
 **验收** · 准确区分有效授权、不可读取的版本与存储不可达。撤销、到期和换手均不会代替版本删除。
+
+### C09.08 · 成交后从旧付费回执检查当前读取权限
+
+H5 已核对；含待实现交互。入口 `/requests`。 [本轮实测和已知缺口](continuation-2026-11-17.md)
+
+| 画面及操作者 | 操作与去向 | 当前状态、约束或结果 |
+| --- | --- | --- |
+| [1 · Memory](prototype/index.html#C09.08/1)<br>Market Buyer | **查看交割回执** → 第 2 屏 | 成交前，Market Buyer 持独立追加 Grant 和 24 小时付费读取。<br>付费读取 · 2.50 demo USDC；追加费用 · 0.02 demo USDC；原读取请求 · REQ-00104 |
+| [2 · Buy Soul · Success](prototype/index.html#C09.08/2)<br>OC Owner | **View asset → Memory** → 第 3 屏 | 以新 owner 接收原 Soul，阅读权限按新的持有期生效。<br>Soul ID · SOUL-WAYFINDER；持有期 · 0 → 1；成交费用 · 12.00 demo USDC |
+| [3 · Memory](prototype/index.html#C09.08/3)<br>OC Owner | **切回付款钱包 → Saved requests** → 第 4 屏 | 展开 Memory 1 读回原文。刷新后仍能在同一 Soul 找到新增版本。<br>读取 · Granted；追加 · Granted；条数 · Founding memory + Memory 1 |
+| [4 · Purchase content access · Success](prototype/index.html#C09.08/4)<br>Market Buyer | **Open Memory** → 第 5 屏 | 目标回执保留历史支付和原指向，并显示当前读取资格已失效。现有 H5 按钮仍写作 Read unlocked content。<br>原读取请求 · REQ-00104；历史付款 · 2.50 demo USDC；当前权限 · 读取受限 |
+| [5 · Memory](prototype/index.html#C09.08/5)<br>Market Buyer | 到达结果，回本情境起点 | 已进入同一 Soul 的 Memory。按当前 owner 和资格重新检查。<br>结果 · 读取及追加受限，原付款留在 Saved requests。 |
+
+**验收** · 旧回执可由付款钱包查阅，打开同一 Memory 时须重判资格。新 owner 仍可读回正文；旧读者无新增扣款。
+
 
 ## C11 · 有限能力的代理
 
