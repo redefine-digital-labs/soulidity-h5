@@ -1,5 +1,7 @@
 # 03｜Maker 创作、发布与控制权
 
+产品经理重启后的付费 Pack 交接见 [新规则、精确 V1/V2 对象和 C02 实跑](pack-restart.md)。原型从 [A07.06](prototype/index.html#A07.06) 进入本轮新步骤。
+
 2026-11-17（莫斯科时间）。从 [11 月 9 日第二轮](../round-2.md) 和 [逐屏对照](../round-3.md) 接续。本次交付 [逐步浏览原型](prototype/index.html#A01.01)、[Drive 行与子情境](coverage.md) 和 [集成、验收交接](handoff.md)。从本地打开原型即可选情境、切换步骤或跨角色接续。图库使用 Maker Studio、Player、衣柜和原版画面。
 
 集成随后交付新全站冻结 `7ff6408`。03 重新解包，复验 Maker 主线、C02 双向和其余四项优先交接，详见 [新冻结专项实跑](frozen-replay.md)。下表保留第一轮基线。

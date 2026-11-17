@@ -8,6 +8,8 @@ const reviewFields = {
   'A02.01/2': [['工程','signal-project'],['导入配置','独立浏览器配置'],['画布','800 × 800'],['素材','Base PNG · Signal PNG'],['规则','Signal requires Base'],['许可','Personal use']],
   'A02.03/2': [['目标','signal-project'],['当前 revision','1'],['预期结果','相同 Draft ID · revision 2']],
   'A06.04/2': [['请求','原发布请求与签名'],['确认状态','交易确认，等待读回 ACTIVE'],['接续条件','实际 Root、版本与承诺可查']],
+  'A07.07/1': [['目标改稿','明确所选 Soul 的错版原因'],['该 Pack','MAKER-00101 · V1'],['所打开的 Soul','SOUL-00109 · V2'],['下一步','选择自己的 V1 Soul 或创建兼容 Soul']],
+  'A07.08/4': [['试穿','钱包仍持有实例'],['转入成功','实例归当前 Soul 的衣柜'],['收纳与实装','分别读归属与实际槽位'],['错版时','保留原归属，说明准确版本与 Slot']],
   'A08.02/3': [['状态','ARCHIVED'],['追溯','原 Root / 版本 / 内容承诺'],['资金','当前 Cap 可查同 Root Treasury']],
   'A09.01/3': [['标的','当前版本 Maker 控制权'],['状态','PAUSED'],['挂牌前可用余额','0'],['托管','精确 MakerAdminCap'],['报价','读取协议、原作者、卖家实际份额']],
   'A09.02/1': [['挂牌','OPEN'],['签署方','挂牌卖家'],['取消成功','原 Cap 退回原卖家']],
@@ -77,7 +79,9 @@ function show() {
   }
   if (screenshot) {
     const photo = document.createElement('img')
-    photo.src = evidence[screenshot] || '../screens/' + screenshot + '.jpg'
+    photo.src = evidence[screenshot] || '../screens/' + (screenshot.startsWith('restart-')
+      ? 'pack-restart/' + screenshot.slice('restart-'.length)
+      : screenshot) + '.jpg'
     photo.alt = heading + ' · ' + (screenshot.startsWith('original') ? '原版参考' : '浏览器证据')
     const figure = document.createElement('figure')
     figure.append(photo, node('figcaption', screenshot.startsWith('original') ? '原版参考画面' : '浏览器实拍。此处上方按钮用于浏览原型。'))

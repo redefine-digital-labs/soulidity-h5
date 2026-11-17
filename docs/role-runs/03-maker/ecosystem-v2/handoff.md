@@ -2,6 +2,10 @@
 
 `codex/role-03-maker` 的 [第一轮实跑](README.md)、[逐步原型](prototype/index.html#A01.01) 和 [Drive 验收映射](coverage.md) 同目录。角色 A01–A11 与 Drive 两轮审计 A01–A06 分别编号。
 
+## 付费 Pack 规则更新后的交接
+
+04、05、07 使用 [V1／V2 对象表、正反例和新冻结接续](pack-restart.md)。角色候选 `2cb28ef` 已走原 Creator/Pack/Item Studio；新原型从 [A07.06](prototype/index.html#A07.06) 继续。C02 交接时同时给 Maker / Release、Part key 和目标槽、实际 Soul、Pack 和 Pass、Product / Item、收件钱包。错版 Pack 仍缺直接说明，纳入集成回归。新规则测试以 Soul 的 Pack Pass、衣柜归属、实际穿戴及双钱包读回判定。下列 `7ff6408` 留作原轮次记录。
+
 | 交接 | 同一对象和继续动作 |
 | --- | --- |
 | **03 → 04、10、集成** | 给可访问的 Maker ID、版本、公开 Player 路由及确切费用。用 `MAKER-00101` 和发布 `REQ-00102` / `REQ-00106` 从角色入口进入 /v1、/v2。接手钱包各买准入，Complete 后从收据进入新的同一 Soul Manage。记录 OC、State、原始导出和来源。 |

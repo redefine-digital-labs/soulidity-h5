@@ -6,6 +6,9 @@ import { chromium } from 'playwright'
 const origin = process.env.MAKER_ORIGIN || 'http://127.0.0.1:8873/'
 const evidence = process.env.MAKER_EVIDENCE || './maker-evidence'
 const ledgerKey = 'ac-so-journey-v1'
+const paidPackHandoff = process.env.MAKER_PAID_PACK === '1'
+  ? (await import('./replay-paid-pack-c02.mjs')).replayPaidPackHandoff
+  : null
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: true,
@@ -339,7 +342,9 @@ async function run(width) {
     info.withdraw=withdrawal.id
     assert.equal((await c.db()).withdrawals.creator,6)
     await shot('withdraw')
-    if (width===1440) {
+    if (paidPackHandoff) {
+      info.paidPackHandoff = await paidPackHandoff({ c, page, shot, info, width })
+    } else if (width===1440) {
       const releases=[]
       for (const version of [1,2]) {
         await c.role('Maker Creator')

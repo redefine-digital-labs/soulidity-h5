@@ -1,0 +1,200 @@
+{
+  "productCommit": "2cb28ef7a169e3d638ba0b4db187837d908f6d87",
+  "productRulesCommit": "6942c3c54d2c2b8a7663789d860715e2a1765962",
+  "managerHandoffCommit": "d02c6925a3e8fc4666407553e47e481622207b42",
+  "runDate": "2026-11-17",
+  "chrome": "157.0.8103.79",
+  "deployment": "role candidate git archive dist",
+  "origin": "http://127.0.0.1:8973/",
+  "fingerprints": {
+    "app.js": "5334438581b6435df555f693853c6df2d88d8ee74e928a25f829b413d9b7fdc8",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020"
+  },
+  "results": [
+    {
+      "width": 1440,
+      "errors": [],
+      "cold": [
+        0,
+        0,
+        0
+      ],
+      "maker": "MAKER-00101",
+      "publishV1": "REQ-00102",
+      "downloads": [
+        "TINY Starfarer.png",
+        "oc-recipe.json"
+      ],
+      "accessV1": "REQ-00103",
+      "oldSoul": "SOUL-00105",
+      "completeV1": "REQ-00104",
+      "publishV2": "REQ-00106",
+      "receiptV2": "#/ac/player/MAKER-00101/v2",
+      "managePlayer": {
+        "route": "#/ac/player/MAKER-00101",
+        "badge": "V1"
+      },
+      "accessV2": "REQ-00107",
+      "newSoul": "SOUL-00109",
+      "completeV2": "REQ-00108",
+      "sourceV1": "#/ac/player/MAKER-00101/v1",
+      "applyV1": "REQ-00110",
+      "equip": {
+        "slot": "part-2@2",
+        "style": "style-1",
+        "before": 1,
+        "after": 2,
+        "oc": "OC-00105",
+        "state": "STATE-00105"
+      },
+      "unlistedText": "This Maker is unavailable in Player. Open a published Maker.\nTemplates",
+      "withdraw": "REQ-00111",
+      "paidPackHandoff": {
+        "secondV1": "SOUL-00113",
+        "releases": [
+          {
+            "id": "MAKER-00101",
+            "version": 1,
+            "player": "#/ac/player/MAKER-00101/v1",
+            "part": "part-2",
+            "slotId": "part-2@2",
+            "soul": "SOUL-00105",
+            "wrongSoul": "SOUL-00109",
+            "pack": "PACK-00115",
+            "packPublish": "REQ-00114",
+            "buyerPage": "#/so/pack/PACK-00115",
+            "eligible": [
+              "SOUL-00113",
+              "SOUL-00105"
+            ],
+            "quotedAmount": 4,
+            "pass": "PASS-00117",
+            "purchase": "REQ-00116",
+            "attach": "REQ-00118",
+            "packApply": "REQ-00119",
+            "packStyle": "PACK-00115/b875f2c9",
+            "product": "PRODUCT-00121",
+            "productPublish": "REQ-00120",
+            "item": "ITEM-00123",
+            "issue": "REQ-00122",
+            "appliedItem": "ITEM-00123",
+            "revision": 6
+          },
+          {
+            "id": "MAKER-00101",
+            "version": 2,
+            "player": "#/ac/player/MAKER-00101/v2",
+            "part": "part-2",
+            "slotId": "part-2",
+            "soul": "SOUL-00109",
+            "wrongSoul": "SOUL-00105",
+            "pack": "PACK-00125",
+            "packPublish": "REQ-00124",
+            "buyerPage": "#/so/pack/PACK-00125",
+            "eligible": [
+              "SOUL-00109"
+            ],
+            "quotedAmount": 4,
+            "pass": "PASS-00127",
+            "purchase": "REQ-00126",
+            "attach": "REQ-00128",
+            "packApply": "REQ-00129",
+            "packStyle": "PACK-00125/f349168c",
+            "product": "PRODUCT-00131",
+            "productPublish": "REQ-00130",
+            "item": "ITEM-00133",
+            "issue": "REQ-00132",
+            "appliedItem": "ITEM-00133",
+            "revision": 5
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "errors": [],
+      "cold": [
+        0,
+        0,
+        0
+      ],
+      "maker": "MAKER-00101",
+      "publishV1": "REQ-00102",
+      "downloads": [
+        "TINY Starfarer.png",
+        "oc-recipe.json"
+      ],
+      "accessV1": "REQ-00103",
+      "oldSoul": "SOUL-00105",
+      "completeV1": "REQ-00104",
+      "publishV2": "REQ-00106",
+      "receiptV2": "#/ac/player/MAKER-00101/v2",
+      "accessV2": "REQ-00107",
+      "newSoul": "SOUL-00109",
+      "completeV2": "REQ-00108",
+      "sourceV1": "#/ac/player/MAKER-00101/v1",
+      "applyV1": "REQ-00110",
+      "equip": {
+        "slot": "part-2@2",
+        "style": "style-1",
+        "before": 1,
+        "after": 2,
+        "oc": "OC-00105",
+        "state": "STATE-00105"
+      },
+      "unlistedText": "This Maker is unavailable in Player. Open a published Maker.\nTemplates",
+      "withdraw": "REQ-00111",
+      "paidPackHandoff": {
+        "secondV1": "SOUL-00113",
+        "releases": [
+          {
+            "id": "MAKER-00101",
+            "version": 1,
+            "player": "#/ac/player/MAKER-00101/v1",
+            "part": "part-2",
+            "slotId": "part-2@2",
+            "soul": "SOUL-00105",
+            "wrongSoul": "SOUL-00109",
+            "pack": "PACK-00115",
+            "packPublish": "REQ-00114",
+            "buyerPage": "#/so/pack/PACK-00115",
+            "eligible": [
+              "SOUL-00113",
+              "SOUL-00105"
+            ],
+            "quotedAmount": 4,
+            "pass": "PASS-00117",
+            "purchase": "REQ-00116",
+            "attach": "REQ-00118",
+            "packApply": "REQ-00119",
+            "packStyle": "PACK-00115/b1b936ee"
+          },
+          {
+            "id": "MAKER-00101",
+            "version": 2,
+            "player": "#/ac/player/MAKER-00101/v2",
+            "part": "part-2",
+            "slotId": "part-2",
+            "soul": "SOUL-00109",
+            "wrongSoul": "SOUL-00105",
+            "pack": "PACK-00121",
+            "packPublish": "REQ-00120",
+            "buyerPage": "#/so/pack/PACK-00121",
+            "eligible": [
+              "SOUL-00109"
+            ],
+            "quotedAmount": 4,
+            "pass": "PASS-00123",
+            "purchase": "REQ-00122",
+            "attach": "REQ-00124",
+            "packApply": "REQ-00125",
+            "packStyle": "PACK-00121/6e74758e"
+          }
+        ]
+      },
+      "status": "pass"
+    }
+  ]
+}

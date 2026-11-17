@@ -2,6 +2,13 @@
 
 以总控的 53 行 Drive 清单构建数据 `drive-acceptance/data.json`（R01–R10、J01–J19、C01–C10、U01–U08、A01–A06）中的编号为准。此处登记 03 的贡献和接续方。每个角色子情境均可在 [原型](prototype/index.html) 打开，各步保留产品入口、工具与结果。
 
+| 新规则 Drive | 03 新增场景与证据 |
+| --- | --- |
+| **R06 / J03 / C02 / U03** | [A07.06](prototype/index.html#A07.06) 保留 Creator Studio 和 V1、V2 精确回执，旧 Soul 仍能从 Source Maker 回到 V1，第二槽可实际换装并刷新。 |
+| **R04 / J06 / C02 / C04 / U04 / U06** | [A07.07](prototype/index.html#A07.07) 两版付费 Pack 目标互斥，选定 Soul 后单独付款，Pass 绑定该 Soul。同版第二只、错版、错钱包各有证据。 |
+| **R05 / J04 / C02** | [A07.08](prototype/index.html#A07.08) 同名 Product 确切发行，V1/V2 双向实际穿戴与拒绝均读回。合并 07 后补转入／收纳／取回及交割。 |
+| **A01–A05** | `2cb28ef` 是角色候选实测。真实归属、交割与历史准入按新候选首轮、同一冻结包的独立二审登记，保存原版结果。 [新规则交接](pack-restart.md) |
+
 | Drive | 03 子情境 | 本轮证据和接续 |
 | --- | --- | --- |
 | **R01** 对象与权利 | A02.01、A06.01、A07.04、A09.01–03、A10.01–02、A11.01–02 | 工程 Draft、发布 Release、旧 Soul、Pass 与实例各自读回。控制 Cap/原作者/Treasury 待实际 Runtime。 |
