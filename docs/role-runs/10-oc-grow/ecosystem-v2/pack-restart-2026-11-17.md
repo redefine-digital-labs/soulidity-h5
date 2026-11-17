@@ -50,3 +50,5 @@ PREVIEW_URL=http://127.0.0.1:64402/ JOURNEY_QA_OUTPUT=outputs/role-10-soul-pack 
 | C03 历史撤销 | `ITEM-00105` 原 Gear 随 `SOUL-DEMO-TINY`，`REQ-00109` 挂牌，买家成交 `REQ-00110` 后刷新仍在。买家确认卸下前看到不能再装的原因。确认后留在同一衣柜收纳，Select Style 禁用，可取回本人钱包。旧 Product 新发行仍禁用。[继承](pack-restart/C03-buyer-inherited-original-worn-item.jpg) · [卸下确认](pack-restart/C03-removal-confirmation.jpg) · [再装受限](pack-restart/C03-removed-and-reinstall-blocked.jpg) |
 
 Drive 由独立验收按冻结包回填。本交付含角色分镜、同冻结制品上的复跑与买家内容补测。Showcase 的实际发布、撤回和原展示控制继承仍需可执行服务与素材政策。旧钱包 Pass 的人工迁移与退款仍按产品交接单列。[Drive 验收清单](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit)
+
+集成首轮和独立二审已用相同的 `fa692e8` 冻结归档各通过 17 条角色旅程及 C03。独立二审还补了 390px 的精确付费购买，以及 320px 的历史撤销件先收纳再成交。后者交付同一收纳实例，买家新装仍受限。两轮结果与历史发布证据均有固定提交。[集成汇总](https://github.com/redefine-digital-labs/soulidity-h5/blob/7acdf1668967932bc88de1d7343e464dc5f74af4/docs/role-runs/integration/ecosystem-v2/soul-pack/README.md) · [独立二审](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)

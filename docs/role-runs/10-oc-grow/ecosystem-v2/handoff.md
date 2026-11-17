@@ -48,3 +48,5 @@ J17 Physical 按角色 17 的状态表交发布。冻结 H5 已验证的独立 I
 - 集成登记新规则构建、归档和双钱包首轮。独立验收对同一冻结包复跑，Drive 写入这次的新结果；历史 `7ff6408` 继续用于基线对照。[入口、关键回执与证据](pack-restart-2026-11-17.md)
 
 冻结包现为 `fa692e8`。本角色另解包并核对原归档、历史夹具与七项 HTTP 指纹，实跑角色 02、03、10、15、16、18 及历史 C03。买家在同一成交后的 Soul 读回和追加 Memory，旧钱包权限也已补查。[冻结记录、回执和手机实拍](pack-restart-2026-11-17.md#冻结-h5-fa692e8-的角色复跑)
+
+集成与独立验收已登记同归档两轮通过。独立轮另有 320px 下历史撤销件留在收纳位并随 Soul 成交的结果，可与 W13.12 的原穿戴分支一起引用。[两轮汇总与独立链接](https://github.com/redefine-digital-labs/soulidity-h5/blob/7acdf1668967932bc88de1d7343e464dc5f74af4/docs/role-runs/integration/ecosystem-v2/soul-pack/README.md)
