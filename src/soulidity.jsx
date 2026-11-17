@@ -639,11 +639,11 @@ function WardrobeControls({ soul, initialPack }) {
       const key = track.key
       const item = track.items.find(item => item.id === selection.look[key])
       const style = item?.styles.find(style => style.id === selection.styles[key])
-      const origin = selection.itemRefs[key] || packIdFor(selection.look[key]) || (item && 'Maker style')
+      const origin = selection.itemRefs[key] ? 'Wardrobe Item' : packIdFor(selection.look[key]) ? 'Pack style' : item && 'Maker style'
       return [selectionName(track,selection.look[key]),origin,style?.name,selection.tints[key]].filter(Boolean).join(' · ')
     }
     const removed = current.itemRefs[track.key]
-    return describe(current) + ' → ' + describe(next) + (removed && removed !== next.itemRefs[track.key] ? ' · ' + removed + ' stays in wardrobe storage' : '')
+    return describe(current) + ' → ' + describe(next) + (removed && removed !== next.itemRefs[track.key] ? ' · ' + (app.state.items.find(item => item.id === removed)?.name || 'Previous Item') + ' stays in wardrobe storage' : '')
   }
   function equipmentPayload(next) {
     return { ...next, id:soul.id, name:soul.name, epoch:soul.epoch, revision:soul.revision, wardrobePolicy:1,
@@ -776,6 +776,9 @@ function WardrobeControls({ soul, initialPack }) {
             {currentPlacementIssue && <Notice variant="warning">{currentPlacementIssue} Your current wear continues.
               Removing, replacing, or changing its style or color requires a new admission check.</Notice>}
             <Row>
+              {currentItem && <Button size="sm" variant="outline" disabled={locked || !!currentPlacementIssue || !hasMakerAccess}
+                onClick={() => setPicking({item:currentItem,key:track.key,style:current.styles[track.key]
+                  || currentItem.styles?.[0]?.id || 'default',tint:current.tints[track.key] || 'original'})}>Try on</Button>}
               <Button size="sm" variant="outline" disabled={locked || !current.look[track.key] || current.look[track.key] === 'none'
                 || required && current.look[track.key] === track.defaultItem && !currentItem}
                 onClick={() => reviewOutfit(target(current,track.key,required ? track.defaultItem : 'none'),
