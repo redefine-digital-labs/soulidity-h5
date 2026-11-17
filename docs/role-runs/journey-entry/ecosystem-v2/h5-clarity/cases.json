@@ -1,0 +1,356 @@
+{
+  "scope": "H5 clarity independent round two",
+  "reference": {
+    "commit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+    "evidence": "../evidence/unified-0d5e420/README.md"
+  },
+  "currentFreeze": null,
+  "firstRound": null,
+  "secondRound": {
+    "status": "awaiting-unified-freeze",
+    "browserProfile": "fresh independent Chrome contexts",
+    "viewports": [
+      1440,
+      390,
+      320
+    ]
+  },
+  "production": {
+    "status": "waiting-for-frontend-sdk-contract-and-release-dependencies"
+  },
+  "cases": [
+    {
+      "id": "CL01",
+      "area": "装备动作语义",
+      "title": "试穿不保存",
+      "journey": "Manage → Wardrobe → 钱包可用装备 → Try on → 取消／刷新",
+      "before": "当前穿戴与候选清楚分开",
+      "expected": "试穿仅改预览，原 Soul 装备、Item 归属、余额和请求无写入，取消或刷新恢复",
+      "evidence": [
+        "试穿前",
+        "预览中",
+        "取消后",
+        "账本差异"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL02",
+      "area": "装备动作语义",
+      "title": "穿上并保存",
+      "journey": "Manage → Wardrobe → 可用样式 → Wear and save → 确认 → 刷新",
+      "expected": "确认列明目标 Soul、槽位和保存费用；完成后是实际穿戴，刷新后保持，原请求可打开",
+      "evidence": [
+        "动作按钮",
+        "费用确认",
+        "成功回执",
+        "刷新穿戴"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL03",
+      "area": "装备动作语义",
+      "title": "脱下放衣柜",
+      "journey": "当前穿戴 → Remove to wardrobe → 确认",
+      "expected": "Item 从实穿移到同一 Soul 衣柜收纳，实例仍归该 Soul；保存后当前槽为空，确认与结果措辞一致",
+      "evidence": [
+        "实穿",
+        "卸下确认",
+        "衣柜收纳",
+        "Item ID和归属"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL04",
+      "area": "装备动作语义",
+      "title": "取回钱包",
+      "journey": "Soul 衣柜收纳 → Return to wallet → 确认",
+      "expected": "Item 真正回到持有人钱包，从 Soul 衣柜及交付清单移除；费用按实际确认读回",
+      "evidence": [
+        "收纳",
+        "取回确认",
+        "钱包实例",
+        "交付排除"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL05",
+      "area": "衣柜结构",
+      "title": "四个区域可辨",
+      "journey": "首次从 My Souls → Owned → Manage → Wardrobe",
+      "expected": "当前穿戴、Soul 衣柜收纳、钱包可用装备、临时预览各有清楚标识；同一实例的状态一致，避免多区域歧义重复",
+      "evidence": [
+        "1440全屏",
+        "390分区",
+        "320关键按钮",
+        "实例状态对照"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL06",
+      "area": "衣柜结构",
+      "title": "原图与外观入口",
+      "journey": "Manage → 原封面／当前穿戴／私有搭配／公开橱窗",
+      "expected": "每个入口有清楚目的；私有搭配的存储与当前穿戴独立；Owned 卡动作是 Manage 和交易",
+      "evidence": [
+        "Owned卡",
+        "详情",
+        "衣柜",
+        "橱窗"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL07",
+      "area": "买卖确认",
+      "title": "卖家交付清单",
+      "journey": "Manage → 取回一件 → Owned Sell → 确认",
+      "expected": "优先显示角色形象、随 Soul Pack、实穿和收纳装备以及总价和费用；取回件排除；精确 ID、Pass、修订可展开",
+      "evidence": [
+        "取回件",
+        "卖家确认",
+        "展开详情",
+        "挂牌回执"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL08",
+      "area": "买卖确认",
+      "title": "买家同一清单",
+      "journey": "另一钱包 → Market → 同一挂牌 → Buy → 确认",
+      "expected": "买家核对同一历史快照，形象、Pack、实穿和收纳同卖家；价格及总付清楚，展开后精确对象对应",
+      "evidence": [
+        "买家确认",
+        "展开详情",
+        "卖方快照",
+        "实际成交回执"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL09",
+      "area": "买卖确认",
+      "title": "旧报价和取回后改价",
+      "journey": "B 留旧确认 → A 撤单 → 取回 → 改价重挂 → B 继续",
+      "expected": "旧报价失效并提供可执行的重核入口；新清单排除取回件，旧请求及已付阶段可追溯",
+      "evidence": [
+        "旧报价",
+        "失效状态",
+        "新清单",
+        "恢复入口"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL10",
+      "area": "不兼容与下一步",
+      "title": "未连接钱包",
+      "journey": "Market → Pack → 购买动作",
+      "expected": "明确连接钱包是当前下一步，保持原 Pack/来源/返回上下文",
+      "evidence": [
+        "未连接提示",
+        "连接入口",
+        "连接后原Pack"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL11",
+      "area": "不兼容与下一步",
+      "title": "钱包没有 Soul",
+      "journey": "Market → Pack → 无持有目标",
+      "expected": "说明需要先持有或创建兼容 Soul；可进入准确 Maker/release，返回原 Pack 并选择刚得到的 Soul",
+      "evidence": [
+        "无Soul提示",
+        "兼容来源",
+        "完成回执返回"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL12",
+      "area": "不兼容与下一步",
+      "title": "只有不兼容 Soul",
+      "journey": "Market → Pack → 同钱包错版本 Soul",
+      "expected": "给出实际 Maker/版本不匹配原因及兼容下一步，不能与无 Soul 合并；不产生购买或扣款",
+      "evidence": [
+        "不匹配原因",
+        "可执行入口",
+        "余额与请求不变"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL13",
+      "area": "不兼容与下一步",
+      "title": "衣柜未启用",
+      "journey": "只有封面的 Soul → Manage → 衣柜／Pack",
+      "expected": "明确未启用状态，当前持有人可设置同一 Soul；保留原封面；已有衣柜的 Soul 直接打开原衣柜",
+      "evidence": [
+        "未启用",
+        "设置入口",
+        "同一Soul确认",
+        "已有衣柜对照"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL14",
+      "area": "不兼容与下一步",
+      "title": "不是当前持有人",
+      "journey": "切换另一钱包 → 原 Soul/Pack/衣柜上下文",
+      "expected": "明确当前持有人限制并提供切钱包或返回入口，不误报版本/未启用；无他人管理权",
+      "evidence": [
+        "错误钱包",
+        "明确原因",
+        "可执行下一步",
+        "无写入"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL15",
+      "area": "不兼容与下一步",
+      "title": "Soul 当前挂牌",
+      "journey": "挂牌后 → Manage → 收纳／穿戴／取回",
+      "expected": "说明挂牌状态的真实限制，提供 Manage listing/撤单去向；关窗仍可买卖，衣柜与公开橱窗权限各自正确",
+      "evidence": [
+        "挂牌提示",
+        "禁用动作",
+        "撤单入口",
+        "撤单后恢复"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL16",
+      "area": "Pack连续旅程",
+      "title": "免费和内含 Pack",
+      "journey": "进入免费／内含 Pack → 选择或领取 → 使用",
+      "expected": "按现有各自策略在动作前说明资格、领取或费用；不误导为所有 Pack 都付费或钱包通用",
+      "evidence": [
+        "免费策略",
+        "内含策略",
+        "确认前费用",
+        "使用资格"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL17",
+      "area": "Pack连续旅程",
+      "title": "首次用户从市场创建后买 Pack",
+      "journey": "Market → Pack → 兼容 Player → 创建 → 回执返回原 Pack → 指定新 Soul → 单独购买 → 衣柜试穿 → 保存 → 刷新",
+      "expected": "不靠深链修正上下文，不把付费 Pack 混入基础 Complete；来源、原 Pack、新 Soul、费用与回执连续可追溯",
+      "evidence": [
+        "市场Pack",
+        "创建去向",
+        "回执返回",
+        "目标Soul",
+        "单独付款",
+        "购后衣柜",
+        "保存刷新"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL18",
+      "area": "Pack连续旅程",
+      "title": "双 Soul 资格隔离",
+      "journey": "同钱包获得第二只兼容 Soul → 原 Pack 选择另一 Soul",
+      "expected": "原 Pass 仅供已购买的 Soul，另一只 Soul 需独立购买，错钱包及错版本无借用",
+      "evidence": [
+        "已购Soul",
+        "另一Soul",
+        "错钱包",
+        "Pass与购买回执"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL19",
+      "area": "Pack连续旅程",
+      "title": "买家接手直接续用",
+      "journey": "Manage → 收纳／取回 → 挂牌 → B 确认 → 买入 → Owned Manage → 衣柜",
+      "expected": "同一 Soul 的衣柜、收纳、实穿和原 Pass 随行；B 可实际用原 Pack，无二次 Pack 付款；A 保留取回和只试穿件",
+      "evidence": [
+        "卖家清单",
+        "买家清单",
+        "成交",
+        "B原Pass实用",
+        "A保留件"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL20",
+      "area": "历史撤销",
+      "title": "有效穿戴延续与交割",
+      "journey": "历史已撤销且仍有效穿戴 → 挂牌 → B 买入 → 衣柜",
+      "expected": "同一 Item 的原穿戴保留，交割仍保留；旧 Product 新发行按原准入拒绝",
+      "fixture": "原 c03-legacy-fixture.json，保留 sourceGit 与 SHA-256",
+      "evidence": [
+        "原穿戴",
+        "卖买清单",
+        "B继承",
+        "发行拒绝"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL21",
+      "area": "历史撤销",
+      "title": "卸下后拒绝重装",
+      "journey": "B 在当前穿戴 Remove to wardrobe → 确认 → 重装／取回",
+      "expected": "卸下前告知当前准入将禁止重装；卸下到收纳后新装受限，取回仍按真实实例归属",
+      "evidence": [
+        "卸下前提示",
+        "收纳",
+        "重装原因",
+        "取回钱包"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    },
+    {
+      "id": "CL22",
+      "area": "内部说明与导航",
+      "title": "业务正文清楚且导航可用",
+      "journey": "沿上述正常入口检查 Header、业务正文、确认页、角色目录",
+      "expected": "统一称 Pack，清除 v3 visual reference extension 等内部说明；演示钱包控制在原型工具区；现有导航和素材保持连贯",
+      "evidence": [
+        "1440",
+        "390",
+        "320关键控件",
+        "无内部说明"
+      ],
+      "status": "待统一冻结",
+      "result": null
+    }
+  ]
+}
