@@ -1,0 +1,44 @@
+{
+  "origin": "http://127.0.0.1:52921/",
+  "width": 320,
+  "version": "after",
+  "chrome": "157.0.8103.79",
+  "capturedAt": "2026-11-17T18:31:16.692Z",
+  "checks": {
+    "main": {
+      "purchases": [
+        "REQ-00101",
+        "REQ-00102"
+      ],
+      "wear": "REQ-00103",
+      "remove": "REQ-00104",
+      "return": "REQ-00105",
+      "store": "REQ-00106",
+      "listing": "REQ-00109",
+      "sale": "REQ-00110",
+      "stored": "ITEM-BODY-B",
+      "worn": "ITEM-GEAR-C",
+      "sameSoul": "SOUL-DEMO-TINY",
+      "fees": {
+        "wear": 0.02,
+        "remove": 0.02,
+        "return": 0,
+        "store": 0
+      }
+    },
+    "revoked": {
+      "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+      "itemId": "ITEM-00105",
+      "soulId": "SOUL-DEMO-TINY",
+      "keptWhileCancelled": true,
+      "removedStaysInWardrobe": true,
+      "returnedToWallet": true,
+      "newWearBlocked": true
+    }
+  },
+  "fingerprints": {
+    "app.js": "71a49c7f2528c03f2c6b46d10cf9dbd9b5403066e3f6e3b4dfc00cba36e784b3",
+    "theme.css": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85"
+  },
+  "errors": []
+}

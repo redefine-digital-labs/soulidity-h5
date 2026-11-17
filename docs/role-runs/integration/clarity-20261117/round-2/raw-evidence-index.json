@@ -1,0 +1,85 @@
+{
+  "state": "independent evidence collected; awaiting QA final CL01–CL22 decision",
+  "files": [
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/preflight-integrity.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/preflight-integrity.json",
+      "sha256": "05543e702d35498c08a21aef9f87425069167574353e855c23b784ccf6238cab"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2-integrity.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2-integrity.json",
+      "sha256": "c42f3ddea63df75bd23994ede870ab5d02e0017f1b9aec53ee54ea1a09e0a1e2"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2-gate.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2-gate.json",
+      "sha256": "e06acc5959e8fa4fd9efac4ba8dfeb7b040cc0c63f1c675692fd8cb111eb70d0"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/first-user-retry-2/results.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/first-user-retry-2/results.json",
+      "sha256": "094e1b6a2661d058aca7a1f8c3c3caed3b52b77fe977fd4910c20f81b1033049"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/pack/results.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/pack/results.json",
+      "sha256": "6baab3d9feb651b072ceb9ebb5933ad79aeed50b14a926bcde5ca4d879d25606"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/gates/readback.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/gates/readback.json",
+      "sha256": "d22675d1abc69d4a10fe2d2d36cfd51da5ab9416dff73a18fbda7ef684fed014"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/wardrobe-1440/readback.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/wardrobe-1440/readback.json",
+      "sha256": "069d0ee4e74681b73916b7c9f71c21430c743c67db455b0f7f055bcb30e267cf"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/wardrobe-390/readback.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/wardrobe-390/readback.json",
+      "sha256": "222880b98e33aab774ce807ad0679c7480c1adf73326c69d7cf5611c92a301c2"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/wardrobe-320/readback.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/wardrobe-320/readback.json",
+      "sha256": "7259be13898bf3b2a9cfe70da966d69c04dbc5f8aa49850f32e1e3c40c5cd50a"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/seller-1440/result.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/seller-1440/result.json",
+      "sha256": "412a9052980e8fe159ec04335d389408f72765006b3e0f6da6a7e5eed9e5296c"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/seller-390/result.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/seller-390/result.json",
+      "sha256": "8fb1a65d4854c4107d5d60c6290a5a535450033d349148ef5522de9ed9ee9c31"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/seller-320/result.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/seller-320/result.json",
+      "sha256": "a34b912959ce0b8fcfe673de209820601d68f391a6d13cadb7ac2ec7de037fd5"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/revoked-sale/results.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/revoked-sale/results.json",
+      "sha256": "74c18142cd2eb136a5036ff889a2ef0d8ee234e9c7c68725df2478cc002635c0"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/history-verified/result.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/history-verified/result.json",
+      "sha256": "452d9c2529ed29e64452f3a6005eadbaa5cff301cf100e346aa86c7ba514d532"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/history-verified/history-equality.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/history-verified/history-equality.json",
+      "sha256": "50742a01277192bf281b8184d401ec6e6f44aabf9ea36e47cc983f3ad8b5cedc"
+    },
+    {
+      "source": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-db14cf4-candidate1/round-2/entry/entry-checks.json",
+      "copy": "docs/role-runs/integration/clarity-20261117/round-2/raw/round-2/entry/entry-checks.json",
+      "sha256": "073ed2318b92d8e5b469bf49f5621d4fe838ea94fbf25013b77b07bf70f15432"
+    }
+  ]
+}

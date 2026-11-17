@@ -1,0 +1,203 @@
+{
+  "candidate": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
+  "archiveSha256": "b0b1c70a809b873ea5d34684948416549e051936ded6b53e3626f5bab9996c9a",
+  "firstRound": {
+    "round": 1,
+    "status": "passed",
+    "completedAt": "2026-11-17T18:12:07.689223+00:00",
+    "scope": "H5 simulated ledger; no production chain or wallet transactions",
+    "freeze": {
+      "date": "2026-11-17",
+      "baseCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+      "commit": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
+      "branch": "codex/h5-clarity-20261117",
+      "scope": "Unified H5 clarity CL01\u2013CL22; simulated ledger",
+      "origin": "http://127.0.0.1:52919/",
+      "buildCommand": "npm run build",
+      "archivePath": "/Users/naoernue/Documents/ChatGPT/soulidity \u5408\u7ea6/output/role-audit-worktrees/h5-clarity-integration/outputs/clarity-unified-freeze-1/preview.tar.gz",
+      "archiveSha256": "b0b1c70a809b873ea5d34684948416549e051936ded6b53e3626f5bab9996c9a",
+      "files": 372,
+      "fingerprints": {
+        "app": "134cc6612904441f9a0a1fa54dd0c31534737139c539098558057ba7c43efeb9",
+        "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+        "entry": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+        "catalog": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+        "manifest": "91f8cd6a2d0e9cc2b03c5bc09bae56699f0740e65ce64c32c84a897c2d370331",
+        "index": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+        "guide": "df7f0edcc94aebfbb6e125eeb16d114678b64d09e8e8d5c8374335dbf12c1e68"
+      },
+      "legacyFixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
+    },
+    "caseDefinitionCommit": "fcb7809ff956417e2d3b1ef5529902b97dc59ff7",
+    "viewportWidths": [
+      1440,
+      390,
+      320
+    ],
+    "normalEntry": [
+      "Market",
+      "My Souls \u2192 Manage"
+    ],
+    "freshBrowserContexts": true,
+    "pageErrors": [],
+    "cases": [
+      {
+        "id": "CL01",
+        "title": "\u8bd5\u7a7f\u4e0d\u4fdd\u5b58",
+        "status": "passed",
+        "evidence": "wardrobe-390/readback.json"
+      },
+      {
+        "id": "CL02",
+        "title": "\u7a7f\u4e0a\u5e76\u4fdd\u5b58",
+        "status": "passed",
+        "evidence": "wardrobe-390/readback.json"
+      },
+      {
+        "id": "CL03",
+        "title": "\u8131\u4e0b\u653e\u8863\u67dc",
+        "status": "passed",
+        "evidence": "wardrobe-390/readback.json"
+      },
+      {
+        "id": "CL04",
+        "title": "\u53d6\u56de\u94b1\u5305",
+        "status": "passed",
+        "evidence": "wardrobe-390/readback.json"
+      },
+      {
+        "id": "CL05",
+        "title": "\u56db\u4e2a\u533a\u57df\u53ef\u8fa8",
+        "status": "passed",
+        "evidence": "wardrobe-390/readback.json"
+      },
+      {
+        "id": "CL06",
+        "title": "\u539f\u56fe\u4e0e\u5916\u89c2\u5165\u53e3",
+        "status": "passed",
+        "evidence": "recovery/results.json"
+      },
+      {
+        "id": "CL07",
+        "title": "\u5356\u5bb6\u4ea4\u4ed8\u6e05\u5355",
+        "status": "passed",
+        "evidence": "trade-390/result.json"
+      },
+      {
+        "id": "CL08",
+        "title": "\u4e70\u5bb6\u540c\u4e00\u6e05\u5355",
+        "status": "passed",
+        "evidence": "trade-390/result.json"
+      },
+      {
+        "id": "CL09",
+        "title": "\u65e7\u62a5\u4ef7\u548c\u53d6\u56de\u540e\u6539\u4ef7",
+        "status": "passed",
+        "evidence": "trade-390/result.json"
+      },
+      {
+        "id": "CL10",
+        "title": "\u672a\u8fde\u63a5\u94b1\u5305",
+        "status": "passed",
+        "evidence": "gates/readback.json"
+      },
+      {
+        "id": "CL11",
+        "title": "\u94b1\u5305\u6ca1\u6709 Soul",
+        "status": "passed",
+        "evidence": "pack/results.json"
+      },
+      {
+        "id": "CL12",
+        "title": "\u53ea\u6709\u4e0d\u517c\u5bb9 Soul",
+        "status": "passed",
+        "evidence": "gates/readback.json"
+      },
+      {
+        "id": "CL13",
+        "title": "\u8863\u67dc\u672a\u542f\u7528",
+        "status": "passed",
+        "evidence": "recovery/results.json"
+      },
+      {
+        "id": "CL14",
+        "title": "\u4e0d\u662f\u5f53\u524d\u6301\u6709\u4eba",
+        "status": "passed",
+        "evidence": "pack/results.json"
+      },
+      {
+        "id": "CL15",
+        "title": "Soul \u5f53\u524d\u6302\u724c",
+        "status": "passed",
+        "evidence": "gates/readback.json"
+      },
+      {
+        "id": "CL16",
+        "title": "\u514d\u8d39\u548c\u5185\u542b Pack",
+        "status": "passed",
+        "evidence": "gates/readback.json"
+      },
+      {
+        "id": "CL17",
+        "title": "\u9996\u6b21\u7528\u6237\u4ece\u5e02\u573a\u521b\u5efa\u540e\u4e70 Pack",
+        "status": "passed",
+        "evidence": "pack/results.json"
+      },
+      {
+        "id": "CL18",
+        "title": "\u53cc Soul \u8d44\u683c\u9694\u79bb",
+        "status": "passed",
+        "evidence": "pack/results.json"
+      },
+      {
+        "id": "CL19",
+        "title": "\u4e70\u5bb6\u63a5\u624b\u76f4\u63a5\u7eed\u7528",
+        "status": "passed",
+        "evidence": "gates/readback.json"
+      },
+      {
+        "id": "CL20",
+        "title": "\u6709\u6548\u7a7f\u6234\u5ef6\u7eed\u4e0e\u4ea4\u5272",
+        "status": "passed",
+        "evidence": "revoked-sale/results.json"
+      },
+      {
+        "id": "CL21",
+        "title": "\u5378\u4e0b\u540e\u62d2\u7edd\u91cd\u88c5",
+        "status": "passed",
+        "evidence": "revoked-sale/results.json"
+      },
+      {
+        "id": "CL22",
+        "title": "\u4e1a\u52a1\u6b63\u6587\u6e05\u695a\u4e14\u5bfc\u822a\u53ef\u7528",
+        "status": "passed",
+        "evidence": "entry/entry-checks.json"
+      }
+    ],
+    "counts": {
+      "clarityCases": 22,
+      "packGateReadbacks": 36,
+      "modelTests": 23,
+      "directoryRoles": 17,
+      "directorySteps": 129,
+      "directoryHandoffs": 18,
+      "directoryH5Routes": 47
+    },
+    "limitations": [
+      "Explicit gate combinations and C03 use documented fixtures; principal create and trade journeys use normal visible navigation.",
+      "Independent second round remains pending."
+    ]
+  },
+  "firstReportSha256": "40f83b03e657603e318ef04270b5ef13076681062b4ac1f80ee6e8458434cd70",
+  "firstReportGitHead": "f90da95b595e924b7135d160f11c7be9da31b1d8",
+  "runnerSha256": {
+    "qa/round2-integrated.mjs": "d5d91418f3650583a1e59aebe57081fd7e670671acdafd2a366da5bea145f793",
+    "qa/buyer-clarity-checks.mjs": "8342c578c8603ac12efe264b2b8d5b520ed7364f696ce43c041b0a0f0731e47e",
+    "qa/player-pack-clarity.mjs": "c68029ed742f5f896fdfd40f65b813e826bea2de5d9dcc601a82223dcc11aa57",
+    "qa/player-pack-gates.mjs": "cf16861657db3c060a18a6f92f2d35d87a7900ae76b919ef4272e10e954c30e7",
+    "qa/wardrobe-clarity.mjs": "f81234b4b5403c4348339fcb3f7de28c19fce53014accf1e915f7cb704e8a95d",
+    "qa/seller-confirmation-clarity.mjs": "108ff03a488a7d4223ee483c1e4fc7f1b61ad46194daa867ed50a159893cd99a"
+  },
+  "independentOrigin": "http://127.0.0.1:8981/",
+  "formalSecondRoundStarted": true
+}

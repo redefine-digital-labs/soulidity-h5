@@ -1,0 +1,194 @@
+{
+  "origin": "http://127.0.0.1:52921/",
+  "browser": "157.0.8103.79",
+  "fingerprints": {
+    "app.js": "71a49c7f2528c03f2c6b46d10cf9dbd9b5403066e3f6e3b4dfc00cba36e784b3",
+    "theme.css": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+    "journeys/index.html": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+    "journeys/catalog.json": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+    "journeys/manifest.json": "c6bc07c6b2d9f12b7ebe4cf8a336c45c742bab83df862aa379b3bac1423a0bdd"
+  },
+  "freeze": {
+    "commit": "c3d332edac88f84b0260119f76fe4c850c588214",
+    "archiveSha256": "877042ce1081daa91b5f02164cd7048a5b6a84fff5b8a14052dfc8445298bdca"
+  },
+  "readbacks": [
+    {
+      "width": 1440,
+      "offer": "/so/pack/PACK-ARCHIVE",
+      "firstId": "SOUL-00102",
+      "secondId": "SOUL-00107",
+      "v2Soul": "SOUL-00111",
+      "options": [
+        "SOUL-00111",
+        "SOUL-00107",
+        "SOUL-00102"
+      ],
+      "firstComplete": "REQ-00101",
+      "packRequest": "REQ-00103",
+      "pass": "PASS-00104",
+      "paid": {
+        "complete": [
+          0.04,
+          0.06
+        ],
+        "pack": 4,
+        "makerAccess": 2.35,
+        "v2Complete": [
+          0.04,
+          0.31
+        ]
+      },
+      "wardrobe": {
+        "beforePurchase": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "a"
+        },
+        "afterPurchase": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "a"
+        },
+        "afterEquip": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "PACK-ARCHIVE"
+        },
+        "playerDraftPreserved": true
+      },
+      "resumePack": true,
+      "wrongWalletBlocked": true
+    },
+    {
+      "width": 390,
+      "offer": "/so/pack/PACK-ARCHIVE",
+      "firstId": "SOUL-00102",
+      "secondId": "SOUL-00107",
+      "v2Soul": "SOUL-00111",
+      "options": [
+        "SOUL-00111",
+        "SOUL-00107",
+        "SOUL-00102"
+      ],
+      "firstComplete": "REQ-00101",
+      "packRequest": "REQ-00103",
+      "pass": "PASS-00104",
+      "paid": {
+        "complete": [
+          0.04,
+          0.06
+        ],
+        "pack": 4,
+        "makerAccess": 2.35,
+        "v2Complete": [
+          0.04,
+          0.31
+        ]
+      },
+      "wardrobe": {
+        "beforePurchase": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "a"
+        },
+        "afterPurchase": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "a"
+        },
+        "afterEquip": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "PACK-ARCHIVE"
+        },
+        "playerDraftPreserved": true
+      },
+      "resumePack": true,
+      "wrongWalletBlocked": true
+    },
+    {
+      "width": 320,
+      "offer": "/so/pack/PACK-ARCHIVE",
+      "firstId": "SOUL-00102",
+      "secondId": "SOUL-00107",
+      "v2Soul": "SOUL-00111",
+      "options": [
+        "SOUL-00111",
+        "SOUL-00107",
+        "SOUL-00102"
+      ],
+      "firstComplete": "REQ-00101",
+      "packRequest": "REQ-00103",
+      "pass": "PASS-00104",
+      "paid": {
+        "complete": [
+          0.04,
+          0.06
+        ],
+        "pack": 4,
+        "makerAccess": 2.35,
+        "v2Complete": [
+          0.04,
+          0.31
+        ]
+      },
+      "wardrobe": {
+        "beforePurchase": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "a"
+        },
+        "afterPurchase": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "a"
+        },
+        "afterEquip": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "PACK-ARCHIVE"
+        },
+        "playerDraftPreserved": true
+      },
+      "resumePack": true,
+      "wrongWalletBlocked": true
+    }
+  ]
+}

@@ -33,5 +33,17 @@
       "resolution": "Assert current viewport width. All three frozen-package trade replays passed.",
       "evidence": "first/trade-history-320/"
     }
+  ],
+  "productIssues": [
+    {
+      "id": "CL06-candidate-1",
+      "candidate": 1,
+      "status": "fixed in candidate 2; replay pending",
+      "discoveredBy": "integration source review and confirmed by independent actual UI",
+      "observed": "Saved outfit Apply to Soul only starts preview; supporting text wrongly promises one wallet transaction.",
+      "fix": "Try on saved outfit and explicit Wear and save confirmation text. Product logic unchanged.",
+      "sourceCommit": "c3d332edac88f84b0260119f76fe4c850c588214",
+      "historyRetained": true
+    }
   ]
 }
