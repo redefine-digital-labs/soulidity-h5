@@ -1,6 +1,6 @@
 {
   "schema": "soulidity.production-pack.release-state.v1",
-  "observedAt": "2026-11-17T18:23:18.407643+00:00",
+  "observedAt": "2026-11-17T18:26:33.255974+00:00",
   "authorization": {
     "thread": "01a1be38-2e58-77d3-8399-3f4b86bf525a",
     "turn": "01a1ea7a-cc1f-7281-ab2c-dd8c18b88599",
@@ -101,13 +101,15 @@
   ],
   "localRuntimeEvidence": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17",
   "checksums": {
-    "README.md": "aed84a162c5e5ba1936414a52771ab2786fe78cfb8902bf036174b60817fed82",
+    "README.md": "a5f7d85f4b4eaa94ad04cc8a55c30e23dc401fa8a1ed77517e9817931feebe91",
     "SPEC.md": "018c8bdf64076c17aebd3f0f0e1161faf24d66da244ba09692a0534fdb1af068",
     "baseline-current-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "baseline-rollback-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
+    "contract-0a26128-handoff.json": "890701907ddea17f64e6fc67052056b1fcb66551f1ebbbc99d29ac6b32f972bb",
     "current-expected.json": "a4b5a7af95b886741d640f9720382197eb1ced0651a7e10501736e52a587ccf1",
     "first-round-execution.md": "bffe5bda859a8e1b1a2ca11536d8fb11f4433dd2ca3ad37ba4a80572f01e0be8",
     "immutable-current-browser-assets.json": "1c17588cdb4e18a515814d0c6c477a3b3ad0b598489303b5ade48321f8a442c6",
+    "management-a4e7b45-handoff.json": "f11f753f7194a5e0e6d4fd315eb52196a2232e9e2cf1cca33c26727feaa1702c",
     "official-assets-live.json": "7bfc61d8ab634c27cce34dfb5d7556f2cf5b6c66b5470815653eb69d61bb66ec",
     "original-four-blobs-management-readback.json": "ca80ea70dc45426b27be22e5077ca62a8f40c2d4b67f846d8bc6b655d9cc8004",
     "p1-kiosk-chain-live.json": "fe0a2b7267920b339b8fce35c82ed7594be9bb6cbd0519ef0b13da436fd5e898",
@@ -126,7 +128,7 @@
     "release-authority-selected.json": "e0de6cd6236bd68203a3f639a345604fdc4f899fdf1aef11060b1a4762e994e1",
     "rollout-order.md": "e2b2a95c35e5bd1031e555cebb404118629acf539ddab17960fc743bbd26ca75",
     "runtime-upgrade-900m-independent-review.json": "53a71e1d656208b97355067f57da52c9fb00bc611a9f9b1d9ed78f1820d29667",
-    "runtime-upgrade-approval.md": "f62de2853e9b9cdd674387792cac6733886a43b53a5d11c949c45255fe8f6fb3",
+    "runtime-upgrade-approval.md": "1c8adb2d1f4d938cb84a8cd447ea6bf7071fb2b11da65f4e4a97cc2fc386f340",
     "vercel-project-live.json": "69d4bf30aa96889257964811768f5228e3e390b2242037c898e2e7e1b33bb690",
     "verify-deployment.mjs": "3cf4e1aa1092e7d7c62752938203e83919d51c37871b875577fe69296bbdd896"
   },
@@ -183,12 +185,70 @@
     },
     "nativeUpgradeCompatibility": {
       "reportedBy": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
-      "status": "SIX_PARAMETER_ABI_RESTORED_IN_WORKTREE_FINAL_VERIFICATION_PENDING",
+      "status": "COMPATIBLE_NATIVE_SOURCE_FROZEN_VM_PASSED_AWAITING_RUNTIME_MAINNET_RECEIPT",
       "originalGrantIssueParameters": 6,
       "websiteSourceGrantIssueParameters": 7,
-      "finalVmAndUpgradeSimulationPending": true,
       "currentCandidateGrantIssueParametersObserved": 6,
-      "pairedSnapshotVmEvidence": "pack-feb7-verification.json"
+      "pairedSnapshotVmEvidence": "pack-feb7-verification.json",
+      "actualNativeMainnetSimulationPendingRuntimeReceipt": true,
+      "pairedVmPassed": true,
+      "runtimeStrictSimulationPassed": true,
+      "nativeStrictSimulationPassed": false
+    },
+    "contractFinal": {
+      "commit": "0a26128dd4432e7cd334bd88829dd2cb007cc971",
+      "handoff": "contract-0a26128-handoff.json",
+      "frozenSourceFilesVerified": 109,
+      "localValidation": {
+        "fullNativeHarness": {
+          "passed": 202,
+          "failed": 0,
+          "sourceIntegrityVerified": true,
+          "report": "evidence/pack-soul/buyer-access-acceptance.json"
+        },
+        "runtime": {
+          "passed": 254,
+          "failed": 0,
+          "sourceIntegrityVerified": true,
+          "report": "evidence/pack-soul/buyer-access-package-animacraft_v8_runtime.json"
+        },
+        "release": {
+          "compileExitCode": 0,
+          "unitCases": 0,
+          "report": "evidence/pack-soul/buyer-access-package-animacraft_v8_release.json"
+        },
+        "nativeAbi": {
+          "originalModules": 14,
+          "unchangedFunctions": 412,
+          "unchangedStructs": 127,
+          "errors": 0,
+          "report": "evidence/pack-soul/native-original-bytecode-abi-comparison.json"
+        },
+        "runtimeMainnetStrictSimulation": {
+          "success": true,
+          "checksEnabled": true,
+          "report": "evidence/pack-soul/runtime-upgrade-900m-simulation.json"
+        },
+        "nativeMainnetBuild": {
+          "moduleCount": 17,
+          "moduleBytes": 93552,
+          "status": "BUILD_ONLY_AWAIT_ACTUAL_RUNTIME_CALLABLE"
+        },
+        "productionReadSealTwoWalletAcceptance": false,
+        "runnerAndSealEntrySourceChecks": {
+          "passed": 28,
+          "failed": 0,
+          "log": "evidence/pack-soul/final-runner-tests.log"
+        }
+      },
+      "nativeMainnetSimulationRequiresActualRuntimeReceipt": true
+    },
+    "management": {
+      "commit": "a4e7b45957d2bc441ee41f33ec58830c81cc3aea",
+      "handoff": "management-a4e7b45-handoff.json",
+      "patchSha256": "af41f960b6312ca614faf084227eef6c8e526c8fbd4f484089153c7ed07bc57e",
+      "targetedPassed": 2184,
+      "finalWebsiteFullRegressionPending": true
     }
   },
   "firstRoundExecution": {
@@ -218,7 +278,7 @@
     "refreshRevisionBeforeBuild": true
   },
   "runtimeStage1": {
-    "state": "EXACT_UNSIGNED_900M_REVIEWED_AWAITING_FINAL_HANDOFF_AND_HOLDER_APPROVAL",
+    "state": "FINAL_CONTRACT_HANDOFF_RECEIVED_AWAITING_PAIRED_RELEASE_AND_HOLDER_APPROVAL",
     "approvalDocument": "runtime-upgrade-approval.md",
     "independentReview": "runtime-upgrade-900m-independent-review.json",
     "transactionDigest": "3abybBsxmMa9yrmCnPkoakoH3wm6mXzcufgqjyiaeSL8",
@@ -230,7 +290,8 @@
     "epoch": "1314",
     "approved": false,
     "signed": false,
-    "submitted": false
+    "submitted": false,
+    "contractCommit": "0a26128dd4432e7cd334bd88829dd2cb007cc971"
   },
   "originalMaterialPreflight": {
     "evidence": "original-four-blobs-management-readback.json",

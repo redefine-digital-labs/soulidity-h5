@@ -1,0 +1,204 @@
+{
+  "status": "FROZEN_CANDIDATE_FULL_REGRESSION_RUNNING",
+  "source": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/source",
+  "baseline": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-h5-website-journeys-20261110.ZbGx7SYt/source",
+  "scope": [
+    "SDK custody builders",
+    "NativeWardrobePanel",
+    "verified custody reader",
+    "existing operation recovery integration"
+  ],
+  "contractOwnerCandidate": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/release/contract-journey/contract-verification/pack-soul-candidate-20261117",
+  "originalSoulId": "0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59",
+  "writes": 0,
+  "receipts": [],
+  "actualOriginalSoulReadback": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/release/contract-journey/contract-verification/pack-soul-candidate-20261117/evidence/pack-soul/original-soul-mainnet-readback.json",
+  "historicalStaticTupleApplicable": false,
+  "currentStatus": "IMPLEMENTED_SDK_READER_UI_TESTING",
+  "updatedAt": "2026-11-17T18:22:22.101405+00:00",
+  "branch": "codex/wardrobe-management-20261117",
+  "commit": "a4e7b45957d2bc441ee41f33ec58830c81cc3aea",
+  "peerReaderCommit": "a3170c7535ee3b9478e9f75119cdfc01cbdccab8",
+  "patch": {
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/wardrobe-management-production.patch",
+    "sha256": "af41f960b6312ca614faf084227eef6c8e526c8fbd4f484089153c7ed07bc57e"
+  },
+  "patchAppliesTo": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/source",
+  "patchApplyCheck": {
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/patch-apply-check.log",
+    "sha256": "16e3edbe92d848d09637b5ec0801d01a735a0deb44c99bc4c374f0865de6acd8"
+  },
+  "ownedFileManifest": {
+    "docs/wardrobe-management-20261117/SPEC.md": "611fe48d193efac676c702d533eaf8aca309e2b9ca5c98d536dd4c04c87c506d",
+    "packages/soulidity-sdk/src/tx/animacraft-equipment-read-v8.ts": "064b3c711113333ebc54c3bf4b2d6d21f8856dbdf955abdf140315813c767ba2",
+    "packages/soulidity-sdk/src/tx/animacraft-equipment-v8.ts": "abe62306a07dcd3a68109b207c8b314813754048029bf6051e8820ba8530739f",
+    "tests/new-web/fixtures/wardrobe-custody.ts": "90b551a2a76dbb25b5f0d4849f3bcf06e29b8cfd4bb729a107311558ef3479ae",
+    "tests/new-web/fixtures/wardrobe-operation.ts": "2be2751d54b6bdb0f1a47f42b402fae0087bee6d453dc0be52efd8c93e6472d5",
+    "tests/new-web/native-equipment-read-client.test.ts": "b95de17858a9cf5a5ccfb05fcc5d0fa0395ac6b87d87c80a0a36003eab9d66d4",
+    "tests/new-web/native-equipment-read.test.ts": "3ff6876ece7546df6704b0648cec22cf5658284e21fd515849459256d3082db5",
+    "tests/new-web/native-wardrobe-custody.test.ts": "92a136385f2cf10bbaa30e3194360632d6dd9706c7edc8c63f9bfada0d6a3ca4",
+    "tests/new-web/native-wardrobe.test.tsx": "554fb04d704d4c6cdc38892ea0fe19245547a81082191206a433bed1d1694ace",
+    "tests/new-web/soul-pack-equipment-eligibility.test.ts": "5b33838bcbe97503020ec864cb5692652a8a40e59fc6b73701ea27f47a9bd64b",
+    "tests/new-web/wardrobe-custody-operation.test.ts": "462eb2aec54e09a50a3801104be1a3a945d2cb73eb0bd942a5ade3e50529d551",
+    "tests/new-web/wardrobe-custody-result.test.ts": "8a725c9c4c354c67abffafeff9135a4e93d4f81be0bb52381732265a13f70059",
+    "web/components/souls/native-wardrobe.tsx": "50a64bce09967477dc576cb9b6e37ffdce0b1ba6d761f77f6e2b0941abcf0b89",
+    "web/lib/animacraft/equipment-custody-result.ts": "34c08f295099e14ffb0159ce2f227fac9787599a981dbcdd122e5f8426472509",
+    "web/lib/animacraft/equipment-eligibility.ts": "2aa849639f0dad91086dd9183e40c29f7c84571896373f1bcc44642bf4a8120d",
+    "web/lib/animacraft/equipment-loadout-result.ts": "1cd4a163973a7f04c3350b727459958677a47123a6a9e0c6441c5d458cc62a10",
+    "web/lib/animacraft/equipment-operation-adapter.ts": "c244c90d023ecfffd0e2ac3cd57e9accb07ee2ad0bcb085a4214f98fc3993e81",
+    "web/lib/animacraft/equipment-operation.ts": "4b46e0b9e4742d300346cc2cc9c034ad1178033dc4dbf2a64c9cd7dfa02d652b",
+    "web/lib/animacraft/equipment-pack-attachment.ts": "1ec76be5650475f76d93a756f34bc037f333d728103dda0f8d7167b10c4d1d24",
+    "web/lib/animacraft/equipment-showcase-result.ts": "825dc5d79cd9e0d23ad5c759155b8e8f0f668813f20388cf5194034c6b518862",
+    "web/lib/animacraft/equipment-single-result.ts": "ffcb19c6a5b87a83e29c8a65d1c2692de4b69ce12a6b653ee21c66e72e5c2e38",
+    "web/lib/animacraft/named-loadout-plan.ts": "f304f59ed21be81aed4f2e6e08bc12044a48122ce857bc30070790ef2eb9e6cc",
+    "web/lib/animacraft/native-equipment-read-client.ts": "1d8bf42c70e7358c4dd444b24bad0c01528293e9a8c72fd4a5e03a8dafc2940b",
+    "web/lib/animacraft/native-equipment-read-types.ts": "52e52a5cf8fcd05405dc51c77500864bf352afffa4bd7b95a2b8a5c21e68f130",
+    "web/lib/animacraft/native-equipment-read.ts": "205d2eb4574dbb5ad222e8003fbf381ca7e6a68d868258b83ab5863ade007520",
+    "web/lib/animacraft/native-equipment-source.ts": "4d257afdfa3d243cc7b8aca9f1ba256019eab30ca1a1d5a0e265f3176afd1657",
+    "web/lib/animacraft/native-equipment.ts": "9a1ff6cc3a5e144968cd7210cfaf3f822e079c6b361a18bfd213c801ed57a43c",
+    "web/lib/animacraft/native-wardrobe-custody.ts": "4c9991cbbef68c1cf89bf34a8e604255fa296379499272519d3b9f84d46df9ad",
+    "web/lib/animacraft/portable-equipment-recovery.ts": "2adc3a9c478a59d539e1885ad97c5ed478e74509f4c6bdcfd42ecd18499c828a",
+    "web/lib/hooks/use-native-equipment-actions.ts": "2ec2907ed865c97167e4be786918e5a49d8c838fb5d84ae0cc108ae87c4a4e3d"
+  },
+  "peerReaderDependencies": {
+    "web/lib/animacraft/native-equipment-pack.ts": {
+      "local": "6ab6c5bf52e0da96509cd39cbfb4335a02726bc7db8c02c70f5655645ef9a9a8",
+      "productionCandidate": "6ab6c5bf52e0da96509cd39cbfb4335a02726bc7db8c02c70f5655645ef9a9a8",
+      "same": true
+    },
+    "web/lib/animacraft/native-soul-pack-pass.ts": {
+      "local": "ac5f818ef364d5d802ab31eb28f0dbd2870757eea787e6341ad6e7353c98bd51",
+      "productionCandidate": "ac5f818ef364d5d802ab31eb28f0dbd2870757eea787e6341ad6e7353c98bd51",
+      "same": true
+    }
+  },
+  "validation": {
+    "targeted": {
+      "files": 80,
+      "passed": 2184,
+      "failed": 0,
+      "evidence": {
+        "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/targeted-frozen.log",
+        "sha256": "bb16046f013c2057725d38f7f2ea11b3a23ed543b17ebe84029f1d199d6991df"
+      }
+    },
+    "webTypecheck": {
+      "exitCode": 0,
+      "evidence": {
+        "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/web-typecheck-final.log",
+        "sha256": "8093c141fef43656d9167091b9a208608c4e8e49afb05e347c03d62232d393d5"
+      }
+    },
+    "sdkTypecheck": {
+      "exitCode": 0,
+      "evidence": {
+        "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/sdk-typecheck-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "productionBuild": {
+      "exitCode": 0,
+      "evidence": {
+        "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/build-final.log",
+        "sha256": "58899d316b5eb06e753fae5d451e166384cdc63896bb72d05fce40564a1e5024"
+      }
+    },
+    "fullWeb": {
+      "status": "RUNNING",
+      "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/full-web-committed.log"
+    },
+    "baselineFailures": [
+      "private-bookmark-pages.test.tsx: Listed on Sui copy assertion",
+      "collection-create-ui.test.ts: old isListed source assertion",
+      "success-effect-loop-regressions.test.ts: old dependency-array source assertion"
+    ],
+    "baselineFailureEvidence": [
+      {
+        "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/unmodified-baseline-failures.log",
+        "sha256": "ae954eec8343c3b65747f4486badc120253b1ed253b6b2fdcc5ca8568aba2b62"
+      },
+      {
+        "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/unmodified-more-baseline.log",
+        "sha256": "ff26a30b7ac8340702d409365d3243fd13272f303aad8d34632277839247af5b"
+      }
+    ],
+    "typedDependencySetup": {
+      "sdk": "Both root and web @soulidity/sdk resolve this candidate packages/soulidity-sdk",
+      "animacraftWorkspace": "Explicit original producer peer directory",
+      "desktopSeal": "Desktop node_modules resolves existing web dependencies"
+    }
+  },
+  "actualOriginalLineage": {
+    "readback": {
+      "path": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/release/contract-journey/contract-verification/pack-soul-candidate-20261117/evidence/pack-soul/original-soul-mainnet-readback.json",
+      "sha256": "cf84bb68f630dbb00fbaf025872a8b0c7520a3ecafcdfbf58f6d965654bd8482"
+    },
+    "checkpoint": {
+      "sequenceNumber": 346286838,
+      "digest": "DPrBFF4GN8JiRggVVN4AeVfov2tzYsMVJ11Fkj7rCiCJ",
+      "timestamp": "2026-11-17T17:44:26.607Z"
+    },
+    "types": {
+      "soul": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9::soul::Soul",
+      "state": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9::soul::SoulState",
+      "root": "0xe1e6857ccabcfb36c2e4cd1cf2a6d8babad7fb457106e4b4108f310528645b5f::maker_v8::MakerRootV8<0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC>",
+      "binding": "0x4a10df716f3c2c451e1a8130c40dce8231778d230e4513eecd2f3a1feb5b80d7::output_v8::NativeSoulBindingV8",
+      "access": "0xe1e6857ccabcfb36c2e4cd1cf2a6d8babad7fb457106e4b4108f310528645b5f::treasury_v8::MakerAccessPassV8",
+      "packs": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::PackRegistryV8",
+      "definitions": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::RuntimeDefinitionRegistryV8",
+      "item0": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::OwnedBaseItemV8",
+      "item1": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::OwnedBaseItemV8"
+    },
+    "owner": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+    "rootKioskFromState": "0x8ccce3a01f91385b7578d0fa5899b0b6cfe36ed3cb1e58324f57c09fd7834e92"
+  },
+  "originalFourBlobFreshRead": {
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/original-four-blobs-current.json",
+    "sha256": "ca80ea70dc45426b27be22e5077ca62a8f40c2d4b67f846d8bc6b655d9cc8004"
+  },
+  "originalCertificationAndCompleteFreshRead": {
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/original-receipts-current.json",
+    "sha256": "527df85193e6c3ecad1435771df446467c686b52e747e1e7cf6cfcd5bbf2e462"
+  },
+  "officialEntry": {
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/official-entry-readback.json",
+    "sha256": "b250a11f7d6362fb48f817237b8d15aa4498b261d3849f6b90e8d52df9daac7e"
+  },
+  "newOperations": [
+    "migrate-wardrobe",
+    "deposit",
+    "withdraw",
+    "refresh-access",
+    "showcase",
+    "custody-aware equip/unequip/apply-loadout",
+    "SoulPass select/attach",
+    "protected Base and Soul Pack read approvals"
+  ],
+  "productionAcceptance": {
+    "walletSignatures": 0,
+    "submissions": 0,
+    "deployment": null,
+    "twoRealWalletResults": "PENDING_FORMAL_ENGINEERING"
+  },
+  "remaining": [
+    "Formal engineering merges the exact patch and the owned Pack reader dependency.",
+    "Contract/publish owners supply same-lineage accepted Runtime/Native/Release callable IDs, digests and upgrade receipts.",
+    "Run original wallet and buyer through official-site migration, custody, packing, sale, revocation, cold reopen and protected read."
+  ],
+  "handoff": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-wardrobe-management-20261117/handoff.json",
+  "contractDependency": {
+    "commit": "0a26128dd4432e7cd334bd88829dd2cb007cc971",
+    "path": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/release/contract-journey/contract-verification/pack-soul-candidate-20261117",
+    "handoffSha256": "890701907ddea17f64e6fc67052056b1fcb66551f1ebbbc99d29ac6b32f972bb",
+    "abiValidatedBySource": true,
+    "chainUpgradeReceipts": "PENDING"
+  },
+  "originalInstancePreconditions": {
+    "baseItemId": "0x529a7c762afe7d6865a6e33aeaa72a600d37378b9c502536d96654afc298a9a0",
+    "baseLockPlayerLoadoutId": "0x42091adaa7dc8a9b7ebda561f25991547dd529e0a7c5e302083507b87c3b05f6",
+    "baseEquipRevision": "5",
+    "azureItemId": "0x150866407857133d6fa7392cb9a96003885836e0b89084ecbedde3f64fc3d9c2",
+    "azureLock": null,
+    "beforeSigning": "Read fresh state. Unlock original Player Base before attempting to deposit it into the same Soul wardrobe."
+  }
+}

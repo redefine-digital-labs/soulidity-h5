@@ -31,6 +31,8 @@
 
 第一阶段 Runtime 的最新待签审核稿已具体化：严格模拟净 Gas `0.779562963 SUI`、硬预算 `0.9 SUI`。发布线独立核实际 17 个编译输入、编译器、fresh compile 产物与未签名 BCS 三命令；新报文 SHA `0f1c05eeaeeb32f2dd38481995519986f3bb1f4d572f4794b638f091a66eeaa4`。它替代更早 `1.5 SUI` 草稿，仍等合约最终交接与持有人确认，未签名提交。[逐项审核稿](runtime-upgrade-approval.md)
 
+合约最终交接随后冻结为 `0a26128dd4432e7cd334bd88829dd2cb007cc971`，候选树干净。上层 VM 202/202、Runtime 254/254、运行器/Seal 专项 28/28；Native 旧 ABI 的 14 modules / 412 functions / 127 layouts 对比无错误，Release 编译退出 0（自身无 unit cases）。0.9 SUI 报文随该交接固定。管理线也冻结 `a4e7b45957d2bc441ee41f33ec58830c81cc3aea`，patch SHA `af41f960b6312ca614faf084227eef6c8e526c8fbd4f484089153c7ed07bc57e`，2184 项定向检查通过。官网最终整合构建和完整回归仍待；不能据两个局部冻结登记生产验收完成。[合约交接副本](contract-0a26128-handoff.json) · [管理线交接副本](management-a4e7b45-handoff.json)
+
 用户最新要求已发给「Soulidity 合约拆包与发布验证长期工程」和「Soulidity 用户旅程工程」，分别负责合约准备与唯一官网候选联调。Create／原交易恢复／两份原文冷重开，与历史 P1 同 Soul 换装保存冷重开分开记证，详见 [首轮执行单](first-round-execution.md)。P1 本轮仍缺配套正式部署的真钱包冷重开验收。
 
 合约线另报告具体升级兼容问题：历史 Soul 的 `grant::issue` 为六参数，官网源码对应入口增加 ProtocolGate 后为七参数，不能直接作为该谱系的兼容升级。合约线已将增量移植到保留旧 ABI 的 11-09 P1 基线，本发布线读到候选 `grant::issue` 已恢复六参数；修正后的完整 VM、升级预检和最终封存仍待交接。最终 Native 产物只采用该精确合约候选。

@@ -1,0 +1,351 @@
+{
+  "schema": "soulidity.pack-wardrobe-contract-handoff.v1",
+  "status": "VM_VALIDATED_RUNTIME_STRICT_SIMULATED_UNSIGNED_NATIVE_REQUIRES_RUNTIME_RECEIPT",
+  "candidate": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/release/contract-journey/contract-verification/pack-soul-candidate-20261117",
+  "branch": "codex/pack-soul-wardrobe-20261117",
+  "animacraftSourceCommit": "3ad32ba400f457932be7b6908b2fc2e79162c459",
+  "soulidityBaselineCommit": "635d4ac",
+  "writeOwners": {
+    "runtimePass": "Animacraft 发布与 Player 长期工程",
+    "runtimeWardrobe": "合约验证",
+    "nativePackAdapter": "Animacraft 发布与 Player 长期工程",
+    "nativeWardrobeMarket": "合约验证"
+  },
+  "childOwner": {
+    "kind": "AddressOwner",
+    "address": "exact MakerLoadoutV8 object ID",
+    "receiving": "sui::transfer::Receiving<OwnedBaseItemV8 or OwnedExternalItemV8>",
+    "logicalItemHolder": "item ID address, stable across Soul ownership rotation",
+    "membership": "SoulWardrobeCustodyKeyV1 -> SoulWardrobeCustodyV1 {equipment_id,soul_id}"
+  },
+  "layoutKey": "SoulEquipmentLayoutKeyV8 {}",
+  "layoutKeyBcsHex": "00",
+  "inventoryBcs": [
+    {
+      "version": "u64"
+    },
+    {
+      "revision": "u64"
+    },
+    {
+      "assets": "vector<SoulWardrobeAssetV1>"
+    },
+    {
+      "listing_commitment": "Option<vector<u8>>"
+    },
+    {
+      "showcase_owner": "Option<address>"
+    },
+    {
+      "showcase_epoch": "u64"
+    }
+  ],
+  "assetBcs": [
+    {
+      "item_id": "ID"
+    },
+    {
+      "asset_class": "u8;1=base,2=external"
+    },
+    {
+      "equipped": "bool"
+    },
+    {
+      "withdrawable": "bool"
+    }
+  ],
+  "returnObligation": "SoulWardrobeReturnV1 has no abilities. receive must finish with return or withdrawal in the same PTB.",
+  "workflows": {
+    "migrate": "native begin_update -> migrate_soul_wardrobe_v1 -> deposit every wallet-owned selected instance -> native finish_update",
+    "deposit": "native begin_update -> deposit_base/external -> native finish_update",
+    "store": "native begin_update -> receive -> native unequip_base/external -> return -> native finish_update",
+    "equip": "native begin_update -> receive -> native equip_base/external (current admission) -> return -> native finish_update",
+    "withdraw": "native begin_update -> receive -> withdraw_base/external -> native finish_update",
+    "sale": "native list_wardrobe(expected_delivery) -> buy_wardrobe(expected_delivery); cancel before edits",
+    "protectedBaseRead": "Release seal_approve_wardrobe_owned_base_v1 takes Receiving<Base>; native authenticates exact current owner/state and Runtime receives, proves via existing Seal entitlement, returns exact unchanged Item in same PTB; inventory and listing delivery unchanged",
+    "protectedPackRead": "Release seal_approve_equipped_soul_pack_v1 takes shared SoulPackPassV1; native authenticates actual owner/epoch/Soul before protected Runtime proof and original Seal consumer",
+    "buyerMakerAccess": "A buyer with their own valid Maker Pass explicitly calls refresh_soul_wardrobe_maker_access_v1 under native update; original style preserved; seller Pass rejected"
+  },
+  "runtimeSignatures": {
+    "has_soul_wardrobe_v1": "has_soul_wardrobe_v1(equipment: &MakerLoadoutV8): bool",
+    "soul_wardrobe_revision_v1": "soul_wardrobe_revision_v1(equipment: &MakerLoadoutV8): u64",
+    "soul_wardrobe_is_listed_v1": "soul_wardrobe_is_listed_v1(equipment: &MakerLoadoutV8): bool",
+    "soul_wardrobe_assets_v1": "soul_wardrobe_assets_v1(equipment: &MakerLoadoutV8): vector<SoulWardrobeAssetV1>",
+    "soul_wardrobe_asset_id_v1": "soul_wardrobe_asset_id_v1(asset: &SoulWardrobeAssetV1): ID",
+    "soul_wardrobe_asset_class_v1": "soul_wardrobe_asset_class_v1(asset: &SoulWardrobeAssetV1): u8",
+    "soul_wardrobe_asset_equipped_v1": "soul_wardrobe_asset_equipped_v1(asset: &SoulWardrobeAssetV1): bool",
+    "soul_wardrobe_asset_withdrawable_v1": "soul_wardrobe_asset_withdrawable_v1(asset: &SoulWardrobeAssetV1): bool",
+    "migrate_soul_wardrobe_v1": "migrate_soul_wardrobe_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, ctx: &TxContext, )",
+    "deposit_soul_wardrobe_base_v1": "deposit_soul_wardrobe_base_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, packs: &mut PackRegistryV8, definitions: &RuntimeDefinitionRegistryV8, mut item: OwnedBaseItemV8, revision: u64, ctx: &TxContext, )",
+    "deposit_soul_wardrobe_external_v1": "deposit_soul_wardrobe_external_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, product: &ExternalItemProductV8, mut item: OwnedExternalItemV8, revision: u64, ctx: &TxContext, )",
+    "receive_soul_wardrobe_base_v1": "receive_soul_wardrobe_base_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, receiving: Receiving<OwnedBaseItemV8>, revision: u64, ctx: &TxContext, ): (OwnedBaseItemV8, SoulWardrobeReturnV1)",
+    "receive_soul_wardrobe_external_v1": "receive_soul_wardrobe_external_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, receiving: Receiving<OwnedExternalItemV8>, revision: u64, ctx: &TxContext, ): (OwnedExternalItemV8, SoulWardrobeReturnV1)",
+    "return_soul_wardrobe_base_v1": "return_soul_wardrobe_base_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, mut item: OwnedBaseItemV8, obligation: SoulWardrobeReturnV1, ctx: &TxContext, )",
+    "return_soul_wardrobe_external_v1": "return_soul_wardrobe_external_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, mut item: OwnedExternalItemV8, obligation: SoulWardrobeReturnV1, ctx: &TxContext, )",
+    "withdraw_soul_wardrobe_base_v1": "withdraw_soul_wardrobe_base_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, packs: &mut PackRegistryV8, definitions: &RuntimeDefinitionRegistryV8, mut item: OwnedBaseItemV8, obligation: SoulWardrobeReturnV1, ctx: &TxContext, )",
+    "withdraw_soul_wardrobe_external_v1": "withdraw_soul_wardrobe_external_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, mut item: OwnedExternalItemV8, obligation: SoulWardrobeReturnV1, ctx: &TxContext, )",
+    "soul_wardrobe_manifest_v1": "soul_wardrobe_manifest_v1(equipment: &MakerLoadoutV8): SoulWardrobeManifestV1",
+    "receive_soul_wardrobe_base_read_v1": "receive_soul_wardrobe_base_read_v1<W: drop>( equipment: &mut MakerLoadoutV8, protocol: &ProtocolConfigV8, witness: W, receiving: Receiving<OwnedBaseItemV8>, ctx: &TxContext, ): (OwnedBaseItemV8, SoulWardrobeReadReturnV1)",
+    "return_soul_wardrobe_base_read_v1": "return_soul_wardrobe_base_read_v1( equipment: &mut MakerLoadoutV8, mut item: OwnedBaseItemV8, obligation: SoulWardrobeReadReturnV1, ctx: &TxContext, )",
+    "soul_wardrobe_delivery_commitment_v1": "soul_wardrobe_delivery_commitment_v1(equipment: &MakerLoadoutV8): vector<u8>",
+    "freeze_soul_wardrobe_v1": "freeze_soul_wardrobe_v1<W: drop>( equipment: &mut MakerLoadoutV8, protocol: &ProtocolConfigV8, definitions: &RuntimeDefinitionRegistryV8, witness: W, expected_manifest: vector<u8>, ctx: &TxContext, )",
+    "unfreeze_soul_wardrobe_v1": "unfreeze_soul_wardrobe_v1<W: drop>( equipment: &mut MakerLoadoutV8, protocol: &ProtocolConfigV8, witness: W, expected_manifest: vector<u8>, ctx: &TxContext, )",
+    "transfer_soul_wardrobe_v1": "transfer_soul_wardrobe_v1<W: drop>( equipment: &mut MakerLoadoutV8, protocol: &ProtocolConfigV8, seller_witness: W, expected_manifest: vector<u8>, ctx: &TxContext, )",
+    "refresh_soul_wardrobe_maker_access_v1": "refresh_soul_wardrobe_maker_access_v1<PaymentCoin>( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, root: &MakerRootV8<PaymentCoin>, access: &MakerAccessPassV8, ctx: &TxContext, )",
+    "set_soul_wardrobe_showcase_v1": "set_soul_wardrobe_showcase_v1( equipment: &mut MakerLoadoutV8, update: &SoulEquipmentUpdateV8, enabled: bool, ctx: &TxContext, )",
+    "set_soul_wardrobe_showcase_owner_v1": "set_soul_wardrobe_showcase_owner_v1<W: drop>( equipment: &mut MakerLoadoutV8, protocol: &ProtocolConfigV8, witness: W, enabled: bool, ctx: &TxContext, )",
+    "soul_wardrobe_showcase_enabled_v1": "soul_wardrobe_showcase_enabled_v1(equipment: &MakerLoadoutV8): bool",
+    "wardrobe_fixed_v8": "wardrobe_fixed_v8(): u8",
+    "wardrobe_slot_v8": "wardrobe_slot_v8(): u8",
+    "enable_soul_pack_registry_v1": "enable_soul_pack_registry_v1<PaymentCoin>( registry: &mut PackRegistryV8, authority: &PackAdmissionAuthorityV8, definitions: &RuntimeDefinitionRegistryV8, root: &MakerRootV8<PaymentCoin>, maker_admin: &MakerAdminCapV8, expected_revision: u64, ctx: &TxContext, )",
+    "purchase_soul_pack_pass_v1": "purchase_soul_pack_pass_v1<PaymentCoin, W: drop>( equipment: &mut MakerLoadoutV8, release: &mut PackReleaseV8<PaymentCoin>, registry: &PackRegistryV8, treasury: &mut PackTreasuryV8<PaymentCoin>, root: &MakerRootV8<PaymentCoin>, config: &ProtocolConfigV8, protocol_treasury: &mut ProtocolTreasuryV8<PaymentCoin>, payment: Coin<PaymentCoin>, expected_price: u64, expires_at_ms: u64, witness: W, clock: &Clock, ctx: &mut TxContext, ): ID",
+    "soul_pack_pass_commitment_v1": "soul_pack_pass_commitment_v1(pass: &SoulPackPassV1): vector<u8>",
+    "soul_pack_entitlements_v1": "soul_pack_entitlements_v1(equipment: &MakerLoadoutV8): vector<SoulPackEntitlementV1>",
+    "soul_pack_entitlement_release_v1": "soul_pack_entitlement_release_v1(entitlement: &SoulPackEntitlementV1): ID",
+    "soul_pack_entitlement_pass_v1": "soul_pack_entitlement_pass_v1(entitlement: &SoulPackEntitlementV1): ID",
+    "soul_pack_pass_soul_id_v1": "soul_pack_pass_soul_id_v1(pass: &SoulPackPassV1): ID",
+    "soul_pack_pass_state_id_v1": "soul_pack_pass_state_id_v1(pass: &SoulPackPassV1): ID",
+    "soul_pack_pass_paid_atomic_v1": "soul_pack_pass_paid_atomic_v1(pass: &SoulPackPassV1): u64",
+    "soul_pack_pass_legacy_id_v1": "soul_pack_pass_legacy_id_v1(pass: &SoulPackPassV1): Option<ID>",
+    "soul_pack_pass_release_id_v1": "soul_pack_pass_release_id_v1(pass: &SoulPackPassV1): ID",
+    "assert_soul_pack_pass_v1": "assert_soul_pack_pass_v1<PaymentCoin>( update: &SoulEquipmentUpdateV8, equipment: &MakerLoadoutV8, release: &PackReleaseV8<PaymentCoin>, pass: &SoulPackPassV1, ctx: &TxContext, )",
+    "assert_soul_pack_read_v1": "assert_soul_pack_read_v1<PaymentCoin, W: drop>( equipment: &MakerLoadoutV8, release: &PackReleaseV8<PaymentCoin>, pass: &SoulPackPassV1, config: &ProtocolConfigV8, witness: W, ctx: &TxContext, )",
+    "attach_soul_pack_definitions_v1": "attach_soul_pack_definitions_v1<PaymentCoin>( update: &SoulEquipmentUpdateV8, equipment: &mut MakerLoadoutV8, root: &MakerRootV8<PaymentCoin>, definitions: &RuntimeDefinitionRegistryV8, packs: &PackRegistryV8, release: &PackReleaseV8<PaymentCoin>, pass: &SoulPackPassV1, maker_access: &MakerAccessPassV8, expected_revision: u64, ctx: &TxContext, )",
+    "select_soul_pack_style_v1": "select_soul_pack_style_v1<PaymentCoin>( update: &SoulEquipmentUpdateV8, equipment: &mut MakerLoadoutV8, root: &MakerRootV8<PaymentCoin>, definitions: &RuntimeDefinitionRegistryV8, base_registry: &BaseDefinitionRegistryV8, packs: &PackRegistryV8, release: &PackReleaseV8<PaymentCoin>, pass: &SoulPackPassV1, maker_access: &MakerAccessPassV8, expected_revision: u64, target_selection_index: Option<u64>, part_key: String, item_key: String, style_key: String, swatch_key: Option<String>, ctx: &TxContext, )",
+    "part_profile_wardrobe_mode_v8": "part_profile_wardrobe_mode_v8(profile: &PartProfileV8): u8",
+    "pack_registry_wardrobe_revision_v8": "pack_registry_wardrobe_revision_v8(registry: &PackRegistryV8): u64",
+    "prove_soul_pack_selection_v1": "prove_soul_pack_selection_v1<PaymentCoin, W: drop>( loadout: &MakerLoadoutV8, packs: &PackRegistryV8, release: &PackReleaseV8<PaymentCoin>, pass: &SoulPackPassV1, root: &MakerRootV8<PaymentCoin>, maker_access: &MakerAccessPassV8, selection_index: u64, protocol: &ProtocolConfigV8, witness: W, ctx: &TxContext, ): SelectionAccessProofV8"
+  },
+  "errors": {
+    "240": "stale wardrobe inventory revision",
+    "241": "wrong/missing custody member",
+    "242": "changed delivery snapshot"
+  },
+  "compatibility": {
+    "existingLayoutsChanged": false,
+    "itemStoreAbilityAdded": false,
+    "explicitWalletDepositRequired": true,
+    "legacyLayoutWriterClosedByTypedMigration": true,
+    "historicalPassMigration": "Pack owner, explicit original Pass consumption"
+  },
+  "validation": {
+    "fullNativeHarness": {
+      "passed": 202,
+      "failed": 0,
+      "sourceIntegrityVerified": true,
+      "report": "evidence/pack-soul/buyer-access-acceptance.json"
+    },
+    "runtime": {
+      "passed": 254,
+      "failed": 0,
+      "sourceIntegrityVerified": true,
+      "report": "evidence/pack-soul/buyer-access-package-animacraft_v8_runtime.json"
+    },
+    "release": {
+      "compileExitCode": 0,
+      "unitCases": 0,
+      "report": "evidence/pack-soul/buyer-access-package-animacraft_v8_release.json"
+    },
+    "nativeAbi": {
+      "originalModules": 14,
+      "unchangedFunctions": 412,
+      "unchangedStructs": 127,
+      "errors": 0,
+      "report": "evidence/pack-soul/native-original-bytecode-abi-comparison.json"
+    },
+    "runtimeMainnetStrictSimulation": {
+      "success": true,
+      "checksEnabled": true,
+      "report": "evidence/pack-soul/runtime-upgrade-900m-simulation.json"
+    },
+    "nativeMainnetBuild": {
+      "moduleCount": 17,
+      "moduleBytes": 93552,
+      "status": "BUILD_ONLY_AWAIT_ACTUAL_RUNTIME_CALLABLE"
+    },
+    "productionReadSealTwoWalletAcceptance": false,
+    "runnerAndSealEntrySourceChecks": {
+      "passed": 28,
+      "failed": 0,
+      "log": "evidence/pack-soul/final-runner-tests.log"
+    }
+  },
+  "packSourceCommit": "064e83b",
+  "runtimeProductionBaselineSha256": "89ce3337fe5f434f6c431eb455133c5adbea909d2d0d5bd298b4a1c8c00921ea",
+  "runtimeSourceSha256": "7e116bf9a52da12bb1b092566293a44517b4c2c98ad0c76531c9e50ba5d15cca",
+  "runtimeTestOnlyDelta": 3,
+  "selectedMainnet": {
+    "owner": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+    "soul": "0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59",
+    "state": "0xe0c48e62bead5e9f5bd4032a3350ab9421bfc579ec6d29247cc00d70da4addb6",
+    "rootKiosk": "0x8ccce3a01f91385b7578d0fa5899b0b6cfe36ed3cb1e58324f57c09fd7834e92",
+    "soulOriginal": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9",
+    "coreOriginal": "0xe1e6857ccabcfb36c2e4cd1cf2a6d8babad7fb457106e4b4108f310528645b5f",
+    "runtimeOriginal": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710",
+    "outputOriginal": "0x4a10df716f3c2c451e1a8130c40dce8231778d230e4513eecd2f3a1feb5b80d7",
+    "binding": "0x50f0b65f8615675b9f46aedd137e6179f01d5121613ed6327429520a1f52c265",
+    "maker": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+    "packRegistry": "0x79f4f053d12c0ea4e9378382148cf23301f8474bf9190abea1dcacff1ea12023",
+    "packRegistrySchema": 8,
+    "packRegistryRevision": 1
+  },
+  "runtimeUnsignedReview": {
+    "file": "evidence/pack-soul/runtime-upgrade-900m-unsigned-review.json",
+    "digest": "3abybBsxmMa9yrmCnPkoakoH3wm6mXzcufgqjyiaeSL8",
+    "sha256": "0f1c05eeaeeb32f2dd38481995519986f3bb1f4d572f4794b638f091a66eeaa4",
+    "maximumEpoch": "1314",
+    "gasBudgetMist": "900000000",
+    "simulatedNetGasMist": "779562963",
+    "gasMode": "address-balance",
+    "sourceInputs": "evidence/pack-soul/runtime-final-compiler-input-manifest.json",
+    "signature": false,
+    "submitted": false,
+    "simulatedPackageIdIsNotReceipt": true
+  },
+  "publicationOrder": [
+    "Holder checks exact Runtime unsigned bytes, fresh epoch, cap and address balance; signs/submits only within actual release authorization",
+    "Read Runtime success checkpoint, raw effects, cap update and actual callable/typeOrigins",
+    "Rebuild Native with actual new Runtime callable and old type-origin address; strict simulate then seal actual unsigned upgrade",
+    "Read actual Native success receipt; rebuild Release with actual Runtime and Native callable; preserve Receiving Base and SoulPack Seal entries",
+    "Migrate exact selected PackRegistry8/revision1 to9/revision2 with Maker admin before new paid writers; preserve unknown-result recovery by original digest",
+    "Prepare genuine paid Pack release, admission and publication receipts",
+    "Execute original Soul deposit/unequip/reinstall, purchase/list/sale/revoke/read/reinstall counterexample with actual authorized wallets and cold reopen"
+  ],
+  "typeOrigins": {
+    "rule": "Existing types preserve original defining IDs; newly introduced types use the actual upgrade receipt typeOrigins definingId, which must be read after publication. Never assign all new types to original or use a simulation prediction as active configuration.",
+    "legacyLayoutKey": "runtimeOriginal::runtime_v8::SoulEquipmentLayoutKeyV8",
+    "newRuntimeTypes": [
+      "SoulPackPassV1",
+      "SoulWardrobeV1",
+      "SoulWardrobeAssetV1",
+      "SoulWardrobeCustodyKeyV1",
+      "SoulWardrobeCustodyV1",
+      "SoulWardrobeOperationKeyV1",
+      "SoulWardrobeOperationV1",
+      "SoulWardrobeReturnV1",
+      "SoulWardrobeReadReturnV1",
+      "SoulPackEntitlementsKeyV1",
+      "SoulPackEntitlementV1"
+    ],
+    "newNativeTypes": [
+      "market::SoulWardrobeSaleKeyV1",
+      "market::SoulWardrobeSaleV1"
+    ]
+  },
+  "filesSha256": {
+    "move/animacraft_v8_core/probes/adversarial_abilities/sources/probe.move": "b288971d382fd8068da9a8c1c1f892a786ff9ad9a584b0839b310bf179a8651b",
+    "move/animacraft_v8_core/probes/adversarial_api/sources/probe.move": "18945a9e460a11615fa8a20d9365b105b4d369224977c0b8312d7f21c32f7113",
+    "move/animacraft_v8_core/probes/adversarial_runtime/sources/probe.move": "9ad22d8bc2ae8068cf9509b3ead8552275d40bc903a1ac026062e046f1c525ef",
+    "move/animacraft_v8_core/probes/companion_compile/sources/probe.move": "6c61b1fb2d8cd2b624e8bfd3d8121a39eb0343cb60328eaddb9e71faec9bf514",
+    "move/animacraft_v8_core/sources/activation_v8.move": "662f436599dd48e98b80284433b607d547582118771053732277dffc37087f6b",
+    "move/animacraft_v8_core/sources/base_registry_v8.move": "3284624ef89e6c7939545d03c222a602819db9380915e5a21724319bfb431119",
+    "move/animacraft_v8_core/sources/bootstrap_install_test_witnesses.move": "9ea34c56e24909877a5eac7f16ae37a33a4b75a3468c32334729c2e063df33a3",
+    "move/animacraft_v8_core/sources/companion_binding_v2.move": "c0986d3e4c5e0ddf0f21821200b184d4d71b68ac47e8f3faaf06f33c9304f070",
+    "move/animacraft_v8_core/sources/core_v8.move": "9a13a4ff20d268afba748f566e68f479ec43a9a7029c4e4dceba2f3f08a6df72",
+    "move/animacraft_v8_core/sources/maker_v8.move": "8ca57d8d6b32d97b40eb71e44dfd3608225896aef019c825b2e26ce1ca947b97",
+    "move/animacraft_v8_core/sources/package_binding_v8.move": "f4ed7624ea2aa22d5881daf96177988cc95057f44c6f2bc9da94402c2a87b90b",
+    "move/animacraft_v8_core/sources/protocol_config_v8.move": "a706ab0acc5c1f101e2b10540aae89f39584b634146a9a824356a3e1f3968afe",
+    "move/animacraft_v8_core/sources/soulidity_binding_v8.move": "a91f6ceb2b88431287d156a901dd82fb3dfb33de65eb69d409cf24c9d286044b",
+    "move/animacraft_v8_core/sources/treasury_v8.move": "c3de7c5c6e173f58a1b8fbac9d9cdf0433b7b3cbd5848122176e092e50095378",
+    "move/animacraft_v8_market/probes/adversarial_abilities/sources/attack.move": "6dc1262e07aa44947d8b86514405949fc33fc24e94ecb3f9da4b95aed189eb4f",
+    "move/animacraft_v8_market/probes/adversarial_extract_escrow/sources/attack.move": "fc3e0d66d0aa3f93cbdf09b5d2930ee7acf7f0e7082de07856ca7b4310b13d7f",
+    "move/animacraft_v8_market/probes/adversarial_forge_config/sources/attack.move": "e0e118cb7b41c564b8f51863d2c75cfc91e73d7c5706e0bbb2ec2156617f5d71",
+    "move/animacraft_v8_market/probes/adversarial_forge_listing/sources/attack.move": "33f98c67a3751365a0f8f81bf2baeb36546013ef699d475e3f1dc3351ab716c0",
+    "move/animacraft_v8_market/probes/adversarial_listing_copy/sources/attack.move": "703bd817881b16958f1c192a6c5bbe7e224b3a703a99e86c518fe4b087ed80a7",
+    "move/animacraft_v8_market/probes/adversarial_listing_parent/sources/attack.move": "b8b5cef8f317f0393190e13b01a18f647fbac01c8d11ddfdbdab7a0224519324",
+    "move/animacraft_v8_market/probes/adversarial_mutate_registry/sources/attack.move": "875733c79e8da7e45a009aaecfb4a809c8ec0cd4da91e203e8655ccde0385bc4",
+    "move/animacraft_v8_market/probes/adversarial_steal_cap/sources/attack.move": "c476701953d2a7856209effc80a939ebc9a12070dc2f4526f23d3aadb42ae96d",
+    "move/animacraft_v8_market/probes/companion_compile/sources/probe.move": "a47000c66742c1582458d27d54fec76c6810211f93369a652adc5deec4107d45",
+    "move/animacraft_v8_market/sources/market_v8.move": "082faf8fac39a60b103ef322116eab10e638aa1a6ab79a72154a74c055742b95",
+    "move/animacraft_v8_output/probes/adversarial_abilities/sources/attack.move": "b36c11ba337de196473734829b3a5fd93a542c5ddb3118836bdbe7b96b400d47",
+    "move/animacraft_v8_output/probes/adversarial_api/sources/attack.move": "5b9c28f6d25dd58e6d96338ee695202e5f8a35e4fdd48e55ca87a96d882dac4c",
+    "move/animacraft_v8_output/probes/adversarial_bypass/sources/attack.move": "1498b409231ecbe9e0360fddce808464d50af33238c6f45745714753ab63568c",
+    "move/animacraft_v8_output/probes/adversarial_market_external_receive/sources/attack.move": "8e2db5ff7cbf83a623c1acf5b5a86ff3476f26bcd97a67335accd9b8e9c08c80",
+    "move/animacraft_v8_output/probes/adversarial_market_ticket_abilities/sources/attack.move": "495f1946570646023566a435f5928b78a7eda9578ae7e992e59bee2f0a141809",
+    "move/animacraft_v8_output/probes/adversarial_market_ticket_forge/sources/attack.move": "53d28aaa78c445209ad480c6d866697b1930c3f16ee588a8688ff27666ea9263",
+    "move/animacraft_v8_output/probes/adversarial_market_ticket_replay/sources/attack.move": "6bff742ca84d219bcc0c979c780d68f0020865a9a9e157dc7ca170e082b31933",
+    "move/animacraft_v8_output/probes/adversarial_replay/sources/attack.move": "0b62f1957d8fb696590db20f8cd1dbec9650645cbcc3332240689c6f2dfd2f0f",
+    "move/animacraft_v8_output/probes/companion_compile/sources/probe.move": "f3f93a7f964f9dd92ba745c773fb7b5b1581c886cc1b15f1c60295d2c56d1a05",
+    "move/animacraft_v8_output/probes/native_soul_compile/sources/probe.move": "27028e6c922dc8245cad4c7d5bc365ad2faa9fc53c925c0264b025ad26c3981a",
+    "move/animacraft_v8_output/probes/native_soul_replay/sources/attack.move": "9a01da8a6056b9372ad3fe1cab2c5a5d4a0dca37786f4228c619a77a9e2888a9",
+    "move/animacraft_v8_output/probes/no_holder_read/sources/attack.move": "d83e2fa26fdc605cf839a41b09e380a18388f57f4007b86fb8312dfb317649da",
+    "move/animacraft_v8_output/sources/market_v8_test_fixture.move": "ea9bad09e9b586797c1bc79db16b39b09c2ff133ea95bb89b3556df4061ccdff",
+    "move/animacraft_v8_output/sources/output_v8.move": "74222fa9284976db0a831774c822b3987c48957c8a974cdf4ca347650734e7d7",
+    "move/animacraft_v8_physical/probes/adversarial_abilities/sources/attack.move": "774ea8d7e9e7103bc8a479b0cf91b518bd372bec8e7359eaa1cd99496c03ad89",
+    "move/animacraft_v8_physical/probes/adversarial_api/sources/attack.move": "b1b37e98794d36cdc52427ee23840fd95c1e51fd116cd53fce1cc77ed9165f2f",
+    "move/animacraft_v8_physical/probes/adversarial_asset_api/sources/attack.move": "2f68d8ce68243ca9ec9dbfc4e1246c40991c259529672cbd4157a21ff6095cc8",
+    "move/animacraft_v8_physical/probes/adversarial_asset_store/sources/attack.move": "7c8b4e03201ff034a6390b0e327785a300118598e5d43610602b60cf393b8630",
+    "move/animacraft_v8_physical/probes/adversarial_cap_extraction/sources/attack.move": "216f36df3c0683a23c4c5ccf54ff1fb7b81d30de6f7a45cc331e88a824e70b90",
+    "move/animacraft_v8_physical/probes/adversarial_market_external_receive/sources/attack.move": "9743304e1feef1fac683e60716c125daa7836ac762f3b2ab2c587daa98837136",
+    "move/animacraft_v8_physical/probes/adversarial_market_replay/sources/attack.move": "fbadd07726094c44c308d57d06a647a31196fbf37f68f2a1f223bc808a80bda6",
+    "move/animacraft_v8_physical/probes/adversarial_market_source_substitution/sources/attack.move": "8ab6c4031cb418e0998ae8ed6da94d153a75a0fbee57f8e36c67fd1051550eac",
+    "move/animacraft_v8_physical/probes/adversarial_market_ticket_copy/sources/attack.move": "088425a988ab338f0e0322a006d8f4aebaed655024a33fb8cdcc6e09be42383d",
+    "move/animacraft_v8_physical/probes/adversarial_market_ticket_drop/sources/attack.move": "47805061b37e364ba3f725e08e1e874e4627f8264b267f57c065343fb07f452e",
+    "move/animacraft_v8_physical/probes/adversarial_market_ticket_forge/sources/attack.move": "072012911df0a3c4f1388985e7253d8881f4a2670c7d259a74a059566d35f4ab",
+    "move/animacraft_v8_physical/probes/adversarial_market_ticket_store/sources/attack.move": "2ca0e88b868565a567b5b6b5ecd554e52f6b1571dbb902a1d00e56169ffc70a6",
+    "move/animacraft_v8_physical/probes/adversarial_receipt_proof/sources/attack.move": "18c80cc0bef71f00565db0e86857daf88797bd022f24dbe085d621cb832da842",
+    "move/animacraft_v8_physical/probes/adversarial_registry_api/sources/attack.move": "64189c6f65275f9464488cba2569da183babd216d5ca52d1e23d9e1bb2a9248a",
+    "move/animacraft_v8_physical/probes/adversarial_witness_abilities/sources/attack.move": "a7ced833d95e44c1704ad7a9192362b2e7014a4904b768c3d301b96e92e2e807",
+    "move/animacraft_v8_physical/probes/companion_compile/sources/probe.move": "4b6053355b8486c37e7beedc6e3e100f789c7c04d1450d17258726e99678fd29",
+    "move/animacraft_v8_physical/sources/physical_v8.move": "eb1a8ebac58b1e64c7a6da6b869e94d0f221d21a961862b43e52ae0dd4350bcf",
+    "move/animacraft_v8_release/probes/adversarial_abilities/sources/attack.move": "b63c65277e9744466dac31feb8ef8b2e1055145942ebf55ec0917e88bf9e3313",
+    "move/animacraft_v8_release/probes/adversarial_api/sources/attack.move": "157896ba9ff53a067662314f9551eaef89154fa37e3f64ebca762f41461f75e9",
+    "move/animacraft_v8_release/probes/companion_compile/sources/probe.move": "0eaf06704769e0bbbf76434a217ec12dbe4de53e7e19d9789fa4396208faeab6",
+    "move/animacraft_v8_release/sources/release_v8.move": "366d2f96ffcb1f0e9e9620ef06cc67b64b289285eeb6b2f0a11ced8d2d62117b",
+    "move/animacraft_v8_runtime/probes/adversarial_abilities/sources/attack.move": "70a00618e53b9dabf3a54dd03f351bb4cf17cdd5ecdde6ae0a31849b11ef4d97",
+    "move/animacraft_v8_runtime/probes/adversarial_api/sources/attack.move": "1803735b5e9a3eb0a294564d47b3348f5843aa37d10faa47a60ec1fe7cec7783",
+    "move/animacraft_v8_runtime/probes/adversarial_complete_api/sources/attack.move": "59d9a751a9868640023450c2e5671ea859d806b4da1c83415b3df0dab11a1777",
+    "move/animacraft_v8_runtime/probes/adversarial_physical_replay/sources/attack.move": "a8ca92d198acacf2d8f73ea85f673bdfefa24618d1dbbb537e0abaf4275d1677",
+    "move/animacraft_v8_runtime/probes/companion_compile/sources/probe.move": "bdb427d08f2a72e3539024217e923306778d93c431627ff2bb89f4e63e91deca",
+    "move/animacraft_v8_runtime/sources/runtime_binding_v8.move": "e05fa75604e7f9fa75c9d2c975f469b0b12e28623a79c667d10b6e34178545c1",
+    "move/animacraft_v8_runtime/sources/runtime_seal_v8.move": "832bd8892174ce086af94686503e276b68b996701180f91b36b0f15774f313ee",
+    "move/animacraft_v8_runtime/sources/runtime_v8.move": "7e116bf9a52da12bb1b092566293a44517b4c2c98ad0c76531c9e50ba5d15cca",
+    "move/animacraft_v8_seal/probes/adversarial_abilities/sources/probe.move": "40234f6b900ca4d424426ad9fda9e170c1138bb6de6a9531b73fd82d229f5d84",
+    "move/animacraft_v8_seal/probes/adversarial_api/sources/probe.move": "a69f00670bdcda2e894ddc422b9f396faa7eeddb1cb11daf199c12570b7164dc",
+    "move/animacraft_v8_seal/probes/adversarial_replay/sources/attack.move": "faf8e1be5da6e0247294d8b53d979f6b97fc711d7b5842ffe7e973bf2fa540d3",
+    "move/animacraft_v8_seal/probes/companion_compile/sources/probe.move": "dbf7e8000eaf355cd7039ebc777a5000b07eafc02eeeadfd1dcf59fc2c31e885",
+    "move/animacraft_v8_seal/sources/seal_v8.move": "50a1f9f9673b1b413ae5740893ef57f7cd24f75305e442a9d84c58ee58a87866",
+    "move/soulidity/probes/equipment_guard/sources/attack.move": "a04427e2a2f1b528e6f9b7c3512c7f44a438b16e70a4b9da21cfdfdda174977e",
+    "move/soulidity/probes/native_witness_private/sources/attack.move": "5c9ebc1db2682f347a3ed631eb864f7e41c0507716b36dffca52bcf618b8af69",
+    "move/soulidity/sources/access_mutation_snapshot_tests.move": "fcc99798df5e0eb23438c053364e8e046e0dd94651ae11b249d73cf30d7e808c",
+    "move/soulidity/sources/animacraft_equipment_adapter_v8.move": "51d82fefc46070989bc1ae96e1a33f0f5d3752d86b67585f309d80e34799df2e",
+    "move/soulidity/sources/animacraft_native_market_v8_tests.move": "038b60f301f95f785fe54727b40a32b9412e98971f62ec5260888756cadebe97",
+    "move/soulidity/sources/animacraft_pack_adapter_v1.move": "8b8194a9b8eef628ea58ce1f971b4d4c9950e399ade0ee755120c3917478dd6c",
+    "move/soulidity/sources/animacraft_v8_binding.move": "642db52ebe504d6d86cd0b71668ce0a579c1daeaa32f2ec96d75dee8ca55fd8c",
+    "move/soulidity/sources/collection.move": "8d0b6ccaaafd89bf3f05a19b4f4a0406c723c3ab6e37d30687cf3e222290640c",
+    "move/soulidity/sources/collection_buy_snapshot_tests.move": "44ee0031ccd27433c8310ff173f57280654e47a887a237e44e89de98745a03a3",
+    "move/soulidity/sources/collection_command_snapshot_tests.move": "a68cbe18a6aede56469332ecd47ca928a16a7591d29416ea69f4f69fdacc48b5",
+    "move/soulidity/sources/collection_floor_tests.move": "0bd6332b3ce743ba1677207dd77d2b62de262310de9ddacc67ad266a6d0cea22",
+    "move/soulidity/sources/community_posts.move": "f250f8d706190948e4770bed750725945941c88e9a8653ddc7890b9d16f073e4",
+    "move/soulidity/sources/community_votes.move": "46c9147d695fd3cf65e1a57816043b6edbf1d15e5adb1a32d216910170de0637",
+    "move/soulidity/sources/content.move": "b85ff15c4ac8b84b359fe9cbca585e0d4dd4cf2d54c9c19a14b84a72e7225149",
+    "move/soulidity/sources/content_envelope_tests.move": "2d849c9995195ebe274fe07c38b3fec32562bd4c3900c1462ba8827180b479b4",
+    "move/soulidity/sources/content_mutation_snapshot_tests.move": "f080871f8d9b83800122fe6732f8668e1ec7088fc3b268290409ecc4d4e5aa72",
+    "move/soulidity/sources/grant.move": "94126d3af547ef410e7181dd6af35b2f5a878befa34cb4b90a6d297eb0d80607",
+    "move/soulidity/sources/initial_content_mint_tests.move": "7d41b0f32287b07bc8874e9d10dfbf38087174de41a877c762a2d7e568123fcd",
+    "move/soulidity/sources/kind_registry.move": "e510bae846bcc855fda63c6d93b5e4702b4d7bea4c88885efd9333c387cb0d58",
+    "move/soulidity/sources/kiosk_custody_vm_tests.move": "040ec3051ab9e0001786b3b0e5c28806324d9fe1a26656b1852555cdd59fea9a",
+    "move/soulidity/sources/market.move": "f0e8b806c7f7216767ecac018c0b5eafe555c12afb6db56812418385d2d45cb9",
+    "move/soulidity/sources/named_loadout_gated_v2.move": "b656f7595511107a3b0c569d228b712cc1b58a8d0adeab202c0b7ecf6981592b",
+    "move/soulidity/sources/named_loadout_v1.move": "a334f2110bbfda48dc095d8daf8c50f2f475672df0973e70a2dd8864387386f6",
+    "move/soulidity/sources/named_loadout_v1_tests.move": "9ad49df85cf7cca0e1e890c1200bd52d1e2673eee81eaf2797c0e407746cb58b",
+    "move/soulidity/sources/native_cutover_policy_tests.move": "4f6885071fff5abb72b04ccd77304d77e08bd463a1f89028a8e5a135d0103068",
+    "move/soulidity/sources/paid_access.move": "bcc0ba6e6d86f694fc6e97711dec2c52fea100d085d48b7a8fc94835a72f1a49",
+    "move/soulidity/sources/private_bookmarks_tests.move": "2bfdca3fa246babec4f5349f169706c52b3bf28e9eb206a79fc1b2531f61f987",
+    "move/soulidity/sources/profile.move": "5c01e479f224888c652cc9608841156cb07d80c55ae40c678dc37b45386b40ad",
+    "move/soulidity/sources/profile_tests.move": "3434e0997c567b35b4764e3dcd57aadd1e150d1891aa296e6f454bbdc17ae6ea",
+    "move/soulidity/sources/protocol_gate.move": "00984fbeeb9091f0bdcad00e636773843d3a75d1c3d6921ae5175ba44b0de5fc",
+    "move/soulidity/sources/protocol_tests.move": "88f38aa3bbf9ce7369007d6e12750ca984096154726c32b6ee3ca0722f76d2d5",
+    "move/soulidity/sources/social.move": "1aacbcdc71ce2b9f0b0e9bf0ebcacb1b9dd6b772832b837af80131a36cba99d2",
+    "move/soulidity/sources/soul.move": "3b2e934bcbf0f73091925e37df1259a53b3708f058bff1cca7e126ac6b6c34dc",
+    "move/soulidity/sources/soul_state_pointer_tests.move": "722520da26b45642b0228f060060444c5067acddd98d4301aa86b1f53dcc9c25",
+    "move/soulidity/tests/community_posts_tests.move": "53f167085185680cf6b5fd690104073e39af7944c479cd9285577786e1cd4b8b",
+    "move/soulidity/tests/community_votes_tests.move": "c0f1331b9c66cdf29e923597617fed3820b9ce993c52b3c98b28e916d0dcf6e5",
+    "move/soulidity/tests/social_tests.move": "d51f879d32b5f36544fb907d8d785d89d3469099cda3f69c4b4093fde6dec5bc"
+  },
+  "integrationParentCommit": "539c4dc4917d75380cf90787d74065ddd761d0be",
+  "independentReview": {
+    "releaseOps": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17/runtime-upgrade-900m-independent-review.json",
+    "makerAccessReviewer": "M01 public Base proof regression reviewed; actual Native sale/Seal/keyserver two-wallet proof still pending"
+  }
+}

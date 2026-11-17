@@ -1,6 +1,6 @@
 # 第一阶段 Runtime 升级审核稿
 
-2026-11-17。状态：**准确未签名报文与编译输入已复核，等待合约最终交接及持有人确认；未签名、未提交。** 本单仅覆盖第一阶段 Runtime 升级，后续 Native、Release、Registry 迁移、Pack 发行及业务交易另行按真实上游回执准备，不预批未来包 ID 或总支出。
+2026-11-17。状态：**准确未签名报文与编译输入已复核，已收到合约最终交接，待配套发布准备齐备及持有人确认；未签名、未提交。** 合约冻结提交 `0a26128dd4432e7cd334bd88829dd2cb007cc971`。本单仅覆盖第一阶段 Runtime 升级，后续 Native、Release、Registry 迁移、Pack 发行及业务交易另行按真实上游回执准备，不预批未来包 ID 或总支出。
 
 | 审核项 | 精确值 |
 | --- | --- |
@@ -28,7 +28,7 @@ Pack 生产基线 Runtime SHA 为 `89ce3337fe5f434f6c431eb455133c5adbea909d2d0d5
 
 ## 执行与签收
 
-1. 合约负责人完成最终交接，持有人确认本单准确报文和 0.9 SUI 硬上限；签前再次核 epoch、Cap 引用、网络及余额。尚未获得该确认。
+1. 合约最终交接已收；配套发布准备齐备后，持有人确认本单准确报文和 0.9 SUI 硬上限，签前再次核 epoch、Cap 引用、网络及余额。尚未获得该确认。
 2. 仅由持有人签名；遇未知结果，查询上述原 digest，保留已有费用与恢复点，不为补证重签不同报文。
 3. 成功回执必须含最终 effects/status/events/checkpoint、实际 Gas、真实新包 ID/version/digest/type origins/linkage，以及 Cap 仍归 A、内容 package/version 已更新的链上读回。模拟中的新包 ID 不得填作真实部署配置。
 4. 真实新 Runtime ID 确认后，才能固定 Native 新 ABI 的精确链接并做相应升级模拟；Release/Seal 依其实际 Native ABI 继续。Registry 显式 8→9 迁移成功读回前，相关发布/购买写入口保持关闭。
