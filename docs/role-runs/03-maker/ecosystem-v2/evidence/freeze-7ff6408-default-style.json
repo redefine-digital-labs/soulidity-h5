@@ -1,0 +1,55 @@
+{
+  "origin": "http://127.0.0.1:8968/",
+  "fingerprints": {
+    "app.js": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020"
+  },
+  "results": [
+    {
+      "width": 390,
+      "errors": [],
+      "cold": [
+        0,
+        0,
+        0
+      ],
+      "maker": "MAKER-00101",
+      "publishV1": "REQ-00102",
+      "downloads": [
+        "TINY Starfarer.png",
+        "oc-recipe.json"
+      ],
+      "accessV1": "REQ-00103",
+      "oldSoul": "SOUL-00105",
+      "completeV1": "REQ-00104",
+      "publishV2": "REQ-00106",
+      "receiptV2": "#/ac/player/MAKER-00101/v2",
+      "accessV2": "REQ-00107",
+      "newSoul": "SOUL-00109",
+      "completeV2": "REQ-00108",
+      "sourceV1": "#/ac/player/MAKER-00101/v1",
+      "applyV1": "REQ-00110",
+      "equip": {
+        "slot": "part-2@2",
+        "style": "style-1",
+        "before": 1,
+        "after": 2,
+        "oc": "OC-00105",
+        "state": "STATE-00105"
+      },
+      "unlistedText": "This Maker is unavailable in Player. Open a published Maker.\nTemplates",
+      "withdraw": "REQ-00111",
+      "defaultStyleIssue": {
+        "cards": {
+          "Amber overlay": 1,
+          "Amber offset": 1
+        },
+        "request": "REQ-00112",
+        "revision": 3,
+        "styleKey": null
+      },
+      "status": "pass"
+    }
+  ]
+}

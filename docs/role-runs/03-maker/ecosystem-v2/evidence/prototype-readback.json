@@ -1,0 +1,32 @@
+{
+  "browser": "157.0.8103.79",
+  "entry": "prototype/index.html via file URL",
+  "checked": [
+    "next action",
+    "handoff",
+    "history back",
+    "image decode",
+    "page width",
+    "asset and report links"
+  ],
+  "results": [
+    {
+      "width": 1440,
+      "journeys": 28,
+      "screens": 72,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "journeys": 28,
+      "screens": 72,
+      "passed": true
+    },
+    {
+      "width": 320,
+      "journeys": 28,
+      "screens": 72,
+      "passed": true
+    }
+  ]
+}

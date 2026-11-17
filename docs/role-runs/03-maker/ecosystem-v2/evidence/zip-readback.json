@@ -1,0 +1,73 @@
+{
+  "source": "65b4218012b54c37966a5ad88e803a9d66185ff4",
+  "browser": "157.0.8103.79",
+  "origin": "http://127.0.0.1:8873/zip-audit.html",
+  "contexts": "two independent Chrome contexts, independent IndexedDB",
+  "file": "signal-project.animacraft.zip",
+  "archiveBytes": 1193556,
+  "archiveSha256": "e9ff1a31d9b83399a4d968679a9af81ae3a39debaae9200a10637da9e44e1c26",
+  "assets": [
+    {
+      "id": "base-default",
+      "bytes": 885114,
+      "sha256": "f99dbcc1f5c65e75f14342c98c9f88dd3d0ad44b33154b0bf6a67b17f13c3977"
+    },
+    {
+      "id": "signal-default",
+      "bytes": 4767,
+      "sha256": "b6da794dd7ee95ef9a6a72908e2dcaeee352c86c6cb7bc1387e8ceb80ff6127d"
+    }
+  ],
+  "templateAssets": [
+    "oc/oc-wayfinder.png",
+    "wardrobe-demo/signal-teal.png"
+  ],
+  "draftId": "signal-project",
+  "draftSha256": "1ca986844df0e57f32469babf130e9595524eab6b99545dcfab1672cdc584f10",
+  "license": {
+    "kind": "personal-use",
+    "note": "Personal use · demo reference"
+  },
+  "selections": [
+    {
+      "partKey": "base",
+      "itemKey": "default",
+      "styleKey": "default"
+    },
+    {
+      "partKey": "signal",
+      "itemKey": "default",
+      "styleKey": "default"
+    }
+  ],
+  "rules": [
+    {
+      "key": "signal-requires-base",
+      "kind": "REQUIRE",
+      "trigger": {
+        "source": "BASE",
+        "sourceKey": null,
+        "partKey": "signal",
+        "itemKey": "default",
+        "styleKey": null
+      },
+      "targetMode": "ALL",
+      "targets": [
+        {
+          "source": "BASE",
+          "sourceKey": null,
+          "partKey": "base",
+          "itemKey": "default",
+          "styleKey": null
+        }
+      ],
+      "payload": {}
+    }
+  ],
+  "beforeImport": 0,
+  "reopenedRevision": 1,
+  "corruption": "MAKER_V8_PROJECT_ZIP_CRC_MISMATCH",
+  "duplicate": "MAKER_V8_DRAFT_EXISTS",
+  "stale": "MAKER_V8_DRAFT_CAS_MISMATCH",
+  "revisionAfterExplicitReplacement": 2
+}

@@ -1,0 +1,39 @@
+:root{color-scheme:light;--ink:#22232b;--line:#cad4d6;--muted:#565f68;--teal:#126457;--purple:#593bc6;--surface:#fff;font:16px/1.55 system-ui,sans-serif;background:#eff4f5;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border-bottom:1px solid var(--line);padding:14px clamp(12px,4vw,52px)}
+a{color:var(--purple);text-underline-offset:3px}
+.brand{font-weight:760;color:var(--ink);text-decoration:none}
+.layout{display:grid;grid-template-columns:minmax(200px,252px) minmax(0,1fr);max-width:1536px;margin:auto;min-height:calc(100vh - 54px)}
+.layout>nav{padding:22px 12px;background:#f9fbfb;border-right:1px solid var(--line)}
+.layout>nav label{font-weight:740;padding-left:8px;display:block;margin-bottom:7px}
+#journeys{display:grid;gap:2px}
+#journeys a,.steps a{display:block;padding:7px 8px;border-radius:7px;overflow-wrap:anywhere}
+a[aria-current]{color:var(--teal);font-weight:750;background:#ddefe8}
+#journey{display:none}
+main{padding:clamp(14px,3vw,42px)}
+h1,h2,p{margin:0 0 10px}
+h1{font-size:clamp(25px,3vw,38px);line-height:1.2}
+h2{font-size:clamp(20px,2vw,28px)}
+.route,.setup,.checks,.note,figcaption{color:var(--muted)}
+.category{color:var(--teal);font-weight:700}
+.route,.checks{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.steps,.actions{display:flex;gap:8px;flex-wrap:wrap}
+.steps{margin:14px 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.3vw,26px)}
+.actions{margin-top:16px}
+.review-fields{display:grid;grid-template-columns:minmax(88px,1fr) 2fr;gap:1px;margin:16px 0;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.review-fields dt,.review-fields dd{margin:0;background:#eff4f5;padding:7px 10px;overflow-wrap:anywhere}
+.review-fields dt{color:var(--muted)}
+.actions a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none;font-weight:660}
+.primary{color:#fff;background:var(--purple)}
+figure{margin:20px 0 0}
+figure img{width:100%;display:block;border:1px solid var(--line);border-radius:8px}
+figcaption,.note{font-size:.9rem;margin-top:8px}
+@media(max-width:730px){
+  .layout{display:block}
+  .layout>nav{border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .layout>nav label{padding-left:0}
+  #journeys{display:none}
+  #journey{display:block;width:100%;padding:8px;border-radius:7px;border:1px solid var(--line);background:#fff;font:inherit}
+}

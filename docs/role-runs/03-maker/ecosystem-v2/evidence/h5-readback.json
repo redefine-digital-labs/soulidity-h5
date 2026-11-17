@@ -1,0 +1,82 @@
+{
+  "origin": "http://127.0.0.1:8873/",
+  "fingerprints": {
+    "app.js": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2",
+    "theme.css": "734d1e09169d080a4c8257116003ffcaa1bf64820fa728dd061ad3f92b614d46",
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020"
+  },
+  "results": [
+    {
+      "width": 1440,
+      "errors": [],
+      "cold": [
+        0,
+        0,
+        0
+      ],
+      "maker": "MAKER-00101",
+      "publishV1": "REQ-00102",
+      "downloads": [
+        "TINY Starfarer.png",
+        "oc-recipe.json"
+      ],
+      "accessV1": "REQ-00103",
+      "oldSoul": "SOUL-00105",
+      "completeV1": "REQ-00104",
+      "publishV2": "REQ-00106",
+      "receiptV2": "#/ac/player/MAKER-00101/v2",
+      "accessV2": "REQ-00107",
+      "newSoul": "SOUL-00109",
+      "completeV2": "REQ-00108",
+      "sourceV1": "#/ac/player/MAKER-00101/v1",
+      "applyV1": "REQ-00110",
+      "equip": {
+        "slot": "part-2@2",
+        "style": "style-1",
+        "before": 1,
+        "after": 2,
+        "oc": "OC-00105",
+        "state": "STATE-00105"
+      },
+      "unlistedText": "This Maker is unavailable in Player. Open a published Maker.\nTemplates",
+      "withdraw": "REQ-00111",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "errors": [],
+      "cold": [
+        0,
+        0,
+        0
+      ],
+      "maker": "MAKER-00101",
+      "publishV1": "REQ-00102",
+      "downloads": [
+        "TINY Starfarer.png",
+        "oc-recipe.json"
+      ],
+      "accessV1": "REQ-00103",
+      "oldSoul": "SOUL-00105",
+      "completeV1": "REQ-00104",
+      "publishV2": "REQ-00106",
+      "receiptV2": "#/ac/player/MAKER-00101/v2",
+      "accessV2": "REQ-00107",
+      "newSoul": "SOUL-00109",
+      "completeV2": "REQ-00108",
+      "sourceV1": "#/ac/player/MAKER-00101/v1",
+      "applyV1": "REQ-00110",
+      "equip": {
+        "slot": "part-2@2",
+        "style": "style-1",
+        "before": 1,
+        "after": 2,
+        "oc": "OC-00105",
+        "state": "STATE-00105"
+      },
+      "unlistedText": "This Maker is unavailable in Player. Open a published Maker.\nTemplates",
+      "withdraw": "REQ-00111",
+      "status": "pass"
+    }
+  ]
+}

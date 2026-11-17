@@ -1,0 +1,436 @@
+TAP version 13
+# Subtest: archived Maker revenue is exact, immutable and does not prepare or sign
+ok 1 - archived Maker revenue is exact, immutable and does not prepare or sign
+  ---
+  duration_ms: 1.955666
+  type: 'test'
+  ...
+# Subtest: revenue rejects no Root without write operations
+ok 2 - revenue rejects no Root without write operations
+  ---
+  duration_ms: 0.839291
+  type: 'test'
+  ...
+# Subtest: revenue rejects unknown Root without write operations
+ok 3 - revenue rejects unknown Root without write operations
+  ---
+  duration_ms: 0.24675
+  type: 'test'
+  ...
+# Subtest: revenue rejects wrong capability without write operations
+ok 4 - revenue rejects wrong capability without write operations
+  ---
+  duration_ms: 0.124834
+  type: 'test'
+  ...
+# Subtest: revenue rejects wrong network without write operations
+ok 5 - revenue rejects wrong network without write operations
+  ---
+  duration_ms: 0.148875
+  type: 'test'
+  ...
+# Subtest: revenue rejects disconnected without write operations
+ok 6 - revenue rejects disconnected without write operations
+  ---
+  duration_ms: 0.06075
+  type: 'test'
+  ...
+# Subtest: revenue rejects wallet change without write operations
+ok 7 - revenue rejects wallet change without write operations
+  ---
+  duration_ms: 0.132584
+  type: 'test'
+  ...
+# Subtest: revenue rejects disconnect during read without write operations
+ok 8 - revenue rejects disconnect during read without write operations
+  ---
+  duration_ms: 0.066792
+  type: 'test'
+  ...
+# Subtest: lazy facade forwards only readback and retries a failed resolution
+ok 9 - lazy facade forwards only readback and retries a failed resolution
+  ---
+  duration_ms: 0.478459
+  type: 'test'
+  ...
+# Subtest: withdrawal still re-reads exact Root and derives its default amount and recipient
+ok 10 - withdrawal still re-reads exact Root and derives its default amount and recipient
+  ---
+  duration_ms: 0.373834
+  type: 'test'
+  ...
+# Subtest: independent read resolution never initializes write adapters or persistence
+ok 11 - independent read resolution never initializes write adapters or persistence
+  ---
+  duration_ms: 0.164042
+  type: 'test'
+  ...
+# Subtest: real Chromium IndexedDB keeps SHA work outside transactions and restores same-length bytes
+ok 12 - real Chromium IndexedDB keeps SHA work outside transactions and restores same-length bytes
+  ---
+  duration_ms: 5333.622375
+  type: 'test'
+  ...
+# Subtest: legacy-rule ZIP authenticates original bundle before import and replacement projection
+ok 13 - legacy-rule ZIP authenticates original bundle before import and replacement projection
+  ---
+  duration_ms: 74.211625
+  type: 'test'
+  ...
+# Subtest: missing author Soul content upgrades without rewriting history; canonical blanks survive reopen and ZIP
+ok 14 - missing author Soul content upgrades without rewriting history; canonical blanks survive reopen and ZIP
+  ---
+  duration_ms: 20.849875
+  type: 'test'
+  ...
+# Subtest: author-only legacy rule projection preserves raw history and CAS recovery
+ok 15 - author-only legacy rule projection preserves raw history and CAS recovery
+  ---
+  duration_ms: 34.386958
+  type: 'test'
+  ...
+# Subtest: Maker v8 drafts create, reload, CAS, list, export, and delete without changing schema
+ok 16 - Maker v8 drafts create, reload, CAS, list, export, and delete without changing schema
+  ---
+  duration_ms: 11.809125
+  type: 'test'
+  ...
+# Subtest: draft CAS rejects stale tabs and never silently converts a non-v8 document
+ok 17 - draft CAS rejects stale tabs and never silently converts a non-v8 document
+  ---
+  duration_ms: 10.890166
+  type: 'test'
+  ...
+# Subtest: draft version history is durable, bounded by CAS, and restores as a new revision
+ok 18 - draft version history is durable, bounded by CAS, and restores as a new revision
+  ---
+  duration_ms: 27.373625
+  type: 'test'
+  ...
+# Subtest: successor draft atomically copies exact local assets and binds N+1 chain lineage
+ok 19 - successor draft atomically copies exact local assets and binds N+1 chain lineage
+  ---
+  duration_ms: 9.622125
+  type: 'test'
+  ...
+# Subtest: history restore replaces current artwork with the exact historical bytes even at the same length
+ok 20 - history restore replaces current artwork with the exact historical bytes even at the same length
+  ---
+  duration_ms: 19.509667
+  type: 'test'
+  ...
+# Subtest: history restore fails closed when historical asset bytes are missing or tampered
+ok 21 - history restore fails closed when historical asset bytes are missing or tampered
+  ---
+  duration_ms: 21.935792
+  type: 'test'
+  ...
+# Subtest: new draft bundles atomically bind the document, bytes, history, and version snapshot
+ok 22 - new draft bundles atomically bind the document, bytes, history, and version snapshot
+  ---
+  duration_ms: 33.693083
+  type: 'test'
+  ...
+# Subtest: a strict save refuses to copy same-length current asset tampering into version history
+ok 23 - a strict save refuses to copy same-length current asset tampering into version history
+  ---
+  duration_ms: 9.074333
+  type: 'test'
+  ...
+# Subtest: restore and export fail closed before propagating corrupt current asset metadata
+ok 24 - restore and export fail closed before propagating corrupt current asset metadata
+  ---
+  duration_ms: 26.77675
+  type: 'test'
+  ...
+# Subtest: v2 upgrade snapshots only the current asset state and fails closed for unverifiable old bytes
+ok 25 - v2 upgrade snapshots only the current asset state and fails closed for unverifiable old bytes
+  ---
+  duration_ms: 38.892375
+  type: 'test'
+  ...
+# Subtest: v3 upgrade converts repeated inline history bytes into one immutable content blob
+ok 26 - v3 upgrade converts repeated inline history bytes into one immutable content blob
+  ---
+  duration_ms: 19.511417
+  type: 'test'
+  ...
+# Subtest: document history stores content-addressed asset refs, prunes in pairs, and deletion GCs bytes
+ok 27 - document history stores content-addressed asset refs, prunes in pairs, and deletion GCs bytes
+  ---
+  duration_ms: 434.02925
+  type: 'test'
+  ...
+# Subtest: content-addressed history deduplicates A-B-A bytes and preserves exact revision metadata
+ok 28 - content-addressed history deduplicates A-B-A bytes and preserves exact revision metadata
+  ---
+  duration_ms: 13.467458
+  type: 'test'
+  ...
+# Subtest: history blob GC retains shared content until the final draft reference is deleted
+ok 29 - history blob GC retains shared content until the final draft reference is deleted
+  ---
+  duration_ms: 4.13675
+  type: 'test'
+  ...
+# Subtest: 100 retained distinct asset revisions retain exactly 100 blobs after paired pruning
+ok 30 - 100 retained distinct asset revisions retain exactly 100 blobs after paired pruning
+  ---
+  duration_ms: 416.531625
+  type: 'test'
+  ...
+# Subtest: asset bytes and document descriptor update in one strict CAS transaction
+ok 31 - asset bytes and document descriptor update in one strict CAS transaction
+  ---
+  duration_ms: 6.273333
+  type: 'test'
+  ...
+# Subtest: one draft transaction atomically commits document commands with asset upserts and deletes
+ok 32 - one draft transaction atomically commits document commands with asset upserts and deletes
+  ---
+  duration_ms: 27.624375
+  type: 'test'
+  ...
+# Subtest: fresh v8 project export imports atomically and rejects byte or hash drift
+ok 33 - fresh v8 project export imports atomically and rejects byte or hash drift
+  ---
+  duration_ms: 39.787166
+  type: 'test'
+  ...
+# Subtest: targets use callable package identities and successor publication is atomic
+ok 34 - targets use callable package identities and successor publication is atomic
+  ---
+  duration_ms: 1.078042
+  type: 'test'
+  ...
+# Subtest: lifecycle rejects missing or malformed release hashes and mismatched attested tuple
+ok 35 - lifecycle rejects missing or malformed release hashes and mismatched attested tuple
+  ---
+  duration_ms: 5.41475
+  type: 'test'
+  ...
+# Subtest: pause builder emits one exact callable Move call with parsed shared and owned refs
+ok 36 - pause builder emits one exact callable Move call with parsed shared and owned refs
+  ---
+  duration_ms: 5.279583
+  type: 'test'
+  ...
+# Subtest: all Release lifecycle ABIs use protocol and attested immutable replacement in exact order
+ok 37 - all Release lifecycle ABIs use protocol and attested immutable replacement in exact order
+  ---
+  duration_ms: 3.040375
+  type: 'test'
+  ...
+# Subtest: builders reject unknown fields, implicit refs, wrong owner, stale cap, and wrong type origin
+ok 38 - builders reject unknown fields, implicit refs, wrong owner, stale cap, and wrong type origin
+  ---
+  duration_ms: 0.814584
+  type: 'test'
+  ...
+# Subtest: resume is PAUSED -> ACTIVE only and requires exact enabled protocol state
+ok 39 - resume is PAUSED -> ACTIVE only and requires exact enabled protocol state
+  ---
+  duration_ms: 0.606625
+  type: 'test'
+  ...
+# Subtest: stopping builders retain exact authority with a disabled newer protocol revision
+ok 40 - stopping builders retain exact authority with a disabled newer protocol revision
+  ---
+  duration_ms: 1.509625
+  type: 'test'
+  ...
+# Subtest: ARCHIVED is terminal while withdrawal remains available and exact
+ok 41 - ARCHIVED is terminal while withdrawal remains available and exact
+  ---
+  duration_ms: 1.843583
+  type: 'test'
+  ...
+# Subtest: controller orders exact build, dry-run, signature, durable WAL, query-first recovery, and fail-closed readback
+ok 42 - controller orders exact build, dry-run, signature, durable WAL, query-first recovery, and fail-closed readback
+  ---
+  duration_ms: 3.986291
+  type: 'test'
+  ...
+# Subtest: controller ignores caller mutation but rejects boundary TransactionKind injection
+ok 43 - controller ignores caller mutation but rejects boundary TransactionKind injection
+  ---
+  duration_ms: 5.760333
+  type: 'test'
+  ...
+# Subtest: execution gates are coupled and disabled deployments cannot sign or recover
+ok 44 - execution gates are coupled and disabled deployments cannot sign or recover
+  ---
+  duration_ms: 1.818166
+  type: 'test'
+  ...
+# Subtest: one dry-run proof can authorize at most one wallet signature request
+ok 45 - one dry-run proof can authorize at most one wallet signature request
+  ---
+  duration_ms: 1.215583
+  type: 'test'
+  ...
+# Subtest: OUTCOME_UNKNOWN remains recoverable and never fabricates final readback
+ok 46 - OUTCOME_UNKNOWN remains recoverable and never fabricates final readback
+  ---
+  duration_ms: 0.765208
+  type: 'test'
+  ...
+# Subtest: final lifecycle readback rejects missing event, wrong terminal state, and unrelated Root drift
+ok 47 - final lifecycle readback rejects missing event, wrong terminal state, and unrelated Root drift
+  ---
+  duration_ms: 1.115541
+  type: 'test'
+  ...
+# Subtest: withdrawal readback proves exact balance and total-withdrawn arithmetic
+ok 48 - withdrawal readback proves exact balance and total-withdrawn arithmetic
+  ---
+  duration_ms: 1.103167
+  type: 'test'
+  ...
+# Subtest: checked ABI fixture and client action table match all 14 exact Move signatures
+ok 49 - checked ABI fixture and client action table match all 14 exact Move signatures
+  ---
+  duration_ms: 3.617917
+  type: 'test'
+  ...
+# Subtest: runtime and parsers pin every stable TypeOrigin and preserve u64/u128 as bigint
+ok 50 - runtime and parsers pin every stable TypeOrigin and preserve u64/u128 as bigint
+  ---
+  duration_ms: 0.569458
+  type: 'test'
+  ...
+# Subtest: every action fails closed unless Market payment escrow is exactly zero and fully released
+ok 51 - every action fails closed unless Market payment escrow is exactly zero and fully released
+  ---
+  duration_ms: 0.323834
+  type: 'test'
+  ...
+# Subtest: quote mirror uses exact bigint shares and exact Move BCS commitment bytes
+ok 52 - quote mirror uses exact bigint shares and exact Move BCS commitment bytes
+  ---
+  duration_ms: 0.418209
+  type: 'test'
+  ...
+# Subtest: quote review runs a real Market PTB dry-run, decodes BCS, and rejects drift
+ok 53 - quote review runs a real Market PTB dry-run, decodes BCS, and rejects drift
+  ---
+  duration_ms: 3.993875
+  type: 'test'
+  ...
+# Subtest: all 14 builders snapshot real Transaction data with exact targets, types, argument order, and Receiving lanes
+ok 54 - all 14 builders snapshot real Transaction data with exact targets, types, argument order, and Receiving lanes
+  ---
+  duration_ms: 14.7595
+  type: 'test'
+  ...
+# Subtest: all 14 actions pin the certified immutable replacement and reject resolver substitution
+ok 55 - all 14 actions pin the certified immutable replacement and reject resolver substitution
+  ---
+  duration_ms: 31.478125
+  type: 'test'
+  ...
+# Subtest: all cancel lanes require the exact bound ProtocolConfig
+ok 56 - all cancel lanes require the exact bound ProtocolConfig
+  ---
+  duration_ms: 2.854542
+  type: 'test'
+  ...
+# Subtest: signing evidence binds branded builder output, Mainnet dry run, and decoded full TransactionData bytes
+ok 57 - signing evidence binds branded builder output, Mainnet dry run, and decoded full TransactionData bytes
+  ---
+  duration_ms: 13.254917
+  type: 'test'
+  ...
+# Subtest: all 14 actions build final pinned-SDK bytes internally; purchase CoinWithBalance uses exact private dataflow
+ok 58 - all 14 actions build final pinned-SDK bytes internally; purchase CoinWithBalance uses exact private dataflow
+  ---
+  duration_ms: 26.438541
+  type: 'test'
+  ...
+# Subtest: caller-authored final bytes have no signing-evidence ingress, including formerly allowed command shapes
+ok 59 - caller-authored final bytes have no signing-evidence ingress, including formerly allowed command shapes
+  ---
+  duration_ms: 3.4245
+  type: 'test'
+  ...
+# Subtest: canonical signing rejects excessive gas, wrong gas owner, and resolver expiration drift before dry-run
+ok 60 - canonical signing rejects excessive gas, wrong gas owner, and resolver expiration drift before dry-run
+  ---
+  duration_ms: 3.728458
+  type: 'test'
+  ...
+# Subtest: pinned SDK empty gas payment is accepted only with sufficient live SUI address balance
+ok 61 - pinned SDK empty gas payment is accepted only with sufficient live SUI address balance
+  ---
+  duration_ms: 5.535208
+  type: 'test'
+  ...
+# Subtest: parsed Market values and chain quote proofs cannot be forged by object spread
+ok 62 - parsed Market values and chain quote proofs cannot be forged by object spread
+  ---
+  duration_ms: 0.15925
+  type: 'test'
+  ...
+# Subtest: runtime, object, listing, and event parsers reject wrong types, origins, fields, and bindings
+ok 63 - runtime, object, listing, and event parsers reject wrong types, origins, fields, and bindings
+  ---
+  duration_ms: 1.632
+  type: 'test'
+  ...
+# Subtest: builders reject wrong imported types and exact Receiving refs for 1/3/1 custody
+ok 64 - builders reject wrong imported types and exact Receiving refs for 1/3/1 custody
+  ---
+  duration_ms: 0.816667
+  type: 'test'
+  ...
+# Subtest: eligibility rejects terminal status, stale revisions and quote commitment, and seller self-buy
+ok 65 - eligibility rejects terminal status, stale revisions and quote commitment, and seller self-buy
+  ---
+  duration_ms: 0.329167
+  type: 'test'
+  ...
+# Subtest: Base and Pack builders are statically distinct and reject cross-lane/source substitution
+ok 66 - Base and Pack builders are statically distinct and reject cross-lane/source substitution
+  ---
+  duration_ms: 2.833625
+  type: 'test'
+  ...
+# Subtest: purchase derives one exact-value CoinWithBalance and forbids caller-authored payment objects
+ok 67 - purchase derives one exact-value CoinWithBalance and forbids caller-authored payment objects
+  ---
+  duration_ms: 0.820583
+  type: 'test'
+  ...
+# Subtest: all Maker, Soul, and Physical cancel/recover lifecycles build without a fresh quote and stale listing state fails
+ok 68 - all Maker, Soul, and Physical cancel/recover lifecycles build without a fresh quote and stale listing state fails
+  ---
+  duration_ms: 5.214041
+  type: 'test'
+  ...
+# Subtest: all 14 production builders normalize exact Core V2 history/events and verify finalized readback
+ok 69 - all 14 production builders normalize exact Core V2 history/events and verify finalized readback
+  ---
+  duration_ms: 93.35475
+  type: 'test'
+  ...
+# Subtest: Fresh-v8 project ZIP roundtrips one exact project entry
+ok 70 - Fresh-v8 project ZIP roundtrips one exact project entry
+  ---
+  duration_ms: 1.561417
+  type: 'test'
+  ...
+# Subtest: Fresh-v8 project ZIP rejects corruption and appended content
+ok 71 - Fresh-v8 project ZIP rejects corruption and appended content
+  ---
+  duration_ms: 0.24375
+  type: 'test'
+  ...
+1..71
+# tests 71
+# suites 0
+# pass 71
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5675.73325
