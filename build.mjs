@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { build } from 'esbuild'
+import { buildJourneys } from './journeys/build.mjs'
 await build({
   entryPoints: ['src/main.jsx'],
   bundle: true,
@@ -13,3 +14,5 @@ await build({
 })
 
 execFileSync('node_modules/.bin/tailwindcss', ['-i','src/theme.css','-o','dist/theme.css','--minify'], { stdio:'inherit' })
+
+await buildJourneys()

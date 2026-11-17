@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 · 独立装备买卖逐屏原型</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #f4eeff; background: #100d1e; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 1350px; margin: auto; padding: 18px clamp(12px, 2.4vw, 30px) 40px; }
+  a { color: #e5d5ff; }
+  a:focus-visible { outline: 3px solid #f5ba50; outline-offset: 3px; }
+  h1 { font-size: clamp(1.35rem, 3.5vw, 2rem); margin: 0 0 .25rem; }
+  p { margin: .4rem 0 .85rem; }
+  header > p, .note { color: #cec2e8; }
+  nav, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a, .actions a { border: 1px solid #584883; border-radius: 7px; padding: 4px 11px; text-decoration: none; }
+  nav a[aria-current="step"], .actions a:hover { background: #392469; border-color: #9e79f1; }
+  h2 { font-size: 1.25rem; margin: 1.05rem 0 .25rem; }
+  .kind { display: inline-block; color: #a5eeec; margin-right: .6em; font-size: .84em; }
+  .screen { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1280 / 1120; border-radius: 9px; outline: 1px solid #493870; background: #120e28; }
+  .screen.phone { max-width: 390px; aspect-ratio: 390 / 844; }
+  .screen img { position: absolute; top: var(--top, 0); left: 0; width: 100%; height: auto; }
+  .hotspot { position: absolute; border: 2px solid #f5ba50; border-radius: 5px; box-shadow: 0 0 0 1px #151122; }
+  .hotspot:hover { background: #f5ba502d; }
+  .hotspot::before { content: attr(data-number); position: absolute; top: 0; left: 0; transform: translate(-30%,-90%); background: #f5ba50; color: #241832; border-radius: 20px; min-width: 22px; text-align: center; font-size: 13px; font-weight: 700; }
+  .actions { margin: .8rem 0; }
+  footer { margin-top: 1.2rem; padding-top: .6rem; border-top: 1px solid #493870; }
+  @media (max-width: 570px) { .hotspot { border-width: 1px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>17 · 独立装备买卖</h1>
+    <p>点击画面中的编号或下方的同名链接。画面来自本地 v1.4.0，补充字段和入口已在标题标明。点击只切换样例画面。</p>
+    <nav id="steps" aria-label="八张目标图"></nav>
+  </header>
+  <article aria-labelledby="state-title">
+    <h2 id="state-title" tabindex="-1"></h2>
+    <p id="context"></p>
+    <div id="screen" class="screen"></div>
+    <div id="actions" class="actions" aria-label="画面操作"></div>
+    <p id="note" class="note"></p>
+  </article>
+  <footer>
+    <a href="../journey.md">完整中文旅程</a> ·
+    <a href="#incompatible">V1 不兼容实测</a> ·
+    <a href="#revoked">撤销准入实测</a> ·
+    <a href="https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/market/components">H5 市场入口</a>
+  </footer>
+</main>
+<script>
+  const states = {
+    market: {
+      label: 'T01 市场', kind: '沿用', image: 't01-market.png',
+      context: 'Market Buyer 在 Components 市场搜索 Amber Signal Gear，看到 Maker Creator 的 5.50 demo USDC 报价。',
+      actions: [['打开装备卡片','detail',[51,494,382,345]]],
+      note: '搜索为空时，先清理筛选或换回装备全名。'
+    },
+    detail: {
+      label: 'T02 Item 详情', kind: '补充', image: 't02-detail.png',
+      context: '同屏核对 ITEM-00106、PRODUCT-00103、MAKER-TINY · V2、Gear 及 Open / Active。下方说明这只钱包已有匹配的 Soul。',
+      actions: [['Buy Component','quote',[523,545,163,39]],['Component market','market',[50,121,144,20]]],
+      note: 'H5 中可点 Product ID 核对原定义。兼容 Soul 可在购买前浏览，完成买入后才可选这件 Item。'
+    },
+    quote: {
+      label: 'T03 买入报价', kind: '补充', image: 't03-purchase.png',
+      context: '报价列出 Item ID、卖家、5.50 demo USDC 和费用，补列收件钱包 Market Buyer 与 Components。',
+      actions: [['Prepare purchase request','pay',[703,855,205,39]],['Cancel','detail',[372,855,102,39]]],
+      note: '准备请求后才进入签名。取消可回 Item 详情查看报价。'
+    },
+    pay: {
+      label: 'T03 · 钱包审核', kind: '实测', image: '../screens/e03-first-purchase.png', frame: 0,
+      context: '钱包审核 REQ-00110 属于 Market Buyer。批准后等原请求确认。',
+      actions: [['Approve and continue','received',[826,793,179,39]],['Sign · result unknown · 模拟签后待查','recover'],['Return to original page','detail',[250,121,167,20]]],
+      note: '拒签可恢复原请求，签后未知则用原钱包查询。'
+    },
+    recover: {
+      label: 'T03 · 原请求结果未知', kind: '实测', image: '../screens/e02-recover.png',
+      context: '确认阶段尚未完成，Item 仍由 Maker Creator 持有。打开其他钱包会看到切回准备钱包的提示。',
+      actions: [['Query original transaction','received',[275,806,205,39]],['回到报价说明','quote']],
+      note: '本次用 Market Buyer 查询同一个 REQ-00110 后成功。'
+    },
+    received: {
+      label: 'T03 · 首次买入回执', kind: '实测', image: '../screens/e03-first-purchase.png', frame: 1,
+      context: 'Delivered asset 显示 ITEM-00106。到 Market Buyer 的 Components 验证到账。',
+      actions: [['My Souls → Components','wallet',[412,423,117,39]]],
+      note: '真实 H5 从回执进入 My Souls 后再点 Components 页签。'
+    },
+    wallet: {
+      label: 'T04 持有卡片', kind: '补充', image: 't04-wallet.png',
+      context: '这件独立 Item 已到账。该钱包恰有一个符合条件的 Soul，因此在持有卡片补一个 Gear 选款入口。',
+      actions: [['Choose Gear style','style',[275,849,144,33]],['返回首次买入回执','received']],
+      note: 'H5 的现有走法是卡片 View → TINY Signal Courier · Wardrobe → Gear 的 Select Style。无符合条件的 Soul 时可继续持有和打开详情。'
+    },
+    style: {
+      label: 'T05 选款', kind: '沿用', image: 't05-style.png',
+      context: 'Gear 选择 Amber signal / Signal teal。Equip component 在原衣柜页确认。',
+      actions: [['Equip component','equipped',[757,704,151,39]],['Cancel · 回持有入口','wallet',[372,704,102,39]]],
+      note: '实际取消只关闭选款框，衣柜保留当前装备。Try component 可试穿，点 Cancel try-on 返回已确认状态。'
+    },
+    equipped: {
+      label: 'T06 已穿戴', kind: '沿用', image: 't06-equipped.png',
+      context: '衣柜读回修订 2。Gear 行显示 ITEM-00106 与 Equipped here，立绘已更新。',
+      actions: [['Item details','listing',[976,1048,101,33]],['回到选款','style']],
+      note: 'Query last equipment receipt 可查 REQ-00111。若原页出现冲突提示，刷新后核对当前 Gear。'
+    },
+    listing: {
+      label: 'T07 · 已装备的 Item 详情', kind: '实测', image: '../screens/e04-relist.png', frame: 0,
+      context: 'Market Buyer 仍持有这件 Item，详情显示它正被 TINY Signal Courier 使用。',
+      actions: [['Review unequip and list','ask',[523,472,211,39]],['回衣柜','equipped']],
+      note: '从衣柜的 Item details 进入同一实例，才会看到带卸装的挂牌入口。'
+    },
+    ask: {
+      label: 'T07 · 卸装与报价', kind: '实测', image: '../screens/e04-relist.png', frame: 1,
+      context: '填 11.00 demo USDC。报价列出将卸下的 TINY Signal Courier · Gear。',
+      actions: [['Continue to wallet review','relist',[708,858,200,39]],['Cancel','listing',[372,858,102,39]]],
+      note: '此时 Item 仍占用 Gear，取消可回详情。'
+    },
+    relist: {
+      label: 'T07 挂牌审核', kind: '补充', image: 't07-list-review.png',
+      context: '确认前核对 Item、卖家钱包、Soul ID、Gear 修订 2 和成交后去向。挂牌确认后，Gear 为空、修订 3，Item 仍归卖家。',
+      actions: [['Approve and continue','handoff',[826,1045,179,39]],['Cancel review','ask',[275,1045,148,39]]],
+      note: '实测 Cancel review 后可恢复同一 REQ-00112。若修订过期，从 Refresh listing review 重新报价。'
+    },
+    handoff: {
+      label: 'T07 → T08 · 换钱包', kind: '实测', image: '../screens/e05-resale.png', frame: 0,
+      context: '挂牌成功回执点 View asset，报价为 11.00。打开顶部钱包切至 OC Owner，再从 Components 市场按同一 Item 打开买入报价。',
+      actions: [['OC Owner · 打开转卖报价','resale-quote',[372,511,536,78]]],
+      note: '此刻交付尚未发生。卖家仍可改价或撤单。'
+    },
+    'resale-quote': {
+      label: 'T08 · OC Owner 买入报价', kind: '实测', image: '../screens/e05-resale.png', frame: 1,
+      context: '卖家已变成 Market Buyer。报价 11.00，Object ID 仍是 ITEM-00106。',
+      actions: [['Prepare purchase request','resale-pay',[703,821,205,39]],['Cancel','handoff',[372,821,102,39]]],
+      note: '签名前检查顶部钱包为 OC Owner。'
+    },
+    'resale-pay': {
+      label: 'T08 · 转卖钱包审核', kind: '实测', image: '../screens/e05-resale.png', frame: 2,
+      context: 'OC Owner 批准 REQ-00113 后，市场报价关闭，持有人变更。',
+      actions: [['Approve and continue','resale-receipt',[826,793,179,39]],['回报价','resale-quote']],
+      note: '签后未知时，从 OC Owner 的 Saved requests 查询这条请求。'
+    },
+    'resale-receipt': {
+      label: 'T08 · 转卖回执', kind: '实测', image: '../screens/e05-resale.png', frame: 3,
+      context: 'OC Owner 的成功回执显示同一 ITEM-00106。',
+      actions: [['My Souls → Components','delivered',[412,423,117,39]]],
+      note: '在 Components 刷新读回钱包持有。'
+    },
+    delivered: {
+      label: 'T08 新钱包到账', kind: '沿用', image: 't08-delivered.png',
+      context: 'OC Owner 的 Components 显示 ITEM-00106。切回 Market Buyer 后验证原 Soul 及 Gear。',
+      actions: [['切回 Market Buyer · 核对原 Soul','seller',[1146,10,102,36]],['看 V1 衣柜限制','incompatible'],['回转卖回执','resale-receipt']],
+      note: '实际打开装备卡片会进入 Item 详情。兼容区提示需要相同版本和 Part。'
+    },
+    seller: {
+      label: 'T08 · 原 Soul 保留', kind: '实测', image: '../screens/e06-seller-soul.png',
+      context: '切回 Market Buyer 并从 My Souls 打开原 Wardrobe，SOUL-00109 仍归该钱包，Gear 为空，Body 保留。修订仍为 3。',
+      actions: [['Component Market','market',[1068,161,162,39]],['回 OC Owner 到账','delivered']],
+      note: '卖家的 Components 已空。出售 Item 后衣柜没有再次变更。'
+    },
+    incompatible: {
+      label: '分支 · 同 Maker 不同版本', kind: '触屏实测', image: '../screens/e08-mobile-incompatible.png', phone: true,
+      context: 'OC Owner 在 V1 Starfarer 的 Gear 中看到 V2 Item。390 × 844 下显示 Different Maker or release，Select Style 禁用。',
+      actions: [['回 OC Owner 的 Components','delivered']],
+      note: '可保留持有，或等该钱包有匹配的 V2 Soul 再走 Item 详情中的衣柜入口。'
+    },
+    revoked: {
+      label: '分支 · 准入撤销后仍可交易', kind: '实测', image: '../screens/e07-revoked-checkout.png',
+      context: '从 T06 分出的演示账本中，Maker Creator 撤销了准入。原装备先保留，卸下后无法重装。9.00 的报价仍允许 OC Owner 买入。',
+      actions: [['核对 OC Owner 的到账范围','delivered'],['回分叉点','equipped']],
+      note: '这条分支在独立账本完成，分支购买回执为 REQ-00115，仍交付 ITEM-00106。'
+    }
+  }
+  const milestones = ['market','detail','quote','wallet','style','equipped','relist','delivered']
+  const steps = document.querySelector('#steps')
+  const screen = document.querySelector('#screen')
+  const actions = document.querySelector('#actions')
+  const title = document.querySelector('#state-title')
+
+  function control(label, destination) {
+    const link = document.createElement('a')
+    link.href = '#' + destination
+    link.textContent = label
+    return link
+  }
+
+  for (const name of milestones) {
+    steps.append(control(states[name].label.replace(' ', ' · '), name))
+  }
+
+  function render(focus) {
+    const key = Object.hasOwn(states, location.hash.slice(1)) ? location.hash.slice(1) : 'market'
+    const state = states[key]
+    const kind = document.createElement('span')
+    kind.className = 'kind'
+    kind.textContent = state.kind
+    title.replaceChildren(kind, state.label)
+    document.querySelector('#context').textContent = state.context
+    document.querySelector('#note').textContent = state.note
+    for (const step of steps.children) {
+      if (step.hash === '#' + key) step.setAttribute('aria-current', 'step')
+      else step.removeAttribute('aria-current')
+    }
+    const img = document.createElement('img')
+    img.src = state.image
+    img.alt = state.label + ' · ' + state.context
+    img.style.setProperty('--top', (-100 * (state.frame || 0)) + '%')
+    screen.classList.toggle('phone', Boolean(state.phone))
+    screen.replaceChildren(img)
+    actions.replaceChildren()
+    for (const [i, [label, destination, rect]] of state.actions.entries()) {
+      const labelText = (i + 1) + ' · ' + label
+      actions.append(control(labelText, destination))
+      if (!rect) continue
+      const [x,y,w,h] = rect
+      const hotspot = control('', destination)
+      hotspot.className = 'hotspot'
+      hotspot.dataset.number = i + 1
+      hotspot.title = labelText
+      hotspot.setAttribute('aria-hidden', 'true')
+      hotspot.tabIndex = -1
+      Object.assign(hotspot.style, {left: x/12.8+'%',top:y/11.2+'%',width:w/12.8+'%',height:h/11.2+'%'})
+      screen.append(hotspot)
+    }
+    if (focus) title.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }
+  window.addEventListener('hashchange', () => render(true))
+  render(false)
+</script>
+</body>
+</html>

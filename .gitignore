@@ -7,3 +7,5 @@ qa/source-contact.jpg
 delivery.json
 outputs/
 qa/.browser-profile-*/
+
+/dist/journeys/

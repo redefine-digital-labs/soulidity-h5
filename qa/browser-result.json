@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-09T15:12:33.434Z",
-  "target": "http://127.0.0.1:8751/",
+  "checkedAt": "2026-11-09T19:54:49.071Z",
+  "target": "http://127.0.0.1:8772/",
   "checks": [
     {
       "name": "Creator draft, original editor, history, preflight and publishing",
@@ -102,7 +102,7 @@
     {
       "name": "Portable encrypted recovery into a fresh browser with the original request",
       "status": "pass",
-      "request": "REQ-00142",
+      "request": "REQ-00141",
       "originalSignedPhase": 1
     }
   ],
