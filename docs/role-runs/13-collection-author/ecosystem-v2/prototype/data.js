@@ -51,6 +51,22 @@ const screens = {
   archived: ['E19-storage-only-archived','Request archived','停止的是请求，保留已确认存储回执'],
   delisted: ['E20-delisted-empty','已撤单 · 空槽','可重新选择，原装备不会自动装回'],
   issuedLayered: ['E21-layered-at-issue-use','同一新成员的 Wardrobe','发行时启用，直接用真实原层和槽'],
+  surveyWardrobe: ['continuation-2026-11-17/1440-01-permanent-review','Review uploaded wardrobe','同一成员、原封面与永久能力'],
+  surveyProduct: ['continuation-2026-11-17/1440-02-product-review','Review Item Product','准确 V1、Signal Part 和 Product 定义'],
+  surveyIssue: ['continuation-2026-11-17/1440-03-recipient-review','Issue owned Item','实例接收者为 OC Owner'],
+  surveyEquip: ['continuation-2026-11-17/1440-04-item-equipped','V1 Item 已穿戴','刷新后仍在同一成员槽'],
+  surveyV2: ['continuation-2026-11-17/1440-05-maker-v2','Publish Maker · V2','同 Maker 有新发布版，成员仍绑定 V1'],
+  surveyV2Pack: ['continuation-2026-11-17/1440-11b-v2-pack-no-target','V2 Pack 无旧成员入口','V1 成员不能用 V2 Pack'],
+  surveyRevoked: ['continuation-2026-11-17/1440-09-revoked-equipped','Product 准入撤销 · 已装备','当前实例继续显示'],
+  surveyUnequipped: ['continuation-2026-11-17/390-10-revoked-unequipped','卸下后不能再装','390 下仍读到真实拒绝原因与 Item ID'],
+  surveyPack: ['continuation-2026-11-17/1440-11-pack-publication','Review Expansion Pack','精确父版、样式、购买费用和 Complete 规则'],
+  surveyPaid: ['continuation-2026-11-17/1440-12-paid-access','Purchase Pack access','付费购买属于钱包的 Pass'],
+  surveyUnattached: ['continuation-2026-11-17/1440-12b-purchased-unattached','Access held · 未附加','已付费后还需要选择是否附加'],
+  surveyPackEquip: ['continuation-2026-11-17/1440-13-v1-pack-equipped','V1 Pack 已装备','附加和装备分别完成后读当前效果'],
+  surveySell: ['continuation-2026-11-17/1440-14-seller-disclosure','List Soul · 已装备 Pack','核同 Soul、卸下范围和挂牌动作'],
+  surveyBuy: ['continuation-2026-11-17/1440-15-buyer-disclosure','Buy Soul · 同一个成员','核成交对象与分账'],
+  surveyBuyer: ['continuation-2026-11-17/390-17-buyer-actual-use','新持有人使用永久衣柜','原 V1 可换装，已实际保存'],
+  surveyPass: ['continuation-2026-11-17/1440-18-seller-pass','卖家 Pack access','付费 Pass 仍由 OC Owner 持有'],
   dRace: ['D01-partial-capacity','待确认设计 · 优先续原批次','用原 Collection 画面保留该席并给原请求入口','design'],
   dFloor: ['D02-member-floor','待确认设计 · 启动挂牌底价','保留原审核面，在报价字段标明系列底价','design']
 };
@@ -215,5 +231,27 @@ const flows = {
     ['buy','NFT Holder 确认 12'],
     ['owned','同一 Soul 落 NFT Holder 的 Owned'],
     ['royalty','Right 持有人 View royalty activity 核 0.60 与两个 ID']
+  ]],
+  'Q04.06': ['自上传成员启用后，接收并实装外部装备','OC Owner 持新发的 SOUL-00104。成员绑定上传源 V1，Market Buyer 发布一个兼容 External Product。','同一成员刷新仍显示已装实例；Product 控制和 Item 所有权分别核对。',[
+    ['surveyWardrobe','Manage → Set up wardrobe，核永久提示 → Create Soul equipment，确认 0.10'],
+    ['surveyProduct','Open Wardrobe → Publish wardrobe source，确认 0.10 → Item Studio，按 V1/Signal 发布 Product'],
+    ['surveyIssue','OC Owner 审核原版准入后，Market Buyer Issue to OC Owner，确认 0.04'],
+    ['surveyEquip','OC Owner 从 My Souls → Components → View，进同一成员 Wardrobe，Select Style → Equip component，刷新核 ID','Q04.07']
+  ]],
+  'Q04.07': ['新 Release 后的旧成员、已装与撤销退出','同一成员仍绑定 V1，V2 已发布，V1 外部实例仍在当前 Signal 槽。','历史准入版的已装结果保留。卸下后原实例回到可持有状态，不能重新放置。',[
+    ['surveyV2','Maker workspace → Publish，确认 0.10，读回 V2；返回同成员仍是 V1'],
+    ['surveyV2Pack','V2 Pack 对 V1 成员无对应 Wardrobe 按钮；回同成员评估 V1'],
+    ['surveyRevoked','旧版 Maker Owner 在 Product 执行 Review revocation，刷新同成员查看已装'],
+    ['surveyUnequipped','Unequip Signal，确认 0.02 后核槽和 Item；Select Style 已禁用','Q04.08']
+  ]],
+  'Q04.08': ['旧 V1 成员付费使用 Pack 后转手','Market Buyer 发布 Pack，OC Owner 持 V1 成员，NFT Holder 购买该成员。','Pass 留卖方，成交清本期附加。Soul、成员关系和永久 Wardrobe 随本体；买家在原 V1 保存新装备。',[
+    ['surveyPack','原 Pack Studio → Review Pack publication；旧版由 Maker 控制者确认准入'],
+    ['surveyPaid','从原成员进入 Open Pack offer → Review Pack purchase，付 4'],
+    ['surveyUnattached','Open Wardrobe → Attach Pack definition，付 0.02，槽保持空'],
+    ['surveyPackEquip','选 Pack Signal V1 → Equip selected，付 0.02，刷新'],
+    ['surveySell','Owned → Sell；核卸装 → Continue to wallet review，成交前附加仍可读'],
+    ['surveyBuy','切 NFT Holder → Buy Soul → Prepare purchase request，确认 12'],
+    ['surveyBuyer','View asset → Open Wardrobe → Amber Signal → Equip selected，刷新同 ID'],
+    ['surveyPass','切回 OC Owner → My Souls → Pack access；旧 Wardrobe 写入受限']
   ]]
 };

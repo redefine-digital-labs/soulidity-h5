@@ -52,3 +52,5 @@ OC Owner 从 **My Souls → Owned → Sell** 审核 Starfarer 12，以 NFT Holde
 在独立的成员转手账本，当前 NFT Holder 从 **Manage → Set up wardrobe** 上传 800×800 原图及独立 Signal PNG，配置固定底层和可换槽。审核显示同一 Soul ID、保留封面、永久开启。批准 0.04 存储和 0.06 启用。**Open Wardrobe** 后把初始款换为 Teal Signal，确认 0.02 的装备变更并刷新读回。**Owned → Sell** 显示卸装范围。取消保留当前装备，确认挂牌按审核卸装，**View Wardrobe** 只读。**Manage listing → Delist** 恢复可编辑，之前的卸装结果仍在。再次挂牌后由 Market Buyer 买入，读回同 ID、封面、绑定 V1 和永久能力。原 NFT Holder 再开旧衣柜直链会遇持有人门禁。独立 Item、付费 Pass、旧授权的持有人和生命周期由对应角色另验。[永久审核](screens/E08-permanent-review.png) · [当前装备](screens/E09-current-equipment.png) · [挂牌只读](screens/E11-listed-readonly.png) · [买方读回](screens/E12-new-holder-wardrobe.png) · [前持有人](screens/E13-former-holder-denied.png)
 
 第一轮实跑读回已发成员链接，补员回执也已去掉不适用的 0 of 0。两项需集成问题是容量争用和随发挂牌底价。满员门禁理由和成员卡持有人是另外两处可核对的画面差异。[后续独立验收](handoff.md)
+
+2026-11-17 接续到原成员实际用装备、历史撤销退出、V2 后继续用 V1 Pack 和转手后的买卖双方读回。已补 Q04.06–08 的逐屏原型，以及 7ec8ccf 定向诊断。[接续记录](continuation-2026-11-17.md)

@@ -41,3 +41,18 @@
 - H5 费用为演示，批量按成员分阶段。原 v3 C29–C31 的恢复案例按分组。首发清单的 Commerce 双钱包新用例待真实匹配配置和合格 Offer；实际生产 floor 是否强制最低价按可执行路线确认，Gas/WAL、平台费和净额按配置及收据核。[首发发布清单](</Users/naoernue/Documents/ChatGPT/soulidity产品设计/Soulidity 与 Animacraft 首发发布清单.md>) · [白皮书](</Users/naoernue/Documents/ChatGPT/soulidity 合约/output/soulidity-ecosystem-whitepaper-20261109/Soulidity生态白皮书.md>)
 - 仍缺新 H5 冻结候选和独立复验、生产候选的可执行 ABI/配置及消费方 linkage、确切账户/Kiosk/报价/回执、真实索引延迟和网络资格样本。Q03.07 注册来源或绑定既有 Soul、Q02.14 确认待索引作为候选边界登记。
 - 拆包候选 Grant 以同 root、generation、当前 owner/issuer、scope 和期限判断。付费访问按 Kind、buyer、当前 owner/generation、scope 和期限判断，撤销移除访问条目。已确认回执与有效授权分别读。白皮书 § Seal 密钥门槛和撤销说明，已取得的明文、密钥、备份和公开资料不能靠后续撤销收回。受控转移、归还原钱包与历史可调用入口需要 15/16 用真实对象复核。[Grant 候选](</Users/naoernue/Documents/ChatGPT/soulidity 合约/release/sprint-01/contract-source/move/soulidity_content/sources/authorization.move>) · [付费访问候选](</Users/naoernue/Documents/ChatGPT/soulidity 合约/release/sprint-01/contract-source/move/soulidity_content/sources/paid_access.move>)
+
+## 2026-11-17 增量交付
+
+角色 13 的 [新实跑记录](continuation-2026-11-17.md)、[清单映射](coverage.md#验收清单映射--2026-11-17)及 [Q04.06–08 原型](prototype/index.html#Q04.06/1) 已接到 Q04，不改旧子编号。清单按项目保留的 Drive data.json 核对；验收任务统一回填。
+
+| 接续方 | 验收清单 | 用同一对象继续的条件 |
+| --- | --- | --- |
+| 02 / 05 / 07 / 17 | R03、R05、J02、J04、J05、J16、U04 | 从新发封面成员进入永久衣柜，再从它的精确 Maker V1 和 Signal Part 发布、收件并实装。保留限制、领取钱包、Product / Item ID、槽和退出后状态。 |
+| 03 / 06 / 07 / 08 / 17 | R06、R07、C02、C03 | 保留现有 V1 成员并发布 V2，对照 V1/V2 Pack 与 Item。历史 05c0cea 有 Maker 撤销。在集成分支 7ec8ccf 的临时诊断，External Product 可直接发行，旧撤销动作已退役。Product 控制者暂停是另一条状态，需把新发行、历史撤销实例迁移、已装、卸下、再装各自列出。集成需交本轮确定的旧记录迁移口径与实际数据夹具，验收再判 C03。 |
+| 08 / 09 / 18 | R04、J06、J07、C01、C04、C06、C07、U02 | 对原成员建立同钱包 Pass，再分阶段买、附加和实际用，才从 Owned 的 Sell 开审核。沿同一 Soul ID 交割，买方保存新设备，卖方查原 Pass、独立 Item 和旧入口。7ec8ccf 的买卖报价缩减了交付说明，实际仍清除本期附加、保留 Pass 于卖方。补一组双边报价与结算一致性检查，说明已装备、已付凭证、当前附加和新持有期各自变化。旧内容访问由 15/16 和 18 同 ID 另验。 |
+| 集成 / 独立验收 | J11、J12、U05–08、A02–06 | 尚缺全站冻结包及其 commit、入口和构建哈希。从候选角色目录重新点击实际入口，优先复验 Q02.12、Q03.06、Q04.06–08，再接 14 的同一 Right 和 18→09 的同一成员。分别保存旧签名查询、买卖双方刷新、实际新装备和卖方保留项。 |
+
+本轮证据中的 app/入口、钱包、请求、金额和不同账本的对象编号见 [机器读回](continuation-evidence-2026-11-17.json)。7ec8ccf 是已提交代码的临时诊断，使用其构建文件与 05c0cea 的角色目录和素材。它的结果可定位代码差异，A02/A03 由新冻结全站版本独立验收。
+
+390 定向诊断在 7ec8ccf 用两套独立账本分别复现 Q02.12 和 Q03.06。容量冲突的新增成员未挂牌，底价案例从空系列补员且无待发批次。集成可独立修复和回归每条。[容量查询](screens/draft-7ec8ccf/390-Q02.12-capacity.png) · [底价结果](screens/draft-7ec8ccf/390-Q03.06-floor.png)

@@ -1,0 +1,957 @@
+{
+  "recorded": "2026-11-17",
+  "baseline": {
+    "productGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+    "publicationGit": "cc5cf99f71f1ae359f617a3e1f972f538744a93d",
+    "appSha256": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "journeyHtmlSha256": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "entry": "http://127.0.0.1:8913/journeys/index.html#13-collection-author",
+    "playwright": [
+      {
+        "width": 1440,
+        "notes": {
+          "item": {
+            "member": "SOUL-00104",
+            "maker": "MAKER-00106",
+            "slot": "part-45c6fb1b",
+            "product": "PRODUCT-00109",
+            "item": "ITEM-00112",
+            "publishProduct": "REQ-00108",
+            "issue": "REQ-00111",
+            "revoke": "REQ-00115",
+            "retainedAfterRevoke": true,
+            "newPlacementDisabled": true
+          },
+          "versions": {
+            "member": "SOUL-00104",
+            "maker": "MAKER-00106",
+            "versionRequest": "REQ-00114",
+            "available": [
+              1,
+              2
+            ],
+            "bound": 1
+          },
+          "packs": {
+            "packs": {
+              "1": {
+                "pack": "PACK-00118",
+                "packPublish": "REQ-00117",
+                "admit": "REQ-00119"
+              },
+              "2": {
+                "pack": "PACK-00121",
+                "packPublish": "REQ-00120",
+                "admit": "REQ-00122"
+              }
+            },
+            "paid": "REQ-00123",
+            "pass": "PASS-00124",
+            "attach": "REQ-00125",
+            "listed": "REQ-00127",
+            "sale": "REQ-00128",
+            "passWallet": "player",
+            "soulWallet": "nft",
+            "attachedStillAtListing": true,
+            "attachmentsAfterSale": [],
+            "boundRelease": 1,
+            "buyerApplied": true
+          },
+          "route": {
+            "origin": "http://127.0.0.1:8913/",
+            "collectionRequest": "REQ-00101",
+            "collection": "COLL-00102",
+            "memberRequest": "REQ-00103",
+            "member": "SOUL-00104",
+            "wardrobeRequest": "REQ-00105",
+            "activation": "REQ-00107",
+            "roles": [
+              "OC Owner",
+              "Market Buyer",
+              "NFT Holder"
+            ]
+          },
+          "receipts": [
+            {
+              "id": "REQ-00101",
+              "title": "Create Collection",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "collectionId": "COLL-00102",
+                "members": []
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00103",
+              "title": "Add Collection member",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "collectionId": "COLL-00102",
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00105",
+              "title": "Set up wardrobe",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00107",
+              "title": "Publish exact wardrobe source",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "makerId": "MAKER-00106",
+                "version": 1,
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00108",
+              "title": "Publish Item Product",
+              "actor": "buyer",
+              "status": "complete",
+              "results": {
+                "productId": "PRODUCT-00109"
+              },
+              "amount": 0.12
+            },
+            {
+              "id": "REQ-00110",
+              "title": "Approve open admission",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "productId": "PRODUCT-00109"
+              },
+              "amount": 0.04
+            },
+            {
+              "id": "REQ-00111",
+              "title": "Issue owned Item",
+              "actor": "buyer",
+              "status": "complete",
+              "results": {
+                "assetId": "ITEM-00112",
+                "delivery": "item",
+                "productId": "PRODUCT-00109"
+              },
+              "amount": 0.04
+            },
+            {
+              "id": "REQ-00113",
+              "title": "Apply equipment",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00114",
+              "title": "Publish Maker",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "makerId": "MAKER-00106",
+                "version": 2
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00115",
+              "title": "Revoke Product admission",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "productId": "PRODUCT-00109"
+              },
+              "amount": 0.04
+            },
+            {
+              "id": "REQ-00116",
+              "title": "Apply equipment",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00117",
+              "title": "Publish Expansion Pack",
+              "actor": "buyer",
+              "status": "complete",
+              "results": {
+                "packId": "PACK-00118"
+              },
+              "amount": 0.08
+            },
+            {
+              "id": "REQ-00119",
+              "title": "Admit Pack to Maker",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "managedPackId": "PACK-00118"
+              },
+              "amount": 0.03
+            },
+            {
+              "id": "REQ-00120",
+              "title": "Publish Expansion Pack",
+              "actor": "buyer",
+              "status": "complete",
+              "results": {
+                "packId": "PACK-00121"
+              },
+              "amount": 0.08
+            },
+            {
+              "id": "REQ-00122",
+              "title": "Admit Pack to Maker",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "managedPackId": "PACK-00121"
+              },
+              "amount": 0.03
+            },
+            {
+              "id": "REQ-00123",
+              "title": "Purchase Pack access",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "passId": "PASS-00124",
+                "heldPackId": "PACK-00118"
+              },
+              "amount": 4
+            },
+            {
+              "id": "REQ-00125",
+              "title": "Attach Pack definition",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00126",
+              "title": "Apply equipment",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00127",
+              "title": "List Soul",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "assetId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00128",
+              "title": "Buy Soul",
+              "actor": "nft",
+              "status": "complete",
+              "results": {
+                "assetId": "SOUL-00104",
+                "delivery": "soul"
+              },
+              "amount": 12
+            },
+            {
+              "id": "REQ-00129",
+              "title": "Apply equipment",
+              "actor": "nft",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            }
+          ]
+        },
+        "images": [
+          "screens/continuation-2026-11-17/1440-01-permanent-review.png",
+          "screens/continuation-2026-11-17/1440-02-product-review.png",
+          "screens/continuation-2026-11-17/1440-03-recipient-review.png",
+          "screens/continuation-2026-11-17/1440-04-item-equipped.png",
+          "screens/continuation-2026-11-17/1440-05-maker-v2.png",
+          "screens/continuation-2026-11-17/1440-09-revoked-equipped.png",
+          "screens/continuation-2026-11-17/1440-10-revoked-unequipped.png",
+          "screens/continuation-2026-11-17/1440-11-pack-publication.png",
+          "screens/continuation-2026-11-17/1440-11b-v2-pack-no-target.png",
+          "screens/continuation-2026-11-17/1440-12-paid-access.png",
+          "screens/continuation-2026-11-17/1440-12b-purchased-unattached.png",
+          "screens/continuation-2026-11-17/1440-13-v1-pack-equipped.png",
+          "screens/continuation-2026-11-17/1440-14-seller-disclosure.png",
+          "screens/continuation-2026-11-17/1440-15-buyer-disclosure.png",
+          "screens/continuation-2026-11-17/1440-17-buyer-actual-use.png",
+          "screens/continuation-2026-11-17/1440-18-seller-pass.png"
+        ],
+        "errors": []
+      },
+      {
+        "width": 390,
+        "notes": {
+          "item": {
+            "member": "SOUL-00104",
+            "maker": "MAKER-00106",
+            "slot": "part-a781b12f",
+            "product": "PRODUCT-00109",
+            "item": "ITEM-00112",
+            "publishProduct": "REQ-00108",
+            "issue": "REQ-00111",
+            "revoke": "REQ-00115",
+            "retainedAfterRevoke": true,
+            "newPlacementDisabled": true
+          },
+          "versions": {
+            "member": "SOUL-00104",
+            "maker": "MAKER-00106",
+            "versionRequest": "REQ-00114",
+            "available": [
+              1,
+              2
+            ],
+            "bound": 1
+          },
+          "packs": {
+            "packs": {
+              "1": {
+                "pack": "PACK-00118",
+                "packPublish": "REQ-00117",
+                "admit": "REQ-00119"
+              },
+              "2": {
+                "pack": "PACK-00121",
+                "packPublish": "REQ-00120",
+                "admit": "REQ-00122"
+              }
+            },
+            "paid": "REQ-00123",
+            "pass": "PASS-00124",
+            "attach": "REQ-00125",
+            "listed": "REQ-00127",
+            "sale": "REQ-00128",
+            "passWallet": "player",
+            "soulWallet": "nft",
+            "attachedStillAtListing": true,
+            "attachmentsAfterSale": [],
+            "boundRelease": 1,
+            "buyerApplied": true
+          },
+          "route": {
+            "origin": "http://127.0.0.1:8913/",
+            "collectionRequest": "REQ-00101",
+            "collection": "COLL-00102",
+            "memberRequest": "REQ-00103",
+            "member": "SOUL-00104",
+            "wardrobeRequest": "REQ-00105",
+            "activation": "REQ-00107",
+            "roles": [
+              "OC Owner",
+              "Market Buyer",
+              "NFT Holder"
+            ]
+          },
+          "receipts": [
+            {
+              "id": "REQ-00101",
+              "title": "Create Collection",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "collectionId": "COLL-00102",
+                "members": []
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00103",
+              "title": "Add Collection member",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "collectionId": "COLL-00102",
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00105",
+              "title": "Set up wardrobe",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00107",
+              "title": "Publish exact wardrobe source",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "makerId": "MAKER-00106",
+                "version": 1,
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00108",
+              "title": "Publish Item Product",
+              "actor": "buyer",
+              "status": "complete",
+              "results": {
+                "productId": "PRODUCT-00109"
+              },
+              "amount": 0.12
+            },
+            {
+              "id": "REQ-00110",
+              "title": "Approve open admission",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "productId": "PRODUCT-00109"
+              },
+              "amount": 0.04
+            },
+            {
+              "id": "REQ-00111",
+              "title": "Issue owned Item",
+              "actor": "buyer",
+              "status": "complete",
+              "results": {
+                "assetId": "ITEM-00112",
+                "delivery": "item",
+                "productId": "PRODUCT-00109"
+              },
+              "amount": 0.04
+            },
+            {
+              "id": "REQ-00113",
+              "title": "Apply equipment",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00114",
+              "title": "Publish Maker",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "makerId": "MAKER-00106",
+                "version": 2
+              },
+              "amount": 0.1
+            },
+            {
+              "id": "REQ-00115",
+              "title": "Revoke Product admission",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "productId": "PRODUCT-00109"
+              },
+              "amount": 0.04
+            },
+            {
+              "id": "REQ-00116",
+              "title": "Apply equipment",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00117",
+              "title": "Publish Expansion Pack",
+              "actor": "buyer",
+              "status": "complete",
+              "results": {
+                "packId": "PACK-00118"
+              },
+              "amount": 0.08
+            },
+            {
+              "id": "REQ-00119",
+              "title": "Admit Pack to Maker",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "managedPackId": "PACK-00118"
+              },
+              "amount": 0.03
+            },
+            {
+              "id": "REQ-00120",
+              "title": "Publish Expansion Pack",
+              "actor": "buyer",
+              "status": "complete",
+              "results": {
+                "packId": "PACK-00121"
+              },
+              "amount": 0.08
+            },
+            {
+              "id": "REQ-00122",
+              "title": "Admit Pack to Maker",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "managedPackId": "PACK-00121"
+              },
+              "amount": 0.03
+            },
+            {
+              "id": "REQ-00123",
+              "title": "Purchase Pack access",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "passId": "PASS-00124",
+                "heldPackId": "PACK-00118"
+              },
+              "amount": 4
+            },
+            {
+              "id": "REQ-00125",
+              "title": "Attach Pack definition",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00126",
+              "title": "Apply equipment",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00127",
+              "title": "List Soul",
+              "actor": "player",
+              "status": "complete",
+              "results": {
+                "assetId": "SOUL-00104"
+              },
+              "amount": 0.02
+            },
+            {
+              "id": "REQ-00128",
+              "title": "Buy Soul",
+              "actor": "nft",
+              "status": "complete",
+              "results": {
+                "assetId": "SOUL-00104",
+                "delivery": "soul"
+              },
+              "amount": 12
+            },
+            {
+              "id": "REQ-00129",
+              "title": "Apply equipment",
+              "actor": "nft",
+              "status": "complete",
+              "results": {
+                "soulId": "SOUL-00104"
+              },
+              "amount": 0.02
+            }
+          ]
+        },
+        "images": [
+          "screens/continuation-2026-11-17/390-10-revoked-unequipped.png",
+          "screens/continuation-2026-11-17/390-17-buyer-actual-use.png"
+        ],
+        "errors": []
+      }
+    ],
+    "additionalCheck320": "Document width 320; Select Style remained disabled after revocation and removal."
+  },
+  "prior2026-11-15": {
+    "scope": "Unfinished 1440 run reached Pack purchase, after V2 and revocation checks. The script expected Browse Pack access although the panel had already opened for the selected Pack.",
+    "evidence": {
+      "width": 1440,
+      "notes": {
+        "item": {
+          "member": "SOUL-00104",
+          "maker": "MAKER-00106",
+          "slot": "part-46813ddb",
+          "product": "PRODUCT-00109",
+          "item": "ITEM-00112",
+          "publishProduct": "REQ-00108",
+          "issue": "REQ-00111",
+          "revoke": "REQ-00115",
+          "retainedAfterRevoke": true,
+          "newPlacementDisabled": true
+        },
+        "versions": {
+          "member": "SOUL-00104",
+          "maker": "MAKER-00106",
+          "versionRequest": "REQ-00114",
+          "available": [
+            1,
+            2
+          ],
+          "bound": 1
+        }
+      },
+      "images": [
+        "screens/continuation-2026-11-15/1440-01-permanent-review.png",
+        "screens/continuation-2026-11-15/1440-02-product-review.png",
+        "screens/continuation-2026-11-15/1440-03-recipient-review.png",
+        "screens/continuation-2026-11-15/1440-04-item-equipped.png",
+        "screens/continuation-2026-11-15/1440-05-maker-v2.png",
+        "screens/continuation-2026-11-15/1440-09-revoked-equipped.png",
+        "screens/continuation-2026-11-15/1440-10-revoked-unequipped.png",
+        "screens/continuation-2026-11-15/1440-11-pack-publication.png",
+        "screens/continuation-2026-11-15/1440-12-paid-access.png"
+      ],
+      "errors": []
+    }
+  },
+  "integrationDiagnostic": {
+    "productGit": "7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f",
+    "appSha256": "3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7",
+    "entry": "http://127.0.0.1:8914/journeys/index.html#13-collection-author",
+    "fixtureSource": "Committed dist app.js, theme.css and root index.html; journey index and assets reused from 05c0cea.",
+    "playwright": {
+      "width": 1440,
+      "notes": {
+        "item": {
+          "member": "SOUL-00104",
+          "maker": "MAKER-00106",
+          "slot": "part-e512d6a8",
+          "product": "PRODUCT-00109",
+          "item": "ITEM-00111",
+          "publishProduct": "REQ-00108",
+          "issue": "REQ-00110",
+          "pause": "REQ-00114",
+          "retainedAfterPause": true,
+          "newPlacementDisabled": true,
+          "admissionControlsPresent": false
+        },
+        "versions": {
+          "member": "SOUL-00104",
+          "maker": "MAKER-00106",
+          "versionRequest": "REQ-00113",
+          "available": [
+            1,
+            2
+          ],
+          "bound": 1
+        },
+        "packs": {
+          "packs": {
+            "1": {
+              "pack": "PACK-00117",
+              "packPublish": "REQ-00116",
+              "admission": "not present"
+            },
+            "2": {
+              "pack": "PACK-00119",
+              "packPublish": "REQ-00118",
+              "admission": "not present"
+            }
+          },
+          "paid": "REQ-00120",
+          "pass": "PASS-00121",
+          "attach": "REQ-00122",
+          "listed": "REQ-00124",
+          "sale": "REQ-00125",
+          "passWallet": "player",
+          "soulWallet": "nft",
+          "attachedStillAtListing": true,
+          "attachmentsAfterSale": [],
+          "boundRelease": 1,
+          "buyerApplied": true
+        },
+        "route": {
+          "origin": "http://127.0.0.1:8914/",
+          "collectionRequest": "REQ-00101",
+          "collection": "COLL-00102",
+          "memberRequest": "REQ-00103",
+          "member": "SOUL-00104",
+          "wardrobeRequest": "REQ-00105",
+          "activation": "REQ-00107",
+          "roles": [
+            "OC Owner",
+            "Market Buyer",
+            "NFT Holder"
+          ]
+        },
+        "receipts": [
+          {
+            "id": "REQ-00101",
+            "title": "Create Collection",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "collectionId": "COLL-00102",
+              "members": []
+            },
+            "amount": 0.1
+          },
+          {
+            "id": "REQ-00103",
+            "title": "Add Collection member",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "collectionId": "COLL-00102",
+              "soulId": "SOUL-00104"
+            },
+            "amount": 0.1
+          },
+          {
+            "id": "REQ-00105",
+            "title": "Set up wardrobe",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "soulId": "SOUL-00104"
+            },
+            "amount": 0.1
+          },
+          {
+            "id": "REQ-00107",
+            "title": "Publish exact wardrobe source",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "makerId": "MAKER-00106",
+              "version": 1,
+              "soulId": "SOUL-00104"
+            },
+            "amount": 0.1
+          },
+          {
+            "id": "REQ-00108",
+            "title": "Publish Item Product",
+            "actor": "buyer",
+            "status": "complete",
+            "results": {
+              "productId": "PRODUCT-00109"
+            },
+            "amount": 0.1
+          },
+          {
+            "id": "REQ-00110",
+            "title": "Issue owned Item",
+            "actor": "buyer",
+            "status": "complete",
+            "results": {
+              "assetId": "ITEM-00111",
+              "delivery": "item",
+              "productId": "PRODUCT-00109"
+            },
+            "amount": 0.04
+          },
+          {
+            "id": "REQ-00112",
+            "title": "Apply equipment",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "soulId": "SOUL-00104"
+            },
+            "amount": 0.02
+          },
+          {
+            "id": "REQ-00113",
+            "title": "Publish Maker",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "makerId": "MAKER-00106",
+              "version": 2
+            },
+            "amount": 0.1
+          },
+          {
+            "id": "REQ-00114",
+            "title": "Pause Product issuance",
+            "actor": "buyer",
+            "status": "complete",
+            "results": {
+              "productId": "PRODUCT-00109"
+            },
+            "amount": 0.04
+          },
+          {
+            "id": "REQ-00115",
+            "title": "Apply equipment",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "soulId": "SOUL-00104"
+            },
+            "amount": 0.02
+          },
+          {
+            "id": "REQ-00116",
+            "title": "Publish Expansion Pack",
+            "actor": "buyer",
+            "status": "complete",
+            "results": {
+              "packId": "PACK-00117"
+            },
+            "amount": 0.08
+          },
+          {
+            "id": "REQ-00118",
+            "title": "Publish Expansion Pack",
+            "actor": "buyer",
+            "status": "complete",
+            "results": {
+              "packId": "PACK-00119"
+            },
+            "amount": 0.08
+          },
+          {
+            "id": "REQ-00120",
+            "title": "Purchase Pack access",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "passId": "PASS-00121",
+              "heldPackId": "PACK-00117"
+            },
+            "amount": 4
+          },
+          {
+            "id": "REQ-00122",
+            "title": "Attach Pack definition",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "soulId": "SOUL-00104"
+            },
+            "amount": 0.02
+          },
+          {
+            "id": "REQ-00123",
+            "title": "Apply equipment",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "soulId": "SOUL-00104"
+            },
+            "amount": 0.02
+          },
+          {
+            "id": "REQ-00124",
+            "title": "List Soul",
+            "actor": "player",
+            "status": "complete",
+            "results": {
+              "assetId": "SOUL-00104"
+            },
+            "amount": 0.02
+          },
+          {
+            "id": "REQ-00125",
+            "title": "Buy Soul",
+            "actor": "nft",
+            "status": "complete",
+            "results": {
+              "assetId": "SOUL-00104",
+              "delivery": "soul"
+            },
+            "amount": 12
+          },
+          {
+            "id": "REQ-00126",
+            "title": "Apply equipment",
+            "actor": "nft",
+            "status": "complete",
+            "results": {
+              "soulId": "SOUL-00104"
+            },
+            "amount": 0.02
+          }
+        ]
+      },
+      "images": [
+        "screens/draft-7ec8ccf/1440-03a-issue-without-admission.png",
+        "screens/draft-7ec8ccf/1440-11-pack-publication.png",
+        "screens/draft-7ec8ccf/1440-12-paid-access.png",
+        "screens/draft-7ec8ccf/1440-14-seller-disclosure.png",
+        "screens/draft-7ec8ccf/1440-15-buyer-disclosure.png",
+        "screens/draft-7ec8ccf/1440-17-buyer-actual-use.png"
+      ],
+      "errors": []
+    },
+    "collectionFailures": {
+      "width": 390,
+      "capacity": {
+        "collection": "COLL-00102",
+        "batch": "REQ-00101",
+        "signed": "REQ-00101/4/1",
+        "issued": [
+          "SOUL-00103"
+        ],
+        "separate": {
+          "req": "REQ-00104",
+          "soul": "SOUL-00105"
+        },
+        "cursor": 3,
+        "status": "failed",
+        "error": "This Collection is already full."
+      },
+      "floor": {
+        "collection": "COLL-00102",
+        "floor": 4,
+        "listedAsk": 1,
+        "req": "REQ-00103",
+        "soul": "SOUL-00104"
+      },
+      "separateLedgers": true
+    },
+    "collectionFailureScreens": [
+      "screens/draft-7ec8ccf/390-Q02.12-capacity.png",
+      "screens/draft-7ec8ccf/390-Q03.06-floor.png"
+    ],
+    "independentRound": "Awaiting frozen full-site candidate and historical revoked-product fixture."
+  }
+}
