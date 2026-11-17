@@ -398,10 +398,150 @@
   },
   "approval": {
     "releaseOwnedReplay": "passed",
-    "integrationRef": null,
-    "independentSameArchiveRef": null,
-    "H5Adoption": "pending integration adoption and independent acceptance of the same archive",
-    "productionExecution": "separate approvals and evidence"
+    "integrationRef": "ffe1b2767c81cb03dde69295f699215480f565de",
+    "independentSameArchiveRef": "c1a0ab2bf8f07799c86e1b4548460ab7ea7fd16a",
+    "H5Adoption": "accepted in both browser rounds; candidate cleared in demo H5 scope",
+    "productionExecution": "separate approvals and evidence",
+    "publishedAsWebsite": false
   },
-  "reviewedAt": "2026-11-17T06:19:25.568767+00:00"
+  "reviewedAt": "2026-11-17T06:19:25.568767+00:00",
+  "signedOffBrowserRounds": [
+    {
+      "reviewer": "integration",
+      "commit": "ffe1b2767c81cb03dde69295f699215480f565de",
+      "evidenceDirectory": "docs/role-runs/integration/ecosystem-v2/pack-showcase/round-1/",
+      "origin": "http://127.0.0.1:52905/",
+      "archiveSha256": "b298745cc805b0495e6c9249b9d5573de4311987faef015f7676801fd0a051ab",
+      "archiveFileCount": 368,
+      "HTTPFingerprints": {
+        "app": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+        "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+        "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+        "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+        "manifest": "6813f8e1169f40ab902585c18173a8940acd6a9e55b9102d3d4466bd4470c3c7",
+        "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+        "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8",
+        "journeys/wardrobe-acceptance.html": "01bf47704d66e3c7fa0dd4c10898df5143470662c65f563a9679256f8f52c6e0"
+      },
+      "counts": {
+        "roleJourneys": 17,
+        "C03": 1,
+        "catalogSteps": 129,
+        "catalogHandoffs": 18,
+        "H5Routes": 47,
+        "ecosystemScenarios": 61,
+        "modelTests": 20,
+        "phoneWidths": [
+          320,
+          390
+        ]
+      },
+      "receiptSha256ByPath": {
+        "README.md": "4edc8226700e142fd9bb8457ea3cf85f192cdeaefe9db99e16f86bf715e6b8e1",
+        "freeze.json": "1b62cbeb93286c7da90e47ba8be5c6a9e853d87b8e1ee2442dd7646af54faef0",
+        "readback.json": "04482d4a72f2dd910a12c98381823c4e31dcf68aa7a3af49d58755cc05bc3fd7",
+        "product.json": "e11da98c65f3e27ce3538f4caa68aa764162c06428d4f18da34aaef1795162b1",
+        "entry.json": "cdb36ed8afdee5be60de904808f7365b1d598b72af8980fbabcd915ad1b5e4d1",
+        "ecosystem.json": "ccbd71047a296ca6a8b047744e9077b51f6eb816ad8a40e4e51104e1dccbde98",
+        "model.tap": "90e23d02b3ef5321e39ff34ee6e438c13d735d59678c8facb4ec20feae7d3b74",
+        "paid-pack.json": "f473375998f429e5b692ed712c5783731e67a45d2c29c21ae6e38098e5117aad",
+        "mobile-market.json": "89e1270d8552f1018a99dd0c27d0dcbd6bfcbfb57b5ba61b153d757277ea003b",
+        "joined-sale.json": "aa1ca488198d592d3f00d04a38ddabe55db3b35a311d91e3592cab2abd2ded5a",
+        "c03-stored.json": "a68f3f723f68293d5dd57dadb6763e68cbd03e11f552b3664e66bf1579d46694",
+        "sha256.json": "0adb0b6e580e1bd769624ee745e50295280e9e51dfbc13335602204ce7a23b9e",
+        "attempts/joined-sale.json": "258f7cb9efed163f2b09d9bbe52e41c72e78ca459f3d957bb751dacab055aa6c"
+      }
+    },
+    {
+      "reviewer": "independent acceptance",
+      "commit": "c1a0ab2bf8f07799c86e1b4548460ab7ea7fd16a",
+      "evidenceDirectory": "docs/role-runs/journey-entry/ecosystem-v2/evidence/unified-0d5e420/",
+      "origin": "http://127.0.0.1:8972/",
+      "archiveSha256": "b298745cc805b0495e6c9249b9d5573de4311987faef015f7676801fd0a051ab",
+      "archiveFileCount": 368,
+      "HTTPFingerprints": {
+        "app": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+        "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+        "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+        "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+        "manifest": "6813f8e1169f40ab902585c18173a8940acd6a9e55b9102d3d4466bd4470c3c7",
+        "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+        "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8",
+        "journeys/wardrobe-acceptance.html": "01bf47704d66e3c7fa0dd4c10898df5143470662c65f563a9679256f8f52c6e0"
+      },
+      "counts": {
+        "roleJourneys": 17,
+        "C03": 1,
+        "catalogSteps": 129,
+        "catalogHandoffs": 18,
+        "H5Routes": 47,
+        "ecosystemScenarios": 61,
+        "modelTests": 20,
+        "phoneWidths": [
+          320,
+          390
+        ]
+      },
+      "receiptSha256ByPath": {
+        "README.md": "e1f5d471deacb2a887b6f02755f1127465afd961a6c782049c7e94251355d2ab",
+        "freeze.json": "1b62cbeb93286c7da90e47ba8be5c6a9e853d87b8e1ee2442dd7646af54faef0",
+        "archive-http.json": "1147511223ddefd90f587a60d3c94e23c894cf8b3572fb4532e73478a45a6c73",
+        "product/results.json": "35ed601f0161ef92e69fcdce15f18482438b95d028a313f2ae86f1aa9eb0af69",
+        "entry/entry-checks.json": "cdb36ed8afdee5be60de904808f7365b1d598b72af8980fbabcd915ad1b5e4d1",
+        "ecosystem/results.json": "ffe010405cb90893bdc9e210e14bdcde6da97d182912a449daa8cc77587c8c74",
+        "model.tap": "d9b602a14bbc21b5893422ef4eb9965da514bfe0a08bf725482a88e9ff8de03b",
+        "paid-pack/results.json": "2eaaa6879b317c05fe79daa27c33ee133a6922e9c00f5e88d619dd2a956a072e",
+        "handoff-browser/results.json": "35a6551218c82c8f973608b383c12b926b0008d63257c505496ddd3be4b65ae3",
+        "handoff-browser/18-soul-seller-receipts.json": "68be4238ee5021dfe01ecae2c6ccb95f8b30c9caf57b1f0df20070c2c8a9903a",
+        "handoff-browser/C03-receipts.json": "cdae4f07521dfdf6d8376f129037f2e9cdbeafdbf8eb94b1f8276be038e4d57e",
+        "c03-stored/results.json": "52b6fa3812ac33749c419d6e82c45ffe03485f4c6527beb58ffff1276cc5b7c0",
+        "first-round-match.json": "18390cd4e72d16c36ca0b5b0a6eeca7f8332d78c8d25cff20e5e705146a8f75e"
+      }
+    }
+  ],
+  "signedOffSharedLedgerCheck": {
+    "denomination": "demo USDC",
+    "wallets": {
+      "seller": "OC Owner",
+      "buyer": "Market Buyer"
+    },
+    "sale": {
+      "soul": "SOUL-DEMO-TINY",
+      "second": "SOUL-00102",
+      "packId": "PACK-ARCHIVE",
+      "pass": "PASS-00104",
+      "purchaseId": "REQ-00103",
+      "firstListing": "REQ-00117",
+      "listing": "REQ-00121",
+      "stale": "REQ-00118",
+      "sale": "REQ-00122",
+      "worn": "ITEM-BODY-B",
+      "stored": "ITEM-GEAR-C",
+      "returned": "ITEM-00113",
+      "walletOnly": "ITEM-00115",
+      "proceeds": 13.37
+    },
+    "purchaseReceiptRef": "REQ-00103/1/1",
+    "saleReceiptRef": "REQ-00122/1/1",
+    "buyerPaid": 14,
+    "saleSplit": {
+      "price": 14,
+      "creator": 0.7,
+      "source": 0.28,
+      "collection": 0,
+      "protocol": 0.35,
+      "seller": 12.67
+    },
+    "sellerTotal": 13.37,
+    "staleQuoteCharged": false,
+    "showcaseClosedOnSale": true,
+    "showcaseTryOnReadOnly": true,
+    "completedPaidPackPurchasesInC01": 1,
+    "buyerWardrobeActions": [
+      0.02,
+      0.02
+    ],
+    "demoBalancesAndOriginalPaymentReferencesChecked": true
+  },
+  "releaseEvidenceReviewedAt": "2026-11-17T06:37:22.876119+00:00"
 }
