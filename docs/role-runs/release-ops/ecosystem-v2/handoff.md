@@ -7,8 +7,8 @@
 | 管理和产品锚点 | 管理 `0b3cfce9846f7b82834777f15490f33134bb15ab`。历史 H5 `05c0cea16454531ff5a633e914e33830e9aaf287`，发布记录 `cc5cf99f71f1ae359f617a3e1f972f538744a93d` |
 | 可浏览入口与覆盖 | [index.html](index.html) · [coverage.md](coverage.md) · [桌面/手机设计图](screens/) |
 | 第一轮角色自审 | [audit-round-1.json](audit-round-1.json) 固定原型与主题、图稿指纹和每种视口的用例。自审另对照[角色清单](../../../ecosystem-roles/角色原型清单.md)与[发布证据](release-register.md)。 |
-| 第二轮独立复验 | `fa692e8` 上的 18 项 H5 业务检查通过。两轮均绑定同一份归档。 [两轮证据索引](pack-freeze-fa692e8.json) |
-| 发布结论 | **H5 暂缓放行。** Pack 市场与购后样式仍有权益提示冲突。旧模型 H5 禁止对新账本可写回退。正式官网与主网按工程待审路径、能力及实际回执签收。 [放行与回退审查](pack-release-review.md) |
+| 第二轮独立复验 | `fa692e8` 的两轮均绑定原归档，18 项业务检查均通过。已修正文案的 `fbdcff8` 有发布侧全量复跑，待同包独立签收。 [两轮证据](pack-freeze-fa692e8.json) · [修正候选](pack-copy-candidate-fbdcff8.json) |
+| 发布结论 | **待集成接收和独立同包验收。** 已交修正文案的精确源码和冻结归档。两版间的受控演示回退已复验，旧模型 H5 `7ff6408` 禁止对新账本可写回退。正式官网与主网按工程待审路径、能力及实际回执签收。 [放行与回退审查](pack-release-review.md) |
 
 ## 台账补丁建议
 
@@ -46,6 +46,6 @@
 
 本轮发布口径、双钱包对账和回退检查均落在 [Pack 发布审查](pack-release-review.md)。保留历史 `05c0cea`、私有部署 `e272e25` 及 `7ff6408` 原规则两轮。新版 `fa692e8` 两轮查同一归档，入账 13.37 demo USDC 与发布侧逐笔模型复验一致。 [历史读回](pack-freeze-provenance-2026-11-17.json) · [私有部署留档](historical-e272e25-readback.json) · [新版两轮证据](pack-freeze-fa692e8.json)
 
-- **集成 → 发布和独立验收。** 市场和已购样式两处修正已合并到隔离构建验证。集成可应用 [市场补丁](https://github.com/redefine-digital-labs/soulidity-h5/blob/ca3bbb2a2c9ff64dac4d1cf339b42d0bc785cc1d/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/pack-market-copy/pack-market-copy.patch) 与 [样式补丁](pack-owned-style-copy.patch)，登记新产品 Git、归档、入口、七项指纹和回归结果。商品和衣柜走查经原钱包、同钱包第二 Soul、非付费 Pack 及成交买方核验后，重新签 H5 放行。 [隔离验证](pack-copy-fix-probe-fa692e8.json)
+- **集成 → 发布和独立验收。** 市场和已购样式修正已冻结成 `fbdcff8`，可用 [Git 源码包](pack-copy-source-fbdcff8.bundle) 精确接收提交。登记同一归档、入口、七项指纹和首轮结果，由独立验收从同包重跑两处文案、原钱包、同钱包第二 Soul、非付费 Pack、成交买方及撤销装备，再签 H5 放行。 [冻结及实际回归](pack-copy-candidate-fbdcff8.json)
 - **独立验收 → 发布。** 已收到同一冻结包回执，包含 A 买原 Pack、B 交割后继续使用、A 保留装备和原付款、旧报价拒绝、历史撤销及 320px 收纳变体。待文案修复重跑相应入口和相关业务。Drive 由独立验收任务维护。
-- **发布 / HARBOR。** 已复现前代 H5 在购后重复扣款、旧未知请求钱包入账、清掉穿戴和错误交割实例。旧制品的历史记录可保留。实际恢复按 G11.03 保护新账本，采用受控只读或向前修复，再由两钱包核对已有状态和合法退出。正式官网可写切换依当前 ABI、原状态、原批准和证据。
+- **发布 / HARBOR。** 已复现 `7ff6408` 的重复扣款、原未知请求钱包入账、清掉穿戴和错误交割实例。保持旧模型对新账本止写。文案修正版 `fbdcff8` 和同模型的 `fa692e8` 已双向冷切，原付费与成交保留，另一只 Soul 的原请求只结算一次。正式官网可写切换依当前 ABI、原状态、原批准和证据。 [切换回执](pack-copy-rollback-fbdcff8.json)
