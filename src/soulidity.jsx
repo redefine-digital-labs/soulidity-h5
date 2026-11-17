@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Bookmark, Box, ChevronRight, Copy, Download, Layers, Plus, RefreshCcw, Search, SlidersHorizontal, Wallet } from 'lucide-react'
-import { ART, activeRequest, advance, basicLook, canRead, currency, defaultParts, lookB, makeRequest, names, ownerAsset, phase, roles, splitPrice, verifyEquipmentTarget } from './model'
+import { ART, activeRequest, advance, basicLook, canRead, currency, defaultParts, itemIsInWallet, lookB, makeRequest, names, ownerAsset, phase, roles, splitPrice, verifyEquipmentTarget } from './model'
 import { download, getFile, storeFile } from './files'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, TextContent, Tile, useApp } from './ui'
 import { FilterTabs } from './vendor/filter-tabs'
@@ -35,7 +35,7 @@ export function Market({ section }) {
   const min = filter.min ? +filter.min : -Infinity
   const max = filter.max ? +filter.max : Infinity
   const set = (k,v) => setFilter(s => ({ ...s,[k]:v }))
-  const matching = app.state[tab === 'components' ? 'items' : tab].filter(a => a.price != null && (tab !== 'packs' || a.status === 'Published' && !a.offerPaused) &&
+  const matching = app.state[tab === 'components' ? 'items' : tab].filter(a => a.price != null && (type !== 'item' || itemIsInWallet(a)) && (tab !== 'packs' || a.status === 'Published' && !a.offerPaused) &&
     a.price >= min && a.price <= max && (!filter.creator || a.creator === filter.creator) && (!filter.origin || tab !== 'souls' || a.origin === filter.origin) &&
     [a.name,a.description,a.tags,a.type,a.id].some(s => s?.toLowerCase().includes(search.trim().toLowerCase())))
   if (sort !== 'Newest') matching.sort((a,b) => sort === 'Lowest price' ? a.price-b.price : b.price-a.price)
@@ -116,7 +116,7 @@ export function MySouls({ section }) {
   const connected = app.state.connected
   const owned = app.state.souls.filter(s => s.owner === role)
   const collections = app.state.collections.filter(c => c.owner === role || c.creator === role)
-  const items = app.state.items.filter(i => i.owner === role)
+  const items = app.state.items.filter(i => i.owner === role && itemIsInWallet(i))
   const packs = app.state.packs.filter(p => connected && packOwned(app.state,role,p))
   const revenue = app.state.revenue[role] || 0
   const transactions = app.state.activities.filter(a => a.actor === role)
@@ -173,21 +173,24 @@ export function ItemDetail({ id }) {
   if (!item) return <main className="wrap"><Notice>Component unavailable.</Notice><Button to="/so/market/components">Components</Button></main>
   const own = item.owner === app.state.role && app.state.connected
   const placementIssue = externalPlacementIssue(app.state,item)
+  const wardrobe = item.wardrobeSoulId && ownerAsset(app.state,'soul',item.wardrobeSoulId)
   const equipped = own && app.state.souls.find(soul => soul.owner === app.state.role && Object.values(soul.equippedItems || {}).includes(item.id))
-  const compatible = own && item.price == null && !equipped && !placementIssue ? app.state.souls.filter(soul =>
+  const compatible = own && item.price == null && !wardrobe && !equipped && !placementIssue ? app.state.souls.filter(soul =>
     soul.owner === app.state.role && soul.equipment && soul.price == null && makerAccess(app.state,app.state.role,soul.makerId,soul.makerVersion)
       && equipmentSlots(soul.tracks || defaultParts(),soul.wardrobeDefinition).some(track => track.equipment && !itemCompatibility(app.state,item,soul,track.key))) : []
   return <main className="wrap">
     <Back to="/so/market/components">Component market</Back>
     <section className="panel asset-head">
       <Art src={item.cover} alt={item.name} />
-      <div className="stack"><Row><Badge color="teal">{item.type}</Badge><Badge>Standalone Component</Badge></Row>
-      <h1>{item.name}</h1><Meta rows={[[ 'Item ID',item.id ],['Slot',item.slot],['Holder',roles[item.owner].name],['Source',item.makerId ? item.makerId + ' · V' + item.makerVersion : item.packId || 'Maker Base'],['Product',item.productId ? <Link to={'/ac/product/' + item.productId}>{item.productId}</Link> : 'Demo Component'],...(item.packId ? [['Origin Pack',<Link to={'/so/pack/' + item.packId}>{item.packId}</Link>]] : [])]} />
+      <div className="stack"><Row><Badge color="teal">{item.type}</Badge><Badge>{wardrobe ? 'Soul Wardrobe' : 'Standalone Component'}</Badge></Row>
+      <h1>{item.name}</h1><Meta rows={[[ 'Item ID',item.id ],['Slot',item.slot],['Holder',wardrobe ? wardrobe.name + ' · ' + wardrobe.id : roles[item.owner].name],
+        ...(wardrobe ? [['Custody',item.soulBound ? 'Permanently bound' : equipped ? 'Worn' : 'Stored']] : []),['Source',item.makerId ? item.makerId + ' · V' + item.makerVersion : item.packId || 'Maker Base'],['Product',item.productId ? <Link to={'/ac/product/' + item.productId}>{item.productId}</Link> : 'Demo Component'],...(item.packId ? [['Origin Pack',<Link to={'/so/pack/' + item.packId}>{item.packId}</Link>]] : [])]} />
       <TradeActions asset={item} type="item" /><BookmarkButton type="item" id={id} /></div>
     </section>
     <section className="panel stack"><h2>Equipment compatibility</h2>
       {placementIssue && <Notice variant="warning">{placementIssue} Ownership and trading are separate from Wardrobe eligibility.</Notice>}
-      {!own ? <Notice>Connect the wallet holding this Component to equip it. Buying delivers the standalone Item to the purchasing wallet.</Notice>
+      {wardrobe ? (own && <Button variant="outline" to={'/so/wardrobe/' + wardrobe.id + '/' + item.id}>Open this Soul’s Wardrobe <ArrowRight size={15}/></Button>)
+        : !own ? <Notice>Connect the wallet holding this Component to equip it. Buying delivers the standalone Item to the purchasing wallet.</Notice>
         : item.price != null ? <Notice>Delist this Component above before equipping it.</Notice>
         : equipped ? <Button variant="outline" to={'/so/wardrobe/' + equipped.id + '/' + item.id}>View equipped Soul’s Wardrobe <ArrowRight size={15}/></Button>
         : !placementIssue && (compatible.length ? compatible.map(s => <Button variant="outline" key={s.id} to={'/so/wardrobe/' + s.id + '/' + item.id}>{s.name} · Wardrobe <ArrowRight size={15}/></Button>)

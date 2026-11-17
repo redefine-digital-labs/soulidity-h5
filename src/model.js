@@ -137,6 +137,11 @@ export function upgradeState(s) {
 export function ownerAsset(s, type, id) {
   return s[{ soul: 'souls', item: 'items', collection: 'collections' }[type]]?.find(a => a.id === id)
 }
+export const itemIsInWallet = item => !item.wardrobeSoulId
+export function itemTradeIssue(item) {
+  if (!item || itemIsInWallet(item)) return ''
+  return item.soulBound ? 'This Component is permanently bound to its Soul.' : 'Return this Component to your wallet before trading it separately.'
+}
 const inProgress = r => !['complete', 'archived'].includes(r.status)
 export const activeRequest = (s, key, actor = s.role) => s.connected ? s.requests.find(r => r.actor === actor && r.key === key && inProgress(r)) : undefined
 export function requestQuoteIssue(state, { kind,payload:p,actor }) {
@@ -144,6 +149,10 @@ export function requestQuoteIssue(state, { kind,payload:p,actor }) {
   if (kind === 'buy') {
     const a = ownerAsset(state,p.type,p.id)
     if (!a || a.owner === actor || a.owner !== p.seller || a.price == null || a.price !== p.price || a.marketRev !== p.marketRev) return 'Listing changed. Open a fresh quote.'
+  }
+  if (p.type === 'item' && ['list','reprice','delist','buy'].includes(kind)) {
+    const issue = itemTradeIssue(ownerAsset(state,'item',p.id))
+    if (issue) return issue
   }
   if (kind === 'packAccess') {
     const pack = state.packs.find(row => row.id === p.packId)
@@ -498,6 +507,8 @@ function commitPhase(s, r, step) {
     case 'delist': {
       const a = ownerAsset(s, p.type, p.id)
       verifyOwner(a, actor, p.marketRev)
+      const issue = p.type === 'item' && itemTradeIssue(a)
+      if (issue) throw new Error(issue)
       if (step.action !== 'delist' && (!Number.isFinite(p.price) || p.price <= 0)) throw new Error('Enter a valid positive listing price.')
       if (p.type === 'soul' && step.action !== 'delist' && p.price < (ownerAsset(s,'collection',a.collectionId)?.floor || 0)) throw new Error('The price is below the Collection member floor.')
       if (p.type === 'item' && step.action === 'list') {

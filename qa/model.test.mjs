@@ -341,3 +341,27 @@ test('Invalid Maker fees block new and legacy publish requests before charging',
     }
   }
 })
+
+test('Wardrobe custody blocks stale standalone listing and purchase without charging either wallet',() => {
+  const state = initialState()
+  const item = state.items.find(row => row.id === 'ITEM-GEAR-C')
+  const soul = state.souls[0]
+  state.role = 'creator'
+  item.price = null
+  const listing = review(state,'list',{ id:item.id,type:'item',marketRev:item.marketRev,price:5 },[phase('List Component',.02,'list')])
+  item.wardrobeSoulId = soul.id
+  assert.match(advance(state,listing.id,'confirm').error,/Return this Component/)
+  assert.equal(item.price,null)
+  assert.equal(state.balances.creator,100)
+
+  item.wardrobeSoulId = null
+  item.price = 5
+  state.role = 'buyer'
+  const purchase = review(state,'buy',{ id:item.id,type:'item',seller:item.owner,marketRev:item.marketRev,price:item.price },[phase('Buy Component',5,'buy')])
+  assert.equal(advance(state,purchase.id,'unknown').status,'unknown')
+  item.wardrobeSoulId = soul.id
+  assert.match(advance(state,purchase.id,'query').error,/Return this Component/)
+  assert.equal(item.owner,'creator')
+  assert.equal(state.balances.buyer,100)
+  assert.equal(state.activities.length,0)
+})

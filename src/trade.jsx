@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { ArrowRight, Bookmark, Tag as PriceIcon } from 'lucide-react'
-import { activeRequest, currency, defaultParts, phase, roles, splitPrice } from './model'
+import { activeRequest, currency, defaultParts, itemTradeIssue, phase, roles, splitPrice } from './model'
 import { equipmentSlots, externalPlacementIssue } from './equipment'
 import { Badge, Button, Field, FormActions, Meta, Modal, Notice, Row, useApp } from './ui'
 
@@ -21,7 +21,8 @@ export function TradeActions({ asset, type, prepareListing = false }) {
   const label = typeLabel[type]
   const listed = asset.price !== null
   const pending = activeRequest(app.state, 'market/' + asset.id)
-  const itemInUse = type === 'item' && app.state.souls.find(s => Object.values(s.equippedItems).includes(asset.id))
+  const custodyIssue = type === 'item' && itemTradeIssue(asset)
+  const itemInUse = type === 'item' && !custodyIssue && app.state.souls.find(s => Object.values(s.equippedItems).includes(asset.id))
   const occupiedKey = itemInUse && Object.entries(itemInUse.equippedItems).find(([,id]) => id === asset.id)?.[0]
   const unequip = itemInUse && { soulId:itemInUse.id,revision:itemInUse.revision,key:occupiedKey }
   const soulEquipment = type === 'soul' && !!asset.equipment
@@ -29,7 +30,7 @@ export function TradeActions({ asset, type, prepareListing = false }) {
   const equipmentKeys = type === 'soul' && new Set(equipmentSlots(asset.tracks || defaultParts(),asset.wardrobeDefinition).filter(t => t.equipment).map(t => t.key))
   const baseFloor = type === 'soul' && asset.collectionId ? app.state.collections.find(c => c.id === asset.collectionId)?.floor || .01 : .01
   const askingPrice = asset.price ?? Math.max(baseFloor,10)
-  const [reviewed,setReviewed] = useState(() => prepareListing && own && !listed && !pending ? snapshot('list') : null)
+  const [reviewed,setReviewed] = useState(() => prepareListing && own && !listed && !pending && !custodyIssue ? snapshot('list') : null)
   const [price, setPrice] = useState(askingPrice)
   const [scope, setScope] = useState('all')
   const [error,setError] = useState('')
@@ -51,7 +52,7 @@ export function TradeActions({ asset, type, prepareListing = false }) {
   function review(e) {
     e.preventDefault()
     setError('')
-    if (changed || pending) return
+    if (changed || pending || custodyIssue) return
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
     const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, marketRev: target.marketRev, split, remove,
       ...(op === 'list' && soulEquipment ? { equipmentRevision:target.revision,ownershipEpoch:target.epoch } : {}),
@@ -59,6 +60,7 @@ export function TradeActions({ asset, type, prepareListing = false }) {
     app.request({ key: 'market/' + asset.id, kind: op, title: verbs[op] + ' ' + label, payload: quote, onError:setError,
       phases: [phase(verbs[op] + ' ' + label, op === 'buy' ? target.price : .02, op)] })
   }
+  if (custodyIssue) return <Notice>{own ? custodyIssue : 'This Component belongs to a Soul’s Wardrobe.'}</Notice>
   return <>
     <div className="stack trade-controls">
       {listed && <Row><Badge color="gold">Listed</Badge><strong>{currency(asset.price)}</strong></Row>}
