@@ -1,6 +1,6 @@
 {
   "schema": "soulidity.production-pack.release-state.v1",
-  "observedAt": "2026-11-17T18:15:46.226865+00:00",
+  "observedAt": "2026-11-17T18:23:18.407643+00:00",
   "authorization": {
     "thread": "01a1be38-2e58-77d3-8399-3f4b86bf525a",
     "turn": "01a1ea7a-cc1f-7281-ab2c-dd8c18b88599",
@@ -101,20 +101,22 @@
   ],
   "localRuntimeEvidence": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17",
   "checksums": {
-    "README.md": "1f84dd97c618018958ae8d4bfb03b34d9afc83df121a70bc3a313a2014d266ec",
+    "README.md": "aed84a162c5e5ba1936414a52771ab2786fe78cfb8902bf036174b60817fed82",
     "SPEC.md": "018c8bdf64076c17aebd3f0f0e1161faf24d66da244ba09692a0534fdb1af068",
     "baseline-current-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "baseline-rollback-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "current-expected.json": "a4b5a7af95b886741d640f9720382197eb1ced0651a7e10501736e52a587ccf1",
-    "first-round-execution.md": "4be3efe29893b96b63f37f71a1f5d7e66bfff80b66f088be5cf7e45dfdb335f9",
+    "first-round-execution.md": "bffe5bda859a8e1b1a2ca11536d8fb11f4433dd2ca3ad37ba4a80572f01e0be8",
     "immutable-current-browser-assets.json": "1c17588cdb4e18a515814d0c6c477a3b3ad0b598489303b5ade48321f8a442c6",
     "official-assets-live.json": "7bfc61d8ab634c27cce34dfb5d7556f2cf5b6c66b5470815653eb69d61bb66ec",
+    "original-four-blobs-management-readback.json": "ca80ea70dc45426b27be22e5077ca62a8f40c2d4b67f846d8bc6b655d9cc8004",
     "p1-kiosk-chain-live.json": "fe0a2b7267920b339b8fce35c82ed7594be9bb6cbd0519ef0b13da436fd5e898",
     "p1-kiosk-chain-query.json": "5aedfa63fe8110371675c1b72271cdaafa2fa5331e29e42b0380c780776e0442",
     "pack-feb7-freeze-readback.json": "a2c7ddd766330d077de907dfca1f3b6345018a9305eb6429aaadd12a42ccbd0e",
     "pack-feb7-verification.json": "379280e57f5fff88f7cb978ddb71cca6281b912d8d6ffc7da7fbec135374f3b4",
     "pack-pass-live-query.json": "7703c3e5f5458c4e239281fd49a07c5be63491dd15c377c620c285cb37fecba7",
     "pack-pass-live.json": "5de6d0fa987d5b3fbf731f5fc426e04d7a19bb7f1d9488cafee9fe56a312a933",
+    "pack-seal-75ad-abi.json": "515c323559af32eee52379277bffb732ea9613e565d157cc5a835528cdb3543f",
     "predecessor-browser-assets.json": "df806e574f1261c563cdfbe0a3d19ec7b7466317031c83bad00a5f143414e4c7",
     "predecessor-expected.json": "a10e8a28d85f3ed207bb0ad5b44d6e8996696755a0c338897279565d6e6c02a9",
     "read-browser-fingerprints.mjs": "279de6f5f4df38673dee3a660707adbd82dcc9aa8aa89a987eb9964101d8cd4f",
@@ -122,7 +124,9 @@
     "registry-migration-query.json": "7d8bfab8d1c1fc287c21082251e5eabed550e298de2b912217df8ba4719ca5f4",
     "registry-migration.md": "dd41cd05f19681ba6d4d723f328548ceeab8649522d8e080a21583590e05eab7",
     "release-authority-selected.json": "e0de6cd6236bd68203a3f639a345604fdc4f899fdf1aef11060b1a4762e994e1",
-    "rollout-order.md": "96a70cc2a22103dc77629ef6d9aa07d7bd79dc7e07e07183466d34c378ded3ec",
+    "rollout-order.md": "e2b2a95c35e5bd1031e555cebb404118629acf539ddab17960fc743bbd26ca75",
+    "runtime-upgrade-900m-independent-review.json": "53a71e1d656208b97355067f57da52c9fb00bc611a9f9b1d9ed78f1820d29667",
+    "runtime-upgrade-approval.md": "f62de2853e9b9cdd674387792cac6733886a43b53a5d11c949c45255fe8f6fb3",
     "vercel-project-live.json": "69d4bf30aa96889257964811768f5228e3e390b2242037c898e2e7e1b33bb690",
     "verify-deployment.mjs": "3cf4e1aa1092e7d7c62752938203e83919d51c37871b875577fe69296bbdd896"
   },
@@ -167,7 +171,15 @@
       "localVerification": "pack-feb7-verification.json",
       "releaseReadback": "pack-feb7-freeze-readback.json",
       "frontendFinalIntegrationPending": true,
-      "chainWrites": 0
+      "chainWrites": 0,
+      "subsequentProtectedSealEntry": {
+        "commit": "75ad075643e5857b90980374bebdef04f30f3c26",
+        "abi": "pack-seal-75ad-abi.json",
+        "parameters": 23,
+        "receivingAndWardrobeMergePendingFinalNativeAndReleaseHandoff": true,
+        "actualProtectedDecryptReceiptPending": true,
+        "laterM01DocumentationCommit": "064e83b"
+      }
     },
     "nativeUpgradeCompatibility": {
       "reportedBy": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
@@ -204,5 +216,29 @@
     "approved": false,
     "requiredBeforeRelatedWriteFlags": true,
     "refreshRevisionBeforeBuild": true
+  },
+  "runtimeStage1": {
+    "state": "EXACT_UNSIGNED_900M_REVIEWED_AWAITING_FINAL_HANDOFF_AND_HOLDER_APPROVAL",
+    "approvalDocument": "runtime-upgrade-approval.md",
+    "independentReview": "runtime-upgrade-900m-independent-review.json",
+    "transactionDigest": "3abybBsxmMa9yrmCnPkoakoH3wm6mXzcufgqjyiaeSL8",
+    "unsignedBcsSha256": "0f1c05eeaeeb32f2dd38481995519986f3bb1f4d572f4794b638f091a66eeaa4",
+    "gasBudgetMIST": "900000000",
+    "simulatedNetGasMIST": "779562963",
+    "supersededDraftDigest": "rp4x4JG3GSdxD95ypGbwjZyS2UAxGPVWr5BDDfSboSg",
+    "supersededBudgetMIST": "1500000000",
+    "epoch": "1314",
+    "approved": false,
+    "signed": false,
+    "submitted": false
+  },
+  "originalMaterialPreflight": {
+    "evidence": "original-four-blobs-management-readback.json",
+    "owner": "01a14990-feee-76e0-862a-3437225f666f",
+    "observedAt": "2026-11-17T18:16:49.284642+00:00",
+    "publicHttpChecksPassed": 8,
+    "distinctBlobs": 4,
+    "protectedDecryptionAccepted": false,
+    "coldReopenAccepted": false
   }
 }

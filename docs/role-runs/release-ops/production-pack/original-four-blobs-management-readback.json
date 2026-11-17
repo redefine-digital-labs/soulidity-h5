@@ -1,0 +1,72 @@
+{
+  "observedAt": "2026-11-17T18:16:49.284642+00:00",
+  "originalSource": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/parallel-development-20261017/animacraft/main-flow/draft-continuation/plaza-certified-manifest-20261107.d4hQzj/p1-wardrobe-qa-20261108/p1-player-certified-batch-aggregator-readback.json",
+  "results": [
+    {
+      "objectId": "0xe646bd5d10a3ca11f7cbc809b51d9b01fc94f1734b17be86f4d41ca4c9991fd5",
+      "url": "https://aggregator.walrus-mainnet.walrus.space/v1/blobs/tLHsV96553oFdLIy4ZltSMgqj6_dm4LdVTEJNyPOaac",
+      "httpStatus": 200,
+      "bytes": 1584,
+      "sha256": "11acec894f18b7450bf1ef52279214e56152e615e315c08adc86493b285b91a7",
+      "matchesOriginal": true
+    },
+    {
+      "objectId": "0xe646bd5d10a3ca11f7cbc809b51d9b01fc94f1734b17be86f4d41ca4c9991fd5",
+      "url": "https://wal-aggregator-mainnet.staketab.org/v1/blobs/tLHsV96553oFdLIy4ZltSMgqj6_dm4LdVTEJNyPOaac",
+      "httpStatus": 200,
+      "bytes": 1584,
+      "sha256": "11acec894f18b7450bf1ef52279214e56152e615e315c08adc86493b285b91a7",
+      "matchesOriginal": true
+    },
+    {
+      "objectId": "0x2083901e4ae943c0e053b07f8fa384a6c4f7d228361728cb3fb7ac99a7a707ae",
+      "url": "https://aggregator.walrus-mainnet.walrus.space/v1/blobs/eEYonRSz4TL7RBya26bGsUi4tZaxKkfluUgzBxll4ak",
+      "httpStatus": 200,
+      "bytes": 1702,
+      "sha256": "bc5ac67518b7b8962a732169c7e4c9a8e4941d247602cf42896b711893a6dd49",
+      "matchesOriginal": true
+    },
+    {
+      "objectId": "0x2083901e4ae943c0e053b07f8fa384a6c4f7d228361728cb3fb7ac99a7a707ae",
+      "url": "https://wal-aggregator-mainnet.staketab.org/v1/blobs/eEYonRSz4TL7RBya26bGsUi4tZaxKkfluUgzBxll4ak",
+      "httpStatus": 200,
+      "bytes": 1702,
+      "sha256": "bc5ac67518b7b8962a732169c7e4c9a8e4941d247602cf42896b711893a6dd49",
+      "matchesOriginal": true
+    },
+    {
+      "objectId": "0x190b7a6c2419aaab5365ed236173c0b29ec47ad685e1cb6b9f74e5d55a26507c",
+      "url": "https://aggregator.walrus-mainnet.walrus.space/v1/blobs/sXZPCFxBewfYSIvS5-41Nud59UXdeYTlglvFefi8R5E",
+      "httpStatus": 200,
+      "bytes": 579,
+      "sha256": "7b8a5af4bba8eb46ac316241452db47aad09fe42b153d016cff7e3e19a783cd8",
+      "matchesOriginal": true
+    },
+    {
+      "objectId": "0x190b7a6c2419aaab5365ed236173c0b29ec47ad685e1cb6b9f74e5d55a26507c",
+      "url": "https://wal-aggregator-mainnet.staketab.org/v1/blobs/sXZPCFxBewfYSIvS5-41Nud59UXdeYTlglvFefi8R5E",
+      "httpStatus": 200,
+      "bytes": 579,
+      "sha256": "7b8a5af4bba8eb46ac316241452db47aad09fe42b153d016cff7e3e19a783cd8",
+      "matchesOriginal": true
+    },
+    {
+      "objectId": "0xc61c27bea1da49b0798234d928aefcc6cc50c2976cc3cded7a269e8969ec7e5d",
+      "url": "https://aggregator.walrus-mainnet.walrus.space/v1/blobs/56RJBr3tvIbEhyUYjc0_eCXdIuFA8VGxxWiCuVFVM24",
+      "httpStatus": 200,
+      "bytes": 837,
+      "sha256": "bd5d25c397cf2449cc126c2c74b4b1b4cf1b721449fccd36978d4b564dc6b340",
+      "matchesOriginal": true
+    },
+    {
+      "objectId": "0xc61c27bea1da49b0798234d928aefcc6cc50c2976cc3cded7a269e8969ec7e5d",
+      "url": "https://wal-aggregator-mainnet.staketab.org/v1/blobs/56RJBr3tvIbEhyUYjc0_eCXdIuFA8VGxxWiCuVFVM24",
+      "httpStatus": 200,
+      "bytes": 837,
+      "sha256": "bd5d25c397cf2449cc126c2c74b4b1b4cf1b721449fccd36978d4b564dc6b340",
+      "matchesOriginal": true
+    }
+  ],
+  "allEightMatch": true,
+  "allFourReadFromAtLeastOne": true
+}

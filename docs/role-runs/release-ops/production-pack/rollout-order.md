@@ -17,6 +17,8 @@
 
 合约线当前可先独立构建和模拟 Runtime 升级。Native 新 ABI 的真实模拟/封存依赖 Runtime 实际升级后的 callable ID；Release 的 Receiving/Seal 读取再依赖 Native 新 ABI。按实际回执逐层冻结，不预填未来包 ID，也不以 VM 代替主网激活。
 
+Runtime 第一阶段已有 [准确 0.9 SUI 审核稿](runtime-upgrade-approval.md)，模拟净费为 0.779562963 SUI，发布线独立核 BCS 与实际编译输入。该稿仍待最终交接及持有人确认，更早 1.5 SUI 报文不再作为当前接续输入。
+
 ## 已收到的实现增量
 
 | 实现证据 | 已观察范围 | 发布前仍须验证 |

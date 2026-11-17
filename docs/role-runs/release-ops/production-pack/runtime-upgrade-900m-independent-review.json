@@ -1,0 +1,53 @@
+{
+  "schema": "soulidity.runtime-upgrade.independent-review.v1",
+  "observedAt": "2026-11-17T18:21:00.500Z",
+  "state": "UNSIGNED_900M_BYTES_AND_COMPILER_INPUT_VERIFIED_AWAITING_OWNER_HANDOFF_AND_HOLDER_APPROVAL",
+  "sourceOwner": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
+  "reviewer": "01a1c0dc-6642-7c71-899c-2b12c919a245",
+  "chain": "4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S",
+  "epoch": "1314",
+  "sender": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+  "originalPackage": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710",
+  "upgradeCap": {
+    "id": "0xc5d9248832ab8e633fec7a14ea4437d391285b1492a9dfca565ebd1b8cf7cbbf",
+    "version": "1",
+    "digest": "3zcU3FTKNKR535CRqEBFk3JqwhcoBq6g2W1qinK8i2VR",
+    "policy": 0
+  },
+  "compilerSha256": "4010e6dad09115bf2562bbb9626c538462a33c11adbc61d4ce0351d562045b31",
+  "compilerInputFilesVerified": 17,
+  "actualCompilerInputManifestSha256": "4dd5d7b1d03f4a97bbb33829daa0abb201674eb824ab6247313eb5fcc70c6646",
+  "freshCompileLog": "runtime-buyer-test-bytecode-build.log",
+  "freshCompileLogSha256": "f6cc4c8cc1f500b12f99cd2172f9191809953dd6862045c8b56a843d7fbfc21a",
+  "freshRebuildExactlyMatchesSubmittedModules": true,
+  "testOnlyVariantRuntimeSha256": "7e116bf9a52da12bb1b092566293a44517b4c2c98ad0c76531c9e50ba5d15cca",
+  "productionBaselineRuntimeSha256": "89ce3337fe5f434f6c431eb455133c5adbea909d2d0d5bd298b4a1c8c00921ea",
+  "buildSha256": "d32ca33de2a839d790e03ba09ba7173f3fe8308eee425cdf63052af5293a4efd",
+  "transactionDigest": "3abybBsxmMa9yrmCnPkoakoH3wm6mXzcufgqjyiaeSL8",
+  "unsignedBcsSha256": "0f1c05eeaeeb32f2dd38481995519986f3bb1f4d572f4794b638f091a66eeaa4",
+  "moduleSha256": [
+    "6e3df9b3aa862929583301adce0d62dd58e35ae61405dcdce16a1ff09fa00b6a",
+    "f834801dd75ac048dc665725c1c515b0e0fda1d650a51f24c9906672b7dc81cc",
+    "e0384403be00dc8f67c2c3f4530f75bb426c08bc73c11fd964f88b09d7351297"
+  ],
+  "commandsVerified": [
+    "authorize_upgrade(policy=0,exact_package_digest)",
+    "upgrade(exact_3_modules_and_6_dependencies)",
+    "commit_upgrade(same_cap,upgrade_result)"
+  ],
+  "newRegistryEntryPresentInActualBytecode": true,
+  "gasMode": "address-balance",
+  "gasPriceMIST": "100",
+  "gasBudgetMIST": "900000000",
+  "simulatedNetGasMIST": "779562963",
+  "simulatedNetGasSUI": "0.779562963",
+  "simulationFileSha256": "cd94770fbe4dce632db70e80c39aaa0244247bb8a929e585d11bdef8539fa04a",
+  "simulationRunBy": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
+  "simulationIndependentlyRerun": false,
+  "reviewFileSha256": "1ae761ad4d821a93535e23cdc2dcbf9b000fdca87a7b39c8400a3ad3661606fd",
+  "supersedes": "Earlier unsigned 1.5 SUI draft, not approved",
+  "approval": false,
+  "signed": false,
+  "submitted": false,
+  "nextDependency": "Actual Runtime upgrade success is needed to freeze exact Native linkage; simulated package ID is not a deployed package"
+}

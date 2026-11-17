@@ -27,6 +27,10 @@
 
 后续收到 Pack／衣柜联合冻结 `feb7b614792ad6990d2147aad47575b856067a9e`，接续整合应使用此 HEAD，保留前述提交作为历史。责任线报告完整检查 4593 通过/0 失败/10 跳过、Native VM 202/202、Runtime VM 251/251 和 36 场景界面矩阵。发布线已从该 Git 提交核 Runtime/SDK SHA，并校验两份 VM 原日志指纹、39 个实际配套 Native 快照文件及其清单哈希；当前共同合约候选的同范围文件一致。[冻结独立读回](pack-feb7-freeze-readback.json) · [责任线验证单](pack-feb7-verification.json)。这些是本地证据，尚无本轮新主网业务回执，官网整合构建和其最终 HANDOFF 仍待交接。
 
+后继 `75ad075643e5857b90980374bebdef04f30f3c26` 增加受保护 SoulPack 的 Release 批准入口，Runtime/SDK 生产散列不变，准确 23 参数见 [ABI](pack-seal-75ad-abi.json)。最终 Release 还须串行保留衣柜/Receiving 读取入口，并做真实部署后的受保护解密和换手验收。管理线另提供四个原 Blob 的两 aggregator / 八次 HTTP200、原字节哈希匹配证据；这证明公开素材仍可读取，不能代替受保护解密或真钱包冷开。[原素材读回](original-four-blobs-management-readback.json)
+
+第一阶段 Runtime 的最新待签审核稿已具体化：严格模拟净 Gas `0.779562963 SUI`、硬预算 `0.9 SUI`。发布线独立核实际 17 个编译输入、编译器、fresh compile 产物与未签名 BCS 三命令；新报文 SHA `0f1c05eeaeeb32f2dd38481995519986f3bb1f4d572f4794b638f091a66eeaa4`。它替代更早 `1.5 SUI` 草稿，仍等合约最终交接与持有人确认，未签名提交。[逐项审核稿](runtime-upgrade-approval.md)
+
 用户最新要求已发给「Soulidity 合约拆包与发布验证长期工程」和「Soulidity 用户旅程工程」，分别负责合约准备与唯一官网候选联调。Create／原交易恢复／两份原文冷重开，与历史 P1 同 Soul 换装保存冷重开分开记证，详见 [首轮执行单](first-round-execution.md)。P1 本轮仍缺配套正式部署的真钱包冷重开验收。
 
 合约线另报告具体升级兼容问题：历史 Soul 的 `grant::issue` 为六参数，官网源码对应入口增加 ProtocolGate 后为七参数，不能直接作为该谱系的兼容升级。合约线已将增量移植到保留旧 ABI 的 11-09 P1 基线，本发布线读到候选 `grant::issue` 已恢复六参数；修正后的完整 VM、升级预检和最终封存仍待交接。最终 Native 产物只采用该精确合约候选。
