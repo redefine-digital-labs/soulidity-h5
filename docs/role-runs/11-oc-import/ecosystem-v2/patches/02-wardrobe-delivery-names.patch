@@ -1,0 +1,65 @@
+--- a/src/trade.jsx
++++ b/src/trade.jsx
+@@ -1,7 +1,7 @@
+ import React, { useState } from 'react'
+ import { ArrowRight, Bookmark, Tag as PriceIcon } from 'lucide-react'
+-import { activeRequest, currency, phase, roles, splitPrice, wardrobeDelivery } from './model'
+-import { externalPlacementIssue } from './equipment'
++import { activeRequest, currency, defaultParts, phase, roles, splitPrice, wardrobeDelivery } from './model'
++import { equipmentSlots, externalPlacementIssue, packIdFor, packItemKey, packStyles, sourceMatches } from './equipment'
+ import { Badge, Button, Field, FormActions, Meta, Modal, Notice, Row, useApp } from './ui'
+
+ export const assetRoute = (type,id) => '/so/' + type + '/' + id
+@@ -15,15 +15,30 @@
+     phases: [phase('Review private bookmark update',.01,'bookmark')],
+   })}><Bookmark size={14} fill={saved ? 'currentColor' : 'none'} />{saved ? 'Bookmarked' : 'Bookmark'}</Button>
+ }
+-export function WardrobeDeliveryDetails({ delivery }) {
++function deliverySelectionName(row, delivery, tracks, packs) {
++  const item = delivery.items.find(item => item.id === row.selection)
++  if (item) return item.name + ' · ' + item.id
++  const track = tracks.find(track => track.key === row.id)
++  if (!track) return row.selection
++  const pack = packs.find(pack => pack.id === packIdFor(row.selection))
++  if (pack) {
++    return packStyles(pack).find(style =>
++      style.slot === track.partKey && packItemKey(pack, style) === row.selection)?.label || row.selection
++  }
++  return track.items.find(item => item.id === row.selection)?.name || row.selection
++}
++export function WardrobeDeliveryDetails({ delivery, soul }) {
++  const { state } = useApp()
+   if (!delivery) return null
++  const tracks = soul ? equipmentSlots(soul.tracks || defaultParts(),soul.wardrobeDefinition) : []
++  const packs = soul ? state.packs.filter(pack => sourceMatches(pack,soul)) : []
+   return <section className="stack compact" aria-label="Soul delivery">
+     <h3>Soul delivery</h3>
+     <Meta rows={[
+       ['Wardrobe','Permanently enabled'],
+       ['Paid Packs',delivery.passes.map(pass => pass.name + ' · ' + pass.id).join(', ') || 'None'],
+       ['Wardrobe Items',delivery.items.map(item => item.name + ' · ' + item.id + ' · ' + (item.position ? 'Worn' : 'Stored') + (item.bound ? ' · Permanently bound' : '')).join(', ') || 'None'],
+-      ['Current appearance',delivery.worn.map(row => row.part + ' · ' + row.selection).join(', ') || 'Included base appearance'],
++      ['Current appearance',delivery.worn.map(row => row.part + ' · ' + deliverySelectionName(row, delivery, tracks, packs)).join(', ') || 'Included base appearance'],
+     ]} />
+   </section>
+ }
+@@ -81,7 +96,7 @@
+         <Meta rows={[[ 'Asset',asset.name ],['Object ID',asset.id],['Asset type',label],['Seller',roles[target.owner].name],['Payment','Demo USDC'],...(target.makerId ? [['Maker release',target.makerId + ' · V' + target.makerVersion]] : []),
+           ...(target.productId ? [['Item Product',target.productId],['Part',target.slot]] : []), ...(reviewed.delivery ? [['Equipment revision',reviewed.delivery.revision]] : [])]} />
+         {['list','reprice'].includes(op) && <Field label="Listing price (demo USDC)" type="number" step=".01" min={baseFloor} max="100" required value={price} onChange={setPrice} />}
+-        <WardrobeDeliveryDetails delivery={reviewed.delivery} />
++        <WardrobeDeliveryDetails delivery={reviewed.delivery} soul={target} />
+         {op === 'list' && reviewed.delivery && <Notice>The buyer receives the wardrobe, its stored and worn Items, paid Pack and current appearance. To keep a removable Item, return it to your wallet before listing.</Notice>}
+         {split && <Meta rows={[[op === 'buy' ? 'Buyer pays' : 'Asking price',currency(split.price)],['Soul creator royalty',currency(split.creator)],['Maker royalty',currency(split.source)],['Collection royalty',currency(split.collection)],['Protocol fee',currency(split.protocol)],['Seller proceeds',currency(split.seller)]]} />}
+         {op === 'delist' && <Notice>Delisting restores the owner’s ability to change the wardrobe or return Items to their wallet.</Notice>}
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -406,7 +406,7 @@
+       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
+       {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
+       {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],[r.results.soulId ? 'Bound Soul' : 'Original payer',r.results.soulId || roles[r.actor].name]]} />}
+-      <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} />
++      <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} soul={p.wardrobeDelivery && ownerAsset(app.state,'soul',p.id)} />
+       {r.results.movedItemId && <Meta rows={[[ 'Item',r.results.movedItemId ],['Location',p.direction === 'store' ? 'Soul wardrobe' : 'Wallet Components']]} />}
+       {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ],...(issuedTo ? [['Issued to',issuedTo]] : [])]} />}
+       {issuedTo && p.recipient !== r.actor && <Notice>Connect {issuedTo} in My Souls → Components to open the delivered Item from that wallet. This receipt remains with {roles[r.actor].name}.</Notice>}

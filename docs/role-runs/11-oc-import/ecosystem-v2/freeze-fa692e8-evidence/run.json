@@ -1,0 +1,274 @@
+{
+  "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "archiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+  "browser": "157.0.8103.79",
+  "roleEntry": "http://127.0.0.1:18842/journeys/index.html#11-oc-import",
+  "served": {
+    "app": {
+      "sha": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+      "status": 200
+    },
+    "entry": {
+      "sha": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+      "status": 200
+    },
+    "catalog": {
+      "sha": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+      "status": 200
+    },
+    "theme": {
+      "sha": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+      "status": 200
+    },
+    "manifest": {
+      "sha": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da",
+      "status": 200
+    },
+    "ecosystemEntry": {
+      "sha": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+      "status": 200
+    },
+    "ecosystemCatalog": {
+      "sha": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8",
+      "status": 200
+    }
+  },
+  "runs": [
+    {
+      "width": 1440,
+      "multiRowCSVSilentlyImportsFirst": true,
+      "showsUserFacingStyleName": false,
+      "equippedStyle": "style-c4063978",
+      "invalidContinueEnabled": true,
+      "reviewShowsMapping": false,
+      "originalSignedRef": "REQ-00101/2/1",
+      "storageRef": "REQ-00101/1/1",
+      "sellerBuyerDeliveryBoth": "Soul delivery\nWardrobe\nPermanently enabled\nPaid Packs\nNone\nWardrobe Items\nNone\nCurrent appearance\nLantern signal · style-c4063978",
+      "import": "REQ-00101",
+      "id": "SOUL-00102",
+      "ocId": "OC-00102",
+      "stateId": "STATE-00102",
+      "setupRoute": "#/so/wardrobe-setup/SOUL-00102",
+      "enabled": "REQ-00103",
+      "listing": "#/so/soul/SOUL-00102",
+      "firstList": "REQ-00106",
+      "delist": "REQ-00107",
+      "secondList": "REQ-00108",
+      "purchase": "REQ-00109",
+      "source": "MAKER-00104",
+      "sourceController": "player",
+      "release": 1,
+      "epoch": 1,
+      "revision": 4,
+      "balances": {
+        "creator": 100,
+        "player": 99.72,
+        "nft": 100,
+        "buyer": 89.98
+      },
+      "sellerProceeds": 9.75,
+      "receipts": [
+        [
+          "equip",
+          "REQ-00110",
+          [
+            [
+              "REQ-00110/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "buy",
+          "REQ-00109",
+          [
+            [
+              "REQ-00109/1/1",
+              10
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00108",
+          [
+            [
+              "REQ-00108/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "delist",
+          "REQ-00107",
+          [
+            [
+              "REQ-00107/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00106",
+          [
+            [
+              "REQ-00106/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "equip",
+          "REQ-00105",
+          [
+            [
+              "REQ-00105/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "enableWardrobe",
+          "REQ-00103",
+          [
+            [
+              "REQ-00103/1/1",
+              0.04
+            ],
+            [
+              "REQ-00103/2/1",
+              0.06
+            ]
+          ]
+        ]
+      ],
+      "sellerLosesOwnerAccess": true,
+      "buyerSourceAndContentVerified": true,
+      "packArchiveIncompatible": true,
+      "noPurchaseActionForBuyerOfIncompatibleSoul": true,
+      "screens": [
+        "03-seller-delivery-1440.jpg",
+        "04-buyer-same-delivery-1440.jpg"
+      ]
+    },
+    {
+      "width": 390,
+      "multiRowCSVSilentlyImportsFirst": true,
+      "showsUserFacingStyleName": false,
+      "equippedStyle": "style-a7555fa4",
+      "invalidContinueEnabled": true,
+      "reviewShowsMapping": false,
+      "originalSignedRef": "REQ-00101/2/1",
+      "storageRef": "REQ-00101/1/1",
+      "sellerBuyerDeliveryBoth": "Soul delivery\nWardrobe\nPermanently enabled\nPaid Packs\nNone\nWardrobe Items\nNone\nCurrent appearance\nLantern signal · style-a7555fa4",
+      "import": "REQ-00101",
+      "id": "SOUL-00102",
+      "ocId": "OC-00102",
+      "stateId": "STATE-00102",
+      "setupRoute": "#/so/wardrobe-setup/SOUL-00102",
+      "enabled": "REQ-00103",
+      "listing": "#/so/soul/SOUL-00102",
+      "firstList": "REQ-00106",
+      "delist": "REQ-00107",
+      "secondList": "REQ-00108",
+      "purchase": "REQ-00109",
+      "source": "MAKER-00104",
+      "sourceController": "player",
+      "release": 1,
+      "epoch": 1,
+      "revision": 4,
+      "balances": {
+        "creator": 100,
+        "player": 99.72,
+        "nft": 100,
+        "buyer": 89.98
+      },
+      "sellerProceeds": 9.75,
+      "receipts": [
+        [
+          "equip",
+          "REQ-00110",
+          [
+            [
+              "REQ-00110/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "buy",
+          "REQ-00109",
+          [
+            [
+              "REQ-00109/1/1",
+              10
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00108",
+          [
+            [
+              "REQ-00108/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "delist",
+          "REQ-00107",
+          [
+            [
+              "REQ-00107/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00106",
+          [
+            [
+              "REQ-00106/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "equip",
+          "REQ-00105",
+          [
+            [
+              "REQ-00105/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "enableWardrobe",
+          "REQ-00103",
+          [
+            [
+              "REQ-00103/1/1",
+              0.04
+            ],
+            [
+              "REQ-00103/2/1",
+              0.06
+            ]
+          ]
+        ]
+      ],
+      "sellerLosesOwnerAccess": true,
+      "buyerSourceAndContentVerified": true,
+      "packArchiveIncompatible": true,
+      "noPurchaseActionForBuyerOfIncompatibleSoul": true,
+      "screens": [
+        "01-csv-silently-first-390.jpg",
+        "05-buyer-inherited-amber-390.jpg"
+      ]
+    }
+  ]
+}

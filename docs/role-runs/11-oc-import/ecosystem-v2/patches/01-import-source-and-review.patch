@@ -1,0 +1,153 @@
+--- a/src/creation.jsx
++++ b/src/creation.jsx
+@@ -21,6 +21,7 @@
+   source:null, sourceName:'', mapping:{}, name:'', description:'', cover:'', persona:'', memory:'',
+   skills:null, appearance:'cover', uploadedWardrobe:null, list:false,
+ }
++const importDestinations = [['','Skip'],['name','Name'],['description','Description']]
+ const memberDescription = ['An archive courier who preserves stories in the Neon Archive.','A route-finding companion who guides couriers through the Neon Archive.']
+ async function exampleMember(i) {
+   return { ...await loadSample(i), name: 'TINY ' + (i === 1 ? 'Starfarer' : 'Wayfinder'), description: memberDescription[i - 1], world: 'Neon Archive', tags: 'oc, archive', royalty: 5, origin: 'Collection member' }
+@@ -40,6 +41,35 @@
+   if (quoted) throw new Error('The CSV contains an unclosed quoted field.')
+   return rows
+ }
++function parseCharacterCSV(raw) {
++  const [header, ...rows] = parseCSV(raw)
++  if (!header || rows.length === 0) throw new Error('A CSV header and character row are required.')
++  if (rows.length !== 1) throw new Error('Import one character at a time. Split this CSV into files with one data row each.')
++  if (header.some(key => !key) || new Set(header).size !== header.length) {
++    throw new Error('CSV column names must be nonempty and unique.')
++  }
++  const [row] = rows
++  if (row.length !== header.length) throw new Error('The character row must match the CSV header columns.')
++  return Object.fromEntries(header.map((key, index) => [key, row[index]]))
++}
++
++function importReviewRows(draft) {
++  const mappings = Object.entries(draft.mapping)
++  const destinationNames = Object.fromEntries(importDestinations)
++  const rows = mappings.map(([key, target]) => {
++    if (!target) return [key + ' → Skip', 'Remains in the source file']
++    const finalValue = target === 'name' ? draft.name.trim() : draft[target]
++    const sourceValue = target === 'name' ? String(draft.source[key]).trim() : draft.source[key]
++    return [key + ' → ' + destinationNames[target], <>{finalValue || 'Empty'}{finalValue !== sourceValue && <small className="muted"> · Edited after mapping</small>}</>]
++  })
++  for (const [target, label] of importDestinations.slice(1)) {
++    if (draft[target] && !mappings.some(([, destination]) => destination === target)) {
++      rows.push([label + ' · no mapped source', target === 'name' ? draft.name.trim() : draft[target]])
++    }
++  }
++  return rows
++}
++
+ async function parseMembers(files) {
+   const path = f => f.webkitRelativePath || f.name
+   const table = files.find(f => /\.csv$/i.test(f.name))
+@@ -81,6 +111,7 @@
+   if (!steps) return <main className="wrap"><Notice>Choose a creation path.</Notice><Button to="/so/home">Soulidity home</Button></main>
+   const previewStep = kind === 'import' ? 3 : 2
+   const current = Math.min(d.step, previewStep)
++  const importSourceReady = !!(d.source && d.sourceName && Object.keys(d.mapping || {}).length)
+   const isCollection = kind === 'collection'
+   const canLayer = ['create','import','member','join'].includes(kind)
+   const layered = canLayer && d.appearance === 'layers'
+@@ -108,6 +139,7 @@
+   }
+   async function parseImport(file) {
+     setWorking(true)
++    setError('')
+     set(emptyImportSource)
+     try {
+       await readImport(file)
+@@ -123,9 +155,7 @@
+     const raw = await file.text()
+     let parsed
+     if (d.sourceType === 'CSV row') {
+-      const [cols, row] = parseCSV(raw)
+-      if (!cols || !row) throw new Error('A CSV header and character row are required.')
+-      parsed = Object.fromEntries(cols.map((k,i) => [k,row[i] || '']))
++      parsed = parseCharacterCSV(raw)
+     } else {
+       try { parsed = JSON.parse(raw) } catch { throw new Error('Invalid JSON. Fix the source file and select it again.') }
+     }
+@@ -143,7 +173,7 @@
+     const appearanceStep = kind === 'import' ? 2 : 1
+     if (current === appearanceStep && !validate(validAppearance,'Enable the wardrobe and complete at least one Slot with an uploaded PNG.')) return
+     if (kind === 'import') {
+-      if (current === 1 && !validate(d.source, 'Select and parse a valid source file.')) return
++      if (current === 1 && !validate(importSourceReady, 'Select and parse a valid source file.')) return
+       if (current === 2 && !validate(d.name.trim() && d.cover && d.persona.trim() && d.memory.trim(), 'Complete the name, cover, persona, and founding memory.')) return
+     } else if (kind === 'join') {
+       if (current === 0 && !validate(d.nftId === originalNft.id, 'Select an NFT to continue.')) return
+@@ -157,6 +187,7 @@
+   }
+   function begin() {
+     if (!eligible) return app.wallet()
++    if (kind === 'import' && !importSourceReady) return jump(1)
+     if (!validate(validAppearance,'Return to Living Content and complete the wardrobe setup.')) return
+     if (d.list && !layered && !validate(Number.isFinite(d.listPrice) && d.listPrice > 0 && d.listPrice <= 100, 'Enter a listing price between 0 and 100 demo USDC.')) return
+     const origin = { create: 'Direct create', import: 'Import', join: 'Personal Join', member: 'Collection member', collection: 'Collection' }[kind]
+@@ -206,7 +237,7 @@
+         </section>}
+         {(current === 0 && !['import','join'].includes(kind) || current === 2 && kind === 'import') && <section className="panel stack">
+           {kind === 'import' && <><Row><h3>Field mapping</h3><Button size="sm" variant="outline" onClick={() => jump(1)}>Change source</Button></Row>
+-            {Object.entries(d.mapping).map(([k,v]) => <div key={k} className="mapping"><span><strong>{k}</strong><small>{String(d.source?.[k])}</small></span><Field aria-label={'Map ' + k} label="Destination" options={[['','Skip'],['name','Name'],['description','Description']]} value={v} onChange={target => {
++            {Object.entries(d.mapping).map(([k,v]) => <div key={k} className="mapping"><span><strong>{k}</strong><small>{String(d.source?.[k])}</small></span><Field aria-label={'Map ' + k} label="Destination" options={importDestinations} value={v} onChange={target => {
+               const mapping = Object.fromEntries(Object.entries(d.mapping).map(([from,to]) => [from,from === k ? target : to === target ? '' : to]))
+               set({ mapping, name: '', description: '', ...mapped(d.source,mapping) })
+             }} /></div>)}
+@@ -258,6 +289,10 @@
+           <div className="select-asset"><Art src={d.cover} alt="" /><span><strong>{d.name}</strong><small>{d.description}</small></span><Badge color="success">Ready</Badge></div>
+           <Meta rows={[[ 'Path',name ],['Owner',roles[app.state.role].name],['Royalty',d.royalty + '%'], ...(kind === 'join' ? [['Original NFT',d.nftId]] : []), ...(kind === 'import' ? [['Source file',d.sourceName]] : []),
+             ...(isCollection ? [['Capacity',d.capacity],['Member floor',currency(d.floor)],['Collection Right',d.tradable ? 'Tradable' : 'Permanently bound'],['Members',d.batchMode === 'bulk' ? d.members.length : 0]] : [])]} />
++          {kind === 'import' && importSourceReady && <section className="stack" aria-label="Import field mapping">
++            <h3>Import field mapping</h3>
++            <Meta rows={importReviewRows(d)} />
++          </section>}
+           {isCollection ? d.batchMode === 'bulk' && d.members.map((m,i) => <details className="preview-detail" key={i}><summary>{i + 1} · {m.name} <Badge color="success">Ready</Badge></summary><div className="split"><Art src={m.cover} alt={m.name}/><div><pre>{m.persona}</pre><pre>{m.memory}</pre></div></div></details>)
+             : <div className="fields two"><details className="preview-detail"><summary>Soul Character</summary><pre>{d.persona}</pre></details><details className="preview-detail"><summary>Founding Memory</summary><pre>{d.memory}</pre></details></div>}
+           {layered && <div className="stack">
+@@ -270,7 +305,7 @@
+         </section>}
+         {error && <Notice variant="warning">{error}</Notice>}
+         <FormActions onBack={() => current > 0 ? jump(current - 1) : app.nav(target ? '/so/collection/' + target : '/so/home')} back={current ? 'Back' : 'Cancel'}>
+-          {pending ? <Button to={'/request/' + pending.id}>Resume saved request</Button> : <Button type="submit" disabled={working}>{current === previewStep ? 'Review fees & continue' : 'Continue'} <ArrowRight size={15} /></Button>}
++          {pending ? <Button to={'/request/' + pending.id}>Resume saved request</Button> : <Button type="submit" disabled={working || (kind === 'import' && current === 1 && !importSourceReady)}>{current === previewStep ? 'Review fees & continue' : 'Continue'} <ArrowRight size={15} /></Button>}
+         </FormActions>
+       </form>}
+     </main>
+--- a/qa/journey-integrated.mjs
++++ b/qa/journey-integrated.mjs
+@@ -673,8 +673,16 @@
+     await c.click('Change source')
+     await c.file('Source file',{ name:'replacement.json',mimeType:'application/json',buffer:Buffer.from('{broken') })
+     await c.see(/Could not parse replacement.json/)
++    assert.equal(await c.button('Continue').isDisabled(),true)
++    await c.click('Back')
++    await c.pick('Source format','CSV row')
+     await c.click('Continue')
+-    await c.see('Select and parse a valid source file.')
++    await c.file('Source file',{name:'two-characters.csv',mimeType:'text/csv',buffer:Buffer.from('name,description\nFirst,One\nSecond,Two\n')})
++    await c.see(/Import one character at a time/)
++    assert.equal(await c.button('Continue').isDisabled(),true)
++    await c.click('Back')
++    await c.pick('Source format','JSON file')
++    await c.click('Continue')
+     await c.file('Source file','docs/role-runs/11-oc-import/fixtures/lantern-keeper-oc.json')
+     await c.see('Parsed 3 fields from lantern-keeper-oc.json.')
+     await c.click('Continue')
+@@ -684,7 +692,12 @@
+     await c.pick('Map short_bio','description')
+     await c.click('Load sample content')
+     await c.page.waitForFunction(() => document.querySelector('textarea')?.value.includes('Core Truths') || [...document.querySelectorAll('textarea')].some(el => el.value.includes('Core Truths')))
+-    const soul = await createSoul(c,'Import Soul')
++    await c.click('Continue')
++    const mapping = c.page.getByRole('region',{name:'Import field mapping'})
++    await mapping.getByText('character_title → Name',{exact:true}).waitFor()
++    await mapping.getByText('world_note → Skip',{exact:true}).waitFor()
++    await c.click('Review fees & continue')
++    const soul = (await c.settle('Import Soul',2)).results.soulId
+     const imported = await holding(c,soul)
+     await c.page.screenshot({path:evidence + '/11-import-owned.png',animations:'disabled'})
+     await imported.getByRole('button',{name:'Manage',exact:true}).click()
