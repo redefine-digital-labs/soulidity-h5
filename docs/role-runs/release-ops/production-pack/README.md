@@ -15,13 +15,23 @@
 
 独立验收提供的历史 P1 `create_equipment_v8` 严格模拟也已核指纹。精确 checkpoint `346280332`，未签名交易 SHA `159f59ba57da4428df8580a9d732dafa020a03583cdaf09f3ed0be52c665c9c4`，Gas 预算 50,000,000 MIST，模拟净 Gas 为 100,000 + 18,452,800 − 6,337,766 = **12,215,034 MIST**。该结果只证明旧 P1 装备创建可模拟成功。新 Pack、交割及升级费用按实际候选和真实对象重新组装，不沿用演示金额或此预算。原始证据路径与 SHA 记录在 [机器状态](release-state.json)。
 
+后续独立只读核到 checkpoint `346285091`，A 有 2.046103396 SUI、原生 USDC 余额 0，reference Gas price 为 100 MIST。已准确找到与 P1 及当前 Runtime 对应的 UpgradeCap，所列五个特定 Cap 均 policy 0；这证明当时的链上权属，具体升级交易仍需持有人审核。钱包 Cap 分页尚未穷尽，不据此推断其他 Cap 不存在。[所选样例与精确 Cap](release-authority-selected.json)
+
+原 Soul 的准确谱系是 monolith `0x5e3e…09bb9`、Core `0xe1e6…645b5f`、Runtime `0x3c2d…83710`、Output `0x4a10…b80d7`。另一组 `3756/b59/5c931` 不可代替所选 Soul 组装。独立读回 checkpoint `346287418` 还闭合了实际托管链：Soul → 动态字段 `0x1576…472a9` → 根 Kiosk `0x8ccc…e92` → A；根 Kiosk 与 State 的 current_kiosk_id 一致，中间字段的 name/value 均为同一 Soul。[父链原始证据](p1-kiosk-chain-live.json)
+
 ## 候选与接续
 
 唯一正式前端整合目录为 `/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/source`，分支 `codex/pack-wardrobe-production-20261117`，来源基线 `e8afd0a`。本轮观察 CHECKPOINT 为 `IMPLEMENTING`。正式工程独占此目录，配套责任线在各自隔离分支提供 SDK/Move 增量。[已验 H5 到正式工程映射](https://github.com/redefine-digital-labs/soulidity-h5/blob/a3e060fd5873f7db1f61827d3ab43a4a6bbe9baf/docs/role-runs/integration/ecosystem-v2/production-0d5e420/README.md)
 
-收到 CHECKPOINT / HANDOFF 后，发布线依 [SPEC](SPEC.md) 固定源归档、配置和整组包图，核存量对象兼容与明确迁移、独立回归及准确模拟，沿既有通道先建候选并读回不可变域名。主网升级、注册及 Gate 激活须取得持有人对精确交易的确认和实际回执，随后才开放依赖这些能力的正式写入口。公开橱窗若能独立放行，同样需真实权限、owner epoch 变化关闭及无副作用试穿的测试与制品证据。
+正式工程已提交 `0b9b5a888317051c46de628f5088141176230ec6`，报告 158 项回归及 web 类型检查通过，生产构建、Commerce funding、新托管 reader 和橱窗仍在整合。此提交只作可审阅增量，等待最终 HANDOFF 再 stage。Pack 线已提交 `a27e9aca44b423013f2b3050f8b3eccd7cee964a`，Runtime 后续仍在对齐；不以此代替整组冻结、主网升级或业务验收。
 
-独立验收已建立 P00–P19 矩阵和逐笔执行单，并一次性请求本轮 A/B 公开地址及可交易 Soul。已有历史地址只用于只读诊断。本轮买 Pack、挂牌、同一 Soul 交割及撤销的新规则真钱包结果仍待验。
+用户最新要求已发给「Soulidity 合约拆包与发布验证长期工程」和「Soulidity 用户旅程工程」，分别负责合约准备与唯一官网候选联调。Create／原交易恢复／两份原文冷重开，与历史 P1 同 Soul 换装保存冷重开分开记证，详见 [首轮执行单](first-round-execution.md)。P1 本轮仍缺配套正式部署的真钱包冷重开验收。
+
+合约线另报告具体升级兼容问题：历史 Soul 的 `grant::issue` 为六参数，官网源码对应入口增加 ProtocolGate 后为七参数，不能直接作为该谱系的兼容升级。合约线正将本轮增量移植到保留旧 ABI 的 11-09 P1 基线，再做 VM 和升级预检。最终 Native 产物必须采用修正后的精确合约候选。
+
+收到 CHECKPOINT / HANDOFF 后，发布线依 [SPEC](SPEC.md) 固定源归档、配置和整组包图，核存量对象兼容与明确迁移、独立回归及准确模拟，沿既有通道先建候选并读回不可变域名。主网升级、注册及 Gate 激活须取得持有人对精确交易的确认和实际回执，随后才开放依赖这些能力的正式写入口。原现网旧制品若不兼容新对象或请求，先冻结并验证同一新 SDK/reader 配套闭写的回退制品。公开橱窗若能独立放行，同样需真实权限、owner epoch 变化关闭及无副作用试穿的测试与制品证据。
+
+独立验收已建立 P00–P19 矩阵和逐笔执行单。用户后续明确登记 A 为 `0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f`，并同意使用历史 Soul `0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59`。B 的完整地址仍待候选就绪后补充。用户要求先等相邻实施依赖齐备，再开展独立验收。A 和 Soul 无需重问，具体有价交易仍需逐笔审核。本轮买 Pack、挂牌、同一 Soul 交割及撤销的新规则真钱包结果仍待验。
 
 ## 复跑与现场边界
 

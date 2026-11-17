@@ -1,0 +1,147 @@
+{
+  "scope": "Read-only release authority for known production/P1 packages; ownership does not grant signing approval",
+  "checkpoint": {
+    "sequenceNumber": 346285091,
+    "digest": "2gw3tnaT5W1V4J5dDmpgSseTCV9ruTpXbC7PDkmX3vR7",
+    "timestamp": "2026-11-17T17:37:23.699Z",
+    "epoch": {
+      "epochId": 1314
+    }
+  },
+  "chainIdentifier": "4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S",
+  "walletA": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+  "balanceMIST": "2046103396",
+  "usdcBalanceRaw": "0",
+  "referenceGasPriceMIST": "100",
+  "upgradeCaps": {
+    "currentRuntime": {
+      "package": "0x3756f1b2788909abd22c7ed471999c8407be97e6c834cd4e32c8e7dcb67102ca",
+      "id": "0xa161df3ec1d45fade21a95ec0d447388706b0e2c77dcdc0cad9ffe250e2388c6",
+      "version": 1,
+      "digest": "928SYr3bDucyyB4nFwfAKkrGCiCZXHhLXQFwbaerJsiY",
+      "layout": {
+        "id": "0xa161df3ec1d45fade21a95ec0d447388706b0e2c77dcdc0cad9ffe250e2388c6",
+        "package": "0x3756f1b2788909abd22c7ed471999c8407be97e6c834cd4e32c8e7dcb67102ca",
+        "version": "1",
+        "policy": 0
+      }
+    },
+    "p1Runtime": {
+      "package": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710",
+      "id": "0xc5d9248832ab8e633fec7a14ea4437d391285b1492a9dfca565ebd1b8cf7cbbf",
+      "version": 1,
+      "digest": "3zcU3FTKNKR535CRqEBFk3JqwhcoBq6g2W1qinK8i2VR",
+      "layout": {
+        "id": "0xc5d9248832ab8e633fec7a14ea4437d391285b1492a9dfca565ebd1b8cf7cbbf",
+        "package": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710",
+        "version": "1",
+        "policy": 0
+      }
+    },
+    "p1Monolith": {
+      "package": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9",
+      "id": "0x57bee7ad5422e4aee8c4bfa7ab8fc95d55d67cfc2d551751a79280526483ab25",
+      "version": 1,
+      "digest": "6e3ArsJgYe5Kbhx1YA3XVMfRQoMLbY17bPnnffxiGXzX",
+      "layout": {
+        "id": "0x57bee7ad5422e4aee8c4bfa7ab8fc95d55d67cfc2d551751a79280526483ab25",
+        "package": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9",
+        "version": "1",
+        "policy": 0
+      }
+    },
+    "p1Release": {
+      "package": "0x9a20a0aad304d6e3e87830aa27ed3601cb8e48189a618f441aa5a1c5602bdc9d",
+      "id": "0x350fbaab9588ffad42c72a9c0b45315a2e32735406935ded4dad6c16a04997b3",
+      "version": 1,
+      "digest": "6eCafoJXr35Xf3kEWn3uqZfUaFTF4arrB7SVXSycAr2C",
+      "layout": {
+        "id": "0x350fbaab9588ffad42c72a9c0b45315a2e32735406935ded4dad6c16a04997b3",
+        "package": "0x9a20a0aad304d6e3e87830aa27ed3601cb8e48189a618f441aa5a1c5602bdc9d",
+        "version": "1",
+        "policy": 0
+      }
+    },
+    "p1Output": {
+      "package": "0x4a10df716f3c2c451e1a8130c40dce8231778d230e4513eecd2f3a1feb5b80d7",
+      "id": "0x532386fd0e4424ba448abcfb0ec637ff699cc1e7f46cc0a3281a98fcc7ad7a8a",
+      "version": 1,
+      "digest": "4ZkngxaDJ7KmZogqTRbPo3WhAFZHa8fH94EZGJVXatCj",
+      "layout": {
+        "id": "0x532386fd0e4424ba448abcfb0ec637ff699cc1e7f46cc0a3281a98fcc7ad7a8a",
+        "package": "0x4a10df716f3c2c451e1a8130c40dce8231778d230e4513eecd2f3a1feb5b80d7",
+        "version": "1",
+        "policy": 0
+      }
+    }
+  },
+  "enumerationComplete": false,
+  "selectedSoul": {
+    "address": "0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59",
+    "version": 1076811453,
+    "digest": "Gp3ooDWLbN4qjvBq2yHvrA8aZceNCZzfmftz3WQKEjbW",
+    "owner": {
+      "__typename": "ObjectOwner"
+    },
+    "asMoveObject": {
+      "contents": {
+        "type": {
+          "repr": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9::soul::Soul"
+        },
+        "json": {
+          "id": "0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59",
+          "version": "1",
+          "name": "Wardrobe QA Azure",
+          "description": "A synthetic geometric character for testing the Gear slot and wallet-owned wardrobe workflow.",
+          "image_url": "walrus://tLHsV96553oFdLIy4ZltSMgqj6_dm4LdVTEJNyPOaac",
+          "provenance_kind": 3,
+          "origin_ref": null,
+          "creator": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f"
+        }
+      }
+    }
+  },
+  "selectedState": {
+    "address": "0xe0c48e62bead5e9f5bd4032a3350ab9421bfc579ec6d29247cc00d70da4addb6",
+    "version": 1076811453,
+    "digest": "DFbsS9DmNVkEwpFGJ1vHdfpsJsqBtzYFLaztUYSBLwVo",
+    "owner": {
+      "__typename": "Shared"
+    },
+    "asMoveObject": {
+      "contents": {
+        "type": {
+          "repr": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9::soul::SoulState"
+        },
+        "json": {
+          "id": "0xe0c48e62bead5e9f5bd4032a3350ab9421bfc579ec6d29247cc00d70da4addb6",
+          "version": "1",
+          "soul_id": "0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59",
+          "creator": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+          "creator_royalty_bps": 250,
+          "current_owner": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+          "current_kiosk_id": "0x8ccce3a01f91385b7578d0fa5899b0b6cfe36ed3cb1e58324f57c09fd7834e92",
+          "ownership_epoch": "0",
+          "grant_capacity": "1",
+          "active_grants": {
+            "id": "0x49b16db32defdd4b0ccf56626e7109ae625330445e4c9da33b289aac70365527",
+            "size": "0"
+          },
+          "active_grant_ids": {
+            "id": "0x9c02657ff2cd0f2d9c38a3154ed331783a68c0cd0530b695eea549935bcf9d5b",
+            "size": "0"
+          },
+          "active_grant_count": "0",
+          "content_id": "0x3a0d22b498320bdab3c837d0695236c9e688c018d455a4d09ad94dec5b999360",
+          "config_ext": {
+            "id": "0xc4f517fc4fd6e7fbabc0feee31d118d976841e5fa643317884ff44cab741154c",
+            "size": "4"
+          },
+          "collection_id": null,
+          "access_list_id": "0xca7369948fa5c8cff57fd33f3a01484f025db3033040eff396b2bc17baf7fe0f",
+          "is_listed": false
+        }
+      }
+    }
+  }
+}

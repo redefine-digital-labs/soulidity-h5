@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-11-17T17:49:49.039Z",
+  "scope": "Read-only Sites identity and owner-only audience; existing source opened, no version saved or deployed",
+  "sites": [
+    {
+      "id": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+      "title": "Soulidity · 18 角色旅程 H5",
+      "slug": "soulidity-18-role-journeys-h5",
+      "role": "owner",
+      "accessMode": "custom",
+      "accessRevision": 1,
+      "roles": [
+        "owner"
+      ],
+      "groups": 0,
+      "editors": 0,
+      "version": 3,
+      "url": "https://soulidity-18-role-journeys-h5.hixiaopai.chatgpt.site",
+      "status": "active"
+    },
+    {
+      "id": "appgprj_6af135775d548191bbc1cfe47e361d58",
+      "title": "Animacraft × Soulidity · Journey Preview",
+      "slug": "animacraft-soulidity-full-journey-h5",
+      "role": "owner",
+      "accessMode": "custom",
+      "accessRevision": 1,
+      "roles": [
+        "owner"
+      ],
+      "groups": 0,
+      "editors": 0,
+      "version": 6,
+      "url": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site",
+      "status": "active"
+    }
+  ],
+  "sourceOpening": {
+    "project_id": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+    "checkout_path": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/h5-clarity-sites-source/.sites-checkout",
+    "commit_sha": "a26b1ad260d0482260127ba95b636757f3aef5ae"
+  }
+}

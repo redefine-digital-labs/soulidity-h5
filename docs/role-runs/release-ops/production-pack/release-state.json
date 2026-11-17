@@ -1,6 +1,6 @@
 {
   "schema": "soulidity.production-pack.release-state.v1",
-  "observedAt": "2026-11-17T17:27:09.974209+00:00",
+  "observedAt": "2026-11-17T18:00:03.411877+00:00",
   "authorization": {
     "thread": "01a1be38-2e58-77d3-8399-3f4b86bf525a",
     "turn": "01a1ea7a-cc1f-7281-ab2c-dd8c18b88599",
@@ -94,24 +94,29 @@
     "Explicit compatibility/migration for existing Souls, Items, wallet Pack passes and original requests",
     "Exact staged artifact and public production config",
     "Holder-reviewed mainnet rollout, registrations and activations",
-    "A/B public addresses, selected tradeable Soul and real Pack/item/admission test objects",
+    "Wallet B public address after candidate readiness, and real Pack/item/admission test objects",
     "Actual per-transaction currency, price, budget and simulation",
     "Official hosted and holder-signed A/B acceptance on same deployment"
   ],
   "localRuntimeEvidence": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17",
   "checksums": {
-    "README.md": "bfd04e36be3011237d79473eea566cd9685150d3034cad473304002b4cccffa2",
-    "SPEC.md": "24b63367871150ace57af43aacfb7e5a9ac01f656027c576d46780f8dd70ac75",
+    "README.md": "6dbcec96bba6751e3a6221d040c89397bc8e436f3f1498e8905c4cf99c49ac9f",
+    "SPEC.md": "018c8bdf64076c17aebd3f0f0e1161faf24d66da244ba09692a0534fdb1af068",
     "baseline-current-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "baseline-rollback-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "current-expected.json": "a4b5a7af95b886741d640f9720382197eb1ced0651a7e10501736e52a587ccf1",
+    "first-round-execution.md": "3534ac4025f9529cdad7a6614a5eabdfa466276d95f8b279329a04e2a888f39f",
     "immutable-current-browser-assets.json": "1c17588cdb4e18a515814d0c6c477a3b3ad0b598489303b5ade48321f8a442c6",
     "official-assets-live.json": "7bfc61d8ab634c27cce34dfb5d7556f2cf5b6c66b5470815653eb69d61bb66ec",
+    "p1-kiosk-chain-live.json": "fe0a2b7267920b339b8fce35c82ed7594be9bb6cbd0519ef0b13da436fd5e898",
+    "p1-kiosk-chain-query.json": "5aedfa63fe8110371675c1b72271cdaafa2fa5331e29e42b0380c780776e0442",
     "pack-pass-live-query.json": "7703c3e5f5458c4e239281fd49a07c5be63491dd15c377c620c285cb37fecba7",
     "pack-pass-live.json": "5de6d0fa987d5b3fbf731f5fc426e04d7a19bb7f1d9488cafee9fe56a312a933",
     "predecessor-browser-assets.json": "df806e574f1261c563cdfbe0a3d19ec7b7466317031c83bad00a5f143414e4c7",
     "predecessor-expected.json": "a10e8a28d85f3ed207bb0ad5b44d6e8996696755a0c338897279565d6e6c02a9",
     "read-browser-fingerprints.mjs": "279de6f5f4df38673dee3a660707adbd82dcc9aa8aa89a987eb9964101d8cd4f",
+    "release-authority-selected.json": "e0de6cd6236bd68203a3f639a345604fdc4f899fdf1aef11060b1a4762e994e1",
+    "rollout-order.md": "c4f80a0b16ce8f163ba535f4ddaf70fbaa8e1fb129fd62c372a4266a1b3a90df",
     "vercel-project-live.json": "69d4bf30aa96889257964811768f5228e3e390b2242037c898e2e7e1b33bb690",
     "verify-deployment.mjs": "3cf4e1aa1092e7d7c62752938203e83919d51c37871b875577fe69296bbdd896"
   },
@@ -127,5 +132,45 @@
       "difference": "Do not require six new homepage journeys on the historical predecessor; same nine pages at two widths",
       "passedLog": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17/rollback-browser-corrected.log"
     }
+  },
+  "confirmedReviewSubjects": {
+    "sourceThread": "01a1c121-d3ac-71a1-9bc6-8015e3a4ea39",
+    "sourceTurn": "01a1ea7c-2b48-7c03-ad6b-fc4ba31300c1",
+    "walletA": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+    "soulId": "0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59",
+    "walletB": null,
+    "exactPricedTransactionsApproved": false,
+    "userSequencing": "Wait for paired implementation and release handoff before independent acceptance; do not request A or Soul again",
+    "kioskId": "0x8ccce3a01f91385b7578d0fa5899b0b6cfe36ed3cb1e58324f57c09fd7834e92"
+  },
+  "implementationIncrements": {
+    "frontend": {
+      "commit": "0b9b5a888317051c46de628f5088141176230ec6",
+      "reportedBy": "01a148ad-a1f7-7c90-972e-73f22405bb81",
+      "regressionsReportedPassed": 158,
+      "webTypecheckReportedPassed": true,
+      "finalHandoffReceived": false,
+      "productionBuildPending": true
+    },
+    "pack": {
+      "commit": "a27e9aca44b423013f2b3050f8b3eccd7cee964a",
+      "finalPairedRuntimeFrozen": false
+    },
+    "nativeUpgradeCompatibility": {
+      "reportedBy": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
+      "status": "REBASING_ON_COMPATIBLE_P1_SOURCE",
+      "originalGrantIssueParameters": 6,
+      "websiteSourceGrantIssueParameters": 7,
+      "finalVmAndUpgradeSimulationPending": true
+    }
+  },
+  "firstRoundExecution": {
+    "document": "first-round-execution.md",
+    "lead": "01a148ad-a1f7-7c90-972e-73f22405bb81",
+    "contractReadiness": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
+    "signingReady": false,
+    "p1ColdReopenAccepted": false,
+    "j1CreateAndRawContentColdReopenAccepted": false,
+    "separateNewCreateAndHistoricalP1Soul": true
   }
 }
