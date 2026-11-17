@@ -277,7 +277,7 @@ const incompatibleCases = [
     [go('查看交割核对','B04.13/offer')]),
 ]
 
-const newC03Basis = '产品规则 6942c3c · 新冻结复验待收'
+const newC03Basis = '产品规则 6942c3c · 冻结 H5 fa692e8'
 const newC03Cases = [
   scene('I05.08','历史撤销 · 已装随 Soul 交割',newC03Basis,'OC Owner → Market Buyer','/so/mine/souls',
     '原 Revoked Item 随同一 Soul 保留当前穿戴。',
@@ -314,4 +314,4 @@ const newC03Cases = [
     'Review issuance',[go('查看兼容直发','I04.08/publish')]),
 ]
 
-export const scenarios = [...packCases,directPack,sellPackSoul,...itemApprovalCases,...itemRevocationCases,...newC03Cases,...incompatibleCases]
+export const scenarios = [...packCases,directPack,sellPackSoul,...itemApprovalCases,...itemRevocationCases,...newC03Cases.map(item => ({...item,build:'frozen-c03'})),...incompatibleCases]

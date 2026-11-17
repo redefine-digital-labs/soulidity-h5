@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-17T05:43:22.968Z",
+  "origin": "http://127.0.0.1:8978/",
+  "testedCommit": null,
+  "sourceBase": "d7345b14c284c4ea52817295fcef3f0bc0eea854",
+  "purpose": "working-tree diagnostic",
+  "fingerprints": {
+    "app": "482a2ed6ac58f8efa0bafdcbc307a460b489266dafdcfa87d8a2cfaee501ec0b",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+  },
+  "fixture": {
+    "sha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+    "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+    "soulId": "SOUL-DEMO-TINY",
+    "productId": "PRODUCT-00102",
+    "itemId": "ITEM-00105",
+    "revoke": "REQ-00108"
+  },
+  "chrome": "157.0.8103.79",
+  "results": [
+    {
+      "branch": "issuer",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "passed": true,
+      "readback": {
+        "revokedRequest": "REQ-00108",
+        "issuedCount": 1,
+        "productController": "buyer",
+        "receiptWallet": "creator",
+        "wrongWalletReadBlocked": true
+      }
+    },
+    {
+      "branch": "worn",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "readback": {
+        "listing": "REQ-00109",
+        "purchase": "REQ-00110",
+        "price": 14,
+        "formerOwnerCannotManage": true,
+        "retained": "ITEM-00105",
+        "changedBody": "b",
+        "newPlacementBlocked": true
+      }
+    },
+    {
+      "branch": "stored",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "readback": {
+        "listing": "REQ-00110",
+        "purchase": "REQ-00111",
+        "price": 14,
+        "formerOwnerCannotManage": true,
+        "stored": "ITEM-00105",
+        "newPlacementBlocked": true
+      }
+    },
+    {
+      "branch": "returned",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "readback": {
+        "listing": "REQ-00111",
+        "purchase": "REQ-00112",
+        "price": 14,
+        "formerOwnerCannotManage": true,
+        "sellerWalletItem": "ITEM-00105"
+      }
+    },
+    {
+      "branch": "wrong-version",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "readback": {
+        "item": "ITEM-00105",
+        "makerVersion": 1,
+        "otherSoul": "SOUL-00112",
+        "otherMakerVersion": 2,
+        "newPlacementBlocked": true
+      }
+    },
+    {
+      "branch": "loadout",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "readback": {
+        "loadout": "LOOK-00110",
+        "saveRequest": "REQ-00109",
+        "item": "ITEM-00105",
+        "newPlacementBlocked": true
+      }
+    },
+    {
+      "branch": "direct",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "readback": {
+        "product": "PRODUCT-00110",
+        "issue": "REQ-00111",
+        "item": "ITEM-00112",
+        "holder": "player",
+        "soul": "SOUL-DEMO-TINY",
+        "makerVersion": 1,
+        "equipped": "ITEM-00112",
+        "revokedItemStored": "ITEM-00105",
+        "selectableParts": [
+          "body",
+          "gear"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

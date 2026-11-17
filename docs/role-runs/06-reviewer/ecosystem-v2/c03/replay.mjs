@@ -421,6 +421,13 @@ const cases = {
 const selected = requested.length ? requested : Object.keys(cases)
 const requestedWidth = process.env.C03_WIDTH && Number(process.env.C03_WIDTH)
 assert(!process.env.C03_WIDTH || [320,390,1440].includes(requestedWidth),'C03_WIDTH must be 320, 390 or 1440')
+const writeResults = () => writeFile(join(out, 'results.json'), JSON.stringify({
+  date: new Date().toISOString(), origin, testedCommit: workingTree ? null : manifest.commit,
+  sourceBase: workingTree ? manifest.sourceBase : undefined,
+  purpose: workingTree ? 'working-tree diagnostic' : 'frozen browser run',
+  fingerprints: readbackHashes, fixture: { sha256: fixtureSha, sourceGit, soulId, productId, itemId, revoke },
+  chrome: browser.version(), results, errors,
+}, null, 2) + '\n')
 try {
   for (const name of selected) {
     assert(cases[name], 'Unknown branch: ' + name)
@@ -444,17 +451,11 @@ try {
       console.error('FAIL', name, error.message)
       await c.screenshot('failed').catch(() => {})
     } finally {
+      await writeResults()
       await context.close()
     }
   }
 } finally {
   await browser.close()
 }
-await writeFile(join(out, 'results.json'), JSON.stringify({
-  date: new Date().toISOString(), origin, testedCommit: workingTree ? null : manifest.commit,
-  sourceBase: workingTree ? manifest.sourceBase : undefined,
-  purpose: workingTree ? 'working-tree diagnostic' : 'frozen browser run',
-  fingerprints: readbackHashes, fixture: { sha256: fixtureSha, sourceGit, soulId, productId, itemId, revoke },
-  chrome: browser.version(), results, errors,
-}, null, 2) + '\n')
 if (results.some(row => !row.passed) || errors.length) process.exitCode = 1

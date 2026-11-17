@@ -41,10 +41,11 @@ function render() {
   el('scene-title').textContent = screen.title
   el('goal').textContent = screen.goal ?? item.goal
   el('scope').textContent = item.check
+  const frozen = (screen.build ?? item.build) === 'frozen-c03'
   const candidate = screen.build !== 'history' && item.basis.startsWith('本地候选')
-  const port = candidate ? 8807 : 8806
+  const port = frozen ? 8980 : candidate ? 8807 : 8806
   el('h5-entry').href = 'http://127.0.0.1:' + port + '/' + (route.startsWith('?') ? '' : '#') + route
-  el('h5-entry').textContent = candidate ? '打开本地候选入口 ↗' : '打开历史 H5 参照 ↗'
+  el('h5-entry').textContent = frozen ? '打开冻结 H5 入口 ↗' : candidate ? '打开本地候选入口 ↗' : '打开历史 H5 参照 ↗'
   el('steps').replaceChildren(...item.screens.map(s => {
     const stepLink = link(s.label, hash(item.id,s.id))
     if (s === screen) stepLink.setAttribute('aria-current','step')
