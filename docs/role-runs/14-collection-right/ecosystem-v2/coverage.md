@@ -2,6 +2,8 @@
 
 旧编号指可区分的角色情境。以下子编号挂回原号，按实际入口、动作、收费、状态、读回或恢复的差异拆分。同一钱包可以同时是作者、卖家、Right 持有人、成员 owner，成交记录仍逐项对账。
 
+[53 项清单中与角色 14 相关的映射](acceptance-map-2026-11-17.md) · [2026-11-17 增量实测](continuation-2026-11-17.md)
+
 **证据标识**：B 为 `05c0cea` 浏览器实测，M 为同一版本的隔离模型探查，S 为拆包候选源码约束，D 为目标设计。B 和 M 均不等于现网验收。新集成 H5 的独立复验在 [handoff.md](handoff.md) 登记。
 
 ## 固定对象后逐轴判定
@@ -25,7 +27,7 @@
 | Q05.02 | 当前 holder，已挂牌。**Change price** → 审核旧/新价 → 确认。 | 本例 18→20，费用 0.02。旧买家报价无确认付款，当前价可见。取消时旧价保持。 | B [改价](prototype/index.html#07-reprice-quote) |
 | Q05.03 | 已挂牌且卖家准备撤单。**Delist** → 复核对象 → 签名 → 市场搜索同 ID。 | H5 费用 0.02；挂牌消失，Right、成员、作者和历史收入仍归其原处。可重新挂牌。 | B [撤单](prototype/index.html#04-delist-quote) |
 | Q05.04 | 失去 Right 的原作者，回详情或钱包 Created by me。 | 仍能在容量内新增；不可编辑他人 Right 报价。历史款查原钱包 Activity。 | B [原作者](prototype/index.html#20-creator-after-transfer) |
-| Q05.05 | 可转移 Right 的新 holder，已交割且未挂牌。 | 新钱包看到正常 **List Collection Right** 能力。日后使用 Q05.01 相同审核，不因作者身份额外授权。 | B [交割后读回](prototype/index.html#43-handoff-same-object)，重新挂牌沿 Q05.01 组件 |
+| Q05.05 | 可转移 Right 的新 holder，已交割且未挂牌。 | 新钱包实际按 25.00 再挂牌并承担 0.02 阶段费。原作者保有新增资格，不能管理该 Right 挂牌。 | B [受让后再挂牌](prototype/index.html#n-right-relist) |
 | Q05.06 | 拆包候选当前 holder 但 Kiosk/Account 不匹配、报价已过有效期或 secondary gate 未就绪。 | 核对网络/账户、订单、快照和环境后再准备。正确 holder 的原撤单/退出路径单独确认。H5 无真链、过期或运营 gate。 | S/D [托管不匹配](prototype/index.html#d-native-custody) · [订单过期](prototype/index.html#d-native-expired) |
 | Q05.07 | 拆包候选订单已经 sold/cancelled，且无 PurchaseCap 留存。 | 终态清理独立于交易所有权。新订单/新支付不可用；读回原事件。清理调用者无法修改 Right/成员。 | S [候选源码](handoff.md#原始依据与待决边界)，H5 无入口 |
 
@@ -50,6 +52,8 @@
 | Q06.15 | 拆包候选按成员成交把 Coin 直接给受益人。 | 逐笔对成交/币种/对象/余额，不能把用户提款和管理员协议金库提款混同。缺原摘要或索引未读回时显示等待验证，保留原单入口。 | S/D [直接结算](prototype/index.html#d-native-direct-paid) |
 | Q06.16 | 仅有历史总额，缺逐笔来源，或确认与索引读回时间不同。 | 在同一钱包保留已知回执与金额。读回未齐明确缺字段/读取状态，不制造 0%、收款人或失败。 | S/D [候选待查入口](prototype/index.html#d-native-direct-paid)；需新冻结候选或生产读回夹具 |
 | Q06.17 | 从角色 13 接续新发行的可转移系列，而非种子。 | 沿实际交接入口保留 Collection ID，买入同一 Right，两个已发行成员和作者权限继续留在原钱包。 | B [同对象交接](prototype/index.html#40-new-collection-receipt) |
+| Q06.18 | 已持成员由原 owner 上传同尺寸 PNG、永久开衣柜、保存当前样式后独立转售。 | 买家用同 Soul 和原 V1 继续实装。原 owner 与 Right holder 均无成员管理权。确认挂牌卸当前可换样式，衣柜能力保持。I14-07 待补可读卸装名称。 | B/D [成员衣柜交割](prototype/index.html#n-upload) |
+| Q06.19 | 新 Right holder 再挂牌，成员在该挂牌尚未成交期间独立成交。 | 仍以当前 holder 发出 0.60。撤 Right 挂牌后原来源可提。成员仍由买家独立穿戴。 | B [挂牌期间分成](prototype/index.html#n-royalty-listed) |
 
 ## Q07 · 永久绑定 Right
 

@@ -1,6 +1,6 @@
 # 14 · Collection Right 交易与收益 · 生态角色第二版
 
-[打开逐屏原型](prototype/index.html) · [情境拆分与不可达条件](coverage.md) · [集成与独立验收交接](handoff.md) · [本轮运行账本](run.json)
+[打开逐屏原型](prototype/index.html) · [情境拆分与不可达条件](coverage.md) · [集成与独立验收交接](handoff.md) · [本轮运行账本](run.json) · [11 月 17 日续审](continuation-2026-11-17.md)
 
 在完整工作树里用浏览器打开 `prototype/index.html`。从图下的同名控件进入下一屏，点图查看原尺寸。
 

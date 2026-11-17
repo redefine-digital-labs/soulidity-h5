@@ -88,12 +88,35 @@ Object.assign(scenes,{
   'd-member-fresh':[proposed,'Q06.11 · 核对当前受益人','新报价保留 SOUL-WAYFINDER、12.00 和 0.60，明确当前 Right 持有人。依候选对应币种和费率计算实际金额。',[['Prepare purchase request → 查看成员确认结果','22a-member-receipt']],'member-fresh.jpg'],
   'd-bound-full':[proposed,'Q07.06 · 区分满额与错钱包','同作者满额，给容量原因与可用收益入口。非作者才走切钱包提示。',[['View royalty activity','38-bound-royalty'],['看非作者','33-bound-outsider']],'bound-full.jpg'],
 });
+
+const continuation = {
+  'n-right-relist':['01-right-relist','Q05.05 · 受让者再次挂牌 Right','Market Buyer 买入 COLL-ARCHIVE 后从同一详情点击 List Collection Right。25.00 为标价，确认阶段费用为 0.02。',[['Continue to wallet review → 批准 → 切 Maker Creator','n-upload'], ['Cancel → 返回已持有详情','17-right-wallet']]],
+  'n-upload':['02-upload-original-layers','Q06.18 · 成员原 owner 上传实际图层','从同一系列打开 Wayfinder。Maker Creator 撤下成员挂牌，从 Set up wardrobe 上传 800 × 800 底图和两个可换 Signal PNG。',[['Review wardrobe setup','n-permanent-review']]],
+  'n-permanent-review':['03-permanent-review','Q06.18 · 永久开启前确认','核对 SOUL-WAYFINDER、保留原封面和槽名。Back 可退出审核。确认走 0.04 和 0.06 两阶段。',[['Back','n-upload'],['Create Soul equipment → 确认两阶段 → Open Wardrobe → Replace selected','n-seller-equipped']]],
+  'n-seller-equipped':['04-seller-amber-confirmed','Q06.18 · 原 owner 实装并刷新读回','Maker Creator 把 Teal 换到 Amber，刷新看 Current。下一步从 Owned 的 Sell 进入同一个 Soul。',[['Soul details → My Souls → Owned → Sell','n-listing-scope']]],
+  'n-listing-scope':['05-member-listing-scope','Q06.18 · 挂牌前核对被卸下的装扮','按 12.00 挂 Wayfinder。现页显示上传件的内部槽及样式编号，无法直接对应衣柜可见标签。确认后卸当前样式，保留永久衣柜。',[['Cancel → 回原 Soul 衣柜','n-seller-equipped'],['Continue to wallet review → 批准 → View Wardrobe','n-listed-readonly'],['看可读卸装范围设计','n-listing-label-design']]],
+  'n-listed-readonly':['06-member-listed-readonly','Q06.18 · 成员已挂牌，衣柜只读','槽为空，底图保留。原 owner 仍持成员。切 OC Owner，从同一 Collection 的成员卡找报价。',[['切 OC Owner → Buy Soul','n-member-quote']]],
+  'n-member-quote':['07-buyer-member-quote','Q06.18 · OC Owner 买独立成员','报价显示原 Soul、绑定 V1 及 0.60 Collection 分成。确认只交割此成员，挂出的 Right 仍为 25.00。',[['Prepare purchase request → 批准 → View asset → Open Wardrobe','n-member-after']]],
+  'n-member-after':['08-buyer-same-wardrobe','Q06.18 · 买家打开同一永久衣柜','原固定成图、原绑定版本和空槽可读。OC Owner 进入同一 Soul 选择 Teal 再装备。',[['Teal signal → Equip selected → 刷新','n-buyer-equipped']]],
+  'n-buyer-equipped':['09-buyer-teal-refresh-390','Q06.18 · 买家保存后刷新有实际装备','390 刷新后 Current · Teal signal 仍在。同一 Soul 归 OC Owner，原上传源的控制仍归 Maker Creator。',[['切 Maker Creator → 重开同一 Wardrobe','n-former-member'],['切 Market Buyer → 查逐笔收益','n-royalty-listed']]],
+  'n-former-member':['10-former-member-owner-390','Q06.18 · 原成员 owner 不再可编辑','Maker Creator 的旧入口要求连接当前成员 owner。源控制或作者身份不会给回此 Soul 的管理。',[['切 Market Buyer','n-right-holder-restricted'],['切 OC Owner → 原 Wardrobe','n-buyer-equipped']]],
+  'n-right-holder-restricted':['11-right-holder-not-member-owner-390','Q06.18 · Right 持有人也不能编辑成员衣柜','Market Buyer 拥有 Right 和对应收益。衣柜管理要求 OC Owner。',[['回原 Collection → View royalty activity','n-royalty-listed']]],
+  'n-royalty-listed':['12-royalty-while-right-listed-390','Q06.19 · Right 挂牌期间仍按当前 holder 入账','成员成交后，Market Buyer 在当前钱包 Activity 看到 0.60。同一 Right 尚未售出，下一步撤 Right 挂牌并查相同来源。',[['回原 Collection → Delist → 批准 → View royalty activity → Withdraw earnings','n-withdrawn']]],
+  'n-withdrawn':['13-right-holder-withdrawn-390','Q06.19 · 撤单后提款，成员可继续使用','Right 仍归 Market Buyer，余额 82.56，已提 0.60，待提归零。回执行的 Withdrawn 保留原请求；成员仍由 OC Owner 保存 Teal。',[['Withdrawn → 原提款回执','n-withdraw-receipt'],['切 OC Owner → 同一成员衣柜','n-buyer-equipped']]],
+  'n-withdraw-receipt':['14-withdraw-receipt-390','Q06.19 · 从同一分成来源打开提款回执','核对当前钱包、原请求、一次确认。回 Activity 或回成员的当前界面。',[['Return to original page','n-withdrawn']]],
+};
+for (const [id,[image,title,info,actions]] of Object.entries(continuation)) {
+  scenes[id]=[actual+' · 11 月 17 日增量',title,info,actions,'../screens/continuation-2026-11-17/'+image+'.jpg'];
+}
+
+scenes['n-listing-label-design']=[proposed,'I14-07 · 按衣柜的名称确认卸装','同一原弹窗的局部补图。审核显示 Signal overlay · Amber signal，随后才确认挂牌。',[['查看原 H5 审核','n-listing-scope'],['继续查看挂牌后的原衣柜','n-listed-readonly']],'sale-readable-uploaded-style.jpg'];
 const branches = [
  ['市场与报价','01-market',['01-market','02-collection','03-right-quote','08-stale-right','08e-right-fresh-quote']],
  ['可转移持有人','04-delist-quote',['04-delist-quote','05-delisted','06-list-quote','07-reprice-quote']],
  ['购买与恢复','09-right-review',['09-right-review','10-right-cancelled','11-wrong-wallet','12-right-declined','13-right-failed','14-right-unknown','15-saved-requests','16-right-success']],
  ['转让前后对账','08a-before-sale-quote',['08a-before-sale-quote','08b-before-sale-receipt','08c-member-owned','08d-before-transfer-member-quote','17-right-wallet','19-new-owner-no-history','21-former-right-revenue','22-member-old-review','24-new-right-revenue','28-new-owner-paid','29-former-owner-paid']],
  ['绑定与成员交易','30-bound-policy',['30-bound-policy','31-bound-launch-review','32-bound-holder','33-bound-outsider','34-bound-not-listed','35-bound-member-launch','36-bound-member-quote','37-bound-capacity-full','38-bound-royalty','39-bound-withdrawn']],
+ ['成员衣柜交割与 Right 再挂牌','n-right-relist',Object.keys(continuation)],
  ['角色 13 → 14 同对象','40-new-collection-receipt',['40-new-collection-receipt','41-role-handoff','42-handoff-right-quote','43-handoff-same-object']],
  ['候选的换手报价','d-member-stale',['d-member-stale','d-member-fresh']],
 ];

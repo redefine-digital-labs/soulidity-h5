@@ -1,0 +1,620 @@
+{
+  "date": "2026-11-17",
+  "browser": "157.0.8103.79",
+  "baseline": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "origin": "http://127.0.0.1:8815",
+  "entry": "http://127.0.0.1:8815/journeys/index.html#14-collection-right",
+  "hashes": {
+    "/app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "/theme.css": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+    "/journeys/index.html": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "/journeys/catalog.json": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+    "/journeys/manifest.json": "7218f9910ed9707dddd753e10bb81127a64cc46b4ff1d134d5b6a10cafa5a580"
+  },
+  "inputs": [
+    "oc/oc-wayfinder.png",
+    "wardrobe-demo/signal-teal.png",
+    "wardrobe-demo/signal-amber.png"
+  ],
+  "screens": {
+    "01-right-relist": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "wallet": "Market Buyer",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "02-upload-original-layers": {
+      "route": "#/so/wardrobe-setup/SOUL-WAYFINDER",
+      "wallet": "Maker Creator",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "03-permanent-review": {
+      "route": "#/so/wardrobe-setup/SOUL-WAYFINDER",
+      "wallet": "Maker Creator",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "04-seller-amber-confirmed": {
+      "route": "#/so/wardrobe/SOUL-WAYFINDER",
+      "wallet": "Maker Creator",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "05-member-listing-scope": {
+      "route": "#/so/soul/SOUL-WAYFINDER/sell",
+      "wallet": "Maker Creator",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "06-member-listed-readonly": {
+      "route": "#/so/wardrobe/SOUL-WAYFINDER",
+      "wallet": "Maker Creator",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "07-buyer-member-quote": {
+      "route": "#/so/soul/SOUL-WAYFINDER",
+      "wallet": "OC Owner",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "08-buyer-same-wardrobe": {
+      "route": "#/so/wardrobe/SOUL-WAYFINDER",
+      "wallet": "OC Owner",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "09-buyer-teal-refresh-390": {
+      "route": "#/so/wardrobe/SOUL-WAYFINDER",
+      "wallet": "OC Owner",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    },
+    "10-former-member-owner-390": {
+      "route": "#/so/wardrobe/SOUL-WAYFINDER",
+      "wallet": "Maker Creator",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    },
+    "11-right-holder-not-member-owner-390": {
+      "route": "#/so/wardrobe/SOUL-WAYFINDER",
+      "wallet": "Market Buyer",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    },
+    "12-royalty-while-right-listed-390": {
+      "route": "#/so/mine/activity",
+      "wallet": "Market Buyer",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    },
+    "13-right-holder-withdrawn-390": {
+      "route": "#/so/mine/activity",
+      "wallet": "Market Buyer",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    },
+    "14-withdraw-receipt-390": {
+      "route": "#/request/REQ-00111",
+      "wallet": "Market Buyer",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    }
+  },
+  "states": {
+    "initial": {
+      "collection": {
+        "holder": "creator",
+        "creator": "creator",
+        "price": 18,
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "rate": 5
+      },
+      "member": {
+        "owner": "creator",
+        "collectionId": "COLL-ARCHIVE",
+        "creator": "creator",
+        "price": 12,
+        "cover": "./assets/oc/oc-wayfinder.png",
+        "original": null,
+        "equipment": null,
+        "revision": 1
+      },
+      "source": null,
+      "balances": {
+        "creator": 100,
+        "player": 100,
+        "nft": 100,
+        "buyer": 100
+      },
+      "royalty": [],
+      "revenue": {},
+      "withdrawals": {}
+    },
+    "rightListed": {
+      "collection": {
+        "holder": "buyer",
+        "creator": "creator",
+        "price": 25,
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "rate": 5
+      },
+      "member": {
+        "owner": "creator",
+        "collectionId": "COLL-ARCHIVE",
+        "creator": "creator",
+        "price": 12,
+        "cover": "./assets/oc/oc-wayfinder.png",
+        "original": null,
+        "equipment": null,
+        "revision": 1
+      },
+      "source": null,
+      "balances": {
+        "creator": 100,
+        "player": 100,
+        "nft": 100,
+        "buyer": 81.98
+      },
+      "royalty": [],
+      "revenue": {
+        "creator": 17.55,
+        "protocol": 0.45
+      },
+      "withdrawals": {}
+    },
+    "beforeMemberListing": {
+      "collection": {
+        "holder": "buyer",
+        "creator": "creator",
+        "price": 25,
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "rate": 5
+      },
+      "member": {
+        "owner": "creator",
+        "collectionId": "COLL-ARCHIVE",
+        "creator": "creator",
+        "price": null,
+        "cover": "./assets/oc/oc-wayfinder.png",
+        "makerId": "MAKER-00105",
+        "version": 1,
+        "original": {
+          "base": "base",
+          "part-f84e958c": "style-7af3b189"
+        },
+        "equipment": {
+          "base": "base",
+          "part-f84e958c": "style-1d4d7f85"
+        },
+        "revision": 2
+      },
+      "source": {
+        "owner": "creator",
+        "status": "Private source"
+      },
+      "balances": {
+        "creator": 99.86,
+        "player": 100,
+        "nft": 100,
+        "buyer": 81.98
+      },
+      "royalty": [],
+      "revenue": {
+        "creator": 17.55,
+        "protocol": 0.45
+      },
+      "withdrawals": {}
+    },
+    "memberListed": {
+      "collection": {
+        "holder": "buyer",
+        "creator": "creator",
+        "price": 25,
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "rate": 5
+      },
+      "member": {
+        "owner": "creator",
+        "collectionId": "COLL-ARCHIVE",
+        "creator": "creator",
+        "price": 12,
+        "cover": "./assets/oc/oc-wayfinder.png",
+        "makerId": "MAKER-00105",
+        "version": 1,
+        "original": {
+          "base": "base",
+          "part-f84e958c": "style-7af3b189"
+        },
+        "equipment": {
+          "base": "base",
+          "part-f84e958c": "none"
+        },
+        "revision": 3
+      },
+      "source": {
+        "owner": "creator",
+        "status": "Private source"
+      },
+      "balances": {
+        "creator": 99.84,
+        "player": 100,
+        "nft": 100,
+        "buyer": 81.98
+      },
+      "royalty": [],
+      "revenue": {
+        "creator": 17.55,
+        "protocol": 0.45
+      },
+      "withdrawals": {}
+    },
+    "memberBoughtAndEquipped": {
+      "collection": {
+        "holder": "buyer",
+        "creator": "creator",
+        "price": 25,
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "rate": 5
+      },
+      "member": {
+        "owner": "player",
+        "collectionId": "COLL-ARCHIVE",
+        "creator": "creator",
+        "price": null,
+        "cover": "./assets/oc/oc-wayfinder.png",
+        "makerId": "MAKER-00105",
+        "version": 1,
+        "original": {
+          "base": "base",
+          "part-f84e958c": "style-7af3b189"
+        },
+        "equipment": {
+          "base": "base",
+          "part-f84e958c": "style-7af3b189"
+        },
+        "revision": 5
+      },
+      "source": {
+        "owner": "creator",
+        "status": "Private source"
+      },
+      "balances": {
+        "creator": 99.84,
+        "player": 87.98,
+        "nft": 100,
+        "buyer": 81.98
+      },
+      "royalty": [
+        {
+          "wallet": "buyer",
+          "amount": 0.6,
+          "assetId": "SOUL-WAYFINDER",
+          "assetName": "TINY Wayfinder",
+          "assetType": "soul",
+          "sale": "REQ-00108",
+          "reason": "Collection royalty",
+          "right": "COLL-ARCHIVE"
+        }
+      ],
+      "revenue": {
+        "creator": 28.65,
+        "protocol": 0.75,
+        "buyer": 0.6
+      },
+      "withdrawals": {}
+    },
+    "final": {
+      "collection": {
+        "holder": "buyer",
+        "creator": "creator",
+        "price": null,
+        "members": [
+          "SOUL-WAYFINDER"
+        ],
+        "rate": 5
+      },
+      "member": {
+        "owner": "player",
+        "collectionId": "COLL-ARCHIVE",
+        "creator": "creator",
+        "price": null,
+        "cover": "./assets/oc/oc-wayfinder.png",
+        "makerId": "MAKER-00105",
+        "version": 1,
+        "original": {
+          "base": "base",
+          "part-f84e958c": "style-7af3b189"
+        },
+        "equipment": {
+          "base": "base",
+          "part-f84e958c": "style-7af3b189"
+        },
+        "revision": 5
+      },
+      "source": {
+        "owner": "creator",
+        "status": "Private source"
+      },
+      "balances": {
+        "creator": 99.84,
+        "player": 87.98,
+        "nft": 100,
+        "buyer": 82.56
+      },
+      "royalty": [
+        {
+          "wallet": "buyer",
+          "amount": 0.6,
+          "assetId": "SOUL-WAYFINDER",
+          "assetName": "TINY Wayfinder",
+          "assetType": "soul",
+          "sale": "REQ-00108",
+          "reason": "Collection royalty",
+          "right": "COLL-ARCHIVE",
+          "withdrawal": "REQ-00111"
+        }
+      ],
+      "revenue": {
+        "creator": 28.65,
+        "protocol": 0.75,
+        "buyer": 0
+      },
+      "withdrawals": {
+        "buyer": 0.6
+      }
+    }
+  },
+  "requests": {
+    "rightBuy": {
+      "id": "REQ-00101",
+      "kind": "buy",
+      "wallet": "buyer",
+      "phases": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 18
+        }
+      ],
+      "results": {
+        "assetId": "COLL-ARCHIVE",
+        "delivery": "collection"
+      },
+      "split": {
+        "price": 18,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.45,
+        "seller": 17.55
+      },
+      "amount": null
+    },
+    "rightRelist": {
+      "id": "REQ-00102",
+      "kind": "list",
+      "wallet": "buyer",
+      "phases": [
+        {
+          "ref": "REQ-00102/1/1",
+          "amount": 0.02
+        }
+      ],
+      "results": {
+        "assetId": "COLL-ARCHIVE"
+      },
+      "split": {
+        "price": 25,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.625,
+        "seller": 24.375
+      },
+      "amount": null
+    },
+    "memberDelist": {
+      "id": "REQ-00103",
+      "kind": "delist",
+      "wallet": "creator",
+      "phases": [
+        {
+          "ref": "REQ-00103/1/1",
+          "amount": 0.02
+        }
+      ],
+      "results": {
+        "assetId": "SOUL-WAYFINDER"
+      },
+      "split": null,
+      "amount": null
+    },
+    "wardrobeSetup": {
+      "id": "REQ-00104",
+      "kind": "enableWardrobe",
+      "wallet": "creator",
+      "phases": [
+        {
+          "ref": "REQ-00104/1/1",
+          "amount": 0.04
+        },
+        {
+          "ref": "REQ-00104/2/1",
+          "amount": 0.06
+        }
+      ],
+      "results": {
+        "soulId": "SOUL-WAYFINDER"
+      },
+      "split": null,
+      "amount": null
+    },
+    "memberList": {
+      "id": "REQ-00107",
+      "kind": "list",
+      "wallet": "creator",
+      "phases": [
+        {
+          "ref": "REQ-00107/1/1",
+          "amount": 0.02
+        }
+      ],
+      "results": {
+        "assetId": "SOUL-WAYFINDER"
+      },
+      "split": {
+        "price": 12,
+        "creator": 0.6,
+        "source": 0,
+        "collection": 0.6,
+        "protocol": 0.3,
+        "seller": 10.5
+      },
+      "amount": null
+    },
+    "memberBuy": {
+      "id": "REQ-00108",
+      "kind": "buy",
+      "wallet": "player",
+      "phases": [
+        {
+          "ref": "REQ-00108/1/1",
+          "amount": 12
+        }
+      ],
+      "results": {
+        "assetId": "SOUL-WAYFINDER",
+        "delivery": "soul"
+      },
+      "split": {
+        "price": 12,
+        "creator": 0.6,
+        "source": 0,
+        "collection": 0.6,
+        "protocol": 0.3,
+        "seller": 10.5
+      },
+      "amount": null
+    },
+    "rightDelist": {
+      "id": "REQ-00110",
+      "kind": "delist",
+      "wallet": "buyer",
+      "phases": [
+        {
+          "ref": "REQ-00110/1/1",
+          "amount": 0.02
+        }
+      ],
+      "results": {
+        "assetId": "COLL-ARCHIVE"
+      },
+      "split": null,
+      "amount": null
+    },
+    "rightPayout": {
+      "id": "REQ-00111",
+      "kind": "withdraw",
+      "wallet": "buyer",
+      "phases": [
+        {
+          "ref": "REQ-00111/1/1",
+          "amount": 0
+        }
+      ],
+      "results": {},
+      "split": null,
+      "amount": 0.6
+    },
+    "memberBuyerEquip": {
+      "id": "REQ-00109",
+      "kind": "equip",
+      "wallet": "player",
+      "phases": [
+        {
+          "ref": "REQ-00109/1/1",
+          "amount": 0.02
+        }
+      ],
+      "results": {
+        "soulId": "SOUL-WAYFINDER"
+      },
+      "equipment": {
+        "base": "base",
+        "part-f84e958c": "style-7af3b189"
+      }
+    },
+    "sellerEquip": {
+      "id": "REQ-00106",
+      "kind": "equip",
+      "wallet": "creator",
+      "phases": [
+        {
+          "ref": "REQ-00106/1/1",
+          "amount": 0.02
+        }
+      ],
+      "results": {
+        "soulId": "SOUL-WAYFINDER"
+      },
+      "equipment": {
+        "base": "base",
+        "part-f84e958c": "style-1d4d7f85"
+      }
+    }
+  },
+  "errors": []
+}
