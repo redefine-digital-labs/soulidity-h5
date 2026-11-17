@@ -1,0 +1,99 @@
+{
+  "base": "http://127.0.0.1:8910/",
+  "date": "2026-11-17",
+  "source": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "fingerprints": {
+    "app.js": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020"
+  },
+  "cases": [],
+  "screens": {
+    "01-disconnected-1440.jpg": {
+      "sha256": "f3aef76b22a47cc4d974bfec6864ee1879a874a88288c44fad6d87e2cc731748",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "02-no-soul-1440.jpg": {
+      "sha256": "700928362d9920a008b4ea017baf7a09cec781f68dbbd3329208ed1627a15cbe",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-version-1440.jpg": {
+      "sha256": "f65056ce419c30116cd8c95c08fe280bbea82eb5f4c9925c315f70125a6d53df",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-wardrobe-1440.jpg": {
+      "sha256": "f65056ce419c30116cd8c95c08fe280bbea82eb5f4c9925c315f70125a6d53df",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-listed-1440.jpg": {
+      "sha256": "c9990625a61361985f5baba4c0d9c7cbe657f7409c4fb738f6467a4d4c35b886",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-holder-1440.jpg": {
+      "sha256": "072af7dcb862bd3879b0221dae02b9c43d28f8f9152cfb357bf1e232c3f64076",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "01-disconnected-390.jpg": {
+      "sha256": "19b8a09e7423eeaa7d82698b526c5007ca38a4f715de7ffd49c669bba6e7d977",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "02-no-soul-390.jpg": {
+      "sha256": "614ba4132750a585d3094f971297e426de3bca1d8c18c0efb7cd3fbd53544820",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-version-390.jpg": {
+      "sha256": "43016f72ea8ca63c901c013e80d190cf2f1bfbeea0bb7093dece9e2d8fe271ea",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-wardrobe-390.jpg": {
+      "sha256": "43016f72ea8ca63c901c013e80d190cf2f1bfbeea0bb7093dece9e2d8fe271ea",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-listed-390.jpg": {
+      "sha256": "dc849014bce54587a9d89d574eb85a0f004f5cbe04e7fe13066904dfb9d8ff0a",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-holder-390.jpg": {
+      "sha256": "8a51eb8009d81281c7699b2bc81d2c405c98ffd56c584fa79e6d181e263bb7a2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  },
+  "errors": [],
+  "chrome": "157.0.8103.79"
+}
