@@ -39,4 +39,6 @@
 
 C01 的「只购未附加」及「附加未穿戴」随后在同一归档上各用新账本补跑。只购场景的挂牌前、挂牌后均无附加。附加未穿戴的场景在挂牌时保留附加、成交清除。两场景中卖家均保留原 Pass 与独立 Item，买家均从 Owned 进入同一个 Soul 并实际穿戴兼容样式。补验命令为 `C01_PACK_STATE=purchased` 或 `C01_PACK_STATE=attached`，仅扩展测试脚本。 [只购](round-1/C01-purchased.json) · [附加未穿戴](round-1/C01-attached.json)
 
+入口任务随后分别用独立 Chrome 账本复跑上述两种状态，C01 的三种状态均通过同一冻结 H5 的独立二审。验收任务已回填 C01。 [独立补验及实拍](https://github.com/redefine-digital-labs/soulidity-h5/blob/516f112b1f27deca32bcc2e241e2113d7ea8250e/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-7ff6408/c01/README.md)
+
 仍需接续自上传私有来源允许第三方发行兼容实例的规则与夹具、旧审批未知回执、撤销后的旧搭配应用、Physical、外部客户端和生产谱系。J02 的私有来源由 H5 衣柜设置创建，当前第三方 Item Studio 使用已发布 Maker 版本。由 02/05/07/发布提供实际可共用的来源、Release、Part 和权限策略后，才能补齐合并旅程。
