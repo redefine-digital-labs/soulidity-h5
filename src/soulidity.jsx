@@ -12,6 +12,7 @@ import { LoadoutContext } from './loadout-adapter'
 import { EquipmentBoard } from './equipment-board'
 import { RecoveryBackup } from './main'
 import { requestMakerAccess } from './equipment-ui'
+import { mountedSlot, wardrobeMoveIssue } from './wardrobe-custody.js'
 import { equipmentSlots, externalPlacementIssue, heldPackPass, isSlot, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, packStyles, publicStyle, selectionExcluded, sourceMatches } from './equipment'
 
 function Tabs({ values, active, onChange }) {
@@ -116,7 +117,7 @@ export function MySouls({ section }) {
   const connected = app.state.connected
   const owned = app.state.souls.filter(s => s.owner === role)
   const collections = app.state.collections.filter(c => c.owner === role || c.creator === role)
-  const items = app.state.items.filter(i => i.owner === role)
+  const items = app.state.items.filter(i => i.owner === role && !i.wardrobeSoulId)
   const packs = app.state.packs.filter(p => connected && packOwned(app.state,role,p))
   const revenue = app.state.revenue[role] || 0
   const transactions = app.state.activities.filter(a => a.actor === role)
@@ -174,20 +175,23 @@ export function ItemDetail({ id }) {
   const own = item.owner === app.state.role && app.state.connected
   const placementIssue = externalPlacementIssue(app.state,item)
   const equipped = own && app.state.souls.find(soul => soul.owner === app.state.role && Object.values(soul.equippedItems || {}).includes(item.id))
-  const compatible = own && item.price == null && !equipped && !placementIssue ? app.state.souls.filter(soul =>
+  const stored = item.wardrobeSoulId && ownerAsset(app.state,'soul',item.wardrobeSoulId)
+  const compatible = own && item.price == null && !stored && !equipped && !placementIssue ? app.state.souls.filter(soul =>
     soul.owner === app.state.role && soul.equipment && soul.price == null && makerAccess(app.state,app.state.role,soul.makerId,soul.makerVersion)
       && equipmentSlots(soul.tracks || defaultParts(),soul.wardrobeDefinition).some(track => track.equipment && !itemCompatibility(app.state,item,soul,track.key))) : []
   return <main className="wrap">
     <Back to="/so/market/components">Component market</Back>
     <section className="panel asset-head">
       <Art src={item.cover} alt={item.name} />
-      <div className="stack"><Row><Badge color="teal">{item.type}</Badge><Badge>Standalone Component</Badge></Row>
-      <h1>{item.name}</h1><Meta rows={[[ 'Item ID',item.id ],['Slot',item.slot],['Holder',roles[item.owner].name],['Source',item.makerId ? item.makerId + ' · V' + item.makerVersion : item.packId || 'Maker Base'],['Product',item.productId ? <Link to={'/ac/product/' + item.productId}>{item.productId}</Link> : 'Demo Component'],...(item.packId ? [['Origin Pack',<Link to={'/so/pack/' + item.packId}>{item.packId}</Link>]] : [])]} />
+      <div className="stack"><Row><Badge color="teal">{item.type}</Badge><Badge>{stored ? 'Soul Wardrobe' : 'Standalone Component'}</Badge></Row>
+      <h1>{item.name}</h1><Meta rows={[[ 'Item ID',item.id ],['Slot',item.slot],['Holder',stored ? stored.name + ' · ' + stored.id : roles[item.owner].name],['Source',item.makerId ? item.makerId + ' · V' + item.makerVersion : item.packId || 'Maker Base'],['Product',item.productId ? <Link to={'/ac/product/' + item.productId}>{item.productId}</Link> : 'Demo Component'],...(item.packId ? [['Origin Pack',<Link to={'/so/pack/' + item.packId}>{item.packId}</Link>]] : [])]} />
       <TradeActions asset={item} type="item" /><BookmarkButton type="item" id={id} /></div>
     </section>
     <section className="panel stack"><h2>Equipment compatibility</h2>
       {placementIssue && <Notice variant="warning">{placementIssue} Ownership and trading are separate from Wardrobe eligibility.</Notice>}
-      {!own ? <Notice>Connect the wallet holding this Component to equip it. Buying delivers the standalone Item to the purchasing wallet.</Notice>
+      {stored ? own ? <Button variant="outline" to={'/so/wardrobe/' + stored.id + '/' + item.id}>View Component in Wardrobe</Button>
+        : <Notice>This Component belongs to {stored.name}’s Wardrobe.</Notice>
+        : !own ? <Notice>Connect the wallet holding this Component to equip it. Buying delivers the standalone Item to the purchasing wallet.</Notice>
         : item.price != null ? <Notice>Delist this Component above before equipping it.</Notice>
         : equipped ? <Button variant="outline" to={'/so/wardrobe/' + equipped.id + '/' + item.id}>View equipped Soul’s Wardrobe <ArrowRight size={15}/></Button>
         : !placementIssue && (compatible.length ? compatible.map(s => <Button variant="outline" key={s.id} to={'/so/wardrobe/' + s.id + '/' + item.id}>{s.name} · Wardrobe <ArrowRight size={15}/></Button>)
@@ -502,7 +506,7 @@ function getWardrobeTracks(soul,app) {
     const packItems = track.equipment ? options.flatMap(pack => packStyles(pack).filter(s => s.slot === track.partKey).map(style => ({
       id:packItemKey(pack,style),name:style.label,styles:[{ id:'default',name:'Pack Style',asset:style.asset }],pack:pack.id,
     }))) : []
-    const owned = app.state.items.filter(i => i.productId && i.slot === track.partKey && (i.id === soul.equippedItems[track.key] || i.owner === app.state.role)).map(i => ({
+    const owned = app.state.items.filter(i => i.productId && i.slot === track.partKey && (i.id === soul.equippedItems[track.key] || i.wardrobeSoulId === soul.id || i.owner === app.state.role && !i.wardrobeSoulId)).map(i => ({
       id:'owned-' + i.id,name:i.name,styles:i.styles,instance:true,
     }))
     return { ...track,items:[...base,...packItems,...owned] }
@@ -535,11 +539,13 @@ function WardrobeControls({ soul, initialPack }) {
   const [review,setReview] = useState(false)
   const [applyError,setApplyError] = useState('')
   const [picking,setPicking] = useState(null)
+  const [custodyReview,setCustodyReview] = useState(null)
+  const [removalReview,setRemovalReview] = useState(null)
   const [pack,setPack] = useState(initialPack?.startsWith('PACK-') ? initialPack : '')
   const [packOpen,setPackOpen] = useState(!!initialPack?.startsWith('PACK-'))
   const [walletKind,setWalletKind] = useState('all')
   useEffect(() => {
-    setTrial(null); setReview(false); setPicking(null)
+    setTrial(null); setReview(false); setPicking(null); setCustodyReview(null); setRemovalReview(null)
   },[soul.revision])
   const tracks = getWardrobeTracks(soul,app)
   const slots = tracks.filter(t => t.equipment)
@@ -552,7 +558,9 @@ function WardrobeControls({ soul, initialPack }) {
   const eligible = app.state.packs.filter(p => p.status === 'Published' && sourceMatches(p,soul))
   const targetPack = eligible.find(p => p.id === pack)
   const allowed = p => packOwned(app.state,app.state.role,p)
-  const held = app.state.items.filter(i => i.owner === app.state.role && i.slot === track?.partKey && (walletKind === 'all' || i.type === walletKind))
+  const itemsForPart = app.state.items.filter(i => i.owner === app.state.role && i.slot === track?.partKey)
+  const held = itemsForPart.filter(i => !i.wardrobeSoulId && (walletKind === 'all' || i.type === walletKind))
+  const stored = itemsForPart.filter(i => i.wardrobeSoulId === soul.id)
   const source = makerRelease(app.state,soul.makerId,soul.makerVersion)
   const hasMakerAccess = makerAccess(app.state,app.state.role,soul.makerId,soul.makerVersion)
   const makerAccessPending = activeRequest(app.state,'maker-access/' + soul.makerId + '/' + soul.makerVersion)
@@ -560,7 +568,13 @@ function WardrobeControls({ soul, initialPack }) {
   const currentPlacementIssue = currentItem && externalPlacementIssue(app.state,currentItem)
   let trialIssue = ''
   if (trial) {
-    try { verifyEquipmentTarget(app.state,soul,trial) } catch(e) { trialIssue = e.message }
+    try {
+      verifyEquipmentTarget(app.state,soul,{...trial,wardrobePolicy:1},app.state.role,{preview:true})
+      if (Object.entries(trial.itemRefs).some(([key,id]) => id !== current.itemRefs[key]
+        && !app.state.items.some(item => item.id === id && item.wardrobeSoulId === soul.id))) {
+        trialIssue = 'Transfer wallet Components into this Soul’s Wardrobe before saving this preview.'
+      }
+    } catch(e) { trialIssue = e.message }
   }
   const width = soul.wardrobeDefinition?.width || 800, height = soul.wardrobeDefinition?.height || 800
   const sourcePending = activeRequest(app.state,'activate-source/' + soul.makerId)
@@ -617,7 +631,9 @@ function WardrobeControls({ soul, initialPack }) {
       return [selectionName(track,selection.look[key]),origin,style?.name,selection.tints[key]].filter(Boolean).join(' · ')
     }
     const removed = current.itemRefs[track.key]
-    return describe(current) + ' → ' + describe(next) + (removed && removed !== next.itemRefs[track.key] ? ' · ' + removed + ' returns to wallet' : '')
+    const previous = app.state.items.find(item => item.id === removed)
+    const destination = previous?.wardrobeSoulId === soul.id ? ' stays in this Wardrobe' : ' stays in the wallet'
+    return describe(current) + ' → ' + describe(next) + (removed && removed !== next.itemRefs[track.key] ? ' · ' + removed + destination : '')
   }
   function equipmentPayload(next) {
     return { ...next, id:soul.id, name:soul.name, epoch:soul.epoch, revision:soul.revision,
@@ -628,9 +644,29 @@ function WardrobeControls({ soul, initialPack }) {
     setApplyError('')
     soulMutation(app,soul,'equip','Apply equipment',equipmentPayload(trial),.02,setApplyError)
   }
-  function equipNow(next,verb) {
+  function removedRestrictedItems(next) {
+    return app.state.items.filter(item => externalPlacementIssue(app.state,item)
+      && tracks.some(track => current.itemRefs[track.key] === item.id && !sameSlot(current,next,track.key)))
+  }
+  function moveItem({ item, direction }) {
+    const kind = 'moveWardrobeItem'
+    const title = direction === 'deposit' ? 'Transfer into Wardrobe' : 'Take back to wallet'
+    const slot = mountedSlot(soul,item.id)
+    const changes = [direction === 'deposit'
+      ? item.id + ' → ' + soul.id + ' Wardrobe' + (slot ? ' · current placement retained' : ' · stored')
+      : item.id + ' → ' + roles[soul.owner].name + ' wallet' + (slot ? ' · removed from ' + slot : '')]
+    app.request({ key:'equip/' + soul.id,kind,title,returnTo:app.route,onError:setApplyError,
+      payload:{ id:soul.id,name:soul.name,epoch:soul.epoch,revision:soul.revision,itemId:item.id,itemRevision:item.marketRev,direction:direction === 'deposit' ? 'store' : 'return',changes },
+      phases:[phase(title,.02,kind)] })
+  }
+  function equipNow(next,verb,reviewed = false) {
     const payload = equipmentPayload(next)
     if (locked || !payload.changes.length) return
+    if (!reviewed && removedRestrictedItems(next).length) {
+      setPicking(null)
+      setRemovalReview({next,verb})
+      return
+    }
     try {
       app.update(s => {
         const key = 'equip/' + soul.id
@@ -640,7 +676,7 @@ function WardrobeControls({ soul, initialPack }) {
         const done = advance(s,r.id,'confirm')
         if (done.status !== 'complete') throw new Error(done.error || 'Equipment could not be changed.')
       })
-      setTrial(null); setPicking(null); setApplyError(''); setMode('current')
+      setTrial(null); setPicking(null); setRemovalReview(null); setApplyError(''); setMode('current')
       app.flash('Equipment updated.')
     } catch (error) {
       setApplyError(error.message)
@@ -649,6 +685,27 @@ function WardrobeControls({ soul, initialPack }) {
   function walletTarget(base,choice) {
     const { item,key,style,tint } = choice
     return target(base,key,item.productId ? 'owned-' + item.id : item.style,item.id,style,tint === 'original' ? null : tint)
+  }
+  function componentRow(item, inWardrobe) {
+    const occupied = app.state.souls.find(other => mountedSlot(other,item.id))
+    const elsewhere = !!occupied && (occupied.id !== soul.id || current.itemRefs[track.key] !== item.id)
+    const eligibility = itemCompatibility(app.state,item,soul,track.key)
+    const status = item.price != null ? 'Listed' : elsewhere ? (occupied.id === soul.id ? 'Equipped in another slot' : 'Equipped on another Soul')
+      : occupied ? 'Equipped here' : inWardrobe ? 'Stored in Wardrobe' : 'In wallet'
+    const direction = inWardrobe ? 'withdraw' : 'deposit'
+    const moveIssue = wardrobeMoveIssue(app.state,soul,item,app.state.role,direction)
+    return <div className={'inline-item ' + (inWardrobe ? 'equipment-wardrobe-item' : 'equipment-wallet-item')} key={item.id}>
+      <span className="equipment-thumb"><Art src={item.cover} alt=""/></span><span><strong>{item.name}</strong>
+        <small>{item.type} · {item.id} · {status}</small>{eligibility && <small>{eligibility}</small>}
+        {item.soulBound && <small>Permanently bound to this Soul</small>}</span>
+      <Row>
+        <Button size="sm" variant="outline" disabled={!!eligibility || item.price != null || elsewhere || locked || !hasMakerAccess}
+          onClick={() => setPicking({item,key:track.key,style:item.styles?.[0]?.id || 'default',tint:'original'})}>{inWardrobe ? 'Select Style' : 'Try from wallet'}</Button>
+        {!item.soulBound && <Button size="sm" variant="outline" disabled={locked || !!moveIssue}
+          onClick={() => {setApplyError('');setCustodyReview({item,direction})}}>{inWardrobe ? 'Take back to wallet' : 'Transfer into Wardrobe'}</Button>}
+        <Button size="sm" variant="ghost" to={'/so/item/' + item.id}>Item details</Button>
+      </Row>
+    </div>
   }
   const slotsView = slots.map(t => {
     const selected = t.items.find(item => item.id === current.look[t.key])
@@ -690,22 +747,18 @@ function WardrobeControls({ soul, initialPack }) {
         <h3>Inventory · {track?.name || 'Equipment'}</h3>
                 {track && <>
           <div className="inline-item"><span><strong>Current · {selectionName(track,current.look[track.key])}</strong><small>{current.itemRefs[track.key] || (current.look[track.key] && current.look[track.key] !== 'none' ? packIdFor(current.look[track.key]) ? 'Pack Style' : 'Maker style' : 'No equipment in this slot')}</small></span>
-            <Button size="sm" variant="outline" disabled={locked || !current.look[track.key] || current.look[track.key] === 'none' || required && current.look[track.key] === track.defaultItem && !current.itemRefs[track.key]} onClick={() => equipNow(target(current,track.key,required ? track.defaultItem : 'none'),required ? 'Restore default' : 'Unequip ' + track.name)}>{soul.wardrobeDefinition?.explicitEquipment && track.required ? 'Restore included default' : 'Unequip ' + track.name}</Button></div>
-          {currentPlacementIssue && <Notice variant="warning">{currentPlacementIssue} This equipped style stays until you remove or replace it.</Notice>}
+            <Button size="sm" variant="outline" disabled={locked || !current.look[track.key] || current.look[track.key] === 'none' || required && current.look[track.key] === track.defaultItem && !current.itemRefs[track.key]} onClick={() => equipNow(target(current,track.key,required ? track.defaultItem : 'none'),currentItem?.wardrobeSoulId === soul.id ? 'Store in Wardrobe' : required ? 'Restore default' : 'Unequip ' + track.name)}>{currentItem?.wardrobeSoulId === soul.id ? 'Store in Wardrobe' : soul.wardrobeDefinition?.explicitEquipment && track.required ? 'Restore included default' : 'Unequip ' + track.name}</Button></div>
+          {currentPlacementIssue && <Notice variant="warning">{currentPlacementIssue} This equipped style stays in place. Removing it may prevent you from equipping it again.</Notice>}
           <h3>Maker and attached Pack Styles</h3>
           <div className="item-grid">{track.items.filter(i => !i.instance && (!i.pack || allowed(eligible.find(p => p.id === i.pack)))).flatMap(item => item.styles.filter(publicStyle).map(style => <button className={'item-choice ' + (!selection.itemRefs[track.key] && item.id === selection.look[track.key] && (!selection.styles[track.key] || selection.styles[track.key] === style.id) ? 'active' : '')} key={item.id + '/' + style.id} aria-label={item.name + (item.styles.length > 1 ? ' · ' + style.name : '')} onClick={() => select(track.key,item.id,null,style.id)}>
             <Art src={style.asset} alt="" /><span>{item.name}{item.styles.length > 1 ? ' · ' + style.name : ''}</span><small>{!current.itemRefs[track.key] && item.id === current.look[track.key] && (!current.styles[track.key] || style.id === current.styles[track.key]) ? 'Equipped' : item.pack ? 'Pack' : 'Maker'}</small></button>))}</div>
           {visibleSelection && !visibleSelection.instance && makerColors.length > 0 && <Field label="Selected Style color" value={selection.tints[track.key] || ''} options={[[ '','Original' ],...makerColors.map(c => [c.value,c.name])]}
             onChange={tint => select(track.key,visibleSelection.id,null,selection.styles[track.key],tint)}/>}
+          <h3>Wardrobe components</h3><p className="muted">Stored and worn Components stay with this Soul when sold.</p>
+          {stored.map(item => componentRow(item,true))}
+          {!stored.length && <p className="muted">No Components stored in this Soul’s Wardrobe for this Part.</p>}
           <h3>Wallet components</h3><Field label="Component source" value={walletKind} options={[[ 'all','All held Components' ],'Base Item','External Item']} onChange={setWalletKind}/>
-          {held.map(i => {
-            const used = app.state.souls.find(s => Object.values(s.equippedItems).includes(i.id))
-            const elsewhere = !!used && (used.id !== soul.id || current.itemRefs[track.key] !== i.id)
-            const eligibility = itemCompatibility(app.state,i,soul,track.key)
-            const label = i.price !== null ? 'Listed' : elsewhere ? (used.id === soul.id ? 'Equipped in another slot' : 'Equipped on another Soul') : used ? 'Equipped here' : 'In wallet'
-            return <div className="inline-item equipment-wallet-item" key={i.id}><span className="equipment-thumb"><Art src={i.cover} alt=""/></span><span><strong>{i.name}</strong><small>{i.type} · {i.id} · {label}</small>{eligibility && <small>{eligibility}</small>}</span>
-              <Row><Button size="sm" variant="outline" disabled={!!eligibility || i.price !== null || elsewhere || locked || !hasMakerAccess} onClick={() => setPicking({ item:i,key:track.key,style:i.styles?.[0]?.id || 'default',tint:'original' })}>Select Style</Button><Button size="sm" variant="ghost" to={'/so/item/' + i.id}>Item details</Button></Row></div>
-          })}
+          {held.map(item => componentRow(item,false))}
           {!held.length && <p className="muted">This wallet holds no standalone Components for this slot.</p>}
           {tracks.some(t => !t.equipment) && <p className="muted">Fixed layers: {tracks.filter(t => !t.equipment).map(t => t.name).join(', ')}.</p>}
 
@@ -773,20 +826,40 @@ function WardrobeControls({ soul, initialPack }) {
         {tracks.map(t => <div className="inline-item" key={t.key}><span><strong>{t.name}</strong><small>{slotChange(t,trial)}</small></span>{(trial.look[t.key] !== current.look[t.key] || trial.itemRefs[t.key] !== current.itemRefs[t.key] || trial.styles[t.key] !== current.styles[t.key] || trial.tints[t.key] !== current.tints[t.key]) && <Badge color="gold">Changed</Badge>}</div>)}
       </div></div>
       {!changes.length && <Notice>The preview matches the current equipment. There is no change to submit.</Notice>}
+      {trial && removedRestrictedItems(trial).map(item => <Notice key={item.id} variant="warning">{item.name} will leave its current slot. {externalPlacementIssue(app.state,item)} You cannot equip it again while this restriction applies.</Notice>)}
       {(trialIssue || applyError) && <Notice variant="warning">{trialIssue || applyError}</Notice>}
       <FormActions onBack={() => setReview(false)}><Button disabled={!changes.length || !!trialIssue || locked} onClick={apply}>Review equipment request</Button></FormActions>
+    </Modal>}
+    {custodyReview && <Modal title={custodyReview.direction === 'deposit' ? 'Transfer Component into Wardrobe' : 'Take Component back to wallet'} onClose={() => setCustodyReview(null)}>
+      <Meta rows={[[ 'Component',custodyReview.item.name + ' · ' + custodyReview.item.id ],['Soul',soul.name + ' · ' + soul.id],['Fee',currency(.02)]]} />
+      {custodyReview.direction === 'deposit'
+        ? <Notice>This Component moves out of your wallet and becomes part of this Soul’s Wardrobe. It goes with the Soul when sold. {mountedSlot(soul,custodyReview.item.id) ? 'The current placement stays in place.' : 'It starts in storage and can be equipped separately.'}</Notice>
+        : <Notice>The same Component returns to your wallet. Any current placement is removed. It will stay in your wallet when you sell this Soul.</Notice>}
+      {custodyReview.direction === 'withdraw' && externalPlacementIssue(app.state,custodyReview.item) && <Notice variant="warning">{externalPlacementIssue(app.state,custodyReview.item)} You cannot equip it again while this restriction applies.</Notice>}
+      {applyError && <Notice variant="warning">{applyError}</Notice>}
+      <FormActions onBack={() => setCustodyReview(null)} back="Cancel">
+        <Button disabled={locked || !!wardrobeMoveIssue(app.state,soul,custodyReview.item,app.state.role,custodyReview.direction)} onClick={() => moveItem(custodyReview)}>Continue to wallet review</Button>
+      </FormActions>
+    </Modal>}
+    {removalReview && <Modal title="Review removal of restricted equipment" onClose={() => setRemovalReview(null)}>
+      {removedRestrictedItems(removalReview.next).map(item => <Notice key={item.id} variant="warning">{item.name} · {item.id}. {externalPlacementIssue(app.state,item)} Once removed, you cannot equip it again while this restriction applies.</Notice>)}
+      <FormActions onBack={() => setRemovalReview(null)} back="Cancel">
+        <Button disabled={locked} onClick={() => equipNow(removalReview.next,removalReview.verb,true)}>Confirm equipment change</Button>
+      </FormActions>
     </Modal>}
     {picking && <Modal title="Select component Style and color" onClose={() => setPicking(null)}>
       <Meta rows={[[ 'Component',picking.item.name ],['Item ID',picking.item.id],['Slot',picking.item.slot]]} />
       <Field label="Style" options={[[ '', 'Choose a Style' ],...(picking.item.styles || [{id:'default',name:picking.item.name}]).map(s => [s.id,s.name])]} value={picking.style} onChange={v => setPicking(p => ({ ...p,style:v }))} />
       <Field label="Color" options={[[ '', 'Choose a color' ],['original','Original'],...(picking.item.swatches || [{name:'Archive Violet',value:'#8d74ff'},{name:'Archive Teal',value:'#2db7a3'}]).map(c => [c.value,c.name])]} value={picking.tint} onChange={v => setPicking(p => ({ ...p,tint:v }))} disabled={!selectedStyle} />
-      <small className="muted">Saving an equipment change costs 0.02 demo USDC.</small>
+      <small className="muted">{picking.item.wardrobeSoulId === soul.id
+        ? 'Saving an equipment change costs 0.02 demo USDC.'
+        : 'Trying this Component leaves it in your wallet. Transfer it into this Soul’s Wardrobe to equip it.'}</small>
       {applyError && <Notice variant="warning">{applyError}</Notice>}
       <FormActions onBack={() => setPicking(null)} back="Cancel">
         <Button variant="outline" disabled={!picking.style || !picking.tint} onClick={() => { setTrial(walletTarget(selection,picking)); setMode('current'); setPicking(null) }}>Try component</Button>
-        <Button disabled={locked || !picking.style || !picking.tint} onClick={() => equipNow(walletTarget(current,picking),current.itemRefs[picking.key] ? 'Replace component' : 'Equip component')}>
+        {picking.item.wardrobeSoulId === soul.id && <Button disabled={locked || !picking.style || !picking.tint} onClick={() => equipNow(walletTarget(current,picking),current.itemRefs[picking.key] ? 'Replace component' : 'Equip component')}>
           {current.itemRefs[picking.key] ? 'Replace component' : 'Equip component'}
-        </Button>
+        </Button>}
       </FormActions>
     </Modal>}
   </main>
