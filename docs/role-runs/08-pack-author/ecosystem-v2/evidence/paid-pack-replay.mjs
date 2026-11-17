@@ -13,6 +13,7 @@ for (const file of ['index.html','app.js','theme.css']) {
   assert.equal(res.status,200,file)
   hashes[file] = createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex')
 }
+if (process.env.PACK_APP_SHA256) assert.equal(hashes['app.js'],process.env.PACK_APP_SHA256,'served app.js')
 await mkdir(out,{recursive:true})
 const browser = await chromium.launch({
   ...(process.env.PACK_CHROME ? { executablePath:process.env.PACK_CHROME } : {}),
@@ -153,6 +154,16 @@ async function replay(width) {
     await see(new RegExp(target))
     await shot('purchase')
     const purchaseId = requestId()
+    const balanceBeforePurchase = (await state()).balances.player
+    await click('Cancel review')
+    await see('Review cancelled')
+    assert.equal((await state()).balances.player,balanceBeforePurchase)
+    assert.equal((await soul(target)).packPasses?.[pack],undefined)
+    assert.equal((await receipt(purchaseId)).receipts.length,0)
+    await shot('cancelled')
+    await page.reload()
+    await click('Resume original request')
+    assert.equal(requestId(),purchaseId)
     await field('Simulated wallet response').selectOption('unknown')
     await click('Approve and continue')
     await see('Result unknown')
@@ -165,6 +176,7 @@ async function replay(width) {
     await title('Purchase Pack for Soul · Success')
     const purchase = await receipt(purchaseId)
     assert.equal(purchase.receipts.length,1)
+    assert.equal((await state()).balances.player,balanceBeforePurchase-6)
     const pass = (await soul(target)).packPasses[pack]
     assert.deepEqual([pass.id,pass.soulId,pass.paid],[purchase.results.passId,target,6])
     assert.equal((await soul(mintedSecond.results.soulId)).packPasses?.[pack],undefined)
@@ -223,6 +235,35 @@ async function replay(width) {
     await click('Choose slot for this Style')
     await see('Current · Atlas Visor')
     await shot('received')
+
+    // Confirm the new owner can modify the inherited selection with the same Pass.
+    const buyerBalanceAfterSale = (await state()).balances.buyer
+    await click('Unequip Gear')
+    const cleared = await soul(target)
+    assert.equal(cleared.equipment.gear,'none')
+    assert.equal(cleared.revision,delivered.revision+1)
+    const unequipped = (await state()).requests.find(r =>
+      r.kind === 'equip' && r.actor === 'buyer' && r.payload.id === target && r.payload.look.gear === 'none')
+    assert.equal(unequipped.receipts[0].amount,.02)
+    await click('Atlas Visor')
+    await click('Review & apply look')
+    await click('Review equipment request')
+    const reapplied = await approve('Apply equipment')
+    assert.equal(reapplied.receipts[0].amount,.02)
+    await link('Return to original page').click()
+    await page.reload()
+    await click('Browse Pack access')
+    await field('Choose Expansion Pack').selectOption(pack)
+    await click('Choose slot for this Style')
+    await see('Current · Atlas Visor')
+    const restored = await soul(target)
+    assert.equal(restored.equipment.gear,worn)
+    assert.equal(restored.revision,delivered.revision+2)
+    assert.deepEqual(restored.packPasses[pack],pass)
+    assert.equal((await state()).balances.buyer,Math.round((buyerBalanceAfterSale-.04)*100)/100)
+    assert.equal((await state()).requests.filter(r=>r.kind==='packAccess' && r.payload.soulId===target).length,1)
+    await shot('reapplied')
+
     await go(offer+'/'+target)
     await see(pass.id)
     assert.equal(await button('Review Pack purchase').count(),0)
@@ -235,8 +276,8 @@ async function replay(width) {
     await see(/Connect the current owner/)
     assert.deepEqual(errors,[])
     return {width,pack,pass:pass.id,target,ownBuyerSoul,otherSellerSoul:mintedSecond.results.soulId,wrongVersion:wrongVersion.results.soulId,
-      requests:{ makerV2:makerV2.id,publish:publish.id,minted:minted.id,purchase:purchase.id,attached:attached.id,equipped:equipped.id,listing:listing.id,sale:sale.id },
-      worn,purchasePrice:purchase.receipts[0].amount,salePrice:sale.receipts[0].amount,balances:(await state()).balances}
+      requests:{ makerV2:makerV2.id,publish:publish.id,minted:minted.id,purchase:purchase.id,attached:attached.id,equipped:equipped.id,listing:listing.id,sale:sale.id,unequipped:unequipped.id,reapplied:reapplied.id },
+      worn,receivedRevision:delivered.revision,finalRevision:restored.revision,buyerBalanceAfterSale,purchasePrice:purchase.receipts[0].amount,salePrice:sale.receipts[0].amount,balances:(await state()).balances}
   } catch(error) {
     console.error(width,page.url(),(await page.locator('body').innerText()).slice(0,4500))
     throw error

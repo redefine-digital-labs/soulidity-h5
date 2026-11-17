@@ -1,0 +1,79 @@
+{
+  "sourceCommit": "f53147bd72c1cf2e6b9425e093a1e00fa5424d95",
+  "scope": "role-build-replay",
+  "hashes": {
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "app.js": "1ff7ed100727f35a7fed6ff9696e4992a6f502bc263d46cba92b0673ff570c89",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+  },
+  "browser": "157.0.8103.79",
+  "base": "http://127.0.0.1:8987/",
+  "results": [
+    {
+      "width": 1440,
+      "pack": "PACK-00102",
+      "pass": "PASS-00111",
+      "target": "SOUL-DEMO-TINY",
+      "ownBuyerSoul": "SOUL-00105",
+      "otherSellerSoul": "SOUL-00107",
+      "wrongVersion": "SOUL-00109",
+      "requests": {
+        "makerV2": "REQ-00103",
+        "publish": "REQ-00101",
+        "minted": "REQ-00104",
+        "purchase": "REQ-00110",
+        "attached": "REQ-00112",
+        "equipped": "REQ-00113",
+        "listing": "REQ-00114",
+        "sale": "REQ-00115",
+        "unequipped": "REQ-00116",
+        "reapplied": "REQ-00117"
+      },
+      "worn": "PACK-00102/44a58862",
+      "receivedRevision": 6,
+      "finalRevision": 8,
+      "buyerBalanceAfterSale": 89.9,
+      "purchasePrice": 6,
+      "salePrice": 10,
+      "balances": {
+        "creator": 99.82,
+        "player": 93.74,
+        "nft": 100,
+        "buyer": 89.86
+      }
+    },
+    {
+      "width": 390,
+      "pack": "PACK-00102",
+      "pass": "PASS-00111",
+      "target": "SOUL-DEMO-TINY",
+      "ownBuyerSoul": "SOUL-00105",
+      "otherSellerSoul": "SOUL-00107",
+      "wrongVersion": "SOUL-00109",
+      "requests": {
+        "makerV2": "REQ-00103",
+        "publish": "REQ-00101",
+        "minted": "REQ-00104",
+        "purchase": "REQ-00110",
+        "attached": "REQ-00112",
+        "equipped": "REQ-00113",
+        "listing": "REQ-00114",
+        "sale": "REQ-00115",
+        "unequipped": "REQ-00116",
+        "reapplied": "REQ-00117"
+      },
+      "worn": "PACK-00102/5ec01e23",
+      "receivedRevision": 6,
+      "finalRevision": 8,
+      "buyerBalanceAfterSale": 89.9,
+      "purchasePrice": 6,
+      "salePrice": 10,
+      "balances": {
+        "creator": 99.82,
+        "player": 93.74,
+        "nft": 100,
+        "buyer": 89.86
+      }
+    }
+  ]
+}

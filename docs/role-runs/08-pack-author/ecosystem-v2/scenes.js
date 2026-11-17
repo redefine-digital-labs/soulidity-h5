@@ -32,7 +32,8 @@ Object.assign(F, {
 Object.assign(F, {
   paidTerms:'paid-1440-terms', paidPublish:'paid-390-publish', noSoul:'paid-390-no-soul', paidPlayer:'paid-1440-player',
   paidPurchase:'paid-1440-purchase', otherSoul:'paid-390-other-soul', wrongRelease:'paid-390-wrong-version', paidListing:'paid-1440-listing',
-  paidBuyerConfirm:'paid-390-buyer-confirm', paidReceived:'paid-390-received'
+  paidBuyerConfirm:'paid-390-buyer-confirm', paidReceived:'paid-390-received',
+  cancelledPurchase:'paid-1440-cancelled', paidReapplied:'paid-390-reapplied'
 })
 const paidFixture = '角色构建 f53147b · PACK-00102 / MAKER-TINY V1 / SOUL-DEMO-TINY'
 const handoffFixture = '7ec8ccf · SOUL-DEMO-TINY / MAKER-TINY V1 / PACK-ARCHIVE，桌面与手机各自从空账本开始。'
@@ -141,8 +142,9 @@ J('B03.12','已购 Pass，尚未使用 Pack Style','C','OC Owner',handoffFixture
 ], '钱包资格可在原详情使用。并行打开 Soul，穿戴仍走附加与装备两个明确动作。','读取同一钱包 Pass、Soul 的当前 Gear 和附加列表，核对原账本无 Complete 消费。',['B03.02','B06.08','B01.03']),
 J('B03.13','先有兼容 Soul，再为精确目标购买付费 Pack','C','Market Buyer → OC Owner',paidFixture+'。OC Owner 有两只 V1 和一只 V2。','商品详情 → Create a compatible Soul / Compatible Soul',[
  S('','paidPlayer','Player 可看样式，再 Complete','按准确 V1 创建 Soul。该付费 Pack 从衣柜另购，Complete 无付费 Pack 行。'),
- S('从新 Soul 的衣柜回商品 → 选择目标 → Review Pack purchase','paidPurchase','购买评审列 Soul ID 和 Pack release','原持有人为 SOUL-DEMO-TINY 支付 6.00。结果未知时先用原钱包查询，得到 PASS-00111。'),
- S('从回执查看 Pack → 选择同钱包第二只 V1 Soul','otherSoul','另一只 Soul 仍有自己的购买资格','第一只已购可开衣柜，第二只仍须按自己 ID 买。V2 不出现在目标中。'),
+ S('从新 Soul 的衣柜回商品 → 选择目标 → Review Pack purchase','paidPurchase','购买评审列 Soul ID 和 Pack release','原持有人将为 SOUL-DEMO-TINY 支付 6.00。'),
+ S('Cancel review','cancelledPurchase','取消后可恢复同一请求','刷新后恢复 REQ-00110。取消阶段未扣款、未发 Pass。签后结果未知时先用原钱包查询，得到唯一 PASS-00111。'),
+ S('Resume original request → 查询原请求 → 选择同钱包第二只 V1 Soul','otherSoul','另一只 Soul 仍有自己的购买资格','第一只已购可开衣柜，第二只仍须按自己 ID 买。V2 不出现在目标中。'),
  S('打开带 V2 Soul 的商品地址','wrongRelease','不兼容说明与目标重选','该 Pack 绑定 V1。商品说明需选择准确 Maker 版本，购买动作保持关闭。')
 ], '新 Pass 绑定最先选择的 Soul。购买记录属准备钱包。','无 Soul、换钱包、错版、两只兼容 Soul 与未知结果逐项复核。',['B02.06','B06.09']),
 J('B05.01','发布版：外部 Pack 等待 Maker 准入','L','外部作者 → 06 Maker owner → 04 买家','独立旧版浏览器库；发布两段成功，仍无销售资格。','旧版 Animacraft Pack 发布回执 → Open Pack release',[
@@ -236,7 +238,8 @@ J('B06.08','付费 Pack 已装，出售 Soul 后重新取得使用资格','C','O
 J('B06.09','同一 Soul 交割保留付费 Pack 和穿戴','C','OC Owner → Market Buyer → OC Owner',paidFixture+'。卖方已用 PASS-00111 穿戴 Atlas Visor。','My Souls → Owned → Sell',[
  S('','paidListing','挂牌确认列已购 Pack 与当前穿戴','挂牌 0.02 demo USDC。Atlas Visor 保持在原 Gear 上。'),
  S('切换 Market Buyer → Market → 同一 Soul → Buy Soul','paidBuyerConfirm','买家核对同一 Pack 和标记','确认买入 10.00，交付清单仍标出当前穿戴。'),
- S('Prepare purchase request → 确认 → View asset → Open Wardrobe','paidReceived','买家直接看到同一穿戴和 Pass','原 SOUL-DEMO-TINY、V1 和 PASS-00111 保留。卖方可查旧回执，原衣柜要求切到当前主人。')
+ S('Prepare purchase request → 确认 → View asset → Open Wardrobe','paidReceived','买家直接看到同一穿戴和 Pass','原 SOUL-DEMO-TINY、V1 和 PASS-00111 保留。卖方可查旧回执，原衣柜要求切到当前主人。'),
+ S('Unequip Gear → 选择 Atlas Visor → Review equipment request → 刷新','paidReapplied','买家用同一 Pass 重新穿戴','卸下和再装各 0.02 demo USDC。Gear 恢复 Atlas Visor，修订 6→8。只有原购买请求。')
 ], '新主人直接使用原 Soul 的付费 Pack。自己的另一只兼容 Soul 仍要单独购买。','同一 Pass、当前 Style、两个钱包、费用与旧回执逐项读回。',['B03.13','B06.08','B05.11']),
 J('B07.01','原控制者移交 Pack 管理权','N','当前 PackAdminCap owner','原 v8 精确 release、AdminCap、owner/epoch；有效且不同的接收地址；允许 Active / Paused / Archived。',native+' → Pack controller',[
  S('','','检查当前控制范围','核对同一个 Pack，保留 Maker ID/版本、Slot/价格/政策；准备接收钱包。'),

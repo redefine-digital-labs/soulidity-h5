@@ -1,0 +1,17 @@
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -297,5 +297,6 @@
+   if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId],['View same Soul','/so/soul/' + r.soulId]]
+   if (record.kind === 'activateWardrobeMaker' && r.makerId) return [['Open Item Studio','/ac/items/' + r.makerId + '/v' + r.version],['View same Soul','/so/soul/' + r.soulId],['Return to Wardrobe',record.returnTo]]
+-  if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open Expansion Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
++  if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open buyer page','/so/pack/' + r.packId],
++    ['Open Expansion Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
+   if (r.makerId) return [['Open in Player','/ac/player/' + r.makerId + (r.version ? '/v' + r.version : '')],['Manage Maker','/ac/maker/' + r.makerId]]
+   if (r.collectionId) return [['View Collection','/so/collection/' + r.collectionId],['My Souls','/so/mine/collections'], ...(r.soulId ? [['View member Soul','/so/soul/' + r.soulId]] : [])]
+@@ -405,5 +406,5 @@
+       {r.results.assetId && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
+       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
+-      {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
++      {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ],...(p.makerId && p.makerVersion ? [['Maker release',p.makerId + ' · V' + p.makerVersion]] : [])]} />}
+       {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],[r.results.soulId ? 'Bound Soul' : 'Original payer',r.results.soulId || roles[r.actor].name]]} />}
+       <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} />
