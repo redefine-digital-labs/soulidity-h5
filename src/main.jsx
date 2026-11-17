@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, BookOpen, ChevronDown, CircleHelp, Compass, Gem, Layers, LayoutGrid, LibraryBig, Plus, RotateCcw, ShieldCheck, Sparkles, Users, Wallet } from 'lucide-react'
 import { ART, STORAGE_KEY, initialState, makeRequest, pathNames, roles, currency, advance, upgradeState, newSoul, ownerAsset, requestQuoteIssue } from './model'
+import { WardrobeDelivery } from './trade'
 import { clearLocal, download, encryptBackup, decryptBackup, packDemoSession, restoreDemoFiles } from './files'
 import { Art, Badge, Back, Button, CheckField, Context, External, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, WalletIdentity } from './ui'
 import { MakerLibrary, MakerEditor, PlayerBrowser, PublishedReleases, Player, PackStudio } from './animacraft'
@@ -284,6 +285,7 @@ function resultLinks(record) {
   const r = record.results
   if (r.productId) return [...(r.assetId ? [['Open issued Item','/so/item/' + r.assetId],['Wallet Components','/so/mine/components']] : []),
     ['Open Item Product','/ac/product/' + r.productId],['Return to original page',record.returnTo]]
+  if (r.movedItemId && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId + '/' + r.movedItemId],['View Component','/so/item/' + r.movedItemId],['Wallet Components','/so/mine/components']]
   if (r.heldPackId || r.managedPackId) {
     const playerPurchase = record.kind === 'packAccess' && record.returnTo?.startsWith('/ac/player/')
     return [[playerPurchase ? 'Return to V' + record.payload.makerVersion + ' Player' : 'Return to original page',record.returnTo],
@@ -397,6 +399,8 @@ function RequestPage({ record: r }) {
       {!!r.results.members?.length && <div className="stack"><strong>Issued members</strong>
         {r.results.members.map((id,index) => <Link key={id} to={'/so/soul/' + id}>{p.members?.[index]?.name || 'Member'} · {id}</Link>)}
       </div>}
+      {r.results.movedItemId && <Meta rows={[[ 'Component',r.results.movedItemId ],['Soul Wardrobe',r.results.soulId]]}/>}
+      {r.results.wardrobe && <WardrobeDelivery delivery={r.results.wardrobe}/>}
       {r.results.assetId && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
       {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
@@ -422,7 +426,8 @@ function RequestPage({ record: r }) {
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
         {p.equipmentRevision != null && <Meta rows={[[ 'Reviewed equipment revision',p.equipmentRevision ]]}/> }
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
-        {p.changes?.length > 0 && <Meta rows={p.changes.map(change => ['Slot update ' + (p.changes.indexOf(change) + 1),change])} />}
+        {p.changes?.length > 0 && <Meta rows={p.changes.map((change,i) => ['Change ' + (i + 1),change])} />}
+        {p.wardrobe && <WardrobeDelivery delivery={p.wardrobe}/>}
         {p.remove?.length > 0 && <Notice variant="warning">Equipment to be removed on listing: {p.remove.join(', ')}. Standalone Items return to the seller’s inventory.</Notice>}
       </>}
         {r.status === 'review' && !staleQuote && <>

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
+import { wardrobeDelivery } from '../src/wardrobe-custody.js'
 import { itemCompatibility } from '../src/equipment.js'
 
 const review = (state,kind,payload,steps) => makeRequest(state,{ key:kind,kind,title:kind,payload,phases:steps,returnTo:'/' })
@@ -259,10 +260,10 @@ test('An unknown signed equipment change blocks an overlapping sale until origin
   assert.equal(s.souls[0].equipment.gear,'b')
   assert.equal(s.souls[0].price,null)
   advance(s,sale,'archive')
-  const fresh=review(s,'list',{...quote,equipmentRevision:s.souls[0].revision},[phase('List',.02,'list')]).id
+  const fresh=review(s,'list',{...quote,equipmentRevision:s.souls[0].revision,wardrobe:wardrobeDelivery(s,s.souls[0])},[phase('List',.02,'list')]).id
   assert.equal(advance(s,fresh,'confirm').status,'complete')
   assert.equal(s.souls[0].equipment.face,'default')
-  assert.equal(s.souls[0].equipment.gear,'none')
+  assert.equal(s.souls[0].equipment.gear,'b')
   assert(s.souls[0].original)
 })
 
@@ -340,4 +341,54 @@ test('Invalid Maker fees block new and legacy publish requests before charging',
       assert.equal(state.makers[0].versions.length,1)
     }
   }
+})
+
+test('Only Wardrobe Items and confirmed outfit cross a Soul sale', () => {
+  const s = initialState()
+  s.role = 'player'
+  const soul = () => s.souls[0]
+  const body = () => s.items.find(item => item.id === 'ITEM-BODY-B')
+  const gear = () => s.items.find(item => item.id === 'ITEM-GEAR-C')
+  const sell = (kind, payload) => advance(s,review(s,kind,payload,[phase(kind,.02,kind)]).id,'confirm')
+  const move = (item,direction) => sell('moveWardrobeItem',{
+    id:soul().id,epoch:soul().epoch,revision:soul().revision,itemId:item.id,itemRevision:item.marketRev,direction,
+  })
+  const listing = () => ({
+    id:soul().id,type:'soul',price:10,marketRev:soul().marketRev,equipmentRevision:soul().revision,
+    ownershipEpoch:soul().epoch,wardrobe:wardrobeDelivery(s,soul()),
+  })
+  Object.assign(body(),{owner:'player',price:null})
+  Object.assign(gear(),{owner:'player',price:null})
+  const equip = id => sell('equip',{id:soul().id,epoch:soul().epoch,revision:soul().revision,
+    look:{...soul().equipment,gear:'c'},itemRefs:{gear:id}})
+  assert.match(equip(gear().id).error,/Transfer this Component/)
+  advance(s,s.requests[0].id,'archive')
+  assert.equal(move(body(),'store').status,'complete')
+  assert.equal(move(gear(),'store').status,'complete')
+  assert.equal(equip(gear().id).status,'complete')
+  assert.equal(sell('list',{id:gear().id,type:'item',price:3,marketRev:gear().marketRev}).status,'failed')
+  advance(s,s.requests[0].id,'archive')
+  assert.equal(sell('list',listing()).status,'complete')
+  assert.equal(move(body(),'return').status,'failed')
+  advance(s,s.requests[0].id,'archive')
+  assert.equal(sell('delist',listing()).status,'complete')
+  const stale = listing()
+  assert.equal(move(body(),'return').status,'complete')
+  const balance = s.balances.player
+  assert.equal(sell('list',stale).status,'failed')
+  assert.equal(s.balances.player,balance)
+  advance(s,s.requests[0].id,'archive')
+  assert.equal(sell('list',listing()).status,'complete')
+  s.role = 'buyer'
+  const outfit = structuredClone(soul().equipment)
+  const buy = { ...listing(), seller:'player' }
+  const request = review(s,'buy',buy,[phase('Buy Soul',10,'buy')])
+  assert.equal(advance(s,request.id,'confirm').status,'complete')
+  assert.equal(soul().owner,'buyer')
+  assert.equal(gear().owner,'buyer')
+  assert.equal(gear().wardrobeSoulId,soul().id)
+  assert.equal(body().owner,'player')
+  assert.equal(body().wardrobeSoulId,undefined)
+  assert.deepEqual(soul().equipment,outfit)
+  assert.equal(soul().equippedItems.gear,gear().id)
 })

@@ -5,7 +5,7 @@
   {"id":"04-player","route":"/ac/player/MAKER-TINY/v1","wallet":"player","walletName":"OC Owner","setup":"Complete with the built-in TINY V1 Parts or add an optional Pack in Player."},
   {"id":"05-item-author","route":"/ac/items/MAKER-TINY/v1","wallet":"player","walletName":"OC Owner","setup":"OC Owner publishes an External Product for a compatible TINY V1 slot and issues its Item directly."},
   {"id":"07-wearer","route":"/so/wardrobe/SOUL-DEMO-TINY","wallet":"player","walletName":"OC Owner","setup":"Starfarer has a permanent TINY V1 Wardrobe. Built-in styles are available immediately; use Components for standalone Items."},
-  {"id":"08-pack-author","route":"/ac/packs/MAKER-TINY","wallet":"player","walletName":"OC Owner","setup":"The author publishes an optional DLC for TINY V1. Players can acquire it after publication."},
+  {"id":"08-pack-author","route":"/ac/packs/MAKER-TINY","wallet":"player","walletName":"OC Owner","setup":"The author publishes an optional Pack for TINY V1. Players can acquire it after publication."},
   {"id":"09-resale","route":"/so/market","wallet":"buyer","walletName":"Market Buyer","setup":"Open the already listed Wayfinder, confirm the quote, then find the delivered Soul in Owned."},
   {"id":"10-oc-grow","route":"/so/create/create","wallet":"player","walletName":"OC Owner","setup":"Create a personal Soul with original art and Living Content, then grow that same Soul from My Souls."},
   {"id":"11-oc-import","route":"/so/create/import","wallet":"player","walletName":"OC Owner","setup":"Use the shipped JSON sample or upload your own source. Review field mapping and the separate cover before issuing."},

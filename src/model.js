@@ -1,4 +1,5 @@
 import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, selectionExcluded, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
+import { legacyWalletMounts, mountedSlot, wardrobeDelivery, wardrobeItems, wardrobeMoveIssue } from './wardrobe-custody.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -144,6 +145,12 @@ export function requestQuoteIssue(state, { kind,payload:p,actor }) {
   if (kind === 'buy') {
     const a = ownerAsset(state,p.type,p.id)
     if (!a || a.owner === actor || a.owner !== p.seller || a.price == null || a.price !== p.price || a.marketRev !== p.marketRev) return 'Listing changed. Open a fresh quote.'
+    if (p.type === 'item' && a.wardrobeSoulId) return 'This Component belongs to a Soul’s Wardrobe.'
+    if (p.type === 'soul' && a.original) {
+      const actual = wardrobeDelivery(state,a)
+      if (!a.wardrobeListing || JSON.stringify(p.wardrobe) !== JSON.stringify(a.wardrobeListing)
+        || JSON.stringify(a.wardrobeListing) !== JSON.stringify(actual)) return 'Wardrobe delivery changed. The holder must review and list the Soul again.'
+    }
   }
   if (kind === 'packAccess') {
     const pack = state.packs.find(row => row.id === p.packId)
@@ -164,11 +171,12 @@ export function requestQuoteIssue(state, { kind,payload:p,actor }) {
 }
 function equipmentMutationTargets(record) {
   const p = record.payload
+  if (record.kind === 'moveWardrobeItem') return ['soul/' + p.id,'item/' + p.itemId]
   if (['equip','attachPack','enableWardrobe'].includes(record.kind)) {
     return ['soul/' + p.id,...Object.values(p.itemRefs || {}).map(id => 'item/' + id)]
   }
   if (['list','reprice','delist','buy'].includes(record.kind) && ['soul','item'].includes(p.type)) {
-    return [p.type + '/' + p.id,...(p.unequip ? ['soul/' + p.unequip.soulId] : [])]
+    return [p.type + '/' + p.id,...(p.unequip ? ['soul/' + p.unequip.soulId] : []),...(p.wardrobe?.items || []).map(item => 'item/' + item.id)]
   }
   return []
 }
@@ -270,11 +278,11 @@ function clearEquipmentSlot(soul,key) {
   delete soul.equippedTints?.[key]
 }
 function staleEquipmentQuote() {
-  const error = new Error('Equipment changed since this listing review. Refresh the listing review to see the exact removals.')
+  const error = new Error('Equipment changed since this listing review. Refresh the listing review to see the current Wardrobe delivery.')
   error.code = 'STALE_EQUIPMENT_QUOTE'
   return error
 }
-export function verifyEquipmentTarget(s,a,p,actor = s.role) {
+export function verifyEquipmentTarget(s,a,p,actor = s.role,{ preview = false } = {}) {
   if (!a.equipment || a.price !== null) throw new Error('Wardrobe actions require an unlisted compatible Soul.')
   const used = new Set()
   const tracks = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)
@@ -299,6 +307,9 @@ export function verifyEquipmentTarget(s,a,p,actor = s.role) {
     if (id) {
       const item = ownerAsset(s,'item',id)
       verifyOwner(item,actor)
+      if (item.wardrobeSoulId !== a.id && (!preview || item.wardrobeSoulId)) {
+        throw new Error('Transfer this Component into this Soul’s Wardrobe before equipping it.')
+      }
       const error = itemCompatibility(s,item,a,key)
       if (error) throw new Error(error)
       if (item.price !== null || s.souls.some(other => other.id !== a.id && Object.values(other.equippedItems).includes(id))) throw new Error('A listed or occupied Item cannot be used in this slot.')
@@ -500,25 +511,19 @@ function commitPhase(s, r, step) {
       verifyOwner(a, actor, p.marketRev)
       if (step.action !== 'delist' && (!Number.isFinite(p.price) || p.price <= 0)) throw new Error('Enter a valid positive listing price.')
       if (p.type === 'soul' && step.action !== 'delist' && p.price < (ownerAsset(s,'collection',a.collectionId)?.floor || 0)) throw new Error('The price is below the Collection member floor.')
-      if (p.type === 'item' && step.action === 'list') {
-        const occupied = s.souls.find(soul => Object.values(soul.equippedItems).includes(a.id))
-        if (!occupied && p.unequip) throw staleEquipmentQuote()
-        if (occupied) {
-          const entry = Object.entries(occupied.equippedItems).find(([,id]) => id === a.id)
-          if (occupied.owner !== actor || occupied.price !== null || p.unequip?.soulId !== occupied.id || p.unequip?.revision !== occupied.revision || p.unequip?.key !== entry[0]) throw staleEquipmentQuote()
-          clearEquipmentSlot(occupied,entry[0])
-          const slot = equipmentSlots(occupied.tracks || defaultParts(),occupied.wardrobeDefinition).find(t => t.key === entry[0])
-          if (occupied.wardrobeDefinition?.explicitEquipment && slot?.required) occupied.equipment[slot.key] = slot.defaultItem
-          occupied.revision++
-        }
+      if (p.type === 'item' && a.wardrobeSoulId) throw new Error('Take this Component back to your wallet before listing it.')
+      if (p.type === 'item' && step.action === 'list' && s.souls.some(soul => mountedSlot(soul,a.id))) {
+        throw new Error('Remove this Component from the active slot before listing separately.')
       }
       if (p.type === 'collection' && !a.tradable) throw new Error('This right is permanently bound.')
-      if (step.action === 'list' && p.type === 'soul' && a.equipment) {
-        if (a.revision !== p.equipmentRevision || a.epoch !== p.ownershipEpoch) throw staleEquipmentQuote()
-        for (const track of equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)) {
-          if (track.equipment) clearEquipmentSlot(a,track.key)
+      if (p.type === 'soul') {
+        if (step.action === 'delist') delete a.wardrobeListing
+        else if (a.original) {
+          if (legacyWalletMounts(s,a).length) throw new Error('Move equipped wallet Components into this Wardrobe, or remove them, before listing.')
+          const actual = wardrobeDelivery(s,a)
+          if (a.revision !== p.equipmentRevision || a.epoch !== p.ownershipEpoch || JSON.stringify(p.wardrobe) !== JSON.stringify(actual)) throw staleEquipmentQuote()
+          a.wardrobeListing = actual
         }
-        a.revision++
       }
       a.price = step.action === 'delist' ? null : p.price
       a.marketRev++
@@ -542,15 +547,9 @@ function commitPhase(s, r, step) {
         a.accessPrices = {}
         a.loadouts = []
         a.libraryRevision++
-        a.attachedPacks = []
-        if (a.equipment) {
-          for (const slot of equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition)) {
-            if (!slot.equipment) continue
-            clearEquipmentSlot(a,slot.key)
-            if (a.wardrobeDefinition?.explicitEquipment && slot.required) a.equipment[slot.key] = slot.defaultItem
-          }
-          a.revision++
-        }
+        for (const item of wardrobeItems(s,a)) item.owner = actor
+        if (a.wardrobeListing) r.results.wardrobe = clone(a.wardrobeListing)
+        delete a.wardrobeListing
       }
       a.owner = actor
       a.price = null
@@ -562,6 +561,7 @@ function commitPhase(s, r, step) {
     case 'closeEquipment':
     case 'reopenEquipment':
       throw new Error('Wardrobe stays enabled. Change or remove individual selections from the Wardrobe.')
+    case 'moveWardrobeItem':
     case 'equip':
     case 'attachPack':
     case 'saveLoadout':
@@ -594,6 +594,30 @@ function commitPhase(s, r, step) {
         }
         if (step.action === 'deleteLoadout') a.loadouts = a.loadouts.filter(l => l.id !== p.rowId)
         a.libraryRevision++
+      }
+      if (step.action === 'moveWardrobeItem') {
+        if (a.revision !== p.revision) throw new Error('Equipment revision changed. Refresh and review again.')
+        const item = ownerAsset(s,'item',p.itemId)
+        verifyOwner(item,actor,p.itemRevision)
+        if (!['store','return'].includes(p.direction)) throw new Error('Choose a wardrobe inventory move.')
+        const withdraw = p.direction === 'return'
+        const issue = wardrobeMoveIssue(s,a,item,actor,withdraw ? 'withdraw' : 'deposit')
+        if (issue) throw new Error(issue)
+        if (withdraw) {
+          const key = mountedSlot(a,item.id)
+          if (key) {
+            clearEquipmentSlot(a,key)
+            const slot = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition).find(track => track.key === key)
+            if (a.wardrobeDefinition?.explicitEquipment && slot?.required) a.equipment[key] = slot.defaultItem
+          }
+          delete item.wardrobeSoulId
+        } else {
+          item.wardrobeSoulId = a.id
+        }
+        item.marketRev++
+        a.revision++
+        r.results.movedItemId = item.id
+        r.results.soulId = a.id
       }
       if (step.action === 'equip') {
         if (a.revision !== p.revision) throw new Error('Equipment revision changed. Refresh and review again.')
