@@ -2,6 +2,8 @@
 
 从 53 条清单中定位角色 14 的主责、共用检查及跨角色边界。以 [Drive 验收清单](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit) 的本地构建数据 `outputs/01a1be38-2e58-77d3-8399-3f4b86bf525a/drive-acceptance/data.json` 对照，SHA-256 为 `afe964c56ff987f8107a3b68474326cbdee52e21d1da0280f19ca634559bea07`。Drive 连接未返回表格元数据。状态由验收任务在 Drive 合并。
 
+重启后的增量继续对应 R01、R09、J12、C09、A01–A05。历史冻结 `7ff6408` 用于 Q06.20 与 Q07.05。Q06.21 按新 Pack 交割规则，等待新候选首轮和独立复验。 [补证与接收条件](restart-2026-11-17/README.md)
+
 以下「基线实测」限定为 H5 `05c0cea16454531ff5a633e914e33830e9aaf287`。本轮各凭据按钱包、同一对象和运行账本对应，旧 H5 不能代替新冻结集成候选的复验。
 
 | 清单 | 角色 14 情境与证据 | 判定与接续 |

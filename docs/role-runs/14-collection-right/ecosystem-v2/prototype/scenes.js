@@ -110,6 +110,25 @@ for (const [id,[image,title,info,actions]] of Object.entries(continuation)) {
 }
 
 scenes['n-listing-label-design']=[proposed,'I14-07 · 按衣柜的名称确认卸装','同一原弹窗的局部补图。审核显示 Signal overlay · Amber signal，随后才确认挂牌。',[['查看原 H5 审核','n-listing-scope'],['继续查看挂牌后的原衣柜','n-listed-readonly']],'sale-readable-uploaded-style.jpg'];
+
+const restart = {
+  'r-right-target':['design-right-review','Q06.20 · Right 确认只交付 Right','设计对照。复核同一 Right、成交后的未来费率与旧收入。成员、派生衣柜和发行资格仍各归原 owner。',[['Prepare purchase request → 原钱包确认','r-right-transferred'],['对照成员挂牌确认','r-sell-target']]],
+  'r-sell-target':['design-member-list-review','Q06.21 · 成员 Soul 挂牌确认','设计对照。成员 Soul 使用新版交付清单。确认同一 Soul、实际装入衣柜的实例、已购 Pack 及被取回卖家钱包的物件。',[['Continue to wallet review → 另一钱包看买家报价','r-buy-target'],['Cancel → 同一成员检查当前归属','r-member-owner']]],
+  'r-buy-target':['design-member-buy-review','Q06.21 · 成员买家查看同一清单','设计对照。报价分开呈现实际交割内容和 Collection 分成归属。确认后由买家在同一 Soul 的 Manage 进入衣柜。',[['Cancel → 对照卖家审核','r-sell-target'],['查看历史冻结成员交付的对象锚点','r-member-owner'],['对照 Right 报价','r-right-target']]],
+  'r-right-transferred':['screens/01-right-second-transfer','Q06.20 · 受让者把同一 Right 交付第三方','冻结实拍。NFT Holder 持 Right，Maker Creator 保有作者资格，Wayfinder 仍由 OC Owner 持有。',[['View royalty activity','r-right-no-history']]],
+  'r-right-no-history':['screens/02-new-holder-no-history','Q06.20 · 新持有人初始待提为零','冻结实拍。换手前的 0.60 归原钱包。接下来另一个成员订单才给新持有人产生收益。',[['切成员买卖双方 → 完成独立成员交易','r-member-owner']]],
+  'r-member-owner':['screens/03-same-member-returned','Q06.20 · 原成员独立再次交割','冻结实拍。SOUL-WAYFINDER 成交后归 Maker Creator，可走同一成员的管理入口。',[['切 NFT Holder → View royalty activity','r-right-income-new'],['对照新版成员报价','r-buy-target']]],
+  'r-right-income-new':['screens/04-second-holder-royalty','Q06.20 · 换手后按成员 14.00 × 5% 收 0.70','冻结实拍。NFT Holder 提取当期 0.70，随后切 Market Buyer 对账原分成。',[['Withdraw earnings → 切 Market Buyer','r-right-income-old']]],
+  'r-right-income-old':['screens/05-former-holder-royalty-and-sale','Q06.20 · 原持有人提取历史 0.60 及 Right 卖款','冻结实拍。两条来源清楚分列，总额 24.975。已提现后成功打开同一请求。',[['查看旧角色报告的提取组件','28-new-owner-paid'],['切到绑定 0% 夹具','r-bound-zero']]],
+  'r-bound-zero':['screens/06-bound-zero','Q07.05 · 0% 的永久绑定 Right','冻结实拍。OC Owner 可发行成员，Right 本身为永久绑定。',[['Add member → 独立挂牌 → 切 Market Buyer → Buy Soul','r-bound-zero-quote']]],
+  'r-bound-zero-quote':['screens/07-bound-zero-member-quote','Q07.05 · 成员报价仍有可确认的独立交易','冻结实拍。Collection 0.00，作者款 0.60。市场买家能取得成员，Right 保留在作者钱包。',[['Prepare purchase request → 确认 → 切 OC Owner → 查收入','r-bound-zero-income']]],
+  'r-bound-zero-income':['screens/08-bound-zero-payout','Q07.05 · 0% 成员卖款和作者款入账','冻结实拍。0% 不生成 Collection 收益行，正常卖款和作者款合计 11.70。',[['返回绑定 Right','r-bound-zero']]],
+};
+for (const [id,[image,title,info,actions]] of Object.entries(restart)) {
+  const kind=image.startsWith('screens/')?'实拍 · 旧冻结 H5 7ff6408':'设计 · 新规则待验';
+  scenes[id]=[kind,title,info,actions,'../restart-2026-11-17/'+image+'.jpg'];
+}
+
 const branches = [
  ['市场与报价','01-market',['01-market','02-collection','03-right-quote','08-stale-right','08e-right-fresh-quote']],
  ['可转移持有人','04-delist-quote',['04-delist-quote','05-delisted','06-list-quote','07-reprice-quote']],
@@ -117,6 +136,7 @@ const branches = [
  ['转让前后对账','08a-before-sale-quote',['08a-before-sale-quote','08b-before-sale-receipt','08c-member-owned','08d-before-transfer-member-quote','17-right-wallet','19-new-owner-no-history','21-former-right-revenue','22-member-old-review','24-new-right-revenue','28-new-owner-paid','29-former-owner-paid']],
  ['绑定与成员交易','30-bound-policy',['30-bound-policy','31-bound-launch-review','32-bound-holder','33-bound-outsider','34-bound-not-listed','35-bound-member-launch','36-bound-member-quote','37-bound-capacity-full','38-bound-royalty','39-bound-withdrawn']],
  ['成员衣柜交割与 Right 再挂牌','n-right-relist',Object.keys(continuation)],
+ ['区分 Right 和 Soul 交割','r-right-target',Object.keys(restart)],
  ['角色 13 → 14 同对象','40-new-collection-receipt',['40-new-collection-receipt','41-role-handoff','42-handoff-right-quote','43-handoff-same-object']],
  ['候选的换手报价','d-member-stale',['d-member-stale','d-member-fresh']],
 ];
