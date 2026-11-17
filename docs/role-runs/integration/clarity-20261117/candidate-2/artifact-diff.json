@@ -1,0 +1,11 @@
+{
+  "candidate1": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
+  "candidate2": "c3d332edac88f84b0260119f76fe4c850c588214",
+  "changed": [
+    "app.js",
+    "journeys/manifest.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchangedFiles": 370
+}

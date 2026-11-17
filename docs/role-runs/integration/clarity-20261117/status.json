@@ -77,7 +77,9 @@
       "firstRound": "passed original checks; saved outfit application wording not fully exercised",
       "independentSecondRound": "CL06 failed; other 21 passed per independent reviewer",
       "published": false,
-      "issue": "Apply to Soul text promises a transaction while its H5 handler enters an unsaved preview."
+      "issue": "Apply to Soul text promises a transaction while its H5 handler enters an unsaved preview.",
+      "independentEvidenceCommit": "925bbe8b6a42adf66331e79850a9ce0b32bd10ff",
+      "independentReport": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-1/round-2/README.md"
     }
   ]
 }
