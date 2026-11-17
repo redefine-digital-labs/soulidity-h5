@@ -1,0 +1,41 @@
+{
+  "sourceBase": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "sourceCommits": [
+    "1c4f5a18a67a5d06ec9cba094a703c8e678ebca5",
+    "d238497"
+  ],
+  "fingerprints": {
+    "app.js": "eb3265cca476a379cea0bd214f53067aeacae9bff181d6599a6f0e44e7d4007a",
+    "theme.css": "7258f811beed4da61126bcd7c13aa25ff4f70490dfc2c6080bd6cc1aed583458"
+  },
+  "screens": {
+    "evidence/1440/01-wallet-items.jpg": "b2c95424fb8f6dfe8e6751690bf372f34ea58082f3e6d7d235b0623712c8defb",
+    "evidence/1440/02-try-on-selection.jpg": "afb1e9b476a61e944227e1e5d7b094d928d924cb9401b045ecb63b68cc3b884b",
+    "evidence/1440/03-preview-only.jpg": "f853babe5a2e95bc4953b36d8019bb14e22aecfb467acd488385cf88fd7a247e",
+    "evidence/1440/04-wear-transfer-review.jpg": "fa74be9044899fd29041bcac727de189d23c15820e686c18acf31e55271ae217",
+    "evidence/1440/05-wearing-not-duplicated.jpg": "4d9d81bb4f4360481c495b20cf8102fd0969b902f2a9db65eb4b4d24bce48388",
+    "evidence/1440/06-removed-to-storage.jpg": "93a984cbb4f2f3061d7f0f9f2223983eecae665661ff82daf28a179d84eca69e",
+    "evidence/1440/07-moved-without-wearing.jpg": "93a984cbb4f2f3061d7f0f9f2223983eecae665661ff82daf28a179d84eca69e",
+    "evidence/1440/08-buyer-storage.jpg": "3a668f4db9d8341bcf7dce8f85f05c6ded6e2fc3dec0a4fad500a530ee894cfd",
+    "evidence/1440/09-revoked-removal-review.jpg": "7e2476c66d3ca609fac141b87386fdc5262ee5df8dbc0fb257e064d4f19c0bd7",
+    "evidence/1440/10-revoked-in-storage.jpg": "c2ae42943cf48707122dbee9809ed87f257b002b4ac661fe24bb48d232223795",
+    "evidence/320/04-wear-transfer-review.jpg": "1c931ecbe83b05d6a528a9934bdc26d9c9db87c8ca2d1729958bf9c33d712fbc",
+    "evidence/320/09-revoked-removal-review.jpg": "5547ed50365e15d2cd6ed066d8e5408a69534aa17b2528783bae2a861b492bfe",
+    "evidence/390/01-wallet-items.jpg": "4371b0de7eafcde5d094e6eb9fc31b3dbf338fe0477371aae46084e686bd3226",
+    "evidence/390/02-try-on-selection.jpg": "6a74250349d2047ab4f735bda10b49513cf3bcb14f3d4971d7f7ab7bb5f90f2a",
+    "evidence/390/03-preview-only.jpg": "75c92bc0cd2f0ee580b67597067388ae41852711e36ca152982741e6b9c2163b",
+    "evidence/390/04-wear-transfer-review.jpg": "7259aabc11b26acf2435255fb2d6e58437e22a509045c64c0a587b821880d395",
+    "evidence/390/05-wearing-not-duplicated.jpg": "39496f6e7ae8214c73e1b3fc26131a61959000add4274aeac78420cac3b181e3",
+    "evidence/390/06-removed-to-storage.jpg": "104164f549f20770ce26a68578a1f80aeb9c79414b8fc08d7dba72af434c28b4",
+    "evidence/390/07-moved-without-wearing.jpg": "104164f549f20770ce26a68578a1f80aeb9c79414b8fc08d7dba72af434c28b4",
+    "evidence/390/08-buyer-storage.jpg": "2093fff94e8539d4c0c9c79a7f2ef39a55121a6c377669b071e8259e7e52d74a",
+    "evidence/390/09-revoked-removal-review.jpg": "cfae06a65e9cf26ed5f1e41de81d47ec6cae609e64fd8a2629c3b289a21d0729",
+    "evidence/390/10-revoked-in-storage.jpg": "024aee4c1890b268c9410c7b1c578c7e9c6830c56218e0771357c2879270d708",
+    "evidence/before-1440/01-inventory-before.jpg": "aa12d3b9d5d4dc2f99f4d57c00c29477c3144ca886340fd33a53a82bdbead77b",
+    "evidence/before-1440/02-selection-before.jpg": "b9ce5a0af5494b7bb49e11d4728832b36a0e71d3328ae241d1837a8e45800cb7",
+    "evidence/before-1440/03-preview-before.jpg": "e0f8384223a7b698d4d2d8d4f1bb7c1fea8ecacdbd1e132f37fbd116bf209f1b",
+    "evidence/before-390/01-inventory-before.jpg": "c272ec548bc35e9c3c698ba4cbcacf8b631bf48259b58b873a91526bef452439",
+    "evidence/before-390/02-selection-before.jpg": "3954063be059cf252f6b3edf961cbddd339eb14827c1809dfae7aac142e1065f",
+    "evidence/before-390/03-preview-before.jpg": "60fcc2f5fda19fa507d29ef009e5bceb3ff982eb61b85fd9c5f62a7760579e2c"
+  }
+}
