@@ -25,7 +25,7 @@
 | I05.10 / C03.04 · 取回钱包 | 已卸下后执行从衣柜取回，核对旧 Item 回原钱包，原 Soul 再选时显示撤销原因。然后挂牌并成交同一个 Soul。买卖双方清单与买家衣柜均排除该 Item，卖家 Components 刷新仍有同 Item。尚在衣柜或仍已装的实例走各自前项。 | 07 → 17 → 18 → 09 |
 | I05.11 / C03.05 · 新发行禁旧撤销，兼容直发正常 | 切 Product 控制者，打开原 Product。原撤销确认仍可查，新发行通知具体说明撤销，按钮禁用，无新 Item。另从 Item Studio 发布兼容 V1/Gear Product，2 段确认后进入发行，收件人刷新 Components 看到新 Item；新建路径无需人工审核。 | 06 → 05 |
 
-二审增量包括在 390/320 核对不可逆提示、确认取消不改变穿戴/归属、老 request 回执在错钱包隔离、原来保存的 loadout 不得复活撤销装备，以及相同 Product 名的不同 Release 门禁。卖方如需改已挂牌标的须先撤单。新购买及随 Soul 的付费 Pack 用 C01/J06 单独覆盖，C03 记录同一交易路径的装备条件。
+二审还需在 390/320 核对不可逆提示、确认取消不改变穿戴/归属、老 request 回执在错钱包隔离、原来保存的 loadout 不得复活撤销装备，以及相同 Product 名的不同 Release 门禁。卖方如需改已挂牌标的须先撤单。新购买及随 Soul 的付费 Pack 用 C01/J06 单独覆盖，C03 记录同一交易路径的装备条件。
 
 ## 浏览器复跑
 
@@ -37,3 +37,7 @@ node docs/role-runs/06-reviewer/ecosystem-v2/c03/replay.mjs \
 ```
 
 旧冻结 `7ff6408` 的对照实跑记录在下面。旧版拦旧 Product 新发行，兼容新 Product 可以直发。旧版挂牌时清除 Gear，因此 I05.08 在挂牌结果产生预期差异。该记录用于对照旧规则和验证用例能发现差异。新冻结版首轮与独立二审分别收件。 [新 C03 交互原型](../prototype/index.html#I05.08/worn) · [历史对照 JSON](evidence/historical-control/results.json)
+
+## 冻结前集成对照
+
+以集成基线 `d7345b1` 工作中构建的只读副本在 `127.0.0.1:8976` 使用独立 Chrome 会话实跑。旧件已装随同一 Soul 交割，卸下时取消不收费也不改变原穿戴，确认卸下后仍在衣柜且拦新装。收纳件交给买方，取回件留卖家。原 Product 拦新发，兼容新 Product 可直发。将取回后的 V1 Item 放到同钱包新生成的 `SOUL-00112` V2，显示 `Different Maker or release` 并禁选。三笔 Soul 买入均为 14 demo USDC，卖家和买家报价的交付快照逐项相同。JSON 保存工作副本的 HTTP 摘要和准确回执。这份构建用于提前验证流程，两轮记录等待新冻结。 [实跑断言](evidence/working-tree-diagnostic.json)

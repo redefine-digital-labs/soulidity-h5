@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 
 const [origin, manifestPath, out, ...requested] = process.argv.slice(2)
 assert(origin && manifestPath && out,
-  'Usage: node replay.mjs http://127.0.0.1:PORT/ freeze.json evidence-directory [issuer|worn|stored|returned|direct]')
+  'Usage: node replay.mjs http://127.0.0.1:PORT/ freeze.json evidence-directory [issuer|worn|stored|returned|wrong-version|direct]')
 const base = new URL(origin)
 assert.equal(base.hostname, '127.0.0.1', 'Use an isolated local H5')
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
@@ -271,6 +271,28 @@ const cases = {
     await c.page.locator('a[href="#' + itemPath + '"]').first().waitFor()
     await c.screenshot('seller-retains-returned-item')
     return { ...sale, sellerWalletItem: itemId }
+  },
+  async 'wrong-version'(c) {
+    await c.manage(owner)
+    await removeToWardrobe(c)
+    await returnToWallet(c)
+    await c.go('/ac/player/MAKER-TINY/v2')
+    await c.click('Start making')
+    await c.click('Export & Complete')
+    await c.click('Player Complete')
+    const created = await c.settle('Player Complete', 2)
+    const other = created.results.soulId
+    assert.notEqual(other, soulId)
+    await c.go('/so/wardrobe/' + other + '/' + itemId)
+    await c.click('Gear slot')
+    const row = c.page.locator('.equipment-wallet-item').filter({hasText: itemId})
+    await c.text(/Different Maker or release/i, row).waitFor()
+    assert(await c.button('Select Style', row).isDisabled())
+    const state = await c.db()
+    assert.equal(state.souls.find(row => row.id === other).makerVersion, 2)
+    assert.notEqual(state.souls.find(row => row.id === other).equippedItems.gear, itemId)
+    await c.screenshot('v2-gear-blocked')
+    return { item: itemId, makerVersion: 1, otherSoul: other, otherMakerVersion: 2, newPlacementBlocked: true }
   },
   async direct(c) {
     await c.switchWallet(buyer)
