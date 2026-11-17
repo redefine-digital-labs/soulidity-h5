@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>07 · 衣柜动作与状态</title>
+  <style>
+    :root { color-scheme:dark; font:16px/1.6 system-ui,sans-serif; background:#110c20; color:#f6efff; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    header,main { width:min(1180px,100%); padding:20px; margin:auto; }
+    header,nav,.actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    a { color:#dcc5ff; }
+    button,nav a,.actions a { border:1px solid #5a397f; border-radius:8px; background:#211438; color:#f6efff; padding:8px 12px; font:inherit; cursor:pointer; text-decoration:none; }
+    nav a[aria-current=step],button[aria-pressed=true] { background:#7133d3; }
+    article { padding:18px; border:1px solid #4a2a73; border-radius:12px; background:#1c1232; margin:18px 0; overflow-wrap:anywhere; }
+    h1 { font-size:clamp(1.5rem,5vw,2rem); }
+    h2 { font-size:1.2rem; margin-top:0; }
+    figure { margin:18px 0; text-align:center; }
+    img { display:block; max-width:100%; max-height:800px; margin:auto; border:1px solid #49306e; border-radius:8px; }
+    figcaption { color:#c4b4d6; margin:8px 0; }
+    .notes { color:#ccbddd; }
+    button:focus-visible,a:focus-visible { outline:2px solid #66d5c8; outline-offset:3px; }
+  </style>
+</head>
+<body>
+  <header><strong>Soulidity · 衣柜</strong>
+    <a href="../../../../dist/index.html#/so/mine">打开可操作 H5</a>
+    <a href="README.md">实跑记录</a><a href="handoff.md">集成交接</a>
+  </header>
+  <main>
+    <h1>衣柜动作与归属</h1>
+    <p>实拍步骤可逐屏切换。进入 H5 后从 My Souls → Manage 使用同一 Soul 的衣柜。</p>
+    <nav aria-label="实拍步骤"></nav>
+    <article id="step"></article>
+  </main>
+  <script>
+    const entries = [
+      ['preview','Try on','试穿只改预览。取消后当前穿戴、归属、余额、修订及请求都保持。','03-preview-only','03-preview-before'],
+      ['wear','Wear and save','审核明确钱包实例进入当前 Soul 的衣柜并穿戴，费用 0.02 demo USDC。','04-wear-transfer-review','02-selection-before'],
+      ['worn','当前穿戴','Wearing 显示现用实例；收纳及钱包列表排除已穿戴对象。准确 ID 在 Object details 内。','05-wearing-not-duplicated','01-inventory-before'],
+      ['remove','Remove to wardrobe','脱下后实例留在该 Soul 的衣柜，继续随 Soul 交付。费用 0.02 demo USDC。','06-removed-to-storage',null],
+      ['move','Move to wardrobe','钱包实例只转入收纳，费用 0。Return to wallet 另行取回，费用 0。','07-moved-without-wearing',null],
+      ['buyer','买家接手','Market Buyer 从自己的 Owned → Manage 打开原 Soul，Gear 继续穿戴，Body 留收纳。','08-buyer-storage',null],
+      ['revoked','撤销后的移除确认','提示目前原穿戴可延续。主动移除后新装按当前准入，确认前可取消。','09-revoked-removal-review',null],
+      ['blocked','撤销后收纳','原 ID 仍在衣柜；Try on 禁用，显示撤销原因。允许另行取回钱包。','10-revoked-in-storage',null]
+    ];
+    let size='1440', before=false;
+    const nav=document.querySelector('nav');
+    for (const [id,label] of entries) {
+      const a=document.createElement('a');
+      a.href='#'+id;a.textContent=label;nav.append(a);
+    }
+    function show() {
+      const id=location.hash.slice(1);
+      const index=Math.max(0,entries.findIndex(entry=>entry[0]===id));
+      const [key,label,notes,after,old]=entries[index];
+      for (const a of nav.children) a.setAttribute('aria-current',a.hash==='#'+key?'step':'false');
+      const section=document.querySelector('#step');
+      section.replaceChildren();
+      const h=document.createElement('h2');h.textContent=label;
+      const p=document.createElement('p');p.textContent=notes;
+      const actions=document.createElement('div');actions.className='actions';
+      for (const width of ['1440','390']) {
+        const button=document.createElement('button');button.textContent=width+' px';
+        button.setAttribute('aria-pressed',size===width);
+        button.onclick=()=>{size=width;show()};actions.append(button);
+      }
+      if(old) {
+        const toggle=document.createElement('button');toggle.textContent=before?'查看改后':'查看原页面';
+        toggle.onclick=()=>{before=!before;show()};actions.append(toggle);
+      }
+      const figure=document.createElement('figure');
+      const image=document.createElement('img');
+      image.alt=label;image.src='evidence/'+(before&&old?'before-':'')+size+'/'+(before&&old?old:after)+'.jpg';
+      const caption=document.createElement('figcaption');
+      caption.textContent=before&&old?'原 H5 · 0d5e420':'07 清晰度补丁 · d238497';
+      figure.append(image,caption);
+      const next=document.createElement('a');
+      next.href='#'+entries[(index+1)%entries.length][0];next.textContent='下一屏实拍';
+      section.append(h,p,actions,figure,next);
+    }
+    window.addEventListener('hashchange',show);
+    show();
+  </script>
+</body>
+</html>
