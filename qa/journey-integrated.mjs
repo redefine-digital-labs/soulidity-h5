@@ -1234,7 +1234,7 @@ async function run(scene) {
       await c.layout()
       await page.screenshot({path:evidence + '/' + scene.id + '-entry-' + width + '.png'})
     }
-    await page.setViewportSize({width:['02-uploader','07-wearer','09-resale','15-memory-collaborator','16-content-reader'].includes(scene.id) ? 390 : 1440,height:900})
+    await page.setViewportSize({width:Number(process.env.BUYER_CLARITY_WIDTH) || (['02-uploader','07-wearer','09-resale','15-memory-collaborator','16-content-reader'].includes(scene.id) ? 390 : 1440),height:900})
     const readback = await flows[scene.id](c)
     await c.layout()
     await page.screenshot({path:evidence + '/' + scene.id + '-outcome.png'})

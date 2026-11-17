@@ -38,6 +38,7 @@ export function TradeActions({ asset, type, prepareListing = false }) {
   const target = reviewed?.asset || asset
   const changed = !!reviewed && (!app.state.connected || app.state.role !== reviewed.actor
     || target.marketRev !== asset.marketRev || target.owner !== asset.owner
+    || type === 'soul' && JSON.stringify(soulSaleSnapshot(app.state,asset)) !== JSON.stringify(reviewed.assetSnapshot)
     || JSON.stringify(delivery) !== JSON.stringify(reviewed.delivery))
   const split = op === 'buy' ? splitPrice(target,type) : op && op !== 'delist' && Number(price) > 0 ? splitPrice(target,type,Number(price)) : null
   function snapshot(action) {

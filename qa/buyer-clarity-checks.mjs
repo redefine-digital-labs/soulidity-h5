@@ -97,7 +97,7 @@ export async function historicalReceipt(c, out, sale, expected) {
   assert.deepEqual((await c.db()).requests.find(request => request.id === sale.id).results.assetSnapshot,expected.presentation)
   await capture(c.page,out,'historical-receipt-after-wardrobe-change')
   await c.page.getByText('Transaction details',{exact:true}).click()
-  await c.page.getByText(sale.receipts[0].ref,{exact:true}).waitFor()
+  await c.page.locator('.sale-transaction-details').getByText(sale.receipts[0].ref,{exact:true}).waitFor()
   await capture(c.page,out,'historical-transaction-details')
   await c.go(new URL(originalURL).hash.slice(1))
 }
