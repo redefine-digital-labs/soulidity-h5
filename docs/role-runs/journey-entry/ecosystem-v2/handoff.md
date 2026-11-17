@@ -91,6 +91,6 @@ C03 的模拟迁移先在旧版 UI 构造交易历史，只将测试 PNG 的地�
 
 C01 的补验用同一归档重跑「只购未附加」及「已附加未穿戴」。买方均收到 SOUL-DEMO-TINY 并实际换装，卖方保留原 Pass 与独立 Item，分别提取 13.37 demo USDC。生产权益按 R04 继续核验。 [两次实跑与截图](evidence/frozen-7ff6408/c01/README.md)
 
-## Soul DLC 与衣柜交割新规则
+## Pack 与衣柜交割新规则
 
-设计提交 `7e4d2be` 确定 DLC 绑定现有 Soul、衣柜内装备连同当前穿戴交割，以及历史撤销装备的换手与重装边界。历史 `7ff6408` 保留原规则、回执、两轮结论。首轮集成与第二轮独立 Chrome 实跑均待新制品。新的两钱包用例、拒绝分支、明确数据和签收要求已登记。 [独立执行单](soul-dlc-acceptance.md) · [Drive 新规则页](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1974111704)
+设计提交 `7e4d2be` 确定付费 Pack 绑定现有 Soul、衣柜内装备连同当前穿戴交割，以及历史撤销装备的换手与重装边界。历史 `7ff6408` 保留原规则、回执、两轮结论。首轮集成与第二轮独立 Chrome 实跑均待新制品。新的两钱包用例、拒绝分支、明确数据和签收要求已登记。 [独立执行单](soul-dlc-acceptance.md) · [Drive 新规则页](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1974111704)
