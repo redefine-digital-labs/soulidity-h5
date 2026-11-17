@@ -775,20 +775,30 @@ const flows = {
     return { item:'ITEM-BODY-B',soul:'SOUL-DEMO-TINY' }
   },
   async '18-soul-seller'(c) {
+    const packState = process.env.C01_PACK_STATE || 'equipped'
+    assert(['purchased','attached','equipped'].includes(packState))
     await c.go('/so/pack/PACK-ARCHIVE')
     await c.click('Review Pack purchase')
     const pass = await c.settle('Purchase Pack access')
     await c.click('Open Pack release')
-    await c.click('Open Wardrobe · TINY Starfarer')
-    await c.click('Attach Pack definition')
-    const attachment = await c.settle('Attach Pack definition')
-    await c.click('Return to original page')
-    await c.click('Choose slot for this Style')
-    await c.click('Archive Expedition Pack')
-    await c.click('Replace selected')
-    const equipped = (await c.db()).souls.find(row => row.id === 'SOUL-DEMO-TINY')
-    assert.equal(equipped.equipment.gear,'PACK-ARCHIVE')
-    await capture(c,'C01-pack-applied-seller')
+    let attachment = null
+    if (packState !== 'purchased') {
+      await c.click('Open Wardrobe · TINY Starfarer')
+      await c.click('Attach Pack definition')
+      attachment = await c.settle('Attach Pack definition')
+      await c.click('Return to original page')
+      if (packState === 'equipped') {
+        await c.click('Choose slot for this Style')
+        await c.click('Archive Expedition Pack')
+        await c.click('Replace selected')
+        await capture(c,'C01-pack-applied-seller')
+      }
+    }
+    const beforeListing = (await c.db()).souls.find(row => row.id === 'SOUL-DEMO-TINY')
+    const attached = packState === 'purchased' ? [] : ['PACK-ARCHIVE']
+    assert.deepEqual(beforeListing.attachedPacks,attached)
+    assert.equal(beforeListing.equipment.gear === 'PACK-ARCHIVE',packState === 'equipped')
+    await capture(c,'C01-pack-state-before-listing')
     await c.go(itemPath)
     await buy(c,'Component')
     await c.click('View asset')
@@ -806,7 +816,7 @@ const flows = {
     await c.click('Continue to wallet review')
     const listed = await c.settle('List Soul')
     const listedSoul = (await c.db()).souls.find(row => row.id === listed.results.assetId)
-    assert.deepEqual(listedSoul.attachedPacks,['PACK-ARCHIVE'])
+    assert.deepEqual(listedSoul.attachedPacks,attached)
     assert.equal(listedSoul.equipment.gear,'none')
     assert.equal(listedSoul.equippedItems.body,undefined)
     await c.click('View asset')
@@ -845,7 +855,7 @@ const flows = {
     assert.equal(db.entitlements['player/PACK-ARCHIVE'].id,pass.results.passId)
     assert.equal(db.entitlements['buyer/PACK-ARCHIVE'],undefined)
     assert.equal(db.items.find(item => item.id === 'ITEM-BODY-B').owner,'player')
-    return { soul:row.id, item:'ITEM-BODY-B', pass:pass.results.passId, attachment:attachment.id,
+    return { soul:row.id, item:'ITEM-BODY-B', pass:pass.results.passId, packState, attachment:attachment?.id ?? null,
       listing:listed.id, sale:sale.id, proceeds:db.withdrawals.player }
   },
 }

@@ -32,3 +32,11 @@
 首轮 19 个模型测试通过，浏览器复跑 17 条角色主线和 C03 历史账本，目录另核 126 步、14 条交接跳转和 46 个唯一 H5 链接。生态目录 61 条情境已通过加载、关键搜索、深链、实拍与三档宽度检查。Q17 书签实走保存、刷新、换钱包隔离、移除。 [业务结果](round-1/product.json) · [角色目录](round-1/entry.json) · [生态目录](round-1/ecosystem.json) · [390 实拍](round-1/ecosystem-390.png) · [模型测试](round-1/model.tap)
 
 独立二审使用同一归档 SHA 和固定源提交，在新的浏览器账本独立执行，按 53 项清单登记通过、失败与缺少实现的范围。集成首轮证据保留，独立任务返回前维持待验收。
+
+### 冻结二审与 C01 补验
+
+验收分支 `ae70f47` 的独立 Chrome 复验与 `1d9ce57` 的交接，确认 350 个文件和 7 个指纹与同一冻结归档匹配。17 条可执行主线及 C03 通过。角色 11 的独立复验首次缺少输入文件，补齐原提交的 fixtures 后在同一归档上通过。 [独立复验](https://github.com/redefine-digital-labs/soulidity-h5/blob/1d9ce573d98f506dd13ebe7c82c8eb4f0a009e69/docs/role-runs/journey-entry/ecosystem-v2/handoff.md#7ff6408-冻结-h5-第二轮结果)
+
+C01 的「只购未附加」及「附加未穿戴」随后在同一归档上各用新账本补跑。只购场景的挂牌前、挂牌后均无附加。附加未穿戴的场景在挂牌时保留附加、成交清除。两场景中卖家均保留原 Pass 与独立 Item，买家均从 Owned 进入同一个 Soul 并实际穿戴兼容样式。补验命令为 `C01_PACK_STATE=purchased` 或 `C01_PACK_STATE=attached`，仅扩展测试脚本。 [只购](round-1/C01-purchased.json) · [附加未穿戴](round-1/C01-attached.json)
+
+仍需接续自上传私有来源允许第三方发行兼容实例的规则与夹具、旧审批未知回执、撤销后的旧搭配应用、Physical、外部客户端和生产谱系。J02 的私有来源由 H5 衣柜设置创建，当前第三方 Item Studio 使用已发布 Maker 版本。由 02/05/07/发布提供实际可共用的来源、Release、Part 和权限策略后，才能补齐合并旅程。
