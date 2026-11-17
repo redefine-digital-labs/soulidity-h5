@@ -1,0 +1,14 @@
+{
+  "build": {
+    "classification": "role verification on integration candidate",
+    "gitBase": "fa692e894aa3e8ac562912f68478d678920de0a7"
+  },
+  "fingerprints": {
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "app.js": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "journeys/index.html": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "journeys/catalog.json": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+    "journeys/manifest.json": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da"
+  }
+}

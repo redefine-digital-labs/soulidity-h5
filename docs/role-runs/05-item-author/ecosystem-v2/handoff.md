@@ -1,5 +1,12 @@
 # 05 → 集成与独立验收
 
+## 2026-11-17 新规则接续
+
+- **05 → 07。** 在集成冻结 `fa692e8` 实跑的同一对象为 `PRODUCT-00102 / ITEM-00104 / MAKER-TINY V1 gear / SOUL-DEMO-TINY`，Market Buyer 发给 OC Owner。发行请求 `REQ-00103`，取回后再转入并实装为 `REQ-00109`。试穿、收纳、穿戴、卸下和取回各有证据。[实际请求与画面](wardrobe-handoff-2026-11-17.md) · [I08.09](prototype.html#I08.09/1)
+- **集成确认页。** `Transfer & equip` 选样应列准确目标 Soul 和 Release；收纳／取回下一步最终钱包页应带 Item ID。保留 Item 与 Product 回链、发行回执及准确 Part。为同钱包两只合格 Soul 验证不会把旧选定目标带入新请求。[缺口与证据](wardrobe-handoff-2026-11-17.md#确认页缺口)
+- **07 → 09 / 17 / 18。** 在同一试验账本继续用原 Product 和 Item 测在钱包、已收纳、已穿戴和已取回各自交付。新规则的付费 Pack 绑定准确 Soul，衣柜内实例随该 Soul，钱包实例不随交割。保留原历史准入样例，由 06/07/09 验旧 Revoked 的已装可读、主动卸下后按当前规则禁新装，原 Product 新发行单验。
+- **A01–A05。** 可将 `fa692e894aa3e8ac562912f68478d678920de0a7` 与归档 SHA-256 `f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c` 交独立验收。用相同包重新从空白会话切两钱包，登记实际 ID 及双方回执。C03 夹具摘要见冻结清单；原 `7ff6408` 历史结果保留。[冻结清单](screens/nov17-wardrobe-handoff/integration-freeze.json)
+
 角色范围和原型已落在本角色分支。管理基线为 `0b3cfce9846f7b82834777f15490f33134bb15ab`，已发布 H5 产品参照为 `05c0cea16454531ff5a633e914e33830e9aaf287`，第一轮无审批候选实跑为 `ffcd748dfe6721bc7f5cddc31fbca86c6624b7b5`。本补丁用于更新角色与原型链接，不直接编辑共享 H5、Atlas 或线上站点。
 
 - [角色步骤与首轮结果](README.md) · [覆盖表和源文件定位](coverage.md) · [可浏览原型](prototype.html) · [浏览器结果与 HTTP 指纹](browser-results.json)。

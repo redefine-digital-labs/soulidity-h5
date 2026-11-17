@@ -1,0 +1,93 @@
+{
+  "testedAt": "2026-11-17T05:43:55.542Z",
+  "chrome": "157.0.8103.79",
+  "origin": "http://127.0.0.1:8933/",
+  "entry": "journeys/index.html#05-item-author",
+  "fingerprints": {
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "app.js": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "journeys/index.html": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "journeys/catalog.json": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+    "journeys/manifest.json": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da"
+  },
+  "build": {
+    "classification": "role verification on integration candidate",
+    "gitBase": "fa692e894aa3e8ac562912f68478d678920de0a7"
+  },
+  "wallets": {
+    "issuer": "Market Buyer",
+    "recipient": "OC Owner"
+  },
+  "source": "MAKER-TINY · V1",
+  "part": "gear",
+  "soulId": "SOUL-DEMO-TINY",
+  "evidence": {
+    "received": {
+      "custody": null,
+      "worn": false,
+      "revision": 1,
+      "balance": 100
+    },
+    "trial": {
+      "custody": null,
+      "worn": false,
+      "revision": 1,
+      "balance": 100
+    },
+    "storageCancelled": {
+      "custody": null,
+      "worn": false,
+      "revision": 1,
+      "balance": 100
+    },
+    "stored": {
+      "custody": "SOUL-DEMO-TINY",
+      "worn": false,
+      "revision": 2,
+      "balance": 100
+    },
+    "equipped": {
+      "custody": "SOUL-DEMO-TINY",
+      "worn": true,
+      "revision": 3,
+      "balance": 99.98
+    },
+    "unequipped": {
+      "custody": "SOUL-DEMO-TINY",
+      "worn": false,
+      "revision": 4,
+      "balance": 99.96
+    },
+    "returned": {
+      "custody": null,
+      "worn": false,
+      "revision": 5,
+      "balance": 99.96
+    },
+    "transferredAndEquipped": {
+      "custody": "SOUL-DEMO-TINY",
+      "worn": true,
+      "revision": 6,
+      "balance": 99.94
+    }
+  },
+  "errors": [],
+  "product": "PRODUCT-00102",
+  "item": "ITEM-00104",
+  "publicationRequest": "REQ-00101",
+  "issueRequest": "REQ-00103",
+  "reviewReadback": {
+    "combinedDialogShowsSoulId": false,
+    "storeWalletReviewShowsItemId": false,
+    "returnWalletReviewShowsItemId": false
+  },
+  "requests": {
+    "storeRequest": "REQ-00105",
+    "equipRequest": "REQ-00106",
+    "unequipRequest": "REQ-00107",
+    "returnRequest": "REQ-00108",
+    "combinedRequest": "REQ-00109"
+  },
+  "pass": true
+}

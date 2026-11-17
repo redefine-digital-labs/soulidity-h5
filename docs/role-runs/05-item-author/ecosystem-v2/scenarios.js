@@ -235,5 +235,29 @@
     sc('Item detail','买方刷新到账',[['Item ID','ITEM-00105'],['Holder','Market Buyer'],['Product controller','OC Owner'],['Admission','Revoked']],'买方仍见放置限制。卖方刷新后 Components 无该件，Product 仍由 OC Owner 控制。',[a('查看旧撤销迁移','I03.04/1','outline')],{...dark,actor:'Market Buyer',route:item('ITEM-00105')}),
   ])
 
+  const relayProduct = 'PRODUCT-00102'
+  const relayItem = 'ITEM-00104'
+  const relayReceipt = 'REQ-00103'
+  const relayWardrobe = wardrobe + '/' + relayItem
+  const relayHeld = held(relayProduct,relayItem)
+  const relaySoul = [['Soul ID','SOUL-DEMO-TINY'],['Maker release','MAKER-TINY · V1'],['Part','Gear'],['Item ID',relayItem]]
+  const relayEvidence = file => evidence(file,'nov17-wardrobe-handoff')
+  journey('I08.09','第三方发行 → 收件 → 转入同一衣柜','设计原型 · 11-17 冻结 H5 实跑','Market Buyer',studio,
+    '发出准确 Product 的兼容装备，切收件钱包找到与原回执相同的 Item，再选择试穿、收纳或实装。',
+    '集成冻结 fa692e8 的操作与截图见 11-17 实跑记录。I08.01 和 I08.07 保留各自构建的历史行为。',
+    [relayEvidence('02-issue-signing.jpg'),relayEvidence('04-recipient-and-compatible-soul.jpg'),relayEvidence('06-stored-after-reload.jpg'),relayEvidence('07-same-soul-equipped-after-reload.jpg')],[
+    sc('Item Studio','External Item',[...version,['Product name','November Amber Relay'],['上传 PNG','signal-amber.png']],'在发布的 V1 Gear 上传同尺寸图层，审核、确认存储和发布，得到发行数为 0 的 Product。',[a('Review Item Product → 发布')],{route:studio}),
+    sc('Issue owned Item','Wallet review',issue(relayProduct,'OC Owner'),'先核对准确 Product、Release、Part 和收件钱包，确认后发行数 0 → 1。',[a('Approve and continue')],{route:request(relayReceipt)}),
+    sc('Issue owned Item · Success','Checked receipt',[['Item Product',relayProduct],['Delivered asset',relayItem],['Issued to','OC Owner']],'发行回执由 Market Buyer 查阅。连接 OC Owner 后在 Components 找新 Item。',[a('切 OC Owner → Wallet Components')],{route:request(relayReceipt)}),
+    sc('Equipment compatibility','兼容 Soul',relayHeld,'打开同一 Item。V1 Gear 可进入未挂牌的 TINY Starfarer，选中此项时仍归钱包。',[a('TINY Starfarer · Wardrobe'),a('无兼容 Soul','I08.03/1','outline')],{...dark,actor:'OC Owner',route:item(relayItem)}),
+    sc('Select component Style and color','钱包仍持有',relaySoul,'试穿是预览。Store in wardrobe 只收纳。Transfer & equip 将实例归入此 Soul 并立即穿戴。',[a('Try component'),a('Store in wardrobe','I08.09/7','outline'),a('Transfer & equip','I08.09/9','outline')],{...dark,actor:'OC Owner',route:relayWardrobe}),
+    sc('Try-on','Unsaved preview',[...relaySoul,['Custody','Wallet Components']],'预览保留 Gear 原状态。取消回到选样，也可返回同一件的收纳或转入穿戴。',[a('回到该 Item','I08.09/5'),stop('Replace selected')],{...dark,actor:'OC Owner',route:relayWardrobe}),
+    sc('Store Item in Soul wardrobe','库存变动确认',[...relaySoul,['保存后位置','这只 Soul 的衣柜收纳'],['请求费用','0.00 demo USDC']],'确认后从钱包库存转入同一 Soul。收纳状态随 Soul 交付。',[a('Review inventory move → 确认'),a('Cancel','I08.09/5','outline')],{...dark,actor:'OC Owner',route:relayWardrobe}),
+    sc('Soul wardrobe inventory','Stored',[...relaySoul,['Wallet Components','该实例已转出'],['Current Gear','原选择保持']],'刷新后同一 Item 在收纳，可选款穿戴。',[a('Select Style → Equip component'),a('Return to wallet','I08.09/10','outline')],{...dark,actor:'OC Owner',route:relayWardrobe}),
+    sc('Current equipped appearance','Worn in gear',[...relaySoul,['Custody','Soul wardrobe'],['保存装备','0.02 demo USDC']],'从 Owned → Manage 回到同一 Soul，刷新仍是该实例。卸下回衣柜收纳，单独取回才进钱包。',[a('Unequip Gear → 衣柜收纳','I08.09/8'),a('Return to wallet','I08.09/10','outline')],{...dark,actor:'OC Owner',route:relayWardrobe}),
+    sc('Return Item to wallet','库存变动确认',[...relaySoul,['保存后位置','OC Owner 的 Wallet Components']],'确认后从衣柜移出，仍是同一 Item。若仍穿戴，也会从当前槽卸下。',[a('Review inventory move → 确认'),a('Cancel','I08.09/8','outline')],{...dark,actor:'OC Owner',route:relayWardrobe}),
+    sc('My Souls → Components','取回原 Item',relayHeld,'此项已经回 OC Owner 钱包。Product 历史发行仍为 1。',[a('打开同一 Item','I08.09/4','outline')],{...dark,actor:'OC Owner',route:components}),
+  ])
+
   window.atlas = out
 })()
