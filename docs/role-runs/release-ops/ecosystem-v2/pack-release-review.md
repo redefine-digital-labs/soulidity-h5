@@ -8,7 +8,8 @@
 | 已发布私有 H5 `e272e25c77d5982c87e3b03c18e0b6afb172f670` | 已核原站发布收据和独立复验后的 Sites 部署 `appgdep_6af2333946308191a3a858db4f920908`。独立复验报告记录 18 条角色、15 处产品交接。发布侧重算打包目录 799 个服务文件的哈希，全部一致。 | 原部署与独立私有部署的版本、归档、访问范围和回执原样留存。 [历史发布读回](historical-e272e25-readback.json) |
 | 历史冻结 H5 `7ff640852ada1efd62ec36f37b5b1da9411e75ae` · 浏览器演示 | 集成首轮及独立二审绑定同一 SHA-256 `a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181`。发布侧重新读回 350 个文件的归档、7 个制品指纹及实际回环响应，与独立验收原归档和 C01 补验匹配。 | 两轮结论归 7ff6408。C01 演示中卖家保留旧钱包 Pass 与独立 Item，成交清除附加。C03 保留历史装配、允许卸下并拒绝再装及新发。 [首轮](https://github.com/redefine-digital-labs/soulidity-h5/blob/d7345b14c284c4ea52817295fcef3f0bc0eea854/docs/role-runs/integration/ecosystem-v2/handoff.md) · [二审](https://github.com/redefine-digital-labs/soulidity-h5/blob/baa9ada8aa867a0227f11380144d83e309ae63cf/docs/role-runs/journey-entry/ecosystem-v2/handoff.md#7ff6408-冻结-h5-第二轮结果) · [发布侧读回](pack-freeze-provenance-2026-11-17.json) |
 | 新规则 · 冻结 H5 `fa692e894aa3e8ac562912f68478d678920de0a7` | 集成首轮 `7acdf16` 与独立二轮 `5945b45` 分别从归档运行 17 条角色主旅程及 C03，18 项各自通过。发布侧核 archive/HTTP 的 7 项指纹，并核 Git 内 app、主题、C03 夹具和依赖锁。归档 SHA-256 `f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c`，352 个文件。 | **双钱包业务通过，H5 放行待修正文案。** 归档位于集成工作树 `outputs/soul-pack-fa692e894aa3e8ac562912f68478d678920de0a7/preview.tar.gz`，打开解包后的 `/journeys/index.html`。 [集成首轮](https://github.com/redefine-digital-labs/soulidity-h5/tree/7acdf1668967932bc88de1d7343e464dc5f74af4/docs/role-runs/integration/ecosystem-v2/soul-pack) · [独立二轮](https://github.com/redefine-digital-labs/soulidity-h5/tree/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8) · [发布侧证据索引](pack-freeze-fa692e8.json) |
-| 修正文案的发布候选 `fbdcff801efcc8541b2920d18d9de96fb2621c83` | 已冻结 352 个文件，归档 SHA-256 `c80ad439d646033bcd89a1625e3845216fc608f7e5c4cd6161402455d5ebc095`。发布侧从压缩包解包执行 18 项业务、20 项模型测试及专门回归。 | **待集成接收及独立同包复验。** 市场提示与购后样式已在本包复测通过。 [冻结及回执](pack-copy-candidate-fbdcff8.json) · [精确 Git 源码包](pack-copy-source-fbdcff8.bundle) |
+| 修正文案的发布候选 `fbdcff801efcc8541b2920d18d9de96fb2621c83` | 已冻结 352 个文件，归档 SHA-256 `c80ad439d646033bcd89a1625e3845216fc608f7e5c4cd6161402455d5ebc095`。发布侧执行 18 项业务和 20 项模型检查，并从干净检出重建同一归档。 | 市场提示与购后样式通过。**320 与 390 px 首屏的市场标签裁切待补**，之后验收最终归档。 [冻结及回执](pack-copy-candidate-fbdcff8.json) · [精确 Git 源码包](pack-copy-source-fbdcff8.bundle) |
+| 橱窗分支冻结 `9b91ed4d299f472ee5dd73096046b599fa4b1bd4` | 归档 SHA-256 `75bc8709c1b6fa58aa5f74f537915b941f70cbfe94f868064143f5edc55f3369`，368 文件。两轮均为 18 项业务通过，C01 仍读回同一 Soul、Pack Pass、装备和 13.37 demo USDC。 | 市场手机入口完整，仍复现已购样式提示需获取权限。两轮回执归原橱窗归档。 [原验收](https://github.com/redefine-digital-labs/soulidity-h5/blob/c47a1ee5864d17917483bc42825fc03e7699fba8/docs/role-runs/integration/ecosystem-v2/showcase-9b91ed4/README.md) · [候选对照](pack-showcase-comparison-2026-11-17.json) |
 | 正式官网与协议 | 沿 11-17 只读记录保留正式构建与其回退部署的路径及脚本指纹。新产品模型需要消费方绑定准确 ABI、对象、事件、权限与生产钱包实跑。 | 本轮候选按 H5 审查。正式交易、部署和运营放量依各自授权及回执。 [官网和回退只读回执](rollback-readback-2026-11-17.json) |
 
 预跑先后出现角色 08 实装失败、角色 18 装备样式输入和原请求恢复失败，以及 C01 试穿预览定位超时。冻结版在集成与独立 Chrome 均复验通过。独立验收的早期购后超时来自用链接定位实际按钮，校正脚本后在冻结版重新点进衣柜并保存。 [早期预跑](pack-freeze-provenance-2026-11-17.json) · [冻结前 C01 超时](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/round-1/pre-freeze-c01-failure.json)
@@ -25,7 +26,22 @@
 
 - 发布候选只改市场和已购样式两个文案渲染点。对两份归档内全部 352 个文件逐一比对，只有 `app.js` 和记录其指纹的 `journeys/manifest.json` 变化。使用仓库中含 `fa692e8` 的隔离副本，校验并导入 [源码包](pack-copy-source-fbdcff8.bundle)，可从包的 HEAD 取到精确源码提交。冻结归档和原始报告位于发布工作树的 `outputs/pack-copy-candidate-fbdcff801efcc8541b2920d18d9de96fb2621c83/`，解包后服务入口为 `/journeys/index.html`。归档、源码包和七项静态与 HTTP 指纹已核。 [发布候选回执](pack-copy-candidate-fbdcff8.json)
 - 390px 用三个干净账本分别验证只购、选样未保存、实际穿戴三种交割。前两种交付原穿戴，第三种保留 Pack 穿戴。三种买家都能使用同一个原 Pass，账本各只有一笔 Pack 购买。前两种仅有后续换装操作费 0.02 demo USDC。错钱包和同钱包另一 Soul 维持购买门槛。用标明的样例实际领取免费 Pack，0.00 的权益随钱包。C03 实穿交割和 320px 撤销后收纳交割，以及发布/收件、上传、旧版匹配和目录回归均通过。 [逐项双钱包及费用回执](pack-copy-candidate-fbdcff8.json)
-- 集成接收同一产品提交及归档，登记为接续候选并签收首轮。如产物重新打包，按实际归档重新固定。独立验收在干净档案从同一归档核 7 项指纹及两处文案，重跑 A 买、B 接手、非付费权益、另一 Soul 和 C03，再由发布侧登记 H5 放行。原 `fa692e8` 两轮作为历史留存。
+- 在同一份最终归档合入两处文案和手机市场入口修正。Pack 单独交付可取 `00b5486` 的市场标签换行改动。若采用橱窗版作同次交付基线，可直接应用 [已购样式补丁](pack-owned-style-copy.patch)。发布侧已在 `9b91ed4` 的隔离源码应用该补丁并构建，320 与 390 px 首屏标签完整，原钱包购后显示 “Available for this Soul”，错钱包仍受限。隔离构建保留验证证据。 [两份冻结包与隔离补丁实测](pack-showcase-comparison-2026-11-17.json)
+- 集成登记实际接收的产品提交、最终归档和首轮报告。独立验收从同一归档核七项指纹及手机市场入口，重跑两处文案、A 买、B 接手、非付费权益、另一 Soul 和 C03，再登记放行。含橱窗时加验访客试穿门槛、挂牌与成交后的默认关窗。各轮结果仍按原归档保留。
+
+### 从源码重建 fbdcff8 冻结包
+
+在含 `fa692e8` 对象的新检出运行以下命令。将 `RELEASE_OPS_DOCS` 设为本目录路径。Node `v22.22.0`、npm `10.9.4`、Python `3.9.6` 与 zlib `1.2.12` 已实测重出与原包逐字节一致的制品。脚本核对提交、树、锁文件、C03 夹具、七项文件指纹、总数和最终归档散列。散列错误时无输出文件。 [重建工具](reproduce-pack-archive.py) · [重建回执](pack-copy-candidate-fbdcff8.json)
+
+```sh
+git bundle verify "$RELEASE_OPS_DOCS/pack-copy-source-fbdcff8.bundle"
+git fetch "$RELEASE_OPS_DOCS/pack-copy-source-fbdcff8.bundle" HEAD
+git switch --detach FETCH_HEAD
+npm ci
+npm run build
+python3 "$RELEASE_OPS_DOCS/reproduce-pack-archive.py" \
+  "$RELEASE_OPS_DOCS/pack-copy-candidate-fbdcff8.json" "$PWD" "$PWD/../preview.tar.gz"
+```
 
 ## 同一冻结包的放行与对账
 

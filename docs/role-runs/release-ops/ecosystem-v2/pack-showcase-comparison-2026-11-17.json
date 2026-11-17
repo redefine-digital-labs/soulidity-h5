@@ -1,0 +1,242 @@
+{
+  "pack": {
+    "commit": "fbdcff801efcc8541b2920d18d9de96fb2621c83",
+    "archiveSha256": "c80ad439d646033bcd89a1625e3845216fc608f7e5c4cd6161402455d5ebc095",
+    "browser": {
+      "origin": "http://127.0.0.1:50857/",
+      "appSha": "9707014fa9a32799b1d4e0ac8214ea1bd5fb3beefaa0ac108a3c3b90151d15dc",
+      "chrome": "157.0.8103.79",
+      "markets": [
+        {
+          "width": 320,
+          "text": [
+            {
+              "left": 332.90625,
+              "right": 398.90625
+            },
+            {
+              "left": 346.859375,
+              "right": 384.953125
+            }
+          ],
+          "region": {
+            "left": 14,
+            "right": 306
+          },
+          "clipped": true
+        },
+        {
+          "width": 390,
+          "text": [
+            {
+              "left": 332.90625,
+              "right": 398.90625
+            },
+            {
+              "left": 346.859375,
+              "right": 384.953125
+            }
+          ],
+          "region": {
+            "left": 14,
+            "right": 376
+          },
+          "clipped": true
+        }
+      ],
+      "afterPurchase": {
+        "request": "REQ-00101",
+        "label": "Available for this Soul",
+        "hasWardrobeEntry": true,
+        "wallet": "player",
+        "soul": "SOUL-DEMO-TINY",
+        "pass": "PASS-00102",
+        "fees": [
+          4
+        ]
+      },
+      "wrongWalletStillDenied": true
+    }
+  },
+  "showcase": {
+    "commit": "9b91ed4d299f472ee5dd73096046b599fa4b1bd4",
+    "archiveSha256": "75bc8709c1b6fa58aa5f74f537915b941f70cbfe94f868064143f5edc55f3369",
+    "evidenceRef": "c47a1ee5864d17917483bc42825fc03e7699fba8",
+    "browser": {
+      "origin": "http://127.0.0.1:50899/",
+      "appSha": "46b92c89f09593bd2a0947990e15440daaaa0ad8f898cfd88727622510518c6c",
+      "chrome": "157.0.8103.79",
+      "markets": [
+        {
+          "width": 320,
+          "text": [
+            {
+              "left": 149.40625,
+              "right": 257.28125
+            }
+          ],
+          "region": {
+            "left": 14,
+            "right": 306
+          },
+          "clipped": false
+        },
+        {
+          "width": 390,
+          "text": [
+            {
+              "left": 29,
+              "right": 136.875
+            }
+          ],
+          "region": {
+            "left": 14,
+            "right": 376
+          },
+          "clipped": false
+        }
+      ],
+      "afterPurchase": {
+        "request": "REQ-00101",
+        "label": "Get Pack access to use this style",
+        "hasWardrobeEntry": true,
+        "wallet": "player",
+        "soul": "SOUL-DEMO-TINY",
+        "pass": "PASS-00102",
+        "fees": [
+          4
+        ]
+      },
+      "wrongWalletStillDenied": true
+    },
+    "reportedRounds": {
+      "round-1": {
+        "origin": "http://127.0.0.1:8771/",
+        "archiveReadbackSha256": "bb123756ba6a99e8e1ba31bd28980e0f5e777a3cdf4e11381cc1413423c54395",
+        "productResultsSha256": "aa089f801b6ec26c7d25a9abd898b26904bbe5dbfd21dcc2825ce13ebc4a3962",
+        "passedScenarios": 18,
+        "C01": {
+          "soul": "SOUL-DEMO-TINY",
+          "second": "SOUL-00102",
+          "packId": "PACK-ARCHIVE",
+          "pass": "PASS-00104",
+          "purchaseId": "REQ-00103",
+          "firstListing": "REQ-00117",
+          "listing": "REQ-00121",
+          "stale": "REQ-00118",
+          "sale": "REQ-00122",
+          "worn": "ITEM-BODY-B",
+          "stored": "ITEM-GEAR-C",
+          "returned": "ITEM-00113",
+          "walletOnly": "ITEM-00115",
+          "proceeds": 13.37
+        },
+        "C03": {
+          "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+          "productId": "PRODUCT-00102",
+          "itemId": "ITEM-00105",
+          "soulId": "SOUL-DEMO-TINY",
+          "revoke": "REQ-00108",
+          "listing": "REQ-00109",
+          "sale": "REQ-00110",
+          "receivedSameWornItem": true,
+          "storedThenReturned": true
+        }
+      },
+      "round-2": {
+        "origin": "http://127.0.0.1:8970/",
+        "archiveReadbackSha256": "77716610fa6940656ccbf620cfd9767ea0a12e206fccb6bbcb236562bada97b5",
+        "productResultsSha256": "4ce78fdad21930cafc34afd487bf4840a16047b3f225df19ddf769ff9ea3f2f7",
+        "passedScenarios": 18,
+        "C01": {
+          "soul": "SOUL-DEMO-TINY",
+          "second": "SOUL-00102",
+          "packId": "PACK-ARCHIVE",
+          "pass": "PASS-00104",
+          "purchaseId": "REQ-00103",
+          "firstListing": "REQ-00117",
+          "listing": "REQ-00121",
+          "stale": "REQ-00118",
+          "sale": "REQ-00122",
+          "worn": "ITEM-BODY-B",
+          "stored": "ITEM-GEAR-C",
+          "returned": "ITEM-00113",
+          "walletOnly": "ITEM-00115",
+          "proceeds": 13.37
+        },
+        "C03": {
+          "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+          "productId": "PRODUCT-00102",
+          "itemId": "ITEM-00105",
+          "soulId": "SOUL-DEMO-TINY",
+          "revoke": "REQ-00108",
+          "listing": "REQ-00109",
+          "sale": "REQ-00110",
+          "receivedSameWornItem": true,
+          "storedThenReturned": true
+        }
+      }
+    },
+    "marketWrapRef": "00b5486"
+  },
+  "showcaseWithOwnedStylePatch": {
+    "baseCommit": "9b91ed4d299f472ee5dd73096046b599fa4b1bd4",
+    "patchSha256": "caf644457c81f87c6f5adfb5eb0213ff4b309fa144e765f7757b4bfae4a7f074",
+    "classification": "isolated working build, no frozen archive or second round",
+    "browser": {
+      "origin": "http://127.0.0.1:50949/",
+      "appSha": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+      "chrome": "157.0.8103.79",
+      "markets": [
+        {
+          "width": 320,
+          "text": [
+            {
+              "left": 149.40625,
+              "right": 257.28125
+            }
+          ],
+          "region": {
+            "left": 14,
+            "right": 306
+          },
+          "clipped": false
+        },
+        {
+          "width": 390,
+          "text": [
+            {
+              "left": 29,
+              "right": 136.875
+            }
+          ],
+          "region": {
+            "left": 14,
+            "right": 376
+          },
+          "clipped": false
+        }
+      ],
+      "afterPurchase": {
+        "request": "REQ-00101",
+        "label": "Available for this Soul",
+        "hasWardrobeEntry": true,
+        "wallet": "player",
+        "soul": "SOUL-DEMO-TINY",
+        "pass": "PASS-00102",
+        "fees": [
+          4
+        ]
+      },
+      "wrongWalletStillDenied": true
+    }
+  },
+  "checkedAt": "2026-11-17T06:11:39.221215+00:00",
+  "environment": "loopback, isolated demo Chrome contexts and demo USDC",
+  "releaseDecision": {
+    "pack": "pending initial phone viewport fix and integration and same archive independent acceptance",
+    "showcase": "both reported business rounds retained; pending owned paid style copy",
+    "combinedProbe": "both phone navigation and per-Soul copy passed; no freeze or signoff",
+    "approval": "pending one agreed release scope, new pinned archive, acceptance on that archive"
+  }
+}

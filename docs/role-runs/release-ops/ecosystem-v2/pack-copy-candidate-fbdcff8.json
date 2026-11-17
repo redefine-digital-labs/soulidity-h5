@@ -310,7 +310,7 @@
     "ownerReplay": "passed",
     "integratedSourceRef": null,
     "independentSameArchiveReport": null,
-    "H5Adoption": "pending integration and independent acceptance",
+    "H5Adoption": "pending phone navigation fix, integration and independent same-archive acceptance",
     "productionExecution": "separate approval and evidence"
   },
   "reviewedAt": "2026-11-17T06:04:02.755683+00:00",
@@ -326,5 +326,30 @@
       "format": "ustar + gzip level 9",
       "ordering": "ordered tar file list, mode 0644, mtime 0"
     }
+  },
+  "reproduction": {
+    "readback": {
+      "sourceBundleVerified": true,
+      "cleanDetachedCheckout": "fbdcff801efcc8541b2920d18d9de96fb2621c83",
+      "installCommand": "npm ci --offline --no-audit --no-fund",
+      "buildCommand": "npm run build",
+      "node": "v22.22.0",
+      "npm": "10.9.4",
+      "archiveSha256": "c80ad439d646033bcd89a1625e3845216fc608f7e5c4cd6161402455d5ebc095",
+      "byteIdenticalToRecordedArchive": true,
+      "invalidHashRefusedWithoutOutput": true,
+      "recordedAt": "2026-11-17T06:09:34.461126+00:00"
+    },
+    "readbackSha256": "05edd9be5feb1434f769ff4f7d65822fbe1f230ce29b57b0f82441a1760e43d4",
+    "tool": "reproduce-pack-archive.py"
+  },
+  "phoneMarketOpenFinding": {
+    "initialTabTextClippedAtWidths": [
+      320,
+      390
+    ],
+    "route": "#/so/market",
+    "comparisonReceipt": "pack-showcase-comparison-2026-11-17.json",
+    "comparisonReceiptSha256": "3fac26704e12d97fd2dd60e23509ac6ea3c0963906eb3141b96588a96269fad8"
   }
 }
