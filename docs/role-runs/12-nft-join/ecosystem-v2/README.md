@@ -2,6 +2,10 @@
 
 从 NFT 持有人、第三方产物接收者、Kiosk 操作者和 Account 控制者各自的入口，走到能使用同一个资产。保留全局图谱 S05、S06、S07、S12、S13，新增子编号。 [按子情境复走](journeys.md) · [状态覆盖、等价和不可达](coverage.md) · [集成与独立验收交接](handoff.md)
 
+## 2026-11-17 · 实际持有人与 Pack
+
+在同一关联 Soul 的 Overview 或 Wardrobe 查看兼容性。目标原型独立读回原 NFT、Soul 托管、当前实际持有人，并从所选兼容 Soul 核购买与交割。7ff6408 保留钱包绑定 Pass 的历史行为。fa692e8 已实跑关联 Soul、永久开启私有衣柜和错钱包时的付费 Pack 门禁。 [角色验收路线与截图](pack-owner-2026-11-17/README.md) · [Pack 购买](prototype/index.html#S05.09/01) · [托管与交割](prototype/index.html#S12.08/01)
+
 ## 打开原型和现状 H5
 
 - 可点击目标图使用 H5 05c0cea 的原样式表、原 Soulidity 图标、Starfarer 原图及原有卡片、表单和审核布局。下拉选择情境，步骤页可以核对对象、状态、费用、按钮去向和返回。样例切换与表单写在浏览器会话中，画面标明 H5 行为对照、源码、候选或设计门禁。 [本地原型入口](http://127.0.0.1:8823/prototype/#S05.01/01) · [原型源](prototype/index.html)

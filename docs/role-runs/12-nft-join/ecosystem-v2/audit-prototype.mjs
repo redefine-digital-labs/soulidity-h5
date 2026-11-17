@@ -20,10 +20,14 @@ const evidence = new Map([
   ['1440:S12.05/01','p-s12-withdraw.png'],
   ['1440:S13.04/01','p-s13-rebind.png'],
   ['390:S07.04/01','p-s07-envelope-390.png'],
-  ['320:S13.05/01','p-s13-nonempty-320.png']
+  ['320:S13.05/01','p-s13-nonempty-320.png'],
+  ['1440:S05.09/01','../pack-owner-2026-11-17/screens/design-incompatible.png'],
+  ['390:S05.09/03','../pack-owner-2026-11-17/screens/design-select-s1-390.png'],
+  ['390:S12.08/03','../pack-owner-2026-11-17/screens/design-buyer-390.png'],
+  ['320:S12.08/04','../pack-owner-2026-11-17/screens/design-seller-320.png']
 ])
 const errors = []
-await mkdir(shots,{recursive:true})
+for (const name of evidence.values()) await mkdir(dirname(join(shots,name)),{recursive:true})
 const browser = await chromium.launch({executablePath:chrome,headless:true})
 
 try {
@@ -33,8 +37,9 @@ try {
     page.setDefaultTimeout(6000)
     page.on('pageerror',error => errors.push(error.message))
     page.on('response',response => { if (response.status() >= 400) errors.push(response.status() + ' ' + response.url()) })
+    await page.goto(origin)
     const route = async path => {
-      await page.goto(origin + '#' + path)
+      await page.evaluate(path => { location.hash = path },path)
       await page.waitForFunction(([id,step]) => document.querySelector('#app .eyebrow')?.textContent.startsWith(id + ' · ' + step + ' /'),path.split('/'))
     }
     const actions = page.getByRole('navigation',{name:'当前画面动作'})
@@ -51,7 +56,7 @@ try {
         assert.equal(await link.isVisible(),true,path + ' action visible')
       }
       const file = evidence.get(width + ':' + path)
-      if (file) await page.screenshot({path:join(shots,file),fullPage:true,animations:'disabled'})
+      if (file && (file.startsWith('../') || process.env.ROLE12_REFRESH_BASELINE_SCREENS === '1')) await page.screenshot({path:join(shots,file),fullPage:true,animations:'disabled'})
     }
     await route('S05.01/01')
     await actions.getByRole('link',{name:'Continue',exact:true}).click()
@@ -89,8 +94,32 @@ try {
     assert.ok(await page.getByText('The same original memory.',{exact:true}).isVisible())
     await actions.getByRole('link',{name:'Wardrobe · 交接 10',exact:true}).click()
     assert.ok(await page.locator('dd').getByText('SOUL-00102',{exact:true}).isVisible())
-    console.log(width + ' px · ' + screens.size + ' screens and action targets · form, recovery and same-Soul handoff passed')
+    await actions.getByRole('link',{name:'Overview',exact:true}).click()
+    await actions.getByRole('link',{name:'查看 Pack 兼容性',exact:true}).click()
+    await page.getByRole('heading',{name:'关联 Soul 的衣柜尚未开启',exact:true}).waitFor()
+    await route('S05.08/09')
+    await actions.getByRole('link',{name:'查看 Pack 兼容性',exact:true}).click()
+    await page.getByRole('heading',{name:'此 Soul 不符合 Pack 条件',exact:true}).waitFor()
+    await actions.getByRole('link',{name:'查看可用 Soul',exact:true}).click()
+    await actions.getByRole('link',{name:'暂无可用 Soul',exact:true}).click()
+    await actions.getByRole('link',{name:'查看取得方式',exact:true}).click()
+    await actions.getByRole('link',{name:'返回 Pack 选择',exact:true}).click()
+    await actions.getByRole('link',{name:'选择 S1',exact:true}).click()
+    await actions.getByRole('link',{name:'持有人已变更',exact:true}).click()
+    await page.getByRole('heading',{name:'当前 Soul 持有人待核验',exact:true}).waitFor()
+    await actions.getByRole('link',{name:'读回同一 Soul',exact:true}).click()
+    await actions.getByRole('link',{name:'查看购入前检查',exact:true}).click()
+    await actions.getByRole('link',{name:'选择 S1',exact:true}).click()
+    await actions.getByRole('link',{name:'查看购买成功读回',exact:true}).click()
+    await actions.getByRole('link',{name:'核对 S2',exact:true}).click()
+    await page.getByRole('heading',{name:'S2 单独核价',exact:true}).waitFor()
+    await actions.getByRole('link',{name:'Back',exact:true}).click()
+    await actions.getByRole('link',{name:'查看 S1 成交后的权益',exact:true}).click()
+    await page.getByText('已对 S1 生效，无需再次购买',{exact:true}).waitFor()
+    await actions.getByRole('link',{name:'查看切回卖家 A 的结果',exact:true}).click()
+    await page.getByRole('heading',{name:'卖家 A · 付款历史',exact:true}).waitFor()
     await context.close()
+    console.log(width + ' px · ' + screens.size + ' screens and action targets · forms, recovery, Pack eligibility and custody handoff passed')
   }
   assert.deepEqual(errors,[])
 } finally {

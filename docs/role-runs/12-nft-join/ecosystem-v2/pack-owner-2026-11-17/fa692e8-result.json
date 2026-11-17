@@ -1,0 +1,108 @@
+{
+  "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "archiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+  "fingerprints": {
+    "app.js": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+    "journeys/index.html": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63"
+  },
+  "origin": "http://127.0.0.1:8933/",
+  "date": "2026-11-17",
+  "runs": [
+    {
+      "width": 1440,
+      "entryRoute": "journeys/index.html#12-nft-join",
+      "packRoute": "#/so/pack/PACK-ARCHIVE",
+      "targetRoute": "#/so/pack/PACK-ARCHIVE/SOUL-00102",
+      "originalNft": "NFT-STARFARER-001",
+      "soulId": "SOUL-00102",
+      "joinRequest": "REQ-00101",
+      "wardrobeRequest": "REQ-00103",
+      "currentHolder": "NFT Holder",
+      "otherWallet": "Market Buyer",
+      "wardrobe": {
+        "makerId": "MAKER-00104",
+        "release": 1
+      },
+      "pack": {
+        "id": "PACK-ARCHIVE",
+        "makerId": "MAKER-TINY",
+        "release": 1,
+        "slots": [
+          "gear"
+        ]
+      },
+      "freshJoin": "This Soul does not match this exact release or lacks a compatible wardrobe.",
+      "afterEnablingWardrobe": "This Soul does not match this exact release or lacks a compatible wardrobe.",
+      "otherWalletResult": "The selected Soul is unavailable for this wallet.",
+      "noCompatible": "Acquire or complete a compatible Soul before purchasing this Pack.",
+      "noPackRequests": true,
+      "noPackPass": true,
+      "noPayment": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "entryRoute": "journeys/index.html#12-nft-join",
+      "packRoute": "#/so/pack/PACK-ARCHIVE",
+      "targetRoute": "#/so/pack/PACK-ARCHIVE/SOUL-00102",
+      "originalNft": "NFT-STARFARER-001",
+      "soulId": "SOUL-00102",
+      "joinRequest": "REQ-00101",
+      "wardrobeRequest": "REQ-00103",
+      "currentHolder": "NFT Holder",
+      "otherWallet": "Market Buyer",
+      "wardrobe": {
+        "makerId": "MAKER-00104",
+        "release": 1
+      },
+      "pack": {
+        "id": "PACK-ARCHIVE",
+        "makerId": "MAKER-TINY",
+        "release": 1,
+        "slots": [
+          "gear"
+        ]
+      },
+      "freshJoin": "This Soul does not match this exact release or lacks a compatible wardrobe.",
+      "afterEnablingWardrobe": "This Soul does not match this exact release or lacks a compatible wardrobe.",
+      "otherWalletResult": "The selected Soul is unavailable for this wallet.",
+      "noCompatible": "Acquire or complete a compatible Soul before purchasing this Pack.",
+      "noPackRequests": true,
+      "noPackPass": true,
+      "noPayment": true,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "entryRoute": "journeys/index.html#12-nft-join",
+      "packRoute": "#/so/pack/PACK-ARCHIVE",
+      "targetRoute": "#/so/pack/PACK-ARCHIVE/SOUL-00102",
+      "originalNft": "NFT-STARFARER-001",
+      "soulId": "SOUL-00102",
+      "joinRequest": "REQ-00101",
+      "wardrobeRequest": "REQ-00103",
+      "currentHolder": "NFT Holder",
+      "otherWallet": "Market Buyer",
+      "wardrobe": {
+        "makerId": "MAKER-00104",
+        "release": 1
+      },
+      "pack": {
+        "id": "PACK-ARCHIVE",
+        "makerId": "MAKER-TINY",
+        "release": 1,
+        "slots": [
+          "gear"
+        ]
+      },
+      "freshJoin": "This Soul does not match this exact release or lacks a compatible wardrobe.",
+      "afterEnablingWardrobe": "This Soul does not match this exact release or lacks a compatible wardrobe.",
+      "otherWalletResult": "The selected Soul is unavailable for this wallet.",
+      "noCompatible": "Acquire or complete a compatible Soul before purchasing this Pack.",
+      "noPackRequests": true,
+      "noPackPass": true,
+      "noPayment": true,
+      "errors": []
+    }
+  ]
+}

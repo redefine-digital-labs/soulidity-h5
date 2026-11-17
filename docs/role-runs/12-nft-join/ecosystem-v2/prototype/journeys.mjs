@@ -44,7 +44,7 @@ const issuance = scene('Issue Soul layer','1 of 2 confirmed',[...holdRows,['Requ
 const joinReceipt = complete('Personal Join · Success',[...holdRows,['Soul ID',soul],['Request',req],['Storage receipt',req+'/1/1'],['Issuance receipt',req+'/2/1']],
   '两段均已确认；同一模拟账本只有一个关联 Soul。',[go('View Soul','S05.01/07')])
 const joinResult = complete('TINY Starfarer',[...holdRows,['Soul ID',soul],['State', 'STATE-00102'],['Source','Personal Join'],['Wardrobe','Setup available']],
-  '刷新保留关联。打开 Soul Character 或 Memory 读取内容。Manage → Wardrobe 可在同一 Soul 继续配置。',[go('Open original Join receipt','S05.01/06'),hop('Wardrobe · 交接 10','08')],{art:true,content:true,readOnly:true})
+  '刷新保留关联。打开 Soul Character 或 Memory 读取内容。Manage → Wardrobe 可在同一 Soul 继续配置。',[go('Open original Join receipt','S05.01/06'),hop('Wardrobe · 交接 10','08'),hop('查看 Pack 兼容性','S05.09/08')],{art:true,content:true,readOnly:true})
 const candidateResult = (title,body,actions=[]) => complete(title,[['Soul',root],['控制','按当前读回'],['操作记录','原摘要 / 原请求']],body,actions)
 
 export const journeys = [
@@ -136,7 +136,28 @@ export const journeys = [
       '08':scene('Review equipment changes','选用审核',[['Soul ID',soul],['Trail signal','空 → Northern signal'],['Fee','0.02 demo USDC']],
         '套用后确认。成功页回到同一衣柜，从当前装备读回新选择。',[go('Approve and continue','09')]),
       '09':complete('Current · Northern signal',[...holdRows,['Soul ID',soul],['当前槽','实际穿戴 · 刷新可读'],['卸下费用','0.02 demo USDC']],
-        '作品和选择属于同一 Soul。卸下后继续使用已开启衣柜，前往其它来源的资格另查。',[go('Unequip Trail signal','07'),hop('Overview','S05.01/07')])
+        '作品和选择属于同一 Soul。已开启的衣柜随 Soul 保留。',[go('Unequip Trail signal','07'),hop('查看 Pack 兼容性','S05.09/01'),hop('Overview','S05.01/07')])
+    }),
+  start('S05.09','关联 Soul · 核对并购买付费 Pack',modeGate,'My Souls → Manage → Wardrobe → Pack / Market → Pack','当前 Soul 持有人 A','Pack P1 / Soul S1、S2（设计样例）',
+    '商品公开可浏览。选购时查当前有效持有人、精确 Maker / Release 和商品声明的匹配条件。',
+    '付款回执归付款人 A。Pass 针对所选 Soul 生效，成功后回同一 ID。',
+    '核对已开启私有衣柜的不可购、兼容选择、指定 Soul 的报价和签名复验，以及两件兼容 Soul 的权益边界。',{
+      '01':gate('此 Soul 不符合 Pack 条件',[['当前 Soul',soul],['原 NFT',nft],['Soul 持有人',wallet],['衣柜','Uploaded layers · 私有 V1（已有衣柜）'],['Pack P1 要求','MAKER-TINY · V1 · gear（设计样例）']],
+        '可以查看商品。当前 Soul 的私有上传来源缺少商品要求的 Maker / Release 和目标槽位。',[go('查看可用 Soul','02'),hop('回到当前 Soul','S05.01/07')]),
+      '02':scene('选择自有兼容 Soul','购买资格',[['Pack','P1 · MAKER-TINY · V1 · gear'],['S1 / S2','当前钱包 A 持有，均符合要求'],['同 Maker V2','商品仅支持 V1'],['换钱包或无可用 Soul','创建或取得符合要求的 Soul，再回商品选择']],
+        '查看具体 Soul ID 后选择购买对象。每次只购买一个 Soul 的 Pack。',[go('选择 S1','03'),hop('暂无可用 Soul','06'),hop('返回原 Soul 兼容结果','01')]),
+      '03':scene('审核 S1 的 Pack 购买','签名前复验',[['Pack / 目标','P1 / S1'],['当前持有人 / 付款人','钱包 A'],['准入','MAKER-TINY · V1 · gear'],['费用','准确金额、币种和网络费由运行时提供']],
+        '提交时重新读持有人、兼容条件和报价。任何一项变更都回核验，原结果未知则查询原请求。',[go('查看购买成功读回','04'),hop('持有人已变更','S12.08/02'),hop('返回换选 Soul','02')]),
+      '04':complete('P1 已为 S1 生效',[['凭证持有对象','S1'],['原付款回执','钱包 A'],['S2','同钱包、同样兼容，尚无 P1']],
+        '回到 S1 的衣柜使用 P1。在 S2 购买需单独选择和审核。',[go('查看 S1 成交后的权益','S12.08/03'),hop('核对 S2','05')]),
+      '05':scene('S2 单独核价','尚未购入',[['Pack / 目标','P1 / S2'],['S1','P1 已生效'],['S2','可单独审核购买'],['费用','按当前 S2 报价']],
+        'S2 继续使用自己的购入流程。',[go('返回选择','02')]),
+      '06':gate('当前钱包暂无兼容 Soul',[['商品','P1 仍可浏览'],['购买','缺少当前持有且兼容的 Soul']],
+        '可去创建或取得符合 MAKER-TINY · V1 · gear 的 Soul，再返回商品选择。',[go('查看取得方式','07'),hop('查看商品兼容条件','01')]),
+      '07':scene('取得一件兼容 Soul','按商品声明选择',[['通过 Maker 创建','打开 MAKER-TINY V1，确认发行的 Soul 包含 gear 槽'],['从 Market 取得','逐一核对在售 Soul 的来源、Release 和实际槽位'],['回商品','当前钱包取得交付后，重新读回持有人与兼容性']],
+        '取得 Soul 和为这件 Soul 购买 Pack 使用各自的审核。',[go('返回 Pack 选择','02')]),
+      '08':gate('关联 Soul 的衣柜尚未开启',[['当前 Soul',soul],['原 NFT',nft],['Soul 持有人',wallet],['衣柜','尚未开启'],['Pack P1 要求','MAKER-TINY · V1 · gear（设计样例）']],
+        '可以查看商品。当前 Soul 尚无商品要求的衣柜及精确来源。开启自有衣柜后，仍须按 Pack 声明核对。',[go('查看可用 Soul','02'),hop('设置同一 Soul 的衣柜','S05.08/01'),hop('回到当前 Soul','S05.01/07')])
     }),
   start('S06.01','错钱包与未连接',modeH5,join,'未连接 / OC Owner → NFT Holder',nft,
     '当前没有原 NFT 的控制证据。','连接合格钱包后回到原选择；错钱包打不开准备钱包的私有请求或内容。',
@@ -311,7 +332,20 @@ export const journeys = [
     '确认前无交付；成交后核买家条目、State/代际、组件和内容资格，原 NFT 不因卖 Soul 被默认交付。',{
       '01':scene('Sell / Manage listing','角色 18',[['标的',root],['原 NFT','独立对象，按实际交付清单判断'],['费用',quote]],
         '从 Owned 的 Sell 或 Manage listing 进入原详情审核。逐项核对权益和交付范围。',[go('查看买家交接','02')]),
-      '02':candidateResult('Buyer readback · 角色 09','买家用原回执进入同一 Soul，读回买方托管和可用能力。前持有人只能查合法历史，旧代际写操作失效。',[go('验证当前托管','S12.01/01')])
+      '02':candidateResult('Buyer readback · 角色 09','买家用原回执进入同一 Soul，读回买方托管和可用能力。前持有人只能查合法历史，旧代际写操作失效。',[go('验证当前托管','S12.01/01'),hop('查看 Pack 交割','S12.08/01')])
+    }),
+  start('S12.08','托管交接 · 核对实际持有人和 Pack','设计门禁 · A/B 双钱包目标画面',custody,'钱包 A → 钱包 B','同一 Soul S1 / 原 NFT N1 / Pack P1（设计样例）',
+    '有原 NFT 关联和合法成交证明。用同一 S1 读回真实条目及钱包或 Account / Kiosk / Cap 的有效控制，再核当前持有人。',
+    '成交后 B 使用 S1 已购 P1。A 查原付款回执。原 NFT N1 的独立托管根据自身效果证明。',
+    '覆盖直接持有或已证明托管、读回待定、原 NFT 持有人或历史签名者和新持有人三种判定。',{
+      '01':scene('查看关联、托管与控制','成交前 · 设计样例',[['Soul / 原 NFT','S1 / N1，两个独立对象'],['Soul 托管位置','K-A（当前条目和控制已核验）'],['Soul 当前持有人','钱包 A'],['原 NFT','钱包 A · 独立托管'],['Pack','P1 对 S1 已生效']],
+        '钱包直接持有时显示钱包地址；在 Kiosk 则同时核对条目、配对和当前实际控制，分别显示位置和有效持有人。',[go('查看买家交付读回','03'),hop('托管或控制尚未证实','02'),hop('查看购入前检查','S05.09/02')]),
+      '02':gate('当前 Soul 持有人待核验',[['标的','S1'],['情况','托管读回不齐、控制发生变化，或当前钱包只是历史签名者'],['可用动作','查看公开关联与已有合法回执']],
+        '根据原请求或原订单重新查同一 S1 的当前条目和实际控制。持有人确认后再计算购买、装备权限及报价。',[go('读回同一 Soul','01'),hop('查看成交后的实际持有人','03')]),
+      '03':complete('买家 B · 同一 Soul 已交付',[['Soul / 当前持有人','S1 / 钱包 B'],['Soul 托管位置','K-B（按买方实际条目与控制核验）'],['原 NFT N1','仍在 A，按其独立交付读回'],['Pack P1','已对 S1 生效，无需再次购买'],['衣柜和当前外观','保持永久开启，保留实物穿戴及已存入库存']],
+        '买家从原成交回执打开同一 S1 的衣柜。若已装备款式的准入后来撤销，当前仍保留；移除后再装备时重新核准入。',[go('查看切回卖家 A 的结果','04'),hop('回托管交接','S12.07/02')]),
+      '04':gate('卖家 A · 付款历史',[['原 NFT N1','仍在钱包 A'],['P1 付款记录','钱包 A 可查'],['S1 实际持有人','钱包 B'],['S1 上的购买与装备','由本次读回的实际持有人决定']],
+        '保留原付款历史。若 A 需要为自己持有的另一件兼容 Soul 购入 P1，可单独选择该 Soul。',[go('查看其他自有兼容 Soul','S05.09/02'),hop('查看买家 B 的结果','03')])
     }),
   start('S13.01','新建 owned Account · 首次登记',modeSplit,account,'钱包已连接、无已登记配对','新 Account / 配对 Kiosk / 封装 Cap',
     '证明登记为空而非读取失败；有有效配置、来源和报价。','真实创建后读回配对，再登记/恢复原意图；Account 步骤无 Soul 自动到账。',
