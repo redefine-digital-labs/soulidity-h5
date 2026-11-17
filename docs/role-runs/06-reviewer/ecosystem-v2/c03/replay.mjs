@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 
 const [origin, manifestPath, out, ...requested] = process.argv.slice(2)
 assert(origin && manifestPath && out,
-  'Usage: node replay.mjs http://127.0.0.1:PORT/ freeze.json evidence-directory [issuer|worn|stored|returned|wrong-version|direct]')
+  'Usage: node replay.mjs http://127.0.0.1:PORT/ freeze.json evidence-directory [issuer|worn|stored|returned|wrong-version|loadout|direct]')
 const base = new URL(origin)
 assert.equal(base.hostname, '127.0.0.1', 'Use an isolated local H5')
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
@@ -34,7 +34,9 @@ assert.equal(fixtureSha, 'cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe
 const { ledger, productId, itemId, soulId, revoke, sourceGit } = JSON.parse(fixtureBytes)
 const ledgerKey = 'ac-so-journey-v1'
 const owner = 'player', buyer = 'buyer'
-const walletName = { player: 'OC Owner', buyer: 'Market Buyer' }
+const walletName = { player: 'OC Owner', buyer: 'Market Buyer', creator: 'Maker Creator' }
+const receiptRoute = '/request/' + revoke
+const revocationTitle = ledger.requests.find(row => row.id === revoke).title
 const maker = 'MAKER-TINY'
 const marketPrice = 14
 const revokeMessage = /External Product admission was revoked/i
@@ -137,6 +139,8 @@ async function visibleDelivery(c, position) {
   await delivery.waitFor()
   const displayed = await delivery.innerText()
   assert.match(displayed, /Permanently enabled/)
+  assert.match(displayed, /Paid Packs/)
+  assert(!/\bDLC\b/i.test(displayed), 'Delivery uses Pack terminology')
   if (position === 'wallet') assert(!displayed.includes(itemId))
   else assert.match(displayed, new RegExp(itemId + ' · ' + (position === 'worn' ? 'Worn' : 'Stored')))
 }
@@ -235,7 +239,19 @@ const cases = {
     assert.equal(state.requests.find(row => row.id === revoke).status, 'complete')
     assert.equal(state.items.filter(row => row.productId === productId).length, 1)
     await c.screenshot('revoked-issue-blocked')
-    return { revokedRequest: revoke, issuedCount: 1, productController: buyer }
+    await c.go(receiptRoute)
+    await c.text('Switch to the preparing demo wallet').waitFor()
+    const receiptHeading = c.page.getByRole('heading', {name: revocationTitle + ' · Success', exact: true})
+    assert.equal(await receiptHeading.count(), 0)
+    assert.equal(await c.button('Approve and continue').count(), 0)
+    await c.screenshot('wrong-wallet-receipt-isolation')
+    await c.switchWallet('creator')
+    await receiptHeading.waitFor()
+    await c.screenshot('original-maker-receipt')
+    const after = await c.db()
+    assert.deepEqual(after.requests.find(row => row.id === revoke), state.requests.find(row => row.id === revoke))
+    assert.deepEqual(after.balances, state.balances)
+    return { revokedRequest: revoke, issuedCount: 1, productController: buyer, receiptWallet: 'creator', wrongWalletReadBlocked: true }
   },
   async worn(c) {
     await c.manage(owner)
@@ -294,11 +310,44 @@ const cases = {
     await c.screenshot('v2-gear-blocked')
     return { item: itemId, makerVersion: 1, otherSoul: other, otherMakerVersion: 2, newPlacementBlocked: true }
   },
+  async loadout(c) {
+    await c.manage(owner)
+    assertWorn(await c.soul(), 'before saving the current look')
+    await c.click('Unlock private loadouts')
+    await c.page.getByLabel('Loadout name', {exact:true}).fill('C03 preserved Gear')
+    await c.click('Save current loadout')
+    const save = await c.settle('Save current loadout', 2)
+    await c.manage(owner)
+    const storedLook = (await c.soul()).loadouts.find(row => row.name === 'C03 preserved Gear')
+    assert.equal(storedLook.itemRefs.gear, itemId)
+    await removeToWardrobe(c)
+    await c.click('Unlock private loadouts')
+    const savedRow = c.page.getByRole('listitem').filter({hasText: 'C03 preserved Gear'}).filter({
+      has: c.page.getByRole('button', {name:'View',exact:true}),
+    }).last()
+    await c.click('View', savedRow)
+    await c.click('Apply to Soul')
+    const review = c.page.getByRole('dialog', {name:'Review equipment changes',exact:true})
+    await c.text(revokeMessage, review).waitFor()
+    assert(await c.button('Review equipment request', review).isDisabled())
+    await c.screenshot('loadout-reinstall-blocked')
+    const before = await c.db()
+    await c.click('Close', review)
+    await c.page.reload()
+    assert.notEqual((await c.soul()).equippedItems.gear, itemId)
+    assert.equal((await c.item()).wardrobeSoulId, soulId)
+    assert.equal((await c.db()).requests.length, before.requests.length)
+    assert.deepEqual((await c.db()).balances, before.balances)
+    return { loadout: storedLook.id, saveRequest: save.id, item: itemId, newPlacementBlocked: true }
+  },
   async direct(c) {
     await c.switchWallet(buyer)
     await c.go('/ac/items/MAKER-TINY/v1')
     const label = name => c.page.getByLabel(name,{exact:true})
     await label('Product type').selectOption('External Item')
+    const selectableParts = await label('Target wardrobe Part').locator('option').evaluateAll(options =>
+      options.filter(option => option.value && !option.disabled).map(option => option.value))
+    assert.deepEqual(selectableParts.sort(), ['body','gear'], 'Fixed Parts must stay outside the compatible External publication scope')
     await label('Target wardrobe Part').selectOption('gear')
     await label('Product name').fill('C03 direct Product control')
     await label('New Product style label').fill('Teal positive control')
@@ -324,15 +373,40 @@ const cases = {
     await c.screenshot('new-direct-issue-success')
     await c.switchWallet(owner)
     await c.go('/so/mine/components')
-    await c.page.locator('a[href="#/so/item/' + fresh.id + '"]').first().waitFor()
-    return { product: published.results.productId, issue: issuance.id, item: fresh.id, holder: owner }
+    await c.page.locator('a[href="#/so/item/' + fresh.id + '"]').first().click()
+    await c.text(maker + ' · V1').waitFor()
+    await c.click('TINY Starfarer · Wardrobe')
+    await c.click('Gear slot')
+    const row = c.page.locator('.equipment-wallet-item').filter({hasText:fresh.id})
+    await c.click('Select Style', row)
+    await c.click('Transfer & equip')
+    const removal = c.page.getByRole('dialog',{name:'Confirm equipment removal',exact:true})
+    await c.text(/cannot be equipped again/i, removal).waitFor()
+    await c.click('Confirm removal', removal)
+    await c.page.reload()
+    await c.click('Gear slot')
+    await c.text(fresh.id).waitFor()
+    const worn = await c.soul()
+    const after = await c.db()
+    assert.equal(worn.equippedItems.gear, fresh.id)
+    assert.equal(worn.makerVersion, 1)
+    assert.equal(after.items.find(row => row.id === fresh.id).wardrobeSoulId, soulId)
+    assert.equal(after.items.find(row => row.id === itemId).wardrobeSoulId, soulId)
+    await assertBlocked(c)
+    await c.screenshot('fresh-item-worn-legacy-item-stored')
+    return { product: published.results.productId, issue: issuance.id, item: fresh.id, holder: owner,
+      soul: soulId, makerVersion: 1, equipped: fresh.id, revokedItemStored: itemId, selectableParts }
   },
 }
 const selected = requested.length ? requested : Object.keys(cases)
+const requestedWidth = process.env.C03_WIDTH && Number(process.env.C03_WIDTH)
+assert(!process.env.C03_WIDTH || [320,390,1440].includes(requestedWidth),'C03_WIDTH must be 320, 390 or 1440')
 try {
   for (const name of selected) {
     assert(cases[name], 'Unknown branch: ' + name)
-    const context = await browser.newContext({viewport: { width: name === 'issuer' ? 320 : 390, height: 844 }})
+    const width = requestedWidth || (name === 'issuer' ? 320 : 390)
+    const viewport = {width,height:width===1440?980:844}
+    const context = await browser.newContext({viewport})
     await context.addInitScript(({ key, fixture }) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(fixture))
     }, { key: ledgerKey, fixture: ledger })
@@ -343,10 +417,10 @@ try {
     try {
       await c.go('/so/mine/souls')
       const readback = await cases[name](c)
-      results.push({branch: name, passed: true, readback})
+      results.push({branch: name, viewport, passed: true, readback})
       console.log('PASS', name, readback)
     } catch (error) {
-      results.push({branch: name, passed: false, error: error.message, url: page.url()})
+      results.push({branch: name, viewport, passed: false, error: error.message, url: page.url()})
       console.error('FAIL', name, error.message)
       await c.screenshot('failed').catch(() => {})
     } finally {

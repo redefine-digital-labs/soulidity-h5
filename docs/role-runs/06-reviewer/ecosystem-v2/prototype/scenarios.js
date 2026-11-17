@@ -277,7 +277,7 @@ const incompatibleCases = [
     [go('查看交割核对','B04.13/offer')]),
 ]
 
-const newC03Basis = '产品规则 7e4d2be · 新冻结复验待收'
+const newC03Basis = '产品规则 6942c3c · 新冻结复验待收'
 const newC03Cases = [
   scene('I05.08','历史撤销 · 已装随 Soul 交割',newC03Basis,'OC Owner → Market Buyer','/so/mine/souls',
     '原 Revoked Item 随同一 Soul 保留当前穿戴。',
@@ -299,7 +299,9 @@ const newC03Cases = [
       screen('confirm','不可逆确认','Unequip Gear','该 Product 的准入已撤销。确认后库存仍在衣柜，再装需通过当前准入。',trace,
         [btn('确认并看收纳结果','stored'),go('取消并保留原穿戴','I05.08/worn')],{tone:'warning'}),
       screen('stored','衣柜收纳','Gear 未装 · 原 Item 在衣柜','用同一 Soul 和 Item 核对状态。挂牌后的买家在衣柜看见原实例。',trace,
-        [lock('Select Style'),go('分开查看取回钱包','I05.10/check')],{tone:'warning'}),
+        [lock('Select Style'),go('查看旧搭配重装门禁','loadout'),go('分开查看取回钱包','I05.10/check')],{tone:'warning'}),
+      screen('loadout','保存搭配门禁','Review equipment changes','已保存的搭配保留原 Item 引用。重新应用时检查当前准入，撤销后不能提交重新穿戴。',trace,
+        [lock('Review equipment request'),go('回衣柜收纳','stored')],{tone:'warning'}),
     ]),
   gate('I05.10','历史撤销 · 取回后留卖家钱包',newC03Basis,'OC Owner',oldWardrobe,
     '在挂牌前执行独立取回动作，保留原 Item 及原钱包。',

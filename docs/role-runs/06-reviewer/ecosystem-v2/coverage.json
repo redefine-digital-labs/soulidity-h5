@@ -1020,7 +1020,7 @@
       "id": "I05.08",
       "parent": "I05",
       "title": "历史撤销 · 已装随 Soul 交割",
-      "evidenceBasis": "产品规则 7e4d2be · 新冻结复验待收",
+      "evidenceBasis": "产品规则 6942c3c · 新冻结复验待收",
       "acceptanceCase": "C03.02",
       "driveRows": [
         "A01",
@@ -1041,14 +1041,15 @@
       "prototype": "prototype/index.html#I05.08/worn",
       "evidence": [
         "c03/README.md",
-        "c03/evidence/historical-control/results.json"
+        "c03/evidence/historical-control/results.json",
+        "c03/evidence/restart-diagnostic/results.json"
       ]
     },
     {
       "id": "I05.09",
       "parent": "I05",
       "title": "历史撤销 · 卸下后衣柜收纳",
-      "evidenceBasis": "产品规则 7e4d2be · 新冻结复验待收",
+      "evidenceBasis": "产品规则 6942c3c · 新冻结复验待收",
       "acceptanceCase": "C03.03",
       "driveRows": [
         "A01",
@@ -1069,14 +1070,15 @@
       "prototype": "prototype/index.html#I05.09/confirm",
       "evidence": [
         "c03/README.md",
-        "c03/evidence/historical-control/results.json"
+        "c03/evidence/historical-control/results.json",
+        "c03/evidence/restart-diagnostic/results.json"
       ]
     },
     {
       "id": "I05.10",
       "parent": "I05",
       "title": "历史撤销 · 取回后留卖家钱包",
-      "evidenceBasis": "产品规则 7e4d2be · 新冻结复验待收",
+      "evidenceBasis": "产品规则 6942c3c · 新冻结复验待收",
       "acceptanceCase": "C03.04",
       "driveRows": [
         "A01",
@@ -1097,14 +1099,15 @@
       "prototype": "prototype/index.html#I05.10/check",
       "evidence": [
         "c03/README.md",
-        "c03/evidence/historical-control/results.json"
+        "c03/evidence/historical-control/results.json",
+        "c03/evidence/restart-diagnostic/results.json"
       ]
     },
     {
       "id": "I05.11",
       "parent": "I05",
       "title": "历史 Revoked Product · 新发行门禁",
-      "evidenceBasis": "产品规则 7e4d2be · 新冻结复验待收",
+      "evidenceBasis": "产品规则 6942c3c · 新冻结复验待收",
       "acceptanceCase": "C03.05",
       "driveRows": [
         "A01",
@@ -1125,7 +1128,8 @@
       "prototype": "prototype/index.html#I05.11/check",
       "evidence": [
         "c03/README.md",
-        "c03/evidence/historical-control/results.json"
+        "c03/evidence/historical-control/results.json",
+        "c03/evidence/restart-diagnostic/results.json"
       ]
     }
   ],

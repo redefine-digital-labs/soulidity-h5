@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-17T05:37:50.368Z",
+  "origin": "http://127.0.0.1:8977/",
+  "testedCommit": null,
+  "sourceBase": "d7345b14c284c4ea52817295fcef3f0bc0eea854",
+  "purpose": "working-tree diagnostic",
+  "fingerprints": {
+    "app": "501b3891f381f45264e9d405d0291fb75505d683bf108721557759b9332ae0d5",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+  },
+  "fixture": {
+    "sha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+    "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+    "soulId": "SOUL-DEMO-TINY",
+    "productId": "PRODUCT-00102",
+    "itemId": "ITEM-00105",
+    "revoke": "REQ-00108"
+  },
+  "chrome": "157.0.8103.79",
+  "results": [
+    {
+      "branch": "worn",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "passed": true,
+      "readback": {
+        "listing": "REQ-00109",
+        "purchase": "REQ-00110",
+        "price": 14,
+        "retained": "ITEM-00105",
+        "newPlacementBlocked": true
+      }
+    }
+  ],
+  "errors": []
+}

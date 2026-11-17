@@ -1,6 +1,6 @@
 # R07 / C03 · 历史撤销、衣柜与交割
 
-产品口径来自 2026-11-17 的设计提交 `7e4d2be`。旧 Product 被撤销后继续保有已经有效的穿戴。衣柜随 Soul 交割，已装实例保持同一槽、样式和颜色。卸下后装备仍在衣柜。若持有人另行取回钱包，装备从交付清单移除。卸下或取回后再穿戴须通过当前准入，旧 Revoked Product 继续禁止新发行。 [产品规则](https://github.com/redefine-digital-labs/soulidity-h5/blob/7e4d2be/docs/ecosystem-roles/Soul-DLC-%E8%A1%A3%E6%9F%9C%E4%B8%8E%E4%BA%A4%E5%89%B2.md)
+产品口径来自 2026-11-17 的设计提交 `6942c3c`。旧 Product 被撤销后继续保有已经有效的穿戴。衣柜随 Soul 交割，已装实例保持同一槽、样式和颜色。卸下后装备仍在衣柜。若持有人另行取回钱包，装备从交付清单移除。卸下或取回后再穿戴须通过当前准入，旧 Revoked Product 继续禁止新发行。 [产品规则](https://github.com/redefine-digital-labs/soulidity-h5/blob/6942c3c/docs/ecosystem-roles/Soul-Pack-%E8%A1%A3%E6%9F%9C%E4%B8%8E%E4%BA%A4%E5%89%B2.md)
 
 ## 历史夹具
 
@@ -23,9 +23,9 @@
 | I05.08 / C03.02 · 已装随 Soul | 卖家 Owned → Manage → Wardrobe Gear，确认旧实例仍装 → Owned Sell，卖家清单显示同 Item 正在 Gear → 确认挂牌后 Gear/Style/Tint 不变 → 买家在同一标的看到相同清单和报价 → 签买入 → 买家 Owned → Manage → Wardrobe。同一 Soul、Item、Gear 与准确 V1 刷新后读回，卖家 Owned 不再有 Soul 或归衣柜的 Item。 | 18 → 09 → 07 |
 | I05.09 / C03.03 · 卸下仅收纳 | 对未挂牌 Soul 点 Unequip Gear。确认页在操作前提示撤销后无法再装。确认后槽位不再用原 Item，但实例仍归同一衣柜。挂牌和购买清单列为收纳。买家衣柜仍能查同实例，尝试选 Gear 显示撤销原因，不能重新应用。 | 07 → 18 → 09 |
 | I05.10 / C03.04 · 取回钱包 | 已卸下后执行从衣柜取回，核对旧 Item 回原钱包，原 Soul 再选时显示撤销原因。然后挂牌并成交同一个 Soul。买卖双方清单与买家衣柜均排除该 Item，卖家 Components 刷新仍有同 Item。尚在衣柜或仍已装的实例走各自前项。 | 07 → 17 → 18 → 09 |
-| I05.11 / C03.05 · 新发行禁旧撤销，兼容直发正常 | 切 Product 控制者，打开原 Product。原撤销确认仍可查，新发行通知具体说明撤销，按钮禁用，无新 Item。另从 Item Studio 发布兼容 V1/Gear Product，2 段确认后进入发行，收件人刷新 Components 看到新 Item；新建路径无需人工审核。 | 06 → 05 |
+| I05.11 / C03.05 · 新发行禁旧撤销，兼容直发正常 | 切 Product 控制者，打开原 Product。原撤销确认仍可查，新发行通知具体说明撤销，按钮禁用，无新 Item。另从 Item Studio 发布兼容 V1/Gear Product，2 段确认后进入发行，收件人从 Components 打开精确 Item，转入同一 V1 Soul 并实际替换 Gear。原 Revoked Item 进入收纳。新建路径无需人工审核，Fixed Parts 排除在可选目标外。 | 06 → 05 |
 
-二审还需在 390/320 核对不可逆提示、确认取消不改变穿戴/归属、老 request 回执在错钱包隔离、原来保存的 loadout 不得复活撤销装备，以及相同 Product 名的不同 Release 门禁。卖方如需改已挂牌标的须先撤单。新购买及随 Soul 的付费 Pack 用 C01/J06 单独覆盖，C03 记录同一交易路径的装备条件。
+冻结复验需覆盖不可逆提示、取消、旧回执的钱包隔离、保存搭配新装和精确版本门禁。默认在 320 复跑发行门禁，其余用 390；设置 C03_WIDTH=1440 可补桌面。卖方如需改已挂牌标的须先撤单。新购买及随 Soul 的付费 Pack 用 C01/J06 单独覆盖，C03 记录同一交易路径的装备条件。
 
 ## 浏览器复跑
 
@@ -41,3 +41,14 @@ node docs/role-runs/06-reviewer/ecosystem-v2/c03/replay.mjs \
 ## 冻结前集成对照
 
 以集成基线 `d7345b1` 工作中构建的只读副本在 `127.0.0.1:8976` 使用独立 Chrome 会话实跑。旧件已装随同一 Soul 交割，卸下时取消不收费也不改变原穿戴，确认卸下后仍在衣柜且拦新装。收纳件交给买方，取回件留卖家。原 Product 拦新发，兼容新 Product 可直发。将取回后的 V1 Item 放到同钱包新生成的 `SOUL-00112` V2，显示 `Different Maker or release` 并禁选。三笔 Soul 买入均为 14 demo USDC，卖家和买家报价的交付快照逐项相同。JSON 保存工作副本的 HTTP 摘要和准确回执。这份构建用于提前验证流程，两轮记录等待新冻结。 [实跑断言](evidence/working-tree-diagnostic.json)
+
+
+## 重启补验
+
+以工作副本 app SHA-256 `501b3891f381f45264e9d405d0291fb75505d683bf108721557759b9332ae0d5` 在 `127.0.0.1:8977` 完成七条浏览器诊断。买家与卖家清单使用 Paid Packs；旧穿戴在挂牌、成交、从 Owned 进入后的刷新均保留。三档原型核对了新加的搭配门禁画面。此处为工作副本证据，集成首轮和同一冻结包的独立二审仍待交付。
+
+- **I05.08** 在 390 和 1440 跑同一历史夹具。卖家挂牌 `REQ-00109`，买家购入 `REQ-00110`。买家收到同一 `SOUL-DEMO-TINY`、`ITEM-00105` 和 Gear 样式，买卖清单一致。 [1440 买家刷新](evidence/restart-diagnostic/1440-buyer-inherited-gear.jpg)
+- **I05.09** 保存当前仍有效的穿戴为 `LOOK-00110`，卸下后尝试应用。复核页说明撤销，提交按钮禁用。关闭并刷新，费用、请求和装备均维持卸下后的值。 [390 保存搭配阻断](evidence/restart-diagnostic/390-loadout-blocked.jpg)
+- **I05.11** Market Buyer 可核 Product 发行限制，无法看 Maker Creator 签过的撤销回执。切回 Maker Creator 可查看原 `REQ-00108`，原回执对象和余额不变。新直发只列 Body/Gear，`ITEM-00112` 经收件钱包转入同一 V1 Soul，刷新后 Gear 生效，旧 `ITEM-00105` 只在衣柜收纳且不可选。 [320 发行门禁](evidence/restart-diagnostic/320-revoked-issuance.jpg) · [390 新装备实装](evidence/restart-diagnostic/390-eligible-item-worn.jpg)
+
+[七条诊断 JSON](evidence/restart-diagnostic/results.json) · [桌面诊断 JSON](evidence/restart-diagnostic/desktop-results.json) · [产品经理交接](https://github.com/redefine-digital-labs/soulidity-h5/blob/d02c692/docs/ecosystem-roles/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E4%BA%A4%E6%8E%A5.md)
