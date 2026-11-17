@@ -1,0 +1,129 @@
+Skip to content
+Animacraft
+Templates
+Creator Studio
+Docs
+Soulidity
+OC Owner
+MyPage
+Interactive prototype
+Saved requests
+Demo controls
+Creator Studio
+Switch to the Maker Creator to edit. Published releases remain available in Player.
+TINY man
+Published · V2
+Saved locally
+History
+Manage
+Save
+Publish
+Components
+Maker Info
+Layers
+Colors
+Rules
+Composable Items
+Pack
+Commerce
+Soul Defaults
+PARTS
+Player menu order
+Part order follows the linked Layer Tracks.
+＋
+—
+01
+Background
+◉
+▦
+1 Item · Required · Read only · Layer Track · Background
+—
+02
+Body
+◉
+▦
+3 Items · Optional · Read only · Layer Track · Body
+—
+03
+Face
+◉
+▦
+1 Item · Required · Read only · Layer Track · Face
+—
+04
+Mouth
+◉
+▦
+1 Item · Required · Read only · Layer Track · Mouth
+—
+05
+Eye
+◉
+▦
+1 Item · Required · Read only · Layer Track · Eye
+—
+06
+Hair
+◉
+▦
+1 Item · Required · Read only · Layer Track · Hair
+—
+07
+Gear
+◉
+▦
+3 Items · Optional · Read only · Layer Track · Gear
+↑
+↓
+Duplicate
+Delete
+Canvas
+800 × 800 px
+Body Items
+Add Item
+Archive Courier A
+Arctic Vanguard B
+Archive Armor C
+Styles
+Add Style
+Default
+Components
+Part name
+Required
+Visible
+Item name
+Item description
+Style name
+Style PNG
+PNG assigned
+X
+Y
+Scale
+Rotation
+Opacity
+Blend mode
+source-over
+multiply
+screen
+overlay
+Show only with
+Always
+Background / Neon Archive
+Body / Archive Courier A
+Body / Arctic Vanguard B
+Body / Archive Armor C
+Face / Starfarer face
+Mouth / Composed
+Eye / Bright teal
+Hair / Split fringe
+Gear / Archive Visor A
+Gear / Phantom Scope B
+Gear / Expedition Gear C
+Show style
+Lock position
+Lock style
+AnimacraftJourney Preview · v1.4
+Demo guide
+Animacraft
+Soulidity
+Resources

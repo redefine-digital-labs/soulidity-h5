@@ -1,0 +1,91 @@
+{
+  "origin": "http://127.0.0.1:8981/",
+  "browser": "157.0.8103.79",
+  "checks": [
+    {
+      "width": 1440,
+      "soulId": "SOUL-DEMO-TINY",
+      "originalCover": true,
+      "currentOutfit": true,
+      "privateOutfitsEntry": true,
+      "ownerShowcaseOpenClose": true,
+      "navigationViewsReadOnly": true,
+      "savedOutfitMismatch": {
+        "button": "Apply to Soul",
+        "promise": "Apply all slots in one wallet transaction",
+        "actual": "unsaved try-on preview",
+        "ledgerUnchanged": true
+      },
+      "baselineMigration": {
+        "earnings": [],
+        "soulWardrobeCustody": 1
+      },
+      "privateSave": {
+        "request": "REQ-00101",
+        "fees": [
+          0.02,
+          0.02
+        ],
+        "outfitUnchanged": true,
+        "itemsUnchanged": true
+      }
+    },
+    {
+      "width": 390,
+      "soulId": "SOUL-DEMO-TINY",
+      "originalCover": true,
+      "currentOutfit": true,
+      "privateOutfitsEntry": true,
+      "ownerShowcaseOpenClose": true,
+      "navigationViewsReadOnly": true,
+      "savedOutfitMismatch": {
+        "button": "Apply to Soul",
+        "promise": "Apply all slots in one wallet transaction",
+        "actual": "unsaved try-on preview",
+        "ledgerUnchanged": true
+      },
+      "baselineMigration": {
+        "earnings": [],
+        "soulWardrobeCustody": 1
+      },
+      "privateSave": {
+        "request": "REQ-00101",
+        "fees": [
+          0.02,
+          0.02
+        ],
+        "outfitUnchanged": true,
+        "itemsUnchanged": true
+      }
+    },
+    {
+      "width": 320,
+      "soulId": "SOUL-DEMO-TINY",
+      "originalCover": true,
+      "currentOutfit": true,
+      "privateOutfitsEntry": true,
+      "ownerShowcaseOpenClose": true,
+      "navigationViewsReadOnly": true,
+      "savedOutfitMismatch": {
+        "button": "Apply to Soul",
+        "promise": "Apply all slots in one wallet transaction",
+        "actual": "unsaved try-on preview",
+        "ledgerUnchanged": true
+      },
+      "baselineMigration": {
+        "earnings": [],
+        "soulWardrobeCustody": 1
+      },
+      "privateSave": {
+        "request": "REQ-00101",
+        "fees": [
+          0.02,
+          0.02
+        ],
+        "outfitUnchanged": true,
+        "itemsUnchanged": true
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,12 @@
+{
+  "status": "failed-harness-assertion",
+  "width": 1440,
+  "line": 53,
+  "assertion": "raw stored initial state equals state after owner Showcase open and close",
+  "actualExtraDefaults": {
+    "earnings": [],
+    "soulWardrobeCustody": 1
+  },
+  "cause": "The model upgradeState migration is applied on loading state. The initial raw ledger omits two defaults, persisted during the first owner mutation.",
+  "correction": "Compare read-only view navigation before any mutation, then compare the final state with upgradeState of the original baseline, using the exact frozen source model."
+}

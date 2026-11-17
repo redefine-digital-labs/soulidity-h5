@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: Collection resumes the saved batch without recreating issued members
+ok 1 - Collection resumes the saved batch without recreating issued members
+  ---
+  duration_ms: 4.19225
+  type: 'test'
+  ...
+# Subtest: A stale quote rolls back both payment and delivery
+ok 2 - A stale quote rolls back both payment and delivery
+  ---
+  duration_ms: 0.364708
+  type: 'test'
+  ...
+# Subtest: Full preview uses seven source PNGs and changes only chosen tracks
+ok 3 - Full preview uses seven source PNGs and changes only chosen tracks
+  ---
+  duration_ms: 0.699958
+  type: 'test'
+  ...
+# Subtest: A Collection Right sale changes only right ownership and preserves creator
+ok 4 - A Collection Right sale changes only right ownership and preserves creator
+  ---
+  duration_ms: 0.714584
+  type: 'test'
+  ...
+# Subtest: Current wallet sees an allowed scope while expired and unrelated scopes stay closed
+ok 5 - Current wallet sees an allowed scope while expired and unrelated scopes stay closed
+  ---
+  duration_ms: 0.213916
+  type: 'test'
+  ...
+# Subtest: Proceeds reconcile to the quoted buyer price
+ok 6 - Proceeds reconcile to the quoted buyer price
+  ---
+  duration_ms: 0.048
+  type: 'test'
+  ...
+# Subtest: Soul purchase display remains the original snapshot after the buyer edits the wardrobe
+ok 7 - Soul purchase display remains the original snapshot after the buyer edits the wardrobe
+  ---
+  duration_ms: 1.017208
+  type: 'test'
+  ...
+# Subtest: A cover-only Soul receipt retains its portrait after the new owner renames it and enables a wardrobe
+ok 8 - A cover-only Soul receipt retains its portrait after the new owner renames it and enables a wardrobe
+  ---
+  duration_ms: 0.364292
+  type: 'test'
+  ...
+# Subtest: Private uploaded source keeps the existing Soul identity and original cover
+ok 9 - Private uploaded source keeps the existing Soul identity and original cover
+  ---
+  duration_ms: 0.970292
+  type: 'test'
+  ...
+# Subtest: A signed paid Pack purchase settles once on the exact Soul and preserves old wallet receipts
+ok 10 - A signed paid Pack purchase settles once on the exact Soul and preserves old wallet receipts
+  ---
+  duration_ms: 0.818209
+  type: 'test'
+  ...
+# Subtest: A saved paid Pack quote cannot settle after an offer change or Soul transfer
+ok 11 - A saved paid Pack quote cannot settle after an offer change or Soul transfer
+  ---
+  duration_ms: 0.320291
+  type: 'test'
+  ...
+# Subtest: Paid Pack style requires the exact Soul pass and is unavailable in Player Complete
+ok 12 - Paid Pack style requires the exact Soul pass and is unavailable in Player Complete
+  ---
+  duration_ms: 1.883708
+  type: 'test'
+  ...
+# Subtest: A third-party author can publish and issue directly for a compatible slot
+ok 13 - A third-party author can publish and issue directly for a compatible slot
+  ---
+  duration_ms: 0.83025
+  type: 'test'
+  ...
+# Subtest: A compatible third-party Pack is published and purchasable immediately
+ok 14 - A compatible third-party Pack is published and purchasable immediately
+  ---
+  duration_ms: 0.536708
+  type: 'test'
+  ...
+# Subtest: Saved approval requests retire without fees and legacy revocation still gates issuance and placement
+ok 15 - Saved approval requests retire without fees and legacy revocation still gates issuance and placement
+  ---
+  duration_ms: 0.233458
+  type: 'test'
+  ...
+# Subtest: Published Maker wardrobe cannot return to fixed through a saved request
+ok 16 - Published Maker wardrobe cannot return to fixed through a saved request
+  ---
+  duration_ms: 0.349375
+  type: 'test'
+  ...
+# Subtest: Older close requests cannot disable a wardrobe and repair of a closed binding is stable
+ok 17 - Older close requests cannot disable a wardrobe and repair of a closed binding is stable
+  ---
+  duration_ms: 0.23025
+  type: 'test'
+  ...
+# Subtest: An unknown signed equipment change blocks an overlapping sale until original readback
+ok 18 - An unknown signed equipment change blocks an overlapping sale until original readback
+  ---
+  duration_ms: 0.743916
+  type: 'test'
+  ...
+# Subtest: The seeded Maker draft is independent of the published wardrobe release on first edit
+ok 19 - The seeded Maker draft is independent of the published wardrobe release on first edit
+  ---
+  duration_ms: 0.0915
+  type: 'test'
+  ...
+# Subtest: Only the Product controller can change lifecycle and archived Items can trade
+ok 20 - Only the Product controller can change lifecycle and archived Items can trade
+  ---
+  duration_ms: 2.15275
+  type: 'test'
+  ...
+# Subtest: Maker access belongs to a wallet and the release in the quote
+ok 21 - Maker access belongs to a wallet and the release in the quote
+  ---
+  duration_ms: 0.515375
+  type: 'test'
+  ...
+# Subtest: Invalid Maker fees block new and legacy publish requests before charging
+ok 22 - Invalid Maker fees block new and legacy publish requests before charging
+  ---
+  duration_ms: 3.623375
+  type: 'test'
+  ...
+# Subtest: Seller and buyer use the listing snapshot even after the excluded Item changes wallets
+ok 23 - Seller and buyer use the listing snapshot even after the excluded Item changes wallets
+  ---
+  duration_ms: 0.957458
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.73475

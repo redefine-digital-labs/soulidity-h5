@@ -1,0 +1,98 @@
+Skip to content
+Soulidity
+Market Buyer
+Open menu
+Interactive prototype
+Saved requests
+Demo controls
+My Souls
+Animacraft
+Wardrobe enabled
+Showcase closed
+Clarity Trailkeeper 390
+
+Make your own archive courier in the Neon Archive.
+
+Soul ID
+SOUL-00102
+OC ID
+OC-00102
+Current owner
+Market Buyer
+Open Wardrobe
+Bookmark
+List Soul
+List Soul
+Appearance included
+Clarity Trailkeeper 390
+
+Review what the buyer will receive
+
+Seller · Market Buyer
+
+Included with this Soul
+
+Permanently enabled wardrobe
+
+Paid Packs
+Archive Expedition Pack
+Ready to use with this Soul
+Currently worn
+Archive Expedition Pack
+Gear
+Stored in the wardrobe
+Expedition Gear C
+Available from this Soul’s wardrobe
+You keep in your wallet
+Arctic Vanguard B
+Returned to wallet · Excluded from this sale
+Listing price (demo USDC)
+You receive when sold
+13.37 demo USDC
+Listing fee due now
+0.02 demo USDC
+
+Includes 0.70 demo USDC in royalties paid to you.
+
+Sale fee breakdown
+Object details
+Review wardrobe before listing
+Listing keeps this appearance and locks wardrobe changes. Delist before changing what goes with this Soul.
+The Showcase closes on sale. The new holder decides whether to open it for public try-on.
+Cancel
+Continue to wallet review
+Overview
+Wardrobe
+Soul Character
+Memory
+Skills
+Sprite
+Access
+Origin and identity
+Source
+Animacraft
+State object
+STATE-00102
+Ownership epoch
+0
+Creator
+Market Buyer
+World
+Neon Archive
+Tags
+oc, archive
+Source Maker
+MAKER-TINY · V1
+Copy Soul ID
+Content recovery
+Wardrobe & equipment
+Wardrobe enabled
+
+Wardrobe stays enabled for this Soul. The original artwork, current equipment and saved looks are separate.
+
+Manage Showcase
+SoulidityJourney Preview · v1.4
+Demo guide
+Animacraft
+Soulidity
+Resources

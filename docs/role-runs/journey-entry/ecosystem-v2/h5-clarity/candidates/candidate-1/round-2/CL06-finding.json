@@ -1,0 +1,18 @@
+{
+  "id": "CL06",
+  "status": "failed",
+  "button": "Apply to Soul",
+  "claimedAction": "Apply all slots in one wallet transaction",
+  "observedAction": "Try-on preview, Not saved; no requests, balance or equipment writes",
+  "viewports": [
+    1440,
+    390,
+    320
+  ],
+  "evidence": [
+    "private-action-finding/results.json",
+    "private-action-finding/390-misleading-saved-outfit-action.png",
+    "private-action-finding/390-apply-only-enters-unsaved-preview.png"
+  ],
+  "resolution": "H5-specific preview copy repair requires a new frozen candidate and both rounds."
+}

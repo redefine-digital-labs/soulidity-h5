@@ -1,0 +1,234 @@
+{
+  "origin": "http://127.0.0.1:8981/",
+  "freezeCommit": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
+  "archiveSha256": "b0b1c70a809b873ea5d34684948416549e051936ded6b53e3626f5bab9996c9a",
+  "fingerprints": {
+    "app": "134cc6612904441f9a0a1fa54dd0c31534737139c539098558057ba7c43efeb9",
+    "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+    "entry": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+    "catalog": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+    "manifest": "91f8cd6a2d0e9cc2b03c5bc09bae56699f0740e65ce64c32c84a897c2d370331"
+  },
+  "browser": "157.0.8103.79",
+  "results": [
+    {
+      "width": 1440,
+      "passed": false,
+      "soulId": "SOUL-00102",
+      "error": "locator.getAttribute: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'List Soul', exact: true }).locator('details').filter({ has: getByRole('dialog', { name: 'List Soul', exact: true }).getByText('Object details', { exact: true }) })\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/so/soul/SOUL-00102/sell",
+      "screenshots": [
+        {
+          "file": "1440-disconnected.jpg",
+          "sha256": "3bcdf6d7a794db615b0e4d39571bf856bd5ca7b7b5ab5f90c0554fb8f3eee1f1",
+          "route": "#/so/pack/PACK-ARCHIVE"
+        },
+        {
+          "file": "1440-no-soul.jpg",
+          "sha256": "c5fed4d655cea399fd4b85d452bd6daa4d16f2bac9ccdb21baa76b41234c6cab",
+          "route": "#/so/pack/PACK-ARCHIVE"
+        },
+        {
+          "file": "1440-request-REQ-00101.jpg",
+          "sha256": "205dc5b337c42b667fea5a7aa7effff63d05bf15ff9050572856d966ef29a2cc",
+          "route": "#/request/REQ-00101"
+        },
+        {
+          "file": "1440-returned-to-original-pack.jpg",
+          "sha256": "355814b9eacdd57e86e1805b79a77f13748480fd12926137d0d808ec393fad5c",
+          "route": "#/so/pack/PACK-ARCHIVE/SOUL-00102"
+        },
+        {
+          "file": "1440-request-REQ-00103.jpg",
+          "sha256": "5ee9d553a6df5e4833623eccdcf4b404fe9b9d7d57d25680768354b63880578d",
+          "route": "#/request/REQ-00103"
+        },
+        {
+          "file": "1440-pack-preview-only.jpg",
+          "sha256": "b679fbbe7425c183b176142a252010d61a5e31a3b01fc51318b8a5191de515e1",
+          "route": "#/so/wardrobe/SOUL-00102/PACK-ARCHIVE"
+        },
+        {
+          "file": "1440-wear-and-save.jpg",
+          "sha256": "27e895ed050318246f7dbf08deeaafaf98087606d6c309122c6342f3b90df415",
+          "route": "#/so/wardrobe/SOUL-00102/PACK-ARCHIVE"
+        },
+        {
+          "file": "1440-request-REQ-00105.jpg",
+          "sha256": "30fe154ec5b1b0b6857a60a34344d151c8b03fff3a6686d33c1e1a596a713088",
+          "route": "#/request/REQ-00105"
+        },
+        {
+          "file": "1440-pack-saved-after-refresh.jpg",
+          "sha256": "ae9c1dff9fc6cb3e49cbd2db30b24612eb0d1492e1f295076774fb60fc4bc701",
+          "route": "#/so/wardrobe/SOUL-00102/slot-gear"
+        },
+        {
+          "file": "1440-request-REQ-00106.jpg",
+          "sha256": "6e093404f1177c68eed54d5c5cb66f91682a40711ed29278b9106acf80f9552f",
+          "route": "#/request/REQ-00106"
+        },
+        {
+          "file": "1440-request-REQ-00107.jpg",
+          "sha256": "29bdf1077bf17ac4a509913c326e32fd0df0be1115b6f4bdaabca36f4b7a2642",
+          "route": "#/request/REQ-00107"
+        },
+        {
+          "file": "1440-wear-and-save.jpg",
+          "sha256": "0821ad94f49b91fe71a9f9f5ffbb9249914fea2b5b2797ae97fa6d812746eddf",
+          "route": "#/so/wardrobe/SOUL-00102"
+        },
+        {
+          "file": "1440-request-REQ-00108.jpg",
+          "sha256": "adbdc2e6ab3b5f1035f06fad01a5963f33ae38a8d04024630b82fc9b94f69ab2",
+          "route": "#/request/REQ-00108"
+        },
+        {
+          "file": "1440-remove-to-wardrobe.jpg",
+          "sha256": "22be517db184a14dcbfb30ec91f1d06fbb6624db590240464d725a02aa8f8a70",
+          "route": "#/so/wardrobe/SOUL-00102/slot-body"
+        },
+        {
+          "file": "1440-request-REQ-00109.jpg",
+          "sha256": "1fcce3d0722ec2271612eaa6bb9e1427bb672e4923ee66d4d68ef3e1b6b034d8",
+          "route": "#/request/REQ-00109"
+        },
+        {
+          "file": "1440-body-removed-to-storage.jpg",
+          "sha256": "2213b0c8821b8ca39c1f6ec55a5669c776b8e79e5ad949ee226d35c8ce25e720",
+          "route": "#/so/wardrobe/SOUL-00102/slot-body"
+        },
+        {
+          "file": "1440-request-REQ-00110.jpg",
+          "sha256": "635c18206dc7790a3ec821fba5ae6a46b060280178026050bfecde85381e24a2",
+          "route": "#/request/REQ-00110"
+        },
+        {
+          "file": "1440-body-returned-to-wallet.jpg",
+          "sha256": "ae3cf413a847f72ab39a9f530e6c0a16e919be8f141d5747a6ebf6ce67880ae6",
+          "route": "#/so/wardrobe/SOUL-00102/ITEM-BODY-B"
+        },
+        {
+          "file": "1440-request-REQ-00111.jpg",
+          "sha256": "baf04cdc6a37a362bfe89979d88aa56d7a4b9952e07b7bde70253da303d798a7",
+          "route": "#/request/REQ-00111"
+        },
+        {
+          "file": "1440-seller-review.jpg",
+          "sha256": "f43d0e04708f2451dcd350913ae0ca779819575a478fb37eb2089ae9e9f65541",
+          "route": "#/so/soul/SOUL-00102/sell"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "passed": false,
+      "soulId": "SOUL-00102",
+      "error": "locator.getAttribute: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'List Soul', exact: true }).locator('details').filter({ has: getByRole('dialog', { name: 'List Soul', exact: true }).getByText('Object details', { exact: true }) })\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/so/soul/SOUL-00102/sell",
+      "screenshots": [
+        {
+          "file": "390-disconnected.jpg",
+          "sha256": "92d726fdf23568f24148746a5793f0b36bfde0c77be62a3fd7b4af474dbeb3ce",
+          "route": "#/so/pack/PACK-ARCHIVE"
+        },
+        {
+          "file": "390-no-soul.jpg",
+          "sha256": "03f2f0ae0ed78245db357e0a6d08a66c3cda4caae6c218069c721f0a66f08b94",
+          "route": "#/so/pack/PACK-ARCHIVE"
+        },
+        {
+          "file": "390-request-REQ-00101.jpg",
+          "sha256": "402e9d9382fd3b7e779c794fc5725aa3548bd86e91f974d266b106d4cb4301e3",
+          "route": "#/request/REQ-00101"
+        },
+        {
+          "file": "390-returned-to-original-pack.jpg",
+          "sha256": "0d43edfff5a26d9a3a4c019e4878688565358f3b67d945952d2fd569e9be7ac0",
+          "route": "#/so/pack/PACK-ARCHIVE/SOUL-00102"
+        },
+        {
+          "file": "390-request-REQ-00103.jpg",
+          "sha256": "5d34798f2a84d55ec1bc58d16416f595281c697ade3b227f69d01f77f827cdc6",
+          "route": "#/request/REQ-00103"
+        },
+        {
+          "file": "390-pack-preview-only.jpg",
+          "sha256": "808e647f8e8ce31d3fa5bf1abe307cf987e23160dfc389ce26d4addb1b85c40d",
+          "route": "#/so/wardrobe/SOUL-00102/PACK-ARCHIVE"
+        },
+        {
+          "file": "390-wear-and-save.jpg",
+          "sha256": "42414df82b87133ee490b0adabd0e2109353a44c482c38e28d3a8a4b6564ed40",
+          "route": "#/so/wardrobe/SOUL-00102/PACK-ARCHIVE"
+        },
+        {
+          "file": "390-request-REQ-00105.jpg",
+          "sha256": "74d3b4793a8467ba369f622f8868ba30665043d318fdeff4a71e59489a2d1591",
+          "route": "#/request/REQ-00105"
+        },
+        {
+          "file": "390-pack-saved-after-refresh.jpg",
+          "sha256": "322637c5ffcc44d2e489650a5e808569a73182e9e7a31b6679d238578ed9ca22",
+          "route": "#/so/wardrobe/SOUL-00102/slot-gear"
+        },
+        {
+          "file": "390-request-REQ-00106.jpg",
+          "sha256": "eb9c01cb2a61fe047e9ff5cce2b13e49193586eeccd12ecdde54f38f48a623e2",
+          "route": "#/request/REQ-00106"
+        },
+        {
+          "file": "390-request-REQ-00107.jpg",
+          "sha256": "c5a32501c43299f389ca4ecd3d5784296806cc2f12af95682d507773e938556f",
+          "route": "#/request/REQ-00107"
+        },
+        {
+          "file": "390-wear-and-save.jpg",
+          "sha256": "83aa6311e2686ad5ae59c7bd1cb9f745c4d2eef58186c4ee9b7e4aecb029c84c",
+          "route": "#/so/wardrobe/SOUL-00102"
+        },
+        {
+          "file": "390-request-REQ-00108.jpg",
+          "sha256": "e9c97408f73c79f61381ba02975866582a451317fda959d4d7d76854b631211d",
+          "route": "#/request/REQ-00108"
+        },
+        {
+          "file": "390-remove-to-wardrobe.jpg",
+          "sha256": "523a7d47062aa074c74ba56db491b5909929444efa06b44c1bc042ac82a2fd10",
+          "route": "#/so/wardrobe/SOUL-00102/slot-body"
+        },
+        {
+          "file": "390-request-REQ-00109.jpg",
+          "sha256": "ef552566ed323cef97bd0dcd3247f0eeb39b18cfb6e6d8682b6faacaa640bcc7",
+          "route": "#/request/REQ-00109"
+        },
+        {
+          "file": "390-body-removed-to-storage.jpg",
+          "sha256": "7ae556474463c0cc7247b59f565253d1e8dae859d9466ceb82cc580a6e718a2a",
+          "route": "#/so/wardrobe/SOUL-00102/slot-body"
+        },
+        {
+          "file": "390-request-REQ-00110.jpg",
+          "sha256": "6f216ce7ba8501d6c0ec6a72925aa2273fcfba40f8b441f03c50a73ddd836de5",
+          "route": "#/request/REQ-00110"
+        },
+        {
+          "file": "390-body-returned-to-wallet.jpg",
+          "sha256": "de958f483711bd7bba8c3d8297f4cfbe0ffef2a320b8adb02ebfb9c6af4a8e05",
+          "route": "#/so/wardrobe/SOUL-00102/ITEM-BODY-B"
+        },
+        {
+          "file": "390-request-REQ-00111.jpg",
+          "sha256": "2fc8f67ca0157f6ed0adcc36ba6d8cf94b61a6c62ac47c63562285d72de6fe8f",
+          "route": "#/request/REQ-00111"
+        },
+        {
+          "file": "390-seller-review.jpg",
+          "sha256": "9d369ce3164c97dd8662087bfc20ccd46daba69affad6d363c1a0bf365197340",
+          "route": "#/so/soul/SOUL-00102/sell"
+        }
+      ]
+    }
+  ],
+  "faults": []
+}

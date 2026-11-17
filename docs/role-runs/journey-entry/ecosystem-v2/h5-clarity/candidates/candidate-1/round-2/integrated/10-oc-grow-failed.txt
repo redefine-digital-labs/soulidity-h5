@@ -1,0 +1,64 @@
+Skip to content
+Soulidity
+Market
+Community
+My Souls
++ New
+Docs
+Animacraft
+OC Owner
+Interactive prototype
+Simulated wallet · Browser-local state
+Saved requests
+Demo controls
+Soul details
+Wardrobe
+
+TINY Starfarer
+
+Public Showcase
+Find equipment
+Current outfit
+Refresh
+Current outfit
+Original cover
+Equipment slots
+Signal overlay
+Teal signal
+Wearing
+Wearing · Signal overlay
+Teal signal
+Included Maker style
+Remove to wardrobe
+Styles
+Wardrobe storage (0)
+Wallet items (0)
+Styles · Signal overlay
+
+Choose a style to try on. Save when you are ready to wear it.
+
+Teal signal
+Maker · Try on
+Amber signal
+Maker · Try on
+Fixed layers
+Soul and outfit details
+Private source
+Publish a reusable Maker version
+
+Keep this wardrobe private or publish the exact bound release so other players can use the Maker. New drafts do not change this Soul's version.
+
+Publish wardrobe source
+Open in Creator Studio
+Packs for this Soul
+
+Paid Pack is purchased for this Soul and follows it. Free and included Pack access keeps its wallet rules.
+
+Browse Pack access
+Find paid and free Packs
+Private saved outfits
+SoulidityJourney Preview · v1.4
+Demo guide
+Animacraft
+Soulidity
+Resources

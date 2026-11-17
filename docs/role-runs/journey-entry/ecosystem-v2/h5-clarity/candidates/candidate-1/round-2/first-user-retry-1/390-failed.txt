@@ -1,0 +1,111 @@
+Skip to content
+Soulidity
+OC Owner
+Open menu
+Interactive prototype
+Saved requests
+Demo controls
+Market
+Animacraft
+Wardrobe enabled
+Showcase closed
+Clarity Trailkeeper 390
+
+Make your own archive courier in the Neon Archive.
+
+Soul ID
+SOUL-00102
+OC ID
+OC-00102
+Current owner
+Market Buyer
+Bookmark
+Listed
+14.00 demo USDC
+Buy Soul
+Review purchase
+Appearance included
+Clarity Trailkeeper 390
+
+Delivered to My Souls after purchase
+
+Seller · Market Buyer
+
+You pay
+14.00 demo USDC
+Royalties and protocol fee are included.
+Included with this Soul
+
+Permanently enabled wardrobe
+
+Paid Packs
+Archive Expedition Pack
+Ready to use with this Soul
+Currently worn
+Archive Expedition Pack
+Gear
+Stored in the wardrobe
+Expedition Gear C
+Available from this Soul’s wardrobe
+Stays with the seller
+Arctic Vanguard B
+Returned to wallet · Excluded from this sale
+Object details
+Soul ID
+SOUL-00102
+OC ID
+OC-00102
+Bound Maker release
+MAKER-TINY · V1
+Equipment revision
+7
+Ownership epoch
+0
+Pack passes
+PACK-ARCHIVE · PASS-00104
+Wardrobe Items
+ITEM-GEAR-C · Stored
+Worn selections
+Gear · PACK-ARCHIVE
+Excluded Items
+ITEM-BODY-B
+Price breakdown
+The Showcase closes on sale. The new holder decides whether to open it for public try-on.
+This Soul will appear in My Souls → Owned after purchase. Open Manage to view its current features and the delivery.
+Cancel
+Prepare purchase request
+Overview
+Wardrobe
+Soul Character
+Memory
+Skills
+Sprite
+Access
+Origin and identity
+Source
+Animacraft
+State object
+STATE-00102
+Ownership epoch
+0
+Creator
+Market Buyer
+World
+Neon Archive
+Tags
+oc, archive
+Source Maker
+MAKER-TINY · V1
+Copy Soul ID
+Content recovery
+Wardrobe & equipment
+Wardrobe enabled
+
+Wardrobe stays enabled for this Soul. The original artwork, current equipment and saved looks are separate.
+
+View Wardrobe status
+SoulidityJourney Preview · v1.4
+Demo guide
+Animacraft
+Soulidity
+Resources

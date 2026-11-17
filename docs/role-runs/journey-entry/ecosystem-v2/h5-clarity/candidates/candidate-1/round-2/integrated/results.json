@@ -1,0 +1,173 @@
+{
+  "origin": "http://127.0.0.1:8981/",
+  "fingerprints": {
+    "app": "134cc6612904441f9a0a1fa54dd0c31534737139c539098558057ba7c43efeb9",
+    "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+    "entry": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+    "catalog": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+    "manifest": "91f8cd6a2d0e9cc2b03c5bc09bae56699f0740e65ce64c32c84a897c2d370331"
+  },
+  "results": [
+    {
+      "id": "01-visitor",
+      "passed": true,
+      "entry": "/?journey=01-visitor#/so/market",
+      "readback": {
+        "setUp": "SOUL-WAYFINDER",
+        "inherited": "SOUL-DEMO-PREVIEW",
+        "owner": "buyer",
+        "showcase": {
+          "previewReadOnly": true,
+          "ownerToggle": true,
+          "closedOnTransfer": true,
+          "relist": "REQ-00106"
+        }
+      }
+    },
+    {
+      "id": "02-uploader",
+      "passed": false,
+      "entry": "/?journey=02-uploader#/so/create/create",
+      "error": "locator.click: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Amber signal', exact: true }).first()\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/so/wardrobe/SOUL-00102"
+    },
+    {
+      "id": "03-maker",
+      "passed": false,
+      "entry": "/?journey=03-maker#/ac/studio",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'Publish Expansion Pack · Success', exact: true }).first() to be visible\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/ac/maker/MAKER-TINY"
+    },
+    {
+      "id": "04-player",
+      "passed": false,
+      "entry": "/?journey=04-player#/ac/player/MAKER-TINY/v1",
+      "error": "locator.click: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Expansion Packs', exact: true }).first()\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/ac/player/MAKER-TINY/v1"
+    },
+    {
+      "id": "05-item-author",
+      "passed": false,
+      "entry": "/?journey=05-item-author#/ac/items/MAKER-TINY/v1",
+      "error": "locator.click: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Select Style', exact: true }).first()\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/so/wardrobe/SOUL-DEMO-TINY/ITEM-00104"
+    },
+    {
+      "id": "07-wearer",
+      "passed": false,
+      "entry": "/?journey=07-wearer#/so/wardrobe/SOUL-DEMO-TINY",
+      "error": "locator.click: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Archive Visor A', exact: true }).first()\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/so/wardrobe/SOUL-DEMO-TINY"
+    },
+    {
+      "id": "08-pack-author",
+      "passed": false,
+      "entry": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+      "error": "locator.click: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tab', { name: 'Expansion Pack', exact: true })\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/ac/maker/MAKER-TINY"
+    },
+    {
+      "id": "09-resale",
+      "passed": true,
+      "entry": "/?journey=09-resale#/so/market",
+      "readback": {
+        "stale": "REQ-00101",
+        "current": "REQ-00103",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "10-oc-grow",
+      "passed": false,
+      "entry": "/?journey=10-oc-grow#/so/create/create",
+      "error": "locator.click: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Amber signal', exact: true }).first()\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/so/wardrobe/SOUL-00102"
+    },
+    {
+      "id": "11-oc-import",
+      "passed": true,
+      "entry": "/?journey=11-oc-import#/so/create/import",
+      "readback": {
+        "soul": "SOUL-00102"
+      }
+    },
+    {
+      "id": "12-nft-join",
+      "passed": true,
+      "entry": "/?journey=12-nft-join#/so/create/join",
+      "readback": {
+        "soul": "SOUL-00102",
+        "nft": "NFT-STARFARER-001"
+      }
+    },
+    {
+      "id": "13-collection-author",
+      "passed": true,
+      "entry": "/?journey=13-collection-author#/so/create/collection",
+      "readback": {
+        "collectionId": "COLL-00102",
+        "members": [
+          "SOUL-00103",
+          "SOUL-00104"
+        ]
+      }
+    },
+    {
+      "id": "14-collection-right",
+      "passed": true,
+      "entry": "/?journey=14-collection-right#/so/collection/COLL-ARCHIVE",
+      "readback": {
+        "right": "COLL-ARCHIVE",
+        "withdrawn": 0.6
+      }
+    },
+    {
+      "id": "15-memory-collaborator",
+      "passed": true,
+      "entry": "/?journey=15-memory-collaborator#/so/soul/SOUL-WAYFINDER/access",
+      "readback": {
+        "soul": "SOUL-WAYFINDER",
+        "memories": 2
+      }
+    },
+    {
+      "id": "16-content-reader",
+      "passed": true,
+      "entry": "/?journey=16-content-reader#/so/soul/SOUL-WAYFINDER/character",
+      "readback": {
+        "request": "REQ-00101",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "17-component-trader",
+      "passed": false,
+      "entry": "/?journey=17-component-trader#/so/market/components",
+      "error": "locator.click: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Select Style', exact: true }).first()\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/so/wardrobe/SOUL-DEMO-TINY/ITEM-BODY-B"
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": false,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "error": "locator.waitFor: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/unavailable for this wallet/).first() to be visible\u001b[22m\n",
+      "at": "http://127.0.0.1:8981/#/so/pack/PACK-ARCHIVE/SOUL-DEMO-TINY"
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "readback": {
+        "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+        "productId": "PRODUCT-00102",
+        "itemId": "ITEM-00105",
+        "soulId": "SOUL-DEMO-TINY",
+        "revoke": "REQ-00108",
+        "listing": "REQ-00109",
+        "sale": "REQ-00110",
+        "receivedSameWornItem": true,
+        "storedThenReturned": true
+      }
+    }
+  ],
+  "faults": []
+}

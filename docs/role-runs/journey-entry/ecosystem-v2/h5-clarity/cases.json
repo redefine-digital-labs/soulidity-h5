@@ -4,16 +4,43 @@
     "commit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
     "evidence": "../evidence/unified-0d5e420/README.md"
   },
-  "currentFreeze": null,
-  "firstRound": null,
+  "currentFreeze": {
+    "date": "2026-11-17",
+    "baseCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+    "commit": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
+    "branch": "codex/h5-clarity-20261117",
+    "scope": "Unified H5 clarity CL01–CL22; simulated ledger",
+    "origin": "http://127.0.0.1:52919/",
+    "buildCommand": "npm run build",
+    "archivePath": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/h5-clarity-integration/outputs/clarity-unified-freeze-1/preview.tar.gz",
+    "archiveSha256": "b0b1c70a809b873ea5d34684948416549e051936ded6b53e3626f5bab9996c9a",
+    "files": 372,
+    "fingerprints": {
+      "app": "134cc6612904441f9a0a1fa54dd0c31534737139c539098558057ba7c43efeb9",
+      "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+      "entry": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+      "catalog": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+      "manifest": "91f8cd6a2d0e9cc2b03c5bc09bae56699f0740e65ce64c32c84a897c2d370331",
+      "index": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+      "guide": "df7f0edcc94aebfbb6e125eeb16d114678b64d09e8e8d5c8374335dbf12c1e68"
+    },
+    "legacyFixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
+  },
+  "firstRound": {
+    "status": "passed",
+    "reportCommit": "f90da95",
+    "evidence": "candidates/candidate-1/round-2/round-2-gate.json"
+  },
   "secondRound": {
-    "status": "awaiting-unified-freeze",
+    "status": "candidate-1-failed-awaiting-candidate-2",
     "browserProfile": "fresh independent Chrome contexts",
     "viewports": [
       1440,
       390,
       320
-    ]
+    ],
+    "completedAt": "2026-11-17T18:29:41.614679+00:00",
+    "evidence": "candidates/candidate-1/round-2/report.json"
   },
   "production": {
     "status": "waiting-for-frontend-sdk-contract-and-release-dependencies"
@@ -32,8 +59,15 @@
         "取消后",
         "账本差异"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/first-user-retry-2/results.json",
+          "candidates/candidate-1/round-2/wardrobe-390/readback.json",
+          "candidates/candidate-1/round-2/wardrobe-390/03-preview-only.jpg"
+        ]
+      }
     },
     {
       "id": "CL02",
@@ -47,8 +81,15 @@
         "成功回执",
         "刷新穿戴"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/first-user-retry-2/results.json",
+          "candidates/candidate-1/round-2/wardrobe-390/04-wear-transfer-review.jpg",
+          "candidates/candidate-1/round-2/pack/390-06-paid-style-equipped.jpg"
+        ]
+      }
     },
     {
       "id": "CL03",
@@ -62,8 +103,14 @@
         "衣柜收纳",
         "Item ID和归属"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/first-user-retry-2/results.json",
+          "candidates/candidate-1/round-2/wardrobe-390/06-removed-to-storage.jpg"
+        ]
+      }
     },
     {
       "id": "CL04",
@@ -77,8 +124,14 @@
         "钱包实例",
         "交付排除"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/first-user-retry-2/results.json",
+          "candidates/candidate-1/round-2/first-user-retry-2/390-body-returned-to-wallet.jpg"
+        ]
+      }
     },
     {
       "id": "CL05",
@@ -92,8 +145,15 @@
         "320关键按钮",
         "实例状态对照"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/wardrobe-390/readback.json",
+          "candidates/candidate-1/round-2/wardrobe-390/05-wearing-not-duplicated.jpg",
+          "candidates/candidate-1/round-2/wardrobe-320/05-wearing-not-duplicated.jpg"
+        ]
+      }
     },
     {
       "id": "CL06",
@@ -107,8 +167,16 @@
         "衣柜",
         "橱窗"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "failed",
+      "result": {
+        "status": "failed",
+        "evidence": [
+          "candidates/candidate-1/round-2/views-saved/results.json",
+          "candidates/candidate-1/round-2/views-saved/390-private-saved-reference.png",
+          "candidates/candidate-1/round-2/views-saved/320-owner-showcase.png"
+        ],
+        "finding": "candidates/candidate-1/round-2/CL06-finding.json"
+      }
     },
     {
       "id": "CL07",
@@ -122,8 +190,16 @@
         "展开详情",
         "挂牌回执"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/seller-390/result.json",
+          "candidates/candidate-1/round-2/seller-390/03-final-listing.png",
+          "candidates/candidate-1/round-2/seller-390/03-final-listing-fees.png",
+          "candidates/candidate-1/round-2/first-user-retry-2/390-seller-expanded-objects.jpg"
+        ]
+      }
     },
     {
       "id": "CL08",
@@ -137,8 +213,16 @@
         "卖方快照",
         "实际成交回执"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/history-verified/result.json",
+          "candidates/candidate-1/round-2/history-verified/history-equality.json",
+          "candidates/candidate-1/round-2/seller-390/05-buyer-confirmation.png",
+          "candidates/candidate-1/round-2/first-user-retry-2/390-buyer-expanded-objects.jpg"
+        ]
+      }
     },
     {
       "id": "CL09",
@@ -152,8 +236,15 @@
         "新清单",
         "恢复入口"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/seller-390/result.json",
+          "candidates/candidate-1/round-2/seller-390/stale-quote-blocked.png",
+          "candidates/candidate-1/round-2/seller-390/stale-quote-recovered.png"
+        ]
+      }
     },
     {
       "id": "CL10",
@@ -166,8 +257,15 @@
         "连接入口",
         "连接后原Pack"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/first-user-retry-2/results.json",
+          "candidates/candidate-1/round-2/gates/readback.json",
+          "candidates/candidate-1/round-2/first-user-retry-2/390-disconnected.jpg"
+        ]
+      }
     },
     {
       "id": "CL11",
@@ -180,8 +278,15 @@
         "兼容来源",
         "完成回执返回"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/first-user-retry-2/results.json",
+          "candidates/candidate-1/round-2/gates/readback.json",
+          "candidates/candidate-1/round-2/pack/390-02b-continue-to-pack.jpg"
+        ]
+      }
     },
     {
       "id": "CL12",
@@ -194,8 +299,15 @@
         "可执行入口",
         "余额与请求不变"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/gates/readback.json",
+          "candidates/candidate-1/round-2/gates/390-wrong-maker-after.jpg",
+          "candidates/candidate-1/round-2/gates/390-wrong-version-after.jpg"
+        ]
+      }
     },
     {
       "id": "CL13",
@@ -209,8 +321,15 @@
         "同一Soul确认",
         "已有衣柜对照"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/gates/readback.json",
+          "candidates/candidate-1/round-2/integrated/results.json",
+          "candidates/candidate-1/round-2/gates/390-no-wardrobe-after.jpg"
+        ]
+      }
     },
     {
       "id": "CL14",
@@ -224,8 +343,15 @@
         "可执行下一步",
         "无写入"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/gates/readback.json",
+          "candidates/candidate-1/round-2/pack/results.json",
+          "candidates/candidate-1/round-2/pack/390-04-wrong-wallet.jpg"
+        ]
+      }
     },
     {
       "id": "CL15",
@@ -239,8 +365,15 @@
         "撤单入口",
         "撤单后恢复"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/gates/readback.json",
+          "candidates/candidate-1/round-2/seller-390/result.json",
+          "candidates/candidate-1/round-2/gates/390-listed-after.jpg"
+        ]
+      }
     },
     {
       "id": "CL16",
@@ -254,8 +387,15 @@
         "确认前费用",
         "使用资格"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/gates/readback.json",
+          "candidates/candidate-1/round-2/gates/390-free-after.jpg",
+          "candidates/candidate-1/round-2/gates/390-included-after.jpg"
+        ]
+      }
     },
     {
       "id": "CL17",
@@ -272,8 +412,16 @@
         "购后衣柜",
         "保存刷新"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/first-user-retry-2/results.json",
+          "candidates/candidate-1/round-2/pack/results.json",
+          "candidates/candidate-1/round-2/first-user-retry-2/390-returned-to-original-pack.jpg",
+          "candidates/candidate-1/round-2/pack/390-05-pack-receipt.jpg"
+        ]
+      }
     },
     {
       "id": "CL18",
@@ -287,8 +435,15 @@
         "错钱包",
         "Pass与购买回执"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/pack/results.json",
+          "candidates/candidate-1/round-2/pack/390-07-second-soul-requires-access.jpg",
+          "candidates/candidate-1/round-2/pack/390-08-wrong-release.jpg"
+        ]
+      }
     },
     {
       "id": "CL19",
@@ -303,8 +458,16 @@
         "B原Pass实用",
         "A保留件"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/first-user-retry-2/results.json",
+          "candidates/candidate-1/round-2/seller-390/result.json",
+          "candidates/candidate-1/round-2/gates/readback.json",
+          "candidates/candidate-1/round-2/first-user-retry-2/390-buyer-inherited-original-pack-and-storage.jpg"
+        ]
+      }
     },
     {
       "id": "CL20",
@@ -319,8 +482,15 @@
         "B继承",
         "发行拒绝"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/revoked-sale/results.json",
+          "candidates/candidate-1/round-2/revoked-sale/C03-buyer-inherited-original-worn-item.jpg",
+          "candidates/candidate-1/round-2/revoked-sale/C03-revoked-issuance-blocked.jpg"
+        ]
+      }
     },
     {
       "id": "CL21",
@@ -334,8 +504,16 @@
         "重装原因",
         "取回钱包"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/revoked-sale/results.json",
+          "candidates/candidate-1/round-2/wardrobe-390/readback.json",
+          "candidates/candidate-1/round-2/wardrobe-390/09-revoked-removal-review.jpg",
+          "candidates/candidate-1/round-2/revoked-sale/C03-removed-and-reinstall-blocked.jpg"
+        ]
+      }
     },
     {
       "id": "CL22",
@@ -349,8 +527,15 @@
         "320关键控件",
         "无内部说明"
       ],
-      "status": "待统一冻结",
-      "result": null
+      "status": "passed",
+      "result": {
+        "status": "passed",
+        "evidence": [
+          "candidates/candidate-1/round-2/entry/entry-checks.json",
+          "candidates/candidate-1/round-2/views-saved/results.json",
+          "candidates/candidate-1/round-2/entry/entry-mobile-390.png"
+        ]
+      }
     }
   ]
 }
