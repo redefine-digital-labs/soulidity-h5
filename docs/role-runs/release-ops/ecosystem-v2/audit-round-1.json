@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-09T20:46:44.815Z",
+  "checkedAt": "2026-11-17T04:57:31.654Z",
   "classification": "local-design-prototype",
   "browser": "Google Chrome headless",
   "scope": "Prototype navigation, scenario rendering, refresh, handoff and responsive layout only",
-  "cases": 39,
+  "cases": 40,
   "observations": [
     {
       "width": 1440,
@@ -26,6 +26,7 @@
         "G04.03",
         "G04.04",
         "G04.05",
+        "G04.06",
         "G05.01",
         "G05.02",
         "G05.03",
@@ -52,7 +53,7 @@
       "refreshStage": 3,
       "sameObjectHandoff": true,
       "roleAndCaseSelection": true,
-      "cancellationCases": 14,
+      "cancellationCases": 15,
       "externalRequests": 0,
       "pageErrors": 0
     },
@@ -77,6 +78,7 @@
         "G04.03",
         "G04.04",
         "G04.05",
+        "G04.06",
         "G05.01",
         "G05.02",
         "G05.03",
@@ -103,7 +105,7 @@
       "refreshStage": 3,
       "sameObjectHandoff": true,
       "roleAndCaseSelection": true,
-      "cancellationCases": 14,
+      "cancellationCases": 15,
       "externalRequests": 0,
       "pageErrors": 0
     },
@@ -116,6 +118,7 @@
         "G03.02",
         "G04.03",
         "G04.04",
+        "G04.06",
         "G05.03",
         "G07.01",
         "G07.03",
@@ -129,7 +132,7 @@
       "refreshStage": 3,
       "sameObjectHandoff": true,
       "roleAndCaseSelection": true,
-      "cancellationCases": 14,
+      "cancellationCases": 15,
       "externalRequests": 0,
       "pageErrors": 0
     }
@@ -138,7 +141,7 @@
     "index.html": "31822b9f8fc35cd5dd52730a0fa89c9ed02513383b824213aed0afdf06c33daa",
     "prototype.js": "259ca25fc04ea648343b2a8f8089a6e0ac2b28e7f934b89d211c7193b06da204",
     "prototype.css": "aff56f95d8241e30a968b8bc3903bfd443e9756afd0036864526bbbb6a4459af",
-    "scenarios.js": "fca3a21fd3eec7045d3b1714acdcd1bd7344df2c6c677391cace73837a6b3bbb",
+    "scenarios.js": "5d545c604ccce6bd5020ab189fbb9bbf71c715c84c23aa3564c2d20e682cb4d7",
     "../../../../dist/theme.css": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3"
   },
   "screenshots": {
@@ -146,14 +149,16 @@
     "G01.03-s3-390.jpg": "7f984ced7a821abc21cc5cf08465522dedaf64d842a3e08d90a7224d4f33635e",
     "G01.04-s3-1440.jpg": "58019d4f0308fa1d73c07c58ee6b2560f4c2a28f7fd2314b190292fc9c994636",
     "G01.04-s3-390.jpg": "5f929a5a2303eda7fca553a641cb38dd976560abbad421473a9622692f9b3b37",
-    "G02.02-s2-1440.jpg": "b6e115e8e9056a5280643c26eb03a90b77027738dcbb0d1db1a155c94e8e55a8",
-    "G02.02-s2-390.jpg": "1152546dcebb643cf8f9b201fe068ddff344ffbc908faf9950c1ad36c6166504",
+    "G02.02-s2-1440.jpg": "78b69ed301ea212c86534346b39f1e134b0c769d0927b482005ecd3cc37dada4",
+    "G02.02-s2-390.jpg": "3f538d504e59c4d1e4daa758408c4a94aad6fb2dde5364d3c6eb7ec6561c6a56",
     "G03.02-s3-1440.jpg": "b30df6949b78d9250e87acddb8a95be01ae7218b7e14da3be9594dc2b532e383",
     "G03.02-s3-390.jpg": "2c2c4b27c4b2c8aabd0b7f557213da99a6b8dc3bdf006dd0faf7d3d710e8093a",
-    "G04.03-s3-1440.jpg": "2aa16712bcc2039635bf3dbeb14f864e13a4a5175ae5029bb6eec4c54b9641af",
+    "G04.03-s3-1440.jpg": "cdb2e8d14bc3dcf3641b5d3636e0522b2908f235b1c83cdbdfadd3286a6352be",
     "G04.03-s3-390.jpg": "59e02fa6e7a25de7ccb5dd39edb1b1c122aa0f954efc1a2375a425526e030ef3",
-    "G04.04-s2-1440.jpg": "aad4c38769c2b30dadfebbbe8d3dc65a6108d95a470cc9775e9434671d61cddb",
+    "G04.04-s2-1440.jpg": "d84b7854bdcf38d89ed43e7a8440709f0815f02bc7b7bfa94cce0f545c2c08c3",
     "G04.04-s2-390.jpg": "eb6a74961c0f91383dcf756c53d0c3b12784443c337b305599744cf4213fcf3f",
+    "G04.06-s3-1440.jpg": "09b503d7c645b86cc40a687e8be38ceaf4c05cf1f0838a030450ea60fa8067ba",
+    "G04.06-s3-390.jpg": "3e28f02e572cd1d18714b7f68f67cc36874d96e293097087241c43aa68bcfb45",
     "G05.03-s3-1440.jpg": "bc7ce9ccd60eb310b025599c1724171101992d05cbbcf3cd512f286e04029ebd",
     "G05.03-s3-390.jpg": "363001d487e4e182ab83456535202eeb870a15bc8874a67d1b7f1ea498502dd2",
     "G07.01-s3-1440.jpg": "79c2304d41620da188a23cc14d96ebee34fc4f4cbfc33d9adf2125b05a2fb29b",
@@ -167,7 +172,7 @@
     "G12.04-s3-1440.jpg": "7564c179c7b597f418b9e47cee010b8531088b2a017d61f5cc49aebc4004f0cf",
     "G12.04-s3-390.jpg": "8e45c7f2be6386b0ab9a45014728e776572129e45af86f0461ad7ee1b90d7228",
     "G13.02-s4-1440.jpg": "539d4db756479e27fc7f86ae26196c4512a72cb5829717e61adde5286db8b2c1",
-    "G13.02-s4-390.jpg": "bd7d22529ef6f7506cd63675db0541729d32e627a38ff79cacc16ab176558e3f",
+    "G13.02-s4-390.jpg": "d2e9509a093ac7927b872e3cd49752650a27c0ae848a8e8b74a0278ee262c959",
     "G13.04-s3-1440.jpg": "6793c070b4272b692e6b970f6c8b76f0a2f7faba3363d879e37ed3bb063ac6e9",
     "G13.04-s3-390.jpg": "07ebe39bcca8f7c64c77d5d490a5541e010198cb43e9a81a3443164a8cacf623"
   },

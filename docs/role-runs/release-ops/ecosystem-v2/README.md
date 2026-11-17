@@ -1,6 +1,6 @@
 # 发布、运维与对账角色原型
 
-[打开交互原型](index.html) · [细分旅程与覆盖表](coverage.md) · [版本与放行台账](release-register.md) · [集成及验收交接](handoff.md)
+[打开交互原型](index.html) · [细分旅程与覆盖表](coverage.md) · [版本与放行台账](release-register.md) · [回退目标只读回执](rollback-readback-2026-11-17.json) · [集成及验收交接](handoff.md)
 
 本地直接用浏览器打开 `index.html`。从仓库根目录启动 HTTP 预览时，使用 `/docs/role-runs/release-ops/ecosystem-v2/index.html`，并保留原仓库的 `dist/theme.css`。GitHub 直接浏览 Markdown 和截图。每个子编号有四个深链，例如 `#G07.03/3`。刷新保留原画面，交接链接带同一合成对象。设计页使用现有 H5 theme 变量、面板和导航口径。
 

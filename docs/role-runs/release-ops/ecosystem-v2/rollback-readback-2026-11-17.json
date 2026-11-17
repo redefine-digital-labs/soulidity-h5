@@ -1,0 +1,214 @@
+{
+  "observedAt": "2026-11-17T07:56:40+03:00",
+  "scope": "Public GET and Git object bytes only. No alias switch, storage mutation, wallet, signing, settlement, or production rollback.",
+  "checkpoints": {
+    "j24-h5-website-journeys-20261110.ZbGx7SYt": "a24100569696d73ac6870fcd2ed9023605d3be71b88316ff74676afc578825ec",
+    "j24-h5-visual-05c0cea-20261109.h4JVeo": "e51c3419f109974a068fffcf312ec70afb83793ae81398ec4dd8203fcac3734e"
+  },
+  "sourceArchiveSha256Matches": true,
+  "liveReadback": [
+    {
+      "target": "official",
+      "host": "www.soulidity.ai",
+      "deploymentFromCheckpoint": "dpl_HDf7bk4wFT42ENC9cqkryWJ3mUow",
+      "expectedEntry": "/assets/index-CBtk3R9Y.js",
+      "expectedSha256": "d72e2baaa12d01872694c12e69d1ec7c5ec936d99008bc57419109ba3c87ade0",
+      "entryReadback": {
+        "http": 200,
+        "sha256": "d72e2baaa12d01872694c12e69d1ec7c5ec936d99008bc57419109ba3c87ade0",
+        "matches": true
+      },
+      "routes": [
+        {
+          "http": 200,
+          "sha256": "facfbd4541897eeaa53cbe8148dbd729437500e05748e7aa9946cf920f870eb6",
+          "route": "/create/gas",
+          "entry": "/assets/index-CBtk3R9Y.js",
+          "entryMatches": true
+        },
+        {
+          "http": 200,
+          "sha256": "facfbd4541897eeaa53cbe8148dbd729437500e05748e7aa9946cf920f870eb6",
+          "route": "/my-souls",
+          "entry": "/assets/index-CBtk3R9Y.js",
+          "entryMatches": true
+        }
+      ]
+    },
+    {
+      "target": "immutable-current",
+      "host": "clawnews-r2xdwzvfq-soulidity-ai.vercel.app",
+      "deploymentFromCheckpoint": "dpl_HDf7bk4wFT42ENC9cqkryWJ3mUow",
+      "expectedEntry": "/assets/index-CBtk3R9Y.js",
+      "expectedSha256": "d72e2baaa12d01872694c12e69d1ec7c5ec936d99008bc57419109ba3c87ade0",
+      "entryReadback": {
+        "http": 200,
+        "sha256": "d72e2baaa12d01872694c12e69d1ec7c5ec936d99008bc57419109ba3c87ade0",
+        "matches": true
+      },
+      "routes": [
+        {
+          "http": 200,
+          "sha256": "facfbd4541897eeaa53cbe8148dbd729437500e05748e7aa9946cf920f870eb6",
+          "route": "/create/gas",
+          "entry": "/assets/index-CBtk3R9Y.js",
+          "entryMatches": true
+        },
+        {
+          "http": 200,
+          "sha256": "facfbd4541897eeaa53cbe8148dbd729437500e05748e7aa9946cf920f870eb6",
+          "route": "/my-souls",
+          "entry": "/assets/index-CBtk3R9Y.js",
+          "entryMatches": true
+        }
+      ]
+    },
+    {
+      "target": "immutable-rollback",
+      "host": "clawnews-1wbxo29cv-soulidity-ai.vercel.app",
+      "deploymentFromCheckpoint": "dpl_6vyZnCpk52eYmJ3W1uXDDvChaa37",
+      "expectedEntry": "/assets/index-CzeQZB6I.js",
+      "expectedSha256": "a0be0856045e4e7abd8c1341678ef33170e0ef4abef1ce1e9b9d97f6309645a0",
+      "entryReadback": {
+        "http": 200,
+        "sha256": "a0be0856045e4e7abd8c1341678ef33170e0ef4abef1ce1e9b9d97f6309645a0",
+        "matches": true
+      },
+      "routes": [
+        {
+          "http": 200,
+          "sha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+          "route": "/create/gas",
+          "entry": "/assets/index-CzeQZB6I.js",
+          "entryMatches": true
+        },
+        {
+          "http": 200,
+          "sha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+          "route": "/my-souls",
+          "entry": "/assets/index-CzeQZB6I.js",
+          "entryMatches": true
+        }
+      ]
+    }
+  ],
+  "historicalH5GitFiles": [
+    {
+      "sourceCommit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+      "file": "dist/app.js",
+      "sha256": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+      "releaseRecordSha256": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+      "matches": true
+    },
+    {
+      "sourceCommit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+      "file": "dist/theme.css",
+      "sha256": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+      "releaseRecordSha256": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+      "matches": true
+    },
+    {
+      "sourceCommit": "e272e25c77d5982c87e3b03c18e0b6afb172f670",
+      "file": "dist/app.js",
+      "sha256": "5bbd450ddd3c977b6ca2c5f067bf6ee0f89761112d4d7368f0c985441151b687",
+      "releaseRecordSha256": "5bbd450ddd3c977b6ca2c5f067bf6ee0f89761112d4d7368f0c985441151b687",
+      "matches": true
+    },
+    {
+      "sourceCommit": "e272e25c77d5982c87e3b03c18e0b6afb172f670",
+      "file": "dist/theme.css",
+      "sha256": "5d6a3eff0f99c62d626590ca358fa11565839be574debbec1ef57f0969427ff3",
+      "releaseRecordSha256": "5d6a3eff0f99c62d626590ca358fa11565839be574debbec1ef57f0969427ff3",
+      "matches": true
+    }
+  ],
+  "integratedV2Rollback": "pending-candidate-and-compatibility-rehearsal",
+  "routeAssets": [
+    {
+      "target": "official",
+      "route": "/create/gas",
+      "path": "/assets/page-BW7pe3oo.js",
+      "expectedSha256": "610e6aa58778afd26eb178e12c1f69fbc83a7e6094e5a023ec1d5e38982b8f23",
+      "actualSha256": "610e6aa58778afd26eb178e12c1f69fbc83a7e6094e5a023ec1d5e38982b8f23",
+      "curlExit": 0,
+      "matches": true
+    },
+    {
+      "target": "official",
+      "route": "/create/success",
+      "path": "/assets/page-X7tONdAd.js",
+      "expectedSha256": "dc343f344a3f2ad1302a7ff78604742268d89f6aaae020860a6a79e096e2afb4",
+      "actualSha256": "dc343f344a3f2ad1302a7ff78604742268d89f6aaae020860a6a79e096e2afb4",
+      "curlExit": 0,
+      "matches": true
+    },
+    {
+      "target": "official",
+      "route": "/my-souls",
+      "path": "/assets/page-Bj4z58-0.js",
+      "expectedSha256": "689069172ce61e1f247e78e11286aaa0a0373dee0d5c635329b6ece83ca2770e",
+      "actualSha256": "689069172ce61e1f247e78e11286aaa0a0373dee0d5c635329b6ece83ca2770e",
+      "curlExit": 0,
+      "matches": true
+    },
+    {
+      "target": "immutable-current",
+      "route": "/create/gas",
+      "path": "/assets/page-BW7pe3oo.js",
+      "expectedSha256": "610e6aa58778afd26eb178e12c1f69fbc83a7e6094e5a023ec1d5e38982b8f23",
+      "actualSha256": "610e6aa58778afd26eb178e12c1f69fbc83a7e6094e5a023ec1d5e38982b8f23",
+      "curlExit": 0,
+      "matches": true
+    },
+    {
+      "target": "immutable-current",
+      "route": "/create/success",
+      "path": "/assets/page-X7tONdAd.js",
+      "expectedSha256": "dc343f344a3f2ad1302a7ff78604742268d89f6aaae020860a6a79e096e2afb4",
+      "actualSha256": "dc343f344a3f2ad1302a7ff78604742268d89f6aaae020860a6a79e096e2afb4",
+      "curlExit": 0,
+      "matches": true
+    },
+    {
+      "target": "immutable-current",
+      "route": "/my-souls",
+      "path": "/assets/page-Bj4z58-0.js",
+      "expectedSha256": "689069172ce61e1f247e78e11286aaa0a0373dee0d5c635329b6ece83ca2770e",
+      "actualSha256": "689069172ce61e1f247e78e11286aaa0a0373dee0d5c635329b6ece83ca2770e",
+      "curlExit": 0,
+      "matches": true
+    },
+    {
+      "target": "immutable-rollback",
+      "route": "/create/gas",
+      "path": "/assets/page-DkrmNnJ3.js",
+      "expectedSha256": "adae80c456ce0c84b5749c47d6428704ab8b682f223e7c075bea9bd7dca416fc",
+      "actualSha256": "adae80c456ce0c84b5749c47d6428704ab8b682f223e7c075bea9bd7dca416fc",
+      "curlExit": 0,
+      "matches": true
+    },
+    {
+      "target": "immutable-rollback",
+      "route": "/create/success",
+      "path": "/assets/page-xtA5JlmE.js",
+      "expectedSha256": "06df60aad4d33f82a96ddb6d28dde2883a00fdb4ea2bb6e676b5722aeb0bdc55",
+      "actualSha256": "06df60aad4d33f82a96ddb6d28dde2883a00fdb4ea2bb6e676b5722aeb0bdc55",
+      "curlExit": 0,
+      "matches": true
+    },
+    {
+      "target": "immutable-rollback",
+      "route": "/my-souls",
+      "path": "/assets/page-BxAepALL.js",
+      "expectedSha256": "27351b0d0504c7a23f813054f2b7fe2661610866a03ab7e7fbf58c62185d4f2a",
+      "actualSha256": "27351b0d0504c7a23f813054f2b7fe2661610866a03ab7e7fbf58c62185d4f2a",
+      "curlExit": 0,
+      "matches": true
+    }
+  ],
+  "candidateAvailability": {
+    "branch": "codex/ecosystem-v2-integration",
+    "localCommit": "7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f",
+    "formalFreeze": "pending"
+  }
+}
