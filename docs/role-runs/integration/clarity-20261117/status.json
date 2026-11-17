@@ -1,29 +1,39 @@
 {
   "scope": "H5 clarity unified implementation and two-round replay",
-  "updatedAt": "2026-11-17T17:54:16.934178+00:00",
+  "updatedAt": "2026-11-17T18:12:07.689223+00:00",
   "branch": "codex/h5-clarity-20261117",
   "baseline": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
   "productionHandoffPreservedAt": "fdc4495489b0bd82d3381a4b98f4610662b9a63c",
-  "status": "integrating-role-patches",
-  "freeze": null,
+  "status": "awaiting-independent-second-round",
+  "freeze": {
+    "date": "2026-11-17",
+    "baseCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+    "commit": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
+    "branch": "codex/h5-clarity-20261117",
+    "scope": "Unified H5 clarity CL01–CL22; simulated ledger",
+    "origin": "http://127.0.0.1:52919/",
+    "buildCommand": "npm run build",
+    "archivePath": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/h5-clarity-integration/outputs/clarity-unified-freeze-1/preview.tar.gz",
+    "archiveSha256": "b0b1c70a809b873ea5d34684948416549e051936ded6b53e3626f5bab9996c9a",
+    "files": 372,
+    "fingerprints": {
+      "app": "134cc6612904441f9a0a1fa54dd0c31534737139c539098558057ba7c43efeb9",
+      "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+      "entry": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+      "catalog": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+      "manifest": "91f8cd6a2d0e9cc2b03c5bc09bae56699f0740e65ce64c32c84a897c2d370331",
+      "index": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+      "guide": "df7f0edcc94aebfbb6e125eeb16d114678b64d09e8e8d5c8374335dbf12c1e68"
+    },
+    "legacyFixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
+  },
   "firstRound": {
-    "status": "not-final-package",
-    "incrementalWardrobe1440": {
-      "sourceCommit": "2d5460177f52ec57bcf2100f85b427d5cfad9ce1",
-      "evidence": "increment-1/wardrobe-1440/readback.json",
-      "result": "passed",
-      "coverage": [
-        "normal Market/My Souls navigation",
-        "two Component purchases",
-        "try and cancel unchanged ledger",
-        "wear .02/remove .02/return 0/store 0",
-        "sale preserves same worn and stored Items",
-        "historical revoked wear retained; unequip/re-equip restricted"
-      ]
-    }
+    "status": "passed",
+    "cases": 22,
+    "report": "round-1/report.json"
   },
   "secondRound": {
-    "status": "awaiting-unified-freeze",
+    "status": "authorized-same-archive-replay",
     "caseCommit": "fcb7809ff956417e2d3b1ef5529902b97dc59ff7",
     "cases": 22
   },
@@ -43,16 +53,20 @@
       "integrated": true
     },
     "01": {
-      "status": "awaiting-patch"
+      "status": "integrated",
+      "source": "5b86317 adapted into b44b905"
     },
     "04": {
-      "status": "awaiting-patch"
+      "status": "integrated",
+      "source": "2c5dd2b source adapted"
     },
     "09": {
-      "status": "awaiting-patch"
+      "status": "integrated",
+      "source": "bc8f766 source adapted"
     },
     "18": {
-      "status": "awaiting-patch"
+      "status": "integrated",
+      "source": "d029946 source adapted"
     }
   }
 }

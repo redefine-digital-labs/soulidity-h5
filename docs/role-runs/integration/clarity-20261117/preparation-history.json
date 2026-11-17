@@ -18,6 +18,20 @@
       "status": "preparation-failed",
       "cause": "System Python 3.9 tarfile lacks extractall filter argument.",
       "resolution": "Validated relative non-link static member paths and extracted the pinned archive using the available API."
+    },
+    {
+      "id": 4,
+      "status": "runner-adapted",
+      "cause": "The recovery runner selected a hidden preview response dropdown.",
+      "resolution": "Open Preview response controls using visible UI; frozen archive recovery passed.",
+      "evidence": "first/recovery/"
+    },
+    {
+      "id": 5,
+      "status": "runner-adapted",
+      "cause": "Trade screenshot runner compared a 1440 viewport dialog against constant 320.",
+      "resolution": "Assert current viewport width. All three frozen-package trade replays passed.",
+      "evidence": "first/trade-history-320/"
     }
   ]
 }

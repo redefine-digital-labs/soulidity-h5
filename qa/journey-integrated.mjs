@@ -157,12 +157,12 @@ async function buyPackForSoul(c,packId,soulId) {
 }
 
 async function moveWardrobeItem(c, id, direction) {
-  const store = direction === 'store'
-  const action = store ? 'Store in wardrobe' : 'Return to wallet'
-  const panel = store ? c.page.locator('.equipment-wallet-item') : c.page.getByRole('region',{name:'Soul wardrobe inventory'}).locator('.inline-item')
-  await panel.filter({hasText:id}).getByRole('button',{name:action,exact:true}).click()
-  await c.click('Review inventory move')
-  return c.settle(store ? 'Store Item in Soul wardrobe' : 'Return Item to wallet')
+  const store=direction === 'store'
+  const action=store?'Move to wardrobe':'Return to wallet'
+  await c.click(store?/^Wallet items/:/^Wardrobe storage/)
+  await c.page.locator('[data-item-id="'+id+'"]').getByRole('button',{name:action,exact:true}).click()
+  await c.page.getByRole('dialog',{name:action,exact:true}).getByRole('button',{name:'Continue to wallet review',exact:true}).click()
+  return c.settle(action)
 }
 
 async function listHeldSoul(c,id,price,shot) {
@@ -1143,14 +1143,15 @@ async function runLegacyRevocation() {
   page.on('pageerror',error => faults.push({scene:'C03',error:error.message}))
   const c = controls(page)
   const itemPage = '/so/item/' + itemId
-  const slotRow = page.locator('.equipment-wallet-item').filter({hasText:itemId})
+  const slotRow = page.locator('[data-item-id="'+itemId+'"]')
+  const wearing = page.getByRole('region',{name:'Wearing in selected slot'})
   try {
     await c.go(wardrobe + '/' + itemId)
     await page.reload()
     await c.click('Gear slot')
-    await slotRow.getByText(/Equipped here/).waitFor()
+    await wearing.getByText(/Your current wear continues/).waitFor()
     await currentItem(c,itemId,'gear')
-    assert(await slotRow.getByRole('button',{name:'Select Style'}).isDisabled())
+    assert(await wearing.getByRole('button',{name:'Try on',exact:true}).isDisabled())
     await c.layout()
     await capture(c,'C03-old-equipment-preserved')
     const listed = await listHeldSoul(c,soulId,'14','C03-seller-worn-delivery')
@@ -1171,18 +1172,21 @@ async function runLegacyRevocation() {
     await c.click('Open Wardrobe')
     await page.reload()
     await c.click('Gear slot')
-    await slotRow.getByText(/Equipped here/).waitFor()
+    await wearing.getByText(/Your current wear continues/).waitFor()
     await currentItem(c,itemId,'gear')
     assert.equal((await c.db()).items.find(item => item.id === itemId).owner,'buyer')
     await capture(c,'C03-buyer-inherited-original-worn-item')
-    await c.click('Unequip Gear')
-    await c.see(/cannot be equipped again/)
+    await c.click('Remove to wardrobe')
+    await c.see(/You cannot wear it again/)
     await capture(c,'C03-removal-confirmation')
-    await c.click('Confirm removal')
+    await page.getByRole('dialog',{name:'Remove to wardrobe',exact:true}).getByRole('button',{name:'Continue to wallet review',exact:true}).click()
+    await c.settle('Remove to wardrobe')
+    await c.click('Return to original page')
     await page.reload()
     await c.click('Gear slot')
+    await c.click(/^Wardrobe storage/)
     await slotRow.getByText(/admission was revoked/).waitFor()
-    assert(await slotRow.getByRole('button',{name:'Select Style'}).isDisabled())
+    assert(await slotRow.getByRole('button',{name:'Try on',exact:true}).isDisabled())
     await currentItem(c,undefined,'gear')
     const after = await c.db()
     const stored = after.items.find(item => item.id === itemId)
