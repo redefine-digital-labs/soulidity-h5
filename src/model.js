@@ -1,3 +1,4 @@
+import { soulSaleSnapshot } from './soul-sale-snapshot.js'
 import { definitionErrors, equipmentSlots, isSlot, isPaidPack, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, packUsableOnSoul, partOf, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
@@ -265,7 +266,10 @@ export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) 
     const issue = requestQuoteIssue(s,{ kind,payload,actor:s.role })
     if (issue) throw new Error(issue)
   }
-  const record = { id: idFor(s, 'request'), actor: s.role, key, kind, title, payload: clone(payload), phases: clone(phases),
+  const snapshot = payload.type === 'soul' && ['list','reprice','buy'].includes(kind)
+    ? soulSaleSnapshot(s,ownerAsset(s,'soul',payload.id)) : null
+  const record = { id: idFor(s, 'request'), actor: s.role, key, kind, title,
+    payload: clone(snapshot ? { ...payload,assetSnapshot:snapshot } : payload), phases: clone(phases),
     returnTo, cursor: 0, results: {}, status: 'review', attempts: 1, queries: 0, receipts: [], createdAt: new Date().toISOString() }
   s.requests.unshift(record)
   return record
@@ -633,6 +637,7 @@ function commitPhase(s, r, step) {
         }
         if (a.equipment) a.revision++
         r.results.wardrobeDelivery = p.wardrobeDelivery
+        if (p.assetSnapshot) r.results.assetSnapshot = clone(p.assetSnapshot)
       }
       a.owner = actor
       a.price = null
