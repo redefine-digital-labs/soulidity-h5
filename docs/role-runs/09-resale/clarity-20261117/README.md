@@ -1,8 +1,8 @@
 # 09 · 买方确认与继承后使用
 
-本轮修复评审第 3 项。基线 `0d5e420`，产品提交 `4805bc1ac6622f55608ffd0ad105d219cf248c62`，独立分支 `codex/role-09-buyer-clarity`。确认页优先展示角色形象、名称、总价和交付结果。买家成交后由 Manage Soul 进入同一对象，使用收到的装备及原付费 Pack。回执保留成交时的形象和清单，用户后来换装仍能查原交易。
+本轮修复评审第 3 项。基线 `0d5e420`，产品提交 `bc8f766d5b5779a62ec45876c02f0915a3e3f418`，独立分支 `codex/role-09-buyer-clarity`。确认页优先展示角色形象、名称、总价和交付结果。买家成交后由 Manage Soul 进入同一对象，使用收到的装备及原付费 Pack。回执保留成交时的形象和清单，用户后来换装仍能查原交易。
 
-[本地角色目录](http://127.0.0.1:19012/journeys/index.html#09-resale) · [本地 Market](http://127.0.0.1:19012/#/so/market) · [冻结指纹](freeze.json) · [集成接口与提交](handoff.md)
+[本地角色目录](http://127.0.0.1:19014/journeys/index.html#09-resale) · [本地 Market](http://127.0.0.1:19014/#/so/market) · [冻结指纹](freeze.json) · [集成接口与提交](handoff.md)
 
 ## 修复与前后图
 
@@ -26,25 +26,27 @@
 | 历史撤销 | 夹具来自 `05c0cea`，`PRODUCT-00102 / ITEM-00105 / REQ-00108`。A 挂 `REQ-00109`，B 以 `REQ-00110` 接手原 Soul 和穿戴。B 卸下后收纳、禁再装，并能取回到当前钱包。 |
 | 布局和隔离 | 首轮 1440 宽度操作，第二次以 390 宽度操作，确认页和按钮另检 320。新建浏览器上下文、模拟钱包和本地账本。错钱包访问原请求或旧管理入口被隔离。 |
 
-本分支 21 项模型检查通过，包含新回归：买家修改 Soul 名称、封面、装备和 Item 名称后，原成交展示快照仍保持原结果。两次浏览器运行各通过 09、18、C03，页面错误均为 0。[模型检查](evidence/model-tests.txt) · [首轮原始结果](evidence/round-1/results.json) · [第二次原始结果](evidence/round-2/results.json)
+本分支 22 项模型检查通过，包含两条展示快照回归：买家修改 Soul 名称、封面、装备和 Item 名称后，原成交展示仍保持原结果；没有衣柜的 Wayfinder 买入后，当前对象改名、换封面和设置衣柜，原回执仍保留购买时的名称与原图。两次浏览器运行各通过 09、18、C03，页面错误均为 0。[模型检查](evidence/model-tests.txt) · [首轮原始结果](evidence/round-1/results.json) · [第二次原始结果](evidence/round-2/results.json)
 
 ## 冻结、重放与验收映射
 
-完整包包含构建生成的角色目录，共 368 文件。第二次从同一压缩包重新解到另一目录，逐文件集合和 SHA-256 与首轮相同。两次 HTTP 应用、样式、入口、目录数据和清单五项指纹一致。压缩包摘要与命令在冻结记录里。[冻结记录](freeze.json) · [逐文件清单](archive-files.json)
+最终构建已包含 `99acb60` 的 cover-only 报价字段一致性修正。模型原有 `makeRequest` 已为所有 Soul 挂牌、改价和购买固定快照，因此本次补充并不代表旧路径已确认丢失历史形象；现在 UI quote 也显式独立传入 assetSnapshot，wardrobeDelivery 仍按实际衣柜可用性传入。
+
+完整包包含构建生成的角色目录，共 368 文件。首轮实际服务端口为 19014，第二次从同一压缩包重新解到另一目录并在 19015 服务，逐文件集合和 SHA-256 与首轮相同。两次 HTTP 应用、样式、入口、目录数据和清单五项指纹一致。压缩包摘要与命令在冻结记录里。[冻结记录](freeze.json) · [逐文件清单](archive-files.json)
 
 在本提交检出后执行：
 
 ```sh
 npm run build
 python3 qa/freeze-buyer-clarity.py /tmp/role09-clarity-package
-python3 -m http.server 19012 --bind 127.0.0.1 --directory /tmp/role09-clarity-package/site
+python3 -m http.server 19014 --bind 127.0.0.1 --directory /tmp/role09-clarity-package/site
 ```
 
 另开终端：
 
 ```sh
 BUYER_CLARITY_MODE=after BUYER_CLARITY_WIDTH=390 \
-PREVIEW_URL=http://127.0.0.1:19012/ JOURNEY_QA_OUTPUT=/tmp/role09-buyer-replay \
+PREVIEW_URL=http://127.0.0.1:19014/ JOURNEY_QA_OUTPUT=/tmp/role09-buyer-replay \
 node qa/journey-integrated.mjs 09-resale 18-soul-seller C03
 ```
 

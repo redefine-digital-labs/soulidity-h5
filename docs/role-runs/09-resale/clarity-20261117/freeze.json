@@ -1,21 +1,25 @@
 {
   "date": "2026-11-17",
   "baseCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
-  "productCommit": "4805bc1ac6622f55608ffd0ad105d219cf248c62",
+  "productCommit": "bc8f766d5b5779a62ec45876c02f0915a3e3f418",
   "branch": "codex/role-09-buyer-clarity",
   "scope": "Role 09 local H5 buyer clarity",
-  "origin": "http://127.0.0.1:19012/",
+  "origin": "http://127.0.0.1:19014/",
   "buildCommand": "npm run build",
   "packageCommand": "python3 qa/freeze-buyer-clarity.py <empty-output-directory>",
-  "archiveSha256": "8ec98fbe78a3c5f78d482afe2415daa119a5a296fb6c4a99a7ff7432f7a84dd8",
+  "archiveSha256": "fc024cdd616675ffd652b2561a6bbbdc2ce965d66b05ef2c82281ece12e52676",
   "files": 368,
   "fingerprints": {
-    "app": "b7353887bb93d9996db7a0ed0055a4e19e1aac7872a9fac99fcb8732cac11eb9",
+    "app": "6cbb31e19104b73d5416c5f94176d556d0041629ba8109545bc55fde6d04887c",
     "theme": "1cd7a7629db8cbe4c75fcae2fa792da96145d3a6a682c7f6ba82bf5ebb51c163",
     "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
     "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
-    "manifest": "4f8e0f783e6ce8304c9fdd934fb9a982dd4d1569c9676898fb4427067bba4d54"
+    "manifest": "099709be3886a8c30d0361e1f339326674078c4c52c67c28a476c2ded093ec9f"
   },
   "htmlSha256": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
-  "legacyFixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
+  "legacyFixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+  "evidenceOrigins": {
+    "round-1": "http://127.0.0.1:19014/",
+    "round-2": "http://127.0.0.1:19015/"
+  }
 }

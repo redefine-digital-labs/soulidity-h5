@@ -1,11 +1,11 @@
 {
-  "origin": "http://127.0.0.1:19013/",
+  "origin": "http://127.0.0.1:19015/",
   "fingerprints": {
-    "app": "b7353887bb93d9996db7a0ed0055a4e19e1aac7872a9fac99fcb8732cac11eb9",
+    "app": "6cbb31e19104b73d5416c5f94176d556d0041629ba8109545bc55fde6d04887c",
     "theme": "1cd7a7629db8cbe4c75fcae2fa792da96145d3a6a682c7f6ba82bf5ebb51c163",
     "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
     "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
-    "manifest": "4f8e0f783e6ce8304c9fdd934fb9a982dd4d1569c9676898fb4427067bba4d54"
+    "manifest": "099709be3886a8c30d0361e1f339326674078c4c52c67c28a476c2ded093ec9f"
   },
   "results": [
     {
