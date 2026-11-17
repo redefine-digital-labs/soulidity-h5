@@ -1,0 +1,45 @@
+{
+  "origin": "http://127.0.0.1:19009/",
+  "fingerprints": {
+    "app": "8ae12750768042bbc788dce68d6e0c4831c64da0aeeeb779ba59a6d650798ac2",
+    "theme": "1cd7a7629db8cbe4c75fcae2fa792da96145d3a6a682c7f6ba82bf5ebb51c163",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "7ff49e91f7082f9b7a2a2e476a2165c24aca65d1d5aaea4cc14cf55aa56254ed"
+  },
+  "results": [
+    {
+      "id": "09-resale",
+      "passed": true,
+      "entry": "/?journey=09-resale#/so/market",
+      "readback": {
+        "stale": "REQ-00101",
+        "current": "REQ-00103",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": false,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    './assets/layers/gear-c.png',\n    './assets/layers/body-b.png',\n    './assets/layers/gear-c.png',\n    './assets/layers/gear-c.png',\n+   'blob:http://127.0.0.1:19009/28f0ed89-3e6f-40f3-9ce2-06bd875c1f81'\n-   'blob:http://127.0.0.1:19009/4e9ec402-42f1-4b79-8576-5d921470fd35'\n  ]\n",
+      "at": "http://127.0.0.1:19009/#/request/REQ-00122"
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "readback": {
+        "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+        "productId": "PRODUCT-00102",
+        "itemId": "ITEM-00105",
+        "soulId": "SOUL-DEMO-TINY",
+        "revoke": "REQ-00108",
+        "listing": "REQ-00109",
+        "sale": "REQ-00110",
+        "receivedSameWornItem": true,
+        "storedThenReturned": true
+      }
+    }
+  ],
+  "faults": []
+}

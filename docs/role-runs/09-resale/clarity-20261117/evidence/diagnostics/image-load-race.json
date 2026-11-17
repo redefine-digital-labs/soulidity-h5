@@ -1,0 +1,45 @@
+{
+  "origin": "http://127.0.0.1:19009/",
+  "fingerprints": {
+    "app": "04baf53e12bed3451b5ec8f24c82564e0ab4065394a61462ca33b8841f618f62",
+    "theme": "1cd7a7629db8cbe4c75fcae2fa792da96145d3a6a682c7f6ba82bf5ebb51c163",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "6b8c7668265794fbb00ee7ffb635d7d5af4a8bde0a9ed45725fde13b9cf7f3ce"
+  },
+  "results": [
+    {
+      "id": "09-resale",
+      "passed": true,
+      "entry": "/?journey=09-resale#/so/market",
+      "readback": {
+        "stale": "REQ-00101",
+        "current": "REQ-00103",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": false,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "error": "locator.evaluateAll: TypeError: Failed to fetch\n    at eval (eval at evaluate (:290:30), <anonymous>:2:31)\n    at Array.map (<anonymous>)\n    at eval (eval at evaluate (:290:30), <anonymous>:1:30)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "at": "http://127.0.0.1:19009/#/request/REQ-00122"
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "readback": {
+        "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+        "productId": "PRODUCT-00102",
+        "itemId": "ITEM-00105",
+        "soulId": "SOUL-DEMO-TINY",
+        "revoke": "REQ-00108",
+        "listing": "REQ-00109",
+        "sale": "REQ-00110",
+        "receivedSameWornItem": true,
+        "storedThenReturned": true
+      }
+    }
+  ],
+  "faults": []
+}

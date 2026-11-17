@@ -1,0 +1,59 @@
+{
+  "origin": "http://127.0.0.1:19012/",
+  "fingerprints": {
+    "app": "b7353887bb93d9996db7a0ed0055a4e19e1aac7872a9fac99fcb8732cac11eb9",
+    "theme": "1cd7a7629db8cbe4c75fcae2fa792da96145d3a6a682c7f6ba82bf5ebb51c163",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "4f8e0f783e6ce8304c9fdd934fb9a982dd4d1569c9676898fb4427067bba4d54"
+  },
+  "results": [
+    {
+      "id": "09-resale",
+      "passed": true,
+      "entry": "/?journey=09-resale#/so/market",
+      "readback": {
+        "stale": "REQ-00101",
+        "current": "REQ-00103",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": true,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "readback": {
+        "soul": "SOUL-DEMO-TINY",
+        "second": "SOUL-00102",
+        "packId": "PACK-ARCHIVE",
+        "pass": "PASS-00104",
+        "purchaseId": "REQ-00103",
+        "firstListing": "REQ-00117",
+        "listing": "REQ-00121",
+        "stale": "REQ-00118",
+        "sale": "REQ-00122",
+        "worn": "ITEM-BODY-B",
+        "stored": "ITEM-GEAR-C",
+        "returned": "ITEM-00113",
+        "walletOnly": "ITEM-00115",
+        "proceeds": 13.37
+      }
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "readback": {
+        "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+        "productId": "PRODUCT-00102",
+        "itemId": "ITEM-00105",
+        "soulId": "SOUL-DEMO-TINY",
+        "revoke": "REQ-00108",
+        "listing": "REQ-00109",
+        "sale": "REQ-00110",
+        "receivedSameWornItem": true,
+        "storedThenReturned": true
+      }
+    }
+  ],
+  "faults": []
+}

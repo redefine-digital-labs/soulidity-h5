@@ -1,0 +1,34 @@
+{
+  "origin": "http://127.0.0.1:19008/",
+  "fingerprints": {
+    "app": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": null,
+    "catalog": null,
+    "manifest": null
+  },
+  "results": [
+    {
+      "id": "18-soul-seller",
+      "passed": true,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "readback": {
+        "soul": "SOUL-DEMO-TINY",
+        "second": "SOUL-00102",
+        "packId": "PACK-ARCHIVE",
+        "pass": "PASS-00104",
+        "purchaseId": "REQ-00103",
+        "firstListing": "REQ-00117",
+        "listing": "REQ-00121",
+        "stale": "REQ-00118",
+        "sale": "REQ-00122",
+        "worn": "ITEM-BODY-B",
+        "stored": "ITEM-GEAR-C",
+        "returned": "ITEM-00113",
+        "walletOnly": "ITEM-00115",
+        "proceeds": 13.37
+      }
+    }
+  ],
+  "faults": []
+}
