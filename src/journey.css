@@ -432,3 +432,22 @@ details > summary { font-weight: 750; padding-block: 5px; }
   .header-inner .brand strong { font-size: 14px; }
   .header-inner .brand-mark { width: 22px; height: 22px; }
 }
+
+/* Wardrobe locations share the established equipment board and imagery. */
+.current-slot { border-bottom:1px solid var(--ui-border); padding-bottom:14px; }
+.current-slot h3 { margin:0; }
+.component-card { display:grid; gap:10px; padding:12px; border:1px solid var(--ui-border); border-radius:10px; background:var(--ui-surface); }
+.component-card small { display:block; color:var(--ui-muted); }
+.component-card .equipment-thumb { width:48px; height:48px; flex-shrink:0; }
+.component-card .row > span:last-child { flex:1; min-width:0; }
+.component-restriction { margin:0; font-size:13px; color:var(--ui-muted); }
+.component-object-details { font-size:13px; color:var(--ui-muted); overflow-wrap:anywhere; }
+.component-object-details summary { cursor:pointer; }
+.inventory-tabs { display:flex; flex-wrap:wrap; gap:6px; }
+.wardrobe-page .equipment-commit { border-radius:8px; background:var(--ui-surface); padding:12px; }
+.wardrobe-page .wardrobe-figures.compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:900px) {
+  .wardrobe-page .equipment-board { grid-template-columns:minmax(0,1fr); }
+  .wardrobe-page .equipment-slot-list { grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); }
+  .wardrobe-page .equipment-avatar { max-width:560px; width:100%; margin:auto; }
+}
