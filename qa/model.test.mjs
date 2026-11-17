@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
-import { itemCompatibility } from '../src/equipment.js'
+import { itemCompatibility, packAccessKey, packOwned, soulPackPass } from '../src/equipment.js'
 
 const review = (state,kind,payload,steps) => makeRequest(state,{ key:kind,kind,title:kind,payload,phases:steps,returnTo:'/' })
 test('Collection resumes the saved batch without recreating issued members',() => {
@@ -90,26 +90,35 @@ test('Private uploaded source keeps the existing Soul identity and original cove
   assert.match(advance(s,lock,'confirm').error,/fixed in the base/)
   assert.equal(s.souls.find(a=>a.id===row.id).equipment.base,'one')
 })
-test('A signed Pack access request settles once and stays with the buying wallet',() => {
+test('A signed paid Pack request settles once for the selected Soul',() => {
   const s=initialState()
   const pack=s.packs[0]
-  s.role='buyer'
-  const id=review(s,'packAccess',{packId:pack.id,offerRev:0},[phase('Access',4,'packAccess')]).id
+  const soul=s.souls[0]
+  s.role='player'
+  const second={ ...structuredClone(soul), id:'SOUL-SECOND' }
+  s.souls.push(second)
+  const quote={packId:pack.id,offerRev:0,soulId:soul.id,soulEpoch:soul.epoch}
+  const id=review(s,'packAccess',quote,[phase('Access',4,'packAccess')]).id
   advance(s,id,'unknown')
-  assert.equal(s.balances.buyer,100)
+  assert.equal(s.balances.player,100)
   advance(s,id,'query')
   advance(s,id,'query')
-  assert.equal(s.balances.buyer,96)
+  const entitled=s.souls.find(row=>row.id===soul.id)
+  assert.equal(s.balances.player,96)
   assert.equal(s.requests[0].receipts.length,1)
-  assert.equal(s.entitlements['buyer/'+pack.id].owner,'buyer')
+  assert.equal(soulPackPass(entitled,pack.id).soulId,soul.id)
+  assert(!packOwned(s,'player',pack,second))
   assert.equal(s.entitlements['player/'+pack.id],undefined)
   assert.equal(s.packUsage[pack.id],undefined)
+  assert.throws(()=>review(s,'packAccess',quote,[phase('Access',4,'packAccess')]),/already has/)
 })
 test('Pack access does not apply equipment until that exact definition is attached',() => {
   const s=initialState()
   const pack=s.packs[0]
   s.role='player'
-  s.entitlements['player/'+pack.id]=true
+  const source=s.souls[0]
+  const access=review(s,'packAccess',{packId:pack.id,soulId:source.id,soulEpoch:source.epoch},[phase('Access',4,'packAccess')])
+  assert.equal(advance(s,access.id,'confirm').status,'complete')
   const soul=s.souls[0]
   const pick={id:soul.id,epoch:soul.epoch,revision:soul.revision,look:{...soul.equipment,gear:pack.id}}
   const id=review(s,'equip',pick,[phase('Equip',.02,'equip')]).id
@@ -181,12 +190,60 @@ test('A compatible third-party Pack is published and purchasable immediately', (
   const pack = state.packs.find(row => row.id === published.results.packId)
   assert.equal(pack.status,'Published')
   assert.equal(pack.creator,'player')
+  const soul = state.souls[0]
+  const quote = {packId:pack.id,offerRev:pack.offerRev,soulId:soul.id,soulEpoch:soul.epoch}
   state.role = 'buyer'
-  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev},[phase('Buy',4,'packAccess')])
+  assert.throws(()=>review(state,'packAccess',quote,[phase('Buy',4,'packAccess')]),/held by this wallet/)
+  state.role = 'player'
+  const purchase = review(state,'packAccess',quote,[phase('Buy',4,'packAccess')])
   assert.equal(advance(state,purchase.id,'confirm').status,'complete')
-  assert.equal(state.entitlements['buyer/' + pack.id].owner,'buyer')
+  assert.equal(soulPackPass(state.souls[0],pack.id).soulId,soul.id)
 })
 
+test('Two matching Souls have separate Pack quotes and a different release cannot buy', () => {
+  const s = initialState()
+  const pack = s.packs[0]
+  const first = s.souls[0]
+  const second = {...structuredClone(first), id:'SOUL-SECOND'}
+  const wrongVersion = {...structuredClone(first), id:'SOUL-V2', makerVersion:2}
+  s.souls.push(second,wrongVersion)
+  s.role = 'player'
+  const prepare = soul => makeRequest(s,{
+    key:packAccessKey(pack.id,soul.id),kind:'packAccess',title:'Purchase Pack for Soul',
+    payload:{packId:pack.id,soulId:soul.id,soulEpoch:soul.epoch},phases:[phase('Purchase',4,'packAccess')],
+  })
+  assert.throws(()=>prepare(wrongVersion),/exact Maker release/)
+  const firstQuote = prepare(first)
+  const secondQuote = prepare(second)
+  assert.notEqual(firstQuote.id, secondQuote.id)
+  assert.equal(advance(s,firstQuote.id,'confirm').status,'complete')
+  assert.equal(soulPackPass(s.souls.find(row=>row.id===second.id),pack.id),null)
+  assert.equal(advance(s,secondQuote.id,'confirm').status,'complete')
+  assert.notEqual(soulPackPass(s.souls.find(row=>row.id===first.id),pack.id).id,
+    soulPackPass(s.souls.find(row=>row.id===second.id),pack.id).id)
+})
+test('Existing wallet Pack passes retain history without assuming a Soul assignment', () => {
+  const s = initialState()
+  const pack = s.packs[0]
+  s.role = 'player'
+  const soul = s.souls[0]
+  s.entitlements['player/' + pack.id] = {id:'PASS-OLD',packId:pack.id,owner:'player',paid:4}
+  upgradeState(s)
+  assert(!packOwned(s,'player',pack,soul))
+  assert.equal(s.entitlements['player/' + pack.id].id,'PASS-OLD')
+  assert.throws(()=>review(s,'packAccess',{packId:pack.id},[phase('Purchase',4,'packAccess')]),/compatible Soul/)
+})
+test('A free Pack still claims to the wallet without a Soul target', () => {
+  const s = initialState()
+  const pack = s.packs[0]
+  pack.accessKind = 'FREE'
+  pack.price = 0
+  s.role = 'buyer'
+  const req = review(s,'packAccess',{packId:pack.id},[phase('Claim',0,'packAccess')])
+  assert.equal(advance(s,req.id,'confirm').status,'complete')
+  assert(packOwned(s,'buyer',pack))
+  assert(!packOwned(s,'player',pack))
+})
 test('Saved approval requests retire without fees and legacy revocation still gates issuance and placement', () => {
   const state = initialState()
   const pack = state.packs[0]

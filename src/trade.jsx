@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, Bookmark, Tag as PriceIcon } from 'lucide-react'
 import { activeRequest, currency, defaultParts, phase, roles, splitPrice } from './model'
-import { equipmentSlots, externalPlacementIssue } from './equipment'
+import { equipmentSlots, externalPlacementIssue, soulPackPass, boundPackSelection } from './equipment'
 import { Badge, Button, Field, FormActions, Meta, Modal, Notice, Row, useApp } from './ui'
 
 export const assetRoute = (type,id) => '/so/' + type + '/' + id
@@ -40,7 +40,9 @@ export function TradeActions({ asset, type, prepareListing = false }) {
     || op === 'list' && (target.revision !== asset.revision || JSON.stringify(unequip) !== JSON.stringify(reviewedUse)))
   const split = op === 'buy' ? splitPrice(target,type) : op && op !== 'delist' && Number(price) > 0 ? splitPrice(target,type,Number(price)) : null
   const remove = type === 'soul' && target.equipment && op === 'list'
-    ? Object.entries(target.equipment).filter(([key,v]) => equipmentKeys.has(key) && v && v !== 'none').map(([slot,item]) => slot + ' · ' + (target.equippedItems[slot] || item)) : []
+    ? Object.entries(target.equipment).filter(([key,v]) => equipmentKeys.has(key) && v && v !== 'none' && !boundPackSelection(target,v)).map(([slot,item]) => slot + ' · ' + (target.equippedItems[slot] || item)) : []
+  const soulPacks = type === 'soul' ? app.state.packs.filter(pack => soulPackPass(target,pack.id)) : []
+  const wornPacks = new Set(Object.values(target.equipment || {}).map(value => boundPackSelection(target,value)?.packId))
   function snapshot(action) {
     return { action,asset:structuredClone(asset),unequip,soulName:itemInUse?.name }
   }
@@ -54,6 +56,9 @@ export function TradeActions({ asset, type, prepareListing = false }) {
     if (changed || pending) return
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
     const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, marketRev: target.marketRev, split, remove,
+      ...(soulPacks.length ? { soulPacks:soulPacks.map(pack => ({
+        id:pack.id, name:pack.name, worn:wornPacks.has(pack.id),
+      })) } : {}),
       ...(op === 'list' && soulEquipment ? { equipmentRevision:target.revision,ownershipEpoch:target.epoch } : {}),
       ...(op === 'list' && reviewedUse ? { unequip:reviewedUse,remove:[reviewed.soulName + ' · ' + reviewedUse.key + ' · ' + target.id] } : {}) }
     app.request({ key: 'market/' + asset.id, kind: op, title: verbs[op] + ' ' + label, payload: quote, onError:setError,
@@ -77,6 +82,9 @@ export function TradeActions({ asset, type, prepareListing = false }) {
         {!!remove.length && <><Field label="Equipment sale scope" options={[['all','Soul only · remove equipped selections']]} value={scope} onChange={setScope} /><Notice variant="warning">Standalone Items stay with the seller. Slots to remove: {remove.join(', ')}.</Notice></>}
         {op === 'list' && soulEquipment && <Notice>Confirming removes the equipped selections shown above. The Soul keeps its original art, bound Maker version and permanent Wardrobe. Standalone Items and Pack passes stay in your wallet. Attached Pack definitions stay with this Soul while listed and clear when it sells.</Notice>}
         {op === 'list' && reviewedUse && <Notice variant="warning">This request removes {asset.name} from {reviewed.soulName} · {reviewedUse.key}, then lists that same Item. The Soul retains its identity and other slots.</Notice>}
+        {(op === 'list' || op === 'buy') && !!soulPacks.length && <Meta rows={soulPacks.map(pack => [
+          'Included Paid Pack',pack.name + ' · ' + pack.id + (wornPacks.has(pack.id) ? ' · Currently worn' : '')
+        ])}/>}
         {split && <Meta rows={[[op === 'buy' ? 'Buyer pays' : 'Asking price',currency(split.price)],['Soul creator royalty',currency(split.creator)],['Maker royalty',currency(split.source)],['Collection royalty',currency(split.collection)],['Protocol fee',currency(split.protocol)],['Seller proceeds',currency(split.seller)]]} />}
         {op === 'delist' && <Notice>Delisting retains the existing owner. Equipment previously removed stays in inventory.</Notice>}
         {op === 'buy' && <Notice>{type === 'collection' ? 'You receive the Collection Right and future Collection royalties. Member ownership and add-member permissions remain separate.' : type === 'item' ? 'The Component is delivered to My Souls → Components. Equip it separately on a compatible Soul.' : soulEquipment ? 'This Soul will appear in My Souls → Owned. It keeps its original artwork, bound Maker release and wardrobe. The sale clears the seller’s attached Pack definitions. Your wallet can add its own eligible Packs.' : 'This Soul will appear in My Souls → Owned after purchase. It keeps its original artwork.'}</Notice>}

@@ -93,6 +93,31 @@ export function packStyles(pack) {
 }
 export const packItemKey = (pack, style) => pack.styles?.length ? pack.id + '/' + style.id : pack.id
 export const packIdFor = key => typeof key === 'string' && key.startsWith('PACK-') ? key.split('/')[0] : null
+export function isPaidPack(pack) {
+  return !!pack && (pack.accessKind === 'PAID' || !pack.accessKind && pack.price > 0)
+}
+export function paidPackCompatibility(state, pack, soul) {
+  if (!soul?.original || !soul.equipment) return 'Choose a Soul with an enabled Wardrobe.'
+  if (soul.makerId !== pack.makerId || soul.makerVersion !== (pack.makerVersion || 1)) {
+    return 'Choose a Soul from this exact Maker release.'
+  }
+  const definition = soul.wardrobeDefinition || makerRelease(state, soul.makerId, soul.makerVersion)?.data
+  const parts = soul.tracks || definition?.parts || []
+  if (!definition?.composable || !pack.slots?.length || pack.slots.some(slot => {
+    const part = parts.find(p => p.key === slot)
+    return !part || !isSlot(part, definition)
+  })) return 'This Soul’s Wardrobe does not support the Pack’s Parts.'
+  return ''
+}
+export function soulPackPass(soul,packId) {
+  const pass = soul?.packPasses?.[packId]
+  return pass && pass.soulId === soul.id && pass.packId === packId ? pass : null
+}
+export function boundPackSelection(soul,value) {
+  const packId = packIdFor(value)
+  return packId && soul.attachedPacks?.includes(packId) ? soulPackPass(soul,packId) : null
+}
+export const packAccessKey = (packId,soulId) => 'pack-access/' + packId + (soulId ? '/' + soulId : '')
 export function heldPackPass(state,role,id) {
   const record = state.entitlements[role + '/' + id]
   if (record === true) return { id:'PASS-' + id + '-' + role, packId:id, owner:role, migrated:true }
@@ -102,8 +127,11 @@ export function makerAccess(state,role,makerId,version) {
   const m = makerRelease(state,makerId,version)
   return !!m && (!Number(m.data.accessFee) || m.maker.owner === role || !!state.entitlements[role + '/' + makerId + '/' + version])
 }
-export function packOwned(state,role,pack) {
+export function packOwned(state,role,pack,soul) {
   if (!pack || pack.status !== 'Published') return false
+  if (isPaidPack(pack)) {
+    return soul?.owner === role && !!soulPackPass(soul,pack.id) && !paidPackCompatibility(state,pack,soul)
+  }
   if (pack.creator === role) return true
   if (heldPackPass(state,role,pack.id)) return true
   return pack.accessKind === 'INCLUDED_WITH_MAKER' && makerAccess(state,role,pack.makerId,pack.makerVersion)
@@ -111,6 +139,7 @@ export function packOwned(state,role,pack) {
 export function packCompletionQuote(state,role,ids) {
   const rows = [...new Set(ids)].map(id => {
     const pack = state.packs.find(p => p.id === id)
+    if (isPaidPack(pack)) throw new Error('Paid Pack is used in the compatible Soul’s Wardrobe. Choose a different style to Complete.')
     if (!pack || !packOwned(state,role,pack)) throw new Error('A selected Pack is missing access in this wallet.')
     const policy = pack.completion || { mode:'UNLIMITED_FREE' }
     const used = state.packUsage?.[id]?.[role] || 0
@@ -126,7 +155,10 @@ export function packDraftErrors(d, validSlots) {
   const errors = []
   if (!d.name.trim()) errors.push('Enter a Pack name.')
   if (!d.styles?.length || d.styles.some(s => !s.label.trim() || !s.asset || !validSlots.includes(s.slot))) errors.push('Add at least one PNG style for a compatible Part.')
-  if (d.accessKind === 'PAID' && (!Number.isFinite(+d.price) || +d.price <= 0 || +d.price > 100)) errors.push('Set a positive access price up to 100 demo USDC.')
+  if (isPaidPack(d)) {
+    if (!Number.isFinite(+d.price) || +d.price < .01 || +d.price > 100) errors.push('Set a Pack price between 0.01 and 100 demo USDC.')
+    return errors
+  }
   const policy = d.completion
   if (['PAID_EVERY_TIME','FREE_QUOTA_THEN_PAID'].includes(policy.mode) && (!(policy.price > 0) || policy.price > 100)) errors.push('Set a positive completion fee up to 100 demo USDC.')
   if (policy.mode.startsWith('FREE_QUOTA') && (!Number.isInteger(policy.freeQuota) || policy.freeQuota < 1 || policy.freeQuota > 100)) errors.push('Free quota must be 1–100 per wallet.')

@@ -61,16 +61,16 @@ export const roles = [
       step('v1-readback', '回到旧 Soul 核对 V1', '用 OC Owner 在 Owned 找到前面创建的 V1 Soul，点 Manage → Open Wardrobe。实际换一个槽后刷新。', '旧 Soul 仍读回原 Maker V1 和新装扮。', target('08-old-soul-v1-wardrobe.jpg', at('/so/mine', generated, { wallet: owner }))),
     ]),
   role('04-player', 'Player', player, owner,
-    '用已发布 Maker 制作并完成 OC。可在 Player 内加购兼容 Pack，使用扩展样式。', [
+    '用已发布 Maker 完成 OC。为已持有的兼容 Soul 单独购买付费 Pack。', [
       step('license', '确认 Maker 版本与许可', '打开已发布版本，核对作者、用途和价格，再点 Start making。', 'Player 画布与所选版本一致。', target('02-v1-license.jpg', at(player, '此链接打开 TINY V1。若接自作者回执，保留回执里的版本。'))),
       step('base-style', '用 Maker 自带部件制作', '在 Components 选择部件和款式，核对画布效果。', '使用 Maker 自带部件即可继续 Complete。', baseline('d-01b-picker-initial.jpg', { image: 'round-3-screens/d-01b-picker-initial.jpg' })),
       step('identity', '填写身份与内容', '填写角色名、描述、Persona 和 Memory。', '重开同一版本后，草稿仍属于当前钱包。', target('04b-identity-and-content.jpg', at(player))),
       step('export', '导出与核对 Complete', '在 Export & Complete 预览当前搭配，可下载 PNG 或 Recipe，也可发起 Complete。', 'Complete 报价按当前选配计算。', observed('round-3-screens/base-complete.png', at(player))),
       step('receipt', '从原请求回执打开 OC', '依次确认存储和发行，再从原请求进入 My Souls。', '回执显示新 Soul 与 OC ID。', observed('round-3-screens/base-receipt.jpg', at('/requests', generated))),
       step('wardrobe', '为同一 OC 实际换装', '在 Owned 点新 Soul 的 Manage，在详情点 Open Wardrobe。换 Body 后刷新，再回看原成图。', '更换后的 Body 与原成图可分别读回。', target('07-same-oc-in-wardrobe.jpg', at('/so/mine', generated, { handoffs: [to('07-wearer', 'inventory', '装备持有人 · 在衣柜选槽', '保留当前钱包。在 Owned 对刚完成的 Soul 点 Manage，再从详情点 Open Wardrobe。', { route: '/so/mine' })] }))),
-      step('pack-locked', '可选 DLC · 查看扩展 Pack', '在 Player 打开 Expansion Packs，选择与当前 Maker 版本匹配的 Pack，查看样式和条款。', '能区分一次性加购费用和使用扩展样式时的 Complete 费用。', observed('round-3-screens/optional-pack.png', at(player))),
-      step('pack-buy', '可选 DLC · 加购并回到 Player', '在 Player 确认所选 Pack 的一次性购买，从回执返回当前 Maker 版本。', 'Pack pass 归当前钱包，原版本和已选部件保留。', observed('round-3-screens/pack-purchase.jpg', at(player))),
-      step('pack-style', '可选 DLC · 使用已购样式', '在同一 Player 的 Expansion Packs 找到已购 Pack，点 Show Pack Styles 并选中要用的样式，再继续 Complete。', '画布显示选中的样式，Complete 只按实际选用的 Pack 计算适用费用。', observed('round-3-screens/pack-style.jpg', at(player, '使用持有对应 pass 的钱包，并保留 Pack 的准确父版本。'))),
+      step('pack-locked', '查看兼容 Pack', '在 Player 打开 Expansion Packs，查看与当前 Maker 版本匹配的 Pack、样式和条款。', '付费 Pack 可以预览。先 Complete，再为兼容 Soul 单独购买。', at(player)),
+      step('pack-buy', '为指定 Soul 购买 Pack', '从 Pack 详情选「View compatible Souls」。在商品页选实际持有的兼容 Soul，再确认目标 ID 和价格。', '回执显示目标 Soul、Pack release 和 Pass。', at('/so/pack/PACK-ARCHIVE', '接自作者时使用交接中提供的 Pack ID。')),
+      step('pack-style', '在同一 Soul 的衣柜使用 Pack', '从回执打开同一个 Soul 的 Wardrobe，附加 Pack 并保存穿戴。', '刷新后原 Soul 读到实际穿戴。', at('/so/mine', generated)),
     ]),
   role('05-item-author', '装备作者', itemStudio, owner,
     '为已发布 Maker 的兼容槽位创建外部 Product，发布后由作者直接发行独立 Item。', [
@@ -92,13 +92,13 @@ export const roles = [
       step('empty', '卸下后刷新核对空槽', '卸下 Gear 并确认，再刷新。', 'Gear 为空，固定层和其他槽保留，钱包仍持有卸下的装备。', target('09-empty.png')),
     ]),
   role('08-pack-author', 'Pack 作者', '/ac/packs/MAKER-TINY', owner,
-    '为已发布 Maker 的兼容槽位制作可选 DLC，设定费用和配额并直接发布给玩家。', [
+    '为已发布 Maker 的兼容槽位制作 Pack，说明购买资格、价格和交付。', [
       step('entry', '从已发布版本进入 Pack Studio', '使用已发布的 TINY V1，核对它的 Parts 和 Expansion Pack 入口。', '打开独立 Pack 项目，同时保留精确父版。', target('p01-maker-entry.jpg', at('/ac/packs/MAKER-TINY/v1'))),
       step('project', '确认父版本并选项目', '选 V1 和新建或继续的草稿。', '看到草稿 ID、尺寸和只读父版。', target('p02-parent-project.jpg', at('/ac/packs/MAKER-TINY/v1'))),
       step('artwork', '向既有 Parts 添加样式', '在 Gear 或 Body 上传匹配尺寸的 PNG，检查合成预览。', '重新打开草稿能找到同一 Style 和预览。', target('p03-artwork-preview.jpg', at('/ac/packs/MAKER-TINY/v1'))),
-      step('terms', '设定访问价、Complete 价和配额', '在条款页分开填访问、Complete 与配额，再复核。', '审核同时显示版本、样式数与实际条款。', target('p04-commerce.jpg')),
-      step('publish', '审核并发布精确 release', '核对项目和 V1 后分段确认；签后待查时回原请求。', '同一原请求生成一个可由玩家获取的 Pack release。', target('p05-publication-review.jpg')),
-      step('offer', '作者查看发布结果', '用作者钱包从回执打开发布的同一个 Pack，核对父版本和条款。', '记录 Pack release ID，交给 Player 从同一版本查看。', observed('round-3-screens/pack-published.jpg', at('/requests', '从作者的发布回执打开 Pack。', { handoffs: [to('04-player', 'pack-locked', 'Player · 查看兼容 DLC', '保留发布回执中的 Pack 和父版本。在该版本的 Player 打开 Expansion Packs。', { route: player, wallet: buyer })] }))),
+      step('terms', '核对付费 Pack 的条款', '选择 Paid Pack，填写每只 Soul 的价格，核对 Maker 版本和兼容槽。', '审核显示准确版本、当前持有人资格与 Soul 绑定。'),
+      step('publish', '审核并发布精确 release', '核对项目和 V1 后分段确认。签后待查时回原请求。', '同一原请求生成一个 Pack release。'),
+      step('offer', '作者从发布回执交接商品', '核对 Pack release ID 和 Maker 版本，打开 Open buyer page。', '持有兼容 Soul 的钱包可选择目标并购买。', at('/requests', '从作者的发布回执打开同一 Pack。', { handoffs: [to('04-player', 'pack-buy', '持有人 · 为兼容 Soul 购买', '保留发布回执的 Pack ID 和父版本，在商品页选择自己持有的 Soul。', { wallet: owner })] })),
     ]),
   role('09-resale', 'Soul 买家', '/so/market', buyer,
     '查看市场挂牌，确认报价，买入并在 Owned 查到同一个 Soul。', [
