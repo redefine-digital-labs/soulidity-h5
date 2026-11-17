@@ -147,8 +147,20 @@ async function run(kind,width) {
       assert(held.souls.find(soul => soul.id === soulId).packPasses[packId])
       const purchaseCount = held.requests.filter(row => row.kind === 'packAccess').length
       assert.equal(purchaseCount,kind === 'acquire-inherited' ? 0 : 1)
+      const previous = held.souls.find(soul => soul.id === soulId).equipment
+      await click('Choose slot for this Style')
+      await click('Archive Expedition Pack')
+      assert.deepEqual((await db()).souls.find(soul => soul.id === soulId).equipment,previous)
+      await click('Replace selected')
+      await page.reload()
+      await click('Gear slot')
+      await see('Current · Archive Expedition Pack')
+      const saved = await db()
+      assert.deepEqual(saved.souls.find(soul => soul.id === soulId).equipment,{...previous,gear:packId})
+      assert.equal(saved.balances.buyer,kind === 'acquire-inherited' ? 85.98 : 81.98)
       await shot('same-soul-wardrobe')
-      rows.push({kind,width,soul:soulId,sale:sale.id,packPurchaseCount:purchaseCount,pass:held.souls.find(soul => soul.id === soulId).packPasses[packId].id})
+      rows.push({kind,width,soul:soulId,sale:sale.id,packPurchaseCount:purchaseCount,pass:held.souls.find(soul => soul.id === soulId).packPasses[packId].id,
+        worn:packId,balance:saved.balances.buyer,saveFee:.02})
     } else {
       rows.push({kind,width,message:expected,route:new URL(page.url()).hash,next:await page.getByRole('button').allTextContents(),noRequests:true})
     }
