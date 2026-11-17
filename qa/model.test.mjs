@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
+import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, newSoul, roles, soulDeliveryManifest, upgradeState } from '../src/model.js'
 import { itemCompatibility } from '../src/equipment.js'
 
 const review = (state,kind,payload,steps) => makeRequest(state,{ key:kind,kind,title:kind,payload,phases:steps,returnTo:'/' })
@@ -90,40 +90,35 @@ test('Private uploaded source keeps the existing Soul identity and original cove
   assert.match(advance(s,lock,'confirm').error,/fixed in the base/)
   assert.equal(s.souls.find(a=>a.id===row.id).equipment.base,'one')
 })
-test('A signed Pack access request settles once and stays with the buying wallet',() => {
-  const s=initialState()
-  const pack=s.packs[0]
-  s.role='buyer'
-  const id=review(s,'packAccess',{packId:pack.id,offerRev:0},[phase('Access',4,'packAccess')]).id
-  advance(s,id,'unknown')
-  assert.equal(s.balances.buyer,100)
-  advance(s,id,'query')
-  advance(s,id,'query')
-  assert.equal(s.balances.buyer,96)
-  assert.equal(s.requests[0].receipts.length,1)
-  assert.equal(s.entitlements['buyer/'+pack.id].owner,'buyer')
-  assert.equal(s.entitlements['player/'+pack.id],undefined)
-  assert.equal(s.packUsage[pack.id],undefined)
+test('Paid Pack purchase targets an exact held Soul and settles the original request once',() => {
+  const state = initialState()
+  const pack = state.packs[0]
+  const soul = state.souls[0]
+  const payload = { packId:pack.id, soulId:soul.id, epoch:soul.epoch, offerRev:0 }
+  state.role = 'buyer'
+  const denied = review(state,'packAccess',payload,[phase('Access',4,'packAccess')])
+  assert.match(advance(state,denied.id,'confirm').error,/currently holds/)
+  state.role = 'player'
+  state.souls.push(newSoul('SOUL-QA-OTHER',{ ...soul,ocId:'OC-QA-OTHER' },'player'))
+  state.souls.push(newSoul('SOUL-QA-WRONG-VERSION',{ ...soul,ocId:'OC-QA-WRONG-VERSION',makerVersion:2 },'player'))
+  const wrongVersion = review(state,'packAccess',{ ...payload,soulId:'SOUL-QA-WRONG-VERSION' },[phase('Access',4,'packAccess')])
+  assert.match(advance(state,wrongVersion.id,'confirm').error,/exact Maker release/)
+  advance(state,wrongVersion.id,'archive')
+  const id = review(state,'packAccess',payload,[phase('Access',4,'packAccess')]).id
+  advance(state,id,'unknown')
+  assert.equal(state.balances.player,100)
+  advance(state,id,'query')
+  advance(state,id,'query')
+  assert.equal(state.balances.player,96)
+  assert.equal(state.requests.find(r => r.id === id).receipts.length,1)
+  assert.equal(state.souls[0].packPasses[pack.id].soulId,soul.id)
+  assert.equal(state.souls.at(-2).packPasses[pack.id],undefined)
+  assert.equal(state.entitlements['player/'+pack.id],undefined)
+  assert.equal(state.packUsage[pack.id],undefined)
+  assert.equal(state.souls[0].equipment.gear,soul.equipment.gear)
+  assert.deepEqual(state.souls[0].attachedPacks,[pack.id])
 })
-test('Pack access does not apply equipment until that exact definition is attached',() => {
-  const s=initialState()
-  const pack=s.packs[0]
-  s.role='player'
-  s.entitlements['player/'+pack.id]=true
-  const soul=s.souls[0]
-  const pick={id:soul.id,epoch:soul.epoch,revision:soul.revision,look:{...soul.equipment,gear:pack.id}}
-  const id=review(s,'equip',pick,[phase('Equip',.02,'equip')]).id
-  assert.match(advance(s,id,'confirm').error,/attach the eligible Pack/)
-  const attach=review(s,'attachPack',{id:soul.id,epoch:soul.epoch,packId:pack.id},[phase('Attach',.02,'attachPack')]).id
-  assert.equal(advance(s,attach,'confirm').status,'complete')
-  advance(s,id,'resume')
-  assert.match(advance(s,id,'confirm').error,/Equipment revision changed/)
-  advance(s,id,'archive')
-  const latest=review(s,'equip',{...pick,revision:s.souls[0].revision},[phase('Equip',.02,'equip')]).id
-  assert.equal(advance(s,latest,'confirm').status,'complete')
-  assert.equal(s.souls[0].equipment.gear,pack.id)
-  assert.equal(s.packUsage[pack.id],undefined)
-})
+
 test('A third-party author can publish and issue directly for a compatible slot', () => {
   const state = initialState()
   const maker = state.makers[0]
@@ -181,10 +176,10 @@ test('A compatible third-party Pack is published and purchasable immediately', (
   const pack = state.packs.find(row => row.id === published.results.packId)
   assert.equal(pack.status,'Published')
   assert.equal(pack.creator,'player')
-  state.role = 'buyer'
-  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev},[phase('Buy',4,'packAccess')])
+  const soul = state.souls[0]
+  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev,soulId:soul.id,epoch:soul.epoch},[phase('Buy',4,'packAccess')])
   assert.equal(advance(state,purchase.id,'confirm').status,'complete')
-  assert.equal(state.entitlements['buyer/' + pack.id].owner,'buyer')
+  assert.equal(state.souls[0].packPasses[pack.id].soulId,soul.id)
 })
 
 test('Saved approval requests retire without fees and legacy revocation still gates issuance and placement', () => {
@@ -250,19 +245,19 @@ test('An unknown signed equipment change blocks an overlapping sale until origin
   s.role='player'
   const a=s.souls[0]
   const eq=review(s,'equip',{id:a.id,epoch:a.epoch,revision:a.revision,look:{...a.equipment,gear:'b'}},[phase('Equip',.02,'equip')]).id
-  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev,equipmentRevision:a.revision,ownershipEpoch:a.epoch}
+  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev,deliveryManifest:soulDeliveryManifest(s,a)}
   const sale=review(s,'list',quote,[phase('List',.02,'list')]).id
   advance(s,eq,'unknown')
   assert.throws(()=>advance(s,sale,'confirm'),/Query the original request/)
   assert.equal(advance(s,eq,'query').status,'complete')
-  assert.equal(advance(s,sale,'confirm').errorCode,'STALE_EQUIPMENT_QUOTE')
+  assert.match(advance(s,sale,'confirm').error,/delivery changed/)
   assert.equal(s.souls[0].equipment.gear,'b')
   assert.equal(s.souls[0].price,null)
   advance(s,sale,'archive')
-  const fresh=review(s,'list',{...quote,equipmentRevision:s.souls[0].revision},[phase('List',.02,'list')]).id
+  const fresh=review(s,'list',{...quote,deliveryManifest:soulDeliveryManifest(s,s.souls[0])},[phase('List',.02,'list')]).id
   assert.equal(advance(s,fresh,'confirm').status,'complete')
   assert.equal(s.souls[0].equipment.face,'default')
-  assert.equal(s.souls[0].equipment.gear,'none')
+  assert.equal(s.souls[0].equipment.gear,'b')
   assert(s.souls[0].original)
 })
 

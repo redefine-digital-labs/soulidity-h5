@@ -76,6 +76,9 @@ export function externalPlacementIssue(state,item) {
   return ''
 }
 export function itemCompatibility(state,item,soul,key = item.slot) {
+  return itemSlotIssue(state,item,soul,key) || externalPlacementIssue(state,item)
+}
+export function itemSlotIssue(state,item,soul,key = item.slot) {
   if (item.slot !== slotPart(key)) return 'Different Part'
   if (item.makerId && !sourceMatches(item,soul)) return 'Different Maker or release'
   if (!item.makerId && soul.wardrobeSource === 'Uploaded layers') return 'Choose a Component published for this uploaded source'
@@ -84,7 +87,7 @@ export function itemCompatibility(state,item,soul,key = item.slot) {
   if (definition && (!part || !isSlot(part,definition))) return 'This Part is fixed'
   if (definition?.itemAssetization === false && item.type === 'Base Item') return 'Base item assets are disabled for this release'
   if (item.productId && !state.products?.some(p => p.id === item.productId)) return 'Product definition is unavailable.'
-  return externalPlacementIssue(state,item)
+  return ''
 }
 export function packStyles(pack) {
   return pack.styles?.length ? pack.styles : pack.slots.map(slot => ({
@@ -93,6 +96,35 @@ export function packStyles(pack) {
 }
 export const packItemKey = (pack, style) => pack.styles?.length ? pack.id + '/' + style.id : pack.id
 export const packIdFor = key => typeof key === 'string' && key.startsWith('PACK-') ? key.split('/')[0] : null
+export function isPaidPack(pack) {
+  return !!pack && (pack.accessKind === 'PAID' || !pack.accessKind && pack.price > 0)
+}
+export function paidPackCompatibility(state, pack, soul) {
+  if (!soul?.original || !soul.equipment) return 'Choose a Soul with an enabled Wardrobe.'
+  if (soul.makerId !== pack.makerId || soul.makerVersion !== (pack.makerVersion || 1)) {
+    return 'Choose a Soul from this exact Maker release.'
+  }
+  const definition = soul.wardrobeDefinition || makerRelease(state,soul.makerId,soul.makerVersion)?.data
+  const parts = soul.tracks || definition?.parts || []
+  const supportedParts = equipmentSlots(parts,definition).filter(slot => slot.equipment).map(slot => slot.partKey)
+  if (!definition?.composable || !pack.slots?.length || pack.slots.some(part => !supportedParts.includes(part))) {
+    return 'This Soul’s Wardrobe does not support the Pack’s Parts.'
+  }
+  return ''
+}
+export function soulPackPass(soul, packId) {
+  const pass = soul?.packPasses?.[packId]
+  return pass && pass.soulId === soul.id && pass.packId === packId ? pass : null
+}
+export const packAccessKey = (packId,soulId) => 'pack-access/' + packId + (soulId ? '/' + soulId : '')
+export function paidPackPurchaseIssue(state, pack, soul, role) {
+  if (!soul || soul.owner !== role) return 'Choose a compatible Soul this wallet currently holds.'
+  const incompatible = paidPackCompatibility(state,pack,soul)
+  if (incompatible) return incompatible
+  if (soul.price !== null) return 'Delist this Soul before buying a Pack for its wardrobe.'
+  if (soulPackPass(soul,pack.id)) return 'This Soul already has this Pack.'
+  return ''
+}
 export function heldPackPass(state,role,id) {
   const record = state.entitlements[role + '/' + id]
   if (record === true) return { id:'PASS-' + id + '-' + role, packId:id, owner:role, migrated:true }
@@ -102,8 +134,9 @@ export function makerAccess(state,role,makerId,version) {
   const m = makerRelease(state,makerId,version)
   return !!m && (!Number(m.data.accessFee) || m.maker.owner === role || !!state.entitlements[role + '/' + makerId + '/' + version])
 }
-export function packOwned(state,role,pack) {
+export function packOwned(state,role,pack,soul) {
   if (!pack || pack.status !== 'Published') return false
+  if (isPaidPack(pack)) return soul?.owner === role && !!soulPackPass(soul,pack.id) && !paidPackCompatibility(state,pack,soul)
   if (pack.creator === role) return true
   if (heldPackPass(state,role,pack.id)) return true
   return pack.accessKind === 'INCLUDED_WITH_MAKER' && makerAccess(state,role,pack.makerId,pack.makerVersion)
@@ -111,6 +144,7 @@ export function packOwned(state,role,pack) {
 export function packCompletionQuote(state,role,ids) {
   const rows = [...new Set(ids)].map(id => {
     const pack = state.packs.find(p => p.id === id)
+    if (isPaidPack(pack)) throw new Error('Choose a Maker style for Complete. Buy this paid Pack separately for a compatible Soul you hold.')
     if (!pack || !packOwned(state,role,pack)) throw new Error('A selected Pack is missing access in this wallet.')
     const policy = pack.completion || { mode:'UNLIMITED_FREE' }
     const used = state.packUsage?.[id]?.[role] || 0
