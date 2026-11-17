@@ -4,6 +4,12 @@ import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { imageLabels, roles, verification } from './catalog.mjs'
 
+import { axes, levels } from '../docs/role-runs/integration/ecosystem-v2/schema.mjs'
+import { handoffRoles } from '../docs/role-runs/integration/ecosystem-v2/handoffs.mjs'
+import { communityRoles } from '../docs/role-runs/integration/ecosystem-v2/community.mjs'
+import { externalRoles } from '../docs/role-runs/integration/ecosystem-v2/external.mjs'
+
+const ecosystemRoles = [...handoffRoles,...communityRoles,...externalRoles]
 const source = dirname(fileURLToPath(import.meta.url))
 const root = resolve(source, '..')
 const evidenceRoot = 'docs/role-runs'
@@ -48,6 +54,26 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
   const byScene = new Map(scenes.map(scene => [scene.id, scene]))
   const files = ['index.html', 'styles.css', 'viewer.js']
   for (const file of files) addFile(file, 'journeys/' + file)
+  for (const file of ['index.html','viewer.js','ecosystem.css']) addFile('ecosystem/' + file, 'journeys/ecosystem/' + file)
+  const pathIds = new Set()
+  for (const role of ecosystemRoles) {
+    assert(levels[role.level] && role.sources.length > 0, 'Missing evidence boundary for ' + role.id)
+    assert(!role.entry.route || validRoute.test(role.entry.route), 'Invalid ecosystem entry in ' + role.id)
+    assert(!role.entry.directory || byRole.has(role.entry.directory), 'Missing numbered role for ' + role.id)
+    for (const path of role.paths) {
+      assert(!pathIds.has(path.id) && Object.keys(axes).every(axis => path.state[axis]), 'Incomplete ecosystem path ' + path.id)
+      pathIds.add(path.id)
+      assert(path.steps.length > 0 && path.boundary && path.recovery && path.acceptance, 'Incomplete ecosystem journey ' + path.id)
+      for (const step of path.steps) {
+        assert(step.title && step.action && step.after, 'Incomplete screen in ' + path.id)
+        assert(!step.route || validRoute.test(step.route), 'Invalid screen route in ' + path.id)
+        if (step.image) {
+          assert(/^screens\/[\w-]+\.(jpg|png)$/.test(step.image), 'Invalid ecosystem image in ' + path.id)
+          addFile('ecosystem/' + step.image, evidenceRoot + '/integration/ecosystem-v2/' + step.image)
+        }
+      }
+    }
+  }
   const reportLinks = []
   const readyRoles = []
   const launchWallets = { '15-memory-collaborator': 'Maker Creator' }
@@ -108,6 +134,7 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
   }
   const catalog = { roles: readyRoles, verification, imageLabels }
   await writeFile(join(destination, 'catalog.json'), json(catalog))
+  await writeFile(join(destination, 'ecosystem/catalog.json'), json({ roles:ecosystemRoles, axes, levels }))
 
   const paths = await readdir(destination, { recursive: true, withFileTypes: true })
   const fileNames = paths.filter(entry => entry.isFile()).map(entry => relative(destination, join(entry.parentPath, entry.name))).sort()
@@ -124,6 +151,7 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
     roleCount: roles.length,
     stepCount: readyRoles.reduce((count, role) => count + role.steps.length, 0),
     sceneLaunches: scenes.length,
+    ecosystem: { mount:'/journeys/ecosystem/index.html', parents:ecosystemRoles.length, paths:pathIds.size },
     reportLinksOutsidePackage: reportLinks,
     files: inventory,
   }

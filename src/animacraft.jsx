@@ -394,7 +394,7 @@ export function PackStudio({ id, pinned }) {
     <Back to={'/ac/maker/' + id}>Maker workspace</Back>
     <PageTitle label="CREATOR STUDIO" title="Expansion Pack Studio" subtitle={(parent?.name || maker.id) + ' · ' + maker.id}/>
     {!parts.length && <Notice variant="warning">Choose a published Maker release with equipment Parts.</Notice>}
-    {maker.owner !== app.state.role && <Notice>The Maker author reviews this release before players can acquire it.</Notice>}
+    {maker.owner !== app.state.role && <Notice>Publish this Pack for the selected Maker release and compatible Slots.</Notice>}
     <StudioShell pack tab={tab} change={setTab}
       title={<><Field label="Pack name" value={d.name} disabled={!editable} onChange={name => change({name})}/>
         <Badge color="teal">Parent · V{version || '—'}</Badge></>}

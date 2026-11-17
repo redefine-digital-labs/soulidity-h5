@@ -62,10 +62,15 @@ export const sourceMatches = (ref,soul) => ref.makerId === soul.makerId && (!ref
 export function partOf(data,key) {
   return data?.parts?.find(p => p.key === slotPart(key))
 }
+export const legacyRevocationIssue = product => product.type === 'External Item' && product.admission === 'Revoked'
+  ? 'External Product admission was revoked for this release.' : ''
+
 export function externalPlacementIssue(state,item) {
   if (item.type !== 'External Item' || !item.productId) return ''
   const product = state.products?.find(p => p.id === item.productId)
   if (!product) return 'Product definition is unavailable.'
+  const revoked = legacyRevocationIssue(product)
+  if (revoked) return revoked
   if (product.status === 'Paused') return 'External Product is paused.'
   if (product.status === 'Archived') return 'External Product is archived.'
   return ''

@@ -297,8 +297,54 @@ const flows = {
     await next.go('/request/' + release.id)
     await next.see(/Switch to the preparing demo wallet/)
     assert.equal(await next.button('Open in Player').count(),0)
+    await next.go('/ac/packs/MAKER-TINY/v2')
+    await next.click('Use Expedition Pack sample')
+    await next.fill('Pack name','C02 V2 Expedition')
+    await next.click('Review Pack publication')
+    await next.click('Publish Pack')
+    const pack = await next.settle('Publish Expansion Pack',2)
+    const v2Pack = pack.results.packId
+
+    const versionItems = []
+    await next.role('Market Buyer')
+    for (const version of [1,2]) {
+      await next.go('/ac/items/MAKER-TINY/v' + version)
+      await next.pick('Target wardrobe Part','gear')
+      await next.fill('New Product style label','Versioned signal')
+      await next.file('Upload Component PNG',gear)
+      await next.see('Versioned signal')
+      await next.fill('Product name','C02 V' + version + ' Signal')
+      await next.click('Review Item Product')
+      await next.click('Prepare storage and publication')
+      await next.settle('Publish Item Product',2)
+      await next.click('Open Item Product')
+      await next.pick('Recipient demo wallet','player')
+      await next.click('Review issuance')
+      await next.click('Continue to wallet review')
+      const issued = await next.settle('Issue owned Item')
+      versionItems.push(issued.results.assetId)
+    }
+    await next.role('OC Owner')
+    await manage(next,'SOUL-DEMO-TINY')
+    await next.click('Open Wardrobe')
+    await next.click('Browse Pack access')
+    const packs = await next.field('Choose Expansion Pack').locator('option').evaluateAll(options => options.map(option => option.value))
+    assert(packs.includes('PACK-ARCHIVE'))
+    assert(!packs.includes(v2Pack))
+    await next.click('Gear slot')
+    const itemRow = id => page.locator('.equipment-wallet-item').filter({hasText:id})
+    await itemRow(versionItems[1]).getByText('Different Maker or release').waitFor()
+    assert(await itemRow(versionItems[1]).getByRole('button',{name:'Select Style'}).isDisabled())
+    await itemRow(versionItems[0]).getByRole('button',{name:'Select Style'}).click()
+    await next.click('Equip component')
+    await currentItem(next,versionItems[0],'gear')
+    await page.reload()
+    await next.click('Gear slot')
+    await itemRow(versionItems[0]).getByText(/Equipped here/).waitFor()
+    await capture(next,'C02-v1-soul-equipped-after-v2')
     return { maker:release.results.makerId, version:release.results.version, paidAccess:access.id,
-      completedV2:completed.results.soulId, oldSoulVersion:1, privateReceipt:'wallet-gated' }
+      completedV2:completed.results.soulId, oldSoul:'SOUL-DEMO-TINY', oldSoulVersion:1,
+      v1Pack:'PACK-ARCHIVE', v2Pack, versionItems, privateReceipt:'wallet-gated' }
   },
   async '04-player'(c) {
     await c.click('Switch demo wallet')
@@ -729,6 +775,20 @@ const flows = {
     return { item:'ITEM-BODY-B',soul:'SOUL-DEMO-TINY' }
   },
   async '18-soul-seller'(c) {
+    await c.go('/so/pack/PACK-ARCHIVE')
+    await c.click('Review Pack purchase')
+    const pass = await c.settle('Purchase Pack access')
+    await c.click('Open Pack release')
+    await c.click('Open Wardrobe · TINY Starfarer')
+    await c.click('Attach Pack definition')
+    const attachment = await c.settle('Attach Pack definition')
+    await c.click('Return to original page')
+    await c.click('Choose slot for this Style')
+    await c.click('Archive Expedition Pack')
+    await c.click('Replace selected')
+    const equipped = (await c.db()).souls.find(row => row.id === 'SOUL-DEMO-TINY')
+    assert.equal(equipped.equipment.gear,'PACK-ARCHIVE')
+    await capture(c,'C01-pack-applied-seller')
     await c.go(itemPath)
     await buy(c,'Component')
     await c.click('View asset')
@@ -745,16 +805,29 @@ const flows = {
     await c.fill('Listing price (demo USDC)','14')
     await c.click('Continue to wallet review')
     const listed = await c.settle('List Soul')
+    const listedSoul = (await c.db()).souls.find(row => row.id === listed.results.assetId)
+    assert.deepEqual(listedSoul.attachedPacks,['PACK-ARCHIVE'])
+    assert.equal(listedSoul.equipment.gear,'none')
+    assert.equal(listedSoul.equippedItems.body,undefined)
     await c.click('View asset')
     await c.role('Market Buyer')
-    await buy(c,'Soul')
+    const sale = await buy(c,'Soul')
     const buyerHolding = await holding(c,'SOUL-DEMO-TINY')
     await c.page.locator('.toast').waitFor({state:'hidden'})
     await c.page.screenshot({path:evidence + '/09-resale-buyer-owned.jpg',animations:'disabled',quality:90})
     await buyerHolding.getByRole('button',{name:'Manage',exact:true}).click()
     await c.click('Open Wardrobe')
     await c.see(/Equipment slots are empty/)
+    await c.click('Gear slot')
+    await c.click('Phantom Scope B')
+    await c.click('Equip selected')
+    await c.page.reload()
+    await c.click('Gear slot')
+    await c.see('Current · Phantom Scope B')
+    await capture(c,'C01-buyer-reopened-and-equipped')
     await c.role('OC Owner')
+    await c.go('/so/mine/packs')
+    await c.see(pass.results.passId)
     await c.go('/so/mine/components')
     await c.see('ITEM-BODY-B')
     await c.go('/so/mine/activity')
@@ -769,9 +842,85 @@ const flows = {
     await c.go('/request/' + savedLook.id)
     await c.title('Save current loadout · Success')
     assert(db.withdrawals.player > 0)
-    assert.deepEqual(db.entitlements,{})
-    return { soul:row.id, item:'ITEM-BODY-B', proceeds:db.withdrawals.player }
+    assert.equal(db.entitlements['player/PACK-ARCHIVE'].id,pass.results.passId)
+    assert.equal(db.entitlements['buyer/PACK-ARCHIVE'],undefined)
+    assert.equal(db.items.find(item => item.id === 'ITEM-BODY-B').owner,'player')
+    return { soul:row.id, item:'ITEM-BODY-B', pass:pass.results.passId, attachment:attachment.id,
+      listing:listed.id, sale:sale.id, proceeds:db.withdrawals.player }
   },
+}
+
+async function runLegacyRevocation() {
+  const fixture = JSON.parse(await readFile(new URL('../docs/role-runs/integration/ecosystem-v2/c03-legacy-fixture.json',import.meta.url)))
+  const { productId,itemId,soulId,revoke,ledger } = fixture
+  const context = await browser.newContext({ viewport:{width:390,height:844} })
+  await context.addInitScript(({key,record}) => {
+    if (location.protocol === 'http:' && !localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(record))
+  },{key:ledgerKey,record:ledger})
+  const page = await context.newPage()
+  page.setDefaultTimeout(6500)
+  page.on('pageerror',error => faults.push({scene:'C03',error:error.message}))
+  const c = controls(page)
+  const itemPage = '/so/item/' + itemId
+  const slotRow = page.locator('.equipment-wallet-item').filter({hasText:itemId})
+  try {
+    await c.go(wardrobe + '/' + itemId)
+    await page.reload()
+    await c.click('Gear slot')
+    await slotRow.getByText(/Equipped here/).waitFor()
+    await currentItem(c,itemId,'gear')
+    assert(await slotRow.getByRole('button',{name:'Select Style'}).isDisabled())
+    await c.layout()
+    await capture(c,'C03-old-equipment-preserved')
+    await c.click('Unequip Gear')
+    await page.reload()
+    await c.click('Gear slot')
+    await slotRow.getByText(/admission was revoked/).waitFor()
+    assert(await slotRow.getByRole('button',{name:'Select Style'}).isDisabled())
+    await currentItem(c,undefined,'gear')
+    assert.equal((await c.db()).items.find(item => item.id === itemId).owner,'player')
+    await capture(c,'C03-removed-and-reinstall-blocked')
+
+    await c.role('Market Buyer')
+    await c.go('/ac/product/' + productId)
+    await c.see(/External Product admission was revoked/)
+    assert(await c.button('Review issuance').isDisabled())
+    assert.equal((await c.db()).products.find(product => product.id === productId).admission,'Revoked')
+    assert.equal((await c.db()).requests.find(request => request.id === revoke).status,'complete')
+    await capture(c,'C03-revoked-issuance-blocked')
+
+    await c.go(player)
+    await c.click('Start making')
+    await c.click('Export & Complete')
+    await c.click('Player Complete')
+    const receivingSoul = (await c.settle('Player Complete',2)).results.soulId
+    await c.role('OC Owner')
+    await c.go(itemPage)
+    await list(c,'List Component','List Component','9.50')
+    await c.role('Market Buyer')
+    await c.go(itemPage)
+    const sale = await buy(c,'Component')
+    assert.equal(sale.results.assetId,itemId)
+    await c.go('/so/wardrobe/' + receivingSoul)
+    await page.reload()
+    await c.click('Gear slot')
+    await slotRow.getByText(/admission was revoked/).waitFor()
+    assert(await slotRow.getByRole('button',{name:'Select Style'}).isDisabled())
+    const after = await c.db()
+    assert.equal(after.items.find(item => item.id === itemId).owner,'buyer')
+    assert.equal(after.souls.find(soul => soul.id === receivingSoul).makerVersion,1)
+    await capture(c,'C03-compatible-new-holder-still-blocked')
+    const readback = { sourceGit:fixture.sourceGit,productId,itemId,soulId,revoke,receivingSoul,sale:sale.id }
+    console.log('PASS C03',readback)
+    return { id:'C03',passed:true,readback }
+  } catch (error) {
+    console.error('FAIL C03',error.message,page.url())
+    await capture(c,'C03-failed')
+    await writeFile(evidence + '/C03-failed.txt',await page.locator('body').innerText())
+    return { id:'C03',passed:false,error:error.message,at:page.url() }
+  } finally {
+    await context.close()
+  }
 }
 
 async function run(scene) {
@@ -823,6 +972,7 @@ try {
   const requested = process.argv.slice(2)
   const selected = scenes.filter(scene => !requested.length || requested.includes(scene.id))
   for (let i = 0; i < selected.length; i += 3) results.push(...await Promise.all(selected.slice(i,i + 3).map(run)))
+  if (!requested.length || requested.includes('C03')) results.push(await runLegacyRevocation())
   await writeFile(evidence + '/results.json', JSON.stringify({ origin,fingerprints,results,faults },null,2) + '\n')
   if (results.some(result => !result.passed) || faults.length) process.exitCode = 1
 } finally {

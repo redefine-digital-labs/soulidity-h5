@@ -1,4 +1,4 @@
-import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, selectionExcluded, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
+import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, selectionExcluded, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -158,6 +158,7 @@ export function requestQuoteIssue(state, { kind,payload:p,actor }) {
   if (['issueItem','itemProductLifecycle'].includes(kind)) {
     const product = state.products.find(row => row.id === p.productId)
     if (!product || product.revision !== p.productRevision) return 'Product definition changed. Review the current version.'
+    if (kind === 'issueItem') return legacyRevocationIssue(product)
   }
   return ''
 }
@@ -420,6 +421,8 @@ function commitPhase(s, r, step) {
         if (p.status !== 'Archived' && (product.status === 'Active' ? p.status !== 'Paused' : p.status !== 'Active')) throw new Error('Product lifecycle changed. Review its current status.')
         product.status = p.status
       } else {
+        const revoked = legacyRevocationIssue(product)
+        if (revoked) throw new Error(revoked)
         if (product.status !== 'Active' || !roles[p.recipient]) throw new Error('Issuance requires an active Product and a valid recipient.')
         const id = idFor(s,'item')
         s.items.unshift({ id, productId:product.id, type:product.type, makerId:product.makerId, makerVersion:product.makerVersion,

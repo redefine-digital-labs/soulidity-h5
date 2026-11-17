@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, Box, Layers, Package, Plus } from 'lucide-react'
 import { ART, activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
-import { definitionErrors, heldPackPass, isSlot, makerRelease, packOwned, packStyles, publicStyle, starterSelection } from './equipment'
+import { definitionErrors, heldPackPass, isSlot, legacyRevocationIssue, makerRelease, packOwned, packStyles, publicStyle, starterSelection } from './equipment'
 import { readLayer } from './files'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, useApp } from './ui'
 
@@ -234,11 +234,15 @@ export function ItemProduct({ id }) {
   const [action,setAction] = useState(null)
   if (!p) return <main className="wrap"><Notice>Item Product unavailable.</Notice><Button to="/ac/items">Item Studio</Button></main>
   const controller = app.state.connected && p.controller === app.state.role
-  const issuable = controller && p.status === 'Active'
+  const revocation = legacyRevocationIssue(p)
+  const external = p.type === 'External Item'
+  const issuanceImpact = external ? 'new issuance and new placements' : 'new issuance'
+  const issuable = controller && p.status === 'Active' && !revocation
   const pending = activeRequest(app.state,'product/' + id)
   const issued = app.state.items.filter(i => i.productId === id)
   const changed = action && action.revision !== p.revision
   const start = () => {
+    if (action.kind === 'issueItem' && revocation) return app.flash(revocation)
     if (changed || app.readState().products.find(product => product.id === id)?.revision !== action.revision) return app.flash('The Product changed. Reopen the review.')
     const payload = { productId:id,productRevision:action.revision,name:p.name,...action.data }
     app.request({ key:'product/' + id,kind:action.kind,title:action.title,payload,phases:[phase(action.title,.04,action.kind)] })
@@ -249,12 +253,13 @@ export function ItemProduct({ id }) {
     <section className="panel stack"><Row><Badge color="teal">{p.type}</Badge><Badge>{p.status}</Badge></Row>
       <Meta rows={[[ 'Exact Maker release',p.makerId + ' · V' + p.makerVersion ],['Target Part',p.slot],['Product controller',roles[p.controller].name],['Issued wallet Items',p.issued]]}/>
       <p>{p.description}</p>
-      {p.status === 'Paused' && <Notice>Issuance and new placements are paused. The Product controller can resume them.</Notice>}
-      {p.status === 'Archived' && <Notice>Archiving permanently stops issuance and new placements. Holders can still remove equipped Items and trade independently owned Items.</Notice>}
+      {revocation && <Notice variant="warning">{revocation} Already equipped Items can stay in place or be removed.</Notice>}
+      {p.status === 'Paused' && <Notice>Pausing stops {issuanceImpact}. The Product controller can resume issuance.</Notice>}
+      {p.status === 'Archived' && <Notice>Archiving permanently stops {issuanceImpact}. Holders can still remove equipped Items and trade independently owned Items.</Notice>}
       <div className="tiles">{p.styles.map(style => <Tile key={style.id} title={style.name} src={style.asset} badge="Published PNG" />)}</div>
       {pending ? <Button to={'/request/' + pending.id}>Resume Product request</Button> : <>
         {controller && <div className="stack"><h3>Issue to a wallet</h3>
-          {!issuable && <Notice>Issuance requires an active Product.</Notice>}
+          {p.status !== 'Active' && <Notice>Issuance requires an active Product.</Notice>}
           <Field label="Recipient demo wallet" value={recipient} options={Object.entries(roles).map(([key,role]) => [key,role.name])} onChange={setRecipient}/>
           <Button disabled={!issuable} onClick={() => setAction({revision:p.revision,kind:'issueItem',title:'Issue owned Item',data:{recipient}})}>Review issuance</Button>
           {p.status !== 'Archived' && <Row><Button variant="outline" onClick={() => setAction({revision:p.revision,kind:'itemProductLifecycle',title:p.status === 'Active' ? 'Pause Product issuance' : 'Resume Product issuance',data:{status:p.status === 'Active' ? 'Paused' : 'Active'}})}>{p.status === 'Active' ? 'Pause issuance' : 'Resume issuance'}</Button>
@@ -265,7 +270,7 @@ export function ItemProduct({ id }) {
     <section className="panel stack"><h2>Issued Items</h2>{issued.length ? issued.map(item => <Link className="request-row" key={item.id} to={'/so/item/' + item.id}><strong>{item.name} · {item.id}</strong><span>{roles[item.owner].name} <ArrowRight size={14}/></span></Link>) : <p className="muted">No independently owned Items issued yet.</p>}</section>
     {action && <Modal title={action.title} onClose={() => setAction(null)}>
       <Meta rows={[[ 'Product',p.id ],['Maker release',p.makerId + ' · V' + p.makerVersion],['Target Part',p.slot],...(action.data.recipient ? [['Recipient',roles[action.data.recipient].name]] : [])]}/>
-      {action.data.status === 'Archived' && <Notice variant="warning">Archiving permanently stops new issuance and placements for this Product.</Notice>}
+      {action.data.status === 'Archived' && <Notice variant="warning">Archiving permanently stops {issuanceImpact} for this Product.</Notice>}
       {changed && <Notice variant="warning">The Product changed in another tab. Close and review its current revision.</Notice>}
       <FormActions onBack={() => setAction(null)} back="Cancel"><Button disabled={changed} onClick={start}>Continue to wallet review</Button></FormActions>
     </Modal>}

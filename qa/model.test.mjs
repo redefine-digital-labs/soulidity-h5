@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { initialState, makeRequest, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
+import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
 import { itemCompatibility } from '../src/equipment.js'
 
 const review = (state,kind,payload,steps) => makeRequest(state,{ key:kind,kind,title:kind,payload,phases:steps,returnTo:'/' })
@@ -187,7 +187,7 @@ test('A compatible third-party Pack is published and purchasable immediately', (
   assert.equal(state.entitlements['buyer/' + pack.id].owner,'buyer')
 })
 
-test('Saved approval requests retire without fees and legacy equipment remains usable', () => {
+test('Saved approval requests retire without fees and legacy revocation still gates issuance and placement', () => {
   const state = initialState()
   const pack = state.packs[0]
   pack.status = 'Awaiting Maker admission'
@@ -214,8 +214,13 @@ test('Saved approval requests retire without fees and legacy equipment remains u
   assert.equal(advance(state,requests[1].id,'query').status,'archived')
   assert.equal(pack.status,'Published')
   assert.equal(state.balances.creator,100)
-  assert.equal(itemCompatibility(state,gear,state.souls[0]),'')
+  assert.match(itemCompatibility(state,gear,state.souls[0]),/admission was revoked/)
   assert.equal(itemCompatibility(state,base,state.souls[0]),'')
+  state.role = 'player'
+  const issue = {productId:product.id,productRevision:1,recipient:'buyer'}
+  const request = {kind:'issueItem',payload:issue,actor:'player'}
+  assert.match(requestQuoteIssue(state,request),/admission was revoked/)
+  assert.equal(state.items.length,2)
 })
 
 test('Published Maker wardrobe cannot return to fixed through a saved request',() => {
