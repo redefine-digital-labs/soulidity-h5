@@ -77,7 +77,7 @@ function render() {
   if (scene.evidence) {
     const evidence = node('details', '', 'evidence')
     const img = node('img')
-    img.alt = '05c0cea 真实 H5 截图'
+    img.alt = scene.evidenceLabel ?? '05c0cea 真实 H5 截图'
     img.src = relative(scene.evidence)
     evidence.append(node('summary', '展开真实 H5 画面'), img)
     panel.append(evidence)

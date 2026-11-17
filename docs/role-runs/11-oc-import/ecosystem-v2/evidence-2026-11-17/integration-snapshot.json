@@ -1,0 +1,136 @@
+{
+  "commit": "7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f",
+  "browser": "157.0.8103.79",
+  "roleEntry": "http://127.0.0.1:18834/?journey=11-oc-import#/so/create/import",
+  "served": {
+    "app": {
+      "sha": "3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7",
+      "status": 200
+    },
+    "entry": {
+      "sha": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+      "status": 200
+    }
+  },
+  "runs": [
+    {
+      "width": 1440,
+      "import": "REQ-00101",
+      "id": "SOUL-00102",
+      "ocId": "OC-00102",
+      "stateId": "STATE-00102",
+      "setupRoute": "#/so/wardrobe-setup/SOUL-00102",
+      "enabled": "REQ-00103",
+      "listing": "#/so/soul/SOUL-00102",
+      "firstList": "REQ-00106",
+      "delist": "REQ-00107",
+      "secondList": "REQ-00109",
+      "purchase": "REQ-00110",
+      "source": "MAKER-00104",
+      "sourceController": "player",
+      "release": 1,
+      "epoch": 1,
+      "revision": 7,
+      "balances": {
+        "creator": 100,
+        "player": 99.7,
+        "nft": 100,
+        "buyer": 89.98
+      },
+      "sellerProceeds": 9.75,
+      "receipts": [
+        [
+          "equip",
+          "REQ-00111",
+          [
+            [
+              "REQ-00111/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "buy",
+          "REQ-00110",
+          [
+            [
+              "REQ-00110/1/1",
+              10
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00109",
+          [
+            [
+              "REQ-00109/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "equip",
+          "REQ-00108",
+          [
+            [
+              "REQ-00108/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "delist",
+          "REQ-00107",
+          [
+            [
+              "REQ-00107/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00106",
+          [
+            [
+              "REQ-00106/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "equip",
+          "REQ-00105",
+          [
+            [
+              "REQ-00105/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "enableWardrobe",
+          "REQ-00103",
+          [
+            [
+              "REQ-00103/1/1",
+              0.04
+            ],
+            [
+              "REQ-00103/2/1",
+              0.06
+            ]
+          ]
+        ]
+      ],
+      "sellerLosesOwnerAccess": true,
+      "buyerSourceAndContentVerified": true,
+      "packArchiveIncompatible": true,
+      "privatePrePurchaseTryOnBlocked": true,
+      "screens": [
+        "06-integration-snapshot-private-source-hidden-1440.jpg"
+      ]
+    }
+  ]
+}

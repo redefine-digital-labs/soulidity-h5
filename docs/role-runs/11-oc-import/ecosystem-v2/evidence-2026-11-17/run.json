@@ -1,0 +1,269 @@
+{
+  "commit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "browser": "157.0.8103.78",
+  "roleEntry": "http://127.0.0.1:18831/journeys/index.html#11-oc-import",
+  "served": {
+    "app": {
+      "sha": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+      "status": 200
+    },
+    "entry": {
+      "sha": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+      "status": 200
+    },
+    "catalog": {
+      "sha": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+      "status": 200
+    },
+    "theme": {
+      "sha": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+      "status": 200
+    },
+    "manifest": {
+      "sha": "7218f9910ed9707dddd753e10bb81127a64cc46b4ff1d134d5b6a10cafa5a580",
+      "status": 200
+    }
+  },
+  "runs": [
+    {
+      "width": 1440,
+      "import": "REQ-00101",
+      "id": "SOUL-00102",
+      "ocId": "OC-00102",
+      "stateId": "STATE-00102",
+      "setupRoute": "#/so/wardrobe-setup/SOUL-00102",
+      "enabled": "REQ-00103",
+      "listing": "#/so/soul/SOUL-00102",
+      "firstList": "REQ-00106",
+      "delist": "REQ-00107",
+      "secondList": "REQ-00109",
+      "purchase": "REQ-00110",
+      "source": "MAKER-00104",
+      "sourceController": "player",
+      "release": 1,
+      "epoch": 1,
+      "revision": 7,
+      "balances": {
+        "creator": 100,
+        "player": 99.7,
+        "nft": 100,
+        "buyer": 89.98
+      },
+      "sellerProceeds": 9.75,
+      "receipts": [
+        [
+          "equip",
+          "REQ-00111",
+          [
+            [
+              "REQ-00111/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "buy",
+          "REQ-00110",
+          [
+            [
+              "REQ-00110/1/1",
+              10
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00109",
+          [
+            [
+              "REQ-00109/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "equip",
+          "REQ-00108",
+          [
+            [
+              "REQ-00108/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "delist",
+          "REQ-00107",
+          [
+            [
+              "REQ-00107/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00106",
+          [
+            [
+              "REQ-00106/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "equip",
+          "REQ-00105",
+          [
+            [
+              "REQ-00105/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "enableWardrobe",
+          "REQ-00103",
+          [
+            [
+              "REQ-00103/1/1",
+              0.04
+            ],
+            [
+              "REQ-00103/2/1",
+              0.06
+            ]
+          ]
+        ]
+      ],
+      "sellerLosesOwnerAccess": true,
+      "buyerSourceAndContentVerified": true,
+      "packArchiveIncompatible": true,
+      "screens": [
+        "01-permanent-review-1440.jpg",
+        "02-seller-applied-after-refresh-1440.jpg",
+        "04-buyer-applied-after-refresh-1440.jpg",
+        "05-former-owner-locked-1440.jpg"
+      ]
+    },
+    {
+      "width": 390,
+      "import": "REQ-00101",
+      "id": "SOUL-00102",
+      "ocId": "OC-00102",
+      "stateId": "STATE-00102",
+      "setupRoute": "#/so/wardrobe-setup/SOUL-00102",
+      "enabled": "REQ-00103",
+      "listing": "#/so/soul/SOUL-00102",
+      "firstList": "REQ-00106",
+      "delist": "REQ-00107",
+      "secondList": "REQ-00109",
+      "purchase": "REQ-00110",
+      "source": "MAKER-00104",
+      "sourceController": "player",
+      "release": 1,
+      "epoch": 1,
+      "revision": 7,
+      "balances": {
+        "creator": 100,
+        "player": 99.7,
+        "nft": 100,
+        "buyer": 89.98
+      },
+      "sellerProceeds": 9.75,
+      "receipts": [
+        [
+          "equip",
+          "REQ-00111",
+          [
+            [
+              "REQ-00111/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "buy",
+          "REQ-00110",
+          [
+            [
+              "REQ-00110/1/1",
+              10
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00109",
+          [
+            [
+              "REQ-00109/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "equip",
+          "REQ-00108",
+          [
+            [
+              "REQ-00108/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "delist",
+          "REQ-00107",
+          [
+            [
+              "REQ-00107/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "list",
+          "REQ-00106",
+          [
+            [
+              "REQ-00106/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "equip",
+          "REQ-00105",
+          [
+            [
+              "REQ-00105/1/1",
+              0.02
+            ]
+          ]
+        ],
+        [
+          "enableWardrobe",
+          "REQ-00103",
+          [
+            [
+              "REQ-00103/1/1",
+              0.04
+            ],
+            [
+              "REQ-00103/2/1",
+              0.06
+            ]
+          ]
+        ]
+      ],
+      "sellerLosesOwnerAccess": true,
+      "buyerSourceAndContentVerified": true,
+      "packArchiveIncompatible": true,
+      "screens": [
+        "03-listed-read-only-390.jpg",
+        "04-buyer-applied-after-refresh-390.jpg"
+      ]
+    }
+  ]
+}
