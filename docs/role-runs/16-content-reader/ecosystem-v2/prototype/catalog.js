@@ -1,8 +1,21 @@
 'use strict'
 
 const h5 = (file, title) => ['h5/' + file + '.png', title, 'H5 · 05c0cea 实测']
+const followUp = (file, title) => ['2026-11-17/' + file + '.png', title, 'H5 · 05c0cea · 2026-11-17 实测']
 const design = (file, title, evidence = '设计补图 · 沿用 H5 组件') => ['design/' + file + '.png', title, evidence]
 const screens = {
+  exportPending: followUp('01-export-pending-1440','已签待查 · 导出完整演示账本'),
+  requestOnly: followUp('02-request-only-cold-390','新会话拒绝只含请求的备份'),
+  restoreWrongWallet: followUp('03-wrong-wallet-390','导入时切回原钱包'),
+  confirmRestore: followUp('04-restore-confirmation-390','导入完整演示账本确认'),
+  restoredReceipt: followUp('05-original-receipt-390','恢复后的原付款回执'),
+  restoredDownload: followUp('06-read-original-390','同一 Character 的实际下载'),
+  formerOwnerAccess: followUp('07-former-owner-access-390','前持有人仅见访问状态'),
+  newOwnerMemory: followUp('08-new-owner-memory-grant-390','新授权后实际读回 Memory'),
+  wrongPassphrase: followUp('09-wrong-passphrase-390','错误口令拒绝导入'),
+  restoredPending: followUp('10-restored-pending-390','恢复的原请求仍待查'),
+  newGrantReview: followUp('11-new-owner-grant-review-390','新持有人审核 Memory 授权'),
+  soldLocked: followUp('12-locked-after-sale-390','旧付款回执返回现已锁定的 Character'),
   catalog: h5('i01-role-entry-1440','角色目录入口'),
   locked: h5('i02-locked-character-1440','已连接的受限 Character'),
   quote: h5('i03-quote-320','Character 报价 · 320 px'),
@@ -75,7 +88,7 @@ const screens = {
 }
 const way = '/so/soul/SOUL-WAYFINDER'
 const other = '/so/soul/SOUL-DEMO-TINY'
-const setup = 'http://127.0.0.1:8846/journeys/index.html#16-content-reader'
+const setup = 'http://127.0.0.1:8866/journeys/index.html#16-content-reader'
 const step = (screen, action, result, next, branches = []) => ({screen,action,result,next,branches})
 const trip = (id,title,entry,context,steps,acceptance) => ({id,title,entry,context,steps,acceptance})
 const trips = [
@@ -133,8 +146,14 @@ const trips = [
     '不得把 H5 的 Revoke Docs 当单项 Memory 撤销；本轮另以单项 Memory Grant 的 Revoke all 证明只影响该记录。'),
   trip('C04.08','Soul 换手导致旧 Grant 不再生效',way+'/character','SOUL-WAYFINDER 持有期 0→1；NFT Holder 买到原 Soul，Market Buyer 曾获旧持有人授权。',
     [step('newEpoch','从同 ID 复开旧内容链接，确认当前持有人是 NFT Holder。','旧 Grant/报价不迁移；旧持有期读者不得新取正文。','Check current Access'),
-     step('transferred','按当前代际查新报价或由新持有人授权。','新持有人可读，旧持有人按普通读者处理；旧收据仍在原付款钱包。',null,[['View original receipt','C15.05/3'],['由新持有人配置','C10.01']])],
+     step('transferred','按当前代际查新报价或由新持有人授权。','新持有人可读，旧持有人按普通读者处理；旧收据仍在原付款钱包。',null,[['View original receipt','C15.05/3'],['由新持有人配置','C10.01'],['新持有人单项授权','C04.09']])],
     '同一 Soul ID、不同 ownership epoch；刷新不会恢复旧权。H5 样例是真实模拟成交，托管或转移候选另验。'),
+  trip('C04.09','成交后新持有人向原读者重授 Memory',way+'/access','同一 SOUL-WAYFINDER。Maker Creator 曾授 Memory，Market Buyer 曾购 Character，NFT Holder 已买入并成为第 1 持有期的 owner。',
+    [step('formerOwnerAccess','在成交后切回 Maker Creator，刷新同一 Soul 的 Access。','授予和定价表单均消失。','切 Market Buyer 查付款历史'),
+     step('soldLocked','Market Buyer 在 Saved requests 查旧收据并点 Read unlocked content。','旧付款记录可查，同一 Character 的当前读取已锁定。','切 NFT Holder 并审新 Grant'),
+     step('newGrantReview','NFT Holder 从同一 Access 仅勾 Memory，点 Authorize，审核后批准。','新授权只针对同一 Soul、Market Buyer 和 Memory。','Approve and continue'),
+     step('newOwnerMemory','切回 Market Buyer，在同一 Memory 刷新并读 Founding memory。','读到起始记忆，追加仍受限，原 Character 付款也未恢复读权。',null,[['Founding memory · 查看本步结果','stay'],['核对旧 Character','C04.09/2']])],
+    '核对持有期 0→1、原付款单一收据与余额 98.00；新授权只打开 Memory。'),
   trip('C07.01','首次购买 Character 并在同页实际下载',way+'/character','Market Buyer 余额 100.00；当前 Wayfinder 报价 2.00 demo USDC／24 h。',
     [step('locked','点 Buy reading access。','原页正文隐藏，Buy Soul 是独立的 12.00 挂牌。','Buy reading access'),
      step('quote','核对 Soul Character、24 小时、2.00 总额及其中 0.05 协议费，再准备请求。','待审不扣款。原站内置 soul_doc 不支持付费读取；可售 Kind 的费用与网络 gas 按当次报价。','Prepare access request'),
@@ -156,7 +175,7 @@ const trips = [
      step('rejected','从拒签页恢复原 ID，或退出回内容。','拒签标签不同；下一步依然回原审核。',null,[['Resume original request','C07.01/3']])],
     '未签的取消和拒签都无付款、无访问权；报价陈旧按 C10.03 重新审。'),
   trip('C07.04','签后结果未知，从原请求查询并回同内容','#/requests','同一 Market Buyer、同一对象、原签名引用。余额、权限和是否到账暂按确认结果判断。',
-    [step('unknown','从 Saved requests 打开原 ID，点 Query original transaction。','待查状态的 Retry 在 H5 不改变账本；切错钱包先回原钱包。','Query original transaction',[['切错钱包','C07.07'],['查询得到失败','C07.05']]),
+    [step('unknown','从 Saved requests 打开原 ID，点 Query original transaction。','待查状态的 Retry 在 H5 不改变账本；切错钱包先回原钱包。','Query original transaction',[['切错钱包','C07.07'],['查询得到失败','C07.05'],['换浏览器恢复','C07.08']]),
      step('receipt','核对回执引用与签名一致，刷新后重新打开该 ID。','同一单仅扣一次，有且仅有一个确认结果。','Read unlocked content'),
      step('character','回同一 Character 阅读并下载。','付款结果真正用于对应 scope。',null,[['Download soul.md · 查看本步结果','stay']])],
     '未知时不得生成替代付款或自动归档。原站可查公开链上证据的权限与 H5 私有 Saved requests 分别验收。'),
@@ -175,6 +194,16 @@ const trips = [
     [step('requestGate','直达原请求或查 Saved requests。','H5 只显示切回准备钱包的门禁，原记录不列出。','Switch to the preparing demo wallet'),
      step('unknown','切回 Market Buyer，再打开同一 ID。','原签名状态和原金额可查；待签、待查入口分别恢复。',null,[['Query original transaction','C07.04'],['待签时继续审核','C07.01/3']])],
     '不给错误钱包原请求详情或签名控制。原站无需钱包的公开摘要查询必须独立标注，不能据此放开钱包私有列表。'),
+  trip('C07.08','用加密备份跨浏览器恢复原阅读请求','#/requests','05c0cea 模拟，SOUL-WAYFINDER/character。1440 px 的 Market Buyer 导出待查请求，390 px 的全新会话恢复原签名。',
+    [step('exportPending','打开 Encrypted backup and recovery，填演示备份口令，勾选 Include demo ledger for a fresh browser，点击 Download encrypted recovery。','在完整加密备份中保存待查 REQ-00101。关闭来源会话。',null,[['正确钱包和完整备份 · 确认恢复','C07.08/5'],['只含请求的文件','C07.08/2'],['错误口令','C07.08/3'],['错钱包','C07.08/4']]),
+     step('requestOnly','导入只含请求的文件并点 Restore original request。','全新账本拒绝恢复，维持零请求。','完整备份 · 查看错口令示例',[['用正确口令和钱包','C07.08/5']]),
+     step('wrongPassphrase','用错误口令导入完整备份。','提示备份或口令无效，账本零变更。','正确口令 · 查看错钱包示例',[['用正确口令和钱包','C07.08/5']]),
+     step('restoreWrongWallet','当前 NFT Holder 时用正确口令导入。','提示连接准备请求的钱包，账本零变更。','切回 Market Buyer'),
+     step('confirmRestore','在 Market Buyer 导入完整备份，点 Restore encrypted session。','原 ID、签名、角色和范围恢复。先取消可验证未导入。','Restore encrypted session',[['Cancel · 保留空账本','stay']]),
+     step('restoredPending','刷新原请求，核对 REQ-00101/1/1，点 Query original transaction。','重开后仍为同一待查请求。查原单后余额 100.00→98.00。','Query original transaction'),
+     step('restoredReceipt','核对一张原收据，点 Read unlocked content。','同一 Character 获读权。重复导入原待查备份只重开已结算记录。','Read unlocked content'),
+     step('restoredDownload','下载原 Character 的 soul.md。','下载 843 字节，逐字节与页面一致。',null,[['Download soul.md · 查看本步结果','stay']])],
+    '错钱包、错口令、取消均无写入。一个恢复账本只结算一次，原请求、同号收据和同一内容可对照。'),
   trip('C08.01','有效付费回访直接读取，仍可查原凭证',way+'/character','同一钱包、Soul、Kind、当前代际；24 h 尚未到期。',
     [step('receipt','从 Saved requests 重开已付款记录，核对一个原签名。','回执仍指向原内容，不重新付款。','Read unlocked content'),
      step('active','打开正文、查看当前到期和原回执；按当前授权下载。','有效回访零新扣款。',null,[['Download soul.md','C07.01/5'],['View access receipt','C07.01/4'],['显式提前续期 · 候选','C15.03']])],

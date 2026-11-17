@@ -1,0 +1,52 @@
+{
+  "productCommit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "releaseRecord": "cc5cf99",
+  "checkedOn": "2026-11-17",
+  "timezone": "Europe/Moscow",
+  "browser": "Chrome 157.0.8103.79",
+  "entry": "http://127.0.0.1:8866/journeys/index.html#16-content-reader",
+  "fingerprints": {
+    "app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "journeys/index.html": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "journeys/catalog.json": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8"
+  },
+  "widths": {
+    "source": [
+      1440,
+      1000
+    ],
+    "restore": [
+      390,
+      844
+    ]
+  },
+  "wallet": "Market Buyer",
+  "wrongWallet": "NFT Holder",
+  "content": "SOUL-WAYFINDER/character",
+  "request": "REQ-00101",
+  "originalSignature": "REQ-00101/1/1",
+  "receipt": "REQ-00101/1/1",
+  "backup": {
+    "requestOnlyBytes": 962,
+    "portableBytes": 31298,
+    "format": "ac-so.demo-recovery.v1",
+    "requestOnlyOnFresh": "denied",
+    "wrongPassphrase": "denied",
+    "wrongWallet": "denied",
+    "restoreCancelled": "no ledger change",
+    "replayInRestoredContext": "reopened confirmed record, same ledger"
+  },
+  "balance": {
+    "before": 100,
+    "restoredPending": 100,
+    "settled": 98,
+    "reopen": 98
+  },
+  "receipts": 1,
+  "grants": 1,
+  "usedContent": {
+    "name": "soul.md",
+    "bytes": 843,
+    "sha256": "ab11f5912af5c3eea91c8520180e237a8a2e0ac20a2870e8af0967ed00523716"
+  }
+}

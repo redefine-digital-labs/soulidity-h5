@@ -1,0 +1,53 @@
+{
+  "productCommit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "appSha256": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+  "checkedOn": "2026-11-17",
+  "timezone": "Europe/Moscow",
+  "viewport": [
+    390,
+    844
+  ],
+  "entry": "http://127.0.0.1:8866/journeys/index.html#16-content-reader",
+  "soul": "SOUL-WAYFINDER",
+  "browser": "Chrome 157.0.8103.79",
+  "requests": {
+    "oldPaid": "REQ-00101",
+    "oldMemoryGrant": "REQ-00103",
+    "sale": "REQ-00105",
+    "newMemoryGrant": "REQ-00106"
+  },
+  "owner": {
+    "before": "Maker Creator",
+    "after": "NFT Holder"
+  },
+  "epoch": {
+    "before": 0,
+    "after": 1
+  },
+  "oldReader": "Market Buyer",
+  "oldGrantCountAfterSale": 0,
+  "formerOwner": {
+    "character": "denied",
+    "grantForm": "absent",
+    "pricingForm": "absent"
+  },
+  "oldReaderAfterSale": {
+    "memory": "denied",
+    "paidHistory": "retained",
+    "paidHistoryTarget": "locked"
+  },
+  "newOwner": {
+    "character": {
+      "bytes": 843,
+      "sha256": "ab11f5912af5c3eea91c8520180e237a8a2e0ac20a2870e8af0967ed00523716"
+    },
+    "grantKind": "memory"
+  },
+  "oldReaderAfterNewGrant": {
+    "memory": "read Founding memory after reload",
+    "append": "denied",
+    "character": "denied",
+    "balance": 98,
+    "oldPaidReceipts": 1
+  }
+}

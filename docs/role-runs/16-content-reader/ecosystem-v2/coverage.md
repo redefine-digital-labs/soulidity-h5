@@ -2,7 +2,7 @@
 
 管理基线 `0b3cfce9846f7b82834777f15490f33134bb15ab`。C02、C04、C07、C08、C10、C15 继续使用原编号。新增的 `Cxx.nn` 标识同一任务里可区分的情境，入口、按钮、付款、权限或恢复结果不同时才拆分。一个钱包能经过多个情境；已有 168 条情境不能用于推断覆盖已经完备。
 
-[逐屏旅程](journeys.md) · [点阅原型](prototype/index.html) · [首轮证据](audit.md) · [集成与独立验收](handoff.md)
+[逐屏旅程](journeys.md) · [点阅原型](prototype/index.html) · [首轮证据](audit.md) · [11 月 17 日补验](follow-up-2026-11-17.md) · [集成与独立验收](handoff.md)
 
 ## 先确定哪一种判断正在发生
 
@@ -24,8 +24,8 @@
 | 原编号 | 子情境与证据 | 实质差异与同屏归并 |
 | --- | --- | --- |
 | C02 | [公开文件 C02.01](prototype/index.html#C02.01) · [公有摘要／受保护入口 C02.02](prototype/index.html#C02.02) · [历史序号 C02.03](prototype/index.html#C02.03) · [公开与私有报价并存 C02.04](prototype/index.html#C02.04) | 匿名和已连接无额外授权共用公开清单；连接后的支付是另一动作。筛选只改可见集合，不改版本号。混合公开与受保护时，同屏要有各自的打开和核价入口。H5 匿名能下载公开示例；原站 public Seal 读取仍可能需钱包会话签名。 |
-| C04 | [Character C04.01](prototype/index.html#C04.01) · [Memory C04.02](prototype/index.html#C04.02) · [Sprite C04.03](prototype/index.html#C04.03) · [错根／Kind C04.04](prototype/index.html#C04.04) · [错钱包／断连 C04.05](prototype/index.html#C04.05) · [错版本 C04.06](prototype/index.html#C04.06) · [期限／部分撤销 C04.07](prototype/index.html#C04.07) · [换手 C04.08](prototype/index.html#C04.08) | Grant、owner、付费能复用同内容打开器，读写权及账本来源保持可区分。Memory 展开、Character 下载与 Sprite 双文件是真正不同的结果。错根／Kind／版本用同受限骨架，返回目标不同；错钱包可以切回，过期和撤销只能检查新资格。错钱包的具体引导仅在本会话已知原身份时出现，公共直达只显示当前权限，不泄露其他钱包的权利或记录。 |
-| C07 | [Character 付费 C07.01](prototype/index.html#C07.01) · [Memory 付费 C07.02](prototype/index.html#C07.02) · [取消／拒签 C07.03](prototype/index.html#C07.03) · [已签未知 C07.04](prototype/index.html#C07.04) · [确认失败 C07.05](prototype/index.html#C07.05) · [先获得 Grant C07.06](prototype/index.html#C07.06) · [错请求钱包 C07.07](prototype/index.html#C07.07) | 只改 Kind 时复用报价和签名表单，交付页按 Kind。取消报价无请求，取消审核及拒签有原 ID；未知必须查原签名，确认失败可按实际条件恢复。两种文本付费是 H5 模拟用例。 |
+| C04 | [Character C04.01](prototype/index.html#C04.01) · [Memory C04.02](prototype/index.html#C04.02) · [Sprite C04.03](prototype/index.html#C04.03) · [错根／Kind C04.04](prototype/index.html#C04.04) · [错钱包／断连 C04.05](prototype/index.html#C04.05) · [错版本 C04.06](prototype/index.html#C04.06) · [期限／部分撤销 C04.07](prototype/index.html#C04.07) · [换手 C04.08](prototype/index.html#C04.08) · [新持有人单项授权 C04.09](prototype/index.html#C04.09) | Grant、owner、付费能复用同内容打开器，读写权及账本来源保持可区分。Memory 展开、Character 下载与 Sprite 双文件是真正不同的结果。错根／Kind／版本用同受限骨架，返回目标不同；错钱包可以切回，过期和撤销只能检查新资格。错钱包的具体引导仅在本会话已知原身份时出现，公共直达只显示当前权限，不泄露其他钱包的权利或记录。 |
+| C07 | [Character 付费 C07.01](prototype/index.html#C07.01) · [Memory 付费 C07.02](prototype/index.html#C07.02) · [取消／拒签 C07.03](prototype/index.html#C07.03) · [已签未知 C07.04](prototype/index.html#C07.04) · [确认失败 C07.05](prototype/index.html#C07.05) · [先获得 Grant C07.06](prototype/index.html#C07.06) · [错请求钱包 C07.07](prototype/index.html#C07.07) · [跨浏览器恢复 C07.08](prototype/index.html#C07.08) | 只改 Kind 时复用报价和签名表单，交付页按 Kind。取消报价无请求，取消审核及拒签有原 ID；未知必须查原签名，确认失败可按实际条件恢复。两种文本付费是 H5 模拟用例。 |
 | C08 | [有效回访 C08.01](prototype/index.html#C08.01) · [撤价后有效 C08.02](prototype/index.html#C08.02) · [无定时到期 C08.03](prototype/index.html#C08.03) · [来源重叠与历史版本 C08.04](prototype/index.html#C08.04) · [索引／存储 C08.05](prototype/index.html#C08.05) | 有限与无定时到期使用同打开器，状态标签和续期资格不同。仍有合法来源可继续读，当前版本策略独立。已付款待读回与已获权但取件失败用同恢复卡骨架，CTA 分别是刷新访问或重试读取。 |
 | C10 | [设置／调整 C10.01](prototype/index.html#C10.01) · [撤价 C10.02](prototype/index.html#C10.02) · [旧报价 C10.03](prototype/index.html#C10.03) · [资格／Kind／输入 C10.04](prototype/index.html#C10.04) · [scope 管理 C10.05](prototype/index.html#C10.05) · [撤 paid C10.06](prototype/index.html#C10.06) | 发布和更新共用一表单，撤价与撤读权分开签。数量/价格变化与同值新修订共用旧报价门禁；H5 同值重挂仍可成交。scope 分组原样标出，精确影响预览属于待核能力。 |
 | C15 | [到期重购 C15.01](prototype/index.html#C15.01) · [无报价 C15.02](prototype/index.html#C15.02) · [显式续期 C15.03](prototype/index.html#C15.03) · [撤销／换手 C15.04](prototype/index.html#C15.04) · [本地导出 C15.05](prototype/index.html#C15.05) | 到期后共用原页骨架；当前报价决定可重审或退出。提前续期有现期叠加规则，H5 到期重购按新确认起算。撤销或换手不当作自然到期续期。 |
@@ -47,6 +47,26 @@
 | 只撤 Memory read，独立保留同 Kind 的追加 | 05c0cea 的 Memory 与 Append Memory 是独立 UI scope；Revoke Docs 实际批量撤掉四项。原站／拆包的 scope mask 与操作能力不能直接套用 H5 字符串。具体 per-operation 映射待 15 和集成确认；d10 仅画审核和影响。 |
 | 无定时到期与零时长／零价 | H5 空或 0 小时显示 No expiry，价格至少 0.01。原站空 duration 表无定时到期，零值另有语义；拆包候选要求显式 duration 大于 0。零价禁售／停用方式按部署确认。 |
 | 错网络、真实支付不足、Blob／Seal、索引延迟和真实版本撤权 | 设计和源码判断，未在本地模拟链上运行。独立候选使用真实 fixture 和真实钱包网络才可列通过。 |
+
+## 11 月 17 日验收清单映射
+
+下表按 Drive 清单行号登记证据。这里的 **清单 C07** 是出售后旧授权与旧入口，角色子编号 **C07.xx** 是付费读取及恢复。行名以 53 行本地构建数据 `drive-acceptance/data.json` 为依据，SHA-256 `afe964c56ff987f8107a3b68474326cbdee52e21d1da0280f19ca634559bea07`。状态由独立验收任务统一回填。 [Drive 清单](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit)
+
+| 清单行 | 角色 16 对应情境和证据 | 独立验收接续 |
+| --- | --- | --- |
+| R08 · 内容授权边界 | C02.01–.04、C04.01–.09、C07.01–.02、C08.03–.04、C10.05–.06、C15.01–.05。核对公开、读、追加、付费、到期、撤销、换手及本地导出。 [首轮](audit.md) · [换手重授](follow-up-2026-11-17.md#c0409--成交后由新持有人重新授予同一读者) | 10、15 与 16 使用同一 Soul 和地址；实际验证读／写组合、当前持有期、Kind 与真实版本。 |
+| J15 · 授权与付费读取 | C02.01 公开 Sprite 实际下载，C04.01–.03 读取获授权内容，C07.01–.02 付款后返回同一内容，C10.03 旧报价，C15.01–.03 到期或续用。 [逐屏](journeys.md) · [首轮证据](audit.md) | 新候选从入口走到真实文件或正文，重验公开／受保护并存。生产内置 Character 和 Memory 只按 owner／Grant 读，付费使用实际允许的 Kind。 |
+| 清单 C07 · 出售后旧授权与旧入口 | C04.08–.09、C15.04–.05。390 px 补验前持有人、旧读者与新持有人，旧收据回到已锁定的 Character，重授只打开 Memory。 [补验](follow-up-2026-11-17.md) | 与 09、15、18 共用成交回执和同一 Soul ID。补独立协作者的旧追加入口及刷新读回，核对旧付款与新权限。 |
+| 清单 C10 · 覆盖矩阵与不可达组合 | 本页状态轴、同屏归并与不可达理由，连到 C02/C04/C07/C08/C10/C15 子编号。 | 验收按变化的对象、权限、费用和使用结果逐项取证。 |
+| U01、U03、U08 · 原版、入口、画面一致 | 原导航、Access、钱包、Saved requests 和原内容打开器。新增 C04.09、C07.08 使用 05c0cea 的原控件截图，能从角色目录进入。 [原型](prototype/index.html) · [补验](follow-up-2026-11-17.md) | 比对新冻结目录路由、原型按钮、实际操作和录屏标签。生产与模拟分别登记。 |
+| U05 · 失败、未知与重复点击 | C07.03–.08。新增证据涵盖错口令、错钱包、取消导入、刷新原单、查原签名和重复导入已在本账本结算的请求。 [恢复结果](evidence/portable-recovery-05c0cea.json) | 在新候选重验有效／旧报价、未知、失败和恢复后的一笔付款。模拟账本去重与真实交易幂等分别验。 |
+| U06 · 换钱包与缓存隔离 | C04.04–.05、C04.08–.09、C07.07–.08。恢复界面以原准备钱包判定，成交后前持有人刷新仍无读权和管理项。 [恢复结果](evidence/portable-recovery-05c0cea.json) · [交割结果](evidence/ownership-handover-05c0cea.json) | 01、15 与 16 核对断连、错钱包、错网络和无缓存状态；真实生产凭证单独测试。 |
+| U07 · 手机和桌面 | 旧首轮有 1440、390、320，11 月 17 日新增 1440 导出、390 恢复与交割；新增原型 12 屏按三种宽度核对。 [首轮](audit.md) · [本次补验](follow-up-2026-11-17.md) | 在同一个新冻结版本复跑桌面/手机，补候选钱包弹窗和实际下载。 |
+| R10、A04 · 冲突与回归 | C02.03–.04 版本号及入口，C10.03 同值重发，C15.02 历史收据按钮。保留现状证据及修复后的验证条件。 [交接](handoff.md) | 集成提供修复提交，验收按原用例回归并验证两种 Sprite 最终打开／下载。 |
+| A01、A05 · 首轮与追溯 | 首轮 `deaf6ac` 含 35 个子情境，增量保留原 ID 并补 C04.09、C07.08。H5 构建散列、钱包、同一 Soul、回执和文件摘要见两份证据 JSON。 [补验](follow-up-2026-11-17.md) | 总控和验收登记本次增量提交，保持首轮来源版本。 |
+| A02、A06 · 独立冻结复验与最终验收 | 当前等待新全站冻结入口、构建指纹和同对象测试夹具。新证据来自历史 H5，已记录实际结果。 | 验收与集成接续，现有记录保留历史状态。 |
+
+清单 J07、J13、J14 分别由交易、内容维护与委托任务负责。16 提供同一 Soul 的成交后旧访问、公开预览、单项读权对照。清单 J02/J04、C01–C03 及 A03 的衣柜、装备和 Pack 验收由各行负责方提供，16 参与 C07 的内容侧交接。 [交接与接续方](handoff.md)
 
 ## 规格定位
 
