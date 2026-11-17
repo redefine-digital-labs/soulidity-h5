@@ -1,0 +1,146 @@
+{
+  "status": "verified",
+  "spreadsheetId": "1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs",
+  "tabId": 1772026117,
+  "tabTitle": "H5 清晰度二轮",
+  "caseCount": 22,
+  "allStatuses": "第二轮复验通过",
+  "unscopedCaseCellsUnchanged": true,
+  "historicalSentinelsUnchanged": true,
+  "nativeVisualCheck": "UI access timed out",
+  "proofCommit": "b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73",
+  "caseRows": [
+    {
+      "id": "CL01",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL01 最终实跑证据\")"
+    },
+    {
+      "id": "CL02",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL02 最终实跑证据\")"
+    },
+    {
+      "id": "CL03",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL03 最终实跑证据\")"
+    },
+    {
+      "id": "CL04",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL04 最终实跑证据\")"
+    },
+    {
+      "id": "CL05",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL05 最终实跑证据\")"
+    },
+    {
+      "id": "CL06",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/private/results.json\",\"CL06 最终实跑证据\")"
+    },
+    {
+      "id": "CL07",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL07 最终实跑证据\")"
+    },
+    {
+      "id": "CL08",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL08 最终实跑证据\")"
+    },
+    {
+      "id": "CL09",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL09 最终实跑证据\")"
+    },
+    {
+      "id": "CL10",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL10 最终实跑证据\")"
+    },
+    {
+      "id": "CL11",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL11 最终实跑证据\")"
+    },
+    {
+      "id": "CL12",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL12 最终实跑证据\")"
+    },
+    {
+      "id": "CL13",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL13 最终实跑证据\")"
+    },
+    {
+      "id": "CL14",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL14 最终实跑证据\")"
+    },
+    {
+      "id": "CL15",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL15 最终实跑证据\")"
+    },
+    {
+      "id": "CL16",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL16 最终实跑证据\")"
+    },
+    {
+      "id": "CL17",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL17 最终实跑证据\")"
+    },
+    {
+      "id": "CL18",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL18 最终实跑证据\")"
+    },
+    {
+      "id": "CL19",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL19 最终实跑证据\")"
+    },
+    {
+      "id": "CL20",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL20 最终实跑证据\")"
+    },
+    {
+      "id": "CL21",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL21 最终实跑证据\")"
+    },
+    {
+      "id": "CL22",
+      "firstRound": "通过 · 候选2统一首轮",
+      "secondRound": "第二轮复验通过",
+      "evidence": "=HYPERLINK(\"https://github.com/redefine-digital-labs/soulidity-h5/blob/b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/candidates/candidate-2/round-2/report.json\",\"CL22 最终实跑证据\")"
+    }
+  ]
+}
