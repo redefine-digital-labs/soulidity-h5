@@ -21,3 +21,12 @@ PREVIEW_URL=http://127.0.0.1:PORT/ JOURNEY_QA_OUTPUT=qa/screens/frozen-player-pa
 ```
 
 冻结版本由集成登记完整 commit、归档和 HTTP 指纹，独立验收在同一包内记录第二轮。C05 的 Player 独立装备锁、C03 撤销历史实例和完整 C01 交割留给负责相邻操作的验收。Drive 行映射随报告提供，由独立验收统一回填。
+
+## 集成开发快照的双钱包交接
+
+在另一份只读开发快照上，从独立 Chrome 上下文重跑集成的 `04-player`、`18-soul-seller` 和 `C03`。8881 应用指纹 `a4a12da9bf2d2fd6bcd71b1a57866d6e004443b872f85de2e26fa6e15c879001`，执行器 SHA-256 `6cfa864397b0c75e71bd98bdd183f831cea598557525bcabe312cad0f89f130a`。 [入口、对象、回执和五项构建指纹](screens/paid-pack-handoff-diagnostic/readback.json)
+
+- **C01。** OC Owner 为 `SOUL-DEMO-TINY` 买 `PACK-ARCHIVE`（`REQ-00103`、`PASS-00104`）。第二只 V1 Soul 无资格。撤单、取回 `ITEM-00113` 后重新挂牌 `REQ-00119`，旧买价申请拦截。Market Buyer 通过 `REQ-00120` 获同一 Soul，进入衣柜读回原 Pass、穿戴中的 `ITEM-BODY-B` 和收纳的 `ITEM-GEAR-C`。买家能使用收纳实例和原 Pack。卖家查到取回的实例和原 Pack 购买回执。 [卖家交付](screens/paid-pack-handoff-diagnostic/C01-seller-delivery.jpg) · [买家交付](screens/paid-pack-handoff-diagnostic/C01-buyer-delivery.jpg) · [成交后衣柜](screens/paid-pack-handoff-diagnostic/C01-buyer-wardrobe-readback.jpg) · [卖家取回结果](screens/paid-pack-handoff-diagnostic/C01-seller-returned-item.jpg)
+- **C03。** 使用 `05c0cea` 真实浏览器账本生成的撤销历史夹具，SHA-256 `cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9`。买家通过 `REQ-00110` 接手 `SOUL-DEMO-TINY`，刷新后仍穿着已撤销 Product 的同一 `ITEM-00105`。主动卸下后不能再装，也核了历史撤销商品的新发行门槛。 [买家同实例](screens/paid-pack-handoff-diagnostic/C03-buyer-inherited-original-worn-item.jpg) · [卸下审核](screens/paid-pack-handoff-diagnostic/C03-removal-confirmation.jpg) · [再装门槛](screens/paid-pack-handoff-diagnostic/C03-removed-and-reinstall-blocked.jpg)
+
+这次为开发快照诊断。登记为独立二审还需要集成发布冻结 commit、归档 SHA-256 和统一入口。

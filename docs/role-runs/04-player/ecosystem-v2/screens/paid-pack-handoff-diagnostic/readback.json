@@ -1,0 +1,58 @@
+{
+  "origin": "http://127.0.0.1:8881/",
+  "fingerprints": {
+    "app": "a4a12da9bf2d2fd6bcd71b1a57866d6e004443b872f85de2e26fa6e15c879001",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+    "manifest": "9431a2d663f23e1f35a0339f464c4a9778a1b6b551c5fcd437fb208df2e6d8f7"
+  },
+  "results": [
+    {
+      "id": "04-player",
+      "passed": true,
+      "entry": "/?journey=04-player#/ac/player/MAKER-TINY/v1",
+      "readback": {
+        "soul": "SOUL-00102",
+        "pass": "PASS-00104",
+        "purchase": "REQ-00103"
+      }
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": true,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "readback": {
+        "soul": "SOUL-DEMO-TINY",
+        "second": "SOUL-00102",
+        "packId": "PACK-ARCHIVE",
+        "pass": "PASS-00104",
+        "purchaseId": "REQ-00103",
+        "firstListing": "REQ-00115",
+        "listing": "REQ-00119",
+        "stale": "REQ-00116",
+        "sale": "REQ-00120",
+        "worn": "ITEM-BODY-B",
+        "stored": "ITEM-GEAR-C",
+        "returned": "ITEM-00113",
+        "proceeds": 13.37
+      }
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "readback": {
+        "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+        "productId": "PRODUCT-00102",
+        "itemId": "ITEM-00105",
+        "soulId": "SOUL-DEMO-TINY",
+        "revoke": "REQ-00108",
+        "listing": "REQ-00109",
+        "sale": "REQ-00110",
+        "receivedSameWornItem": true,
+        "storedThenReturned": true
+      }
+    }
+  ],
+  "faults": []
+}
