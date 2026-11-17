@@ -1,16 +1,26 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const origin = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:8879/')
 const output = process.env.JOURNEY_QA_OUTPUT || 'qa/screens/player-paid-pack'
-const artifacts = ['app.js','theme.css','journeys/index.html','journeys/catalog.json','journeys/manifest.json']
-const fingerprints = Object.fromEntries(await Promise.all(artifacts.map(async path => {
+const freeze = process.env.JOURNEY_QA_FREEZE ? JSON.parse(await readFile(process.env.JOURNEY_QA_FREEZE,'utf8')) : null
+const artifacts = {
+  app:'app.js', theme:'theme.css', entry:'journeys/index.html', catalog:'journeys/catalog.json', manifest:'journeys/manifest.json',
+}
+const fingerprints = Object.fromEntries(await Promise.all(Object.values(artifacts).map(async path => {
   const response = await fetch(new URL(path,origin))
   assert(response.ok,path)
   return [path,createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex')]
 })))
+if (freeze) {
+  assert.match(freeze.commit,/^[a-f0-9]{40}$/)
+  assert.match(freeze.archiveSha256,/^[a-f0-9]{64}$/)
+  for (const [kind,path] of Object.entries(artifacts)) {
+    assert.equal(fingerprints[path],freeze.fingerprints[kind],path + ' differs from freeze ' + freeze.commit)
+  }
+}
 await mkdir(output,{recursive:true})
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true})
 const readbacks = []
@@ -21,7 +31,8 @@ const v1 = '/ac/player/MAKER-TINY/v1'
 const v2 = '/ac/player/MAKER-TINY/v2'
 const noSoul = /This wallet has no compatible Soul|Acquire or complete a compatible Soul/
 const unavailableSoul = /The (requested|selected) Soul is unavailable/
-const createTarget = /^(Create a compatible Soul in Player|Open compatible Player)$/
+const wrongRelease = /This Soul does not match this exact release|The requested Soul is unavailable/
+const createTarget = /^(Create a compatible Soul(?: in Player)?|Open compatible Player)$/
 const reviewPack = /^Review (Paid )?Pack purchase$/i
 const paidReceipt = /^(Purchase Pack access|Purchase Paid Pack) · Success$/i
 const openSoulWardrobe = /^Open (Soul Wardrobe|Wardrobe · Pack Target A)$/i
@@ -75,10 +86,13 @@ async function replay(width) {
     assert.equal(await button(reviewPack).count(),0)
     await snap('01-no-soul',button(createTarget))
     await click(createTarget)
-    assert.equal(new URL(page.url()).hash,'#' + v1)
+    const sourcePath = new URL(page.url()).hash
+    assert(['#' + v1,'#' + v1 + '/' + pack].includes(sourcePath))
     await click('Start making')
-    await click('Expansion Packs')
-    await click('Pack details')
+    if (sourcePath.endsWith('/v1')) {
+      await click('Expansion Packs')
+      await click('Pack details')
+    }
     await page.getByRole('img',{name:'Archive Expedition Pack',exact:true}).waitFor()
     assert.equal(await button('Show Pack Styles').count(),0)
     assert.equal(await button(reviewPack).count(),0)
@@ -86,14 +100,24 @@ async function replay(width) {
     const first = await complete('Pack Target A')
     const firstId = first.results.soulId
     assert.deepEqual(first.receipts.map(row=>row.amount),[.04,.06])
-    if (await button('Browse Packs for this Soul').count()) await click('Browse Packs for this Soul')
-    else {
-      await click('Open in Soulidity')
-      await click('Open Wardrobe')
+    const created = await db()
+    const baseEquipment = created.souls.find(row=>row.id === firstId).equipment
+    const playerDraft = created.players['buyer/MAKER-TINY']
+    const resumePack = await button('Continue to Pack offer').count() > 0
+    if (resumePack) {
+      await snap('02b-continue-to-pack',button('Continue to Pack offer'))
+      await click('Continue to Pack offer')
     }
-    await click('Browse Pack access')
-    await pick('Choose Expansion Pack',pack)
-    await click('Open Pack offer')
+    else {
+      if (await button('Browse Packs for this Soul').count()) await click('Browse Packs for this Soul')
+      else {
+        await click('Open in Soulidity')
+        await click('Open Wardrobe')
+      }
+      await click('Browse Pack access')
+      await pick('Choose Expansion Pack',pack)
+      await click('Open Pack offer')
+    }
     assert.equal(new URL(page.url()).hash,'#' + offer + '/' + firstId)
     assert.equal(await page.getByLabel('Target Soul',{exact:true}).inputValue(),firstId)
     await click(reviewPack)
@@ -110,14 +134,19 @@ async function replay(width) {
     await pick('Simulated wallet response','unknown')
     await click('Approve and continue')
     await see('Result unknown')
+    const pending = await db()
+    assert.equal(pending.balances.buyer,99.9)
+    assert.equal(pending.souls.find(row=>row.id === firstId).packPasses?.[pack],undefined)
     await page.reload()
     await click('Query original transaction')
     const purchase = await receipt(paidReceipt)
     assert.equal(purchase.payload.soulId,firstId)
     assert.deepEqual(purchase.receipts.map(row=>row.amount),[4])
+    assert.equal((await db()).balances.buyer,95.9)
     await snap('05-pack-receipt')
     await click(openSoulWardrobe)
     const purchased = (await db()).souls.find(row=>row.id === firstId)
+    assert.deepEqual(purchased.equipment,baseEquipment)
     if (!purchased.attachedPacks.includes(pack)) {
       await click('Attach Pack definition')
       await settle('Attach Pack definition')
@@ -129,6 +158,10 @@ async function replay(width) {
     await page.reload()
     await click('Gear slot')
     await see('Current · Archive Expedition Pack')
+    const applied = await db()
+    const appliedEquipment = applied.souls.find(row=>row.id === firstId).equipment
+    assert.deepEqual(appliedEquipment,{...baseEquipment,gear:pack})
+    assert.deepEqual(applied.players['buyer/MAKER-TINY'],playerDraft)
     await snap('06-paid-style-equipped',page.getByText('Current · Archive Expedition Pack',{exact:true}))
     await go(v1)
     await click('Export & Complete')
@@ -171,7 +204,7 @@ async function replay(width) {
     assert.deepEqual(third.receipts.map(row=>row.amount),[.04,.31])
 
     await go(offer + '/' + third.results.soulId)
-    await see(unavailableSoul)
+    await see(wrongRelease)
     const options = await page.getByLabel('Target Soul',{exact:true}).first().locator('option').evaluateAll(nodes=>nodes.map(node=>node.value).filter(Boolean))
     assert.deepEqual(new Set(options),new Set([firstId,secondId]))
     assert.equal(await button(reviewPack).count(),0)
@@ -188,7 +221,8 @@ async function replay(width) {
     assert.equal(state.packUsage[pack],undefined)
     readbacks.push({width,offer,firstId,secondId,v2Soul:third.results.soulId,options,firstComplete:first.id,packRequest:purchase.id,pass:purchase.results.passId,
       paid:{complete:first.receipts.map(row=>row.amount),pack:purchase.receipts[0].amount,makerAccess:makerAccess.receipts[0].amount,v2Complete:third.receipts.map(row=>row.amount)},
-      wardrobe:exact.equipment.gear,wrongWalletBlocked:true})
+      wardrobe:{beforePurchase:baseEquipment,afterPurchase:purchased.equipment,afterEquip:appliedEquipment,playerDraftPreserved:true},
+      resumePack,wrongWalletBlocked:true})
   } finally {
     await context.close()
   }
@@ -196,7 +230,8 @@ async function replay(width) {
 try {
   for (const width of [1440,390]) await replay(width)
   assert.deepEqual(errors,[])
-  await writeFile(output + '/results.json',JSON.stringify({origin:origin.href,browser:browser.version(),fingerprints,readbacks},null,2) + '\n')
+  await writeFile(output + '/results.json',JSON.stringify({origin:origin.href,browser:browser.version(),fingerprints,
+    ...(freeze ? { freeze:{commit:freeze.commit,archiveSha256:freeze.archiveSha256} } : {}),readbacks},null,2) + '\n')
   console.log(JSON.stringify(readbacks,null,2))
 } finally {
   await browser.close()
