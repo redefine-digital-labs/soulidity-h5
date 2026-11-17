@@ -19,6 +19,7 @@ const groups = {
 const paths = []
 const source = {
   h5: 'H5 05c0cea · 实测路径',
+  wardrobe: '预冻结 H5 · 2026-11-17 实跑',
   h5ref: 'H5 05c0cea · 源码参考',
   v8: 'v8 候选 · 设计补图',
   j32: 'J32 规格 · 能力待确认',
@@ -548,3 +549,53 @@ Object.assign(paths.find(path=>path.id==='M09.03'), {
   result:'从 Refresh listing review 返回原 Item，核对当前 Body 与修订再准备。',
   scene:'item-base', next:null
 })
+
+const custodySoul = 'SOUL-DEMO-TINY · MAKER-TINY V1'
+const custodyEntry = 'My Souls → Owned → Manage → Wardrobe'
+const custodyScreenshot = name => '../wardrobe-round1/' + name + '.jpg'
+
+add('M09.07','试穿、收纳与取回后的组件归属','wardrobe','OC Owner',custodyEntry,custodySoul,
+  '试穿留在持有人钱包。未挂牌时，可将兼容实例转入本衣柜或取回可移动实例。挂牌期间衣柜只读。',
+  '签名前核对目标 Soul、实例 ID 和当前钱包。此次构建收纳和取回均免操作费。',
+  '钱包留 ITEM-BODY-B。衣柜收纳 ITEM-GEAR-C。取回后 ITEM-00114 回钱包，下一笔 Soul 报价不含它。',
+  '修改已挂牌标的时先撤单，再管理衣柜并重新挂牌。','entry inspect lock quote holdings',{
+    verb:'Review inventory move',scene:'item-external',next:'M09.08',
+    view:{
+      inspect:{action:'查看衣柜中的实例',rows:[['试穿不动账本','ITEM-BODY-B 保留在钱包']]},
+      lock:{evidence:custodyScreenshot('02-bound-item-market-gate'),action:'核对独立交易门禁',rows:[['独立市场','收纳中的实例先取回钱包，才能独立挂牌']]},
+      quote:{action:'撤单后从衣柜取回 ITEM-00114',rows:[['已有报价','撤单后才允许修改']]},
+      holdings:{evidence:custodyScreenshot('10-seller-wallet-items'),rows:[['A 的钱包','ITEM-BODY-B、ITEM-00114']]},
+    },
+  })
+
+add('M09.08','卖家与买家确认同一份 Soul 交割清单','wardrobe','OC Owner → Market Buyer',
+  'My Souls → Owned → Sell / Market → Buy Soul',custodySoul,
+  '卖家确认永久衣柜、收纳与当前穿戴的实例，以及付费 Pack。买家核对同一清单后付款。',
+  '本次 Soul 价格 12.50 demo USDC。挂牌和撤单费用各自审核。',
+  'B 收到同一 Soul、收纳 ITEM-GEAR-C、穿戴 ITEM-00105 和 PASS-00116，并实际使用已购 Pack。',
+  '按准备钱包分别查询卖家挂牌和买家成交回执。','entry quote inspect receipt wardrobe use',{
+    verb:'List Soul',scene:'item-external',next:'M17.09',
+    view:{
+      quote:{action:'A 检查交割清单并重新挂牌',evidence:custodyScreenshot('03-seller-delivery')},
+      inspect:{action:'B 核对同一清单并买入',evidence:custodyScreenshot('04-buyer-matching-delivery')},
+      receipt:{rows:[['卖家重挂','REQ-00122'],['买家成交','REQ-00123']]},
+      wardrobe:{evidence:custodyScreenshot('05-buyer-current-and-stored'),action:'从 B 的 Manage 打开同一衣柜'},
+      use:{evidence:custodyScreenshot('11-buyer-used-transferred-pack'),rows:[['已使用','PACK-ARCHIVE · PASS-00116']]},
+    },
+  })
+
+add('M17.09','历史撤销穿戴随 Soul 交付与后续再售','wardrobe','Market Buyer → OC Owner',custodyEntry,
+  custodySoul + ' · Gear · ITEM-00105 · PRODUCT-00102',
+  '历史撤销回执 REQ-00108。换手后原已穿戴实例继续显示。买家主动卸下时确认重装限制。',
+  '卸下按衣柜保存费用。取回免操作费。独立转卖价 9.50 demo USDC。',
+  '卸下只改变穿戴状态。取回后同一实例回到 B 的钱包，可独立卖给 A。新发行和重装继续受准入限制。',
+  '对照 V1 的撤销原因与 V2 的来源不匹配。已完成的成交回执继续由原准备钱包查询。','entry wardrobe quote blocked holdings history',{
+    verb:'确认卸下',scene:'item-external',
+    view:{
+      wardrobe:{evidence:custodyScreenshot('05-buyer-current-and-stored'),action:'刷新读回 B 的原穿戴'},
+      quote:{action:'B 确认卸下并保留在衣柜',rows:[['重装限制','卸下后按当前准入检查']]},
+      blocked:{evidence:custodyScreenshot('07-revoked-stored-reinstall-blocked'),action:'核对同版新装已禁用'},
+      holdings:{action:'取回至 B 钱包并独立挂牌',rows:[['同一实例','ITEM-00105 · 钱包']]},
+      history:{evidence:custodyScreenshot('09-wrong-release-blocked'),rows:[['精确版本','V2 衣柜拒绝 V1 实例'],['独立成交','REQ-00130 · OC Owner']]},
+    },
+  })

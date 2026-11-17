@@ -144,3 +144,14 @@
 | U01 / U03 / U08 · 每屏素材、下一步和证据 | [原型](index.html) · [原 Maker Studio](screens/r13-maker-studio.jpg) · [原 Pack Studio](screens/r14-pack-studio.jpg) | 补图有下一屏、回退、门禁原因及交接链接。真实旧 H5 截图、候选设计与履约待证分别标明 |
 | U04 / U05 / U06 / U07 · 审核与恢复 | M09.01、M09.03、M16.04、M17.05、M17.07、H04.04、H07.01。[未知](screens/r03-unknown.png) · [320 挂牌](screens/r05-list-320.png) | 旧基线诊断覆盖错钱包、取消、失败、未知和读回。最终审核缺 Soul ID、修订、成交钱包去向；候选实签和 1440/390/320 独立复验待集成 |
 | A01–A06 · 审计和回归 | [专项步骤与证据](diagnostics-2026-11-15.md) · [交接清单](handoff.md#交给独立验收) | A01 本组补审已执行；Physical 待实际可用。A02/A03 等新冻结版及双向证据，A04 按修复及受影响链路复验，A05 用版本与原交易定位，A06 由总控和验收收口 |
+
+## 2026-11-17 付费 Pack 与衣柜新规则
+
+| Drive | 原型与实跑 |
+| --- | --- |
+| R05 / J05 | [M09.07 实例的试穿、收纳和取回](index.html#M09.07/entry) |
+| J07 / C01 | [M09.08 两边交割清单与买家使用付费 Pack](index.html#M09.08/quote) |
+| R07 / C03 | [M17.09 旧穿戴换手、卸下和合法再售](index.html#M17.09/wardrobe) |
+| C02 | [V2 衣柜拒绝 V1 实例](wardrobe-round1/09-wrong-release-blocked.jpg) |
+
+[预冻结首跑](wardrobe-round1/README.md)记录 390 和 1440 两种宽度。正式候选由集成记录，独立验收按发布指纹复跑。表中的历史 H5 画面按原版本解读。
