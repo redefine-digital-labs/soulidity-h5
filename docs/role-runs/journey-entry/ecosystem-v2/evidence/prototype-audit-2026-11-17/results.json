@@ -1,0 +1,209 @@
+{
+  "date": "2026-11-17T05:06:15.419Z",
+  "chrome": "157.0.8103.79",
+  "results": [
+    {
+      "role": "02-uploader",
+      "git": "ebf7bb695ae41f667a316e64a9a2ffb6cf481763",
+      "entry": "02-uploader/docs/role-runs/02-uploader/ecosystem-v2/prototype.html#s02-later-review",
+      "layout": {
+        "viewport": 1440,
+        "page": 1440,
+        "loaded": 2
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "02-uploader",
+      "git": "ebf7bb695ae41f667a316e64a9a2ffb6cf481763",
+      "entry": "02-uploader/docs/role-runs/02-uploader/ecosystem-v2/prototype.html#s02-later-review",
+      "layout": {
+        "viewport": 390,
+        "page": 390,
+        "loaded": 2
+      },
+      "errors": [],
+      "failed": [],
+      "evidence": {
+        "filename": "02-uploader-390.png",
+        "sha256": "0fc0cb7042ed0007d138833dc932eb29d5f63dca71454dbeee23f0dae77f746d"
+      }
+    },
+    {
+      "role": "02-uploader",
+      "git": "ebf7bb695ae41f667a316e64a9a2ffb6cf481763",
+      "entry": "02-uploader/docs/role-runs/02-uploader/ecosystem-v2/prototype.html#s02-later-review",
+      "layout": {
+        "viewport": 320,
+        "page": 320,
+        "loaded": 2
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "05-item-author",
+      "git": "0b97ee716a008b42137776ac20f272f03641ab49",
+      "entry": "05-item-author/docs/role-runs/05-item-author/ecosystem-v2/prototype.html#I08.07/6",
+      "layout": {
+        "viewport": 1440,
+        "page": 1440,
+        "loaded": 0
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "05-item-author",
+      "git": "0b97ee716a008b42137776ac20f272f03641ab49",
+      "entry": "05-item-author/docs/role-runs/05-item-author/ecosystem-v2/prototype.html#I08.07/6",
+      "layout": {
+        "viewport": 390,
+        "page": 390,
+        "loaded": 0
+      },
+      "errors": [],
+      "failed": [],
+      "evidence": {
+        "filename": "05-item-author-390.png",
+        "sha256": "77fda84a37ee5c3fd0f20cbef8147f70a5d23712bf0ca325e13651e16f205951"
+      }
+    },
+    {
+      "role": "05-item-author",
+      "git": "0b97ee716a008b42137776ac20f272f03641ab49",
+      "entry": "05-item-author/docs/role-runs/05-item-author/ecosystem-v2/prototype.html#I08.07/6",
+      "layout": {
+        "viewport": 320,
+        "page": 320,
+        "loaded": 0
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "06-reviewer",
+      "git": "17e7ff9e5bb6056adc127a081e8aaea4898116be",
+      "entry": "06-reviewer/docs/role-runs/06-reviewer/ecosystem-v2/prototype/index.html#I05.01/check",
+      "next": "#I05.01/candidate",
+      "layout": {
+        "viewport": 1440,
+        "page": 1440,
+        "loaded": 7
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "06-reviewer",
+      "git": "17e7ff9e5bb6056adc127a081e8aaea4898116be",
+      "entry": "06-reviewer/docs/role-runs/06-reviewer/ecosystem-v2/prototype/index.html#I05.01/check",
+      "next": "#I05.01/candidate",
+      "layout": {
+        "viewport": 390,
+        "page": 390,
+        "loaded": 7
+      },
+      "errors": [],
+      "failed": [],
+      "evidence": {
+        "filename": "06-reviewer-390.png",
+        "sha256": "2c040caa215f20cf33eb027aa480c468b48be2f2ffecca185d40965c10ead890"
+      }
+    },
+    {
+      "role": "06-reviewer",
+      "git": "17e7ff9e5bb6056adc127a081e8aaea4898116be",
+      "entry": "06-reviewer/docs/role-runs/06-reviewer/ecosystem-v2/prototype/index.html#I05.01/check",
+      "next": "#I05.01/candidate",
+      "layout": {
+        "viewport": 320,
+        "page": 320,
+        "loaded": 7
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "17-component-trader",
+      "git": "0ce36b0ef65d1146f53308b6ffb7e472f52511a9",
+      "entry": "17-component-trader/docs/role-runs/17-component-trader/ecosystem-v2/index.html#M17.07/blocked",
+      "layout": {
+        "viewport": 1440,
+        "page": 1440,
+        "loaded": 2
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "17-component-trader",
+      "git": "0ce36b0ef65d1146f53308b6ffb7e472f52511a9",
+      "entry": "17-component-trader/docs/role-runs/17-component-trader/ecosystem-v2/index.html#M17.07/blocked",
+      "layout": {
+        "viewport": 390,
+        "page": 390,
+        "loaded": 2
+      },
+      "errors": [],
+      "failed": [],
+      "evidence": {
+        "filename": "17-component-trader-390.png",
+        "sha256": "62925eced2aae790db879ee5c1d1d289097a6ed93a992499e175a53525dddcb4"
+      }
+    },
+    {
+      "role": "17-component-trader",
+      "git": "0ce36b0ef65d1146f53308b6ffb7e472f52511a9",
+      "entry": "17-component-trader/docs/role-runs/17-component-trader/ecosystem-v2/index.html#M17.07/blocked",
+      "layout": {
+        "viewport": 320,
+        "page": 320,
+        "loaded": 2
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "18-soul-seller",
+      "git": "a2a97e7ae1a865bb1c88098a278aa5786fb03c37",
+      "entry": "18-soul-seller/docs/role-runs/18-soul-seller/ecosystem-v2/index.html#M01.06/1",
+      "layout": {
+        "viewport": 1440,
+        "page": 1440,
+        "loaded": 1
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "role": "18-soul-seller",
+      "git": "a2a97e7ae1a865bb1c88098a278aa5786fb03c37",
+      "entry": "18-soul-seller/docs/role-runs/18-soul-seller/ecosystem-v2/index.html#M01.06/1",
+      "layout": {
+        "viewport": 390,
+        "page": 390,
+        "loaded": 1
+      },
+      "errors": [],
+      "failed": [],
+      "evidence": {
+        "filename": "18-soul-seller-390.png",
+        "sha256": "77ecad7b4a0d2bcd752750efb999b3ce70946a3f5f2a20c096d1ac357be53b3b"
+      }
+    },
+    {
+      "role": "18-soul-seller",
+      "git": "a2a97e7ae1a865bb1c88098a278aa5786fb03c37",
+      "entry": "18-soul-seller/docs/role-runs/18-soul-seller/ecosystem-v2/index.html#M01.06/1",
+      "layout": {
+        "viewport": 320,
+        "page": 320,
+        "loaded": 1
+      },
+      "errors": [],
+      "failed": []
+    }
+  ]
+}

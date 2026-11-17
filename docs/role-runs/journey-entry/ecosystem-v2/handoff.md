@@ -62,9 +62,9 @@
 
 | 集成要交的输入 | 当前就绪情况与位置 |
 | --- | --- |
-| 冻结入口 | 未交付。集成工作树 `role-audit-worktrees/ecosystem-v2-integration` 的本地入口文件在 `dist/journeys/index.html`，目录新增内容仍处于工作区。新冻结后由集成在本分支 `docs/role-runs/integration/ecosystem-v2/handoff.md` 登记 HTTP 地址和实际接续路由。18↔09 应从该入口依次到卖家挂牌、买家报价、原回执，再从 07/10 的 Manage 打开同一 Soul 并回 18 Activity。 |
+| 冻结入口 | 冻结入口待交。开发预览 `http://127.0.0.1:8929/journeys/index.html` 已返回 200。集成工作树 `role-audit-worktrees/ecosystem-v2-integration` 的本地入口文件在 `dist/journeys/index.html`，目录新增内容仍处于工作区。新冻结后由集成在本分支 `docs/role-runs/integration/ecosystem-v2/handoff.md` 登记 HTTP 地址和实际接续路由。18↔09 应从该入口依次到卖家挂牌、买家报价、原回执，再从 07/10 的 Manage 打开同一 Soul 并回 18 Activity。 |
 | 构建与指纹 | 未冻结。可见检查基点是 `7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f`，Git 中 `dist/app.js` SHA-256 为 `3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7`。当日第二份独立工作区快照的 app 为 `43788c478b5b85365226571a8653b23f71d32d0a5e9597f06e147005f223a27f`。集成需登记可核对的 Git、归档位置及 SHA、app/theme/入口/catalog/manifest 五项指纹。 |
-| 可执行夹具 | C03 可先用本分支 `replay-c03.mjs` 重建旧账本。02、05、17、18 已提交各自的演示步骤和回执，下表可定位。新候选还缺五条链统一的入口、可重置账本、角色钱包和对象策略。集成将其纳入同一归档的夹具清单。18 的原生整包、Channel、真实收入与暂停退出另缺已部署 callable、Coin、托管及合法测试钱包。 |
+| 可执行夹具 | C03 可先用本分支 `replay-c03.mjs` 重建旧账本。02、05、17、18 已提交各自的演示步骤和回执，下表可定位。新候选还缺五条链统一的入口、可重置账本、角色钱包和对象策略。集成现有 `docs/role-runs/integration/ecosystem-v2/c03-legacy-fixture.json`，SHA-256 为 `cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9`，以及 `handoffs.mjs` 的五条路径。两份仍位于该分支工作区。集成要在同一冻结归档登记其相对路径和完整执行方式。18 的原生整包、Channel、真实收入与暂停退出另缺已部署 callable、Coin、托管及合法测试钱包。 |
 
 | 重点 | 一审读回与精确来源 | 冻结后接续 |
 | --- | --- | --- |
@@ -77,3 +77,5 @@
 C03 的模拟迁移先在旧版 UI 构造交易历史，只将测试 PNG 的地址换成两个版本中逐字节相同的内置 PNG。复验以各次 HTTP 应用指纹为准。7ec8ccf 比对使用 Git 中的 app 和 theme，沿用本地静态素材。工作构建检查到 UI 禁用，签名执行层和新冻结全站仍待复验。旧 05c0cea 的 App 与原封存指纹一致。原 Animacraft v8 Runtime 在源码 `runtime_v8.move` 中保留精确的 Pack 准入和撤销操作，适用该协议版本时另给门禁证据。
 
 以 18 和 09 双向回查为例，卖家提供同一挂牌的 Soul ID、价格与所有权代际。买家从角色入口核价、成交，经原回执打开 Owned / Manage，读取衣柜状态，随后切回卖家读原回执与收益。若买前改价、撤单或已签未知，按 G08.03、G09.01–04 查原请求与下一步。有效证据包括环境、钱包、对象、截图、前后归属和报价，随候选冻结更新。
+
+首轮独立抽查了 02 永久开启审核、05 同一上传 Soul 的穿戴、06 历史撤销→卸下→候选对照、17 同版本买家的限制和 18 Pack 附加状态。1440、390、320 三种宽度共 15 次打开，未见横向溢出或加载错误。原型用来核用户操作和画面。Drive 已回填 31 行，C03/R07 的第一轮与 A02 的第二轮标为阻塞。 [抽查结果](evidence/prototype-audit-2026-11-17/results.json) · [02 开启审核](evidence/prototype-audit-2026-11-17/02-uploader-390.png) · [18 附加状态](evidence/prototype-audit-2026-11-17/18-soul-seller-390.png)
