@@ -47,6 +47,36 @@ try {
   const player = '/ac/player/MAKER-TINY/v1'
   const offer = '/so/pack/PACK-ARCHIVE'
   const buy = 'Review Paid Pack purchase'
+  const unified = process.env.PACK_QA_SCOPE === 'unified-pack-showcase'
+  const soulCopy = 'Available for this Soul'
+  if (unified) {
+    await go('/so/market/packs')
+    await see('Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules.')
+    const layouts = []
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 })
+      for (const [label, market] of [['Souls','souls'], ['Collections','collections'], ['Components','components'], ['Expansion Packs','packs']]) {
+        await click(label)
+        await page.waitForURL(url => url.hash === '#/so/market/' + market)
+      }
+      const labels = await button('Expansion Packs').evaluate(active => {
+        const { left, right } = active.parentElement.getBoundingClientRect()
+        return [...active.parentElement.querySelectorAll('button')].map(tab => {
+          const bounds = tab.getBoundingClientRect()
+          const label = document.createRange()
+          label.selectNodeContents(tab)
+          const textRects = [...label.getClientRects()].map(({ left, right, width }) => ({ left, right, width }))
+          return { label: tab.textContent, inside: bounds.left >= left && bounds.right <= right,
+            textVisible: textRects.length > 0 && textRects.every(rect => rect.width > 0 && rect.left >= left && rect.right <= right) }
+        })
+      })
+      assert.deepEqual(labels.map(tab => tab.label), ['Souls', 'Collections', 'Components', 'Expansion Packs'])
+      assert(labels.every(tab => tab.inside && tab.textVisible), JSON.stringify({ width, labels }))
+      layouts.push({ width, labels })
+      await shot('00-pack-market-' + width)
+    }
+    checks.marketLayouts = layouts
+  }
   async function completeSoul() {
     await go(player)
     if (await button('Start making').isVisible()) await click('Start making')
@@ -105,15 +135,23 @@ try {
   assert.equal(purchased.souls.find(soul => soul.id === other).packPasses['PACK-ARCHIVE'], undefined)
   assert.equal(purchased.entitlements['buyer/PACK-ARCHIVE'], undefined)
   checks.purchase = { target, other, wallet: 'Market Buyer', pack: 'PACK-ARCHIVE', request: receipt.id,
-    pass: receipt.results.passId, amount: 4, balanceBefore: before.balances.buyer, balanceAfter: purchased.balances.buyer }
+    pass: receipt.results.passId, amount: 4, denomination: 'demo USDC', receipt: receipt.receipts[0],
+    balanceBefore: before.balances.buyer, balanceAfter: purchased.balances.buyer }
   await shot('02-pack-purchase-receipt')
   await go(offer + '/' + other)
   await button(buy).waitFor()
   assert.equal(await button('Open Soul wardrobe').count(), 0)
+  if (unified) assert.equal(await page.getByText(soulCopy,{ exact:true }).count(), 0)
   await shot('03-pack-other-soul')
   await go(offer + '/' + target)
   await button('Open Soul wardrobe').waitFor()
   assert.equal(await button(buy).count(), 0)
+  if (unified) {
+    await see(soulCopy)
+    assert.equal(await page.getByText('Available for this release',{ exact:true }).count(), 0)
+    checks.purchasedStyleLabel = { target, label: soulCopy }
+    await shot('04-pack-available-for-this-soul')
+  }
   await click('Open Soul wardrobe')
   await page.waitForURL(url => url.hash === '#/so/wardrobe/' + target + '/PACK-ARCHIVE')
   await click('Gear slot')
@@ -130,6 +168,7 @@ try {
   await see(/selected Soul is unavailable for this wallet/)
   assert.equal(await button(buy).count(), 0)
   assert.equal(await button('Open Soul wardrobe').count(), 0)
+  if (unified) assert.equal(await page.getByText(soulCopy,{ exact:true }).count(), 0)
   const final = await ledger()
   assert.equal(final.requests.filter(row => row.kind === 'packAccess' && row.status === 'complete').length, 1)
   assert.deepEqual(errors, [])

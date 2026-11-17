@@ -1,0 +1,63 @@
+{
+  "commit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "tree": "ff1d091b9912cd4cdfc7db79737168124dd7fdf9",
+  "baseCommit": "9b91ed4d299f472ee5dd73096046b599fa4b1bd4",
+  "scope": "unified local H5 release preparation; demo ledger",
+  "entry": "/journeys/index.html",
+  "ecosystemEntry": "/journeys/ecosystem/index.html",
+  "archive": "preview.tar.gz",
+  "archiveSha256": "b298745cc805b0495e6c9249b9d5573de4311987faef015f7676801fd0a051ab",
+  "archiveFileCount": 368,
+  "baseArchiveSha256": "75bc8709c1b6fa58aa5f74f537915b941f70cbfe94f868064143f5edc55f3369",
+  "fixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+  "fingerprints": {
+    "app": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "6813f8e1169f40ab902585c18173a8940acd6a9e55b9102d3d4466bd4470c3c7",
+    "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+    "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8"
+  },
+  "additionalFingerprints": {
+    "journeys/wardrobe-acceptance.html": "01bf47704d66e3c7fa0dd4c10898df5143470662c65f563a9679256f8f52c6e0"
+  },
+  "byteDifferencesFromBase": {
+    "app.js": {
+      "base": "46b92c89f09593bd2a0947990e15440daaaa0ad8f898cfd88727622510518c6c",
+      "candidate": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed"
+    },
+    "journeys/index.html": {
+      "base": "6afbe9e89dce54080233b2b5b122184aecc9898a566a1beaeb4211421eed8cb0",
+      "candidate": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28"
+    },
+    "journeys/manifest.json": {
+      "base": "8e3e8069be014e62f757240731ea2de6f78a9f835dba82baaf2e1fe06c0f548c",
+      "candidate": "6813f8e1169f40ab902585c18173a8940acd6a9e55b9102d3d4466bd4470c3c7"
+    },
+    "journeys/wardrobe-acceptance.html": {
+      "base": "33bd205760a56d837dc4537b6c42030e13d3766f3b0629e27ad4c91fd7a71016",
+      "candidate": "01bf47704d66e3c7fa0dd4c10898df5143470662c65f563a9679256f8f52c6e0"
+    }
+  },
+  "build": {
+    "command": "npm run build",
+    "node": "v22.22.0",
+    "npm": "10.9.4",
+    "packageLockSha256": "44e011ba891221a71a31dd46b9f22221371a32d2ad7bc485734d933858c7ec2a"
+  },
+  "source": {
+    "bundle": "source.bundle",
+    "bundleSha256": "64c1762c458c7ddb1d4348ae831828f690a8d0afb490c1e79b593dcc9b8a74ba",
+    "prerequisite": "9b91ed4d299f472ee5dd73096046b599fa4b1bd4",
+    "files": [
+      "dist/app.js",
+      "journeys/index.html",
+      "journeys/wardrobe-acceptance.html",
+      "qa/journey-entry.mjs",
+      "src/equipment-ui.jsx"
+    ],
+    "stylePatchSha256": "caf644457c81f87c6f5adfb5eb0213ff4b309fa144e765f7757b4bfae4a7f074"
+  },
+  "packedAt": "2026-11-17T06:16:12.199985+00:00"
+}

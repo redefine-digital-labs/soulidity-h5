@@ -1,0 +1,456 @@
+{
+  "origin": "http://127.0.0.1:8972/",
+  "denomination": "demo USDC",
+  "details": {
+    "joined": {
+      "publicTryOnReadOnly": true,
+      "closedOnSale": true,
+      "purchaserCopy": "Available for this Soul"
+    },
+    "soul": "SOUL-DEMO-TINY",
+    "second": "SOUL-00102",
+    "packId": "PACK-ARCHIVE",
+    "pass": "PASS-00104",
+    "purchaseId": "REQ-00103",
+    "firstListing": "REQ-00117",
+    "listing": "REQ-00121",
+    "stale": "REQ-00118",
+    "sale": "REQ-00122",
+    "worn": "ITEM-BODY-B",
+    "stored": "ITEM-GEAR-C",
+    "returned": "ITEM-00113",
+    "walletOnly": "ITEM-00115",
+    "proceeds": 13.37
+  },
+  "requests": [
+    {
+      "id": "REQ-00124",
+      "kind": "equip",
+      "actor": "buyer",
+      "status": "complete",
+      "error": null,
+      "results": {
+        "soulId": "SOUL-DEMO-TINY"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00124/1/1",
+          "actor": "buyer",
+          "action": "Equip or replace",
+          "kind": "equip",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:36.588Z",
+          "requestId": "REQ-00124",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00123",
+      "kind": "equip",
+      "actor": "buyer",
+      "status": "complete",
+      "error": null,
+      "results": {
+        "soulId": "SOUL-DEMO-TINY"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00123/1/1",
+          "actor": "buyer",
+          "action": "Equip component",
+          "kind": "equip",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:36.470Z",
+          "requestId": "REQ-00123",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00122",
+      "kind": "buy",
+      "actor": "buyer",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 14,
+      "quoteSplit": {
+        "price": 14,
+        "creator": 0.7,
+        "source": 0.28,
+        "collection": 0,
+        "protocol": 0.35,
+        "seller": 12.67
+      },
+      "results": {
+        "wardrobeDelivery": {
+          "revision": 7,
+          "epoch": 0,
+          "items": [
+            {
+              "id": "ITEM-BODY-B",
+              "name": "Arctic Vanguard B",
+              "bound": false,
+              "position": "body"
+            },
+            {
+              "id": "ITEM-GEAR-C",
+              "name": "Expedition Gear C",
+              "bound": false,
+              "position": null
+            }
+          ],
+          "passes": [
+            {
+              "id": "PASS-00104",
+              "packId": "PACK-ARCHIVE",
+              "name": "Archive Expedition Pack"
+            }
+          ],
+          "worn": [
+            {
+              "id": "body",
+              "part": "Body",
+              "selection": "ITEM-BODY-B"
+            },
+            {
+              "id": "gear",
+              "part": "Gear",
+              "selection": "PACK-ARCHIVE"
+            }
+          ]
+        },
+        "assetId": "SOUL-DEMO-TINY",
+        "delivery": "soul"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00122/1/1",
+          "actor": "buyer",
+          "action": "Buy Soul",
+          "kind": "buy",
+          "amount": 14,
+          "at": "2026-11-17T06:33:31.670Z",
+          "requestId": "REQ-00122",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00121",
+      "kind": "list",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 14,
+      "quoteSplit": {
+        "price": 14,
+        "creator": 0.7,
+        "source": 0.28,
+        "collection": 0,
+        "protocol": 0.35,
+        "seller": 12.67
+      },
+      "results": {
+        "assetId": "SOUL-DEMO-TINY"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00121/1/1",
+          "actor": "player",
+          "action": "List Soul",
+          "kind": "list",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:31.436Z",
+          "requestId": "REQ-00121",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00120",
+      "kind": "moveWardrobeItem",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "itemId": "ITEM-00113",
+      "results": {
+        "soulId": "SOUL-DEMO-TINY",
+        "movedItemId": "ITEM-00113"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00120/1/1",
+          "actor": "player",
+          "action": "Return Item to wallet",
+          "kind": "moveWardrobeItem",
+          "amount": 0,
+          "at": "2026-11-17T06:33:31.203Z",
+          "requestId": "REQ-00120",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00119",
+      "kind": "delist",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 13,
+      "quoteSplit": null,
+      "results": {
+        "assetId": "SOUL-DEMO-TINY"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00119/1/1",
+          "actor": "player",
+          "action": "Delist Soul",
+          "kind": "delist",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:31.070Z",
+          "requestId": "REQ-00119",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00118",
+      "kind": "buy",
+      "actor": "buyer",
+      "status": "archived",
+      "quotePrice": 13,
+      "quoteSplit": {
+        "price": 13,
+        "creator": 0.65,
+        "source": 0.26,
+        "collection": 0,
+        "protocol": 0.325,
+        "seller": 11.765
+      },
+      "results": {},
+      "receipts": []
+    },
+    {
+      "id": "REQ-00117",
+      "kind": "list",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 13,
+      "quoteSplit": {
+        "price": 13,
+        "creator": 0.65,
+        "source": 0.26,
+        "collection": 0,
+        "protocol": 0.325,
+        "seller": 11.765
+      },
+      "results": {
+        "assetId": "SOUL-DEMO-TINY"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00117/1/1",
+          "actor": "player",
+          "action": "List Soul",
+          "kind": "list",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:30.603Z",
+          "requestId": "REQ-00117",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00116",
+      "kind": "moveWardrobeItem",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "itemId": "ITEM-00113",
+      "results": {
+        "soulId": "SOUL-DEMO-TINY",
+        "movedItemId": "ITEM-00113"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00116/1/1",
+          "actor": "player",
+          "action": "Store Item in Soul wardrobe",
+          "kind": "moveWardrobeItem",
+          "amount": 0,
+          "at": "2026-11-17T06:33:30.388Z",
+          "requestId": "REQ-00116",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00109",
+      "kind": "moveWardrobeItem",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "itemId": "ITEM-GEAR-C",
+      "results": {
+        "soulId": "SOUL-DEMO-TINY",
+        "movedItemId": "ITEM-GEAR-C"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00109/1/1",
+          "actor": "player",
+          "action": "Store Item in Soul wardrobe",
+          "kind": "moveWardrobeItem",
+          "amount": 0,
+          "at": "2026-11-17T06:33:29.536Z",
+          "requestId": "REQ-00109",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00108",
+      "kind": "buy",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 2.5,
+      "quoteSplit": {
+        "price": 2.5,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.0625,
+        "seller": 2.4375
+      },
+      "results": {
+        "assetId": "ITEM-GEAR-C",
+        "delivery": "item"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00108/1/1",
+          "actor": "player",
+          "action": "Buy Component",
+          "kind": "buy",
+          "amount": 2.5,
+          "at": "2026-11-17T06:33:29.419Z",
+          "requestId": "REQ-00108",
+          "asset": "ITEM-GEAR-C"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00107",
+      "kind": "equip",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "results": {
+        "soulId": "SOUL-DEMO-TINY"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00107/1/1",
+          "actor": "player",
+          "action": "Equip component",
+          "kind": "equip",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:29.286Z",
+          "requestId": "REQ-00107",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00106",
+      "kind": "buy",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 3.5,
+      "quoteSplit": {
+        "price": 3.5,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.0875,
+        "seller": 3.4125
+      },
+      "results": {
+        "assetId": "ITEM-BODY-B",
+        "delivery": "item"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00106/1/1",
+          "actor": "player",
+          "action": "Buy Component",
+          "kind": "buy",
+          "amount": 3.5,
+          "at": "2026-11-17T06:33:29.203Z",
+          "requestId": "REQ-00106",
+          "asset": "ITEM-BODY-B"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00105",
+      "kind": "equip",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "results": {
+        "soulId": "SOUL-DEMO-TINY"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00105/1/1",
+          "actor": "player",
+          "action": "Equip or replace",
+          "kind": "equip",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:29.086Z",
+          "requestId": "REQ-00105",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00103",
+      "kind": "packAccess",
+      "actor": "player",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 4,
+      "quoteSplit": {
+        "price": 4,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.1,
+        "seller": 3.9
+      },
+      "results": {
+        "soulId": "SOUL-DEMO-TINY",
+        "passId": "PASS-00104",
+        "heldPackId": "PACK-ARCHIVE"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00103/1/1",
+          "actor": "player",
+          "action": "Approve Pack purchase for this Soul",
+          "kind": "packAccess",
+          "amount": 4,
+          "at": "2026-11-17T06:33:28.820Z",
+          "requestId": "REQ-00103",
+          "asset": "SOUL-DEMO-TINY"
+        }
+      ]
+    }
+  ]
+}

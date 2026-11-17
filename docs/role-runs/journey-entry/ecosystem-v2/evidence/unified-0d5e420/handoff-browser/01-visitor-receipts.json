@@ -1,0 +1,173 @@
+{
+  "origin": "http://127.0.0.1:8972/",
+  "denomination": "demo USDC",
+  "details": {
+    "setUp": "SOUL-WAYFINDER",
+    "inherited": "SOUL-DEMO-PREVIEW",
+    "owner": "buyer",
+    "showcase": {
+      "previewReadOnly": true,
+      "ownerToggle": true,
+      "closedOnTransfer": true,
+      "relist": "REQ-00106"
+    }
+  },
+  "requests": [
+    {
+      "id": "REQ-00106",
+      "kind": "list",
+      "actor": "buyer",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 14.5,
+      "quoteSplit": {
+        "price": 14.5,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.3625,
+        "seller": 14.1375
+      },
+      "results": {
+        "assetId": "SOUL-DEMO-PREVIEW"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00106/1/1",
+          "actor": "buyer",
+          "action": "List Soul",
+          "kind": "list",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:43.484Z",
+          "requestId": "REQ-00106",
+          "asset": "SOUL-DEMO-PREVIEW"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00105",
+      "kind": "buy",
+      "actor": "buyer",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 14,
+      "quoteSplit": {
+        "price": 14,
+        "creator": 0,
+        "source": 0,
+        "collection": 0,
+        "protocol": 0.35,
+        "seller": 13.65
+      },
+      "results": {
+        "wardrobeDelivery": {
+          "revision": 1,
+          "epoch": 0,
+          "items": [],
+          "passes": [],
+          "worn": []
+        },
+        "assetId": "SOUL-DEMO-PREVIEW",
+        "delivery": "soul"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00105/1/1",
+          "actor": "buyer",
+          "action": "Buy Soul",
+          "kind": "buy",
+          "amount": 14,
+          "at": "2026-11-17T06:33:43.219Z",
+          "requestId": "REQ-00105",
+          "asset": "SOUL-DEMO-PREVIEW"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00104",
+      "kind": "equip",
+      "actor": "buyer",
+      "status": "complete",
+      "error": null,
+      "results": {
+        "soulId": "SOUL-WAYFINDER"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00104/1/1",
+          "actor": "buyer",
+          "action": "Equip or replace",
+          "kind": "equip",
+          "amount": 0.02,
+          "at": "2026-11-17T06:33:28.836Z",
+          "requestId": "REQ-00104",
+          "asset": "SOUL-WAYFINDER"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00102",
+      "kind": "enableWardrobe",
+      "actor": "buyer",
+      "status": "complete",
+      "error": null,
+      "results": {
+        "soulId": "SOUL-WAYFINDER"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00102/1/1",
+          "actor": "buyer",
+          "action": "Review layer storage",
+          "kind": "enableWardrobe",
+          "amount": 0.04,
+          "at": "2026-11-17T06:33:28.701Z",
+          "requestId": "REQ-00102",
+          "asset": "SOUL-WAYFINDER"
+        },
+        {
+          "ref": "REQ-00102/2/1",
+          "actor": "buyer",
+          "action": "Create equipment state for this Soul",
+          "kind": "enableWardrobe",
+          "amount": 0.06,
+          "at": "2026-11-17T06:33:28.737Z",
+          "requestId": "REQ-00102",
+          "asset": "SOUL-WAYFINDER"
+        }
+      ]
+    },
+    {
+      "id": "REQ-00101",
+      "kind": "buy",
+      "actor": "buyer",
+      "status": "complete",
+      "error": null,
+      "quotePrice": 12,
+      "quoteSplit": {
+        "price": 12,
+        "creator": 0.6,
+        "source": 0,
+        "collection": 0.6,
+        "protocol": 0.3,
+        "seller": 10.5
+      },
+      "results": {
+        "assetId": "SOUL-WAYFINDER",
+        "delivery": "soul"
+      },
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "actor": "buyer",
+          "action": "Buy Soul",
+          "kind": "buy",
+          "amount": 12,
+          "at": "2026-11-17T06:33:28.454Z",
+          "requestId": "REQ-00101",
+          "asset": "SOUL-WAYFINDER"
+        }
+      ]
+    }
+  ]
+}

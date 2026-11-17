@@ -1,0 +1,46 @@
+{
+  "candidate": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "archiveSha256": "b298745cc805b0495e6c9249b9d5573de4311987faef015f7676801fd0a051ab",
+  "archiveFileCount": 368,
+  "httpFingerprints": {
+    "app": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "6813f8e1169f40ab902585c18173a8940acd6a9e55b9102d3d4466bd4470c3c7",
+    "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+    "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8",
+    "journeys/wardrobe-acceptance.html": "01bf47704d66e3c7fa0dd4c10898df5143470662c65f563a9679256f8f52c6e0"
+  },
+  "firstRound": {
+    "reportCommit": "ffe1b2767c81cb03dde69295f699215480f565de",
+    "reportPath": "docs/role-runs/integration/ecosystem-v2/pack-showcase/round-1/README.md",
+    "archiveReadback": {
+      "commit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+      "origin": "http://127.0.0.1:52905/",
+      "archivePath": "/Users/naoernue/Documents/ChatGPT/soulidity \u5408\u7ea6/output/role-audit-worktrees/release-ops/outputs/pack-showcase-unified-0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69/preview.tar.gz",
+      "archiveSha256": "b298745cc805b0495e6c9249b9d5573de4311987faef015f7676801fd0a051ab",
+      "archiveFileCount": 368,
+      "sourceBundleSha256": "64c1762c458c7ddb1d4348ae831828f690a8d0afb490c1e79b593dcc9b8a74ba",
+      "httpFingerprints": {
+        "app": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+        "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+        "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+        "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+        "manifest": "6813f8e1169f40ab902585c18173a8940acd6a9e55b9102d3d4466bd4470c3c7",
+        "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+        "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8",
+        "journeys/wardrobe-acceptance.html": "01bf47704d66e3c7fa0dd4c10898df5143470662c65f563a9679256f8f52c6e0"
+      },
+      "diskFingerprintMatch": true,
+      "servedFingerprintMatch": true
+    }
+  },
+  "independentOrigin": "http://127.0.0.1:8972/",
+  "fixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+  "confirmedUtc": "2026-11-17T06:33:08.341804+00:00",
+  "comparison": {
+    "matchingCases": 18,
+    "matchingRuntimeFingerprints": 5
+  }
+}

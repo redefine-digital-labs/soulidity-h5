@@ -1,0 +1,135 @@
+{
+  "commitOrBase": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "scope": "unified-pack-showcase",
+  "appSha": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+  "origin": "http://127.0.0.1:8972/",
+  "chrome": "157.0.8103.79",
+  "utc": "2026-11-17T06:33:26.476Z",
+  "checks": {
+    "marketLayouts": [
+      {
+        "width": 320,
+        "labels": [
+          {
+            "label": "Souls",
+            "inside": true,
+            "textVisible": true
+          },
+          {
+            "label": "Collections",
+            "inside": true,
+            "textVisible": true
+          },
+          {
+            "label": "Components",
+            "inside": true,
+            "textVisible": true
+          },
+          {
+            "label": "Expansion Packs",
+            "inside": true,
+            "textVisible": true
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "labels": [
+          {
+            "label": "Souls",
+            "inside": true,
+            "textVisible": true
+          },
+          {
+            "label": "Collections",
+            "inside": true,
+            "textVisible": true
+          },
+          {
+            "label": "Components",
+            "inside": true,
+            "textVisible": true
+          },
+          {
+            "label": "Expansion Packs",
+            "inside": true,
+            "textVisible": true
+          }
+        ]
+      }
+    ],
+    "noSoulAndWrongWallet": "blocked without request or charge",
+    "purchase": {
+      "target": "SOUL-00102",
+      "other": "SOUL-00104",
+      "wallet": "Market Buyer",
+      "pack": "PACK-ARCHIVE",
+      "request": "REQ-00105",
+      "pass": "PASS-00106",
+      "amount": 4,
+      "denomination": "demo USDC",
+      "receipt": {
+        "ref": "REQ-00105/1/1",
+        "actor": "buyer",
+        "action": "Approve Pack purchase for this Soul",
+        "kind": "packAccess",
+        "amount": 4,
+        "at": "2026-11-17T06:33:25.906Z",
+        "requestId": "REQ-00105",
+        "asset": "SOUL-00102"
+      },
+      "balanceBefore": 99.8,
+      "balanceAfter": 95.8
+    },
+    "purchasedStyleLabel": {
+      "target": "SOUL-00102",
+      "label": "Available for this Soul"
+    },
+    "ownedPackEntry": {
+      "target": "SOUL-00102",
+      "appliedAfterRefresh": true
+    },
+    "walletIsolation": {
+      "originalPayer": "Market Buyer",
+      "deniedWallet": "OC Owner"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "00-pack-market-320.png",
+      "sha256": "26c70983beab1b0579605ee494557d05a937b00993904ff8a6992579b99d5862",
+      "route": "#/so/market/packs"
+    },
+    {
+      "file": "00-pack-market-390.png",
+      "sha256": "be45ad3fbc19e3189937461e2a2182c6887ab9cfe304f1506cfe18930a74e542",
+      "route": "#/so/market/packs"
+    },
+    {
+      "file": "01-pack-wrong-wallet.png",
+      "sha256": "8c64e5f91a9698521aa0229c33e0c76aa6b7872b4e04c1bbbbc65f52cbe726f5",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-DEMO-TINY"
+    },
+    {
+      "file": "02-pack-purchase-receipt.png",
+      "sha256": "b730ff3cfdc252c43720fbae8d381c6384e7ea38ab42f775e51aeb598af8c6bc",
+      "route": "#/request/REQ-00105"
+    },
+    {
+      "file": "03-pack-other-soul.png",
+      "sha256": "e834607e4ad6aa6c3d3b3d8b9400544feb85b26633c40df3a566a44239ff8bd2",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-00104"
+    },
+    {
+      "file": "04-pack-available-for-this-soul.png",
+      "sha256": "5cf63ebaad007732f715feb9a8e20385f9160434f368c23ae889005219f695db",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-00102"
+    },
+    {
+      "file": "04-pack-used-after-refresh.png",
+      "sha256": "435e9083b61c105df486ad8d6835fe362d49fa6d685a2336ef64dda20ceafe2f",
+      "route": "#/so/wardrobe/SOUL-00102/PACK-ARCHIVE"
+    }
+  ],
+  "errors": []
+}

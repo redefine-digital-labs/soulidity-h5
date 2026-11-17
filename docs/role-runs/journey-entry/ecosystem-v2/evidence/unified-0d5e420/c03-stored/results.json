@@ -1,0 +1,25 @@
+{
+  "origin": "http://127.0.0.1:8972/",
+  "fingerprints": {
+    "app": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "6813f8e1169f40ab902585c18173a8940acd6a9e55b9102d3d4466bd4470c3c7"
+  },
+  "browser": "157.0.8103.79",
+  "result": {
+    "id": "C03-stored-before-sale",
+    "pass": true,
+    "width": 320,
+    "soulId": "SOUL-DEMO-TINY",
+    "itemId": "ITEM-00105",
+    "productId": "PRODUCT-00102",
+    "revoke": "REQ-00108",
+    "listing": "REQ-00110",
+    "sale": "REQ-00111",
+    "storedOwner": "buyer",
+    "wardrobeSoulId": "SOUL-DEMO-TINY"
+  },
+  "faults": []
+}

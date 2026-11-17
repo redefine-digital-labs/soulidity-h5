@@ -52,7 +52,10 @@ def main():
 
     file_paths = set()
     checked = {}
-    fingerprint_by_path = {FILES[name]: name for name in freeze["fingerprints"]}
+    core = {FILES[name]: expected for name, expected in freeze["fingerprints"].items()}
+    additional = freeze.get("additionalFingerprints", {})
+    check(not core.keys() & additional.keys(), "Additional fingerprints overlap core paths.")
+    expected_by_path = {**core, **additional}
     with tarfile.open(args.archive, mode="r:*") as archive:
         for member in archive:
             path = PurePosixPath(member.name)
@@ -61,26 +64,26 @@ def main():
                 continue
             check(member.isfile() and str(path) not in file_paths, f"Invalid archive file {path}")
             file_paths.add(str(path))
-            name = fingerprint_by_path.get(str(path))
-            if name:
+            if str(path) in expected_by_path:
                 with archive.extractfile(member) as stream:
-                    checked[name] = digest(stream)
-    check(checked == freeze["fingerprints"], "Archive file fingerprints differ from freeze.")
+                    checked[str(path)] = digest(stream)
+    check(checked == expected_by_path, "Archive file fingerprints differ from freeze.")
     check(len(file_paths) == freeze["archiveFileCount"], "Archive file count differs from freeze.")
 
-    for web_path, name in fingerprint_by_path.items():
+    for web_path, expected in expected_by_path.items():
         expected_url = urljoin(args.origin, web_path)
         with urlopen(expected_url, timeout=10) as response:
             check(response.status == 200 and response.url == expected_url,
                   f"Unexpected HTTP response for {web_path}")
-            check(digest(response) == checked[name], f"HTTP bytes differ for {web_path}")
+            check(digest(response) == expected, f"HTTP bytes differ for {web_path}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({
         "commit": freeze["commit"],
         "archiveSha256": archive_sha,
         "archiveFileCount": len(file_paths),
         "origin": args.origin,
-        "fingerprints": checked,
+        "fingerprints": freeze["fingerprints"],
+        **({"additionalFingerprints": additional} if additional else {}),
         "checkedAt": datetime.now(timezone.utc).isoformat(),
     }, indent=2) + "\n")
 
