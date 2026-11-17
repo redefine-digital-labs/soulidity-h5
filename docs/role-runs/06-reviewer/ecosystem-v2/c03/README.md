@@ -29,7 +29,7 @@
 
 ## 浏览器复跑
 
-在 06-reviewer 根目录执行。参数第一个地址使用新冻结包独立服务的回环地址。第二个参数为对应 freeze.json，第三个为证据目录。脚本核对清单中每项 HTTP 指纹、历史夹具摘要，并为每个分支输出截图和同对象账本断言。实际验收须使用新冻结清单，并核对卖家确认、买家确认和回执。
+在 06-reviewer 根目录执行。参数第一个地址使用新冻结包独立服务的回环地址。第二个参数为对应 freeze.json，第三个为证据目录。脚本核对清单中每项 HTTP 指纹、历史夹具摘要，并为每个分支输出截图和同对象账本断言。先核对集成归档的 SHA-256，再从独立目录启动服务。集成和二审保存各自的结果目录。实际验收须使用新冻结清单，并核对卖家确认、买家确认和回执。
 
 ```sh
 node docs/role-runs/06-reviewer/ecosystem-v2/c03/replay.mjs \
@@ -52,3 +52,8 @@ node docs/role-runs/06-reviewer/ecosystem-v2/c03/replay.mjs \
 - **I05.11** Market Buyer 可核 Product 发行限制，无法看 Maker Creator 签过的撤销回执。切回 Maker Creator 可查看原 `REQ-00108`，原回执对象和余额不变。新直发只列 Body/Gear，`ITEM-00112` 经收件钱包转入同一 V1 Soul，刷新后 Gear 生效，旧 `ITEM-00105` 只在衣柜收纳且不可选。 [320 发行门禁](evidence/restart-diagnostic/320-revoked-issuance.jpg) · [390 新装备实装](evidence/restart-diagnostic/390-eligible-item-worn.jpg)
 
 [七条诊断 JSON](evidence/restart-diagnostic/results.json) · [桌面诊断 JSON](evidence/restart-diagnostic/desktop-results.json) · [产品经理交接](https://github.com/redefine-digital-labs/soulidity-h5/blob/d02c692/docs/ecosystem-roles/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E4%BA%A4%E6%8E%A5.md)
+
+
+## 成交后的两侧权限补验
+
+集成工作副本 app SHA-256 为 `482a2ed6ac58f8efa0bafdcbc307a460b489266dafdcfa87d8a2cfaee501ec0b`，由独立回环 `127.0.0.1:8978` 提供。三个成交分支均检查卖家重开旧衣柜链接时看不到编辑入口，原资产与余额保持成交后的状态。I05.08 另在买家刷新后更换 Body 为 Arctic Vanguard B，原 Gear 的 Item、Style 与精确 V1 仍在。买家主动卸下后，Gear 移入收纳，撤销理由和禁选仍可复查。正式两轮须对新冻结包重放。 [最新版工作副本读回](evidence/transfer-permissions-diagnostic/results.json) · [卖家访问提示](evidence/transfer-permissions-diagnostic/390-former-owner.jpg) · [买家换装读回](evidence/transfer-permissions-diagnostic/390-buyer-body-edit.jpg)

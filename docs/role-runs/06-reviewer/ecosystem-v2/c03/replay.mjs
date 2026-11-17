@@ -31,6 +31,7 @@ for (const [key, expected] of Object.entries(manifest.fingerprints)) {
 const fixtureBytes = await readFile(new URL('legacy-fixture.json', import.meta.url))
 const fixtureSha = sha256(fixtureBytes)
 assert.equal(fixtureSha, 'cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9')
+if (manifest.fixtureSha256) assert.equal(fixtureSha, manifest.fixtureSha256, 'Freeze and reviewer fixture differ')
 const { ledger, productId, itemId, soulId, revoke, sourceGit } = JSON.parse(fixtureBytes)
 const ledgerKey = 'ac-so-journey-v1'
 const owner = 'player', buyer = 'buyer'
@@ -182,12 +183,20 @@ async function listAndBuy(c, position) {
   await c.holding(buyer)
   await c.switchWallet(owner)
   await c.holding(owner, false)
+  const buyerEquipment = await c.soul()
+  const sellerState = await c.db()
+  await c.go(wardrobe)
+  await c.text(/Connect the current owner/i).waitFor()
+  assert.equal(await c.button('Gear slot').count(), 0, 'Former owner can still open the editing controls')
+  assert.deepEqual(await c.soul(), buyerEquipment)
+  assert.deepEqual((await c.db()).balances, sellerState.balances)
+  await c.screenshot('former-owner-cannot-manage')
   await c.go('/so/mine/components')
   const itemLink = c.page.locator('a[href="#' + itemPath + '"]')
   if (position === 'wallet') await itemLink.first().waitFor()
   else assert.equal(await itemLink.count(), 0, 'Seller retained a duplicate of the delivered Item')
   await c.switchWallet(buyer)
-  return { listing: listing.id, purchase: purchase.id, price: marketPrice }
+  return { listing: listing.id, purchase: purchase.id, price: marketPrice, formerOwnerCannotManage: true }
 }
 async function removeToWardrobe(c) {
   await c.click('Unequip Gear')
@@ -262,8 +271,19 @@ const cases = {
     assertWorn(await c.soul(), 'after buyer reopened Wardrobe')
     await c.text(itemId).waitFor()
     await c.screenshot('buyer-same-worn-item')
+    await c.click('Body slot')
+    await c.click('Arctic Vanguard B')
+    const equipBody = c.button(/^(Equip|Replace) selected$/)
+    await equipBody.click()
+    await c.text('Equipment updated.').waitFor()
+    await c.page.reload()
+    await c.click('Gear slot')
+    const adjusted = await c.soul()
+    assert.equal(adjusted.equipment.body, 'b')
+    assertWorn(adjusted, 'after editing another slot')
+    await c.screenshot('buyer-body-edit-retains-legacy-gear')
     await removeToWardrobe(c)
-    return { ...sale, retained: itemId, newPlacementBlocked: true }
+    return { ...sale, retained: itemId, changedBody: adjusted.equipment.body, newPlacementBlocked: true }
   },
   async stored(c) {
     await c.manage(owner)
