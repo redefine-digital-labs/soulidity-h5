@@ -53,3 +53,16 @@ node docs/role-runs/11-oc-import/ecosystem-v2/replay-frozen.mjs \
 脚本在打开浏览器前校对七项 HTTP 指纹，触达角色目录实际 H5 入口。JSON 线在 1440 与 390 完成换档、原请求、同 Soul 交割和回执再读，390 会话另在 320 检查衣柜按钮。CSV 线在 390 导出 1/2 未知请求，另开浏览器会话拒绝错钱包和错口令，再恢复、查询、发行并读回原映射及内容。任一失败返回 1，业务结果与截图写入 `--output`。原 `fa692e8` 的 JSON 主线完整跑完并记录四项失败，CSV 冷恢复通过。[复跑脚本](replay-frozen.mjs) · [原包复跑](replay-evidence/fa692e8.json) · [冷恢复原请求](replay-evidence/csv-recovery-restored-original-request-390.jpg) · [CSV 发行后读回](replay-evidence/csv-recovery-readback-390.jpg)
 
 补丁诊断在原归档的副本只替换 `app.js`，再给命令传 `--diagnostic-app-sha` 和实际新散列。报告标记 `isolated-app-override`。本次隔离构建三条均通过。正式候选使用自己的归档和清单直接执行。[隔离复跑](replay-evidence/isolated-patches.json)
+
+## 两份补丁的完整构建回归
+
+从 `fa692e8` 原始源码归档另解一份，依次应用两份补丁并执行 `npm run build`。打包整个 `dist` 再解包，以独立回环端口提供页面。使用验收脚本核对归档、352 个文件及七项 HTTP 指纹。与原冻结包逐文件比对，只有 `app.js` 和记录应用散列的 `journeys/manifest.json` 变化。两份补丁也在集成当前头 `7acdf16` 通过 `git apply --check`。[补丁散列、归档与目录读回](full-build-evidence/verification.json)
+
+| 同一隔离归档的复跑 | 结果 |
+| --- | --- |
+| `npm test` | 20 项通过。 |
+| `qa/journey-entry.mjs` 与 `qa/ecosystem-entry.mjs` | 核对 17 个角色、126 屏、47 个路由、14 处角色交接和 61 个生态情境。320 与 390 均核对所有角色入口，未记录浏览器错误。 |
+| `qa/journey-integrated.mjs` | 17 条角色主线及历史撤销 C03 全部通过。包含 C01 的 Pack、穿戴和收纳交割，以及角色 11 导入门禁和映射断言。[业务回执](full-build-evidence/integrated-journeys.json) |
+| 角色 11 独立复跑命令 | 1440 与 390 的 JSON、同 Soul 交割，另有 390 CSV 冷恢复，三条均通过。报告标记 `isolated-full-build`。[角色 11 回执](full-build-evidence/role11-replay.json) |
+
+这份结果用于集成合并前的完整构建回归。正式回填仍以集成发布和独立验收任务消费的同一新版完整冻结包为准。

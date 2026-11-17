@@ -523,8 +523,9 @@ const browser = await chromium.launch({
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }),
   headless: true,
 })
+const archiveKind = freeze.diagnostic === true ? 'isolated-full-build' : 'frozen-app'
 const report = {
-  buildKind: diagnosticAppSha ? 'isolated-app-override' : 'frozen-app',
+  buildKind: diagnosticAppSha ? 'isolated-app-override' : archiveKind,
   commit: freeze.commit,
   ruleCommit: freeze.ruleCommit,
   baseArchiveSha256: freeze.archiveSha256,

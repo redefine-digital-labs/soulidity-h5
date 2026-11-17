@@ -1,0 +1,66 @@
+{
+  "kind": "isolated-full-build",
+  "baseCommit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "patches": {
+    "01-import-source-and-review.patch": "76c0d2329b5dc37431b6738b194ce7d204d0ea4708d27d3b233252f431702369",
+    "02-wardrobe-delivery-names.patch": "412e43531aabb4159a5e73c78f650a262905ed8fbca49ec60f7b1642c6c03b95"
+  },
+  "archiveReadback": {
+    "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+    "archiveSha256": "7e4c444bea886ee325db71bf9f4a1bfd8c3f79494e8c7d625c89db6b25677cc7",
+    "archiveFileCount": 352,
+    "origin": "http://127.0.0.1:18844/",
+    "fingerprints": {
+      "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+      "app": "c0ec89aae11f40b64235f2d9c196233e213e6b307b568d759dd3c868d73f4869",
+      "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+      "manifest": "287c4aaf000ca647680d9662bb85d2f27b8e4af5282838de3d095f4065ff7517",
+      "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+      "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+      "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8"
+    },
+    "checkedAt": "2026-11-17T06:04:51.992917+00:00"
+  },
+  "archiveFilesChangedFromBase": [
+    "app.js",
+    "journeys/manifest.json"
+  ],
+  "model": {
+    "command": "npm test",
+    "passed": 20,
+    "failed": 0
+  },
+  "roleEntry": {
+    "command": "node qa/journey-entry.mjs",
+    "passed": true,
+    "roles": 17,
+    "steps": 126,
+    "sceneLaunches": 17,
+    "routes": 47,
+    "handoffs": 14,
+    "mobile": [
+      {
+        "width": 320,
+        "checked": 17
+      },
+      {
+        "width": 390,
+        "checked": 17
+      }
+    ],
+    "pageErrors": []
+  },
+  "ecosystemEntry": {
+    "command": "node qa/ecosystem-entry.mjs",
+    "passed": true,
+    "origin": "http://127.0.0.1:18844/",
+    "cases": 61,
+    "viewports": [
+      1440,
+      390,
+      320
+    ],
+    "Q17": "bookmark, refresh, wallet isolation and removal",
+    "faults": []
+  }
+}
