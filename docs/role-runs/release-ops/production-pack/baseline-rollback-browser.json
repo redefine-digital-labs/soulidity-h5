@@ -1,0 +1,110 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "market",
+    "path": "/market",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "create",
+    "path": "/create",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "import",
+    "path": "/import",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "personal-join",
+    "path": "/wrap-link/personal",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "collection",
+    "path": "/collections/create",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "portfolio",
+    "path": "/my-souls",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "resources",
+    "path": "/resources",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "community",
+    "path": "/community",
+    "width": 1440,
+    "scrollWidth": 1434
+  },
+  {
+    "name": "home",
+    "path": "/",
+    "width": 390,
+    "scrollWidth": 384
+  },
+  {
+    "name": "market",
+    "path": "/market",
+    "width": 390,
+    "scrollWidth": 384
+  },
+  {
+    "name": "create",
+    "path": "/create",
+    "width": 390,
+    "scrollWidth": 384
+  },
+  {
+    "name": "import",
+    "path": "/import",
+    "width": 390,
+    "scrollWidth": 384
+  },
+  {
+    "name": "personal-join",
+    "path": "/wrap-link/personal",
+    "width": 390,
+    "scrollWidth": 384
+  },
+  {
+    "name": "collection",
+    "path": "/collections/create",
+    "width": 390,
+    "scrollWidth": 384
+  },
+  {
+    "name": "portfolio",
+    "path": "/my-souls",
+    "width": 390,
+    "scrollWidth": 384
+  },
+  {
+    "name": "resources",
+    "path": "/resources",
+    "width": 390,
+    "scrollWidth": 384
+  },
+  {
+    "name": "community",
+    "path": "/community",
+    "width": 390,
+    "scrollWidth": 384
+  }
+]

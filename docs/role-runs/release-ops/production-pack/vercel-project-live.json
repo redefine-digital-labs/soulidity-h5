@@ -1,0 +1,36 @@
+{
+  "observedAt": "2026-11-17T17:23:44.721367+00:00",
+  "scope": "Read-only existing Vercel CLI account metadata; no deployment, alias or environment change",
+  "current": {
+    "id": "dpl_HDf7bk4wFT42ENC9cqkryWJ3mUow",
+    "projectId": "prj_TkRy8sVX44TBPB71sDfN03vF1A7S",
+    "readyState": "READY",
+    "url": "clawnews-r2xdwzvfq-soulidity-ai.vercel.app",
+    "alias": [],
+    "target": "production",
+    "createdAt": 1794287732350
+  },
+  "predecessor": {
+    "id": "dpl_6vyZnCpk52eYmJ3W1uXDDvChaa37",
+    "projectId": "prj_TkRy8sVX44TBPB71sDfN03vF1A7S",
+    "readyState": "READY",
+    "url": "clawnews-1wbxo29cv-soulidity-ai.vercel.app",
+    "alias": [],
+    "target": "production",
+    "createdAt": 1794254038345
+  },
+  "team": {
+    "id": "team_4Lyd4RQRkRJMoVJdYlvEEuJ9",
+    "slug": "soulidity-ai",
+    "role": "OWNER"
+  },
+  "project": {
+    "id": "prj_TkRy8sVX44TBPB71sDfN03vF1A7S",
+    "name": "clawnews",
+    "framework": "vite",
+    "rootDirectory": "web",
+    "buildCommand": "npm run build:vercel",
+    "outputDirectory": "dist-spa",
+    "nodeVersion": "22.x"
+  }
+}

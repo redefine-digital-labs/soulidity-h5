@@ -1,0 +1,131 @@
+{
+  "schema": "soulidity.production-pack.release-state.v1",
+  "observedAt": "2026-11-17T17:27:09.974209+00:00",
+  "authorization": {
+    "thread": "01a1be38-2e58-77d3-8399-3f4b86bf525a",
+    "turn": "01a1ea7a-cc1f-7281-ab2c-dd8c18b88599",
+    "authorized": "Formal frontend and required contract changes; production frontend release for this feature set",
+    "mainnetSigning": "Exact payload, asset, currency, amount and budget reviewed before holder signs"
+  },
+  "status": "AWAITING_PAIRED_IMPLEMENTATION_CANDIDATE",
+  "preflightComplete": true,
+  "candidateStaged": false,
+  "domainChanged": false,
+  "mainnetSigned": false,
+  "mainnetSubmitted": false,
+  "trueWalletAccepted": false,
+  "currentDeployment": "dpl_HDf7bk4wFT42ENC9cqkryWJ3mUow",
+  "preCandidateRollback": "dpl_HDf7bk4wFT42ENC9cqkryWJ3mUow",
+  "olderPredecessor": "dpl_6vyZnCpk52eYmJ3W1uXDDvChaa37",
+  "candidateCheckpoint": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/CHECKPOINT.json",
+  "candidateCheckpointSha256AtObservation": "d9731c9af1bdc11bc3ba4b3efb04ca9af12788b8020a3512d8a61caee9282e6c",
+  "candidateAtObservation": {
+    "schema": "soulidity.pack-production-checkpoint.v1",
+    "updatedAt": "2026-11-17T17:19:50.796Z",
+    "source": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/source",
+    "sourceBranch": "codex/pack-wardrobe-production-20261117",
+    "baselineCommit": "e8afd0a",
+    "sourceOrigin": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-h5-website-journeys-20261110.ZbGx7SYt/source",
+    "productCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+    "firstAcceptance": "ffe1b27",
+    "secondAcceptance": "c1a0ab2",
+    "status": "IMPLEMENTING",
+    "deployed": false,
+    "trueWalletAccepted": false,
+    "owners": {
+      "frontend": "01a148ad-a1f7-7c90-972e-73f22405bb81",
+      "runtimePack": "01a14990-fcef-7300-803f-ec769f9f04de",
+      "wardrobeContract": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
+      "wardrobeUi": "01a14990-feee-76e0-862a-3437225f666f",
+      "market": "01a14991-0105-78b0-b492-42aef68f1cba",
+      "release": "01a1c0dc-6642-7c71-899c-2b12c919a245"
+    },
+    "remaining": [
+      "Exact paired Runtime/wardrobe/market ABI and package graph",
+      "Soul-target Pack purchase and post-sale readback integration",
+      "Preserved wardrobe delivery manifest UI and legacy journal compatibility",
+      "Public showcase consent and owner-epoch closure",
+      "Production build and independent hosted readback",
+      "Holder-signed mainnet rollout and two-wallet acceptance"
+    ]
+  },
+  "currentPublicConfigSha256": "6421f36323e4c0f9c07986d3f5328e2ace4af09a9e70285f21928eade4704a64",
+  "currentFlags": {
+    "current": {
+      "soulidityOriginalPackageId": "0x5c931c4db6e00bbf8e979a2e5dd86894146e71a6882338700f513d3e60b2027e",
+      "soulidityCallablePackageId": "0x5c931c4db6e00bbf8e979a2e5dd86894146e71a6882338700f513d3e60b2027e",
+      "equipmentWritesEnabled": false,
+      "marketWritesEnabled": false
+    },
+    "p1": {
+      "soulidityOriginalPackageId": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9",
+      "soulidityCallablePackageId": "0x5e3e75de3e1f661ffcad9bd0d53f3ea97e2e48f0765d2b2d9532256806409bb9",
+      "equipmentWritesEnabled": false,
+      "marketWritesEnabled": false
+    }
+  },
+  "publicAbiCheckpoint": {
+    "sequenceNumber": 346281400,
+    "timestamp": "2026-11-17T17:22:30.989Z",
+    "epoch": {
+      "epochId": 1314
+    }
+  },
+  "independentEvidence": {
+    "mainnet-abi.json": {
+      "path": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/docs/role-runs/journey-entry/ecosystem-v2/production-2026-11-17/mainnet-abi.json",
+      "sha256": "0075dcf4b1a5b971cc9663d428a5a1764641bcf15708977bffa0a1b5dfafb162"
+    },
+    "simulation-p1-equipment-costs.json": {
+      "path": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/docs/role-runs/journey-entry/ecosystem-v2/production-2026-11-17/simulation-p1-equipment-costs.json",
+      "sha256": "a157306d9922cdac616f67a611693436acc0adc2c33149402585255e47d2d465"
+    },
+    "two-wallet-execution.md": {
+      "path": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/docs/role-runs/journey-entry/ecosystem-v2/production-2026-11-17/two-wallet-execution.md",
+      "sha256": "1ca775d9327edd80626ebe01d5f1160affb267dcf6d92c4b66495439946c82c9"
+    },
+    "signing-inputs.json": {
+      "path": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/docs/role-runs/journey-entry/ecosystem-v2/production-2026-11-17/signing-inputs.json",
+      "sha256": "ac5a77c6b2d2c62d8570f13ca16371273ed34f61a02b9d9504889e10b103ef46"
+    }
+  },
+  "pending": [
+    "Paired frontend/SDK/Move commits and tested ABI/type-origin graph",
+    "Explicit compatibility/migration for existing Souls, Items, wallet Pack passes and original requests",
+    "Exact staged artifact and public production config",
+    "Holder-reviewed mainnet rollout, registrations and activations",
+    "A/B public addresses, selected tradeable Soul and real Pack/item/admission test objects",
+    "Actual per-transaction currency, price, budget and simulation",
+    "Official hosted and holder-signed A/B acceptance on same deployment"
+  ],
+  "localRuntimeEvidence": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17",
+  "checksums": {
+    "README.md": "bfd04e36be3011237d79473eea566cd9685150d3034cad473304002b4cccffa2",
+    "SPEC.md": "24b63367871150ace57af43aacfb7e5a9ac01f656027c576d46780f8dd70ac75",
+    "baseline-current-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
+    "baseline-rollback-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
+    "current-expected.json": "a4b5a7af95b886741d640f9720382197eb1ced0651a7e10501736e52a587ccf1",
+    "immutable-current-browser-assets.json": "1c17588cdb4e18a515814d0c6c477a3b3ad0b598489303b5ade48321f8a442c6",
+    "official-assets-live.json": "7bfc61d8ab634c27cce34dfb5d7556f2cf5b6c66b5470815653eb69d61bb66ec",
+    "pack-pass-live-query.json": "7703c3e5f5458c4e239281fd49a07c5be63491dd15c377c620c285cb37fecba7",
+    "pack-pass-live.json": "5de6d0fa987d5b3fbf731f5fc426e04d7a19bb7f1d9488cafee9fe56a312a933",
+    "predecessor-browser-assets.json": "df806e574f1261c563cdfbe0a3d19ec7b7466317031c83bad00a5f143414e4c7",
+    "predecessor-expected.json": "a10e8a28d85f3ed207bb0ad5b44d6e8996696755a0c338897279565d6e6c02a9",
+    "read-browser-fingerprints.mjs": "279de6f5f4df38673dee3a660707adbd82dcc9aa8aa89a987eb9964101d8cd4f",
+    "vercel-project-live.json": "69d4bf30aa96889257964811768f5228e3e390b2242037c898e2e7e1b33bb690",
+    "verify-deployment.mjs": "3cf4e1aa1092e7d7c62752938203e83919d51c37871b875577fe69296bbdd896"
+  },
+  "browserBaselineMethod": {
+    "current": {
+      "script": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-h5-website-journeys-20261110.ZbGx7SYt/check-browser.mjs",
+      "sha256": "3cebde902b3c227c8f2052d1f5c8b79550926924c7929b3c78bc20499ef16292",
+      "command": "node check-browser.mjs https://www.soulidity.ai baseline-current"
+    },
+    "predecessor": {
+      "script": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17/check-release-baseline.mjs",
+      "sha256": "c02f28d73361c2ca840bbfef86f10f916ca3c41666962864a76ce34ba55ddc5a",
+      "difference": "Do not require six new homepage journeys on the historical predecessor; same nine pages at two widths",
+      "passedLog": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17/rollback-browser-corrected.log"
+    }
+  }
+}

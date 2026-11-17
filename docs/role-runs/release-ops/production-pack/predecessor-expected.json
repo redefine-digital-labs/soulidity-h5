@@ -1,0 +1,45 @@
+{
+  "entry": "/assets/index-CzeQZB6I.js",
+  "entrySha256": "a0be0856045e4e7abd8c1341678ef33170e0ef4abef1ce1e9b9d97f6309645a0",
+  "pages": [
+    {
+      "route": "/"
+    },
+    {
+      "route": "/create/gas"
+    },
+    {
+      "route": "/create/success"
+    },
+    {
+      "route": "/import/success"
+    },
+    {
+      "route": "/wrap-link/personal/success"
+    },
+    {
+      "route": "/wrap-link/collection"
+    },
+    {
+      "route": "/collections/create/success"
+    },
+    {
+      "route": "/market"
+    },
+    {
+      "route": "/my-souls"
+    },
+    {
+      "route": "/souls/0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59"
+    },
+    {
+      "route": "/souls/0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59/buy"
+    },
+    {
+      "route": "/souls/0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59/sell"
+    },
+    {
+      "route": "/resources"
+    }
+  ]
+}

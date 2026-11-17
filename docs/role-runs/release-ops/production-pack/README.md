@@ -1,0 +1,36 @@
+# 正式 Pack 发布接续
+
+2026-11-17 莫斯科时间约 20:09–20:29。本轮正式发布准备已完成现网与通道预检。配套前端、SDK 和合约正在各原责任任务实施，尚未收到可冻结的新候选，未切域名，未进行主网签名或提交。[范围与放行条件](SPEC.md) · [机器状态、来源与文件指纹](release-state.json)
+
+## 实查结果
+
+| 检查 | 本轮结果 |
+| --- | --- |
+| 正式官网 | `dpl_HDf7bk4wFT42ENC9cqkryWJ3mUow`，READY。正式域名 13 条路由及各路由资产全部匹配 11-10 冻结，入口 `index-CBtk3R9Y.js` / `d72e2baaa12d01872694c12e69d1ec7c5ec936d99008bc57419109ba3c87ade0`。当前不可变域名另行读回同一入口及 13 份路由资产。[官网指纹](official-assets-live.json) · [不可变部署指纹](immutable-current-browser-assets.json) |
+| 回退 | 前驱 `dpl_6vyZnCpk52eYmJ3W1uXDDvChaa37` READY。其不可变域名 13 条路由返回原入口 `index-CzeQZB6I.js` / `a0be0856045e4e7abd8c1341678ef33170e0ef4abef1ce1e9b9d97f6309645a0`。这是可达及身份验证，本轮无生产 alias 回退操作。新候选切换后首选回到切换前的 `dpl_HDf7…`，旧前驱单独保留。[回退指纹](predecessor-browser-assets.json) |
+| 基础界面 | 正式与前驱分别 18/18 个 1440/390 像素检查通过，覆盖首页、市场、Create、Import、Personal Join、Collection、My Souls、Resources、Community。均为隔离 Chromium 匿名检查。钱包登录后的资产加载、交易及动态索引尚需候选复验。[官网界面](baseline-current-browser.json) · [前驱界面](baseline-rollback-browser.json) |
+| 发布通道 | 现有 Vercel CLI 会话在 `soulidity-ai` 团队为 OWNER。项目 `prj_TkRy8sVX44TBPB71sDfN03vF1A7S`，项目名 clawnews，root `web`，Vite，Node 22.x，构建 `npm run build:vercel`，输出 `dist-spa`。两份部署都归属此项目。[只读权限与配置](vercel-project-live.json) |
+| 主网 Pack 能力 | 官方 GraphQL，checkpoint `346281400`，epoch `1314`。current Runtime `0x3756…102ca` 和 P1 Runtime `0x3c2d…83710` 均 v1。两份 `PackPassV8` 均有 holder、无 Soul/State 字段。`purchase_pack_pass_v8` 九参数不接收 Soul/State，真实的新规则需要配套合约实现。[精确 ABI 与字段](pack-pass-live.json) · [原查询](pack-pass-live-query.json) |
+| 当前写配置 | 现网归档的两套 Native 配置中 `equipmentWritesEnabled=false`、`marketWritesEnabled=false`。P1 scoped 配置没有 `privateLoadouts`。官网整份入口字节与冻结一致，配置源 SHA 及包标识见机器状态。 |
+
+独立验收提供的历史 P1 `create_equipment_v8` 严格模拟也已核指纹。精确 checkpoint `346280332`，未签名交易 SHA `159f59ba57da4428df8580a9d732dafa020a03583cdaf09f3ed0be52c665c9c4`，Gas 预算 50,000,000 MIST，模拟净 Gas 为 100,000 + 18,452,800 − 6,337,766 = **12,215,034 MIST**。该结果只证明旧 P1 装备创建可模拟成功。新 Pack、交割及升级费用按实际候选和真实对象重新组装，不沿用演示金额或此预算。原始证据路径与 SHA 记录在 [机器状态](release-state.json)。
+
+## 候选与接续
+
+唯一正式前端整合目录为 `/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/source`，分支 `codex/pack-wardrobe-production-20261117`，来源基线 `e8afd0a`。本轮观察 CHECKPOINT 为 `IMPLEMENTING`。正式工程独占此目录，配套责任线在各自隔离分支提供 SDK/Move 增量。[已验 H5 到正式工程映射](https://github.com/redefine-digital-labs/soulidity-h5/blob/a3e060fd5873f7db1f61827d3ab43a4a6bbe9baf/docs/role-runs/integration/ecosystem-v2/production-0d5e420/README.md)
+
+收到 CHECKPOINT / HANDOFF 后，发布线依 [SPEC](SPEC.md) 固定源归档、配置和整组包图，核存量对象兼容与明确迁移、独立回归及准确模拟，沿既有通道先建候选并读回不可变域名。主网升级、注册及 Gate 激活须取得持有人对精确交易的确认和实际回执，随后才开放依赖这些能力的正式写入口。公开橱窗若能独立放行，同样需真实权限、owner epoch 变化关闭及无副作用试穿的测试与制品证据。
+
+独立验收已建立 P00–P19 矩阵和逐笔执行单，并一次性请求本轮 A/B 公开地址及可交易 Soul。已有历史地址只用于只读诊断。本轮买 Pack、挂牌、同一 Soul 交割及撤销的新规则真钱包结果仍待验。
+
+## 复跑与现场边界
+
+`verify-deployment.mjs` 用匿名 curl GET 对照预期制品，成功退出才算全部匹配。`read-browser-fingerprints.mjs` 在隔离 Chromium 中使用 `credentials:omit` 执行同样的 GET，用于本机 TLS 传输不稳定时读回。例：
+
+```sh
+node verify-deployment.mjs www.soulidity.ai current-expected.json official-readback.json
+node read-browser-fingerprints.mjs clawnews-r2xdwzvfq-soulidity-ai.vercel.app current-expected.json immutable-readback.json
+node read-browser-fingerprints.mjs clawnews-1wbxo29cv-soulidity-ai.vercel.app predecessor-expected.json predecessor-readback.json
+```
+
+本机直接 gRPC 及部分 curl TLS 曾超时，相关日志保留在本任务 `outputs/pack-production-2026-11-17`；官方 GraphQL、Vercel 既有会话和隔离 Chromium 已完成所列成功读回。旧前驱首页没有新官网新增的六个旅程入口，初次套用新版首页断言失败后按前驱实际范围修正，18 项均通过。集成侧 Chrome 157 的市场超时与 My Souls Loading 是另一环境观察，候选须保留原场景复验；本表中的匿名成功不能替代登录后的完整验收。

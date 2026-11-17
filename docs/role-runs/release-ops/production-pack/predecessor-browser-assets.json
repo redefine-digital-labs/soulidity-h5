@@ -1,0 +1,103 @@
+{
+  "observedAt": "2026-11-17T17:25:08.118Z",
+  "host": "clawnews-1wbxo29cv-soulidity-ai.vercel.app",
+  "scope": "Anonymous GET in isolated Chromium with credentials omitted. No wallet, signing or state changes.",
+  "passed": true,
+  "entry": "/assets/index-CzeQZB6I.js",
+  "entrySha256": "a0be0856045e4e7abd8c1341678ef33170e0ef4abef1ce1e9b9d97f6309645a0",
+  "entryMatches": true,
+  "entryRequestId": "sfo1::2nnv6-1794936317715-0e96d9d851c0",
+  "pages": [
+    {
+      "route": "/",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::f29cb-1794936320480-641d36ee2d99"
+    },
+    {
+      "route": "/create/gas",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::6fv7m-1794936320480-6bf11726988b"
+    },
+    {
+      "route": "/create/success",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::bnvpw-1794936320480-0bf3f2a022ed"
+    },
+    {
+      "route": "/import/success",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::mn4xt-1794936320480-7f38565c24ec"
+    },
+    {
+      "route": "/wrap-link/personal/success",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::w8rtp-1794936320725-8d21083fb8d7"
+    },
+    {
+      "route": "/wrap-link/collection",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::vzlvg-1794936320721-9980738857ae"
+    },
+    {
+      "route": "/collections/create/success",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::6fv7m-1794936320721-082f8a95d2d0"
+    },
+    {
+      "route": "/market",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::bnvpw-1794936320721-5008ab175f18"
+    },
+    {
+      "route": "/my-souls",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::6q7ml-1794936321225-ac5ecb37b572"
+    },
+    {
+      "route": "/souls/0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::bnvpw-1794936321225-f62710fdb506"
+    },
+    {
+      "route": "/souls/0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59/buy",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::z5pb2-1794936321229-dacb76b2f730"
+    },
+    {
+      "route": "/souls/0x4faab55b4c56fb59a384b5cb52c6a0fa838eaa03f3570ecb0f26252ffa54ee59/sell",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::vzlvg-1794936321225-76da0492a384"
+    },
+    {
+      "route": "/resources",
+      "entry": "/assets/index-CzeQZB6I.js",
+      "entryMatches": true,
+      "routeSha256": "f6f3395295f81a4fda7a2761c7a214b9cd5d5844d6c5c0ae76bdee5d290f28ca",
+      "routeRequestId": "sfo1::97ss5-1794936324523-014b1ca186d0"
+    }
+  ]
+}
