@@ -54,7 +54,7 @@ export function Market({ section }) {
     <div className="section-line"><span>{matching.length} active {matching.length === 1 ? 'listing' : 'listings'}</span><Button size="sm" variant="ghost" onClick={() => app.act(() => {},'Market readback refreshed')}><RefreshCcw size={14}/> Refresh</Button></div>
     {tab === 'collections' && <Notice>Collection Right listings transfer royalty rights. Individual member Souls have their own listings.</Notice>}
     {tab === 'components' && <Notice>Standalone Components deliver to the buyer wallet. Equipment is managed separately on a compatible Soul.</Notice>}
-    {tab === 'packs' && <Notice>Expansion Packs grant wallet access to one Maker release. Independently owned Components have a separate market.</Notice>}
+    {tab === 'packs' && <Notice>Paid Packs apply to one compatible Soul. Free and included Pack access follow their own wallet and Maker rules.</Notice>}
     <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} />)}</div>
     {!matching.length && <section className="panel empty"><Search size={25}/><h3>No matching listings</h3><p>Change the search or filters to see other assets.</p></section>}
   </main>
@@ -150,7 +150,7 @@ export function MySouls({ section }) {
         <div className="tiles">{packs.map(p => <Tile key={p.id} title={p.name} badge="Wallet access" subtitle={heldPackPass(app.state,role,p.id)?.id || (p.creator === role ? 'Author access' : 'Included with Maker access')} to={'/so/pack/' + p.id} />)}
           {soulPacks.map(({soul,pack,pass}) => <Tile key={soul.id + '/' + pack.id} title={pack.name} badge="Paid Pack"
             subtitle={soul.name + ' · ' + soul.id + ' · ' + pass.id} to={'/so/wardrobe/' + soul.id + '/' + pack.id} />)}</div>
-        {!packs.length && !soulPacks.length && <Notice>Claim a free Pack or buy Pack for a compatible Soul.</Notice>}</section>}
+        {!packs.length && !soulPacks.length && <Notice>Claim a free Pack or buy a paid Pack for a compatible Soul.</Notice>}</section>}
       {tab === 'activity' && <section className="panel stack">
         <Row><h2>Activity and earnings</h2><span className="spacer"/><Button variant="gold" disabled={!revenue} onClick={() => app.request({
           key:'withdraw',kind:'withdraw',title:'Withdraw demo earnings',payload:{ amount: revenue, name:currency(revenue) },phases:[phase('Review earnings withdrawal',0,'withdraw')],
@@ -753,7 +753,7 @@ function WardrobeControls({ soul, initialPack }) {
     <div className="wardrobe-lower">
       <section className="panel stack">
         <h2>Pack content</h2>
-        <p className="muted">Paid Pack stays with this Soul. Free Pack access and Maker access depend on the wallet. Attaching and equipping are separate actions.</p>
+        <p className="muted">Paid Packs stay with this Soul. Free Pack access and Maker access depend on the wallet. Attaching and equipping are separate actions.</p>
         <Row><Button variant="outline" onClick={() => setPackOpen(!packOpen)}>{packOpen ? 'Close Pack access' : 'Browse Pack access'}</Button><Button variant="ghost" to="/so/market/packs">Find paid and free Packs</Button></Row>
         {packOpen && <>
           <Field label="Choose Expansion Pack" value={pack} options={[[ '', 'Select a Pack' ],...eligible.map(p => [p.id,p.name])]} onChange={setPack} />
