@@ -1,0 +1,18 @@
+{
+  "base": "d7345b1",
+  "productCommit": "5105ff79f33a6f8886a01cdc15fac691dbecdc05",
+  "scope": "Role 09 local H5 review artifact",
+  "archiveCommand": "git -c tar.umask=0022 archive --format=tar.gz 5105ff79f33a6f8886a01cdc15fac691dbecdc05 dist",
+  "archiveSha256": "19bf2f4bb1e7c3ae60377dd1797b22d7873afb6f40377cdb7c46865b77c1f3fc",
+  "httpSha256": {
+    "app.js": "267201fa6d1682ecc1a3339cb8cfe8f770aa310c1bc843006aa0f11e28df2f32",
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+  },
+  "legacyFixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+  "evidenceOrigin": {
+    "desktop": "http://127.0.0.1:18909/",
+    "mobile": "http://127.0.0.1:18910/",
+    "narrow": "http://127.0.0.1:18910/"
+  }
+}

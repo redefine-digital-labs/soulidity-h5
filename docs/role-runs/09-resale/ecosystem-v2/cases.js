@@ -3,13 +3,31 @@ const seller09 = 'OC Owner'
 const reader09 = 'NFT Holder'
 const maker09 = 'Maker Creator'
 const star09 = 'SOUL-DEMO-TINY'
-const h509 = 'H5 演示旅程 · 原型画面'
+const h509 = '历史 H5 规则 · 原型画面（05c0cea）'
 const native09 = '原生候选 · 设计待验'
 const starArt09 = 'oc-look-a.png'
 const wayArt09 = 'oc-wayfinder.png'
 
 // Each screen contains its wallet, action context, readback, and explicit destinations.
 const cases = [
+  { id:'M03.08', name:'付费 Pack 与衣柜随 Soul 交割', scope:'新 Pack 规则 · 更新原型', art:starArt09, steps:[
+    ['Owned → Manage → Wardrobe',seller09,'为已有兼容 Soul 购买付费 Pack。把准备交付的装备实际转入该 Soul，可穿戴，也可留在衣柜收纳。',[['Soul',star09],['Pack','PACK-ARCHIVE · 绑定此 Soul'],['当前穿戴','随交割保留']], [['准备挂牌',2],['先取回一件要留的装备','M03.09/1']]],
+    ['Owned → Sell',seller09,'核对买家将看到的同一交付清单。确认后锁定衣柜现状。',[['永久衣柜','MAKER-TINY · V1'],['付费 Pack','列 Pack 和 Pass'],['装备','列实例 ID、槽位、收纳、穿戴或永久绑定']], [['切换买家查看报价',3],['取消回到衣柜',1]]],
+    ['Market → Review purchase',buyer09,'核价并复核与卖家一致的交付清单，准备钱包请求。签后结果未知时查询原请求。',[['交付',star09],['报价','同一份挂牌快照'],['收件','Market Buyer']], [['Approve and continue','S10.06/1'],['报价已变','M03.09/2']]],
+  ] },
+  { id:'M03.09', name:'撤单取回后，买家复核新清单', scope:'新 Pack 规则 · 更新原型', art:starArt09, steps:[
+    ['Manage listing → Delist',seller09,'撤单解锁，原穿戴仍在。通过 Wardrobe 的 Return to wallet 取回想保留的一件，重新挂牌。',[['已取回','在原钱包保留'],['仍在收纳','随 Soul 交付']], [['以新清单挂牌','M03.08/2'],['查看买家待审核请求',2]]],
+    ['旧审核 · Review updated quote',buyer09,'挂牌和交付已变化，原请求无确认回执。打开同一 Soul，按新版报价和清单确认。',[['原请求','无付款、无交割']], [['打开最新报价','M03.08/3'],['回目录','cases']]],
+  ] },
+  { id:'S10.06', name:'同一 Soul 使用原 Pack', scope:'新 Pack 规则 · 更新原型', art:starArt09, steps:[
+    ['回执 → My Souls → Owned',buyer09,'从购买回执到 Owned 的同一 Soul。Manage 内打开衣柜并查收。',[['Soul',star09],['Owned 按钮','Manage · Sell'],['交付依据','原成交请求和交付清单']], [['Manage → Open Wardrobe',2],['旧钱包复核',3]]],
+    ['衣柜 · 已购 Pack 与装备',buyer09,'查看原穿戴、已转入衣柜的收纳实例和原 Paid Pack。选择 Pack 样式并应用，刷新后读回。',[['Pack','原 Pass · 无须再次购买'],['实例','按同一 Soul 和槽位查找']], [['历史撤销装备','S10.07/1'],['切回卖家检查',3]]],
+    ['卖家 My Souls → Components / Activity',seller09,'检查从衣柜取回的 Item 和记在原付款钱包的回执。旧 Manage 写入需切换到当前持有人。',[['原钱包','取回的实例、原付款回执及原挂牌'],['已出售','原 Soul、其衣柜装备和付费 Pack']], [['返回买家持仓',1],['回目录','cases']]],
+  ] },
+  { id:'S10.07', name:'历史撤销装备随原穿戴，卸下后禁再装', scope:'新 Pack 规则 · 更新原型', art:starArt09, steps:[
+    ['交割后衣柜 · 同一历史穿戴',buyer09,'看同一个 Item 仍实际穿在原槽位。打开卸下确认，提前说明当前准入不允许再次装备。',[['Gear','历史撤销实例仍在原槽'],['卸下','移到 Soul 衣柜收纳']], [['确认卸下',2],['保留当前穿戴','S10.06/2']]],
+    ['收纳 · 再装门禁',buyer09,'刷新后 Item 仍在同一衣柜中。复核 Select Style 被撤销门禁拦截，再从同一 Soul 使用 Pack。',[['新装','按当前准入重新校验'],['库存','同一 Item 仍在衣柜，没有复制']], [['使用原 Pack','S10.06/2'],['检查原交付','M03.08/3']]],
+  ] },
   { id:'M03.01', name:'仅买 Soul · 未开启衣柜', scope:h509, art:wayArt09, steps:[
     ['Market · Buy Soul', buyer09, '确认卖家、原对象、付款额与本体交付。衣柜未配置的 Soul 在交割后可由新持有人设置。', [['交付','同一 Soul、封面及已存在内容'],['钱包物件','独立 Item、Pass 读取各自的持有记录']], [['Review purchase',2],['返回市场','cases']]],
     ['审核付款', buyer09, '确认原请求并核对回执中的对象，或取消审核。', [['交付到','Market Buyer · My Souls → Owned']], [['Approve and continue',3],['Cancel review','M18.02/1']]],

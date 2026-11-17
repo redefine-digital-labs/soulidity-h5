@@ -4,6 +4,8 @@
 
 [7ff6408 冻结专项](frozen-check.md) · [逐屏可点击原型](index.html) · [状态和验收清单映射](coverage.md) · [集成与独立复验交接](handoff.md) · [浏览器记录与截图指纹](evidence/h5/results.json)
 
+本轮付费 Pack 与衣柜的交割规则见 [新版实施与证据](soul-pack-delivery/README.md)，对应交互从 [M03.08](index.html#M03.08/1) 开始。以下记录对应 05c0cea 或 7ff6408。
+
 ## 从入口走到可用结果
 
 本轮专项实测使用已发布 H5 `05c0cea16454531ff5a633e914e33830e9aaf287`（发布记录 `cc5cf99`）。本地 8848，Chrome 157.0.8103.78，每个组合从浏览器空上下文开始。HTTP 验证 app、theme、入口、catalog 和 manifest 五项指纹。UI 推进操作，另读本地账本核对对象、回执和费用。桌面走操作，390 / 320 核指定终态和关键控件。独立会话的演示流水编号可重合，以对象及旅程识别。

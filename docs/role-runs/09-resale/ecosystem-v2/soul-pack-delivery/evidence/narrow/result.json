@@ -1,0 +1,157 @@
+{
+  "origin": "http://127.0.0.1:18910/",
+  "browser": "157.0.8103.79",
+  "width": 320,
+  "fingerprint": {
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "app.js": "267201fa6d1682ecc1a3339cb8cfe8f770aa310c1bc843006aa0f11e28df2f32",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+  },
+  "runs": [
+    {
+      "id": "paid-pack",
+      "seller": "player",
+      "buyer": "buyer",
+      "soul": "SOUL-DEMO-TINY",
+      "pack": "PACK-ARCHIVE",
+      "pass": "PASS-00102",
+      "packReceipt": "REQ-00101",
+      "priorListing": "REQ-00109",
+      "delist": "REQ-00111",
+      "listing": "REQ-00113",
+      "staleBuy": "REQ-00110",
+      "sale": "REQ-00114",
+      "receipt": "REQ-00114/1/1",
+      "price": 11.25,
+      "manifest": {
+        "soulId": "SOUL-DEMO-TINY",
+        "wardrobe": true,
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "revision": 7,
+        "epoch": 0,
+        "items": [
+          {
+            "id": "ITEM-BODY-B",
+            "name": "Arctic Vanguard B",
+            "part": "body",
+            "wornIn": "body",
+            "bound": false
+          }
+        ],
+        "paidPacks": [
+          {
+            "packId": "PACK-ARCHIVE",
+            "passId": "PASS-00102",
+            "name": "Archive Expedition Pack"
+          }
+        ],
+        "worn": [
+          {
+            "slot": "body",
+            "name": "Body",
+            "selection": "b",
+            "itemId": "ITEM-BODY-B",
+            "style": "default",
+            "tint": null,
+            "label": "Arctic Vanguard B",
+            "styleLabel": null
+          },
+          {
+            "slot": "gear",
+            "name": "Gear",
+            "selection": "PACK-ARCHIVE",
+            "itemId": null,
+            "style": null,
+            "tint": null,
+            "label": "Archive Expedition Pack",
+            "styleLabel": null
+          }
+        ]
+      },
+      "historical": null,
+      "buyerPackUsedAfterRemoval": true,
+      "buyerPurchasedAgain": false,
+      "sellerRetained": "ITEM-GEAR-C",
+      "errors": []
+    },
+    {
+      "id": "revoked",
+      "seller": "player",
+      "buyer": "buyer",
+      "soul": "SOUL-DEMO-TINY",
+      "pack": "PACK-ARCHIVE",
+      "pass": "PASS-00110",
+      "packReceipt": "REQ-00109",
+      "priorListing": "REQ-00116",
+      "delist": "REQ-00118",
+      "listing": "REQ-00120",
+      "staleBuy": "REQ-00117",
+      "sale": "REQ-00121",
+      "receipt": "REQ-00121/1/1",
+      "price": 11.25,
+      "manifest": {
+        "soulId": "SOUL-DEMO-TINY",
+        "wardrobe": true,
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "revision": 7,
+        "epoch": 0,
+        "items": [
+          {
+            "id": "ITEM-00105",
+            "name": "06 C03 Revocation Signal",
+            "part": "gear",
+            "wornIn": "gear",
+            "bound": false
+          },
+          {
+            "id": "ITEM-BODY-B",
+            "name": "Arctic Vanguard B",
+            "part": "body",
+            "wornIn": null,
+            "bound": false
+          }
+        ],
+        "paidPacks": [
+          {
+            "packId": "PACK-ARCHIVE",
+            "passId": "PASS-00110",
+            "name": "Archive Expedition Pack"
+          }
+        ],
+        "worn": [
+          {
+            "slot": "body",
+            "name": "Body",
+            "selection": "a",
+            "itemId": null,
+            "style": null,
+            "tint": null,
+            "label": "Archive Courier A",
+            "styleLabel": null
+          },
+          {
+            "slot": "gear",
+            "name": "Gear",
+            "selection": "owned-ITEM-00105",
+            "itemId": "ITEM-00105",
+            "style": "ec333eb4",
+            "tint": null,
+            "label": "06 C03 Revocation Signal",
+            "styleLabel": "Teal signal"
+          }
+        ]
+      },
+      "historical": {
+        "product": "PRODUCT-00102",
+        "item": "ITEM-00105",
+        "revoke": "REQ-00108"
+      },
+      "buyerPackUsedAfterRemoval": true,
+      "buyerPurchasedAgain": false,
+      "sellerRetained": "ITEM-GEAR-C",
+      "errors": []
+    }
+  ]
+}
