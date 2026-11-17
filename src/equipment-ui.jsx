@@ -342,8 +342,6 @@ export function PackOffer({ id, market = false, targetId }) {
               [soul.id,soul.name + ' · V' + (soul.makerVersion || '—') + (soulPackPass(soul,id) ? ' · Pack owned' : '')])]} value={target?.id || ''} onChange={value => app.nav('/so/pack/' + id + (value ? '/' + value : ''))}/>}
           {targetIssue && <div className="stack compact">
             <Notice variant="warning">{targetIssue}</Notice>
-            {!target.equipment && target.makerId === pack.makerId && target.makerVersion === (pack.makerVersion ?? 1)
-              && <Button variant="outline" to={'/so/wardrobe/' + target.id}>Set up this Soul's wardrobe</Button>}
           </div>}
           {target && !targetIssue && (target.price != null ? <>
             <Notice>This Soul is listed for sale. Delist it before buying or wearing Pack styles.</Notice>

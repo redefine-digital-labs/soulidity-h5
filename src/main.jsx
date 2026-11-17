@@ -12,7 +12,7 @@ import { Navbar } from './vendor/soulidity-navbar'
 import { FlowBar } from './vendor/flow-bar'
 import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
 
-import { equipmentSlots, isPaidPack, soulPackCompatible } from './equipment'
+import { equipmentSlots, isPaidPack, soulPackCompatible, soulPackPass } from './equipment'
 import scenes from './journey-scenes.json'
 
 const names = Object.entries(roles)
@@ -287,7 +287,7 @@ function resultLinks(record, state) {
     || record.returnTo?.match(/^\/so\/soul\/[^/]+\/[^/]+\/([^/]+)$/)?.[1]
   const pack = packId && state.packs.find(candidate => candidate.id === packId)
   const soul = ownerAsset(state,'soul',r.soulId || (record.payload.type === 'soul' && r.assetId))
-  const canContinue = pack?.status === 'Published' && !pack.offerPaused && isPaidPack(pack)
+  const canContinue = pack && isPaidPack(pack) && (soulPackPass(soul,pack.id) || pack.status === 'Published' && !pack.offerPaused)
     && state.connected && soul?.owner === state.role && soul.price == null && soulPackCompatible(pack,soul)
   const packLinks = canContinue ? [['Continue to Pack offer','/so/pack/' + pack.id + '/' + soul.id]] : []
   if (r.productId) return [...(r.assetId ? [['Open issued Item','/so/item/' + r.assetId],['Wallet Components','/so/mine/components']] : []),
