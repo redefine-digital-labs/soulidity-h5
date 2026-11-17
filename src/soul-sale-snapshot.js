@@ -33,8 +33,8 @@ export function soulSaleSnapshot(state, soul) {
     const styles = item?.styles?.length ? item.styles : sourceItem?.styles || []
     const chosen = styles.find(style => style.id === soul.equippedStyles?.[slot.key]) || styles[0]
     const cover = chosen?.asset || item?.cover || packStyle?.asset
-    return { key:slot.key,partKey:slot.partKey,visible:slot.visible,
-      items:cover ? [{ id:selection,styles:[chosen || { id:'default',asset:cover }] }] : [] }
+    return { key:slot.key,partKey:slot.partKey,visible:slot.visible !== false,
+      items:cover ? [{ id:selection,styles:[structuredClone(chosen || { id:'default',asset:cover })] }] : [] }
   })
   return {
     id:soul.id,name:soul.name,cover:soul.cover,ocId:soul.ocId,makerId:soul.makerId,makerVersion:soul.makerVersion,
