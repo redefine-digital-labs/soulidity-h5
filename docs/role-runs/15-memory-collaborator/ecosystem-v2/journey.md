@@ -407,6 +407,20 @@ H5 已核对；含待实现交互。入口 `/requests`。 [本轮实测和已知
 **验收** · 旧回执可由付款钱包查阅，打开同一 Memory 时须重判资格。新 owner 仍可读回正文；旧读者无新增扣款。
 
 
+### C09.09 · 签后结果未知期间换手
+
+角色稿使用冻结 H5 `7ff6408` 的三个钱包结果。入口为同一 Soul 的 Memory，原请求由原准备钱包在 Saved requests 查询。 [冻结版实测](restart-2026-11-17.md)
+
+| 画面及操作者 | 操作与去向 | 状态与结果 |
+| --- | --- | --- |
+| [1 · Market Buyer 追加确认](prototype/index.html#C09.09/1) | **Sign · result unknown** → 第 2 屏 | 旧持有期 0 的原请求待读回，签名引用是查询依据。 |
+| [2 · Market Buyer 的旧请求](prototype/index.html#C09.09/2) | **Query original transaction** → 第 3 屏 | OC Owner 在持有期 1 已重新授予追加，查询仍用原准备钱包和原签名引用。 |
+| [3 · 原请求失败](prototype/index.html#C09.09/3) | **结束原请求 → 返回 Memory** → 第 4 屏 | 持有期不匹配，零确认、零新增扣款。 |
+| [4 · 新追加](prototype/index.html#C09.09/4) | **Append memory** → 第 5 屏 | 当前有效的 Grant 用来提交新请求。 |
+| [5 · 新追加审核](prototype/index.html#C09.09/5) | **Approve and continue** → 第 6 屏 | 核对同一 Soul、正文及 0.02 demo USDC。 |
+| [6 · 新追加回执](prototype/index.html#C09.09/6) | **Open Memory → 切到新持有人** → 第 7 屏 | 新请求独立确认，回到同一 Soul。 |
+| [7 · OC Owner 读回](prototype/index.html#C09.09/7) | 展开 **Memory 2** | 读到新正文，较早确认的 Memory 1 仍在。 |
+
 ## C11 · 有限能力的代理
 
 本组反向与恢复入口 · [越权](prototype/index.html#C11.03/1) · [原执行查询](prototype/index.html#C11.05/1) · [撤销和退出](prototype/index.html#C11.06/1) · [轮换凭证](prototype/index.html#C11.07/1)

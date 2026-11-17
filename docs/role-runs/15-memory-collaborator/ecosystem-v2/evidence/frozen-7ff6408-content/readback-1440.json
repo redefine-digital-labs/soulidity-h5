@@ -1,0 +1,78 @@
+{
+  "build": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+  "archiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+  "origin": "http://127.0.0.1:8925/",
+  "width": 1440,
+  "timezone": "Europe/Moscow",
+  "checks": {
+    "revoke": {
+      "readingGrant": "REQ-00101",
+      "appendGrant": "REQ-00103",
+      "confirmed": "REQ-00105",
+      "revokeRequest": "REQ-00108",
+      "rejected": {
+        "id": "REQ-00107",
+        "signed": "REQ-00107/1/1",
+        "requestEpoch": 0,
+        "status": "failed",
+        "why": "The append-memory grant has expired or changed."
+      },
+      "priorHistoryReadable": true,
+      "appendRestricted": true,
+      "remainingGrantRecords": 1,
+      "epoch": 0,
+      "collaboratorBalance": 99.98
+    },
+    "expiry": {
+      "readingGrant": "REQ-00101",
+      "appendGrant": "REQ-00103",
+      "confirmed": "REQ-00105",
+      "rejected": {
+        "id": "REQ-00107",
+        "signed": "REQ-00107/1/1",
+        "requestEpoch": 0,
+        "status": "failed",
+        "why": "The append-memory grant has expired or changed."
+      },
+      "priorHistoryReadable": true,
+      "appendRestricted": true,
+      "remainingGrantRecords": 2,
+      "epoch": 0,
+      "collaboratorBalance": 99.98
+    },
+    "sale": {
+      "id": "SOUL-WAYFINDER",
+      "paid": "REQ-00104",
+      "confirmed": "REQ-00106",
+      "sale": "REQ-00109",
+      "newGrant": "REQ-00110",
+      "rejected": {
+        "id": "REQ-00108",
+        "signed": "REQ-00108/1/1",
+        "requestEpoch": 0,
+        "status": "failed",
+        "why": "Soul ownership changed."
+      },
+      "fresh": "REQ-00112",
+      "priorOwner": "Maker Creator",
+      "currentOwner": "OC Owner",
+      "collaborator": "Market Buyer",
+      "priorEpoch": 0,
+      "currentEpoch": 1,
+      "historyCountAtSale": 2,
+      "historyCountAfterNewWrite": 3,
+      "originalPurchaseReceipts": 1,
+      "balanceAfterOldQuery": 97.48,
+      "balanceAfterNewWrite": 97.46
+    }
+  },
+  "screenshots": [
+    "1440-revoke-original-query.png",
+    "1440-expiry-original-query.png",
+    "1440-sale-old-paid-receipt.png",
+    "1440-sale-current-read-denied.png",
+    "1440-sale-old-epoch-query.png"
+  ],
+  "errors": [],
+  "browser": "157.0.8103.79"
+}

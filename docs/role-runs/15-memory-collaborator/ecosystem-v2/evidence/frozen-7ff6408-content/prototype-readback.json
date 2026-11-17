@@ -1,0 +1,25 @@
+{
+  "browser": "157.0.8103.79",
+  "flow": "C09.09",
+  "checks": [
+    {
+      "width": 1440,
+      "steps": 7,
+      "object": "SOUL-WAYFINDER",
+      "endWallet": "OC Owner"
+    },
+    {
+      "width": 390,
+      "steps": 7,
+      "object": "SOUL-WAYFINDER",
+      "endWallet": "OC Owner"
+    },
+    {
+      "width": 320,
+      "steps": 7,
+      "object": "SOUL-WAYFINDER",
+      "endWallet": "OC Owner"
+    }
+  ],
+  "errors": []
+}

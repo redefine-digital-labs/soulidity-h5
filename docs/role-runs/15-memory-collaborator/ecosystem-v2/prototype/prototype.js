@@ -64,10 +64,10 @@ function check(labelText, checked) {
 function notice(message) {
   return element('p', message, 'notice rounded-[10px] px-4 py-3 text-sm border bg-purple/10 border-purple/30')
 }
-function showHistory(text) {
+function showHistory(text, label) {
   const detail = element('details', '', 'preview-detail')
   detail.open = true
-  detail.append(element('summary', 'Memory 1 · 原正文样例'), element('pre', text))
+  detail.append(element('summary', label || 'Memory 1 · 原正文样例'), element('pre', text))
   return detail
 }
 function updateHash(id,index,outcome) {
@@ -145,7 +145,7 @@ function render() {
   }
   if (current.preview) {
     const text = drafts.get(journey.id) || current.preview
-    if (current.view==='history') scene.append(showHistory(text))
+    if (current.view==='history') scene.append(showHistory(text,current.versionLabel))
     else {
       const preview = element('details','','preview-detail')
       preview.open = true

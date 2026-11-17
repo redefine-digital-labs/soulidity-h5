@@ -332,7 +332,12 @@ async function run() {
   }
 }
 
-run().catch(error => {
-  console.error(error)
-  process.exitCode = 1
-})
+if (require.main === module) {
+  run().catch(error => {
+    console.error(error)
+    process.exitCode = 1
+  })
+}
+
+module.exports = { append, back, button, confirm, creator, buyer, newOwner, digest, grant, heading,
+  idOfRequest, ledger, locked, readScope, request, role, saved, soul, soulPath, tab, visible, wayfinder }
