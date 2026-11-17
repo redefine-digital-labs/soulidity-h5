@@ -1,0 +1,491 @@
+{
+  "date": "2026-11-17",
+  "scope": "Role 02 targeted verification against frozen 7ff6408 historical wardrobe and Pack custody semantics",
+  "origin": "http://127.0.0.1:8954/",
+  "entry": "/journeys/index.html#02-uploader",
+  "roleHandoffs": [
+    "/journeys/index.html#07-wearer/receipt-wallet?from=05-item-author/receipt",
+    "/journeys/index.html#10-oc-grow/wardrobe?from=02-uploader/equipped"
+  ],
+  "productCommit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+  "freezeRecordCommit": "727ee8b",
+  "freezeArchiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+  "fingerprints": {
+    "app.js": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "journeys/index.html": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "journeys/catalog.json": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+    "journeys/manifest.json": "a46b3573b2923739ec11e451c32507e83846fffe0f41ff906bb005665604cfe2"
+  },
+  "browser": "157.0.8103.79",
+  "runs": [
+    {
+      "width": 1440,
+      "steps": [
+        "cancelled before request, persisted draft, two-phase enable, replace, remove and equip same Soul",
+        "02→10 via catalog kept same asset, current equipment, original soul.md bytes and visible memory",
+        "Market Buyer published and issued External Item for the exact published upload V1 / Trail signal to OC Owner",
+        "07 entered via issuance handoff and equipped the exact instance on the same upload Soul; 10 read back the same instance after reopening"
+      ],
+      "shots": [
+        {
+          "file": "d-01-owned-wardrobe-off.jpg",
+          "sha256": "ffb0bacd12485cb78dac7c90d98f6791809986bab0cb16a31c28a9702431472a",
+          "route": "#/so/soul/SOUL-00102/wardrobe",
+          "width": 1440
+        },
+        {
+          "file": "d-02-review-permanent.jpg",
+          "sha256": "746c5f14522ce4f3e9411f7a1f19e766dc38cdc27fe83bcd85134876b0a54f71",
+          "route": "#/so/wardrobe-setup/SOUL-00102",
+          "width": 1440
+        },
+        {
+          "file": "d-03-layer-storage.jpg",
+          "sha256": "f5abac79f5f0904e4b315ed49ade602cdfe42aa240ef26a7a8689980178729aa",
+          "route": "#/request/REQ-00103",
+          "width": 1440
+        },
+        {
+          "file": "d-04-try-on.jpg",
+          "sha256": "174de2a793c6027330ce5d62e63e63d17d7bf421a623ac3622fbe816895f56e8",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 1440
+        },
+        {
+          "file": "d-05-equipped.jpg",
+          "sha256": "b49f07732871f30f2d630bd61fa4ae149cde3b6b7fc98a383d13ba1a346194ea",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 1440
+        },
+        {
+          "file": "d-06-empty.jpg",
+          "sha256": "f6a46df7d649dddb90a2a6a3ccce359f4615c46e1b60b17401eb9d0852769d9e",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 1440
+        },
+        {
+          "file": "d-07-handoff.jpg",
+          "sha256": "0761d41ab078e75729ca2c5b587674c9096ad6b7361ce602201c19c46b0bfe11",
+          "route": "#/so/soul/SOUL-00102/wardrobe",
+          "width": 1440
+        },
+        {
+          "file": "d-08-private-source.jpg",
+          "sha256": "1286b453f15ee2cf3d7041050ff4664c3602b6e2a704325d7416f093e1d0f18c",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 1440
+        },
+        {
+          "file": "d-09-base-policy-disabled.jpg",
+          "sha256": "316a5358cbbd5245a05d0474d2758bcae0a020a85a3880c0a6d52917600c1bc0",
+          "route": "#/ac/items/MAKER-00104/v1",
+          "width": 1440
+        },
+        {
+          "file": "d-10-external-review.jpg",
+          "sha256": "3010d95bd8b8293a35838a119b5e4146a5071c6f210011cc405a400ba5b6c176",
+          "route": "#/ac/items/MAKER-00104/v1",
+          "width": 1440
+        },
+        {
+          "file": "d-11-item-receipt.jpg",
+          "sha256": "1991535be3b418983bdc18f636770fcb352ddf8879ef2f0b34ceb6b255282f8d",
+          "route": "#/request/REQ-00111",
+          "width": 1440
+        },
+        {
+          "file": "d-12-compatibility.jpg",
+          "sha256": "0c6d912c59ee03fb42056c6a1a9d40d9e50d7cb803ed83b8f21f3644f70fc6e2",
+          "route": "#/so/item/ITEM-00112",
+          "width": 1440
+        },
+        {
+          "file": "d-13-instance-try-on.jpg",
+          "sha256": "97e132bce693c9a015a6c605755af1644839cc4e241048e74f465fc43dfdf429",
+          "route": "#/so/wardrobe/SOUL-00102/ITEM-00112",
+          "width": 1440
+        },
+        {
+          "file": "d-14-instance-equipped.jpg",
+          "sha256": "16ff240bf2b9594b2eba1c7531f1627a939acfe36d916e1f59caab13a54c7d67",
+          "route": "#/so/wardrobe/SOUL-00102/ITEM-00112",
+          "width": 1440
+        },
+        {
+          "file": "d-15-role10-same-component.jpg",
+          "sha256": "709c49ce0523236807435024260090834761b6ffef5082dd0c321175e54da6cc",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 1440
+        }
+      ],
+      "errors": [],
+      "create": {
+        "id": "REQ-00101",
+        "soul": "SOUL-00102",
+        "oc": "OC-00102",
+        "state": "STATE-00102",
+        "coverReferenceSHA256": "3e7a9ac1db582da8de7e1ec0acb2ab2c975a0188878bfcc6d375fe9a26a81f93",
+        "receipts": [
+          {
+            "ref": "REQ-00101/1/1",
+            "actor": "player",
+            "action": "Review storage cost",
+            "kind": "create",
+            "amount": 0.04,
+            "at": "2026-11-17T05:37:32.623Z",
+            "requestId": "REQ-00101",
+            "asset": "—"
+          },
+          {
+            "ref": "REQ-00101/2/1",
+            "actor": "player",
+            "action": "Create Soul",
+            "kind": "create",
+            "amount": 0.06,
+            "at": "2026-11-17T05:37:32.656Z",
+            "requestId": "REQ-00101",
+            "asset": "SOUL-00102"
+          }
+        ]
+      },
+      "setup": {
+        "id": "REQ-00103",
+        "source": "MAKER-00104",
+        "initial": 1,
+        "replaced": 2,
+        "empty": 3,
+        "reequipped": 4,
+        "receipts": [
+          {
+            "ref": "REQ-00103/1/1",
+            "actor": "player",
+            "action": "Review layer storage",
+            "kind": "enableWardrobe",
+            "amount": 0.04,
+            "at": "2026-11-17T05:37:33.340Z",
+            "requestId": "REQ-00103",
+            "asset": "SOUL-00102"
+          },
+          {
+            "ref": "REQ-00103/2/1",
+            "actor": "player",
+            "action": "Create equipment state for this Soul",
+            "kind": "enableWardrobe",
+            "amount": 0.06,
+            "at": "2026-11-17T05:37:33.390Z",
+            "requestId": "REQ-00103",
+            "asset": "SOUL-00102"
+          }
+        ]
+      },
+      "sourceActivation": {
+        "id": "REQ-00108",
+        "results": {
+          "makerId": "MAKER-00104",
+          "version": 1,
+          "soulId": "SOUL-00102"
+        },
+        "independentItemPolicy": false
+      },
+      "component": {
+        "publisher": "Market Buyer",
+        "recipient": "OC Owner",
+        "productId": "PRODUCT-00110",
+        "itemId": "ITEM-00112",
+        "part": "part-354f2dc2",
+        "displayPart": "Trail signal",
+        "publishRequest": "REQ-00109",
+        "publishReceipts": [
+          {
+            "ref": "REQ-00109/1/1",
+            "actor": "buyer",
+            "action": "Register and store the PNG sources",
+            "kind": "publishItemProduct",
+            "amount": 0.04,
+            "at": "2026-11-17T05:37:34.706Z",
+            "requestId": "REQ-00109",
+            "asset": "MAKER-00104"
+          },
+          {
+            "ref": "REQ-00109/2/1",
+            "actor": "buyer",
+            "action": "Publish Product definition",
+            "kind": "publishItemProduct",
+            "amount": 0.06,
+            "at": "2026-11-17T05:37:34.739Z",
+            "requestId": "REQ-00109",
+            "asset": "MAKER-00104"
+          }
+        ],
+        "issueRequest": "REQ-00111",
+        "issueReceipts": [
+          {
+            "ref": "REQ-00111/1/1",
+            "actor": "buyer",
+            "action": "Issue owned Item",
+            "kind": "issueItem",
+            "amount": 0.04,
+            "at": "2026-11-17T05:37:34.889Z",
+            "requestId": "REQ-00111",
+            "asset": "ITEM-00112"
+          }
+        ],
+        "equipRequest": "REQ-00113",
+        "equipReceipts": [
+          {
+            "ref": "REQ-00113/1/1",
+            "actor": "player",
+            "action": "Equip component",
+            "kind": "equip",
+            "amount": 0.02,
+            "at": "2026-11-17T05:37:35.373Z",
+            "requestId": "REQ-00113",
+            "asset": "SOUL-00102"
+          }
+        ],
+        "revision": 5,
+        "instanceWallet": "player"
+      },
+      "characterSHA256": "7ff990ed8af8db09e109f474b323cf313a8bd6383aaa4bb5f58a40b98d3069c8",
+      "memoryInputSHA256": "f35e558c6d478cc5976b0a05b6293ee5bd5645cbcdeb3aefebee44251283176d"
+    },
+    {
+      "width": 390,
+      "steps": [
+        "cancelled before request, persisted draft, two-phase enable, replace, remove and equip same Soul",
+        "02→10 via catalog kept same asset, current equipment, original soul.md bytes and visible memory",
+        "Market Buyer published and issued External Item for the exact published upload V1 / Trail signal to OC Owner",
+        "07 entered via issuance handoff and equipped the exact instance on the same upload Soul; 10 read back the same instance after reopening"
+      ],
+      "shots": [
+        {
+          "file": "m-01-owned-wardrobe-off.jpg",
+          "sha256": "4f57818f886a1b17208e82e439eb26a619f28b5b930e842ee002bbe6d2278e75",
+          "route": "#/so/soul/SOUL-00102/wardrobe",
+          "width": 390
+        },
+        {
+          "file": "m-02-review-permanent.jpg",
+          "sha256": "2eb33fbcce0dd26a3cba43574c749de98301127cdcb0210fd6f878fa61760728",
+          "route": "#/so/wardrobe-setup/SOUL-00102",
+          "width": 390
+        },
+        {
+          "file": "m-02-review-permanent-320.jpg",
+          "sha256": "e9bad22f6847447fb1827f46bed1033bcfa0580eef732fe577692334d60342f2",
+          "route": "#/so/wardrobe-setup/SOUL-00102",
+          "width": 320
+        },
+        {
+          "file": "m-03-layer-storage.jpg",
+          "sha256": "d51aa56819c6547606f33241a8ef16fea788100204ec99b913e6183926b3c95c",
+          "route": "#/request/REQ-00103",
+          "width": 390
+        },
+        {
+          "file": "m-04-try-on.jpg",
+          "sha256": "6bfb638eb1754f7db6c9494b98db2847e549df98af1556b3f96a3cd14866db39",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 390
+        },
+        {
+          "file": "m-05-equipped.jpg",
+          "sha256": "c5911edc690895b2f7acb93d28ea9fbf1f10e1a679a99b3ae66b050fe5fa84e4",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 390
+        },
+        {
+          "file": "m-06-empty.jpg",
+          "sha256": "c810fbe781df1d732db1c99785190628b8054f9b2fc8aedaf9ae6f37cfc61a80",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 390
+        },
+        {
+          "file": "m-07-handoff.jpg",
+          "sha256": "31c3181a7ef285f26745ba70e13338849c3fa9835a2669c4c5fb435eb0dd291f",
+          "route": "#/so/soul/SOUL-00102/wardrobe",
+          "width": 390
+        },
+        {
+          "file": "m-08-private-source.jpg",
+          "sha256": "090c5d0a40ba770f43b90c3ab74c823f3afa7d062cfbf0b362e60b6e07d225e1",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 390
+        },
+        {
+          "file": "m-09-base-policy-disabled.jpg",
+          "sha256": "91528277a2e71e42443d1723908769f17982f5b8863148bffdc43aee2fe05fe5",
+          "route": "#/ac/items/MAKER-00104/v1",
+          "width": 390
+        },
+        {
+          "file": "m-10-external-review.jpg",
+          "sha256": "88646eb80fb0cbc07faf0ddee36b6cd5d4a88484ce29ccf73eb494666fff1f6a",
+          "route": "#/ac/items/MAKER-00104/v1",
+          "width": 390
+        },
+        {
+          "file": "m-11-item-receipt.jpg",
+          "sha256": "d59c5cc744285b0de576330f223fe7a83abfa45e892e2a93ecc64ec079671e60",
+          "route": "#/request/REQ-00111",
+          "width": 390
+        },
+        {
+          "file": "m-12-compatibility.jpg",
+          "sha256": "69b6d5d415148e8dba9b64013e42ab45cde68c9462dd708c93d07878b1f521b0",
+          "route": "#/so/item/ITEM-00112",
+          "width": 390
+        },
+        {
+          "file": "m-13-instance-try-on.jpg",
+          "sha256": "d2769cbcfec9b2dc18183e2e857e8eafbe03ef3ff213f10c94b6d313a9fa1bf3",
+          "route": "#/so/wardrobe/SOUL-00102/ITEM-00112",
+          "width": 390
+        },
+        {
+          "file": "m-14-instance-equipped.jpg",
+          "sha256": "f6c0e048a6291d1734da6361aacbf766eb34cd1f346a66d57d49bf36198c2887",
+          "route": "#/so/wardrobe/SOUL-00102/ITEM-00112",
+          "width": 390
+        },
+        {
+          "file": "m-15-role10-same-component.jpg",
+          "sha256": "f1e755af38a0589810ca424f7fab0d1b5d14ae6c484a300aa76df91f6a3ded97",
+          "route": "#/so/wardrobe/SOUL-00102",
+          "width": 390
+        }
+      ],
+      "errors": [],
+      "create": {
+        "id": "REQ-00101",
+        "soul": "SOUL-00102",
+        "oc": "OC-00102",
+        "state": "STATE-00102",
+        "coverReferenceSHA256": "879d03ab6b6ba98ce17b2ff404dc45a2cc25e5dd9f05a4df9aed2ca8eb9f3967",
+        "receipts": [
+          {
+            "ref": "REQ-00101/1/1",
+            "actor": "player",
+            "action": "Review storage cost",
+            "kind": "create",
+            "amount": 0.04,
+            "at": "2026-11-17T05:37:36.426Z",
+            "requestId": "REQ-00101",
+            "asset": "—"
+          },
+          {
+            "ref": "REQ-00101/2/1",
+            "actor": "player",
+            "action": "Create Soul",
+            "kind": "create",
+            "amount": 0.06,
+            "at": "2026-11-17T05:37:36.461Z",
+            "requestId": "REQ-00101",
+            "asset": "SOUL-00102"
+          }
+        ]
+      },
+      "setup": {
+        "id": "REQ-00103",
+        "source": "MAKER-00104",
+        "initial": 1,
+        "replaced": 2,
+        "empty": 3,
+        "reequipped": 4,
+        "receipts": [
+          {
+            "ref": "REQ-00103/1/1",
+            "actor": "player",
+            "action": "Review layer storage",
+            "kind": "enableWardrobe",
+            "amount": 0.04,
+            "at": "2026-11-17T05:37:37.260Z",
+            "requestId": "REQ-00103",
+            "asset": "SOUL-00102"
+          },
+          {
+            "ref": "REQ-00103/2/1",
+            "actor": "player",
+            "action": "Create equipment state for this Soul",
+            "kind": "enableWardrobe",
+            "amount": 0.06,
+            "at": "2026-11-17T05:37:37.311Z",
+            "requestId": "REQ-00103",
+            "asset": "SOUL-00102"
+          }
+        ]
+      },
+      "sourceActivation": {
+        "id": "REQ-00108",
+        "results": {
+          "makerId": "MAKER-00104",
+          "version": 1,
+          "soulId": "SOUL-00102"
+        },
+        "independentItemPolicy": false
+      },
+      "component": {
+        "publisher": "Market Buyer",
+        "recipient": "OC Owner",
+        "productId": "PRODUCT-00110",
+        "itemId": "ITEM-00112",
+        "part": "part-1ea073db",
+        "displayPart": "Trail signal",
+        "publishRequest": "REQ-00109",
+        "publishReceipts": [
+          {
+            "ref": "REQ-00109/1/1",
+            "actor": "buyer",
+            "action": "Register and store the PNG sources",
+            "kind": "publishItemProduct",
+            "amount": 0.04,
+            "at": "2026-11-17T05:37:38.827Z",
+            "requestId": "REQ-00109",
+            "asset": "MAKER-00104"
+          },
+          {
+            "ref": "REQ-00109/2/1",
+            "actor": "buyer",
+            "action": "Publish Product definition",
+            "kind": "publishItemProduct",
+            "amount": 0.06,
+            "at": "2026-11-17T05:37:38.860Z",
+            "requestId": "REQ-00109",
+            "asset": "MAKER-00104"
+          }
+        ],
+        "issueRequest": "REQ-00111",
+        "issueReceipts": [
+          {
+            "ref": "REQ-00111/1/1",
+            "actor": "buyer",
+            "action": "Issue owned Item",
+            "kind": "issueItem",
+            "amount": 0.04,
+            "at": "2026-11-17T05:37:39.010Z",
+            "requestId": "REQ-00111",
+            "asset": "ITEM-00112"
+          }
+        ],
+        "equipRequest": "REQ-00113",
+        "equipReceipts": [
+          {
+            "ref": "REQ-00113/1/1",
+            "actor": "player",
+            "action": "Equip component",
+            "kind": "equip",
+            "amount": 0.02,
+            "at": "2026-11-17T05:37:39.561Z",
+            "requestId": "REQ-00113",
+            "asset": "SOUL-00102"
+          }
+        ],
+        "revision": 5,
+        "instanceWallet": "player"
+      },
+      "characterSHA256": "7ff990ed8af8db09e109f474b323cf313a8bd6383aaa4bb5f58a40b98d3069c8",
+      "memoryInputSHA256": "f35e558c6d478cc5976b0a05b6293ee5bd5645cbcdeb3aefebee44251283176d"
+    }
+  ]
+}

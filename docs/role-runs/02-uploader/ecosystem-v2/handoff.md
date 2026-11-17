@@ -62,3 +62,16 @@
 **A02 / A03 / A04。** 集成需交新冻结全站 H5 的 Git、制品 SHA-256、HTTP 入口与 app/entry/catalog 指纹，以及可执行的 02↔10、02→05/07 和重点组合入口。上传来源发布入口已经存在，仍缺对固定 V1 的资格提示，见 E02-H5-06。修复后从旧上传 V1 与可发行 V1 分别跑正反分支，同时复核创建时启用、已有 Soul 后开和挂牌入口。验收在新浏览器账本签收两轮结果，标明每条差异的修复提交。A06 待上下游与生产门禁各自签收。
 
 **E02-H5-06。** 上传 V1 成功发布后，衣柜显示「Publish equipment in Item Studio」且回执给「Open Item Studio」。进入后才看到 Base 独立实例化与 External 均无资格。建议在原衣柜与回执按精确版本说明是否可发，保留可读的 Item Studio 入口和未发布草稿的区分。发布旧 V1 与创建新 Maker Release 具有各自的资格变化，不能把新版本的策略应用到旧 Soul。[同版禁用实拍](prototype.html#s02-later-item)
+
+## 2026-11-17 接续
+
+台账角色 02 新增 S02.12。 `7ff6408` 的新账本已在同一自上传 `SOUL-00102` 上补齐独立 External Item 链路。OC Owner 先永久开启、再选择公开精确 `MAKER-00104 · V1`，Market Buyer 为 Trail signal 发 `ITEM-00112`，OC Owner 实装。此结果更新 J02/J04 在 `7ff6408` 的证据。11-15 的 E02-H5-06 保留为 `05c0cea` 历史。新版需分别说明私有尚不能作为发行目标、Base 策略关闭、已发布槽可走 External。避免展示会把用户引向错误版本的操作。[从创建开始](prototype.html#s02-external-start) · [本轮回执与指纹](continuation-2026-11-17.md)
+
+| 接收 | 从哪里继续 | 新冻结版的结果 |
+| --- | --- | --- |
+| 05 → 07 · J02/J04/J05/R05 | 此构建的目录 `#07-wearer/receipt-wallet?from=05-item-author/receipt` 进入 Components，按发行回执从 Market Buyer 切 OC Owner。保留生成的 Product、Item、Maker/Release/Part 和同一 Soul。 | 试穿先保留钱包归属。确认转入后，核 Item 归该 Soul，能穿戴或收纳。卸下到收纳仍归 Soul，取回钱包另有明确确认和回执。没有明确公开同意时现有私有样式继续可用，第三方发行提示缺少已发布来源。 |
+| 02 → 10 · R03/U02 | `#10-oc-grow/wardrobe?from=02-uploader/equipped`，用同一 OC Owner 在 Owned 打开原 ID。 | 永久衣柜、原封面、内容、当前穿戴及收纳分开读回。卡外继续只提供 Manage 和 Sell／Manage listing。02 回查原创建及启用回执。 |
+| 04/07/08 → 18/09 · R04/J06/J07/C01 | 使用明确兼容 Pack 的准确 Soul。在当前持有人和目标 Soul 均已核对后单独购买。同钱包第二只兼容 Soul 单独核资格。 | 付费 Pass 绑定目标 Soul。双钱包核对同一交付清单，衣柜内实际穿戴与收纳及付费 Pack 随 Soul，已取回或仍在钱包的实例由原钱包持有。买家用同一 Soul 使用 Pack，卖家查原回执。 |
+| 06/07/09/17/18 · R07/C03 | 用已穿戴且后被撤销的相同实例交割。保留一件收纳和一件取回作为对照。 | 交割后原穿戴可读。主动卸下后再次穿戴按当前准入判定，确认前提示后果。 |
+
+集成负责把新版入口、归属和回执冻结成同一份全站包，以 Git、归档 SHA-256、HTTP 应用及目录指纹、两钱包和可生成上列对象的步骤做首轮。验收用同一归档和独立账本完成二审，再按 A01–A05 更新 Drive。 `7ff6408` 的实装回执中 Item 仍归钱包。转入、收纳、取回、付费 Pass 随 Soul 的新规则需要新候选实跑。存量钱包 Pass 如何对应具体 Soul、费用及退款沿产品决定另评估。[已定 Pack 规则](https://github.com/redefine-digital-labs/soulidity-h5/blob/6942c3c/docs/ecosystem-roles/Soul-Pack-%E8%A1%A3%E6%9F%9C%E4%B8%8E%E4%BA%A4%E5%89%B2.md)

@@ -45,7 +45,8 @@
 | S02.08 | 真实来源/版本、托管、部署 Gate 或装备写能力未达放行 | 给清楚原因和普通 Create 或原资产只读入口；先获得部署与同 Soul 实写回执。原件待验。 | [生产分层门禁](prototype.html#p-layers) |
 | S02.09 | 用同钱包把已验证衣柜交给角色 10 | 角色目录接续同一对象，Owned → Manage → Wardrobe；原 ID 和修订 3 保留。H5 实跑。 | [交接](prototype.html#s02-handoff) · [接续 Owned](prototype.html#s02-handoff-owned) |
 | S02.10 | 首次收到普通自上传 Soul，日后从同一对象开启衣柜 | Owned → Manage → Wardrobe → Set up wardrobe。退出保留草稿，第二段确认才绑定私有 V1，仍用同一 Soul、OC、State、原封面及内容。 | [开启前](prototype.html#s02-later-off) · [不可逆审核](prototype.html#s02-later-review) |
-| S02.11 | 后开衣柜的自上传 Soul 需要独立装备 | 原上传素材可在该 Soul 换装。即使发布已绑定的上传 V1，独立 Base 发行与第三方 Product 在该 V1 仍受原策略限制。查同版兼容资格后交 05/06/07/17。 | [实际穿戴](prototype.html#s02-later-equipped) · [精确 V1](prototype.html#s02-later-item) |
+| S02.11 | 后开衣柜的自上传 Soul 需要独立装备 | 两版均可穿内含样式。私有来源缺已发布版本，独立 Base 还需该版允许实例化。旧 `05c0cea` 另拦该上传 V1 的 External。 `7ff6408` 发布精确 V1 后 External 可走 S02.12。 | [旧版](prototype.html#s02-later-item) · [私有](prototype.html#s02-external-private) · [Base 限制](prototype.html#s02-external-base) |
+| S02.12 | 自愿公开准确的上传 V1；另一钱包为匹配槽发布并发行 External Item | `7ff6408` 的 Market Buyer 发布 Product 后向 OC Owner 发同一 Item。07 从 Components 切收件钱包，入口仅列精确兼容目标。试穿不写，穿戴保存后同一上传 Soul 读回实例，10 重开验证。新版实物归属另验。 | [发行](prototype.html#s02-external-product) · [兼容性](prototype.html#s02-external-match) · [实装](prototype.html#s02-external-worn) |
 
 ## 同屏、不可达与范围外
 
@@ -68,9 +69,9 @@
 
 | 清单编号 | 本角色证据与边界 |
 | --- | --- |
-| R01、R03、J02 | S01.01、S02.01、S02.04–.07、S02.09–.11。对照创建时开启与已有 Soul 后开。前者随发行确认，后者有单独请求。固定底图、Maker Style 与独立 Item 分开，后开后的卸空、再装和 02→10 由本轮实拍支撑。J02 的独立装备端点须走准确版本及部位的实发实例。 |
+| R01、R03、J02 | S01.01、S02.01、S02.04–.07、S02.09–.12。对照创建时开启与已有 Soul 后开。固定底图、Maker Style 与独立 Item 分开。 `7ff6408` 的 J02 已在自上传 Soul 读到准确版本及槽的实发实例，双钱包 05→07 与 02→10 可重走。新规则的转入、收纳与取回仍待候选。 |
 | R02、U02、C06 | S01.01、S01.11、S02.09–.10。未挂牌卡只有 Manage / Sell，挂牌卡只有 Manage / Manage listing。挂牌后的只读、可改内容、撤单和恢复由 07、10、18 对同一 Soul 复验。 |
-| R05、J04、J05、J16 | S02.07、S02.11 提供已有衣柜、准确 V1 和空槽。05/06/07/17 回传 Product 发行、Item 收件、钱包持有、装备锁、卸下及同一实例的证据。 |
+| R05、J04、J05、J16 | S02.07、S02.11–.12 提供准确 V1、Product、Item、发行和实际占槽回执。07 与 17 在新版分别核钱包持有、转入该 Soul、收纳、穿戴与取回。06 提供独立历史撤销夹具。 |
 | R04、J06、J07、C01 | S01.11 与 S02.11 分别给挂牌入口与绑定来源。04/07/08/09/18 分别接续单持 Pass、已附加未用、实际已装三态，买方用同一 Soul 读回成品、可用性及权益。 |
 | R06、C02、R07、C03 | S02.01、S02.08、S02.11 给准确绑定。03/04/07/08 确认 V2 发布后旧 Soul 仍绑定 V1，分别试 V1/V2 Pack 和 Item。06/07/17 对同一外部 Product 分别查撤销前、已装保留、卸下、同版再装及转手。私有上传 V1 的禁用只能证明其原策略。 |
 | R08、J09、J13、C07 | S01.03–.10、S01.12、S01.16 与 S02.09 保留同钱包、原内容及请求。11 接坏档替换和导入来源，10 接原对象维护，09/15/16/18 接成交换代和原授权。角色 02 的原生创建文件上传不充当 OC 导入证据。 |

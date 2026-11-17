@@ -9,6 +9,7 @@ const shared = 'S01 · 原生建档';
 const recover = 'S01 · 权限与恢复';
 const layers = 'S02 · 图层与衣柜';
 const existing = 'S02 · 已有 Soul 后开';
+const compatible = 'S02 · 同一上传 Soul 实装独立装备';
 const production = '生产门禁 · 设计补图';
 
 const shots = [
@@ -63,6 +64,17 @@ const shots = [
   ['s02-later-empty',existing,'卸空后仍为永久衣柜','#/so/wardrobe/SOUL-00102','06-empty','刷新显示空槽、修订 3、固定层。选 Teal 并 Equip selected，再从角色 10 打开原 Soul。',['再装 Teal → 角色 10','s02-later-handoff']],
   ['s02-later-handoff',existing,'角色 10 重开同一 Soul','#/so/soul/SOUL-00102/wardrobe','07-handoff','目录接续 OC Owner；Owned → Manage → Wardrobe 仍永久开启。打开衣柜为 Teal、修订 4；两份原内容仍可读。',['查精确上传 V1 的发行资格','s02-later-item'],['回当前装备','s02-later-equipped']],
   ['s02-later-item',existing,'绑定上传 V1 的独立发行门禁','#/ac/items/MAKER-00104/v1','08-pinned-release-disabled','从发布来源回执进入同一 V1 的 Item Studio。原策略关闭 Base 实例化和 External 准入，审核禁用。用另有兼容权利的精确 Release 接续独立装备测试。',['回当前 Soul','s02-later-handoff']],
+  ['s02-external-start',compatible,'同一原生 Soul 尚未开启衣柜',soul1+'/wardrobe','01-owned-wardrobe-off','从角色 02 的 Create 上传封面和两文，从创建回执进入 Owned。Manage → Wardrobe 保留同一 Soul；启用前显示 Wardrobe not enabled。',['Set up wardrobe → Review','s02-external-enable']],
+  ['s02-external-enable',compatible,'永久开启同一 Soul 的衣柜','#/so/wardrobe-setup/SOUL-00102','02-review-permanent','上传固定底图与 Teal／Amber，将 Trail signal 设置为装备槽。确认两段 0.04＋0.06 demo USDC 后，衣柜永久开启、来源为私有 V1。',['Create Soul equipment → 两段确认','s02-external-private'],['Back → Save and exit','s02-external-start']],
+  ['s02-external-private',compatible,'私有上传来源可先使用内含样式',soul1.replace('/soul/','/wardrobe/'),'08-private-source','在原上传素材内试穿和换装，未公开的来源无法作为第三方 Item Studio 目标。若用户愿意公开，Publish wardrobe source 激活原绑定 V1。',['Publish wardrobe source → Open Item Studio','s02-external-base'],['保留私有并换装','s02-external-local']],
+  ['s02-external-local',compatible,'继续使用私有衣柜内含样式','#/so/wardrobe/SOUL-00102','05-equipped','用原上传素材保存 Amber 后刷新，读取同一 Soul 的修订 2。保留私有也可继续更换样式。',['查看来源及发布选项','s02-external-private']],
+  ['s02-external-base',compatible,'公开 V1 的 Base 实例化仍关闭','#/ac/items/MAKER-00104/v1','09-base-policy-disabled','核对准确上传 V1；Base Item 要求版本启用独立 Base 策略。该版关闭。已发布的可用槽仍可走 External Item。',['切 Market Buyer → External Item','s02-external-product']],
+  ['s02-external-product',compatible,'第三方为准确版本与槽发布 Product','#/ac/items/MAKER-00104/v1','10-external-review','Market Buyer 上传匹配 800 × 800 的素材，审核 MAKER-00104 · V1 和 Trail signal。Product 是后续发行的定义。',['确认发布 → 发行给 OC Owner','s02-external-receipt']],
+  ['s02-external-receipt',compatible,'独立 Item 到账','#/request/REQ-00111','11-item-receipt','发行回执显示 ITEM-00112。07 从目录进入 Components 时沿用当前钱包，按回执切到 OC Owner 才会找到这件实例。',['切收件钱包 → 从 Components 打开','s02-external-match']],
+  ['s02-external-match',compatible,'核对 Item 的唯一兼容 Soul','#/so/item/ITEM-00112','12-compatibility','实例与 Product、Maker V1、槽准确相符，目标为刚上传的 November 17 Field OC。钱包内的 TINY Soul 不在兼容入口。',['November 17 Field OC · Wardrobe','s02-external-preview']],
+  ['s02-external-preview',compatible,'在同一槽选择实例的样式','#/so/wardrobe/SOUL-00102/ITEM-00112','13-instance-try-on','Select Style 打开同一实例。提交前读回当前 Soul 与试穿前相等。',['Equip component','s02-external-worn'],['取消 → Item 详情','s02-external-match']],
+  ['s02-external-worn',compatible,'实装并刷新读回同一实例','#/so/wardrobe/SOUL-00102/ITEM-00112','14-instance-equipped','装备回执 REQ-00113，费用 0.02 demo USDC。刷新后 Trail signal 仍显示 ITEM-00112，修订 5。此冻结版把实例所有者记在钱包。',['从角色 10 重新打开','s02-external-role10']],
+  ['s02-external-role10',compatible,'角色 10 在同一 Soul 继续使用','#/so/wardrobe/SOUL-00102','15-role10-same-component','保留原 OC Owner，从 Owned → Manage → Wardrobe 重开，永久衣柜和已穿戴实例均可读。',['查看角色 07 的装备结果','s02-external-worn']],
 ];
 
 const planned = [
@@ -114,12 +126,14 @@ select.addEventListener('change',() => { location.hash = select.value; });
 function render(focus) {
   const scene = byId.get(location.hash.slice(1)) || sceneList[0];
   const plannedScene = Boolean(scene.fields);
+  const version = scene.group === compatible ? '7ff6408' : '05c0cea';
+  const publisherScene = ['s02-external-product','s02-external-receipt'].includes(scene.id);
   const title = make('h1',scene.title);
   title.id = 'scene-title';
   title.tabIndex = -1;
   const facts = make('dl','', 'info');
-  facts.append(make('dt','站内位置'),make('dd',scene.route),make('dt','钱包 / 条件'),make('dd',scene.wallet || (scene.id.includes('nonowner') || scene.id.includes('wrong-wallet') ? 'Market Buyer' : scene.id.includes('disconnected') ? '未连接' : 'OC Owner')));
-  root.replaceChildren(make('div',scene.group,'eyebrow'),title,make('span',plannedScene?'生产目标 · 设计补图':'05c0cea · 本轮 H5 实拍',plannedScene?'pill design':'pill'),facts,make('p',scene.summary));
+  facts.append(make('dt','站内位置'),make('dd',scene.route),make('dt','钱包 / 条件'),make('dd',scene.wallet || (publisherScene || scene.id.includes('nonowner') || scene.id.includes('wrong-wallet') ? 'Market Buyer' : scene.id.includes('disconnected') ? '未连接' : 'OC Owner')));
+  root.replaceChildren(make('div',scene.group,'eyebrow'),title,make('span',plannedScene?'生产目标 · 设计补图':version+' · H5 实拍',plannedScene?'pill design':'pill'),facts,make('p',scene.summary));
   if (plannedScene) {
     const gate = make('section','', 'gate');
     const art = make('img');
@@ -136,7 +150,7 @@ function render(focus) {
   } else {
     const figure = make('figure');
     const picture = make('picture');
-    const gallery = scene.group === existing ? '2026-11-15/' : 'screens/';
+    const gallery = scene.group === compatible ? '2026-11-17/' : scene.group === existing ? '2026-11-15/' : 'screens/';
     const narrow = make('source');
     narrow.media = '(max-width:720px)';
     narrow.srcset = gallery+'m-'+scene.photo+'.jpg';
