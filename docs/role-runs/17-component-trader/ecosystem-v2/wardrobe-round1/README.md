@@ -6,7 +6,7 @@
 | 入口 | 本次实跑 `http://127.0.0.1:8967/#/so/mine/souls`。角色 17 专项脚本会在独立浏览器加载同源历史场景，从 Soul 详情起跑。 |
 | 指纹 | `app.js` SHA-256 `ef3d5d462029801818ca4319efa83f011d96abf9b68aa42036078cf9a9c5c6a2` |
 | 钱包 | A 为 OC Owner，B 为 Market Buyer。演示账本的签名、付款、成交、失败和回执可读回。 |
-| 结果 | [390 像素](mobile.json)与 [1440 像素](desktop.json)双钱包实跑均通过。独立二审使用发布任务给出的正式冻结包与指纹。 |
+| 结果 | [390 像素](mobile.json)与 [1440 像素](desktop.json)双钱包实跑均通过。正式归档已完成集成首轮和独立二审，记录见下。 |
 
 ## 对象和结果
 
@@ -47,4 +47,8 @@ PREVIEW_URL=http://127.0.0.1:8967/ QA_WIDTH=1440 JOURNEY_QA_OUTPUT=/tmp/role17-d
 
 [320 宽度挂牌确认](fa692e8/seller-320.jpg) · [C03 卸下前提示](fa692e8/c03-removal-confirmation.jpg) · [集成首轮入口](https://github.com/redefine-digital-labs/soulidity-h5/blob/fa692e894aa3e8ac562912f68478d678920de0a7/docs/role-runs/integration/ecosystem-v2/soul-pack/README.md)
 
-独立验收记录以集成正式归档及其指纹为准。本次记录用于锁定角色 17 的额外验证结果和复跑脚本。
+## 两轮正式验收
+
+产品 Git 为 `fa692e894aa3e8ac562912f68478d678920de0a7`，正式归档 SHA-256 为 `f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c`。集成首轮和独立二审在同一归档上通过。独立验收另补测 320 像素下历史撤销实例处在收纳时的交割与新装门禁。[两轮验收记录](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)
+
+角色 17 另用同归档回环入口复跑 390 像素，售后取回独立成交 `REQ-00130`。[冻结 H5 入口](http://127.0.0.1:8933/journeys/index.html#17-component-trader) · [正式归档专项结果](fa692e8/official-archive-390.json)

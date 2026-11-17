@@ -48,6 +48,6 @@
 
 ## 2026-11-17 接续
 
-[付费 Pack、装备归属与交割首跑](wardrobe-round1/README.md) 已记录 390 与 1440 像素下双钱包的实例流转、同一交割清单、付费 Pack 实用和历史撤销续接。正式冻结包发布后，用同一脚本重新获取带发布指纹的结果，再交独立验收复跑。
+[付费 Pack、装备归属与交割首跑](wardrobe-round1/README.md) 已记录 390 与 1440 像素下双钱包的实例流转、同一交割清单、付费 Pack 实用和历史撤销续接。正式冻结提交 `fa692e8` 已完成集成首轮和独立二审，角色 17 另在同归档通过 390 像素专项。[两轮正式验收](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)
 
 [Physical J17 合约候选复验](physical-vm/README.md)记录拆包候选的 74 项原测试，以及一条新增的付费 Pack Physical 两钱包发行、买卖和消耗场景。对照信息包括合约哈希、序号、epoch、供给和成交回执检查。实际部署、券和履约继续按 J17 对应入口验收。

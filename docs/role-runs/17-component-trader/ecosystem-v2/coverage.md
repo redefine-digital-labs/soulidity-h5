@@ -154,4 +154,4 @@
 | R07 / C03 | [M17.09 旧穿戴换手、卸下和合法再售](index.html#M17.09/wardrobe) |
 | C02 | [V2 衣柜拒绝 V1 实例](wardrobe-round1/09-wrong-release-blocked.jpg) |
 
-[预冻结首跑](wardrobe-round1/README.md)记录 390 和 1440 两种宽度。正式候选由集成记录，独立验收按发布指纹复跑。表中的历史 H5 画面按原版本解读。
+[预冻结首跑](wardrobe-round1/README.md)记录 390 和 1440 两种宽度。正式冻结版 `fa692e8` 的首轮及独立二审已通过。[两轮实跑](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)表中的历史 H5 画面按原版本解读。
