@@ -89,7 +89,7 @@ export function Navbar({ connected, onConnectClick, actions, isAdmin }: NavbarPr
 
   return (
     <header className="sticky top-0 z-[100] border-b border-border bg-[var(--nav-bg)] backdrop-blur-[12px]">
-      <div className="grid h-14 grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="soulidity-nav-row grid h-14 grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6 lg:px-8">
         <SoulidityLogo />
 
         <nav aria-label="Soulidity sections" className="hidden items-center justify-center gap-6 md:flex">
@@ -119,11 +119,11 @@ export function Navbar({ connected, onConnectClick, actions, isAdmin }: NavbarPr
           )}
         </nav>
 
-        <div className="flex items-center justify-end gap-2.5">
+        <div className="soulidity-nav-actions flex items-center justify-end gap-2.5">
           {actions}
 
           <button
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-transparent text-foreground transition hover:border-purple md:hidden"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-transparent text-foreground transition hover:border-purple md:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >

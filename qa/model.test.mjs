@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { initialState, makeRequest, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles } from '../src/model.js'
+import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
+import { itemCompatibility } from '../src/equipment.js'
 
 const review = (state,kind,payload,steps) => makeRequest(state,{ key:kind,kind,title:kind,payload,phases:steps,returnTo:'/' })
 test('Collection resumes the saved batch without recreating issued members',() => {
@@ -123,26 +124,103 @@ test('Pack access does not apply equipment until that exact definition is attach
   assert.equal(s.souls[0].equipment.gear,pack.id)
   assert.equal(s.packUsage[pack.id],undefined)
 })
-test('An External Product needs Maker admission before issuance, and another version is ineligible',async()=>{
-  const { itemCompatibility }=await import('../src/equipment.js')
-  const s=initialState()
-  const m=s.makers[0]
-  s.role='player'
-  const productId=review(s,'publishItemProduct',{name:'External trim',type:'External Item',makerId:m.id,makerVersion:1,slot:'gear',
-    styles:[{id:'default',name:'Trim',asset:'./assets/layers/gear-c.png'}]},[phase('Publish',.06,'publishItemProduct')]).id
-  advance(s,productId,'confirm')
-  const product=s.products[0]
-  const issue=review(s,'issueItem',{productId:product.id,productRevision:1,recipient:'buyer'},[phase('Issue',.04,'issueItem')]).id
-  assert.match(advance(s,issue,'confirm').error,/active and admitted/)
-  assert.equal(s.items.length,2)
-  s.role='creator'
-  const admission=review(s,'itemAdmission',{productId:product.id,productRevision:1,admission:'Certified'},[phase('Approve',.04,'itemAdmission')]).id
-  advance(s,admission,'confirm')
-  s.role='player'
-  advance(s,issue,'archive')
-  const fresh=review(s,'issueItem',{productId:product.id,productRevision:2,recipient:'buyer'},[phase('Issue',.04,'issueItem')]).id
-  assert.equal(advance(s,fresh,'confirm').status,'complete')
-  assert.match(itemCompatibility(s,s.items[0],{...s.souls[0],makerVersion:2}),/Different Maker or release/)
+test('A third-party author can publish and issue directly for a compatible slot', () => {
+  const state = initialState()
+  const maker = state.makers[0]
+  maker.versions[0].data.admission = 'CERTIFIED'
+  state.role = 'player'
+  const payload = {
+    name:'External trim', type:'External Item', makerId:maker.id, makerVersion:1, slot:'gear',
+    styles:[{id:'default',name:'Trim',asset:'./assets/layers/gear-c.png'}],
+  }
+  const steps = [phase('Publish',.06,'publishItemProduct')]
+  for (const invalid of [{ slot:'face' }, { makerVersion:2 }]) {
+    const request = review(state,'publishItemProduct',{ ...payload,...invalid },steps)
+    const result = advance(state,request.id,'confirm')
+    assert.equal(result.status,'failed')
+    assert.equal(result.receipts.length,0)
+    assert.equal(state.balances.player,100)
+    advance(state,request.id,'archive')
+  }
+  const request = review(state,'publishItemProduct',payload,steps)
+  const published = advance(state,request.id,'confirm')
+  assert.equal(published.status,'complete')
+  const product = state.products.find(row => row.id === published.results.productId)
+  assert.equal(product.controller,'player')
+  assert.equal(product.status,'Active')
+  const issuePayload = { productId:product.id,productRevision:product.revision,recipient:'buyer' }
+  const issueSteps = [phase('Issue',.04,'issueItem')]
+  state.role = 'creator'
+  const unauthorized = review(state,'issueItem',issuePayload,issueSteps)
+  assert.match(advance(state,unauthorized.id,'confirm').error,/Product controller/)
+  assert.equal(state.balances.creator,100)
+  state.role = 'player'
+  const issue = review(state,'issueItem',issuePayload,issueSteps)
+  const issued = advance(state,issue.id,'confirm')
+  assert.equal(issued.status,'complete')
+  const item = state.items.find(row => row.id === issued.results.assetId)
+  assert.equal(item.owner,'buyer')
+  assert.equal(itemCompatibility(state,item,state.souls[0]),'')
+  assert.match(itemCompatibility(state,item,{ ...state.souls[0],makerVersion:2 }),/Different Maker or release/)
+})
+
+test('A compatible third-party Pack is published and purchasable immediately', () => {
+  const state = initialState()
+  state.role = 'player'
+  const style = { id:'trim',slot:'gear',label:'Trim',asset:'./assets/layers/gear-c.png' }
+  const payload = {
+    name:'Archive trim', makerId:state.makers[0].id, makerVersion:1, slots:['gear'], styles:[style],
+    price:4, accessKind:'PAID', completion:{ mode:'UNLIMITED_FREE' },
+  }
+  const invalid = review(state,'publishPack',{ ...payload,styles:[{ ...style,slot:'face' }] },[phase('Publish',.04,'publishPack')])
+  assert.equal(advance(state,invalid.id,'confirm').status,'failed')
+  assert.equal(state.balances.player,100)
+  advance(state,invalid.id,'archive')
+  const request = review(state,'publishPack',payload,[phase('Publish',.04,'publishPack')])
+  const published = advance(state,request.id,'confirm')
+  const pack = state.packs.find(row => row.id === published.results.packId)
+  assert.equal(pack.status,'Published')
+  assert.equal(pack.creator,'player')
+  state.role = 'buyer'
+  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev},[phase('Buy',4,'packAccess')])
+  assert.equal(advance(state,purchase.id,'confirm').status,'complete')
+  assert.equal(state.entitlements['buyer/' + pack.id].owner,'buyer')
+})
+
+test('Saved approval requests retire without fees and legacy revocation still gates issuance and placement', () => {
+  const state = initialState()
+  const pack = state.packs[0]
+  pack.status = 'Awaiting Maker admission'
+  const [base,gear] = state.items
+  const product = {
+    id:'PRODUCT-LEGACY', type:'External Item', makerId:gear.makerId, makerVersion:gear.makerVersion,
+    controller:'player', revision:1, status:'Active', admission:'Revoked',
+  }
+  state.products.push(product)
+  gear.productId = product.id
+  const requests = ['itemAdmission','admitPack'].map(kind => ({
+    id:'REQ-' + kind, kind, key:kind, status:'review', actor:'creator', queries:0,
+    phases:[phase('Approve',.04,kind)], payload:{ productId:product.id,packId:pack.id }, receipts:[],
+  }))
+  for (const row of requests) {
+    assert.throws(() => review(state,row.kind,row.payload,row.phases),/accept compatible third-party equipment directly/)
+    state.requests.push(row)
+  }
+  assert.equal(advance(state,requests[0].id,'confirm').status,'archived')
+  requests[1].status = 'unknown'
+  upgradeState(state)
+  upgradeState(state)
+  assert(requests.every(row => row.status === 'archived' && row.receipts.length === 0))
+  assert.equal(advance(state,requests[1].id,'query').status,'archived')
+  assert.equal(pack.status,'Published')
+  assert.equal(state.balances.creator,100)
+  assert.match(itemCompatibility(state,gear,state.souls[0]),/admission was revoked/)
+  assert.equal(itemCompatibility(state,base,state.souls[0]),'')
+  state.role = 'player'
+  const issue = {productId:product.id,productRevision:1,recipient:'buyer'}
+  const request = {kind:'issueItem',payload:issue,actor:'player'}
+  assert.match(requestQuoteIssue(state,request),/admission was revoked/)
+  assert.equal(state.items.length,2)
 })
 
 test('Published Maker wardrobe cannot return to fixed through a saved request',() => {
@@ -154,8 +232,7 @@ test('Published Maker wardrobe cannot return to fixed through a saved request',(
   assert.equal(s.makers[0].versions.length,before)
   assert.equal(s.balances.creator,100)
 })
-test('Older close requests cannot disable a wardrobe and repair of a closed binding is stable',async()=>{
-  const { upgradeState }=await import('../src/model.js')
+test('Older close requests cannot disable a wardrobe and repair of a closed binding is stable',()=>{
   const s=initialState()
   const a=s.souls[0]
   s.role='player'
@@ -196,24 +273,35 @@ test('The seeded Maker draft is independent of the published wardrobe release on
   assert.equal(maker.versions[0].data.parts[1].wardrobeMode,'SLOT')
 })
 
-test('Revocation and archive cannot be reversed with a fresh Product request',()=>{
-  const s=initialState()
-  const product={id:'PRODUCT-TERMINAL',type:'External Item',makerId:s.makers[0].id,makerVersion:1,controller:'buyer',revision:1,status:'Active',admission:'Open'}
-  s.products.push(product)
-  const send=(kind,data) => {
-    const current=s.products.find(p=>p.id===product.id)
-    const r=review(s,kind,{productId:product.id,productRevision:current.revision,...data},[phase(kind,.04,kind)])
-    const settled=advance(s,r.id,'confirm')
-    if(settled.status==='failed') advance(s,r.id,'archive')
-    return settled
+test('Only the Product controller can change lifecycle and archived Items can trade', () => {
+  const state = initialState()
+  const item = state.items.find(row => row.id === 'ITEM-GEAR-C')
+  const product = { id:'PRODUCT-TERMINAL',type:'External Item',controller:'creator',revision:1,status:'Active' }
+  state.products.push(product)
+  item.productId = product.id
+  const update = status => {
+    const current = state.products.find(row => row.id === product.id)
+    const request = review(state,'itemProductLifecycle',
+      { productId:product.id,productRevision:current.revision,status },[phase('Update',.04,'itemProductLifecycle')])
+    const result = advance(state,request.id,'confirm')
+    if (result.status === 'failed') advance(state,request.id,'archive')
+    return result
   }
-  assert.equal(send('itemAdmission',{admission:'Revoked'}).status,'complete')
-  assert.match(send('itemAdmission',{admission:'Certified'}).error,/permanently revoked/)
-  s.role='buyer'
-  assert.equal(send('itemProductLifecycle',{status:'Paused'}).status,'complete')
-  assert.equal(send('itemProductLifecycle',{status:'Active'}).status,'complete')
-  assert.equal(send('itemProductLifecycle',{status:'Archived'}).status,'complete')
-  assert.match(send('itemProductLifecycle',{status:'Active'}).error,/active Product controller/)
+  state.role = 'buyer'
+  assert.match(update('Paused').error,/Product controller/)
+  state.role = 'creator'
+  assert.equal(update('Paused').status,'complete')
+  assert.match(itemCompatibility(state,item,state.souls[0]),/paused/)
+  assert.equal(update('Active').status,'complete')
+  assert.equal(update('Archived').status,'complete')
+  assert.match(update('Active').error,/Product controller/)
+  state.role = 'buyer'
+  const trade = review(state,'buy',
+    { id:item.id,type:'item',seller:item.owner,price:item.price,marketRev:item.marketRev },[phase('Pay',item.price,'buy')])
+  assert.equal(advance(state,trade.id,'confirm').status,'complete')
+  const delivered = state.items.find(row => row.id === item.id)
+  assert.equal(delivered.owner,'buyer')
+  assert.match(itemCompatibility(state,delivered,state.souls[0]),/archived/)
 })
 
 test('Maker access belongs to a wallet and the release in the quote',async()=>{
@@ -228,4 +316,28 @@ test('Maker access belongs to a wallet and the release in the quote',async()=>{
   assert.equal(makerAccess(s,'buyer',m.id,1),true)
   assert.equal(makerAccess(s,'buyer',m.id,2),false)
   assert.equal(makerAccess(s,'player',m.id,1),false)
+})
+
+test('Invalid Maker fees block new and legacy publish requests before charging', () => {
+  for (const [field, label] of [['accessFee','Access fee'],['completeFee','Player Complete fee']]) {
+    for (const value of [-1,1000.01,0.001,NaN,Infinity,null]) {
+      const state = initialState()
+      state.role = 'creator'
+      const maker = state.makers[0]
+      const payload = { makerId:maker.id,priorVersion:1,data:maker.draft }
+      const steps = [phase('Store',.04),phase('Publish',.06,'publishMaker')]
+      assert.throws(() => review(state,'publishMaker',{...payload,data:{...payload.data,[field]:value}},steps),new RegExp(label))
+      assert.equal(state.requests.length,0)
+
+      // Simulate a saved request created before fees were checked.
+      const request = review(state,'publishMaker',payload,steps)
+      request.payload.data[field] = value
+      const result = advance(state,request.id,'confirm')
+      assert.equal(result.status,'failed')
+      assert.match(result.error,new RegExp(label))
+      assert.equal(result.receipts.length,0)
+      assert.equal(state.balances.creator,100)
+      assert.equal(state.makers[0].versions.length,1)
+    }
+  }
 })

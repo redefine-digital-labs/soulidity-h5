@@ -45,7 +45,7 @@
 
 ## 分支和恢复
 
-- **有 Item，Soul 版本不匹配。** 主线买家 OC Owner 从 Components 打开该 Item，兼容区提示需要匹配的版本与 Part。再从 `My Souls → Souls → TINY Starfarer → Wardrobe → Gear` 查看。同为 `MAKER-TINY`，Starfarer 是 V1，Item 是 V2。钱包行显示 `Different Maker or release`，`Select Style` 禁用。返回 Components 可继续持有或打开 Item 交易。有匹配的 V2 Soul 时，从 Item 详情进入该 Soul 的 Gear。390 × 844 触屏配置复现同一提示与禁用状态，页面宽度 390，无横向溢出。[窄屏实测](screens/e08-mobile-incompatible.png)
+- **有 Item，Soul 版本不匹配。** 主线买家 OC Owner 从 Components 打开该 Item，兼容区提示需要匹配的版本与 Part。再从 `My Souls → Owned → TINY Starfarer → Manage → Open Wardrobe → Gear` 查看。同为 `MAKER-TINY`，Starfarer 是 V1，Item 是 V2。钱包行显示 `Different Maker or release`，`Select Style` 禁用。返回 Components 可继续持有或打开 Item 交易。有匹配的 V2 Soul 时，从 Item 详情进入该 Soul 的 Gear。390 × 844 触屏配置复现同一提示与禁用状态，页面宽度 390，无横向溢出。[窄屏实测](screens/e08-mobile-incompatible.png)
 - **准入撤销后仍可持有和转卖。** 从 T06 已装备的检查点复制演示账本到另一隔离会话。Maker Creator 在 `PRODUCT-00103` 确认 `Review revocation`。切回 Market Buyer，Gear 中原有层仍显示，衣柜仍为修订 2。点 `Unequip Gear` 后，Item 回到该钱包的未装备状态。同一个 V2 Gear 槽的 `Select Style` 禁用。持有人在 Item 详情以 9.00 挂牌，OC Owner 的购买报价明确提示撤销与新穿戴限制，仍能完成购买并在刷新后的 Components 读到 `ITEM-00106`（分支回执 `REQ-00115`）。该分支沿用检查点的序号，和主线回执分别阅读。[撤销后的购买报价](screens/e07-revoked-checkout.png)
 - **拒签或签后未知。** 首次买入 `REQ-00110` 先模拟 `Decline signature`。刷新后点 `Resume original request`，再模拟 `Sign · result unknown`。两次均先保持 Maker Creator 持有。OC Owner 打开这条请求只能看到切钱包提示。切回准备钱包 Market Buyer，点 `Query original transaction`，原请求成功，扣款一次并交付同一 Item。也可从该钱包的 `Saved requests` 或 Item 的 `Resume market request` 找回原请求。[结果未知界面](screens/e02-recover.png)
 - **取消挂牌审核。** 在 `REQ-00112` 点 `Cancel review`，账本保留装备修订 2、Gear 引用与未挂牌状态。点 `Resume original request` 回到同一审核后再确认。如果界面提示装备修订已变，用 `Refresh listing review` 重新核对当前 Gear、Item 和报价。该冲突恢复入口依据 v1.4.0 的请求页与 [角色验收](../../../ROLE-ACCEPTANCE.md)，本次实跑的是取消与续办。

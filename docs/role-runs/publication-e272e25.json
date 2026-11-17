@@ -1,0 +1,23 @@
+{
+  "artifact": "e272e25c77d5982c87e3b03c18e0b6afb172f670",
+  "url": "https://soulidity-18-role-journeys-h5.hixiaopai.chatgpt.site/journeys/index.html",
+  "site": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+  "version": "appgprj_6af1fbd9ecac8191b700c5cf045996ab~appgver_6bee98e7158081918441509fe3cc5bab",
+  "deployment": "appgdep_6af1ff39767881918b448ff0fbcff161",
+  "publishedAt": "2026-11-09T17:14:04.834123+00:00",
+  "siteSource": "ea7badf2ae6b49ff6b15ab63647d3c9982b97c9b",
+  "archive": {
+    "file_count": 799,
+    "archive_size": 96283011,
+    "archive_sha256": "d2ba07f065e05a8ebbd25dae70e2cbfdbcf9d416ef5d0c7607ea24628f81d893"
+  },
+  "original": {
+    "id": "appgprj_6af135775d548191bbc1cfe47e361d58",
+    "mode": "custom",
+    "role": "owner",
+    "version": 6,
+    "live": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site",
+    "allowedUsers": 1,
+    "allowedGroups": 0
+  }
+}

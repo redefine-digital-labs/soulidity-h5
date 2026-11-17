@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-09T15:36:33.063Z",
-  "target": "http://127.0.0.1:8751/",
+  "checkedAt": "2026-11-09T20:04:02.638Z",
+  "target": "http://127.0.0.1:8772/",
   "checks": [
     {
       "name": "Wayfinder exact deep link from listed seller to buyer, then same-Soul equipment",
@@ -12,25 +12,25 @@
     {
       "name": "User A uploads real PNGs in J24, rejects wrong dimensions, and keeps optional two-position wardrobe",
       "status": "pass",
-      "soul": "SOUL-00108",
-      "source": "MAKER-00109"
+      "soul": "SOUL-00109",
+      "source": "MAKER-00110"
     },
     {
       "name": "Maker author uploads blank-canvas Layers, fixed/default/Slot policy, then publishes version",
       "status": "pass",
-      "maker": "MAKER-00112",
+      "maker": "MAKER-00113",
       "wardrobeLocked": true
     },
     {
       "name": "Maker author publishes Base Product and issues a distinct Item to a wallet",
       "status": "pass",
-      "product": "PRODUCT-00115",
-      "item": "ITEM-00117"
+      "product": "PRODUCT-00116",
+      "item": "ITEM-00118"
     },
     {
-      "name": "External author, Maker admission, seller listing, buyer delivery and exact wardrobe slot",
+      "name": "External author issues directly, followed by listing, buyer delivery and exact wardrobe slot",
       "status": "pass",
-      "product": "PRODUCT-00119",
+      "product": "PRODUCT-00120",
       "item": "ITEM-00122",
       "soul": "SOUL-00126"
     },
@@ -41,11 +41,11 @@
       "resaleBuyer": "player"
     },
     {
-      "name": "Independent paid Pack author, Maker approval, rejected and unknown purchase resume",
+      "name": "Independent paid Pack author, rejected and unknown purchase resume",
       "status": "pass",
       "pack": "PACK-00131",
-      "pass": "PASS-00134",
-      "request": "REQ-00133"
+      "pass": "PASS-00133",
+      "request": "REQ-00132"
     },
     {
       "name": "Pack buyer attaches to existing Soul, applies Style, then uses free and paid Player Complete",

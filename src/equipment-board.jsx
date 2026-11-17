@@ -2,7 +2,7 @@ import React from 'react'
 import { Layers } from 'lucide-react'
 import { Art } from './ui'
 
-export function EquipmentBoard({ slots, activeSlot, onSlot, avatar, children }) {
+export function EquipmentBoard({ slots, activeSlot, onSlot, avatar, actions, children }) {
   return <div className="equipment-board">
     <section className="equipment-slots stack" aria-label="Equipment slots">
       <h3>Equipment slots</h3>
@@ -15,7 +15,7 @@ export function EquipmentBoard({ slots, activeSlot, onSlot, avatar, children }) 
         </button>)}
       </div>
     </section>
-    <div className="equipment-avatar stack">{avatar}</div>
+    <div className="equipment-avatar stack">{avatar}{actions}</div>
     <section className="equipment-inventory stack" aria-label="Equipment inventory">{children}</section>
   </div>
 }
