@@ -1,0 +1,19 @@
+--- a/qa/journey-integrated.mjs
++++ b/qa/journey-integrated.mjs
+@@ -547,5 +547,8 @@
+     await c.click('Publish Pack')
+     const r = await c.settle('Publish Expansion Pack',2)
+-    await c.click('Open Pack release')
++    await c.see('MAKER-TINY · V1')
++    await capture(c,'08-pack-author-receipt')
++    await c.click('Open buyer page')
++    assert.equal(new URL(c.page.url()).hash,'#/so/pack/' + r.results.packId)
+     const pack = (await c.db()).packs.find(row => row.id === r.results.packId)
+     assert.equal(pack.status,'Published')
+@@ -1120,5 +1123,5 @@
+       await page.screenshot({path:evidence + '/' + scene.id + '-entry-' + width + '.png'})
+     }
+-    await page.setViewportSize({width:['02-uploader','07-wearer','09-resale','15-memory-collaborator','16-content-reader'].includes(scene.id) ? 390 : 1440,height:900})
++    await page.setViewportSize({width:Number(process.env.PACK_REPLAY_WIDTH) || (['02-uploader','07-wearer','09-resale','15-memory-collaborator','16-content-reader'].includes(scene.id) ? 390 : 1440),height:900})
+     const readback = await flows[scene.id](c)
+     await c.layout()

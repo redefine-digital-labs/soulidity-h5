@@ -53,3 +53,9 @@
 角色构建补跑已经关闭购买取消、原请求恢复和买家重新保存同一 Pack 样式的证据缺口。A02 仍需全站冻结。验收分支已有集成工作区的购买门槛、同钱包隔离、取消与购后实装预检。预检使用 390 px 的开发样本，按其 app 指纹单独记录。[08 角色构建补跑](paid-pack-2026-11-17.md#补跑购买取消和新主人重新穿戴) · [独立验收开发预检](https://github.com/redefine-digital-labs/soulidity-h5/blob/3b76ac7440c89cd3feb08ae536b30489f4a33986/docs/role-runs/journey-entry/ecosystem-v2/evidence/paid-pack-development-501b389/README.md)
 
 集成暂存源码仍只有 Open Pack release，发布回执也仅显示 Pack ID。可从集成工作树运行 `git apply --check <patch>` 核对，再合入这两处变化。该补丁已对当前集成工作树做过适用性检查。它使用现有 `resultLinks` 与回执字段，避免带入角色实现的其他文件。发布后应从同一回执打开买家页，核对 Maker、版本和 Pack 路由，再切钱包验证购买门槛。[发布回执补丁](pack-publication-receipt.patch)
+
+## 两轮冻结验收读回
+
+集成与独立验收已在同一 `fa692e8` 冻结归档完成两轮。08 的发布、买家精确 Soul 购买及实际穿戴均通过，两份报告同读 `PACK-00102 → PASS-00106 → SOUL-00104`。C01、C02、C03、C04 的双钱包同对象、错版和撤销结果在对方分支可复查。[独立验收报告](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)
+
+发布回执同屏 Maker / 版本与买家直达动作已在 `fa692e8` 加角色补丁的独立构建验证。集成冻结包通过的是已有 **Open Pack release** 的交接路径。合并额外回执改动时复用补丁和断言，并登记新应用响应指纹。[额外回归与适用补丁](evidence/pack-publication-fa692e8/README.md)

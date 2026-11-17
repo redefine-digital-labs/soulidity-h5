@@ -1,0 +1,119 @@
+{
+  "sourceCommit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "scope": "role regression on exact integration source and local receipt overlay",
+  "patchedModelTests": 20,
+  "runs": {
+    "baseline": {
+      "origin": "http://127.0.0.1:8991/",
+      "fingerprints": {
+        "app": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+        "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+        "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+        "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+        "manifest": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da"
+      },
+      "results": [
+        {
+          "id": "08-pack-author",
+          "passed": false,
+          "entry": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+          "error": "locator.waitFor: Timeout 6500ms exceeded.\nCall log:\n  - waiting for getByText('MAKER-TINY · V1', { exact: true }).first() to be visible\n",
+          "at": "http://127.0.0.1:8991/#/request/REQ-00101"
+        }
+      ],
+      "faults": []
+    },
+    "patched-1440": {
+      "origin": "http://127.0.0.1:8991/",
+      "fingerprints": {
+        "app": "d5e5998bc7e6c4a3f6c43285d6024050dab2209cf03c920d269e69bf4b2e37a3",
+        "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+        "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+        "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+        "manifest": "b2789cb3c87eac51d09a5d0012032d5704e29b7c65344b14a7882f773429f857"
+      },
+      "results": [
+        {
+          "id": "04-player",
+          "passed": true,
+          "entry": "/?journey=04-player#/ac/player/MAKER-TINY/v1",
+          "readback": {
+            "soul": "SOUL-00102",
+            "pass": "PASS-00104",
+            "purchase": "REQ-00103"
+          }
+        },
+        {
+          "id": "08-pack-author",
+          "passed": true,
+          "entry": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+          "readback": {
+            "packId": "PACK-00102",
+            "pass": "PASS-00106",
+            "soul": "SOUL-00104"
+          }
+        },
+        {
+          "id": "18-soul-seller",
+          "passed": true,
+          "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+          "readback": {
+            "soul": "SOUL-DEMO-TINY",
+            "second": "SOUL-00102",
+            "packId": "PACK-ARCHIVE",
+            "pass": "PASS-00104",
+            "purchaseId": "REQ-00103",
+            "firstListing": "REQ-00117",
+            "listing": "REQ-00121",
+            "stale": "REQ-00118",
+            "sale": "REQ-00122",
+            "worn": "ITEM-BODY-B",
+            "stored": "ITEM-GEAR-C",
+            "returned": "ITEM-00113",
+            "walletOnly": "ITEM-00115",
+            "proceeds": 13.37
+          }
+        },
+        {
+          "id": "C03",
+          "passed": true,
+          "readback": {
+            "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+            "productId": "PRODUCT-00102",
+            "itemId": "ITEM-00105",
+            "soulId": "SOUL-DEMO-TINY",
+            "revoke": "REQ-00108",
+            "listing": "REQ-00109",
+            "sale": "REQ-00110",
+            "receivedSameWornItem": true,
+            "storedThenReturned": true
+          }
+        }
+      ],
+      "faults": []
+    },
+    "patched-390": {
+      "origin": "http://127.0.0.1:8991/",
+      "fingerprints": {
+        "app": "d5e5998bc7e6c4a3f6c43285d6024050dab2209cf03c920d269e69bf4b2e37a3",
+        "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+        "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+        "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+        "manifest": "b2789cb3c87eac51d09a5d0012032d5704e29b7c65344b14a7882f773429f857"
+      },
+      "results": [
+        {
+          "id": "08-pack-author",
+          "passed": true,
+          "entry": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+          "readback": {
+            "packId": "PACK-00102",
+            "pass": "PASS-00106",
+            "soul": "SOUL-00104"
+          }
+        }
+      ],
+      "faults": []
+    }
+  }
+}
