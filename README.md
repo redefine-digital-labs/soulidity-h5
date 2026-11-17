@@ -7,6 +7,8 @@
 - 源码修改后执行 `npm ci` 和 `npm run build`。成品由 `dist/index.html`、`dist/app.js`、`dist/theme.css` 和 `dist/assets/` 组成。Hash 路由支持站内直达和刷新。
 - `npm test` 检查账本、批次、权限和费用。启动本地服务后执行 `node qa/browser.mjs` 跑完整 Chrome 旅程。macOS 默认使用已安装的 Google Chrome，可用 `CHROME_PATH` 指向其他 Chromium。
 
+当前 H5 的角色与交接见 [角色目录](docs/role-runs/journeys.md)。装备作者为已发布的兼容槽位直接发布并发行，持有人从自己的 Components 接续。Pack 作者独立发布 DLC，Player 可使用基础款直接 Complete，也可在同一 Maker 版本内加购和选用 Pack。Soul 卖家挂牌，Soul 买家核对报价后购买并在 Owned 查收。
+
 ## 演示入口
 
 | 路径 | 钱包角色 | 推荐走法 |
@@ -22,7 +24,7 @@
 | `#/requests` | 准备请求的钱包 | 查看原请求、阶段、模拟收据及加密恢复。可选择把完整演示账本和关联本地文件打包，供干净的浏览器恢复 |
 | `#/so/linked/guide` | 任意 | 可点击的入口索引 |
 | `#/so/linked/roles` | 任意 | 角色入口、可撤销动作和资产归属 |
-| `#/so/soul/SOUL-WAYFINDER/wardrobe` | 挂牌卖家、买家或访客 | 试穿示例。卖家撤单或买家完成购买后，可给同一个 Soul 配置分层 PNG |
+| `#/so/soul/SOUL-WAYFINDER/wardrobe` | 挂牌卖家、买家或访客 | 未开启衣柜的例子。卖家撤单或买家完成购买后，可给同一个 Soul 配置分层 PNG |
 
 角色开关在页头。Demo controls 中可以重置演示。重开同一浏览器会从 localStorage 读账本、从 IndexedDB 读本地文件。加载和下载使用当前 Site 同源静态资源；文件控件写入浏览器。恢复文件使用用户设置的口令进行 PBKDF2 派生和 AES-GCM 加密，当前账本可识别同一请求，可移植版仅允许导入干净的演示环境。
 
@@ -61,3 +63,11 @@ v1.2 在确认开启后永久保留 Wardrobe。草稿与试穿可以取消；空
 ## v1.3.1 Wayfinder 就地试穿
 
 Wayfinder 的 Wardrobe 页签直接展示原封面与可切换的示例叠层。挂牌期间可试穿。持有人撤单或买入后，可以带示例图层继续配置并确认永久开启。[逐步实走与截图](docs/role-walkthrough/01-upload-wardrobe.md#在-wayfinder-先体验换装) · [复跑结果](qa/conflict-round-3.json)
+
+## v1.4 游戏式装备与独立角色审计
+
+- [九个独立角色的旅程与截图](docs/role-runs/README.md)
+- [装备和 Pack Studio 的两轮审计](docs/equipment-audit/README.md)
+- [私有 GitHub 仓库](https://github.com/redefine-digital-labs/soulidity-h5)
+
+从访客角色起点进入市场。Trail Scout 已开启衣柜，公开样式可试穿。Wayfinder 尚未开启，由持有人设置后才能穿戴。Pack 作者进入 Expansion Pack Studio，通过原编辑器的 Parts 和合并预览编辑独立草稿，再配置访问与 Complete 条款。

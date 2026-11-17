@@ -46,7 +46,15 @@ export function FormActions({ onBack, children, back = 'Back' }) {
 }
 export function Modal({ title, label, children, onClose, wide = false }) {
   const el = useRef(null)
-  useLayoutEffect(() => { el.current.showModal() }, [])
+  useLayoutEffect(() => {
+    const dialog = el.current
+    const trigger = document.activeElement
+    dialog.showModal()
+    return () => {
+      dialog.close()
+      if (trigger instanceof HTMLElement && trigger.isConnected && document.activeElement === document.body) trigger.focus({ preventScroll:true })
+    }
+  }, [])
   return <dialog ref={el} className={'dialog ' + (wide ? 'dialog-wide' : '')} aria-label={title}
     onCancel={e => { e.preventDefault(); onClose?.() }} onClick={e => { if (e.target === el.current) onClose?.() }}>
     <div className="dialog-inner"><div className="dialog-head"><div>{label && <div className="eyebrow">{label}</div>}<h2>{title}</h2></div>
@@ -72,14 +80,22 @@ export function Art({ src, alt = '', ...props }) {
 }
 export function CoverPicker({ cover, onChange }) {
   const previewUrl = useAsset(cover)
+  const [localCover,setLocalCover] = useState(null)
+  useEffect(() => {
+    let active = true
+    if (cover?.startsWith('local:')) getFile(cover).then(file => {
+      if (active) setLocalCover({ ref:cover,file })
+    }).catch(() => {})
+    return () => { active = false }
+  },[cover])
   const [error, setError] = useState('')
-  return <div className="cover-picker"><CoverImagePicker file={null} previewUrl={previewUrl} onChange={async file => {
+  return <div className="cover-picker"><CoverImagePicker file={localCover?.ref === cover ? localCover?.file : null} previewUrl={previewUrl} onChange={async file => {
     try { setError(''); onChange(file ? await storeFile(file) : '') } catch (e) { setError(e.message) }
   }} />{error && <Notice variant="warning">{error}</Notice>}</div>
 }
-export function FileField({ label, accept, onFile, current, hint }) {
+export function FileField({ label, accept, onFile, current, hint, disabled }) {
   const [error, setError] = useState('')
-  return <label className="field upload-field"><span>{label}</span><input aria-label={label} type="file" accept={accept} onChange={async e => {
+  return <label className="field upload-field"><span>{label}</span><input aria-label={label} type="file" accept={accept} disabled={disabled} onChange={async e => {
     const f = e.target.files[0]
     if (!f) return
     e.target.value = ''

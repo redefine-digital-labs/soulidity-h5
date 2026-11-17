@@ -17,6 +17,10 @@ export const stages = {
   member: ['Basic Info','Living Content','Preview & Confirm','Pay Fee','Result'],
 }
 const defaults = { name: '', description: '', tags: 'oc, archive', cover: '', persona: '', memory: '', royalty: 5, skills: null, list: false, listPrice: 10, capacity: 8, floor: 4, tradable: true, members: [], batchMode: 'later', sourceType: 'JSON file', mapping: {}, appearance:'cover', uploadedWardrobe:null }
+const emptyImportSource = {
+  source:null, sourceName:'', mapping:{}, name:'', description:'', cover:'', persona:'', memory:'',
+  skills:null, appearance:'cover', uploadedWardrobe:null, list:false,
+}
 const memberDescription = ['An archive courier who preserves stories in the Neon Archive.','A route-finding companion who guides couriers through the Neon Archive.']
 async function exampleMember(i) {
   return { ...await loadSample(i), name: 'TINY ' + (i === 1 ? 'Starfarer' : 'Wayfinder'), description: memberDescription[i - 1], world: 'Neon Archive', tags: 'oc, archive', royalty: 5, origin: 'Collection member' }
@@ -84,15 +88,16 @@ export function Creation({ kind, target }) {
   const joinedAlready = kind === 'join' && app.state.souls.some(s => s.nftId === originalNft.id)
   const setField = (key, value) => set({ [key]: value })
   const field = (label, key, props = {}) => <Field label={label} value={d[key]} onChange={v => setField(key,props.type === 'number' ? +v : v)} {...props} />
-  const useExample = async () => {
+  const useExample = async (contentOnly = false) => {
     setWorking(true); setError('')
     try {
       if (isCollection) {
         set({ name: 'TINY Archive Couriers', description: 'Couriers who preserve stories and map routes through the Neon Archive.', cover: ART.way, capacity: 8, floor: 4, royalty: 5 })
       } else {
         const sample = await exampleMember(kind === 'member' ? 2 : 1)
-        const info = kind === 'join' ? { ...sample, cover: originalNft.cover } : sample
-        set({ ...info, skills: './assets/oc/skills.zip', ...(kind === 'import' && d.source ? mapped(d.source,d.mapping) : {}) })
+        const content = { persona:sample.persona, memory:sample.memory, skills:'./assets/oc/skills.zip' }
+        if (contentOnly) set({ ...content, ...(kind === 'import' && !d.cover ? { cover:sample.cover } : {}) })
+        else set({ ...sample,...content, ...(kind === 'import' && d.source ? mapped(d.source,d.mapping) : {}) })
       }
     } catch (e) { setError(e.message) } finally { setWorking(false) }
   }
@@ -102,6 +107,18 @@ export function Creation({ kind, target }) {
     return values
   }
   async function parseImport(file) {
+    setWorking(true)
+    set(emptyImportSource)
+    try {
+      await readImport(file)
+    } catch (error) {
+      setError('Could not parse ' + file.name + '. Select a valid source before continuing.')
+      throw error
+    } finally {
+      setWorking(false)
+    }
+  }
+  async function readImport(file) {
     if (file.size > 1024 * 1024) throw new Error('Select a source file under 1 MB.')
     const raw = await file.text()
     let parsed
@@ -121,6 +138,7 @@ export function Creation({ kind, target }) {
   }
   function next(e) {
     e.preventDefault()
+    if (working) return
     if (current === previewStep) return begin()
     const appearanceStep = kind === 'import' ? 2 : 1
     if (current === appearanceStep && !validate(validAppearance,'Enable the wardrobe and complete at least one Slot with an uploaded PNG.')) return
@@ -172,10 +190,11 @@ export function Creation({ kind, target }) {
       {!eligible && <Notice variant="warning">{kind === 'join' ? 'Personal Join uses the demo NFT Holder wallet.' : kind === 'member' ? 'Only the Collection creator can add members while there is capacity.' : 'Connect a demo wallet to begin.'} <button className="text-button" onClick={app.wallet}>Switch demo wallet</button></Notice>}
       {eligible && (!last || d.newDraft || pending) && !joinedAlready && <form className="stack" onSubmit={next}>
         {current === 0 && kind === 'import' && <section className="panel stack"><p className="muted">Import an existing character file into a new Soul. You can map text fields and upload separate content files.</p>
-          <Field label="Source format" options={['JSON file','CSV row']} value={d.sourceType} onChange={v => set({ sourceType: v, source: null, sourceName: '' })} /></section>}
+          <Field label="Source format" options={['JSON file','CSV row']} value={d.sourceType} onChange={v => set({ ...emptyImportSource, sourceType:v })} /></section>}
         {current === 1 && kind === 'import' && <section className="panel stack">
-          <FileField label="Source file" accept={d.sourceType === 'CSV row' ? '.csv' : '.json'} onFile={parseImport} current={d.sourceName} />
-          {d.sourceType === 'JSON file' && <Button variant="outline" onClick={async () => {
+          <p className="muted">Choosing a different source starts a new identity and content draft.</p>
+          <FileField label="Source file" accept={d.sourceType === 'CSV row' ? '.csv' : '.json'} onFile={parseImport} current={d.sourceName} disabled={working} />
+          {d.sourceType === 'JSON file' && <Button variant="outline" disabled={working} onClick={async () => {
             try { await parseImport(new File([await getFile('./assets/oc/starfarer-import.json')], 'starfarer-import.json')) } catch(e) { setError(e.message) }
           }}><FileJson size={16}/> Use Starfarer JSON sample</Button>}
           {d.source && <Notice variant="success">Parsed {Object.keys(d.source).length} fields from {d.sourceName}.</Notice>}
@@ -192,7 +211,7 @@ export function Creation({ kind, target }) {
               set({ mapping, name: '', description: '', ...mapped(d.source,mapping) })
             }} /></div>)}
             <Notice>Skipped source fields stay in the source file. Upload persona and memory separately below.</Notice></>}
-          <Row><span className="eyebrow">BASIC INFO</span><Button size="sm" variant="outline" disabled={working} onClick={useExample}>Use {isCollection ? 'Collection' : kind === 'member' ? 'Wayfinder' : 'Starfarer'} sample</Button></Row>
+          <Row><span className="eyebrow">BASIC INFO</span><Button size="sm" variant="outline" disabled={working} onClick={() => useExample()}>Use {isCollection ? 'Collection' : kind === 'member' ? 'Wayfinder' : 'Starfarer'} sample</Button></Row>
           {field(isCollection ? 'Collection name' : 'Soul Name','name',{ maxLength: 80 })}{field('Description','description',{area:true,maxLength: 1200})}{!isCollection && field('Tags','tags')}
           <CoverPicker cover={d.cover} onChange={v => setField('cover',v)} />
           {isCollection && <div className="fields two">{field('Capacity','capacity',{type:'number',min:1,max:30,required:true})}{field('Member floor price (demo USDC)','floor',{type:'number',min:0,max:100,step:.01,required:true})}</div>}
@@ -200,7 +219,7 @@ export function Creation({ kind, target }) {
           {isCollection && <><CheckField label="Collection rights are tradable" checked={d.tradable} onChange={v => setField('tradable',v)}/>{!d.tradable && <Notice>The Collection Right will remain permanently bound to the creator wallet.</Notice>}</>}
         </section>}
         {((kind === 'import' && current === 2) || (current === 1 && ['create','join','member'].includes(kind))) && <section className="panel stack">
-          <Row><h3>Living Content</h3><Button size="sm" variant="outline" disabled={working} onClick={useExample}>Load sample content</Button></Row>
+          <Row><h3>Living Content</h3><Button size="sm" variant="outline" disabled={working} onClick={() => useExample(true)}>Load sample content</Button></Row>
           <TextContent label="Soul Character" name="soul.md" value={d.persona} onChange={v => setField('persona',v)} />
           <TextContent label="Founding Memory" name="memory.md" value={d.memory} onChange={v => setField('memory',v)} />
           <FileField label="Skill package (optional)" accept=".zip" current={d.skills && 'Skill package ready'} onFile={async f => {
@@ -223,10 +242,12 @@ export function Creation({ kind, target }) {
               setWorking(true)
               try { setField('members',await Promise.all([exampleMember(1),exampleMember(2)])); setError('') } catch(e) { setError(e.message) } finally { setWorking(false) }
             }}><Files size={15}/> Load Starfarer and Wayfinder batch</Button></Row>
-            <label className="field"><span>Choose member folder</span><input type="file" webkitdirectory="" multiple onChange={async e => {
+            <label className="field"><span>Choose member folder</span><input type="file" webkitdirectory="" multiple disabled={working} onChange={async e => {
               const files = Array.from(e.target.files)
               if (!files.length) return
+              e.target.value = ''
               setWorking(true); setError('')
+              setField('members',[])
               try { setField('members',await parseMembers(files)) } catch(e) { setError(e.message) } finally { setWorking(false) }
             }} /></label>
             {d.members.map((m,i) => <div className="select-asset" key={i}><Art src={m.cover} alt="" /><span><strong>{i+1}. {m.name}</strong><small>Cover · Persona · Founding memory</small></span><Badge color="success">Ready</Badge></div>)}
@@ -265,7 +286,7 @@ export function CollectionDetail({ id }) {
     <section className="panel collection-head">
       <Art src={c.cover} alt={c.name} />
       <div className="stack"><Row><Badge color="gold">Collection Right</Badge><Badge>{c.tradable ? 'Tradable' : 'Permanently bound'}</Badge></Row><h1>{c.name}</h1><p>{c.description}</p><code>{c.id}</code></div>
-      <div className="stack"><TradeActions asset={c} type="collection" />{canAdd && <Button variant="outline" to={'/so/create/member/' + id}><Plus size={15}/> Add member</Button>}</div>
+      <div className="stack"><TradeActions asset={c} type="collection" />{app.state.connected && c.owner === app.state.role && <Button variant="outline" to="/so/mine/activity">View royalty activity</Button>}{canAdd && <Button variant="outline" to={'/so/create/member/' + id}><Plus size={15}/> Add member</Button>}</div>
     </section>
     <section className="panel stack"><h2>Collection details</h2>
       <Meta rows={[[ 'Right holder',roles[c.owner].name ],['Creator',roles[c.creator].name],['Members',c.members.length + ' / ' + c.capacity],['Member floor',currency(c.floor)],['Collection royalty',c.royalty + '%']]} />

@@ -1,4 +1,4 @@
-import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
+import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, selectionExcluded, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -26,11 +26,13 @@ export const names = {
 }
 export const originalNft = { id: 'NFT-STARFARER-001', name: 'TINY Starfarer Original', owner: 'nft', cover: ART.a }
 export const itemSeeds = [
-  { id: 'ITEM-BODY-B', kind: 'item', name: 'Arctic Vanguard B', type: 'Base Item', slot: 'body', style: 'b', cover: './assets/layers/body-b.png', owner: 'creator', creator: 'creator', price: 3.5, marketRev: 1 },
-  { id: 'ITEM-GEAR-C', kind: 'item', name: 'Expedition Gear C', type: 'External Item', slot: 'gear', style: 'c', cover: './assets/layers/gear-c.png', owner: 'creator', creator: 'creator', price: 2.5, marketRev: 1, packId: 'PACK-ARCHIVE' },
+  { id: 'ITEM-BODY-B', kind: 'item', makerId:'MAKER-TINY', makerVersion:1, name: 'Arctic Vanguard B', type: 'Base Item', slot: 'body', style: 'b', cover: './assets/layers/body-b.png', owner: 'creator', creator: 'creator', price: 3.5, marketRev: 1 },
+  { id: 'ITEM-GEAR-C', kind: 'item', makerId:'MAKER-TINY', makerVersion:1, name: 'Expedition Gear C', type: 'External Item', slot: 'gear', style: 'c', cover: './assets/layers/gear-c.png', owner: 'creator', creator: 'creator', price: 2.5, marketRev: 1, packId: 'PACK-ARCHIVE' },
 ]
 const subjectPrefix = { maker: 'MAKER', soul: 'SOUL', collection: 'COLL', pack: 'PACK', loadout: 'LOOK', sprite: 'SPRITE', grant: 'GRANT', request: 'REQ' }
 const clone = structuredClone
+const retiredApproval = kind => kind === 'itemAdmission' || kind === 'admitPack'
+const retiredApprovalMessage = 'Published wardrobe slots accept compatible third-party equipment directly.'
 export function idFor(state, kind) {
   state.seq += 1
   return `${subjectPrefix[kind] || kind.toUpperCase()}-${String(state.seq).padStart(5, '0')}`
@@ -52,7 +54,7 @@ export function makerDraft(id, name, width = 800, height = 800, starter = 'TINY 
     id, name, width, height, description: 'Make your own archive courier in the Neon Archive.', world: 'Neon Archive', tags: 'oc, archive',
     license: 'Personal use', parts: starter === 'Blank canvas' ? [] : defaultParts().map(part => ({...part,wardrobeMode:['body','gear'].includes(part.key) ? 'SLOT' : 'FIXED',capacity:1,defaultItem:part.items[0]?.id})),
     colors: [{ id: 'default', name: 'Original', value: '#77c7c2' }], rules: [],
-    composable: starter !== 'Blank canvas', explicitEquipment: true, admission: starter === 'Blank canvas' ? 'DISABLED' : 'OPEN', itemAssetization: starter !== 'Blank canvas', accessFee: 0, completeFee: 0, royalty: 5, sourceRoyalty: 2, resaleRoyalty: 5,
+    composable: starter !== 'Blank canvas', explicitEquipment: true, itemAssetization: starter !== 'Blank canvas', accessFee: 0, completeFee: 0, royalty: 5, sourceRoyalty: 2, resaleRoyalty: 5,
     persona: 'Curious, composed and warm. Preserve the authorship and context of every story.',
     memory: 'First expedition through the Neon Archive.', draftAt: null,
   }
@@ -67,7 +69,7 @@ export function initialState() {
   }, 'player')
   const other = newSoul('SOUL-WAYFINDER', {
     name: 'TINY Wayfinder', cover: ART.way, description: 'A route-finding companion in the Neon Archive.',
-    origin: 'Direct create', world: 'Neon Archive', royalty: 5, creator: 'creator', tags: 'oc, archive', ...ocSamples[1],
+    origin: 'Direct create', world: 'Neon Archive', royalty: 5, collectionId:'COLL-ARCHIVE', collectionRoyalty:5, creator: 'creator', tags: 'oc, archive', ...ocSamples[1],
   }, 'creator')
   other.price = 12
   other.marketRev = 1
@@ -94,6 +96,31 @@ export function newSoul(id, p, owner) {
 export function upgradeState(s) {
   s.products ||= []
   s.packUsage ||= {}
+  s.earnings ||= []
+  for (const pack of s.packs) {
+    if (pack.status === 'Awaiting Maker admission') pack.status = 'Published'
+  }
+  for (const request of s.requests) {
+    if (retiredApproval(request.kind) && inProgress(request)) {
+      request.status = 'archived'
+      request.error = retiredApprovalMessage
+    }
+    if (request.kind === 'publishItemProduct' && inProgress(request)) {
+      for (const step of request.phases.slice(request.cursor)) {
+        if (step.title === 'Certify the stored PNG styles') step.title = 'Record the stored PNG references'
+      }
+    }
+  }
+  for (const seed of itemSeeds) {
+    const item = s.items.find(row => row.id === seed.id)
+    if (item && !item.makerId) Object.assign(item,{ makerId:seed.makerId,makerVersion:seed.makerVersion })
+  }
+  const wayfinder = s.souls.find(soul => soul.id === 'SOUL-WAYFINDER')
+  const archive = s.collections.find(collection => collection.id === 'COLL-ARCHIVE')
+  if (wayfinder && !wayfinder.collectionId && archive?.members.includes(wayfinder.id)) {
+    wayfinder.collectionId = archive.id
+    wayfinder.collectionRoyalty = archive.royalty
+  }
   for (const maker of s.makers) syncMakerWardrobeDraft(maker)
   for (const soul of s.souls) {
     if (!soul.original || soul.equipment) continue
@@ -111,7 +138,30 @@ export function ownerAsset(s, type, id) {
   return s[{ soul: 'souls', item: 'items', collection: 'collections' }[type]]?.find(a => a.id === id)
 }
 const inProgress = r => !['complete', 'archived'].includes(r.status)
-export const activeRequest = (s, key, actor = s.role) => s.requests.find(r => r.actor === actor && r.key === key && inProgress(r))
+export const activeRequest = (s, key, actor = s.role) => s.connected ? s.requests.find(r => r.actor === actor && r.key === key && inProgress(r)) : undefined
+export function requestQuoteIssue(state, { kind,payload:p,actor }) {
+  if (retiredApproval(kind)) return retiredApprovalMessage
+  if (kind === 'buy') {
+    const a = ownerAsset(state,p.type,p.id)
+    if (!a || a.owner === actor || a.owner !== p.seller || a.price == null || a.price !== p.price || a.marketRev !== p.marketRev) return 'Listing changed. Open a fresh quote.'
+  }
+  if (kind === 'packAccess') {
+    const pack = state.packs.find(row => row.id === p.packId)
+    if (!pack || pack.status !== 'Published' || pack.offerPaused || p.split?.price !== undefined && pack.price !== p.split.price
+      || p.offerRev !== undefined && p.offerRev !== (pack.offerRev || 0)) return 'Pack quote changed. Return to the Pack to prepare a fresh request.'
+  }
+  if (kind === 'buyContent') {
+    const a = ownerAsset(state,'soul',p.id)
+    const offer = a?.accessPrices[p.scope]
+    if (!offer || offer.price !== p.split?.price || offer.hours !== p.hours || a.epoch !== p.epoch || a.owner === actor) return 'The access quote changed.'
+  }
+  if (['issueItem','itemProductLifecycle'].includes(kind)) {
+    const product = state.products.find(row => row.id === p.productId)
+    if (!product || product.revision !== p.productRevision) return 'Product definition changed. Review the current version.'
+    if (kind === 'issueItem') return legacyRevocationIssue(product)
+  }
+  return ''
+}
 function equipmentMutationTargets(record) {
   const p = record.payload
   if (['equip','attachPack','enableWardrobe'].includes(record.kind)) {
@@ -129,11 +179,28 @@ function assertNoUnknownEquipmentConflict(state,record) {
     && equipmentMutationTargets(r).some(key => keys.includes(key)))
   if (conflicting) throw new Error('A signed request is pending for this asset. Query the original request with its preparing wallet first.')
 }
+export const MAX_MAKER_FEE = 1000
+export function validMakerFee(value) {
+  return Number.isFinite(value) && value >= 0 && value <= MAX_MAKER_FEE && value === Math.round(value * 100) / 100
+}
+export const MAKER_FEE_RANGE = 'Use 0–1,000 demo USDC with up to two decimal places.'
+
+function verifyMakerFees(data) {
+  if (!validMakerFee(data?.accessFee)) throw new Error('Access fee is invalid. ' + MAKER_FEE_RANGE)
+  if (!validMakerFee(data?.completeFee)) throw new Error('Player Complete fee is invalid. ' + MAKER_FEE_RANGE)
+}
 export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) {
   if (!s.connected) throw new Error('Connect a demo wallet to continue.')
+  if (retiredApproval(kind)) throw new Error(retiredApprovalMessage)
   const current = activeRequest(s, key)
-  if (current) return current
+  if (current) {
+    if (kind === 'issueItem' && current.payload.recipient !== payload.recipient) {
+      throw new Error('A request for a different recipient is already saved. Review or stop it before issuing to this wallet.')
+    }
+    return current
+  }
   assertNoUnknownEquipmentConflict(s,{ kind,payload })
+  if (kind === 'publishMaker') verifyMakerFees(payload.data)
   const record = { id: idFor(s, 'request'), actor: s.role, key, kind, title, payload: clone(payload), phases: clone(phases),
     returnTo, cursor: 0, results: {}, status: 'review', attempts: 1, queries: 0, receipts: [], createdAt: new Date().toISOString() }
   s.requests.unshift(record)
@@ -157,8 +224,10 @@ export function splitPrice(asset, type, price = asset.price) {
   return { price, creator, source, collection, protocol, seller: rounded(price - creator - source - collection - protocol) }
 }
 export const currency = n => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' demo USDC'
-const credit = (s, who, n) => {
-  if (who && n) s.revenue[who] = rounded((s.revenue[who] || 0) + n)
+const credit = (s, who, n, source) => {
+  if (!who || !n) return
+  s.revenue[who] = rounded((s.revenue[who] || 0) + n)
+  if (source && roles[who]) s.earnings.unshift({ wallet:who, amount:n, ...source })
 }
 function spend(s, actor, amount) {
   if (!Number.isFinite(amount) || amount < 0 || s.balances[actor] < amount) throw new Error('Insufficient demo balance or invalid quote.')
@@ -254,6 +323,7 @@ function commitPhase(s, r, step) {
   upgradeState(s)
   const p = r.payload
   const actor = r.actor
+  if (r.kind === 'publishMaker') verifyMakerFees(p.data)
   spend(s, actor, step.amount)
   switch (step.action) {
     case 'fee': return
@@ -263,6 +333,7 @@ function commitPhase(s, r, step) {
       if (m.status === 'Private source') throw new Error('Activate the exact source version from its Soul first.')
       if (makerWardrobeLocked(m) && !p.data.composable) throw new Error('Wardrobe is permanent for this Maker. Publish a composable version.')
       const errors = definitionErrors(p.data)
+      if (selectionExcluded(p.data,starterSelection(p.data.parts))) throw new Error('The default selection conflicts with a Maker exclusion rule.')
       if (errors.length) throw new Error(errors[0])
       m.versions.push({ number: m.versions.length + 1, data: p.data, at: new Date().toISOString() })
       m.status = 'Published'
@@ -291,23 +362,18 @@ function commitPhase(s, r, step) {
     case 'publishPack': {
       const m = makerRelease(s,p.makerId,p.makerVersion)
       if (!m || m.maker.status !== 'Published') throw new Error('Publish the source Maker before publishing its Pack.')
+      if (!m.data.composable) throw new Error('This Maker release uses fixed appearance.')
+      const eligibleSlots = m.data.parts.filter(part => isSlot(part,m.data)).map(part => part.key)
       if (p.styles) {
-        const errors = packDraftErrors(p,m.data.parts.filter(part => isSlot(part,m.data)).map(part => part.key))
+        const errors = packDraftErrors(p,eligibleSlots)
         if (errors.length) throw new Error(errors[0])
-        if (!m.data.composable) throw new Error('This Maker release uses fixed appearance.')
+      } else if (!p.slots?.length || p.slots.some(slot => !eligibleSlots.includes(slot))) {
+        throw new Error('Choose a compatible wardrobe Slot.')
       }
+      const slots = p.styles ? [...new Set(p.styles.map(style => style.slot))] : p.slots
       const id = idFor(s, 'pack')
-      s.packs.unshift({ ...p, id, creator: actor, status: m.maker.owner === actor ? 'Published' : 'Awaiting Maker admission', offerRev: 1 })
+      s.packs.unshift({ ...p, id, slots, makerVersion:m.release.number, creator: actor, status: 'Published', offerRev: 1 })
       r.results.packId = id
-      return
-    }
-    case 'admitPack': {
-      const pack = s.packs.find(p => p.id === r.payload.packId)
-      const target = pack && makerRelease(s,pack.makerId,pack.makerVersion)
-      if (!pack || target?.maker.owner !== actor || target.maker.status !== 'Published' || pack.status !== 'Awaiting Maker admission' || pack.offerRev !== p.offerRev) throw new Error('Only the Maker controller can admit this pending Pack release.')
-      pack.status = 'Published'
-      pack.offerRev++
-      r.results.managedPackId = pack.id
       return
     }
     case 'packOffer': {
@@ -337,49 +403,34 @@ function commitPhase(s, r, step) {
       if (!m || m.maker.status !== 'Published' || !m.data.composable || !part || !isSlot(part,m.data)) throw new Error('Choose a slot from a published composable Maker release.')
       const base = p.type === 'Base Item'
       if (base && (m.maker.owner !== actor || m.data.itemAssetization === false)) throw new Error('The Maker author must enable independent Base Items.')
-      if (!base && (m.data.admission || 'OPEN') === 'DISABLED') throw new Error('The Maker does not accept External Products.')
       const item = part.items.find(i => i.id === p.baseItem)
       if (!p.name?.trim() || !p.styles?.length || p.styles.some(x => !publicStyle(x))
         || base && (!item || p.styles.some(x => !item.styles.some(style => style.id === x.id && style.asset === x.asset && publicStyle(style))))
         || !base && p.styles.some(x => !x.asset.startsWith('local:') && !x.asset.startsWith('./assets/'))) throw new Error('The Item Product has no verified PNG styles.')
       const id = idFor(s,'product')
-      s.products.unshift({ ...p,id,author:actor,controller:actor,status:'Active',admission:base ? 'Official' : 'Pending',revision:1,issued:0 })
+      s.products.unshift({ ...p,id,makerVersion:m.release.number,slot:part.key,author:actor,controller:actor,status:'Active',revision:1,issued:0 })
       r.results.productId = id
       return
     }
-    case 'itemAdmission':
     case 'itemProductLifecycle':
     case 'issueItem': {
       const product = s.products.find(x => x.id === p.productId)
       if (!product || product.revision !== p.productRevision) throw new Error('Product definition changed. Review the current version.')
-      const m = makerRelease(s,product.makerId,product.makerVersion)
-      if (step.action === 'itemAdmission') {
-        if (m?.maker.owner !== actor || product.type !== 'External Item') throw new Error('Only the Maker controller manages admission.')
-        const currentlyAdmitted = ['Open','Certified'].includes(product.admission)
-        if (p.admission === 'Revoked') {
-          if (!currentlyAdmitted) throw new Error('Only an active admission can be revoked.')
-        } else {
-          if (product.admission === 'Revoked') throw new Error('This Product admission was permanently revoked.')
-          if (product.admission !== 'Pending' || product.status !== 'Active' || !['Open','Certified'].includes(p.admission)) throw new Error('Admission requires a pending, active Product.')
-          if (p.admission === 'Open' && (m.data.admission || 'OPEN') !== 'OPEN' || p.admission === 'Certified' && m.data.admission === 'DISABLED') throw new Error('The Maker policy forbids this admission.')
-        }
-        product.admission = p.admission
+      if (product.controller !== actor || product.status === 'Archived') throw new Error('Switch to the active Product controller.')
+      if (step.action === 'itemProductLifecycle') {
+        if (p.status !== 'Archived' && (product.status === 'Active' ? p.status !== 'Paused' : p.status !== 'Active')) throw new Error('Product lifecycle changed. Review its current status.')
+        product.status = p.status
       } else {
-        if (product.controller !== actor || product.status === 'Archived') throw new Error('Switch to the active Product controller.')
-        if (step.action === 'itemProductLifecycle') {
-          if (p.status !== 'Archived' && (product.status === 'Active' ? p.status !== 'Paused' : p.status !== 'Active')) throw new Error('Product lifecycle changed. Review its current status.')
-          product.status = p.status
-        }
-        else {
-          if (product.status !== 'Active' || !roles[p.recipient] || product.type === 'External Item' && !['Open','Certified'].includes(product.admission)) throw new Error('Issuance requires an active and admitted Product and a valid recipient.')
-          const id = idFor(s,'item')
-          s.items.unshift({ id, productId:product.id, type:product.type, makerId:product.makerId, makerVersion:product.makerVersion,
-            slot:product.slot, styles:clone(product.styles), cover:product.styles[0].asset, name:product.name, description:product.description,
-            swatches:clone(product.swatches || []), creator:product.author, owner:p.recipient, price:null, marketRev:0 })
-          product.issued++
-          r.results.assetId = id
-          r.results.delivery = 'item'
-        }
+        const revoked = legacyRevocationIssue(product)
+        if (revoked) throw new Error(revoked)
+        if (product.status !== 'Active' || !roles[p.recipient]) throw new Error('Issuance requires an active Product and a valid recipient.')
+        const id = idFor(s,'item')
+        s.items.unshift({ id, productId:product.id, type:product.type, makerId:product.makerId, makerVersion:product.makerVersion,
+          slot:product.slot, styles:clone(product.styles), cover:product.styles[0].asset, name:product.name, description:product.description,
+          swatches:clone(product.swatches || []), creator:product.author, owner:p.recipient, price:null, marketRev:0 })
+        product.issued++
+        r.results.assetId = id
+        r.results.delivery = 'item'
       }
       product.revision++
       r.results.productId = product.id
@@ -401,7 +452,9 @@ function commitPhase(s, r, step) {
         const target = makerRelease(s,p.makerId,p.makerVersion)
         if (!target || target.maker.status !== 'Published') throw new Error('The exact Maker release is unavailable for Complete.')
         if (!makerAccess(s,actor,p.makerId,p.makerVersion)) throw new Error('Acquire access to this exact Maker release before completing.')
-        const packIds = Object.values(p.look || {}).map(packIdFor).filter(Boolean)
+        const selections = p.selections || p.look
+        if (selectionExcluded(target.data,selections)) throw new Error('The selection conflicts with a Maker exclusion rule.')
+        const packIds = Object.values(selections || {}).map(packIdFor).filter(Boolean)
         if (packIds.some(id => !s.packs.some(pack => pack.id === id && sourceMatches(pack,p)))) throw new Error('The selected Pack targets another Maker release.')
         const quote = packCompletionQuote(s,actor,packIds)
         if (quote.length !== p.packQuote.length || quote.some((row,i) => row.id !== p.packQuote[i].id)) throw new Error('Pack selection and fee quote differ.')
@@ -474,12 +527,14 @@ function commitPhase(s, r, step) {
     }
     case 'buy': {
       const a = ownerAsset(s, p.type, p.id)
-      if (!a || a.owner === actor || a.owner !== p.seller || a.price !== p.price || a.marketRev !== p.marketRev) throw new Error('Listing changed. Open a fresh quote.')
+      const issue = requestQuoteIssue(s,r)
+      if (issue) throw new Error(issue)
       const split = splitPrice(a, p.type)
-      credit(s, a.owner, split.seller)
-      credit(s, a.creator, split.creator)
-      credit(s, a.sourceCreator, split.source)
-      credit(s, ownerAsset(s, 'collection', a.collectionId)?.owner, split.collection)
+      const payment = { assetId:a.id, assetName:a.name, assetType:p.type, sale:r.id }
+      credit(s, a.owner, split.seller, { ...payment, reason:'Sale proceeds' })
+      credit(s, a.creator, split.creator, { ...payment, reason:'Soul creator royalty' })
+      credit(s, a.sourceCreator, split.source, { ...payment, reason:'Maker royalty' })
+      credit(s, ownerAsset(s, 'collection', a.collectionId)?.owner, split.collection, { ...payment, reason:'Collection royalty', right:a.collectionId })
       credit(s, 'protocol', split.protocol)
       if (p.type === 'soul') {
         a.epoch++
@@ -583,6 +638,7 @@ function commitPhase(s, r, step) {
       const a = ownerAsset(s, 'soul', p.id)
       const offer = a?.accessPrices[p.scope]
       if (!offer || offer.price !== step.amount || offer.hours !== p.hours || a.epoch !== p.epoch || a.owner === actor) throw new Error('The access quote changed.')
+      if (canRead({...s,role:actor},a,p.scope)) throw new Error('This wallet already has access to this content.')
       a.grants.push({ id: idFor(s, 'grant'), address: roles[actor].address, scopes: [p.scope], expiry: offer.hours ? new Date(Date.now() + offer.hours * 3600000).toISOString() : '', purchased: true })
       const split = splitPrice(a, 'content', step.amount)
       credit(s, a.owner, split.seller)
@@ -599,6 +655,7 @@ function commitPhase(s, r, step) {
       if (s.revenue[actor] !== p.amount || p.amount <= 0) throw new Error('Available earnings changed.')
       s.balances[actor] = rounded(s.balances[actor] + p.amount)
       s.revenue[actor] = 0
+      for (const row of s.earnings) if (row.wallet === actor && !row.withdrawal) row.withdrawal = r.id
       s.withdrawals[actor] = rounded((s.withdrawals[actor] || 0) + p.amount)
       return
     }
@@ -614,6 +671,11 @@ export function advance(s, requestId, command) {
     command = 'settle'
   }
   if (!inProgress(r)) return r
+  if (retiredApproval(r.kind)) {
+    r.status = 'archived'
+    r.error = retiredApprovalMessage
+    return r
+  }
   if (command === 'archive') {
     if (r.kind === 'collection' && r.results.collectionId && r.status !== 'unknown') throw new Error('A partially issued Collection must resume its remaining member batches.')
     if (r.status === 'unknown') throw new Error('Query the original signed transaction before stopping.')
@@ -636,7 +698,15 @@ export function advance(s, requestId, command) {
     return r
   }
   if (r.status !== 'review' && !(r.status === 'unknown' && command === 'settle')) throw new Error('Resume the original request first.')
-  if (command === 'confirm' || command === 'unknown') assertNoUnknownEquipmentConflict(s,r)
+  if (command === 'confirm' || command === 'unknown') {
+    const quoteIssue = requestQuoteIssue(s,r)
+    if (quoteIssue) {
+      r.status = 'failed'
+      r.error = quoteIssue
+      return r
+    }
+    assertNoUnknownEquipmentConflict(s,r)
+  }
   if (['cancelled', 'rejected', 'failed', 'unknown'].includes(command)) {
     r.status = command
     if (command === 'unknown') r.signed = `${r.id}/${r.cursor + 1}/${r.attempts}`

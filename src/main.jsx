@@ -1,15 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, BookOpen, ChevronDown, CircleHelp, Compass, Gem, Layers, LayoutGrid, LibraryBig, Plus, RotateCcw, ShieldCheck, Sparkles, Users, Wallet } from 'lucide-react'
-import { ART, STORAGE_KEY, initialState, makeRequest, pathNames, roles, currency, advance, upgradeState } from './model'
+import { ART, STORAGE_KEY, initialState, makeRequest, pathNames, roles, currency, advance, upgradeState, newSoul, ownerAsset, requestQuoteIssue } from './model'
 import { clearLocal, download, encryptBackup, decryptBackup, packDemoSession, restoreDemoFiles } from './files'
 import { Art, Badge, Back, Button, CheckField, Context, External, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, WalletIdentity } from './ui'
-import { MakerLibrary, MakerEditor, PlayerBrowser, Player, PackStudio } from './animacraft'
+import { MakerLibrary, MakerEditor, PlayerBrowser, PublishedReleases, Player, PackStudio } from './animacraft'
 import { Creation, CollectionDetail, stages } from './creation'
 import { MySouls, SoulDetail, Wardrobe, Market, ItemDetail } from './soulidity'
 import { Navbar } from './vendor/soulidity-navbar'
 import { FlowBar } from './vendor/flow-bar'
 import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
+
+import { equipmentSlots } from './equipment'
+import scenes from './journey-scenes.json'
 
 const names = Object.entries(roles)
 const defaultPath = '/ac/templates'
@@ -23,6 +26,41 @@ function readState() {
   return initialState()
 }
 const currentPath = () => location.hash.slice(1).split('?')[0] || defaultPath
+function enterJourney() {
+  const url = new URL(location.href)
+  const path = currentPath()
+  const scene = scenes.find(scene => scene.id === url.searchParams.get('journey') && scene.route === path)
+  const previewExample = scene?.id === '01-visitor' || /^\/so\/(soul|wardrobe)\/SOUL-DEMO-PREVIEW(?:\/|$)/.test(path)
+  if (!scene && !previewExample) return
+  const fresh = !localStorage.getItem(STORAGE_KEY)
+  const state = readState()
+  const addPreview = previewExample && !ownerAsset(state,'soul','SOUL-DEMO-PREVIEW')
+  if (addPreview) {
+    const source = initialState().souls[0]
+    const listing = newSoul('SOUL-DEMO-PREVIEW', {
+      name:'TINY Trail Scout',description:'A listed Soul with a wardrobe already enabled.',cover:source.cover,
+      origin:source.origin,makerId:source.makerId,makerVersion:source.makerVersion,
+      sourceCreator:source.sourceCreator,look:source.original,tracks:source.tracks,wardrobeDefinition:source.wardrobeDefinition,
+    },'creator')
+    for (const slot of equipmentSlots(listing.tracks,listing.wardrobeDefinition)) {
+      if (slot.equipment) listing.equipment[slot.key] = 'none'
+    }
+    state.souls.push({ ...listing,price:14,marketRev:1 })
+  }
+  if (!scene) {
+    if (addPreview) localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    return
+  }
+  if (fresh && scene.id === '16-content-reader') {
+    ownerAsset(state,'soul','SOUL-WAYFINDER').accessPrices.character = { price:2, hours:24 }
+  }
+  state.role = scene.wallet
+  state.connected = true
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+  url.searchParams.delete('journey')
+  history.replaceState(null,'',url)
+}
+
 function App() {
   const [state, setState] = useState(readState)
   const [route, setRoute] = useState(currentPath)
@@ -48,6 +86,14 @@ function App() {
       window.removeEventListener('storage', onStorage)
     }
   }, [])
+  useEffect(() => {
+    const now = Date.now()
+    const expiries = state.souls.flatMap(soul => soul.grants.map(grant => Date.parse(grant.expiry)))
+      .filter(expiry => expiry > now)
+    if (!expiries.length) return
+    const timer = setTimeout(() => setState(readState()),Math.min(Math.min(...expiries) - now + 1,2147483647))
+    return () => clearTimeout(timer)
+  },[state])
   function flash(message) {
     setToast(message)
     clearTimeout(timer.current)
@@ -66,7 +112,10 @@ function App() {
   function request({ onError, ...spec }) {
     if (!state.connected) { setModal('wallet'); return null }
     try {
-      const r = update(s => makeRequest(s,{ ...spec, returnTo:spec.returnTo || route }))
+      const r = update(s => {
+        if (s.role !== state.role) throw new Error('The connected wallet changed. Review this action again.')
+        return makeRequest(s,{ ...spec, returnTo:spec.returnTo || route })
+      })
       nav('/request/' + r.id)
       return r
     } catch (error) {
@@ -75,14 +124,14 @@ function App() {
       return null
     }
   }
-  const [, brand, view, id, extra] = route.split('/')
+  const [, brand, view, id, extra, detail] = route.split('/')
   const requestRecord = brand === 'request' ? state.requests.find(r => r.id === view) : null
   const isAC = brand === 'ac' || requestRecord?.returnTo?.startsWith('/ac')
   useEffect(() => { document.documentElement.dataset.theme = isAC ? 'animacraft' : 'soulidity' }, [isAC])
-  const app = { state, route, nav, update, act, flash, request, wallet: () => setModal('wallet') }
+  const app = { state, route, nav, update, act, flash, request, readState, wallet: () => setModal('wallet') }
   const ac = {
-    templates: <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra} id={id} pinned={extra} />,
-    player: <Player key={id + '/' + extra} id={id} pinned={extra} />, items:<ItemStudio key={id + '/' + extra} id={id} pinned={extra} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer id={id} />, docs: <Resource page="ac-docs" />,
+    templates: id === 'releases' ? <PublishedReleases /> : <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra + '/' + state.role} id={id} pinned={extra} />,
+    player: <Player key={id + '/' + extra + '/' + detail} id={id} pinned={extra} initialPack={detail} />, items:<ItemStudio key={id + '/' + extra} id={id} pinned={extra} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer id={id} />, docs: <Resource page="ac-docs" />,
   }
   const so = {
     home: <Home />, market: <Market section={id} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} />,
@@ -95,7 +144,7 @@ function App() {
   return <Context.Provider value={app}>
     <a className="skip" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus() }}>Skip to content</a>
     <Header ac={isAC} onSettings={() => setModal('settings')} />
-    <div id="main-content" tabIndex={-1}>{content}</div>
+    <div id="main-content" key={brand === "so" && view === "market" ? "market" : state.role + "/" + state.connected} tabIndex={-1}>{content}</div>
     <Footer ac={isAC} />
     {toast && <div className="toast" role="status">{toast}</div>}
     {modal === 'wallet' && <Modal title="Demo wallet" label="Simulation only" onClose={() => setModal(null)}>
@@ -106,7 +155,7 @@ function App() {
       }}><div><WalletIdentity role={key} /><small>{role.caption}</small></div><span>{currency(state.balances[key])}</span></button>)}</div>
       {state.connected && <FormActions><Button variant="outline" onClick={() => { act(s => { s.connected = false }, 'Demo wallet disconnected'); setModal(null) }}>Disconnect</Button></FormActions>}
     </Modal>}
-    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.3.1" onClose={() => setModal(null)}>
+    {modal === 'settings' && <Modal title="Journey controls" label="Prototype v1.4" onClose={() => setModal(null)}>
       <Notice>All balances, requests and content in this preview are browser-local simulations.</Notice>
       <div className="list"><Button variant="outline" to="/requests">Saved requests and recovery</Button><Button variant="outline" to="/so/linked/guide">Journey guide</Button>
       <Button variant="danger" onClick={() => setModal('reset')}><RotateCcw size={15} /> Reset demo</Button></div>
@@ -147,7 +196,7 @@ function Header({ ac, onSettings }) {
   </>
 }
 function Footer({ ac }) {
-  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.3.1</span></div>
+  return <footer className="footer"><div><strong>{ac ? 'Animacraft' : 'Soulidity'}</strong><span>Journey Preview · v1.4</span></div>
     <Row><Link to="/so/linked/guide">Demo guide</Link><Link to="/ac/templates">Animacraft</Link><Link to="/so/home">Soulidity</Link><Link to="/so/docs">Resources</Link></Row></footer>
 }
 function Home() {
@@ -198,7 +247,7 @@ const resources = {
   roles: ['Role journeys','Choose a goal and switch the demo wallet at the top of the page.', [
     ['Maker author','Start blank, upload layers, and define fixed Parts, Slots and defaults.','/ac/studio'],
     ['Uploaded Soul owner','Open the existing Wayfinder, delist or buy, and set up the same Soul.','/so/soul/SOUL-WAYFINDER'],
-    ['Independent equipment author','Publish a Product, request Maker admission and issue a wallet Item.','/ac/items'],
+    ['Independent equipment author','Publish for a compatible Slot and issue an Item to a wallet.','/ac/items'],
     ['Pack author','Publish an exact compatible release with separate access and completion policies.','/ac/packs/MAKER-TINY'],
     ['Player','Open the pinned Maker, choose compatible styles, then Complete.','/ac/templates'],
     ['Pack buyer','Acquire a pass, find it in My Souls and attach to a compatible wardrobe.','/so/market/packs'],
@@ -214,15 +263,16 @@ function Resource({ page }) {
   const [title, subtitle, cards] = resources[page] || resources['so-docs']
   const ac = page === 'ac-docs'
   return <main className="wrap"><PageTitle title={title} subtitle={subtitle} label={ac ? 'ANIMACRAFT' : 'SOULIDITY'} />
+    {(page === 'guide' || page === 'roles') && <External to="./journeys/index.html">Role journeys</External>}
     <div className="home-paths">{cards.map(([title,subtitle,to]) => <Tile key={title} title={title} subtitle={subtitle} to={to} icon={BookOpen} />)}</div>
     {page === 'roles' && <section className="panel stack">
       <h2>What can change</h2>
       <Meta rows={[
         ['Soul holder','Cancel a draft or try-on. Once enabled, Wardrobe is permanent. The holder can replace equipment, remove it and manage their own saved looks.'],
-        ['Maker author','Publish a new release without changing earlier Souls. External admission can be revoked permanently for that exact Product.'],
+        ['Maker author','Publish a new release and define the Wardrobe Slots available to equipment authors.'],
         ['Equipment author','Pause and resume a Product. Archive permanently. Previously equipped Items stay in place until the holder removes or replaces them.'],
         ['Pack author','Pause and resume new Pack access purchases. Paid passes stay in the buying wallet.'],
-        ['Soul seller and buyer','The buyer receives the same Soul, original art and bound release. Independent Items and paid Pack passes stay with the seller. The buyer starts with a new private look library.'],
+        ['Soul seller and buyer','The purchased Soul appears in the buyer’s Owned list with its original artwork and identity.'],
         ['Component buyer','An independently owned Item can change wallets. For new placements, the current Product status and exact release still apply.'],
       ]}/>
     </section>}
@@ -234,13 +284,20 @@ function resultLinks(record) {
   const r = record.results
   if (r.productId) return [...(r.assetId ? [['Open issued Item','/so/item/' + r.assetId],['Wallet Components','/so/mine/components']] : []),
     ['Open Item Product','/ac/product/' + r.productId],['Return to original page',record.returnTo]]
-  if (r.heldPackId || r.managedPackId) return [['Return to original page',record.returnTo],['Open Pack release','/so/pack/' + (r.heldPackId || r.managedPackId)],['My Pack access','/so/mine/packs']]
+  if (r.heldPackId || r.managedPackId) {
+    const playerPurchase = record.kind === 'packAccess' && record.returnTo?.startsWith('/ac/player/')
+    return [[playerPurchase ? 'Return to V' + record.payload.makerVersion + ' Player' : 'Return to original page',record.returnTo],
+      ['Open Pack release','/so/pack/' + (r.heldPackId || r.managedPackId)],['My Pack access','/so/mine/packs']]
+  }
   if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId],['View same Soul','/so/soul/' + r.soulId]]
   if (record.kind === 'activateWardrobeMaker' && r.makerId) return [['Open Item Studio','/ac/items/' + r.makerId + '/v' + r.version],['View same Soul','/so/soul/' + r.soulId],['Return to Wardrobe',record.returnTo]]
   if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open Expansion Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
-  if (r.makerId) return [['Open in Player','/ac/player/' + r.makerId],['Manage Maker','/ac/maker/' + r.makerId]]
+  if (r.makerId) return [['Open in Player','/ac/player/' + r.makerId + (r.version ? '/v' + r.version : '')],['Manage Maker','/ac/maker/' + r.makerId]]
   if (r.collectionId) return [['View Collection','/so/collection/' + r.collectionId],['My Souls','/so/mine/collections'], ...(r.soulId ? [['View member Soul','/so/soul/' + r.soulId]] : [])]
   if (r.soulId) {
+    if (record.kind === 'buyContent') return [['Read unlocked content',record.returnTo],['Return to original page',record.returnTo],['View Soul','/so/soul/' + r.soulId]]
+    if (record.kind === 'grant' && record.payload.scopes.includes('append-memory')) return [['Open Memory','/so/soul/' + r.soulId + '/memory'],['Return to original page',record.returnTo]]
+    if (record.kind === 'memory') return [['Open Memory','/so/soul/' + r.soulId + '/memory'],['Return to original page',record.returnTo]]
     if (record.kind === 'complete') return [['Open in Soulidity','/so/soul/' + r.soulId],['My Souls','/so/mine'],['Return to Player',record.returnTo],['Back to Maker','/ac/maker/' + record.payload.makerId]]
     return [['View Soul','/so/soul/' + r.soulId],...(record.payload.uploadedWardrobe ? [['Open Wardrobe','/so/wardrobe/' + r.soulId]] : []),['My Souls','/so/mine'],['Return to original page',record.returnTo]]
   }
@@ -299,9 +356,15 @@ function RequestPage({ record: r }) {
   const [confirm, setConfirm] = useState('')
   if (!r) return <main className="wrap narrow"><PageTitle title="Saved request unavailable" /><Button to="/requests">Saved requests</Button></main>
   const canAct = app.state.connected && app.state.role === r.actor
+  if (!canAct) return <main className="wrap narrow">
+    <PageTitle title="Saved request"/>
+    <Notice variant="warning"><button className="text-button" onClick={app.wallet}>Switch to the preparing demo wallet</button> to continue.</Notice>
+    <Button variant="outline" to="/requests">Saved requests</Button>
+  </main>
   const final = r.status === 'complete'
   const step = r.phases[r.cursor]
   const p = r.payload
+  const product = p.productId && app.state.products.find(row => row.id === p.productId)
   const labels = {
     review: step?.title, cancelled: 'Review cancelled', rejected: 'Signature declined', unknown: 'Result unknown',
     failed: 'Confirmed failure', archived: 'Request archived', complete: 'Confirmed',
@@ -310,45 +373,69 @@ function RequestPage({ record: r }) {
     const next = app.act(s => advance(s, r.id, cmd))
     if (next && next.id !== r.id) app.nav('/request/' + next.id)
     if (cmd === 'query' && next) setQueried(true)
+    if (cmd === 'resume' && next?.status === 'unknown') app.flash('The original signature is still pending. Query it to recover the receipt.')
     if (['confirm','resume','query'].includes(cmd)) setOutcome('confirm')
   }
   const links = final ? resultLinks(r) : []
   const flow = stages[r.kind]
   const staleListing = r.status === 'failed' && r.errorCode === 'STALE_EQUIPMENT_QUOTE'
+  const staleQuote = !final && !['archived','unknown'].includes(r.status) && requestQuoteIssue(app.state,r)
+  const currentAsset = staleQuote && r.kind === 'buy' && ownerAsset(app.state,p.type,p.id)
+  const issuedTo = final && r.kind === 'issueItem' && roles[p.recipient]?.name
+  const currentPack = staleQuote && r.kind === 'packAccess' && app.state.packs.find(pack => pack.id === p.packId)
   return <>{flow && <FlowBar steps={flow.map(label => ({label}))} currentStep={flow.length - (final ? 1 : 2)} className="product-flow" />}<main className="wrap narrow request-page">
     <Back to={r.returnTo}>Return to original page</Back>
     <PageTitle title={final ? r.title + ' · Success' : r.title} label="SIMULATED REQUEST" subtitle={r.id + ' · ' + roles[r.actor].name} />
     <section className="panel stack">
       <Row><Badge color={final ? 'success' : r.status === 'unknown' ? 'gold' : 'purple'}>{labels[r.status]}</Badge><span className="muted">{r.cursor} of {r.phases.length} confirmed</span></Row>
       {r.results.soulId && <Meta rows={[[ 'Soul ID', <code data-testid="result-soul">{r.results.soulId}</code> ], ['OC ID', app.state.souls.find(a => a.id === r.results.soulId)?.ocId || '—']]} />}
-      {r.results.collectionId && <Meta rows={[[ 'Collection ID', r.results.collectionId ], ['Completed member batches', (r.results.members || []).length + ' of ' + (p.members?.length || 0) ], ['Remaining members', p.members?.slice(r.results.members?.length || 0).map(m => m.name).join(', ') || '—']]} />}
+      {r.results.collectionId && <Meta rows={[[ 'Collection ID',r.results.collectionId ],
+        ...(r.kind === 'collection' && p.members?.length ? [
+          ['Completed member batches',(r.results.members || []).length + ' of ' + p.members.length],
+          ['Remaining members',p.members.slice(r.results.members?.length || 0).map(m => m.name).join(', ') || '—'],
+        ] : [])]} />}
+      {!!r.results.members?.length && <div className="stack"><strong>Issued members</strong>
+        {r.results.members.map((id,index) => <Link key={id} to={'/so/soul/' + id}>{p.members?.[index]?.name || 'Member'} · {id}</Link>)}
+      </div>}
       {r.results.assetId && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
       {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
       {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],['Holder',roles[r.actor].name]]} />}
-      {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ]]} />}
-      {r.error && <Notice variant="warning">{r.error}</Notice>}
+      {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ],...(issuedTo ? [['Issued to',issuedTo]] : [])]} />}
+      {issuedTo && p.recipient !== r.actor && <Notice>Connect {issuedTo} in My Souls → Components to open the delivered Item from that wallet. This receipt remains with {roles[r.actor].name}.</Notice>}
+      {p.nftId && <Meta rows={[[ 'Original NFT',p.nftId ]]}/>}
+      {staleQuote && <Notice variant="warning">{staleQuote} This request has no confirmed payment. {currentAsset?.price != null && 'Current price: ' + currency(currentAsset.price) + '.'}{currentPack?.offerPaused && ' New claims are paused.'}</Notice>}
+      {r.error && r.error !== staleQuote && <Notice variant="warning">{r.error}</Notice>}
       {!final && r.status !== 'archived' && <>
-        {(r.kind === 'enableWardrobe' || p.uploadedWardrobe) && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
+        {r.kind === 'enableWardrobe' && <Notice variant="warning">This confirms permanent Wardrobe access for the current Soul. The owner can still change its equipped items.</Notice>}
+        {p.uploadedWardrobe && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
         <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />
+        {product && <Meta rows={[[ 'Item Product',p.productId ],['Maker release',product.makerId + ' · V' + product.makerVersion],
+          ['Target Part',product.slot],['Reviewed revision',p.productRevision],...(p.recipient ? [['Recipient',roles[p.recipient]?.name || p.recipient]] : [])]}/>}
+        {r.kind === 'complete' && <div className="inline-item request-oc"><Art src={p.cover} alt="Reviewed OC artwork"/><span><strong>{p.name}</strong><small>{p.makerId} · V{p.makerVersion}</small></span></div>}
+        {p.id && r.kind !== 'complete' && <Meta rows={[[ 'Object ID',p.id ]]}/>}
+        {r.kind === 'memory' && <details open><summary>Memory to append</summary><pre>{p.text}</pre></details>}
+        {r.kind === 'packAccess' && <Meta rows={[[ 'Pack release',p.packId ],...(p.makerId ? [['Maker release',p.makerId + ' · V' + p.makerVersion]] : []),['Payment type','One-time wallet access']]}/>}
+        {r.kind === 'packAccess' && <Notice>Player Complete fees and limits are checked separately when you complete an OC using Pack styles.</Notice>}
+        {p.scope && <Meta rows={[[ 'Content scope',p.scope ],...(r.kind === 'buyContent' ? [['Duration',p.hours ? p.hours + ' hours' : 'No expiry']] : [])]}/>}
+        {p.scopes && <Meta rows={[[ 'Scopes',p.scopes.join(', ') ],...(p.address ? [['Wallet',p.address],['Expiry',p.expiry || 'No expiry']] : [])]}/>}
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
         {p.equipmentRevision != null && <Meta rows={[[ 'Reviewed equipment revision',p.equipmentRevision ]]}/> }
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
         {p.changes?.length > 0 && <Meta rows={p.changes.map(change => ['Slot update ' + (p.changes.indexOf(change) + 1),change])} />}
         {p.remove?.length > 0 && <Notice variant="warning">Equipment to be removed on listing: {p.remove.join(', ')}. Standalone Items return to the seller’s inventory.</Notice>}
       </>}
-      {!canAct ? <Notice variant="warning"><button className="text-button" onClick={app.wallet}>Switch to the preparing demo wallet</button> to continue.</Notice> : <>
-        {r.status === 'review' && <>
+        {r.status === 'review' && !staleQuote && <>
           <Field label="Simulated wallet response" value={outcome} onChange={setOutcome} options={[
             ['confirm','Approve and confirm'],['rejected','Decline signature'],['unknown','Sign · result unknown'],['failed','Simulate confirmed failure'],
           ]} />
           <FormActions onBack={() => command('cancelled')} back="Cancel review"><Button onClick={() => command(outcome)}>Approve and continue</Button></FormActions>
         </>}
-        {staleListing && <Button onClick={() => {
+        {(staleListing || staleQuote) && <Button onClick={() => {
           command('archive')
           app.nav(r.returnTo)
-        }}>Refresh listing review</Button>}
-        {!staleListing && ['cancelled','rejected','unknown','failed'].includes(r.status) && <>
+        }}>{staleListing ? 'Refresh listing review' : 'Review updated quote'}</Button>}
+        {!staleListing && !staleQuote && ['cancelled','rejected','unknown','failed'].includes(r.status) && <>
           <Notice variant={r.status === 'unknown' ? 'warning' : 'info'}>{r.status === 'unknown'
             ? 'This signed request is pending readback. Query this exact request to recover its receipt.'
             : 'Your review is saved. Confirmed phases stay recorded and will be skipped when you resume.'}</Notice>
@@ -359,10 +446,9 @@ function RequestPage({ record: r }) {
           <Row><Button variant="ghost" onClick={() => setConfirm('archive')}>Stop retrying request</Button>
             {r.kind.toLowerCase().includes('loadout') && <Button variant="ghost" onClick={() => setConfirm('rebase')}>Rebase on current library</Button>}</Row>
         </>}
-      </>}
       {final && <Row>{links.map(([label, path], i) => <Button key={label} to={path} variant={i ? 'outline' : 'primary'}>{label} <ArrowRight size={14}/></Button>)}</Row>}
       <details><summary>Review phases and receipts</summary><ol className="phases">{r.phases.map((p,i) => <li key={i}><span>{p.title}</span><code>{r.receipts[i]?.ref || 'Pending'}</code><span>{currency(p.amount)}</span></li>)}</ol></details>
-      {canAct && <RecoveryBackup record={r} />}
+      <RecoveryBackup record={r} />
     </section>
     {confirm && <Modal title={confirm === 'archive' ? 'Stop retrying this request?' : 'Rebase this library request?'} onClose={() => setConfirm('')}>
       <p>Confirmed phases remain recorded. A signed unknown request must be queried first.</p>
@@ -377,4 +463,5 @@ function Recovery() {
     <section className="panel stack">{records.length ? records.map(r => <Link className="request-row" to={'/request/' + r.id} key={r.id}><span><strong>{r.title}</strong><small>{r.id} · {r.cursor}/{r.phases.length} confirmed</small></span><Badge color={r.status === 'complete' ? 'success' : 'purple'}>{r.status}</Badge></Link>) : <Notice>No saved requests for this wallet.</Notice>}
       <RecoveryBackup /></section></main>
 }
+enterJourney()
 createRoot(document.getElementById('root')).render(<App />)

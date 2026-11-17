@@ -1,0 +1,88 @@
+{
+  "productGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "url": "https://soulidity-18-role-journeys-h5.hixiaopai.chatgpt.site/journeys/index.html",
+  "project": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+  "acceptance": {
+    "firstRound": "9c5a64c",
+    "independent": "9056615",
+    "auditHead": "371c8d4f9a5ed3097ced85f75feb7dffc80d2911",
+    "roleJourneys": 18,
+    "productHandoffs": 15,
+    "browserRegressions": 37,
+    "modelTests": 17,
+    "report": "https://github.com/redefine-digital-labs/soulidity-h5/blob/371c8d4f9a5ed3097ced85f75feb7dffc80d2911/docs/role-runs/owned-trade-follow-up-round-2.md",
+    "copyNote": "11/readback retains its earlier pending-verification phrase. Independent replay confirmed field mapping through the same Soul's Manage route."
+  },
+  "access": {
+    "users": [
+      {
+        "role": "owner"
+      }
+    ],
+    "groups": 0,
+    "editors": 0,
+    "externalVisitors": 0,
+    "revision": 1
+  },
+  "previous": {
+    "number": 2,
+    "version": "appgprj_6af1fbd9ecac8191b700c5cf045996ab~appgver_46954a5196808191bb21cd2c3ee94218",
+    "sourceGit": "1c339ae6d870feb343ffb2b306cccb959750c2f5",
+    "deployment": "appgdep_6af21abfeba88191a5397dc234d4db0f"
+  },
+  "published": {
+    "number": 3,
+    "version": "appgprj_6af1fbd9ecac8191b700c5cf045996ab~appgver_7417e1cd99f8819191ad328a70632ace",
+    "sourceGit": "a26b1ad260d0482260127ba95b636757f3aef5ae",
+    "deployment": "appgdep_6af2225244148191a769ff013720dcc5",
+    "status": "succeeded",
+    "publishedAt": "2026-11-09T19:43:23.404733+00:00",
+    "storedArchive": {
+      "format": "tar",
+      "contentHash": "sha256:d137410db62b19d468f2d5372efb2c1ee8e3d949e5845e0614e1f8bcf021939b",
+      "bytes": 108830720,
+      "files": 800
+    }
+  },
+  "originalSite": {
+    "id": "appgprj_6af135775d548191bbc1cfe47e361d58",
+    "live": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site",
+    "number": 6,
+    "access": "custom",
+    "users": [
+      "owner"
+    ],
+    "groups": 0,
+    "revision": 1
+  },
+  "unauthenticatedHttpStatus": 401,
+  "github": {
+    "visibility": "PRIVATE",
+    "remote": "https://github.com/redefine-digital-labs/soulidity-h5.git",
+    "auditBranch": "codex/journey-entry",
+    "productBranch": "codex/journey-prototype-h5",
+    "mainBefore": "aaa414b7acaf1e015b5869742c04631962ca0d4f",
+    "preflight": {
+      "uniqueBlobsScanned": 85,
+      "credentialPatternMatches": 0,
+      "largestBlobBytes": 915856,
+      "totalRawBlobBytes": 16897283
+    }
+  },
+  "package": {
+    "productGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+    "siteGit": "a26b1ad260d0482260127ba95b636757f3aef5ae",
+    "freezeArchiveSha256": "b88458f09be2d331278cecaecd66d6a3b997cb26259f5569c9baf8d2ecdc1856",
+    "deploymentArchiveSha256": "03085224c54e77d433f5893a4a6a0c9d39bbceb2373361f10e62b68e254d88dd",
+    "deploymentArchiveBytes": 96114401,
+    "matchedPayloadFiles": 799,
+    "hostingManifestSha256": "9831197ec11a3d3e1b50e01cc8b0872f9f2bf277ce7a9ca5a8ba533200c7a177",
+    "fingerprints": {
+      "app": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+      "theme": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+      "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+      "catalog": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+      "manifest": "7218f9910ed9707dddd753e10bb81127a64cc46b4ff1d134d5b6a10cafa5a580"
+    }
+  }
+}

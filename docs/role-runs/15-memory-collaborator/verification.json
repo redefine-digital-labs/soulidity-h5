@@ -1,0 +1,109 @@
+{
+  "version": "1.4.0",
+  "releaseCommit": "d92cd1b",
+  "browser": "156.0.8078.80",
+  "origin": "http://127.0.0.1:8805/",
+  "entry": "#/so/soul/SOUL-WAYFINDER/access",
+  "http": {
+    "index": 200,
+    "appJs": 200,
+    "sha256": "d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e"
+  },
+  "timezone": "Europe/Moscow",
+  "checks": [
+    {
+      "name": "Owner authorizes append only",
+      "grant": "REQ-00101",
+      "owner": "creator",
+      "actor": "creator",
+      "epoch": 0,
+      "marketPrice": 12,
+      "initialMemoryCount": 1,
+      "balances": {
+        "creator": 99.98,
+        "player": 100,
+        "nft": 100,
+        "buyer": 100
+      }
+    },
+    {
+      "name": "Append only writes one entry, without reading or paying the holder",
+      "append": "REQ-00103",
+      "actor": "buyer",
+      "receipt": {
+        "ref": "REQ-00103/1/1",
+        "actor": "buyer",
+        "action": "Append memory",
+        "kind": "memory",
+        "amount": 0.02,
+        "at": "2026-11-09T16:18:10.192Z",
+        "requestId": "REQ-00103",
+        "asset": "SOUL-WAYFINDER"
+      },
+      "newMemoryId": "MEMORY-00104",
+      "balances": {
+        "creator": 99.98,
+        "player": 100,
+        "nft": 100,
+        "buyer": 99.98
+      },
+      "memoryRead": "Restricted",
+      "foundingUnchanged": true
+    },
+    {
+      "name": "Same Soul, holder reads both entries after reload",
+      "route": "/so/soul/SOUL-WAYFINDER/memory",
+      "memoryCount": 2
+    },
+    {
+      "name": "Revocation blocks new and saved writes; holder keeps the history",
+      "revoke": "REQ-00106",
+      "staleRequest": "REQ-00105",
+      "staleStatus": "failed",
+      "error": "The append-memory grant has expired or changed.",
+      "noExtraBuyerCharge": true,
+      "balances": {
+        "creator": 99.96,
+        "player": 100,
+        "nft": 100,
+        "buyer": 99.98
+      },
+      "memoryCount": 2
+    },
+    {
+      "name": "Mobile key screen, editable composer and request",
+      "emulation": "iPhone 13 · Chrome",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "readLocked": true,
+      "appendButton": true,
+      "reviewReachable": true
+    },
+    {
+      "name": "Read only unlocks founding memory without append or buyer fee",
+      "grant": "REQ-00101",
+      "buyerBalance": 100
+    },
+    {
+      "name": "Expiry after review blocks confirmation, then editor disappears on refresh",
+      "clock": "Playwright fixed time, Europe/Moscow; 18:00 → 18:06 local",
+      "expiry": "2026-11-09T15:05:00.000Z",
+      "expiryGrant": "REQ-00101",
+      "expiredRequest": "REQ-00103",
+      "expiredRowStillListed": true,
+      "memoryCount": 1,
+      "buyerBalance": 100
+    },
+    {
+      "name": "Unknown result recovers the original signed reference without duplicate append",
+      "recovery": "REQ-00103",
+      "signed": "REQ-00103/1/1",
+      "receiptCount": 1,
+      "memoryCount": 2,
+      "buyerBalance": 99.98
+    }
+  ],
+  "errors": []
+}

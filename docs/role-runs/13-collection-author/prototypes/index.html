@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection 系列发行者 · 角色 13</title>
+<style>
+  :root{color-scheme:light dark;font:16px/1.6 system-ui,sans-serif}
+  body{max-width:1120px;margin:auto;padding:24px}
+  h1{font-size:clamp(1.5rem,5vw,2rem);margin:0}
+  h2{margin:18px 0 4px;font-size:1.2rem}
+  p{margin:0 0 12px}
+  a{color:LinkText}
+  nav,.actions{display:flex;gap:8px;flex-wrap:wrap}
+  nav a,.actions a{border:1px solid GrayText;border-radius:6px;padding:4px 9px}
+  nav a[aria-current]{font-weight:bold;border:2px solid currentColor;padding:3px 8px}
+  .shot{position:relative;margin:14px 0;width:fit-content;max-width:100%}
+  img{display:block;max-width:100%;height:auto}
+  .hotspot{position:absolute;box-sizing:border-box;border:2px solid transparent}
+  .hotspot:is(:hover,:focus-visible){outline:3px solid #ca55ff;outline-offset:2px;background:#ca55ff25}
+  .type{font-size:.9rem;color:GrayText}
+  .foot{margin-top:14px}
+  @media(max-width:550px){body{padding:12px}.hotspot{pointer-events:none}}
+</style>
+<main>
+  <h1>Collection 系列发行者</h1>
+  <p>OC Owner 从建立系列到交付。选择步骤，或用截图里的按钮与下方动作链接继续。<a href="../journey.md">完整旅程与实测对照</a></p>
+  <nav id="steps" aria-label="目标画面"></nav>
+  <section aria-labelledby="name">
+    <h2 id="name" tabindex="-1"></h2>
+    <p id="type" class="type"></p>
+    <p id="description"></p>
+    <div id="actions" class="actions" aria-label="本屏可选动作"></div>
+    <figure id="shot" class="shot" hidden></figure>
+    <p id="foot" class="foot" hidden></p>
+  </section>
+  <noscript><p>请打开 <a href="../journey.md">Markdown 旅程</a> 按步骤看图。</p></noscript>
+</main>
+<script>
+const targets = {
+  "t01-collection-info": {
+    "width": 1120,
+    "height": 1047,
+    "items": [
+      {
+        "label": "Continue",
+        "dest": "t02",
+        "rect": [
+          832.859375,
+          904.671875,
+          117.140625,
+          39
+        ]
+      }
+    ]
+  },
+  "t02-upload-members": {
+    "width": 1120,
+    "height": 999,
+    "items": [
+      {
+        "label": "Continue · review both members",
+        "dest": "t03",
+        "rect": [
+          832.859375,
+          856.671875,
+          117.140625,
+          39
+        ]
+      },
+      {
+        "label": "Back",
+        "dest": "t01",
+        "rect": [
+          170,
+          856.671875,
+          89.765625,
+          39
+        ]
+      },
+      {
+        "label": "Replace batch",
+        "dest": "replace",
+        "rect": [
+          194.515625,
+          780.15625,
+          117.953125,
+          33
+        ]
+      }
+    ]
+  },
+  "t03-review-launch": {
+    "width": 1120,
+    "height": 1178,
+    "items": [
+      {
+        "label": "Review fees & continue",
+        "dest": "phases",
+        "rect": [
+          740.609375,
+          1035.671875,
+          209.390625,
+          39
+        ]
+      },
+      {
+        "label": "Back",
+        "dest": "t02",
+        "rect": [
+          170,
+          1035.671875,
+          89.765625,
+          39
+        ]
+      },
+      {
+        "label": "Starfarer / Wayfinder cards",
+        "dest": "review-members",
+        "rect": [
+          205.515625,
+          681.65625,
+          708.96875,
+          35.25
+        ]
+      }
+    ]
+  },
+  "t04-resume-same-batch": {
+    "width": 1120,
+    "height": 1031,
+    "items": [
+      {
+        "label": "Resume Wayfinder issuance",
+        "dest": "retry",
+        "rect": [
+          194.515625,
+          745.609375,
+          219.15625,
+          39
+        ]
+      },
+      {
+        "label": "Query original transaction",
+        "dest": "check-failure",
+        "rect": [
+          422.671875,
+          745.609375,
+          204.75,
+          39
+        ]
+      }
+    ]
+  },
+  "t05-query-signed-result": {
+    "width": 1120,
+    "height": 1095,
+    "items": [
+      {
+        "label": "Query original transaction",
+        "dest": "t06",
+        "rect": [
+          194.515625,
+          779.671875,
+          204.75,
+          39
+        ]
+      }
+    ]
+  },
+  "t06-issued-members": {
+    "width": 1120,
+    "height": 945,
+    "items": [
+      {
+        "label": "View Collection",
+        "dest": "collection-two",
+        "rect": [
+          194.515625,
+          672.546875,
+          157.75,
+          39
+        ]
+      },
+      {
+        "label": "My Souls",
+        "dest": "portfolio",
+        "rect": [
+          361.265625,
+          672.546875,
+          116.8125,
+          39
+        ]
+      },
+      {
+        "label": "TINY Starfarer · SOUL ID",
+        "dest": "member-one",
+        "rect": [
+          208.515625,
+          546.546875,
+          702.96875,
+          43
+        ]
+      },
+      {
+        "label": "TINY Wayfinder · SOUL ID",
+        "dest": "member-two",
+        "rect": [
+          208.515625,
+          602.546875,
+          702.96875,
+          43
+        ]
+      }
+    ]
+  },
+  "t07-right-purchase": {
+    "width": 1120,
+    "height": 1246,
+    "items": [
+      {
+        "label": "Prepare purchase request",
+        "dest": "handoff-pay",
+        "rect": [
+          623.1875,
+          690.234375,
+          204.8125,
+          39
+        ]
+      },
+      {
+        "label": "Cancel",
+        "dest": "collection-two",
+        "rect": [
+          292,
+          690.234375,
+          102.390625,
+          39
+        ]
+      }
+    ]
+  },
+  "t08-collection-in-use": {
+    "width": 1120,
+    "height": 1267,
+    "items": [
+      {
+        "label": "Add member",
+        "dest": "add-member",
+        "rect": [
+          917.484375,
+          198.515625,
+          141.953125,
+          39
+        ]
+      },
+      {
+        "label": "TINY Starfarer",
+        "dest": "member-one",
+        "rect": [
+          29,
+          828.09375,
+          343.328125,
+          335.265625
+        ]
+      },
+      {
+        "label": "TINY Wayfinder",
+        "dest": "member-two",
+        "rect": [
+          388.328125,
+          828.09375,
+          343.328125,
+          335.265625
+        ]
+      },
+      {
+        "label": "TINY Relaykeeper",
+        "dest": "member-three",
+        "rect": [
+          747.65625,
+          828.09375,
+          343.34375,
+          335.265625
+        ]
+      }
+    ]
+  }
+};
+const entry = 'https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/create/collection';
+const stages = {
+  t01: {
+    title: '01 · 设定系列', file: 't01-collection-info', type: '沿用 v1.4.0',
+    text: '切到 OC Owner，核对容量 4、成员底价 4 和集合版税 5%，然后进入添加成员。',
+    actions: [['Continue → 导入成员','t02'],['空系列分支','empty'],['打开 H5 创建入口',entry]]
+  },
+  t02: {
+    title: '02 · 导入两位成员', file: 't02-upload-members', type: '补来源路径 · 对照 E01',
+    text: '选择原素材目录，确认两个编号目录的封面、角色和记忆各自到位。',
+    actions: [['Continue → 成员审核','t03'],['Back → 系列信息','t01'],['Replace batch → 修正缺项','replace']],
+    evidence: ['01-bulk-folder','E01 实测导入']
+  },
+  t03: {
+    title: '03 · 核对两张成员卡', file: 't03-review-launch', type: '沿用 v1.4.0',
+    text: '展开两张卡核对内容。若要验证 Right 交接，勾选启动挂牌并输入 10 demo USDC。',
+    actions: [['展开两卡','review-members'],['Review fees & continue','phases'],['Back → 重新选目录','t02']]
+  },
+  t04: {
+    title: '04 · 已确认失败', file: 't04-resume-same-batch', type: '补已发行 ID 与续办对象 · 对照 E03',
+    text: '原请求 REQ-00101 保留前三个阶段。Starfarer 已交付，Wayfinder 待续办。',
+    actions: [['Resume Wayfinder issuance','retry'],['Query original transaction','check-failure']],
+    evidence: ['03-partial-failure-mobile','E03 手机实测']
+  },
+  t05: {
+    title: '05 · 已签但结果未知', file: 't05-query-signed-result', type: '保留查询主动作 · 对照 E04',
+    text: '使用 OC Owner 查询 REQ-00101/4/2。读回成功进入回执。仍待定时保留请求并继续查询。',
+    actions: [['Query original transaction → 第四份回执','t06'],['查询仍待定','still-unknown']],
+    evidence: ['04-unknown-wayfinder','E04 实测未知']
+  },
+  t06: {
+    title: '06 · 回执与实际成员', file: 't06-issued-members', type: '补已发行成员直达链接 · 对照 E05',
+    text: '同一集合 2 / 4、4 份确认回执。逐个读回两个 Soul ID，再去系列详情交接。',
+    actions: [['View Collection','collection-two'],['TINY Starfarer','member-one'],['TINY Wayfinder','member-two'],['My Souls','portfolio']],
+    evidence: ['05-batch-receipts','E05 实测发行回执']
+  },
+  t07: {
+    title: '07 · 交接 Collection Right', file: 't07-right-purchase', type: '沿用 v1.4.0',
+    text: 'Market Buyer 核对买入对象为 COLL-00102 的 Collection Right，价格 10 demo USDC。',
+    actions: [['Prepare purchase request','handoff-pay'],['Cancel → 回原集合','collection-two']]
+  },
+  t08: {
+    title: '08 · 实际持有和后续使用', file: 't08-collection-in-use', type: '补成员持有人 · 对照 E06–E08',
+    text: '切 OC Owner 查看补员后的 3 / 4。Right 在 Market Buyer 钱包，Starfarer 已单独成交给 NFT Holder。',
+    actions: [['Add member → 补员路径','add-member'],['Starfarer','member-one'],['Wayfinder','member-two'],['Relaykeeper','member-three'],['查看 Right 版税到账','royalty']]
+  },
+  replace: { title:'更换目录', text:'点 Replace batch 清掉旧卡，补齐 2/memory.md 后重新选择正确目录。', image:'01-bulk-folder', actions:[['回导入两位成员','t02']] },
+  'review-members': { title:'逐张展开核对', text:'看两张原卡的封面、Persona 和 Founding Memory。', image:'02-member-preview', actions:[['收起并回审核','t03'],['Review fees & continue','phases']] },
+  phases: { title:'REQ-00101 · 逐阶段确认', text:'顺序为存储 0.04、集合和 Right 0.06、Starfarer 0.03、Wayfinder 0.03。回执图记录各阶段费用。', image:'05-batch-receipts', actions:[['第四阶段模拟确认失败','t04'],['全部正常批准','t06'],['返回审核','t03']] },
+  'check-failure': { title:'查询仍为 3/4', text:'原查询确认只有前三阶段。Wayfinder 仍可续办。', image:'03-partial-failure-mobile', actions:[['Resume original request','retry'],['回失败详情','t04']] },
+  retry: { title:'续办同一请求的 Wayfinder 阶段', text:'当前阶段费用 0.03 demo USDC。批准可完成，或模拟签后未知。', image:'03-partial-failure-mobile', actions:[['Approve and continue → 确认成功','t06'],['Sign · result unknown','t05'],['返回失败详情','t04']] },
+  'still-unknown': { title:'保持原签名引用', text:'用准备请求的 OC Owner 钱包继续查同一条记录。', image:'04-unknown-wayfinder', actions:[['回原请求继续查询','t05']] },
+  'collection-two': { title:'同一集合 · 2 / 4', text:'点右侧钱包切 Market Buyer 可买 Right。下图是购买后的实测详情，用于核对交付。', image:'06-right-holder-after-handoff', actions:[['切 Market Buyer 并审核报价','t07'],['看两位成员 ID','t06']] },
+  'handoff-pay': { title:'确认 Right 购买', text:'Market Buyer 批准 10 demo USDC，再从回执打开同一 Collection。截图展示确认后买家看到的详情。', image:'06-right-holder-after-handoff', actions:[['交接完成 → 切 OC Owner 后补员','add-member'],['返回购买审核','t07']] },
+  'add-member': { title:'OC Owner · 补员', text:'Add member 打开下一位成员的草稿。此处回放第三位 TINY Relaykeeper 的实测。填写基本信息和独立的 Living Content，预览后确认 0.04 存储和 0.06 创建。', image:'07-add-third-receipt', actions:[['View Collection → 3 / 4','t08'],['View member Soul','member-three'],['返回交接检查','handoff-pay']] },
+  'member-one': { title:'成员 Soul · TINY Starfarer', text:'SOUL-00103。最初属于 OC Owner；单独成交给 NFT Holder 后，该 Soul ID 可从同一张集合成员卡打开。', file:'t08-collection-in-use', actions:[['回集合卡片','t08'],['查成交版税','royalty']] },
+  'member-two': { title:'成员 Soul · TINY Wayfinder', text:'SOUL-00104 · OC Owner。经 REQ-00101/4/2 回执发行。', file:'t08-collection-in-use', actions:[['回集合卡片','t08'],['看批量回执','t06']] },
+  'member-three': { title:'成员 Soul · TINY Relaykeeper', text:'SOUL-00107 · OC Owner。补员回执的 View member Soul 指向此 ID。', image:'07-add-third-receipt', actions:[['回集合卡片','t08']] },
+  portfolio: { title:'My Souls · 按钱包核对', text:'Collections 按 Right holder 或 Creator 展示。Souls 按单个 Soul 的 Current owner 展示。', image:'06-right-holder-after-handoff', actions:[['回批量回执','t06'],['去 Right 报价','t07']] },
+  royalty: { title:'Market Buyer · Activity', text:'Starfarer 独立成交价 12 demo USDC。5% Collection royalty 即 0.60 demo USDC，读回至 Right 持有人。', image:'08-right-royalty-activity', actions:[['回集合和实际持有','t08']] },
+  empty: { title:'发布空系列', text:'在 01 关闭 Right 交易，在 02 选择 Launch empty · add members later。审核应显示 0 位和 Permanently bound。批准存储与发行后可从空集合 Add member。', file:'t01-collection-info', actions:[['回系列信息','t01'],['改走两位成员批量导入','t02']] }
+};
+const ui = Object.fromEntries(['steps','name','type','description','actions','shot','foot'].map(id=>[id,document.getElementById(id)]));
+function link(label,dest) {
+  const anchor = document.createElement('a');
+  anchor.textContent = label;
+  anchor.href = dest.startsWith('https:') ? dest : '#' + dest;
+  return anchor;
+}
+const mainIds = Object.keys(stages).slice(0,8);
+mainIds.forEach(id => ui.steps.append(link(stages[id].title,id)));
+function draw(moveFocus=false) {
+  const id = Object.hasOwn(stages,location.hash.slice(1)) ? location.hash.slice(1) : 't01';
+  const stage = stages[id];
+  document.querySelector('main').dataset.stage = id;
+  ui.name.textContent = stage.title;
+  ui.type.textContent = stage.type || '操作分支';
+  ui.description.textContent = stage.text;
+  for (const a of ui.steps.children) {
+    if (a.hash === '#' + id) a.setAttribute('aria-current','step');
+    else a.removeAttribute('aria-current');
+  }
+  ui.actions.replaceChildren(...stage.actions.map(([label,dest])=>link(label,dest)));
+  ui.shot.replaceChildren();
+  ui.shot.hidden = !(stage.file || stage.image);
+  if (!ui.shot.hidden) {
+    const picture = new Image();
+    picture.alt = stage.title + '。完整动作可用上方链接。';
+    picture.src = stage.image ? '../screens/' + stage.image + '.png' : stage.file + '.png';
+    const coordinates = mainIds.includes(id) ? targets[stage.file] : null;
+    if (coordinates) {
+      picture.width = coordinates.width;
+      picture.height = coordinates.height;
+    }
+    ui.shot.append(picture);
+    if (coordinates) for (const {label,dest,rect:[x,y,w,h]} of coordinates.items) {
+      const spot = link('',dest);
+      spot.className = 'hotspot';
+      spot.setAttribute('aria-label',label);
+      spot.title = label;
+      Object.assign(spot.style,{left:x/coordinates.width*100+'%',top:y/coordinates.height*100+'%',width:w/coordinates.width*100+'%',height:h/coordinates.height*100+'%'});
+      ui.shot.append(spot);
+    }
+  }
+  ui.foot.hidden = !stage.evidence;
+  if (stage.evidence) {
+    const [file,label] = stage.evidence;
+    const anchor = document.createElement('a');
+    anchor.href = '../screens/' + file + '.png';
+    anchor.textContent = label;
+    ui.foot.replaceChildren(anchor);
+  }
+  if(moveFocus) {
+    window.scrollTo(0,0);
+    ui.name.focus({preventScroll:true});
+  }
+}
+addEventListener('hashchange',()=>draw(true));
+draw();
+</script>
+</html>
