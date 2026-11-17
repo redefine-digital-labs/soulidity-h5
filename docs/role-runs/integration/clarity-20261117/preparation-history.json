@@ -1,0 +1,23 @@
+{
+  "scope": "Capture runner and preview preparation history; these are not product acceptance failures",
+  "attempts": [
+    {
+      "id": 1,
+      "status": "failed",
+      "cause": "Buy review dialog expected Buy Soul; actual old UI title is Review purchase. Screenshot filesystem URLs also required fileURLToPath to decode spaces and Chinese.",
+      "resolution": "Corrected selector and path conversion; generated encoded-path files removed."
+    },
+    {
+      "id": 2,
+      "status": "failed",
+      "cause": "Prior 52905 baseline preview process had ended.",
+      "resolution": "Validated original 0d5e420 archive SHA-256 b298745cc805b0495e6c9249b9d5573de4311987faef015f7676801fd0a051ab and started a dedicated local baseline server."
+    },
+    {
+      "id": 3,
+      "status": "preparation-failed",
+      "cause": "System Python 3.9 tarfile lacks extractall filter argument.",
+      "resolution": "Validated relative non-link static member paths and extracted the pinned archive using the available API."
+    }
+  ]
+}

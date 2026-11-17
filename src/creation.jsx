@@ -229,7 +229,7 @@ export function Creation({ kind, target }) {
           {d.skills && <Button size="sm" variant="outline" onClick={() => setField('skills',null)}>Remove skills</Button>}
         </section>}
         {canLayer && current === (kind === 'import' ? 2 : 1) && <section className="panel stack">
-          <Row><h3>Appearance &amp; wardrobe</h3><Badge>Prototype extension</Badge></Row>
+          <Row><h3>Appearance &amp; wardrobe</h3></Row>
           <Field label="Appearance mode" value={d.appearance || 'cover'} options={[[ 'cover','Use the uploaded cover' ],['layers','Set up wardrobe from PNG layers']]} onChange={appearance => set({appearance,list:false})}/>
           {layered ? <LayerSetup value={d.uploadedWardrobe} allowSample={kind === 'member'} onChange={uploadedWardrobe => set({uploadedWardrobe})} />
             : <p className="muted">A cover shows one finished image. You can add a structured wardrobe with separate PNG layers during setup or later from the Soul detail.</p>}

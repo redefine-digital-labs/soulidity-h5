@@ -224,7 +224,7 @@ const resources = {
   'ac-docs': ['Animacraft Docs','Maker and Player guides', [
     ['Creator Studio','Build and publish a reusable Maker.','/ac/studio'],
     ['Player','Review license, select styles and Complete an OC.','/ac/templates'],
-    ['Expansion Packs','Author add-ons that match a published Maker.','/ac/packs/MAKER-TINY'],
+    ['Packs','Create Packs for a published Maker.','/ac/packs/MAKER-TINY'],
   ]],
   'so-docs': ['Resources','Soulidity docs and product handoffs', [
     ['Creation','Prepare artwork and Living Content.','/so/create/create'],['Trading','Review a price, payment and delivery.','/so/market'],
@@ -296,7 +296,7 @@ function resultLinks(record) {
   if (record.kind === 'moveWardrobeItem' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId + '/' + r.movedItemId],['Wallet Components','/so/mine/components']]
   if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId],['View same Soul','/so/soul/' + r.soulId]]
   if (record.kind === 'activateWardrobeMaker' && r.makerId) return [['Open Item Studio','/ac/items/' + r.makerId + '/v' + r.version],['View same Soul','/so/soul/' + r.soulId],['Return to Wardrobe',record.returnTo]]
-  if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open Expansion Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
+  if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
   if (r.makerId) return [['Open in Player','/ac/player/' + r.makerId + (r.version ? '/v' + r.version : '')],['Manage Maker','/ac/maker/' + r.makerId]]
   if (r.collectionId) return [['View Collection','/so/collection/' + r.collectionId],['My Souls','/so/mine/collections'], ...(r.soulId ? [['View member Soul','/so/soul/' + r.soulId]] : [])]
   if (r.soulId) {
@@ -359,6 +359,7 @@ function RequestPage({ record: r }) {
   const [outcome, setOutcome] = useState('confirm')
   const [queried, setQueried] = useState(false)
   const [confirm, setConfirm] = useState('')
+  useEffect(() => { setOutcome('confirm'); setQueried(false); setConfirm('') }, [r?.id])
   if (!r) return <main className="wrap narrow"><PageTitle title="Saved request unavailable" /><Button to="/requests">Saved requests</Button></main>
   const canAct = app.state.connected && app.state.role === r.actor
   if (!canAct) return <main className="wrap narrow">
@@ -390,9 +391,13 @@ function RequestPage({ record: r }) {
   const currentPack = staleQuote && r.kind === 'packAccess' && app.state.packs.find(pack => pack.id === p.packId)
   return <>{flow && <FlowBar steps={flow.map(label => ({label}))} currentStep={flow.length - (final ? 1 : 2)} className="product-flow" />}<main className="wrap narrow request-page">
     <Back to={r.returnTo}>Return to original page</Back>
-    <PageTitle title={final ? r.title + ' · Success' : r.title} label="SIMULATED REQUEST" subtitle={r.id + ' · ' + roles[r.actor].name} />
+    <PageTitle title={final ? r.title + ' · Success' : r.title} label={final ? 'RECEIPT' : 'WALLET REVIEW'} subtitle={roles[r.actor].name} />
     <section className="panel stack">
       <Row><Badge color={final ? 'success' : r.status === 'unknown' ? 'gold' : 'purple'}>{labels[r.status]}</Badge><span className="muted">{r.cursor} of {r.phases.length} confirmed</span></Row>
+      {(p.soulName || p.name) && <h2>{p.soulName || p.name}</h2>}
+      <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} />
+      <details className="preview-detail"><summary>Object and request details</summary><div className="stack compact">
+      <Meta rows={[[ 'Request',r.id ],...(p.id ? [['Object ID',p.id]] : []),...(p.soulId ? [['Target Soul ID',p.soulId]] : []),...(p.equipmentRevision != null ? [['Reviewed equipment revision',p.equipmentRevision]] : [])]} />
       {r.results.soulId && <Meta rows={[[ 'Soul ID', <code data-testid="result-soul">{r.results.soulId}</code> ], ['OC ID', app.state.souls.find(a => a.id === r.results.soulId)?.ocId || '—']]} />}
       {r.results.collectionId && <Meta rows={[[ 'Collection ID',r.results.collectionId ],
         ...(r.kind === 'collection' && p.members?.length ? [
@@ -404,38 +409,39 @@ function RequestPage({ record: r }) {
       </div>}
       {r.results.assetId && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
-      {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
+      {r.results.packId && <Meta rows={[[ 'Pack', r.results.packId ]]} />}
       {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],[r.results.soulId ? 'Bound Soul' : 'Original payer',r.results.soulId || roles[r.actor].name]]} />}
-      <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} />
       {r.results.movedItemId && <Meta rows={[[ 'Item',r.results.movedItemId ],['Location',p.direction === 'store' ? 'Soul wardrobe' : 'Wallet Components']]} />}
       {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ],...(issuedTo ? [['Issued to',issuedTo]] : [])]} />}
-      {issuedTo && p.recipient !== r.actor && <Notice>Connect {issuedTo} in My Souls → Components to open the delivered Item from that wallet. This receipt remains with {roles[r.actor].name}.</Notice>}
       {p.nftId && <Meta rows={[[ 'Original NFT',p.nftId ]]}/>}
+      {product && <Meta rows={[[ 'Item Product',p.productId ],['Maker release',product.makerId + ' · V' + product.makerVersion],['Reviewed revision',p.productRevision]]}/>}
+      {r.kind === 'packAccess' && <Meta rows={[[ 'Pack release',p.packId ],...(p.makerId ? [['Maker release',p.makerId + ' · V' + p.makerVersion]] : [])]}/>}
+      </div></details>
+      {issuedTo && p.recipient !== r.actor && <Notice>Connect {issuedTo} in My Souls → Components to open the delivered Item from that wallet. This receipt remains with {roles[r.actor].name}.</Notice>}
+      {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [{price:r.kind === 'buy' ? 'Buyer pays' : 'Asking price',seller:'Sale proceeds',creator:'Soul creator royalty',source:'Maker royalty',collection:'Collection royalty',protocol:'Protocol fee'}[key] || key, currency(val)])} />}
       {staleQuote && <Notice variant="warning">{staleQuote} This phase has no confirmed payment. {currentAsset?.price != null && 'Current price: ' + currency(currentAsset.price) + '.'}{currentPack?.offerPaused && ' New claims are paused.'}</Notice>}
       {r.error && r.error !== staleQuote && <Notice variant="warning">{r.error}</Notice>}
       {!final && r.status !== 'archived' && <>
         {r.kind === 'enableWardrobe' && <Notice variant="warning">This confirms permanent Wardrobe access for the current Soul. The owner can still change its equipped items.</Notice>}
         {p.uploadedWardrobe && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
-        <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />
-        {product && <Meta rows={[[ 'Item Product',p.productId ],['Maker release',product.makerId + ' · V' + product.makerVersion],
-          ['Target Part',product.slot],['Reviewed revision',p.productRevision],...(p.recipient ? [['Recipient',roles[p.recipient]?.name || p.recipient]] : [])]}/>}
+        <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])]]} />
+        {product && <Meta rows={[[ 'Target Part',product.slot],...(p.recipient ? [['Recipient',roles[p.recipient]?.name || p.recipient]] : [])]}/>}
         {r.kind === 'complete' && <div className="inline-item request-oc"><Art src={p.cover} alt="Reviewed OC artwork"/><span><strong>{p.name}</strong><small>{p.makerId} · V{p.makerVersion}</small></span></div>}
-        {p.id && r.kind !== 'complete' && <Meta rows={[[ 'Object ID',p.id ]]}/>}
         {r.kind === 'memory' && <details open><summary>Memory to append</summary><pre>{p.text}</pre></details>}
-        {r.kind === 'packAccess' && <Meta rows={[[ 'Pack release',p.packId ],...(p.makerId ? [['Maker release',p.makerId + ' · V' + p.makerVersion]] : []),['Payment type',p.soulId ? 'One-time Paid Pack' : 'Wallet access'],...(p.soulId ? [['Target Soul',p.soulName + ' · ' + p.soulId]] : [])]}/>}
+        {r.kind === 'packAccess' && <Meta rows={[[ 'Payment type',p.soulId ? 'One-time Pack purchase for this Soul' : 'Wallet access'],...(p.soulId ? [['Target Soul',p.soulName || 'Selected Soul']] : [])]}/>}
         {r.kind === 'packAccess' && p.soulId && <Notice>The pass stays with this Soul when it is sold. Use its wardrobe to select Pack styles.</Notice>}
         {p.scope && <Meta rows={[[ 'Content scope',p.scope ],...(r.kind === 'buyContent' ? [['Duration',p.hours ? p.hours + ' hours' : 'No expiry']] : [])]}/>}
         {p.scopes && <Meta rows={[[ 'Scopes',p.scopes.join(', ') ],...(p.address ? [['Wallet',p.address],['Expiry',p.expiry || 'No expiry']] : [])]}/>}
-        {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
-        {p.equipmentRevision != null && <Meta rows={[[ 'Reviewed equipment revision',p.equipmentRevision ]]}/> }
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
         {p.changes?.length > 0 && <Meta rows={p.changes.map(change => ['Slot update ' + (p.changes.indexOf(change) + 1),change])} />}
         {p.remove?.length > 0 && <Notice variant="warning">Equipment to be removed on listing: {p.remove.join(', ')}. Standalone Items return to the seller’s inventory.</Notice>}
       </>}
         {r.status === 'review' && !staleQuote && <>
+          <details className="preview-detail"><summary>Preview response controls</summary>
           <Field label="Simulated wallet response" value={outcome} onChange={setOutcome} options={[
             ['confirm','Approve and confirm'],['rejected','Decline signature'],['unknown','Sign · result unknown'],['failed','Simulate confirmed failure'],
           ]} />
+          </details>
           <FormActions onBack={() => command('cancelled')} back="Cancel review"><Button onClick={() => command(outcome)}>Approve and continue</Button></FormActions>
         </>}
         {(staleListing || staleQuote) && <Button onClick={() => {
