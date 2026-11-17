@@ -70,7 +70,13 @@ function storyboard(hash) {
   const transfer = s.id === 'P12.c'
   const relay = transfer || s.id === 'P05.b'
   const revoked = s.id === 'P09.k'
-  const handoffRows = revoked && ['wardrobe','item','itemPurchase','buyerWardrobe'].includes(kind) ? [['Item fixture','ITEM-00120 · MAKER-TINY V1 · Gear'],['Admission','Revoked'],
+  const newPaid = ['paidOffer','paidTarget','paidReview','paidReceipt'].includes(kind)
+  const packTarget = s.id === 'P07.i' && index >= 3 ? 'Pack Target B · SOUL-00108' : 'Pack Target A · SOUL-00102'
+  const handoffRows = newPaid ? [['Pack','Archive Expedition Pack · PACK-ARCHIVE'],['Compatible Maker','MAKER-TINY · V1'],['Price','4.00 demo USDC per Soul'],
+    ['Target',kind === 'paidOffer' ? 'This wallet has no compatible Soul' : s.id === 'P07.j' && index === 0 ? 'Unavailable to the current wallet' :
+      s.id === 'P07.k' && index === 0 ? 'V2 Soul is unavailable. Choose a V1 Soul.' : packTarget],
+    ...(kind === 'paidReceipt' || s.id === 'P07.i' && index === 0 ? [['Pass','PASS-00104 · SOUL-00102']] : [])]
+    : revoked && ['wardrobe','item','itemPurchase','buyerWardrobe'].includes(kind) ? [['Item fixture','ITEM-00120 · MAKER-TINY V1 · Gear'],['Admission','Revoked'],
     ['Status',index === 0 ? 'Equipped on SOUL-00104' : index === 6 ? 'Held by OC Owner · new placement blocked' : 'Unequipped · available for sale'],
     ...(kind === 'itemPurchase' ? [['Buyer pays','5.00 demo USDC']] : [])]
     : transfer && kind === 'sellReview' ? [['Soul fixture','SOUL-00104 · MAKER-TINY V1'],['Remove at listing','Gear · PACK-ARCHIVE'],['Pack attachment','Clears at purchase'],['Access pass','Seller wallet'],['Listing fee','0.02 demo USDC']]

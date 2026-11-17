@@ -1,5 +1,7 @@
 # 04 · Drive 验收清单映射
 
+新版 R04、R06、J03、J06、C01 和 C04 已补 P07.h–P07.k。以新版的目标 Soul、Maker 版本、购买回执和实际穿戴作为验收依据。以下历史行保留对应构建。 [当前付费 Pack 复验](paid-pack-recheck.md)
+
 按 53 项原清单编号登记 Player 主责、配合项和可用证据。读取清单镜像 `outputs/01a1be38-2e58-77d3-8399-3f4b86bf525a/drive-acceptance/data.json`。状态由独立验收任务统一回填。 [Drive 验收清单](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit) · [角色矩阵](coverage.json) · [11 月 17 日补验](continuation-2026-11-17.md)
 
 | 清单编号 | 04 子情境及交接 | 当前可引用证据与边界 |

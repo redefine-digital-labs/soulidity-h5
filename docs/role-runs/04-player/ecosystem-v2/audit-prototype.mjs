@@ -50,6 +50,7 @@ try {
       ['PK07/EQ03','combined-selections'],['P08.b/3','combined-fees'],
       ['PK11/EQ10/PK11.c','revoked-and-historical'],['P11.b/2','original-request-recovery'],
       ['P12.c/3','sale-with-pack'],['P05.b/4','old-soul-version-check'],
+      ['P07.h/1','paid-pack-no-soul'],['P07.h/10','paid-pack-review'],['P07.i/4','paid-pack-another-soul'],
     ]) await snap(hash,label)
     await open('P07.a/1')
     await page.getByRole('link',{name:'Pack details',exact:true}).first().click()
@@ -95,6 +96,9 @@ try {
     status:'First audit of prototype wiring and H5 baseline evidence. Independent frozen candidate not supplied.',
     continuation:{ date:'2026-11-17', h5Commit:'e272e25c77d5982c87e3b03c18e0b6afb172f670',
       evidence:'continuation-2026-11-17.md', acceptance:'acceptance-map.md', handoffs:{C01:'P12.c',C02:'P05.b',C03:'P09.k'} },
+    paidPack: { ruleCommit:'6942c3c', implementation:'63e5df630747c734a799c2a0c23fa19b2ec04262',
+      evidence:'paid-pack-recheck.md', drive:['R04','R06','J03','J06','C01','C04','U04','U05','U06','U07','A01','A02'],
+      stories:['P07.h','P07.i','P07.j','P07.k'] },
     auditedPrototypeStates:checkedStates,
     stories:stories.map(({id,title,level,setup,steps,end,guard})=>({id,title,level,setup,end,guard,
       screens:steps.map(([key,action],i)=>({name:screens[key][0],route:screens[key][1],action,prototype:'prototype/#' + id + '/' + (i+1),

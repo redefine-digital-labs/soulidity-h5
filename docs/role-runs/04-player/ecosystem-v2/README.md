@@ -4,6 +4,8 @@
 
 [可浏览原型](prototype/index.html#P02.a) · [Pack × Item 组合](prototype/index.html#PK06/EQ04) · [覆盖清单](coverage.json) · [集成交接与独立复验](handoff.md)
 
+本轮付费 Pack 从已有兼容 Soul 购买，按精确 Soul ID 核权。P07.h–P07.k 展示无 Soul、同钱包两只 Soul、错钱包和错版本。下文旧版购买及转售记录对应各自历史构建。 [当前轮报告](paid-pack-recheck.md) · [从无 Soul 到先创建后购买](prototype/index.html#P07.h)
+
 2026-11-17 补验了付费 Pack 生成 Soul 后的出售与买家换装，以及 Maker 发布 V2 后旧 Soul 的版本限制。 [补验证据](continuation-2026-11-17.md) · [Drive 清单映射](acceptance-map.md) · [出售同一 Soul](prototype/index.html#P12.c) · [旧 Soul 继续使用 V1](prototype/index.html#P05.b)
 
 在角色工作树根目录运行 `python3 -m http.server 8794 --bind 127.0.0.1 --directory .`，然后打开 [本地旅程原型](http://127.0.0.1:8794/docs/role-runs/04-player/ecosystem-v2/prototype/)。每个可分享的原型地址标出情境和屏号，按钮进入下一屏，步骤列表允许跳看；带 “设计步骤” 的画面是可点击设计，使用现有 Player 的皮肤与实际图层。费用例子和对象图用于说明，实际余额、回执与结算看 H5 或目标部署。

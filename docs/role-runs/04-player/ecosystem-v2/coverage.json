@@ -13,7 +13,32 @@
       "C03": "P09.k"
     }
   },
-  "auditedPrototypeStates": 412,
+  "paidPack": {
+    "ruleCommit": "6942c3c",
+    "implementation": "63e5df630747c734a799c2a0c23fa19b2ec04262",
+    "evidence": "paid-pack-recheck.md",
+    "drive": [
+      "R04",
+      "R06",
+      "J03",
+      "J06",
+      "C01",
+      "C04",
+      "U04",
+      "U05",
+      "U06",
+      "U07",
+      "A01",
+      "A02"
+    ],
+    "stories": [
+      "P07.h",
+      "P07.i",
+      "P07.j",
+      "P07.k"
+    ]
+  },
+  "auditedPrototypeStates": 436,
   "stories": [
     {
       "id": "P01.a",
@@ -575,7 +600,7 @@
     {
       "id": "P07.a",
       "title": "付费 Pack 看清后购买",
-      "level": "H5 + DLC 候选",
+      "level": "H5 + Pack 候选",
       "setup": "目标 Pack 已发布，与同一 Maker V1 匹配，未拥有",
       "end": "得到当前钱包的精确 Pass，尚未选择；旧配方不变。",
       "guard": "旧 H5 未购详情仅锁定描述；带样图、原版直返和隔离选用为候选。",
@@ -860,9 +885,217 @@
       ]
     },
     {
+      "id": "P07.h",
+      "title": "先创建 Soul，再购买付费 Pack",
+      "level": "新规则 · 设计",
+      "setup": "Market Buyer 打开 TINY V1 的 Pack，此钱包没有兼容 Soul",
+      "end": "先得到 V1 Soul，再确认单独的 Pack 请求。完成后对同一 Soul 应用款式，刷新读回。",
+      "guard": "商品可浏览。也可以先从市场取得匹配 Soul。",
+      "screens": [
+        {
+          "name": "Paid Pack offer",
+          "route": "/so/pack/PACK-ARCHIVE",
+          "action": "Create a compatible Soul in Player",
+          "prototype": "prototype/#P07.h/1",
+          "next": "prototype/#P07.h/2"
+        },
+        {
+          "name": "Maker license",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Start making",
+          "prototype": "prototype/#P07.h/2",
+          "next": "prototype/#P07.h/3"
+        },
+        {
+          "name": "Parts & Styles",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Export & Complete",
+          "prototype": "prototype/#P07.h/3",
+          "next": "prototype/#P07.h/4"
+        },
+        {
+          "name": "Final OC preview",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Player Complete",
+          "prototype": "prototype/#P07.h/4",
+          "next": "prototype/#P07.h/5"
+        },
+        {
+          "name": "Store the selected OC artwork and content",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P07.h/5",
+          "next": "prototype/#P07.h/6"
+        },
+        {
+          "name": "Complete OC and create Soul",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P07.h/6",
+          "next": "prototype/#P07.h/7"
+        },
+        {
+          "name": "Player Complete · Success",
+          "route": "/request/{requestId}",
+          "action": "Browse Packs for this Soul",
+          "prototype": "prototype/#P07.h/7",
+          "next": "prototype/#P07.h/8"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Open Pack offer",
+          "prototype": "prototype/#P07.h/8",
+          "next": "prototype/#P07.h/9"
+        },
+        {
+          "name": "Choose a Soul",
+          "route": "/so/pack/PACK-ARCHIVE/{soulId}",
+          "action": "Review Paid Pack purchase",
+          "prototype": "prototype/#P07.h/9",
+          "next": "prototype/#P07.h/10"
+        },
+        {
+          "name": "Review Paid Pack purchase",
+          "route": "/request/{requestId}",
+          "action": "Approve and continue",
+          "prototype": "prototype/#P07.h/10",
+          "next": "prototype/#P07.h/11"
+        },
+        {
+          "name": "Pack purchase receipt",
+          "route": "/request/{requestId}",
+          "action": "Open Soul Wardrobe",
+          "prototype": "prototype/#P07.h/11",
+          "next": "prototype/#P07.h/12"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Choose and apply Pack Style",
+          "prototype": "prototype/#P07.h/12",
+          "next": "prototype/#P07.h/13"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Read saved Gear after refresh",
+          "prototype": "prototype/#P07.h/13",
+          "next": "prototype/#P07.h/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.i",
+      "title": "同钱包两只兼容 Soul",
+      "level": "新规则 · 设计",
+      "setup": "Market Buyer 持两只 TINY V1 Soul，只有 A 已购对应 Pack",
+      "end": "A 显示已购并可打开衣柜。B 独立显示购买审核，尚无此 Pack 权益。",
+      "guard": "每个 Pass 核精确 Soul ID，不按钱包共用。",
+      "screens": [
+        {
+          "name": "Choose a Soul",
+          "route": "/so/pack/PACK-ARCHIVE/{soulId}",
+          "action": "Choose Pack Target A",
+          "prototype": "prototype/#P07.i/1",
+          "next": "prototype/#P07.i/2"
+        },
+        {
+          "name": "Pack purchase receipt",
+          "route": "/request/{requestId}",
+          "action": "Open Soul Wardrobe",
+          "prototype": "prototype/#P07.i/2",
+          "next": "prototype/#P07.i/3"
+        },
+        {
+          "name": "Wardrobe",
+          "route": "/so/wardrobe/{soulId}",
+          "action": "Open Pack offer again",
+          "prototype": "prototype/#P07.i/3",
+          "next": "prototype/#P07.i/4"
+        },
+        {
+          "name": "Choose a Soul",
+          "route": "/so/pack/PACK-ARCHIVE/{soulId}",
+          "action": "Choose Pack Target B",
+          "prototype": "prototype/#P07.i/4",
+          "next": "prototype/#P07.i/5"
+        },
+        {
+          "name": "Review Paid Pack purchase",
+          "route": "/request/{requestId}",
+          "action": "Return without purchase",
+          "prototype": "prototype/#P07.i/5",
+          "next": "prototype/#P07.i/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.j",
+      "title": "打开别的钱包的目标 Soul 或请求",
+      "level": "新规则 · 设计",
+      "setup": "原购买者 Market Buyer，当前连接 OC Owner",
+      "end": "对方 Soul 和请求受钱包校验；原购买者才从原请求恢复。",
+      "guard": "无权限时仍可看公开商品信息；切钱包时重核目标和持有。",
+      "screens": [
+        {
+          "name": "Choose a Soul",
+          "route": "/so/pack/PACK-ARCHIVE/{soulId}",
+          "action": "Switch demo wallet",
+          "prototype": "prototype/#P07.j/1",
+          "next": "prototype/#P07.j/2"
+        },
+        {
+          "name": "Connect demo wallet",
+          "route": "/ac/player/MAKER-TINY/v1",
+          "action": "Select Market Buyer",
+          "prototype": "prototype/#P07.j/2",
+          "next": "prototype/#P07.j/3"
+        },
+        {
+          "name": "Original request",
+          "route": "/request/{requestId}",
+          "action": "Query original transaction",
+          "prototype": "prototype/#P07.j/3",
+          "next": "prototype/#P07.j/4"
+        },
+        {
+          "name": "Pack purchase receipt",
+          "route": "/request/{requestId}",
+          "action": "Open Soul Wardrobe",
+          "prototype": "prototype/#P07.j/4",
+          "next": "prototype/#P07.j/1"
+        }
+      ]
+    },
+    {
+      "id": "P07.k",
+      "title": "为指定 V1 Pack 打开 V2 Soul",
+      "level": "新规则 · 设计",
+      "setup": "Maker Creator 已发布 V2，Market Buyer 有 V1 和 V2 的 Soul",
+      "end": "目标列表有 V1 Soul。该 V2 Soul 无提交动作。",
+      "guard": "V2 Maker 访问费和 Complete 独立确认，均不会为 V1 Pack 创建资格。",
+      "screens": [
+        {
+          "name": "Choose a Soul",
+          "route": "/so/pack/PACK-ARCHIVE/{soulId}",
+          "action": "Choose a compatible V1 Soul",
+          "prototype": "prototype/#P07.k/1",
+          "next": "prototype/#P07.k/2"
+        },
+        {
+          "name": "Review Paid Pack purchase",
+          "route": "/request/{requestId}",
+          "action": "Return to the Pack offer",
+          "prototype": "prototype/#P07.k/2",
+          "next": "prototype/#P07.k/1"
+        }
+      ]
+    },
+    {
       "id": "P08.a",
       "title": "已买未选与实际选用",
-      "level": "H5 + DLC 候选",
+      "level": "H5 + Pack 候选",
       "setup": "当前钱包已持 Pass，Gear 仍为 Phantom Scope B",
       "end": "仅手选替换 Gear；恢复基础 Gear 后移除该 Pack 的 Complete 行。",
       "guard": "相同 Pack 两个不同部位时只计一次；同槽冲突须先处理。",
