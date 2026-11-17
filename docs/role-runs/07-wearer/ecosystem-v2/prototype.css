@@ -1,0 +1,59 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.6 system-ui, sans-serif;
+  background: #100c1f;
+  color: #f5edff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+  background: #151028;
+  border-bottom: 1px solid #493076;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1.15rem;
+  padding: .8rem max(1rem, calc((100vw - 72rem) / 2));
+}
+header .brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 750; }
+.brand img { width: 24px; height: 24px; object-fit: contain; }
+a { color: #d9beff; }
+a:focus-visible { outline: 2px solid #70d9ce; outline-offset: 4px; }
+main { max-width: 74rem; margin: auto; padding: 1.25rem 1rem 3rem; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.45rem, 4vw, 2rem); }
+h2 { margin-top: 0; font-size: 1.25rem; }
+.catalog {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  padding: 0;
+  gap: 1rem;
+}
+.panel { background: #1c1435; border: 1px solid #493076; border-radius: .8rem; padding: 1rem; }
+.panel p, .kind { color: #c9badf; }
+.catalog p { margin: .3rem 0; }
+.steps, .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.steps { margin-bottom: 1rem; }
+.steps a, .actions a {
+  border: 1px solid #59417d;
+  border-radius: .6rem;
+  padding: .5rem .8rem;
+  text-decoration: none;
+}
+.steps [aria-current], .actions .primary { background: #7034dc; color: white; }
+.evidence-link { display: block; width: fit-content; max-width: 100%; margin: 1rem auto; }
+.evidence { display: block; max-width: 100%; max-height: 53rem; border: 1px solid #493076; border-radius: .5rem; }
+.actions { margin-top: 1rem; }
+.bound {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  max-width: 40rem;
+  align-items: start;
+}
+.bound img { display: block; width: 100%; border-radius: .6rem; }
+.bound dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; }
+.bound dd { margin: 0; }
+@media (max-width: 480px) {
+  .bound > div { grid-row: 1; }
+}

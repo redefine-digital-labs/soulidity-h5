@@ -1,0 +1,169 @@
+{
+  "auditDate": "2026-11-17",
+  "timezone": "Europe/Moscow",
+  "builds": {
+    "published": "05c0cea16454531ff5a633e914e33830e9aaf287",
+    "permissionlessCandidate": "ffcd748dfe6721bc7f5cddc31fbca86c6624b7b5",
+    "indexSha256": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020"
+  },
+  "candidateIntegrationFreeze": "pending",
+  "checks": {
+    "W01.01/W08.01": {
+      "mode": "uploaded-handoff",
+      "origin": "http://127.0.0.1:8918/",
+      "sha": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2",
+      "cssSha": "734d1e09169d080a4c8257116003ffcaa1bf64820fa728dd061ad3f92b614d46",
+      "chrome": "157.0.8103.78",
+      "capturedAt": "2026-11-17T04:55:53.619Z",
+      "results": {
+        "J02-R03-J04": {
+          "soul": "SOUL-00102",
+          "maker": "MAKER-00104",
+          "slot": "part-0a25d397",
+          "create": "REQ-00101",
+          "enable": "REQ-00103",
+          "activate": "REQ-00105",
+          "pid": "PRODUCT-00107",
+          "request": "REQ-00106",
+          "phases": [
+            "Register and store the PNG sources",
+            "Publish Product definition"
+          ],
+          "issue": "REQ-00108",
+          "item": "ITEM-00109",
+          "actor": "Market Buyer",
+          "holder": "OC Owner",
+          "equippedRevision": 2,
+          "removedRevision": 3,
+          "originalCoverRetained": true
+        }
+      },
+      "errors": []
+    },
+    "W12.02": {
+      "variant": "equipped-and-buyer-restores-own-pack",
+      "width": 1440,
+      "pass": "PASS-00102",
+      "packRequest": "REQ-00101",
+      "attach": "REQ-00103",
+      "style": "Archive Expedition Pack",
+      "list": "REQ-00105",
+      "sale": "REQ-00106",
+      "buyerPackRequest": "REQ-00108",
+      "buyerPass": "PASS-00109",
+      "buyerAttach": "REQ-00110",
+      "chrome": "157.0.8103.78",
+      "oldEpoch": 0,
+      "newEpoch": 1,
+      "equipmentRevision": 6,
+      "sellerBalance": 95.94,
+      "buyerBalanceAfterEquip": 89.98,
+      "buyerBalanceAfterOwnPack": 85.94,
+      "packCompleteUsed": false,
+      "sellerRevenue": 9.55
+    },
+    "W15.01": {
+      "mode": "version-handoff",
+      "origin": "http://127.0.0.1:8918/",
+      "sha": "baa621bac658a587326671a79878098cb67354c1b0baa445c1cf2c024c9186a2",
+      "cssSha": "734d1e09169d080a4c8257116003ffcaa1bf64820fa728dd061ad3f92b614d46",
+      "chrome": "157.0.8103.79",
+      "capturedAt": "2026-11-17T05:00:54.210Z",
+      "results": {
+        "C02": {
+          "soul": "SOUL-DEMO-TINY",
+          "holder": "OC Owner",
+          "release": "REQ-00105",
+          "beforeRevision": 1,
+          "afterRevision": 2,
+          "v2Pack": "PACK-00112",
+          "packPublish": "REQ-00111",
+          "v1Purchase": "REQ-00113",
+          "v1Attach": "REQ-00115",
+          "packRevision": 4,
+          "v1OfferListed": true,
+          "v2OfferListed": false,
+          "v1": {
+            "pid": "PRODUCT-00102",
+            "request": "REQ-00101",
+            "phases": [
+              "Register and store the PNG sources",
+              "Publish Product definition"
+            ],
+            "issue": "REQ-00103",
+            "item": "ITEM-00104"
+          },
+          "v2": {
+            "pid": "PRODUCT-00107",
+            "request": "REQ-00106",
+            "phases": [
+              "Register and store the PNG sources",
+              "Publish Product definition"
+            ],
+            "issue": "REQ-00108",
+            "item": "ITEM-00109"
+          },
+          "boundRelease": "MAKER-TINY · V1"
+        }
+      },
+      "errors": []
+    },
+    "W11.01": {
+      "mode": "revocation",
+      "origin": "http://127.0.0.1:8917/",
+      "sha": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+      "cssSha": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+      "chrome": "157.0.8103.79",
+      "capturedAt": "2026-11-17T04:59:31.199Z",
+      "results": {
+        "C03-J16": {
+          "pid": "PRODUCT-00102",
+          "request": "REQ-00101",
+          "phases": [
+            "Register and store the PNG sources",
+            "Certify the stored PNG styles",
+            "Publish Product definition"
+          ],
+          "admitted": "REQ-00103",
+          "issue": "REQ-00104",
+          "iid": "ITEM-00105",
+          "revoke": "REQ-00107",
+          "listing": "REQ-00109",
+          "purchase": "REQ-00112",
+          "soul": "SOUL-DEMO-TINY",
+          "buyerSoul": "SOUL-00111",
+          "buyerCreate": "REQ-00110",
+          "revisionBeforeRevocation": 2,
+          "revisionAfterRemoval": 3,
+          "seller": "OC Owner",
+          "holder": "Market Buyer",
+          "productController": "OC Owner",
+          "buyerPrice": "10.00 demo USDC"
+        }
+      },
+      "errors": []
+    },
+    "W12.02-390": {
+      "variant": "equipped-and-buyer-restores-own-pack",
+      "width": 390,
+      "pass": "PASS-00102",
+      "packRequest": "REQ-00101",
+      "attach": "REQ-00103",
+      "style": "Archive Expedition Pack",
+      "list": "REQ-00105",
+      "sale": "REQ-00106",
+      "buyerPackRequest": "REQ-00108",
+      "buyerPass": "PASS-00109",
+      "buyerAttach": "REQ-00110",
+      "chrome": "157.0.8103.79",
+      "oldEpoch": 0,
+      "newEpoch": 1,
+      "equipmentRevision": 6,
+      "sellerBalance": 95.94,
+      "buyerBalanceAfterEquip": 89.98,
+      "buyerBalanceAfterOwnPack": 85.94,
+      "packCompleteUsed": false,
+      "sellerRevenue": 9.55
+    }
+  }
+}
