@@ -55,7 +55,8 @@ export function TradeActions({ asset, type, prepareListing = false }) {
     if (changed || pending || wardrobeItem) return
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
     const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, marketRev: target.marketRev, split,
-      ...(reviewed.delivery ? { wardrobeDelivery:reviewed.delivery,assetSnapshot:reviewed.assetSnapshot } : {}) }
+      ...(reviewed.delivery ? { wardrobeDelivery:reviewed.delivery } : {}),
+      ...(type === 'soul' ? { assetSnapshot:reviewed.assetSnapshot } : {}) }
     app.request({ key: 'market/' + asset.id, kind: op, title: verbs[op] + ' ' + label, payload: quote, onError:setError,
       phases: [phase(verbs[op] + ' ' + label, op === 'buy' ? target.price : .02, op)] })
   }

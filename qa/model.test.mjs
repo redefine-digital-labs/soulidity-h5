@@ -103,6 +103,32 @@ test('Soul purchase display remains the original snapshot after the buyer edits 
   assert.equal(saved.receipts.length,1)
 })
 
+test('A cover-only Soul receipt retains its portrait after the new owner renames it and enables a wardrobe',() => {
+  const state = initialState()
+  const soul = state.souls.find(row => row.id === 'SOUL-WAYFINDER')
+  state.role = 'buyer'
+  const request = review(state,'buy',{
+    id:soul.id,type:'soul',name:soul.name,seller:soul.owner,price:soul.price,marketRev:soul.marketRev,
+  },[phase('Buy Soul',soul.price,'buy')])
+  const portrait = structuredClone(request.payload.assetSnapshot)
+  assert.equal(portrait.name,'TINY Wayfinder')
+  assert.equal(portrait.cover,soul.cover)
+  assert.equal(portrait.appearance,null)
+  assert.equal(request.payload.wardrobeDelivery,undefined)
+  assert.equal(advance(state,request.id,'confirm').status,'complete')
+  const held = state.souls.find(row => row.id === soul.id)
+  held.name = 'New holder’s Wayfinder'
+  held.cover = './assets/oc/oc-look-b.png'
+  held.original = structuredClone(basicLook)
+  held.equipment = structuredClone(lookB)
+  held.revision++
+  const receipt = state.requests.find(row => row.id === request.id)
+  assert.deepEqual(receipt.results.assetSnapshot,portrait)
+  assert.equal(receipt.results.wardrobeDelivery,undefined)
+  assert.equal(receipt.results.assetId,soul.id)
+  assert.equal(receipt.receipts.length,1)
+})
+
 test('Private uploaded source keeps the existing Soul identity and original cover',() => {
   const s=initialState()
   const a=s.souls.find(s=>s.id==='SOUL-WAYFINDER')
