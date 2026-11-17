@@ -1,0 +1,58 @@
+{
+  "scope": "H5 clarity unified implementation and two-round replay",
+  "updatedAt": "2026-11-17T17:54:16.934178+00:00",
+  "branch": "codex/h5-clarity-20261117",
+  "baseline": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "productionHandoffPreservedAt": "fdc4495489b0bd82d3381a4b98f4610662b9a63c",
+  "status": "integrating-role-patches",
+  "freeze": null,
+  "firstRound": {
+    "status": "not-final-package",
+    "incrementalWardrobe1440": {
+      "sourceCommit": "2d5460177f52ec57bcf2100f85b427d5cfad9ce1",
+      "evidence": "increment-1/wardrobe-1440/readback.json",
+      "result": "passed",
+      "coverage": [
+        "normal Market/My Souls navigation",
+        "two Component purchases",
+        "try and cancel unchanged ledger",
+        "wear .02/remove .02/return 0/store 0",
+        "sale preserves same worn and stored Items",
+        "historical revoked wear retained; unequip/re-equip restricted"
+      ]
+    }
+  },
+  "secondRound": {
+    "status": "awaiting-unified-freeze",
+    "caseCommit": "fcb7809ff956417e2d3b1ef5529902b97dc59ff7",
+    "cases": 22
+  },
+  "publication": {
+    "status": "awaiting-two-round-passed-freeze",
+    "responsibleChat": "01a1c0dc-6642-7c71-899c-2b12c919a245",
+    "privateSite": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+    "preservedOriginalSite": "appgprj_6af135775d548191bbc1cfe47e361d58"
+  },
+  "rolePatches": {
+    "07": {
+      "source": [
+        "1c4f5a18a67a5d06ec9cba094a703c8e678ebca5",
+        "d238497"
+      ],
+      "evidence": "0303c14",
+      "integrated": true
+    },
+    "01": {
+      "status": "awaiting-patch"
+    },
+    "04": {
+      "status": "awaiting-patch"
+    },
+    "09": {
+      "status": "awaiting-patch"
+    },
+    "18": {
+      "status": "awaiting-patch"
+    }
+  }
+}
