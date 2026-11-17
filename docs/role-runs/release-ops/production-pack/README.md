@@ -27,7 +27,9 @@
 
 用户最新要求已发给「Soulidity 合约拆包与发布验证长期工程」和「Soulidity 用户旅程工程」，分别负责合约准备与唯一官网候选联调。Create／原交易恢复／两份原文冷重开，与历史 P1 同 Soul 换装保存冷重开分开记证，详见 [首轮执行单](first-round-execution.md)。P1 本轮仍缺配套正式部署的真钱包冷重开验收。
 
-合约线另报告具体升级兼容问题：历史 Soul 的 `grant::issue` 为六参数，官网源码对应入口增加 ProtocolGate 后为七参数，不能直接作为该谱系的兼容升级。合约线正将本轮增量移植到保留旧 ABI 的 11-09 P1 基线，再做 VM 和升级预检。最终 Native 产物必须采用修正后的精确合约候选。
+合约线另报告具体升级兼容问题：历史 Soul 的 `grant::issue` 为六参数，官网源码对应入口增加 ProtocolGate 后为七参数，不能直接作为该谱系的兼容升级。合约线已将增量移植到保留旧 ABI 的 11-09 P1 基线，本发布线读到候选 `grant::issue` 已恢复六参数；修正后的完整 VM、升级预检和最终封存仍待交接。最终 Native 产物只采用该精确合约候选。
+
+新 Runtime 的开写前置条件还包括显式迁移现有 PackRegistry，不能等首次新付费发行顺带迁移。本发布线在 checkpoint `346291437` 重新读到 P1 Registry 仍为 schema 8 / revision 1，Maker owner、MakerAdminCap 和 PackAdmissionAuthority 均对应 A，五个实际对象的身份与关联已核对。未签名迁移规格及读回条件见 [Registry 迁移](registry-migration.md)；先取得迁移真实成功回执并读到 schema 9，再开放相关写入。
 
 收到 CHECKPOINT / HANDOFF 后，发布线依 [SPEC](SPEC.md) 固定源归档、配置和整组包图，核存量对象兼容与明确迁移、独立回归及准确模拟，沿既有通道先建候选并读回不可变域名。主网升级、注册及 Gate 激活须取得持有人对精确交易的确认和实际回执，随后才开放依赖这些能力的正式写入口。原现网旧制品若不兼容新对象或请求，先冻结并验证同一新 SDK/reader 配套闭写的回退制品。公开橱窗若能独立放行，同样需真实权限、owner epoch 变化关闭及无副作用试穿的测试与制品证据。
 

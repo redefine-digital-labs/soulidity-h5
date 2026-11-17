@@ -1,0 +1,249 @@
+{
+  "checkedAt": "2026-11-17T18:03:04.276720+00:00",
+  "readOnly": true,
+  "endpoint": "https://graphql.mainnet.sui.io/graphql",
+  "response": {
+    "data": {
+      "chainIdentifier": "4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S",
+      "checkpoint": {
+        "sequenceNumber": 346291437,
+        "digest": "EANmRFds4YMSCkj1VUUFynmqZi7MASdr8QHJrJ1wBXMY",
+        "timestamp": "2026-11-17T18:03:02.212Z"
+      },
+      "root": {
+        "address": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+        "version": 1076810895,
+        "digest": "A5ZinCDNfpxKNATrgrhwPwN9rnyXebBwrkCte3Xt63Ce",
+        "owner": {
+          "__typename": "Shared"
+        },
+        "asMoveObject": {
+          "contents": {
+            "type": {
+              "repr": "0xe1e6857ccabcfb36c2e4cd1cf2a6d8babad7fb457106e4b4108f310528645b5f::maker_v8::MakerRootV8<0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC>"
+            },
+            "json": {
+              "id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+              "version": "8",
+              "core_original_package_id": "0xe1e6857ccabcfb36c2e4cd1cf2a6d8babad7fb457106e4b4108f310528645b5f",
+              "core_callable_package_id": "0xe1e6857ccabcfb36c2e4cd1cf2a6d8babad7fb457106e4b4108f310528645b5f",
+              "creator": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+              "owner": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+              "admin_cap_id": "0xa6977d858997e4e47728312c10dbaaff88d11092f474fdc74ddd5a27235bba31",
+              "control_epoch": "0",
+              "lifecycle": 1,
+              "maker_key": "wardrobe-qa-20261108",
+              "maker_version": "1",
+              "version_commitment": "IdDi9vUfJC4PzDRHq1XHEqob0ISzGa8r4JxNg5OhV1w=",
+              "previous_root_id": null,
+              "previous_version_commitment": null,
+              "successor_authority_id": null,
+              "successor_root_id": null,
+              "maker_document_commitment": "P2gjzLdGo361/IUqYFgpMVfTjk7EKDfYzGOocbQ0Oa8=",
+              "creator_defaults_commitment": "dpkEjbeb8K7uS36YLchDBRZJ7R5iJlvNnM4M+ooCzm4=",
+              "living_content_binding_commitment": "/Ch48HG160PRUjSGt59oSeVlYGzhXbXBfnb6XS9ESIE=",
+              "content": {
+                "renderer_commitment": "J9aq5V0uyDx50gWJtpD28mhZ0uZ8pekaW6QpyZ7PUAc=",
+                "manifest_blob_id": "tbnszEfcE0-7ZnJxP55D3Dt3cx582W3gCpFzPx-Zcxo",
+                "manifest_sha256": "nxyDqdg/BnSGa5hXEiAlnm8e+Kx9cegGXBOIQsWGKK0=",
+                "content_commitment": "LCdEKlh41XYLgk1ocBbqVUV536WkKnRNURm07UPuZcI="
+              },
+              "base_registry_id": "0xc680f6364c0ebbfe78488940fcf5d0bfdf0b12c16e4dd460048c25d987552f75",
+              "maker_treasury_id": "0x3048e9808a6f4af08da06418070d92cd120f25e810b4f52eacdfa483e6705a52",
+              "expected_base_definition_count": "13",
+              "expected_base_registry_commitment": "eGZTjgvXa0Q8TsLySIeS1N73n9XlybUCIkeRk6Qny0I=",
+              "expected_pack_admission_policy_commitment": "38YJxS6mxlWhmkXqfGSdrfEmPdrWj+VBOWQeY/J641Y=",
+              "economics": {
+                "protocol_config_id": "0x315cfb721a93e70a8f78732d6ebcae90ea3ba1fce829194a55cfbb46f3f465f2",
+                "protocol_config_revision": "2",
+                "protocol_config_commitment": "smL+F+ajDKR+PMpUy+ne/TnqKfcRMoJqRCgvsjsRHCc=",
+                "protocol_treasury_id": "0x6cc5fb46e1e8f0220679e746c8a59fec3e2c3d27a04c3a8e0f57e6d939d3780f",
+                "payment_coin_type": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+                "maker_access": 0,
+                "maker_price_atomic": "0",
+                "complete_mode": 0,
+                "complete_price_atomic": "0",
+                "complete_per_wallet_quota": "0",
+                "complete_total_cap": "0",
+                "primary_content_fee_bps": 1000,
+                "fixed_complete_fee_atomic": "0",
+                "maker_market_fee_bps": 250,
+                "soul_market_fee_bps": 250,
+                "commitment": "gj18xHa5c+nVjPjHbCJbWheuZeC46vddGThRomaAjXw="
+              },
+              "rights": {
+                "origin": 0,
+                "creator": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+                "creator_confirmed": true,
+                "evidence_certified": false,
+                "certification_catalog_id": null,
+                "certification_binding_commitment": null,
+                "evidence_locator": "",
+                "evidence_blob_id": "",
+                "evidence_sha256": "",
+                "terms_commitment": "",
+                "soul_creator_royalty_bps": 250,
+                "maker_source_royalty_bps": 300,
+                "maker_resale_royalty_bps": 500,
+                "commitment": "njsdAj7GEyQw9seUsSDjJjAW/gPh5EphvTPpNdZ3jg8="
+              },
+              "publication": {
+                "catalog_id": "0x230dcd68e5215a995b7b7014540773739778eb6eba74bc43943b2af8ebc00609",
+                "release_commitments": {
+                  "product_binding_commitment": "wp9tETJRbafAdi5BV/tbtGXg5/slGbe93Y3JYKmAbco=",
+                  "call_cap_set_commitment": "fMZ2wPEPPCa9SBge3bj/rYFPJnLqdDe08PHEK1O5l9o="
+                },
+                "registry_ids": {
+                  "runtime_definition_registry_id": "0x15b2ab00b04f042126f164efb04fb1be608feb5549c51387ee355db1e6186ffe",
+                  "pack_registry_id": "0x79f4f053d12c0ea4e9378382148cf23301f8474bf9190abea1dcacff1ea12023",
+                  "admission_authority_id": "0x823e6d6fee706378c14937081ef15c5f234f6cf0c7d89561dccf6164a40ebd42",
+                  "seal_registry_id": "0xcf91032318670deb123b2fdb8d01edc508b66863a822370709e914636878ac84",
+                  "output_registry_id": "0x2bbb7ea0fa1d1e94fdc6c9b65843e11cb23b99cde64e3a16320e562c5c0a39d3",
+                  "soul_registry_id": "0xf4d3288dd850ddd64ab04e29020cc27716cf0e7ff607031444d7b00e1c54c1c8",
+                  "physical_registry_id": "0x4f61a2b7d5e0405ac2609153ceda78e75cb2181fcacb15137aed8b8c7f2eab62",
+                  "market_registry_id": "0x14f18ed04295fb4457a1d9a29620fd99c16afba4da4192b2402a7e50137d7757"
+                },
+                "sealed_base_registry_commitment": "dAwAZ096pBNuqAMrpQbrDLnBjQ198gm+JWZ9ShCbK1o="
+              },
+              "created_at_ms": "1794158253324"
+            }
+          }
+        }
+      },
+      "admin": {
+        "address": "0xa6977d858997e4e47728312c10dbaaff88d11092f474fdc74ddd5a27235bba31",
+        "version": 1076810899,
+        "digest": "2LDNj29rTEFMgL5L31KVYBmJT7QHLMjyRRNjNAA59n26",
+        "owner": {
+          "__typename": "AddressOwner",
+          "address": {
+            "address": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f"
+          }
+        },
+        "asMoveObject": {
+          "contents": {
+            "type": {
+              "repr": "0xe1e6857ccabcfb36c2e4cd1cf2a6d8babad7fb457106e4b4108f310528645b5f::maker_v8::MakerAdminCapV8"
+            },
+            "json": {
+              "id": "0xa6977d858997e4e47728312c10dbaaff88d11092f474fdc74ddd5a27235bba31",
+              "version": "8",
+              "root_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+              "owner": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f",
+              "control_epoch": "0"
+            }
+          }
+        }
+      },
+      "registry": {
+        "address": "0x79f4f053d12c0ea4e9378382148cf23301f8474bf9190abea1dcacff1ea12023",
+        "version": 1076810899,
+        "digest": "FhbZK22pLqPW7B1mXMQZwjM8qQ2Gk7h6KBXW53CChV4w",
+        "owner": {
+          "__typename": "Shared"
+        },
+        "asMoveObject": {
+          "contents": {
+            "type": {
+              "repr": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::PackRegistryV8"
+            },
+            "json": {
+              "id": "0x79f4f053d12c0ea4e9378382148cf23301f8474bf9190abea1dcacff1ea12023",
+              "version": "8",
+              "root_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+              "root_version": "1",
+              "root_content_commitment": "LCdEKlh41XYLgk1ocBbqVUV536WkKnRNURm07UPuZcI=",
+              "definition_registry_id": "0x15b2ab00b04f042126f164efb04fb1be608feb5549c51387ee355db1e6186ffe",
+              "admission_authority_id": "0x823e6d6fee706378c14937081ef15c5f234f6cf0c7d89561dccf6164a40ebd42",
+              "admission_policy_commitment": "38YJxS6mxlWhmkXqfGSdrfEmPdrWj+VBOWQeY/J641Y=",
+              "revision": "1",
+              "release_count": "0",
+              "external_admission_count": "1",
+              "wardrobe_revision": "2",
+              "base_item_count": "2",
+              "releases": {
+                "id": "0x81eab517d99652304532428de9bd7818d2136532ca5b8342e430438f2a100e96",
+                "size": "0"
+              },
+              "semantic_releases": {
+                "id": "0x1c10577656f3fc4da83278757c94ae893b2084a9f248fa128bc37d426c9cde02",
+                "size": "0"
+              },
+              "external_admissions": {
+                "id": "0xcbe3b65c282445f21c0d73a9fab1e3173339d665edc2499273e615023419979e",
+                "size": "1"
+              },
+              "base_item_owners": {
+                "id": "0xbdf1c23e773531bc9d3b64a993a21a768e6bf0694a7e275ddb705811a57ceb78",
+                "size": "2"
+              }
+            }
+          }
+        }
+      },
+      "authority": {
+        "address": "0x823e6d6fee706378c14937081ef15c5f234f6cf0c7d89561dccf6164a40ebd42",
+        "version": 1076810899,
+        "digest": "9KGGJUxBGTjbbW2nufKHn9bTKixUdcU2nfdPvhiggtBD",
+        "owner": {
+          "__typename": "AddressOwner",
+          "address": {
+            "address": "0xadea1910ac0e738dc020247bc5408b57b15f3701026a96098b716a35c3a6c52f"
+          }
+        },
+        "asMoveObject": {
+          "contents": {
+            "type": {
+              "repr": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::PackAdmissionAuthorityV8"
+            },
+            "json": {
+              "id": "0x823e6d6fee706378c14937081ef15c5f234f6cf0c7d89561dccf6164a40ebd42",
+              "version": "8",
+              "root_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+              "root_version": "1",
+              "root_content_commitment": "LCdEKlh41XYLgk1ocBbqVUV536WkKnRNURm07UPuZcI="
+            }
+          }
+        }
+      },
+      "definitions": {
+        "address": "0x15b2ab00b04f042126f164efb04fb1be608feb5549c51387ee355db1e6186ffe",
+        "version": 1076810895,
+        "digest": "8h3UE9L3qVyeTTcraiDqm3LMim8if2bdSzXAoRLJJXfy",
+        "owner": {
+          "__typename": "Shared"
+        },
+        "asMoveObject": {
+          "contents": {
+            "type": {
+              "repr": "0x3c2dede0657ddbfba3a7dc39db5782530e4ea9dab666ec4f7bbeb99c09a83710::runtime_v8::RuntimeDefinitionRegistryV8"
+            },
+            "json": {
+              "id": "0x15b2ab00b04f042126f164efb04fb1be608feb5549c51387ee355db1e6186ffe",
+              "version": "8",
+              "root_id": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+              "root_version": "1",
+              "root_content_commitment": "LCdEKlh41XYLgk1ocBbqVUV536WkKnRNURm07UPuZcI=",
+              "base_registry_id": "0xc680f6364c0ebbfe78488940fcf5d0bfdf0b12c16e4dd460048c25d987552f75",
+              "expected_profile_count": "2",
+              "observed_profile_count": "2",
+              "expected_profile_commitment": "A0h3oNzfgO6boFTy3jvRp/K0L0OYYLcvEeDCqjsd3W8=",
+              "rolling_profile_commitment": "A0h3oNzfgO6boFTy3jvRp/K0L0OYYLcvEeDCqjsd3W8=",
+              "admission_ceiling": 1,
+              "item_assetization": true,
+              "sealed": true,
+              "profile_keys": [
+                "base",
+                "gear"
+              ],
+              "profiles": {
+                "id": "0x925e93f05e434777579507624244708010a301850c14bcc7d018b88fcdb647a1",
+                "size": "2"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema": "soulidity.production-pack.release-state.v1",
-  "observedAt": "2026-11-17T18:00:03.411877+00:00",
+  "observedAt": "2026-11-17T18:04:33.752692+00:00",
   "authorization": {
     "thread": "01a1be38-2e58-77d3-8399-3f4b86bf525a",
     "turn": "01a1ea7a-cc1f-7281-ab2c-dd8c18b88599",
@@ -91,6 +91,7 @@
   },
   "pending": [
     "Paired frontend/SDK/Move commits and tested ABI/type-origin graph",
+    "Explicit existing P1 PackRegistry migration to schema 9 with exact Runtime, authority, admin, simulation, holder approval and final readback before related writes",
     "Explicit compatibility/migration for existing Souls, Items, wallet Pack passes and original requests",
     "Exact staged artifact and public production config",
     "Holder-reviewed mainnet rollout, registrations and activations",
@@ -100,12 +101,12 @@
   ],
   "localRuntimeEvidence": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17",
   "checksums": {
-    "README.md": "6dbcec96bba6751e3a6221d040c89397bc8e436f3f1498e8905c4cf99c49ac9f",
+    "README.md": "cb0a3984c875fc5413ca407ebcb213dc962394e9c559aca2cbcc2a4ebe18e710",
     "SPEC.md": "018c8bdf64076c17aebd3f0f0e1161faf24d66da244ba09692a0534fdb1af068",
     "baseline-current-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "baseline-rollback-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "current-expected.json": "a4b5a7af95b886741d640f9720382197eb1ced0651a7e10501736e52a587ccf1",
-    "first-round-execution.md": "3534ac4025f9529cdad7a6614a5eabdfa466276d95f8b279329a04e2a888f39f",
+    "first-round-execution.md": "4be3efe29893b96b63f37f71a1f5d7e66bfff80b66f088be5cf7e45dfdb335f9",
     "immutable-current-browser-assets.json": "1c17588cdb4e18a515814d0c6c477a3b3ad0b598489303b5ade48321f8a442c6",
     "official-assets-live.json": "7bfc61d8ab634c27cce34dfb5d7556f2cf5b6c66b5470815653eb69d61bb66ec",
     "p1-kiosk-chain-live.json": "fe0a2b7267920b339b8fce35c82ed7594be9bb6cbd0519ef0b13da436fd5e898",
@@ -115,8 +116,11 @@
     "predecessor-browser-assets.json": "df806e574f1261c563cdfbe0a3d19ec7b7466317031c83bad00a5f143414e4c7",
     "predecessor-expected.json": "a10e8a28d85f3ed207bb0ad5b44d6e8996696755a0c338897279565d6e6c02a9",
     "read-browser-fingerprints.mjs": "279de6f5f4df38673dee3a660707adbd82dcc9aa8aa89a987eb9964101d8cd4f",
+    "registry-migration-live.json": "5b6f2e42f054f1cf3d0281fc9c43db8a6a4454740a0563196ac12a918356da13",
+    "registry-migration-query.json": "7d8bfab8d1c1fc287c21082251e5eabed550e298de2b912217df8ba4719ca5f4",
+    "registry-migration.md": "dd41cd05f19681ba6d4d723f328548ceeab8649522d8e080a21583590e05eab7",
     "release-authority-selected.json": "e0de6cd6236bd68203a3f639a345604fdc4f899fdf1aef11060b1a4762e994e1",
-    "rollout-order.md": "c4f80a0b16ce8f163ba535f4ddaf70fbaa8e1fb129fd62c372a4266a1b3a90df",
+    "rollout-order.md": "3e80d14c439282e59027f49d68819d0ec1cd24d995c5783911e9e7ca4fb0d03f",
     "vercel-project-live.json": "69d4bf30aa96889257964811768f5228e3e390b2242037c898e2e7e1b33bb690",
     "verify-deployment.mjs": "3cf4e1aa1092e7d7c62752938203e83919d51c37871b875577fe69296bbdd896"
   },
@@ -158,10 +162,11 @@
     },
     "nativeUpgradeCompatibility": {
       "reportedBy": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
-      "status": "REBASING_ON_COMPATIBLE_P1_SOURCE",
+      "status": "SIX_PARAMETER_ABI_RESTORED_IN_WORKTREE_FINAL_VERIFICATION_PENDING",
       "originalGrantIssueParameters": 6,
       "websiteSourceGrantIssueParameters": 7,
-      "finalVmAndUpgradeSimulationPending": true
+      "finalVmAndUpgradeSimulationPending": true,
+      "currentCandidateGrantIssueParametersObserved": 6
     }
   },
   "firstRoundExecution": {
@@ -172,5 +177,22 @@
     "p1ColdReopenAccepted": false,
     "j1CreateAndRawContentColdReopenAccepted": false,
     "separateNewCreateAndHistoricalP1Soul": true
+  },
+  "registryMigration": {
+    "status": "READ_ONLY_INPUTS_VERIFIED_AWAITING_EXACT_RUNTIME_AND_SIMULATION",
+    "document": "registry-migration.md",
+    "checkpoint": 346291437,
+    "schemaBefore": "8",
+    "revisionBefore": "1",
+    "schemaRequiredBeforeWrites": "9",
+    "newRuntimeCallable": null,
+    "unsignedTransactionBcsSha256": null,
+    "gasBudgetMIST": null,
+    "simulation": null,
+    "signed": false,
+    "submitted": false,
+    "approved": false,
+    "requiredBeforeRelatedWriteFlags": true,
+    "refreshRevisionBeforeBuild": true
   }
 }
