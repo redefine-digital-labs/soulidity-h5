@@ -106,15 +106,20 @@ export function isPaidPack(pack) {
   return (pack?.accessKind || (pack?.price > 0 ? 'PAID' : 'FREE')) === 'PAID'
 }
 
-export function soulPackCompatible(pack, soul) {
-  if (!pack?.makerId || !soul?.equipment || !pack.slots?.length
-    || soul.makerId !== pack.makerId || soul.makerVersion !== (pack.makerVersion ?? 1)) return false
+export function soulPackIssue(pack, soul) {
+  if (!pack?.makerId || !pack.slots?.length) return 'This Pack has no available wardrobe slots.'
+  if (soul?.makerId !== pack.makerId) return 'This Soul comes from a different Maker.'
+  if (soul.makerVersion !== (pack.makerVersion ?? 1)) return 'This Soul uses V' + soul.makerVersion + '. This Pack requires V' + (pack.makerVersion ?? 1) + '.'
+  if (!soul.equipment) return 'This Soul has no enabled wardrobe.'
   const definition = soul.wardrobeDefinition || { parts:soul.tracks }
-  return pack.slots.every(key => {
+  const missing = pack.slots.filter(key => {
     const part = partOf(definition,key)
-    return part && isSlot(part,definition)
+    return !part || !isSlot(part,definition)
   })
+  return missing.length ? 'This wardrobe has no compatible ' + missing.join(', ') + ' slot.' : ''
 }
+
+export const soulPackCompatible = (pack,soul) => !soulPackIssue(pack,soul)
 
 export function soulPackPass(soul, packId) {
   return soul?.packPasses?.[packId]
