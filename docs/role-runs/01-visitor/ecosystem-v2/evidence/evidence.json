@@ -1,0 +1,172 @@
+{
+  "source": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "archiveSha256": "b88458f09be2d331278cecaecd66d6a3b997cb26259f5569c9baf8d2ecdc1856",
+  "fingerprints": {
+    "app": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "theme": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+    "manifest": "7218f9910ed9707dddd753e10bb81127a64cc46b4ff1d134d5b6a10cafa5a580"
+  },
+  "chrome": "157.0.8103.79",
+  "cases": {
+    "discovery": {
+      "cold": "Maker Creator",
+      "searchAfterConnect": "Wayfinder",
+      "filtersAfterConnect": true,
+      "holdings": [
+        "Buyer empty",
+        "OC Owner: SOUL-DEMO-TINY",
+        "Creator: SOUL-WAYFINDER",
+        "Disconnected: gated"
+      ],
+      "wardrobeSameRoute": true
+    },
+    "public": {
+      "collection": "COLL-ARCHIVE / SOUL-WAYFINDER",
+      "profile": "Product handoff",
+      "maker": "MAKER-TINY V1 / Personal use",
+      "invalidVersion": "v999 -> Templates"
+    },
+    "purchase": {
+      "id": "REQ-00101",
+      "signed": "REQ-00101/1/2",
+      "asset": "SOUL-WAYFINDER",
+      "outcomes": [
+        "quote-cancel",
+        "request-cancel",
+        "declined",
+        "confirmed-failure",
+        "unknown",
+        "query-success"
+      ],
+      "buyerBalance": [
+        100,
+        88
+      ],
+      "receipts": 1,
+      "activities": 1,
+      "wallets": [
+        "Market Buyer",
+        "OC Owner",
+        "Maker Creator"
+      ],
+      "sameAssetManage": true
+    }
+  },
+  "screens": {
+    "01-market-filter-empty.jpg": {
+      "sha256": "4258cc44cd79ef50e1fd590814db8daa66ab832dfe590888ecb60f6a5b36295e",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "02-buyer-empty-holdings.jpg": {
+      "sha256": "b0022721cb20e2745a77d9166c8a9ef5b3a5e75210d43ac334a208b900f11d7f",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "03-creator-listed-holding.jpg": {
+      "sha256": "a1951a38d9e7b227db76d27367100f9d8c54ae480c6d9857dfc453968dc6c6ed",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "04-wardrobe-owner-gate.jpg": {
+      "sha256": "aa1725c4aa5ac523f4a6cbf3e31e5ecb63b8156803fff4cdf9d6c0bee57d7e2a",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "05-wardrobe-owner-readback.jpg": {
+      "sha256": "b07d5a25262e565abde27f404f7a27f3456d8d513ab0b8a2a11b41cc4f9398cb",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "06-public-collection.jpg": {
+      "sha256": "e30b5b8208ef70da6bd68ae0d1fcc5a2aee49ff3f3c2cd308ee2c5c624549e36",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "07-social-profile-handoff.jpg": {
+      "sha256": "fd5d4a528dad4a04dcde87236054e85a31277effe9da99300d36b047898f4f88",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "08-public-maker-v1.jpg": {
+      "sha256": "fff8ccbe2603c0e941a79cbd98f8bca03c8638cf9c606d8578f61be4b8d841f0",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "09-wallet-menu-390.jpg": {
+      "sha256": "b7f0ec3eca2e347abaaf7c144b7ff20d15e2dfe8a3f4ae9af39d6ed3dd656e80",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "09-wallet-menu-320.jpg": {
+      "sha256": "ea0c79f37664d227b08bcd3ee3c553a5ca0b4f9cb5803fd9402ca51926e9291f",
+      "viewport": {
+        "width": 320,
+        "height": 720
+      }
+    },
+    "10-signature-declined.jpg": {
+      "sha256": "eeba979d9e94112c5d1066f6bd318a4274a16e4774cc15e8db74e878a8271417",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "11-confirmed-failure.jpg": {
+      "sha256": "fa37659a17dd9a675a40bd24887d623e50cf162c3d9c0677a148a58be049c9bb",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "12-result-unknown.jpg": {
+      "sha256": "e14b1a2c2b9e1072b6928a46edaa0d6f658739197207bd61f5953ae8b6793f27",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "13-recovered-receipt.jpg": {
+      "sha256": "eadcaca6f0bf7993c666f0d8215f29942723d3e2a28a9b9a63a8a447e525cb0f",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "14-buyer-same-soul.jpg": {
+      "sha256": "28888f386be2c435ff418e6625c2041aacc6622a4778deded617d8b29e07b6b6",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "15-former-seller-gate.jpg": {
+      "sha256": "e684e65fce799ee80c6a1e4c26df28165b1f86e451e336a4fb2861b32843495b",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    }
+  },
+  "errors": []
+}

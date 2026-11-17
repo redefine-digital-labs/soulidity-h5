@@ -1,0 +1,31 @@
+diff --git a/src/main.jsx b/src/main.jsx
+index 1cad4f8..aef038c 100644
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -15,14 +15,15 @@ import scenes from './journey-scenes.json'
+
+ const names = Object.entries(roles)
+ const defaultPath = '/ac/templates'
++const initialSession = () => ({ ...initialState(), connected: false })
+ function readState() {
+   const value = localStorage.getItem(STORAGE_KEY)
+-  if (!value) return initialState()
++  if (!value) return initialSession()
+   try {
+     const s = JSON.parse(value)
+     if (s.version === 1 && Array.isArray(s.requests)) return upgradeState(s)
+   } catch {}
+-  return initialState()
++  return initialSession()
+ }
+ const currentPath = () => location.hash.slice(1).split('?')[0] || defaultPath
+ function enterJourney() {
+@@ -151,7 +152,7 @@ function App() {
+     {modal === 'reset' && <Modal title="Reset the demo?" onClose={() => setModal('settings')}>
+       <p>This clears this preview’s saved creations, holdings, requests and uploaded local files in this browser.</p>
+       <FormActions onBack={() => setModal('settings')} back="Keep demo"><Button variant="danger" onClick={async () => {
+-        try { await clearLocal(); localStorage.removeItem(STORAGE_KEY); setState(initialState()); nav(defaultPath, true); flash('Demo reset') }
++        try { await clearLocal(); localStorage.removeItem(STORAGE_KEY); setState(initialSession()); nav(defaultPath, true); flash('Demo reset') }
+         catch (e) { flash(e.message) }
+       }}>Reset demo</Button></FormActions>
+     </Modal>}

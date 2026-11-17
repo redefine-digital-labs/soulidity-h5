@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>访客、钱包连接与资产发现 · Soulidity</title>
+<style>
+:root{color-scheme:dark;background:#100c20;color:#f4effa;font:16px/1.55 system-ui,sans-serif}
+body{margin:0}
+header{background:#100d1f;border-bottom:1px solid #45307a;padding:1rem}
+header div,main{max-width:1080px;margin:auto}
+header strong{color:#cb9cf5} main{padding:1rem 1rem 4rem}
+nav,.actions{display:flex;flex-wrap:wrap;gap:.55rem}
+a{color:#d8b1ff}
+nav a,.actions a,button{padding:.48rem .75rem;border:1px solid #6741a4;border-radius:.5rem;background:#1e143a;color:#f5eeff;font:inherit;text-decoration:none}
+nav a[aria-current="step"],.actions a:first-child,button.primary{background:#6631bc}
+a:focus-visible,button:focus-visible{outline:3px solid #e0bbff;outline-offset:3px}
+.scene{display:none;margin-top:1.5rem}
+.scene.active,.scene:target{display:block}
+.scene h2{margin-bottom:.4rem}
+.scene p{margin:.5rem 0 1rem;color:#d5c9e1}
+.capture img{display:block;width:100%;height:auto;border:1px solid #45307a;border-radius:.65rem;box-sizing:border-box}
+.actions{margin-top:1rem}
+.panel{max-width:38rem;border:1px solid #68409c;background:#1f153a;padding:1.2rem;border-radius:.75rem}
+.panel h3{margin:.1rem 0 .55rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.1rem} dd{margin:0;color:#e2c5ff}
+[hidden]{display:none!important}
+</style>
+<header><div><strong>Soulidity</strong> · 访客、钱包连接与资产发现</div></header>
+<main>
+<h1>访客旅程原型</h1>
+<nav aria-label="旅程入口">
+<a href="#entry">首次打开</a> <a href="#search">市场与持仓</a> <a href="#wardrobe">钱包权限</a>
+<a href="#practice">公开试穿</a> <a href="#quote">购买与恢复</a> <a href="#maker">版本发现</a>
+<a href="#network">错误网络目标稿</a>
+</nav>
+<section class="scene" id="entry" tabindex="-1">
+  <h2>E01.01 · Wayfinder 入口</h2>
+  <p>05c0cea 实拍。空白会话首开显示 Maker Creator，普通入口的默认连接需修复。</p>
+  <a class="capture" href="../round-2-05c0cea-screens/01-cold-open.jpg"><img loading="lazy" src="../round-2-05c0cea-screens/01-cold-open.jpg" alt="E01.01 · Wayfinder 入口"></a>
+  <div class="actions"><a href="#cold">看独立补丁结果</a><a href="#search">市场发现</a></div>
+</section>
+<section class="scene" id="cold" tabindex="-1">
+  <h2>E01.01 · 默认未连接</h2>
+  <p>独立补丁实拍。普通入口选择匿名状态，Buy Soul 先进入钱包选择。</p>
+  <a class="capture" href="evidence/patch-cold-wardrobe.jpg"><img loading="lazy" src="evidence/patch-cold-wardrobe.jpg" alt="E01.01 · 默认未连接"></a>
+  <div class="actions"><a href="#practice">公开试穿</a><a href="#connect">从市场连接</a></div>
+</section>
+<section class="scene" id="search" tabindex="-1">
+  <h2>E02.02 · 市场搜索无匹配</h2>
+  <p>修改搜索词找回 Wayfinder。连接后筛选面板与搜索词保留。</p>
+  <a class="capture" href="evidence/01-market-filter-empty.jpg"><img loading="lazy" src="evidence/01-market-filter-empty.jpg" alt="E02.02 · 市场搜索无匹配"></a>
+  <div class="actions"><a href="#connect">连接买家</a><a href="#collection">打开公开系列</a></div>
+</section>
+<section class="scene" id="connect" tabindex="-1">
+  <h2>E01.02 · 连接买家</h2>
+  <p>目标图沿用钱包选择组件。选 Market Buyer 回到入口，关闭也回到原页。</p>
+  <a class="capture" href="../round-3-prototypes/01a-connect-wallet.jpg"><img loading="lazy" src="../round-3-prototypes/01a-connect-wallet.jpg" alt="E01.02 · 连接买家"></a>
+  <div class="actions"><a href="#empty">我的资产</a><a href="#practice">查看 Wayfinder</a><a href="#network">切到其他网络</a></div>
+</section>
+<section class="scene" id="empty" tabindex="-1">
+  <h2>E02.01 · 已连但没有 Soul</h2>
+  <p>Market Buyer 的 Owned 为零。刷新确定没有资产。</p>
+  <a class="capture" href="evidence/02-buyer-empty-holdings.jpg"><img loading="lazy" src="evidence/02-buyer-empty-holdings.jpg" alt="E02.01 · 已连但没有 Soul"></a>
+  <div class="actions"><a href="#listed">切到持有挂牌的 Maker Creator</a><a href="#search">查找待购 Wayfinder</a></div>
+</section>
+<section class="scene" id="listed" tabindex="-1">
+  <h2>E02.01 · 持有已挂牌 Soul</h2>
+  <p>Maker Creator 持有 Wayfinder。卡片仅提供 Manage、Manage listing。</p>
+  <a class="capture" href="evidence/03-creator-listed-holding.jpg"><img loading="lazy" src="evidence/03-creator-listed-holding.jpg" alt="E02.01 · 持有已挂牌 Soul"></a>
+  <div class="actions"><a href="#empty">换回买家</a><a href="#formerseller">成交后旧入口</a></div>
+</section>
+<section class="scene" id="wardrobe" tabindex="-1">
+  <h2>E04.01 · 受保护的实际衣柜</h2>
+  <p>非持有人直达实际衣柜受限。在原路由通过钱包选择找回 OC Owner。</p>
+  <a class="capture" href="evidence/04-wardrobe-owner-gate.jpg"><img loading="lazy" src="evidence/04-wardrobe-owner-gate.jpg" alt="E04.01 · 受保护的实际衣柜"></a>
+  <div class="actions"><a href="#owner">切到 OC Owner</a></div>
+</section>
+<section class="scene" id="owner" tabindex="-1">
+  <h2>E04.01 · 读回原持有人衣柜</h2>
+  <p>OC Owner 在相同路由看到 SOUL-DEMO-TINY 当前外观。</p>
+  <a class="capture" href="evidence/05-wardrobe-owner-readback.jpg"><img loading="lazy" src="evidence/05-wardrobe-owner-readback.jpg" alt="E04.01 · 读回原持有人衣柜"></a>
+  <div class="actions"><a href="#wardrobe">断开钱包</a><a href="#practice">另试穿公开 Wayfinder</a></div>
+</section>
+<section class="scene" id="practice" tabindex="-1">
+  <h2>E05.01 · Wayfinder 公开试穿</h2>
+  <p>Amber 与 Teal 可在练习槽替换。卸下和刷新不会修改资产。</p>
+  <a class="capture" href="../round-2-05c0cea-screens/03-visitor-amber.jpg"><img loading="lazy" src="../round-2-05c0cea-screens/03-visitor-amber.jpg" alt="E05.01 · Wayfinder 公开试穿"></a>
+  <div class="actions"><a href="#quote">核价</a><a href="#wardrobe">实际衣柜门禁</a></div>
+</section>
+<section class="scene" id="quote" tabindex="-1">
+  <h2>E04.04 · 购买前核价</h2>
+  <p>目标图沿用 Review purchase。取消回前一页，准备才创建请求。</p>
+  <a class="capture" href="../round-3-prototypes/05-review-purchase.jpg"><img loading="lazy" src="../round-3-prototypes/05-review-purchase.jpg" alt="E04.04 · 购买前核价"></a>
+  <div class="actions"><a href="#practice">取消</a><a href="#request">继续到同一请求</a></div>
+</section>
+<section class="scene" id="request" tabindex="-1">
+  <h2>E04.02 · 原买家待审请求</h2>
+  <p>当时的原购买请求为零确认。断开或换钱包时原请求仍保留在对应钱包。</p>
+  <a class="capture" href="../round-2-05c0cea-screens/05-request-prepared.jpg"><img loading="lazy" src="../round-2-05c0cea-screens/05-request-prepared.jpg" alt="E04.02 · 原买家待审请求"></a>
+  <div class="actions"><a href="#gated-request">换钱包</a><a href="#declined">拒签</a><a href="#unknown">结果未知</a></div>
+</section>
+<section class="scene" id="gated-request" tabindex="-1">
+  <h2>E04.02 · 其他钱包打开原请求</h2>
+  <p>通用钱包提示。目标和费用、余额、回执及签名控件已清除。</p>
+  <a class="capture" href="../round-2-05c0cea-screens/07-request-other-wallet.jpg"><img loading="lazy" src="../round-2-05c0cea-screens/07-request-other-wallet.jpg" alt="E04.02 · 其他钱包打开原请求"></a>
+  <div class="actions"><a href="#request">切回 Market Buyer</a></div>
+</section>
+<section class="scene" id="declined" tabindex="-1">
+  <h2>E04.04 · 拒签</h2>
+  <p>同一请求零确认。恢复后重新显示审核。</p>
+  <a class="capture" href="evidence/10-signature-declined.jpg"><img loading="lazy" src="evidence/10-signature-declined.jpg" alt="E04.04 · 拒签"></a>
+  <div class="actions"><a href="#request">恢复原请求</a><a href="#failed">模拟已确认失败</a></div>
+</section>
+<section class="scene" id="failed" tabindex="-1">
+  <h2>E04.04 · 已确认失败</h2>
+  <p>模拟结果为失败，余额、归属均未改变。恢复时原请求继续审核。</p>
+  <a class="capture" href="evidence/11-confirmed-failure.jpg"><img loading="lazy" src="evidence/11-confirmed-failure.jpg" alt="E04.04 · 已确认失败"></a>
+  <div class="actions"><a href="#request">恢复原请求</a><a href="#unknown">模拟签后未知</a></div>
+</section>
+<section class="scene" id="unknown" tabindex="-1">
+  <h2>E04.04 · 签后结果未知</h2>
+  <p>签名引用固定。Retry same request 保留未读回状态，Query 才读回收据。</p>
+  <a class="capture" href="evidence/12-result-unknown.jpg"><img loading="lazy" src="evidence/12-result-unknown.jpg" alt="E04.04 · 签后结果未知"></a>
+  <div class="actions"><a href="#recovered">查询原交易</a></div>
+</section>
+<section class="scene" id="recovered" tabindex="-1">
+  <h2>E04.04 · 查询原交易后确认</h2>
+  <p>同一签名、同一 Soul、一次扣款及一张回执。</p>
+  <a class="capture" href="evidence/13-recovered-receipt.jpg"><img loading="lazy" src="evidence/13-recovered-receipt.jpg" alt="E04.04 · 查询原交易后确认"></a>
+  <div class="actions"><a href="#buyer">去 My Souls / Manage</a><a href="#formerseller">切回原卖家</a></div>
+</section>
+<section class="scene" id="buyer" tabindex="-1">
+  <h2>E02.04 · 买家接管同一 Soul</h2>
+  <p>My Souls → Manage 回到 SOUL-WAYFINDER。当前买家可开启永久衣柜。</p>
+  <a class="capture" href="evidence/14-buyer-same-soul.jpg"><img loading="lazy" src="evidence/14-buyer-same-soul.jpg" alt="E02.04 · 买家接管同一 Soul"></a>
+  <div class="actions"><a href="../rerun-integrated-2026-11-09.md#七步实走与现有目标对照">查阅永久衣柜实跑</a><a href="#formerseller">切回原卖家</a></div>
+</section>
+<section class="scene" id="formerseller" tabindex="-1">
+  <h2>E04.05 · 原卖家重开挂牌链接</h2>
+  <p>原卖家失去旧挂牌管理权限，使用当前资产的持有人身份才能继续。</p>
+  <a class="capture" href="evidence/15-former-seller-gate.jpg"><img loading="lazy" src="evidence/15-former-seller-gate.jpg" alt="E04.05 · 原卖家重开挂牌链接"></a>
+  <div class="actions"><a href="#buyer">回到买家接管</a><a href="#search">回到市场</a></div>
+</section>
+<section class="scene" id="collection" tabindex="-1">
+  <h2>E06.02 · 公开 Collection</h2>
+  <p>Collection Right 和成员 Soul 各自显示。成员卡回到原 Wayfinder。</p>
+  <a class="capture" href="evidence/06-public-collection.jpg"><img loading="lazy" src="evidence/06-public-collection.jpg" alt="E06.02 · 公开 Collection"></a>
+  <div class="actions"><a href="#practice">查看成员 Wayfinder</a><a href="#maker">发现 Maker</a></div>
+</section>
+<section class="scene" id="maker" tabindex="-1">
+  <h2>E06.01 · 固定版本许可</h2>
+  <p>公开阅读 MAKER-TINY V1 · Personal use。不存在的版本回到 Templates。</p>
+  <a class="capture" href="evidence/08-public-maker-v1.jpg"><img loading="lazy" src="evidence/08-public-maker-v1.jpg" alt="E06.01 · 固定版本许可"></a>
+  <div class="actions"><a href="#profile">查公开档案入口</a><a href="#search">回到市场</a></div>
+</section>
+<section class="scene" id="profile" tabindex="-1">
+  <h2>E06.03 · Social profile</h2>
+  <p>H5 的档案入口显示交接动作 My Souls。</p>
+  <a class="capture" href="evidence/07-social-profile-handoff.jpg"><img loading="lazy" src="evidence/07-social-profile-handoff.jpg" alt="E06.03 · Social profile"></a>
+  <div class="actions"><a href="#empty">查看已连接的持仓</a></div>
+</section>
+<section class="scene" id="network" tabindex="-1">
+  <h2>E04.03 · 钱包已连接，网络不匹配</h2>
+  <p>目标稿，沿用 Soulidity 钱包弹窗样式。当前 H5 没有网络状态。下面的切换仅用于走查交互。</p>
+  <div class="panel">
+    <div id="network-gate">
+      <h3>切换到此操作支持的网络</h3>
+      <dl><dt>当前账户</dt><dd>Market Buyer</dd><dt>钱包网络</dt><dd>与此操作要求不符</dd><dt>原位置</dt><dd>Wayfinder 购买审核</dd></dl>
+      <p>可继续浏览公开资产。切换网络后会重新核对当前钱包、库存和报价。</p>
+      <div class="actions"><button type="button" class="primary" id="switch-network">模拟切换并重查</button><a href="#practice">继续浏览</a></div>
+    </div>
+    <div id="network-ready" hidden>
+      <h3>网络匹配</h3>
+      <p>已返回同一 Wayfinder。请核对当前报价，确认后再准备请求。</p>
+      <div class="actions"><a href="#quote">重新核价</a><button type="button" id="reset-network">重看错网状态</button></div>
+    </div>
+  </div>
+</section>
+<p><a href="README.md">查看操作、实测与截图清单</a> · <a href="coverage.md">验收映射</a></p>
+</main>
+<script>
+const scenes = Array.from(document.querySelectorAll('.scene'));
+const navLinks = document.querySelectorAll('nav a');
+function showScene() {
+  let scene = scenes.find(element => '#' + element.id === location.hash) || scenes[0];
+  for (const element of scenes) element.classList.toggle('active', element === scene);
+  for (const link of navLinks) {
+    if (link.hash === '#' + scene.id) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
+  scene.focus({preventScroll: true});
+}
+addEventListener('hashchange', showScene);
+showScene();
+const networkGate = document.getElementById('network-gate');
+const networkReady = document.getElementById('network-ready');
+function networkMatches(matches) {
+  networkGate.hidden = matches;
+  networkReady.hidden = !matches;
+  (matches ? networkReady.querySelector('a') : document.getElementById('switch-network')).focus();
+}
+document.getElementById('switch-network').addEventListener('click', () => networkMatches(true));
+document.getElementById('reset-network').addEventListener('click', () => networkMatches(false));
+</script>
+</html>

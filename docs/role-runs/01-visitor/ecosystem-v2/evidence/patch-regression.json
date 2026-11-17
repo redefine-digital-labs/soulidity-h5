@@ -1,0 +1,73 @@
+{
+  "source": "05c0cea16454531ff5a633e914e33830e9aaf287 + cold-start.patch",
+  "chrome": "157.0.8103.79",
+  "fingerprints": {
+    "app": "b490b21a584fb93234737cb33284054ec3c8fe18e38579b4544ddd08d7ad1cfd",
+    "theme": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+    "manifest": "f1eaae8ea1cbc407c68fb8f0f1b6cf8e22070158a5d464d5a8b908b0cf360901"
+  },
+  "cases": {
+    "discovery": {
+      "cold": "Connect demo wallet",
+      "searchAfterConnect": "Wayfinder",
+      "filtersAfterConnect": true,
+      "holdings": [
+        "Buyer empty",
+        "OC Owner: SOUL-DEMO-TINY",
+        "Creator: SOUL-WAYFINDER",
+        "Disconnected: gated"
+      ],
+      "wardrobeSameRoute": true
+    },
+    "public": {
+      "collection": "COLL-ARCHIVE / SOUL-WAYFINDER",
+      "profile": "Product handoff",
+      "maker": "MAKER-TINY V1 / Personal use",
+      "invalidVersion": "v999 -> Templates"
+    },
+    "purchase": {
+      "id": "REQ-00101",
+      "signed": "REQ-00101/1/2",
+      "asset": "SOUL-WAYFINDER",
+      "outcomes": [
+        "quote-cancel",
+        "request-cancel",
+        "declined",
+        "confirmed-failure",
+        "unknown",
+        "query-success"
+      ],
+      "buyerBalance": [
+        100,
+        88
+      ],
+      "receipts": 1,
+      "activities": 1,
+      "wallets": [
+        "Market Buyer",
+        "OC Owner",
+        "Maker Creator"
+      ],
+      "sameAssetManage": true
+    }
+  },
+  "errors": [],
+  "checks": {
+    "modelTestsPassed": 17,
+    "buildPassed": true,
+    "rootMarketWardrobeFirstLoadAndRefresh": "disconnected, no ledger persisted",
+    "anonymousWardrobeAmberEquip": "visible, no ledger persisted",
+    "explicitJourneyEntryAndRefresh": "Market Buyer",
+    "resetAndRefresh": "disconnected"
+  },
+  "screenshot": {
+    "file": "patch-cold-wardrobe.jpg",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "sha256": "71782713d2ff47658fb171f587f3875fe042a163b02cd1888f82ecd7728bc904"
+  }
+}
