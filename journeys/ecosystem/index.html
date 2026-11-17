@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="soulidity">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>生态旅程 · Soulidity × Animacraft</title>
+<link rel="icon" href="../../assets/soulidity.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="./ecosystem.css">
+<script type="module" src="./viewer.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="shell masthead-inner">
+  <a class="brand" href="../index.html"><img src="../../assets/soulidity.svg" alt="" width="24" height="24">Soulidity × Animacraft</a>
+  <a class="back" href="../index.html">角色总入口</a>
+</div></header>
+<main class="shell">
+  <section class="intro">
+    <div><h1>生态旅程</h1><p>按目标、资产与权限查找。选中情境后查看操作、可见结果以及遇到问题时的接续方式。</p></div>
+    <p class="simulation">H5 使用演示钱包和本地账本。外部入口注明可操作范围。</p>
+  </section>
+  <p id="error" role="alert" hidden>目录加载失败，请刷新页面。</p>
+  <div id="directory" class="workspace" hidden>
+    <aside class="panel directory">
+      <label for="search">目标、资产或权限</label>
+      <input type="search" id="search" placeholder="例如 Pack、撤销、C03">
+      <label for="group">旅程类型</label>
+      <select id="group"><option value="">全部</option></select>
+      <p id="count" role="status"></p>
+      <nav id="results" aria-label="匹配情境"></nav>
+    </aside>
+    <article class="reading" id="detail" aria-labelledby="title">
+      <header class="role-header">
+        <p class="eyebrow" id="kicker"></p>
+        <h2 id="title"></h2>
+        <p id="goal"></p>
+        <p id="entry-reference"></p>
+        <div class="role-links">
+          <a class="primary" id="open" target="_blank" rel="noopener">打开 H5 入口</a>
+          <a id="handoff">查看角色步骤</a>
+        </div>
+      </header>
+      <section class="panel scene">
+        <h3 id="step-title" tabindex="-1"></h3>
+        <dl class="instructions">
+          <div><dt>操作</dt><dd id="action"></dd></div>
+          <div><dt>结果</dt><dd id="after"></dd></div>
+        </dl>
+        <a id="step-link" target="_blank" rel="noopener" hidden>打开这一步</a>
+        <figure id="proof" hidden><img id="screenshot" alt="本轮演示实拍"></figure>
+        <div id="step-navigation" class="role-links" aria-label="情境步骤"></div>
+      </section>
+      <section class="panel scene">
+        <h3>前提与接续</h3>
+        <dl id="state" class="instructions"></dl>
+        <h4>适用边界</h4><p id="boundary"></p>
+        <h4>恢复方式</h4><p id="recovery"></p>
+        <h4>验收条件</h4><p id="acceptance"></p>
+        <h4>依据</h4><ul id="sources"></ul>
+      </section>
+    </article>
+  </div>
+  <noscript>请启用 JavaScript 后浏览生态旅程。</noscript>
+</main>
+</body>
+</html>

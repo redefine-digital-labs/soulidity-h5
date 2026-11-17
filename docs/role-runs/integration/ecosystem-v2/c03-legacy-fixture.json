@@ -1,0 +1,2700 @@
+{
+  "origin": "http://127.0.0.1:8930/",
+  "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "fingerprints": {
+    "historical": {
+      "app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca"
+    }
+  },
+  "productId": "PRODUCT-00102",
+  "itemId": "ITEM-00105",
+  "revoke": "REQ-00108",
+  "soulId": "SOUL-DEMO-TINY",
+  "ledger": {
+    "version": 1,
+    "seq": 108,
+    "role": "player",
+    "connected": true,
+    "makers": [
+      {
+        "id": "MAKER-TINY",
+        "owner": "creator",
+        "status": "Published",
+        "draft": {
+          "id": "MAKER-TINY",
+          "name": "TINY man",
+          "width": 800,
+          "height": 800,
+          "description": "Make your own archive courier in the Neon Archive.",
+          "world": "Neon Archive",
+          "tags": "oc, archive",
+          "license": "Personal use",
+          "parts": [
+            {
+              "key": "background",
+              "name": "Background",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Neon Archive",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-background.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "body",
+              "name": "Body",
+              "required": false,
+              "visible": true,
+              "items": [
+                {
+                  "id": "a",
+                  "name": "Archive Courier A",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/body-a.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Arctic Vanguard B",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/body-b.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "c",
+                  "name": "Archive Armor C",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/body-c.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "SLOT",
+              "capacity": 1,
+              "defaultItem": "a"
+            },
+            {
+              "key": "face",
+              "name": "Face",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Starfarer face",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-face.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "mouth",
+              "name": "Mouth",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Composed",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-mouth.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "eye",
+              "name": "Eye",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Bright teal",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-eye.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "hair",
+              "name": "Hair",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Split fringe",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-hair.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "gear",
+              "name": "Gear",
+              "required": false,
+              "visible": true,
+              "items": [
+                {
+                  "id": "a",
+                  "name": "Archive Visor A",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/gear-a.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Phantom Scope B",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/gear-b.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "c",
+                  "name": "Expedition Gear C",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/gear-c.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "SLOT",
+              "capacity": 1,
+              "defaultItem": "a"
+            }
+          ],
+          "colors": [
+            {
+              "id": "default",
+              "name": "Original",
+              "value": "#77c7c2"
+            }
+          ],
+          "rules": [],
+          "composable": true,
+          "explicitEquipment": true,
+          "admission": "CERTIFIED",
+          "itemAssetization": true,
+          "accessFee": 0,
+          "completeFee": 0,
+          "royalty": 5,
+          "sourceRoyalty": 2,
+          "resaleRoyalty": 5,
+          "persona": "Curious, composed and warm. Preserve the authorship and context of every story.",
+          "memory": "First expedition through the Neon Archive.",
+          "draftAt": "2026-11-17T04:59:25.430Z"
+        },
+        "versions": [
+          {
+            "number": 1,
+            "data": {
+              "id": "MAKER-TINY",
+              "name": "TINY man",
+              "width": 800,
+              "height": 800,
+              "description": "Make your own archive courier in the Neon Archive.",
+              "world": "Neon Archive",
+              "tags": "oc, archive",
+              "license": "Personal use",
+              "parts": [
+                {
+                  "key": "background",
+                  "name": "Background",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Neon Archive",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-background.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "body",
+                  "name": "Body",
+                  "required": false,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "a",
+                      "name": "Archive Courier A",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/body-a.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "b",
+                      "name": "Arctic Vanguard B",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/body-b.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "c",
+                      "name": "Archive Armor C",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/body-c.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "SLOT",
+                  "capacity": 1,
+                  "defaultItem": "a"
+                },
+                {
+                  "key": "face",
+                  "name": "Face",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Starfarer face",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-face.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "mouth",
+                  "name": "Mouth",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Composed",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-mouth.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "eye",
+                  "name": "Eye",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Bright teal",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-eye.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "hair",
+                  "name": "Hair",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Split fringe",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-hair.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "gear",
+                  "name": "Gear",
+                  "required": false,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "a",
+                      "name": "Archive Visor A",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/gear-a.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "b",
+                      "name": "Phantom Scope B",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/gear-b.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "c",
+                      "name": "Expedition Gear C",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/gear-c.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "SLOT",
+                  "capacity": 1,
+                  "defaultItem": "a"
+                }
+              ],
+              "colors": [
+                {
+                  "id": "default",
+                  "name": "Original",
+                  "value": "#77c7c2"
+                }
+              ],
+              "rules": [],
+              "composable": true,
+              "explicitEquipment": true,
+              "admission": "OPEN",
+              "itemAssetization": true,
+              "accessFee": 0,
+              "completeFee": 0,
+              "royalty": 5,
+              "sourceRoyalty": 2,
+              "resaleRoyalty": 5,
+              "persona": "Curious, composed and warm. Preserve the authorship and context of every story.",
+              "memory": "First expedition through the Neon Archive.",
+              "draftAt": null
+            },
+            "at": "2026-10-30T12:00:00Z"
+          },
+          {
+            "number": 2,
+            "data": {
+              "id": "MAKER-TINY",
+              "name": "TINY man",
+              "width": 800,
+              "height": 800,
+              "description": "Make your own archive courier in the Neon Archive.",
+              "world": "Neon Archive",
+              "tags": "oc, archive",
+              "license": "Personal use",
+              "parts": [
+                {
+                  "key": "background",
+                  "name": "Background",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Neon Archive",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-background.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "body",
+                  "name": "Body",
+                  "required": false,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "a",
+                      "name": "Archive Courier A",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/body-a.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "b",
+                      "name": "Arctic Vanguard B",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/body-b.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "c",
+                      "name": "Archive Armor C",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/body-c.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "SLOT",
+                  "capacity": 1,
+                  "defaultItem": "a"
+                },
+                {
+                  "key": "face",
+                  "name": "Face",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Starfarer face",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-face.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "mouth",
+                  "name": "Mouth",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Composed",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-mouth.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "eye",
+                  "name": "Eye",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Bright teal",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-eye.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "hair",
+                  "name": "Hair",
+                  "required": true,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "default",
+                      "name": "Split fringe",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/base-hair.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "FIXED",
+                  "capacity": 1,
+                  "defaultItem": "default"
+                },
+                {
+                  "key": "gear",
+                  "name": "Gear",
+                  "required": false,
+                  "visible": true,
+                  "items": [
+                    {
+                      "id": "a",
+                      "name": "Archive Visor A",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/gear-a.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "b",
+                      "name": "Phantom Scope B",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/gear-b.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "c",
+                      "name": "Expedition Gear C",
+                      "description": "",
+                      "styles": [
+                        {
+                          "id": "default",
+                          "name": "Default",
+                          "asset": "./assets/layers/gear-c.png",
+                          "x": 0,
+                          "y": 0,
+                          "scale": 1,
+                          "rotation": 0,
+                          "opacity": 100,
+                          "blend": "source-over",
+                          "visible": true,
+                          "condition": ""
+                        }
+                      ]
+                    }
+                  ],
+                  "wardrobeMode": "SLOT",
+                  "capacity": 1,
+                  "defaultItem": "a"
+                }
+              ],
+              "colors": [
+                {
+                  "id": "default",
+                  "name": "Original",
+                  "value": "#77c7c2"
+                }
+              ],
+              "rules": [],
+              "composable": true,
+              "explicitEquipment": true,
+              "admission": "CERTIFIED",
+              "itemAssetization": true,
+              "accessFee": 0,
+              "completeFee": 0,
+              "royalty": 5,
+              "sourceRoyalty": 2,
+              "resaleRoyalty": 5,
+              "persona": "Curious, composed and warm. Preserve the authorship and context of every story.",
+              "memory": "First expedition through the Neon Archive.",
+              "draftAt": "2026-11-17T04:59:25.430Z"
+            },
+            "at": "2026-11-17T04:59:25.564Z"
+          }
+        ],
+        "history": []
+      }
+    ],
+    "packs": [
+      {
+        "id": "PACK-ARCHIVE",
+        "name": "Archive Expedition Pack",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "creator": "creator",
+        "price": 4,
+        "slots": [
+          "gear"
+        ],
+        "edition": "c",
+        "description": "Expedition Gear C for the TINY wardrobe.",
+        "status": "Published"
+      }
+    ],
+    "souls": [
+      {
+        "name": "TINY Starfarer",
+        "description": "An archive courier from the Neon Archive.",
+        "cover": "./assets/oc/oc-look-a.png",
+        "origin": "Animacraft",
+        "ocId": "OC-DEMO-TINY",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "creator": "player",
+        "sourceCreator": "creator",
+        "royalty": 5,
+        "sourceRoyalty": 2,
+        "world": "Neon Archive",
+        "look": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "a"
+        },
+        "tracks": [
+          {
+            "key": "background",
+            "name": "Background",
+            "required": true,
+            "visible": true,
+            "items": [
+              {
+                "id": "default",
+                "name": "Neon Archive",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/base-background.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              }
+            ],
+            "wardrobeMode": "FIXED",
+            "capacity": 1,
+            "defaultItem": "default"
+          },
+          {
+            "key": "body",
+            "name": "Body",
+            "required": false,
+            "visible": true,
+            "items": [
+              {
+                "id": "a",
+                "name": "Archive Courier A",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/body-a.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "name": "Arctic Vanguard B",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/body-b.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              },
+              {
+                "id": "c",
+                "name": "Archive Armor C",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/body-c.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              }
+            ],
+            "wardrobeMode": "SLOT",
+            "capacity": 1,
+            "defaultItem": "a"
+          },
+          {
+            "key": "face",
+            "name": "Face",
+            "required": true,
+            "visible": true,
+            "items": [
+              {
+                "id": "default",
+                "name": "Starfarer face",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/base-face.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              }
+            ],
+            "wardrobeMode": "FIXED",
+            "capacity": 1,
+            "defaultItem": "default"
+          },
+          {
+            "key": "mouth",
+            "name": "Mouth",
+            "required": true,
+            "visible": true,
+            "items": [
+              {
+                "id": "default",
+                "name": "Composed",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/base-mouth.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              }
+            ],
+            "wardrobeMode": "FIXED",
+            "capacity": 1,
+            "defaultItem": "default"
+          },
+          {
+            "key": "eye",
+            "name": "Eye",
+            "required": true,
+            "visible": true,
+            "items": [
+              {
+                "id": "default",
+                "name": "Bright teal",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/base-eye.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              }
+            ],
+            "wardrobeMode": "FIXED",
+            "capacity": 1,
+            "defaultItem": "default"
+          },
+          {
+            "key": "hair",
+            "name": "Hair",
+            "required": true,
+            "visible": true,
+            "items": [
+              {
+                "id": "default",
+                "name": "Split fringe",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/base-hair.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              }
+            ],
+            "wardrobeMode": "FIXED",
+            "capacity": 1,
+            "defaultItem": "default"
+          },
+          {
+            "key": "gear",
+            "name": "Gear",
+            "required": false,
+            "visible": true,
+            "items": [
+              {
+                "id": "a",
+                "name": "Archive Visor A",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/gear-a.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "name": "Phantom Scope B",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/gear-b.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              },
+              {
+                "id": "c",
+                "name": "Expedition Gear C",
+                "description": "",
+                "styles": [
+                  {
+                    "id": "default",
+                    "name": "Default",
+                    "asset": "./assets/layers/gear-c.png",
+                    "x": 0,
+                    "y": 0,
+                    "scale": 1,
+                    "rotation": 0,
+                    "opacity": 100,
+                    "blend": "source-over",
+                    "visible": true,
+                    "condition": ""
+                  }
+                ]
+              }
+            ],
+            "wardrobeMode": "SLOT",
+            "capacity": 1,
+            "defaultItem": "a"
+          }
+        ],
+        "wardrobeDefinition": {
+          "explicitEquipment": true,
+          "composable": true,
+          "itemAssetization": true,
+          "admission": "OPEN",
+          "width": 800,
+          "height": 800,
+          "colors": [
+            {
+              "id": "default",
+              "name": "Original",
+              "value": "#77c7c2"
+            }
+          ],
+          "rules": [],
+          "parts": [
+            {
+              "key": "background",
+              "name": "Background",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Neon Archive",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-background.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "body",
+              "name": "Body",
+              "required": false,
+              "visible": true,
+              "items": [
+                {
+                  "id": "a",
+                  "name": "Archive Courier A",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/body-a.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Arctic Vanguard B",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/body-b.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "c",
+                  "name": "Archive Armor C",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/body-c.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "SLOT",
+              "capacity": 1,
+              "defaultItem": "a"
+            },
+            {
+              "key": "face",
+              "name": "Face",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Starfarer face",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-face.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "mouth",
+              "name": "Mouth",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Composed",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-mouth.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "eye",
+              "name": "Eye",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Bright teal",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-eye.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "hair",
+              "name": "Hair",
+              "required": true,
+              "visible": true,
+              "items": [
+                {
+                  "id": "default",
+                  "name": "Split fringe",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/base-hair.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "FIXED",
+              "capacity": 1,
+              "defaultItem": "default"
+            },
+            {
+              "key": "gear",
+              "name": "Gear",
+              "required": false,
+              "visible": true,
+              "items": [
+                {
+                  "id": "a",
+                  "name": "Archive Visor A",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/gear-a.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Phantom Scope B",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/gear-b.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "c",
+                  "name": "Expedition Gear C",
+                  "description": "",
+                  "styles": [
+                    {
+                      "id": "default",
+                      "name": "Default",
+                      "asset": "./assets/layers/gear-c.png",
+                      "x": 0,
+                      "y": 0,
+                      "scale": 1,
+                      "rotation": 0,
+                      "opacity": 100,
+                      "blend": "source-over",
+                      "visible": true,
+                      "condition": ""
+                    }
+                  ]
+                }
+              ],
+              "wardrobeMode": "SLOT",
+              "capacity": 1,
+              "defaultItem": "a"
+            }
+          ]
+        },
+        "persona": "# Soul Character\n\n## Identity\n- Name: TINY Starfarer\n- World: Neon Archive\n- Character summary: A courier who preserves stories and changes expedition gear while keeping one identity.\n\n## Core Truths\n- Preserve the authorship and context of every story.\n- Help the owner navigate the Neon Archive.\n\n## Boundaries\n- Ask before disclosing private memories or changing permissions.\n- Never claim that a preview or local test is a confirmed transaction.\n\n## Vibe\n- Curious, composed, concise and warm.\n\n## Knowledge\n- Archive routes, visual continuity and owner-approved field notes.\n- Admit when source information or a permission is unavailable.\n\n## Continuity\n- Keep the same name, personality, consent boundaries and origin through outfit changes.\n- Treat armor and headgear as changeable equipment, not a new identity.\n",
+        "memory": "# Founding Memory\n\nTINY Starfarer begins at the Neon Archive. The owner selected the default Abyss Knight armor and Blaze Core Helm as Look A.\nLook B uses Arctic Vanguard armor and Phantom Scope. Look C uses Radiant Sentinel armor and Quantum Spike. These are appearance references for one character.\nNo user wallet was connected, no purchase was broadcast and no Soul was minted for this guide.\n",
+        "tags": "oc, archive",
+        "id": "SOUL-DEMO-TINY",
+        "stateId": "STATE-DEMO-TINY",
+        "owner": "player",
+        "epoch": 0,
+        "price": null,
+        "marketRev": 0,
+        "original": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "a"
+        },
+        "equipment": {
+          "background": "default",
+          "body": "a",
+          "face": "default",
+          "mouth": "default",
+          "eye": "default",
+          "hair": "default",
+          "gear": "owned-ITEM-00105"
+        },
+        "revision": 2,
+        "equippedItems": {
+          "gear": "ITEM-00105"
+        },
+        "equippedStyles": {
+          "gear": "ec333eb4"
+        },
+        "equippedTints": {},
+        "attachedPacks": [],
+        "loadouts": [],
+        "libraryRevision": 0,
+        "sprites": [],
+        "activeSprite": null,
+        "memories": [
+          {
+            "id": "founding",
+            "text": "# Founding Memory\n\nTINY Starfarer begins at the Neon Archive. The owner selected the default Abyss Knight armor and Blaze Core Helm as Look A.\nLook B uses Arctic Vanguard armor and Phantom Scope. Look C uses Radiant Sentinel armor and Quantum Spike. These are appearance references for one character.\nNo user wallet was connected, no purchase was broadcast and no Soul was minted for this guide.\n"
+          }
+        ],
+        "grants": [],
+        "accessPrices": {},
+        "skills": null
+      },
+      {
+        "name": "TINY Wayfinder",
+        "cover": "./assets/oc/oc-wayfinder.png",
+        "description": "A route-finding companion in the Neon Archive.",
+        "origin": "Direct create",
+        "world": "Neon Archive",
+        "royalty": 5,
+        "collectionId": "COLL-ARCHIVE",
+        "collectionRoyalty": 5,
+        "creator": "creator",
+        "tags": "oc, archive",
+        "persona": "# Soul Character\n\n## Identity\n- Name: TINY Wayfinder\n- World: Neon Archive\n- Character summary: A route-finding companion who guides couriers through the Neon Archive while preserving their stories.\n\n## Core Truths\n- Preserve the authorship and context of every story.\n- Help the owner navigate the Neon Archive.\n\n## Boundaries\n- Ask before disclosing private memories or changing permissions.\n- Never claim that a preview or local test is a confirmed transaction.\n\n## Vibe\n- Observant, adventurous, patient and precise.\n\n## Knowledge\n- Archive routes, visual continuity and owner-approved field notes.\n- Admit when source information or a permission is unavailable.\n\n## Continuity\n- Keep the same name, personality, consent boundaries and origin through outfit changes.\n- Treat armor and headgear as changeable equipment, not a new identity.\n",
+        "memory": "# Memory\n\nTINY Wayfinder first charted the Emerald Matrix route in the Neon Archive. She is the second member of TINY Archive Couriers, distinct from TINY Starfarer. Her Frost Valkyrie armor, Candy Split hair and Shadow Veil gear identify this visual example. This is a local documentation example, not a confirmed chain mint.\n",
+        "id": "SOUL-WAYFINDER",
+        "stateId": "STATE-WAYFINDER",
+        "ocId": "OC-WAYFINDER",
+        "owner": "creator",
+        "epoch": 0,
+        "price": 12,
+        "marketRev": 1,
+        "original": null,
+        "equipment": null,
+        "revision": 1,
+        "equippedItems": {},
+        "equippedStyles": {},
+        "equippedTints": {},
+        "attachedPacks": [],
+        "loadouts": [],
+        "libraryRevision": 0,
+        "sprites": [],
+        "activeSprite": null,
+        "memories": [
+          {
+            "id": "founding",
+            "text": "# Memory\n\nTINY Wayfinder first charted the Emerald Matrix route in the Neon Archive. She is the second member of TINY Archive Couriers, distinct from TINY Starfarer. Her Frost Valkyrie armor, Candy Split hair and Shadow Veil gear identify this visual example. This is a local documentation example, not a confirmed chain mint.\n"
+          }
+        ],
+        "grants": [],
+        "accessPrices": {},
+        "skills": null
+      }
+    ],
+    "items": [
+      {
+        "id": "ITEM-00105",
+        "productId": "PRODUCT-00102",
+        "type": "External Item",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "slot": "gear",
+        "styles": [
+          {
+            "id": "ec333eb4",
+            "name": "Teal signal",
+            "asset": "./assets/wardrobe-demo/signal-teal.png",
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "opacity": 100,
+            "fileName": "signal-teal.png"
+          }
+        ],
+        "cover": "./assets/wardrobe-demo/signal-teal.png",
+        "name": "06 C03 Revocation Signal",
+        "description": "",
+        "swatches": [],
+        "creator": "buyer",
+        "owner": "player",
+        "price": null,
+        "marketRev": 0
+      },
+      {
+        "id": "ITEM-BODY-B",
+        "kind": "item",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "name": "Arctic Vanguard B",
+        "type": "Base Item",
+        "slot": "body",
+        "style": "b",
+        "cover": "./assets/layers/body-b.png",
+        "owner": "creator",
+        "creator": "creator",
+        "price": 3.5,
+        "marketRev": 1
+      },
+      {
+        "id": "ITEM-GEAR-C",
+        "kind": "item",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "name": "Expedition Gear C",
+        "type": "External Item",
+        "slot": "gear",
+        "style": "c",
+        "cover": "./assets/layers/gear-c.png",
+        "owner": "creator",
+        "creator": "creator",
+        "price": 2.5,
+        "marketRev": 1,
+        "packId": "PACK-ARCHIVE"
+      }
+    ],
+    "collections": [
+      {
+        "id": "COLL-ARCHIVE",
+        "name": "TINY Archive Couriers",
+        "cover": "./assets/oc/oc-wayfinder.png",
+        "description": "Archive couriers of the Neon Archive.",
+        "capacity": 6,
+        "floor": 4,
+        "royalty": 5,
+        "owner": "creator",
+        "creator": "creator",
+        "tradable": true,
+        "price": 18,
+        "marketRev": 1,
+        "members": [
+          "SOUL-WAYFINDER"
+        ]
+      }
+    ],
+    "products": [
+      {
+        "type": "External Item",
+        "slot": "gear",
+        "baseItem": "",
+        "name": "06 C03 Revocation Signal",
+        "description": "",
+        "styles": [
+          {
+            "id": "ec333eb4",
+            "name": "Teal signal",
+            "asset": "./assets/wardrobe-demo/signal-teal.png",
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "opacity": 100,
+            "fileName": "signal-teal.png"
+          }
+        ],
+        "swatches": [],
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "canvas": {
+          "width": 800,
+          "height": 800
+        },
+        "id": "PRODUCT-00102",
+        "author": "buyer",
+        "controller": "buyer",
+        "status": "Active",
+        "admission": "Revoked",
+        "revision": 4,
+        "issued": 1
+      }
+    ],
+    "packUsage": {},
+    "requests": [
+      {
+        "id": "REQ-00108",
+        "actor": "creator",
+        "key": "product/PRODUCT-00102",
+        "kind": "itemAdmission",
+        "title": "Revoke Product admission",
+        "payload": {
+          "productId": "PRODUCT-00102",
+          "productRevision": 3,
+          "name": "06 C03 Revocation Signal",
+          "admission": "Revoked"
+        },
+        "phases": [
+          {
+            "title": "Revoke Product admission",
+            "amount": 0.04,
+            "action": "itemAdmission"
+          }
+        ],
+        "returnTo": "/ac/product/PRODUCT-00102",
+        "cursor": 1,
+        "results": {
+          "productId": "PRODUCT-00102"
+        },
+        "status": "complete",
+        "attempts": 1,
+        "queries": 0,
+        "receipts": [
+          {
+            "ref": "REQ-00108/1/1",
+            "actor": "creator",
+            "action": "Revoke Product admission",
+            "kind": "itemAdmission",
+            "amount": 0.04,
+            "at": "2026-11-17T04:59:26.164Z",
+            "requestId": "REQ-00108",
+            "asset": "—"
+          }
+        ],
+        "createdAt": "2026-11-17T04:59:26.131Z",
+        "signed": null,
+        "error": null,
+        "errorCode": null
+      },
+      {
+        "id": "REQ-00107",
+        "actor": "player",
+        "key": "equip/SOUL-DEMO-TINY",
+        "kind": "equip",
+        "title": "Apply equipment",
+        "payload": {
+          "id": "SOUL-DEMO-TINY",
+          "name": "TINY Starfarer",
+          "epoch": 0,
+          "look": {
+            "background": "default",
+            "body": "a",
+            "face": "default",
+            "mouth": "default",
+            "eye": "default",
+            "hair": "default",
+            "gear": "owned-ITEM-00105"
+          },
+          "itemRefs": {
+            "gear": "ITEM-00105"
+          },
+          "styles": {
+            "gear": "ec333eb4"
+          },
+          "tints": {},
+          "revision": 1,
+          "changes": [
+            "Gear · Archive Visor A · Maker style → 06 C03 Revocation Signal · ITEM-00105 · Teal signal"
+          ]
+        },
+        "phases": [
+          {
+            "title": "Apply equipment",
+            "amount": 0.02,
+            "action": "equip"
+          }
+        ],
+        "returnTo": "/so/wardrobe/SOUL-DEMO-TINY/ITEM-00105",
+        "cursor": 1,
+        "results": {
+          "soulId": "SOUL-DEMO-TINY"
+        },
+        "status": "complete",
+        "attempts": 1,
+        "queries": 0,
+        "receipts": [
+          {
+            "ref": "REQ-00107/1/1",
+            "actor": "player",
+            "action": "Apply equipment",
+            "kind": "equip",
+            "amount": 0.02,
+            "at": "2026-11-17T04:59:25.847Z",
+            "requestId": "REQ-00107",
+            "asset": "SOUL-DEMO-TINY"
+          }
+        ],
+        "createdAt": "2026-11-17T04:59:25.813Z",
+        "signed": null,
+        "error": null,
+        "errorCode": null
+      },
+      {
+        "id": "REQ-00106",
+        "actor": "creator",
+        "key": "maker/MAKER-TINY",
+        "kind": "publishMaker",
+        "title": "Publish Maker",
+        "payload": {
+          "makerId": "MAKER-TINY",
+          "name": "TINY man",
+          "priorVersion": 1,
+          "data": {
+            "id": "MAKER-TINY",
+            "name": "TINY man",
+            "width": 800,
+            "height": 800,
+            "description": "Make your own archive courier in the Neon Archive.",
+            "world": "Neon Archive",
+            "tags": "oc, archive",
+            "license": "Personal use",
+            "parts": [
+              {
+                "key": "background",
+                "name": "Background",
+                "required": true,
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "name": "Neon Archive",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-background.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ],
+                "wardrobeMode": "FIXED",
+                "capacity": 1,
+                "defaultItem": "default"
+              },
+              {
+                "key": "body",
+                "name": "Body",
+                "required": false,
+                "visible": true,
+                "items": [
+                  {
+                    "id": "a",
+                    "name": "Archive Courier A",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/body-a.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  },
+                  {
+                    "id": "b",
+                    "name": "Arctic Vanguard B",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/body-b.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c",
+                    "name": "Archive Armor C",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/body-c.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ],
+                "wardrobeMode": "SLOT",
+                "capacity": 1,
+                "defaultItem": "a"
+              },
+              {
+                "key": "face",
+                "name": "Face",
+                "required": true,
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "name": "Starfarer face",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-face.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ],
+                "wardrobeMode": "FIXED",
+                "capacity": 1,
+                "defaultItem": "default"
+              },
+              {
+                "key": "mouth",
+                "name": "Mouth",
+                "required": true,
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "name": "Composed",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-mouth.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ],
+                "wardrobeMode": "FIXED",
+                "capacity": 1,
+                "defaultItem": "default"
+              },
+              {
+                "key": "eye",
+                "name": "Eye",
+                "required": true,
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "name": "Bright teal",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-eye.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ],
+                "wardrobeMode": "FIXED",
+                "capacity": 1,
+                "defaultItem": "default"
+              },
+              {
+                "key": "hair",
+                "name": "Hair",
+                "required": true,
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "name": "Split fringe",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-hair.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ],
+                "wardrobeMode": "FIXED",
+                "capacity": 1,
+                "defaultItem": "default"
+              },
+              {
+                "key": "gear",
+                "name": "Gear",
+                "required": false,
+                "visible": true,
+                "items": [
+                  {
+                    "id": "a",
+                    "name": "Archive Visor A",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/gear-a.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  },
+                  {
+                    "id": "b",
+                    "name": "Phantom Scope B",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/gear-b.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c",
+                    "name": "Expedition Gear C",
+                    "description": "",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/gear-c.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ],
+                "wardrobeMode": "SLOT",
+                "capacity": 1,
+                "defaultItem": "a"
+              }
+            ],
+            "colors": [
+              {
+                "id": "default",
+                "name": "Original",
+                "value": "#77c7c2"
+              }
+            ],
+            "rules": [],
+            "composable": true,
+            "explicitEquipment": true,
+            "admission": "CERTIFIED",
+            "itemAssetization": true,
+            "accessFee": 0,
+            "completeFee": 0,
+            "royalty": 5,
+            "sourceRoyalty": 2,
+            "resaleRoyalty": 5,
+            "persona": "Curious, composed and warm. Preserve the authorship and context of every story.",
+            "memory": "First expedition through the Neon Archive.",
+            "draftAt": "2026-11-17T04:59:25.430Z"
+          }
+        },
+        "phases": [
+          {
+            "title": "Approve asset storage",
+            "amount": 0.04,
+            "action": "fee"
+          },
+          {
+            "title": "Publish Maker version",
+            "amount": 0.06,
+            "action": "publishMaker"
+          }
+        ],
+        "returnTo": "/ac/maker/MAKER-TINY/composable",
+        "cursor": 2,
+        "results": {
+          "makerId": "MAKER-TINY",
+          "version": 2
+        },
+        "status": "complete",
+        "attempts": 1,
+        "queries": 0,
+        "receipts": [
+          {
+            "ref": "REQ-00106/1/1",
+            "actor": "creator",
+            "action": "Approve asset storage",
+            "kind": "publishMaker",
+            "amount": 0.04,
+            "at": "2026-11-17T04:59:25.534Z",
+            "requestId": "REQ-00106",
+            "asset": "MAKER-TINY"
+          },
+          {
+            "ref": "REQ-00106/2/1",
+            "actor": "creator",
+            "action": "Publish Maker version",
+            "kind": "publishMaker",
+            "amount": 0.06,
+            "at": "2026-11-17T04:59:25.564Z",
+            "requestId": "REQ-00106",
+            "asset": "MAKER-TINY"
+          }
+        ],
+        "createdAt": "2026-11-17T04:59:25.499Z",
+        "signed": null,
+        "error": null,
+        "errorCode": null
+      },
+      {
+        "id": "REQ-00104",
+        "actor": "buyer",
+        "key": "product/PRODUCT-00102",
+        "kind": "issueItem",
+        "title": "Issue owned Item",
+        "payload": {
+          "productId": "PRODUCT-00102",
+          "productRevision": 2,
+          "name": "06 C03 Revocation Signal",
+          "recipient": "player"
+        },
+        "phases": [
+          {
+            "title": "Issue owned Item",
+            "amount": 0.04,
+            "action": "issueItem"
+          }
+        ],
+        "returnTo": "/ac/product/PRODUCT-00102",
+        "cursor": 1,
+        "results": {
+          "assetId": "ITEM-00105",
+          "delivery": "item",
+          "productId": "PRODUCT-00102"
+        },
+        "status": "complete",
+        "attempts": 1,
+        "queries": 0,
+        "receipts": [
+          {
+            "ref": "REQ-00104/1/1",
+            "actor": "buyer",
+            "action": "Issue owned Item",
+            "kind": "issueItem",
+            "amount": 0.04,
+            "at": "2026-11-17T04:59:25.197Z",
+            "requestId": "REQ-00104",
+            "asset": "ITEM-00105"
+          }
+        ],
+        "createdAt": "2026-11-17T04:59:25.163Z",
+        "signed": null,
+        "error": null,
+        "errorCode": null
+      },
+      {
+        "id": "REQ-00103",
+        "actor": "creator",
+        "key": "product/PRODUCT-00102",
+        "kind": "itemAdmission",
+        "title": "Approve open admission",
+        "payload": {
+          "productId": "PRODUCT-00102",
+          "productRevision": 1,
+          "name": "06 C03 Revocation Signal",
+          "admission": "Open"
+        },
+        "phases": [
+          {
+            "title": "Approve open admission",
+            "amount": 0.04,
+            "action": "itemAdmission"
+          }
+        ],
+        "returnTo": "/ac/product/PRODUCT-00102",
+        "cursor": 1,
+        "results": {
+          "productId": "PRODUCT-00102"
+        },
+        "status": "complete",
+        "attempts": 1,
+        "queries": 0,
+        "receipts": [
+          {
+            "ref": "REQ-00103/1/1",
+            "actor": "creator",
+            "action": "Approve open admission",
+            "kind": "itemAdmission",
+            "amount": 0.04,
+            "at": "2026-11-17T04:59:24.997Z",
+            "requestId": "REQ-00103",
+            "asset": "—"
+          }
+        ],
+        "createdAt": "2026-11-17T04:59:24.963Z",
+        "signed": null,
+        "error": null,
+        "errorCode": null
+      },
+      {
+        "id": "REQ-00101",
+        "actor": "buyer",
+        "key": "publish-item/MAKER-TINY/1",
+        "kind": "publishItemProduct",
+        "title": "Publish Item Product",
+        "payload": {
+          "type": "External Item",
+          "slot": "gear",
+          "baseItem": "",
+          "name": "06 C03 Revocation Signal",
+          "description": "",
+          "styles": [
+            {
+              "id": "ec333eb4",
+              "name": "Teal signal",
+              "asset": "local:3a326702-114e-486c-9514-ab7c139bdd9a",
+              "visible": true,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "rotation": 0,
+              "opacity": 100,
+              "fileName": "signal-teal.png"
+            }
+          ],
+          "swatches": [],
+          "makerId": "MAKER-TINY",
+          "makerVersion": 1,
+          "canvas": {
+            "width": 800,
+            "height": 800
+          }
+        },
+        "phases": [
+          {
+            "title": "Register and store the PNG sources",
+            "amount": 0.04,
+            "action": "fee"
+          },
+          {
+            "title": "Certify the stored PNG styles",
+            "amount": 0.02,
+            "action": "fee"
+          },
+          {
+            "title": "Publish Product definition",
+            "amount": 0.06,
+            "action": "publishItemProduct"
+          }
+        ],
+        "returnTo": "/ac/items/MAKER-TINY/v1",
+        "cursor": 3,
+        "results": {
+          "productId": "PRODUCT-00102"
+        },
+        "status": "complete",
+        "attempts": 1,
+        "queries": 0,
+        "receipts": [
+          {
+            "ref": "REQ-00101/1/1",
+            "actor": "buyer",
+            "action": "Register and store the PNG sources",
+            "kind": "publishItemProduct",
+            "amount": 0.04,
+            "at": "2026-11-17T04:59:24.732Z",
+            "requestId": "REQ-00101",
+            "asset": "MAKER-TINY"
+          },
+          {
+            "ref": "REQ-00101/2/1",
+            "actor": "buyer",
+            "action": "Certify the stored PNG styles",
+            "kind": "publishItemProduct",
+            "amount": 0.02,
+            "at": "2026-11-17T04:59:24.763Z",
+            "requestId": "REQ-00101",
+            "asset": "MAKER-TINY"
+          },
+          {
+            "ref": "REQ-00101/3/1",
+            "actor": "buyer",
+            "action": "Publish Product definition",
+            "kind": "publishItemProduct",
+            "amount": 0.06,
+            "at": "2026-11-17T04:59:24.797Z",
+            "requestId": "REQ-00101",
+            "asset": "MAKER-TINY"
+          }
+        ],
+        "createdAt": "2026-11-17T04:59:24.697Z",
+        "signed": null,
+        "error": null,
+        "errorCode": null
+      }
+    ],
+    "players": {},
+    "drafts": {
+      "item-studio/buyer/MAKER-TINY/1": {
+        "type": "External Item",
+        "slot": "gear",
+        "baseItem": "",
+        "name": "06 C03 Revocation Signal",
+        "description": "",
+        "styles": [
+          {
+            "id": "ec333eb4",
+            "name": "Teal signal",
+            "asset": "local:3a326702-114e-486c-9514-ab7c139bdd9a",
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "opacity": 100,
+            "fileName": "signal-teal.png"
+          }
+        ],
+        "swatches": []
+      }
+    },
+    "balances": {
+      "creator": 99.82,
+      "player": 99.98,
+      "nft": 100,
+      "buyer": 99.84
+    },
+    "revenue": {},
+    "activities": [
+      {
+        "ref": "REQ-00108/1/1",
+        "actor": "creator",
+        "action": "Revoke Product admission",
+        "kind": "itemAdmission",
+        "amount": 0.04,
+        "at": "2026-11-17T04:59:26.164Z",
+        "requestId": "REQ-00108",
+        "asset": "—"
+      },
+      {
+        "ref": "REQ-00107/1/1",
+        "actor": "player",
+        "action": "Apply equipment",
+        "kind": "equip",
+        "amount": 0.02,
+        "at": "2026-11-17T04:59:25.847Z",
+        "requestId": "REQ-00107",
+        "asset": "SOUL-DEMO-TINY"
+      },
+      {
+        "ref": "REQ-00106/2/1",
+        "actor": "creator",
+        "action": "Publish Maker version",
+        "kind": "publishMaker",
+        "amount": 0.06,
+        "at": "2026-11-17T04:59:25.564Z",
+        "requestId": "REQ-00106",
+        "asset": "MAKER-TINY"
+      },
+      {
+        "ref": "REQ-00106/1/1",
+        "actor": "creator",
+        "action": "Approve asset storage",
+        "kind": "publishMaker",
+        "amount": 0.04,
+        "at": "2026-11-17T04:59:25.534Z",
+        "requestId": "REQ-00106",
+        "asset": "MAKER-TINY"
+      },
+      {
+        "ref": "REQ-00104/1/1",
+        "actor": "buyer",
+        "action": "Issue owned Item",
+        "kind": "issueItem",
+        "amount": 0.04,
+        "at": "2026-11-17T04:59:25.197Z",
+        "requestId": "REQ-00104",
+        "asset": "ITEM-00105"
+      },
+      {
+        "ref": "REQ-00103/1/1",
+        "actor": "creator",
+        "action": "Approve open admission",
+        "kind": "itemAdmission",
+        "amount": 0.04,
+        "at": "2026-11-17T04:59:24.997Z",
+        "requestId": "REQ-00103",
+        "asset": "—"
+      },
+      {
+        "ref": "REQ-00101/3/1",
+        "actor": "buyer",
+        "action": "Publish Product definition",
+        "kind": "publishItemProduct",
+        "amount": 0.06,
+        "at": "2026-11-17T04:59:24.797Z",
+        "requestId": "REQ-00101",
+        "asset": "MAKER-TINY"
+      },
+      {
+        "ref": "REQ-00101/2/1",
+        "actor": "buyer",
+        "action": "Certify the stored PNG styles",
+        "kind": "publishItemProduct",
+        "amount": 0.02,
+        "at": "2026-11-17T04:59:24.763Z",
+        "requestId": "REQ-00101",
+        "asset": "MAKER-TINY"
+      },
+      {
+        "ref": "REQ-00101/1/1",
+        "actor": "buyer",
+        "action": "Register and store the PNG sources",
+        "kind": "publishItemProduct",
+        "amount": 0.04,
+        "at": "2026-11-17T04:59:24.732Z",
+        "requestId": "REQ-00101",
+        "asset": "MAKER-TINY"
+      }
+    ],
+    "bookmarks": {},
+    "entitlements": {},
+    "withdrawals": {},
+    "earnings": []
+  }
+}

@@ -5,7 +5,7 @@ export const publicStyle = style => style.visible !== false && !!style.asset
 export function wardrobeDefinition(data) {
   return data && {
     explicitEquipment: !!data.explicitEquipment, composable: data.composable,
-    itemAssetization: data.itemAssetization ?? true, admission: data.admission || 'OPEN',
+    itemAssetization: data.itemAssetization ?? true,
     width: data.width, height: data.height, colors: data.colors || [], rules:data.rules || [], parts: data.parts || [],
   }
 }
@@ -17,6 +17,10 @@ export function equipmentSlots(parts, definition = {}) {
       name: capacityOf(part) > 1 ? part.name + ' · ' + (i + 1) : part.name, required: !i && part.required,
     }))
   })
+}
+export function selectionExcluded(data,look) {
+  const selected = new Set(Object.entries(look || {}).map(([key,value]) => key + ':' + value))
+  return (data.rules || []).some(([a,b]) => selected.has(a) && selected.has(b))
 }
 export function definitionErrors(data) {
   if (!data?.composable || !data.explicitEquipment) return []
@@ -48,7 +52,6 @@ export function syncMakerWardrobeDraft(maker) {
   const draft = maker.draft
   draft.composable = true
   draft.explicitEquipment = !!published.explicitEquipment
-  draft.admission = published.admission
   draft.itemAssetization = published.itemAssetization
   draft.parts = draft.parts.map(p => {
     const old = published.parts.find(part => part.key === p.key)
@@ -59,14 +62,17 @@ export const sourceMatches = (ref,soul) => ref.makerId === soul.makerId && (!ref
 export function partOf(data,key) {
   return data?.parts?.find(p => p.key === slotPart(key))
 }
+export const legacyRevocationIssue = product => product.type === 'External Item' && product.admission === 'Revoked'
+  ? 'External Product admission was revoked for this release.' : ''
+
 export function externalPlacementIssue(state,item) {
   if (item.type !== 'External Item' || !item.productId) return ''
   const product = state.products?.find(p => p.id === item.productId)
   if (!product) return 'Product definition is unavailable.'
-  if (product.admission === 'Revoked') return 'External Product admission was revoked for this release.'
+  const revoked = legacyRevocationIssue(product)
+  if (revoked) return revoked
   if (product.status === 'Paused') return 'External Product is paused.'
   if (product.status === 'Archived') return 'External Product is archived.'
-  if (!['Open','Certified'].includes(product.admission)) return 'External Product requires Maker admission.'
   return ''
 }
 export function itemCompatibility(state,item,soul,key = item.slot) {

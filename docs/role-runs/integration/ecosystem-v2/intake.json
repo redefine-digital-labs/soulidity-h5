@@ -1,0 +1,135 @@
+[
+  {
+    "role": "01-visitor",
+    "branch": "codex/role-01-visitor",
+    "commit": "5c8293aa8bae8b4858fe606f7f5fd9dbadae6fec",
+    "handoff": "docs/role-runs/01-visitor/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/5c8293aa8bae8b4858fe606f7f5fd9dbadae6fec/docs/role-runs/01-visitor/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "02-uploader",
+    "branch": "codex/role-02-uploader",
+    "commit": "ebf7bb695ae41f667a316e64a9a2ffb6cf481763",
+    "handoff": "docs/role-runs/02-uploader/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/ebf7bb695ae41f667a316e64a9a2ffb6cf481763/docs/role-runs/02-uploader/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "03-maker",
+    "branch": "codex/role-03-maker",
+    "commit": "f3dc9f8d6902b2ad880960900ad0c635b2f9f746",
+    "handoff": null,
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/f3dc9f8d6902b2ad880960900ad0c635b2f9f746/docs/role-runs/03-maker/rerun-integrated-2026-11-09.md"
+  },
+  {
+    "role": "04-player",
+    "branch": "codex/role-04-player",
+    "commit": "28da9fbbdab068e849acf0687347177c6e074fc8",
+    "handoff": "docs/role-runs/04-player/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/28da9fbbdab068e849acf0687347177c6e074fc8/docs/role-runs/04-player/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "05-item-author",
+    "branch": "codex/role-05-item-author",
+    "commit": "0b97ee716a008b42137776ac20f272f03641ab49",
+    "handoff": "docs/role-runs/05-item-author/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/0b97ee716a008b42137776ac20f272f03641ab49/docs/role-runs/05-item-author/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "06-reviewer",
+    "branch": "codex/role-06-reviewer",
+    "commit": "17e7ff9e5bb6056adc127a081e8aaea4898116be",
+    "handoff": "docs/role-runs/06-reviewer/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/17e7ff9e5bb6056adc127a081e8aaea4898116be/docs/role-runs/06-reviewer/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "07-wearer",
+    "branch": "codex/role-07-wearer",
+    "commit": "eaf018f72f8a9fbff09b4cad4e26c1bbe0aa12e2",
+    "handoff": null,
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/eaf018f72f8a9fbff09b4cad4e26c1bbe0aa12e2/docs/role-runs/07-wearer/rerun-integrated-2026-11-09.md"
+  },
+  {
+    "role": "08-pack-author",
+    "branch": "codex/role-08-pack-author",
+    "commit": "80503802c63e149be5bd413915a292ef98625817",
+    "handoff": "docs/role-runs/08-pack-author/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/80503802c63e149be5bd413915a292ef98625817/docs/role-runs/08-pack-author/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "09-resale",
+    "branch": "codex/role-09-resale",
+    "commit": "d9199fdb3b546a02f1ed1d00b7dcb134e55e2a31",
+    "handoff": null,
+    "evidence": null
+  },
+  {
+    "role": "10-oc-grow",
+    "branch": "codex/role-10-oc-grow",
+    "commit": "c19dee488d67d7699663022dce90de339fb91465",
+    "handoff": "docs/role-runs/10-oc-grow/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/c19dee488d67d7699663022dce90de339fb91465/docs/role-runs/10-oc-grow/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "11-oc-import",
+    "branch": "codex/role-11-oc-import",
+    "commit": "5b18232ebcdbd74b07706148e0be5a96aae10233",
+    "handoff": "docs/role-runs/11-oc-import/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/5b18232ebcdbd74b07706148e0be5a96aae10233/docs/role-runs/11-oc-import/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "12-nft-join",
+    "branch": "codex/role-12-nft-join",
+    "commit": "cbb7f5fa5588bd8676ec24a783b8d4113ee225f0",
+    "handoff": "docs/role-runs/12-nft-join/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/cbb7f5fa5588bd8676ec24a783b8d4113ee225f0/docs/role-runs/12-nft-join/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "13-collection-author",
+    "branch": "codex/role-13-collection-author",
+    "commit": "bfdbf170228327549805c1b5f7109f27daf06ec8",
+    "handoff": "docs/role-runs/13-collection-author/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/bfdbf170228327549805c1b5f7109f27daf06ec8/docs/role-runs/13-collection-author/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "14-collection-right",
+    "branch": "codex/role-14-collection-right",
+    "commit": "a485160d1fd069aeafb3c16c6de48867787773c5",
+    "handoff": "docs/role-runs/14-collection-right/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/a485160d1fd069aeafb3c16c6de48867787773c5/docs/role-runs/14-collection-right/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "15-memory-collaborator",
+    "branch": "codex/role-15-memory-collaborator",
+    "commit": "b1c93562aca263ad2d4e5ebcb688d12c4e1be91a",
+    "handoff": "docs/role-runs/15-memory-collaborator/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/b1c93562aca263ad2d4e5ebcb688d12c4e1be91a/docs/role-runs/15-memory-collaborator/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "16-content-reader",
+    "branch": "codex/role-16-content-reader",
+    "commit": "5d0c8f27624f89c3dc53870aa23aba92d0bd18b8",
+    "handoff": "docs/role-runs/16-content-reader/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/5d0c8f27624f89c3dc53870aa23aba92d0bd18b8/docs/role-runs/16-content-reader/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "17-component-trader",
+    "branch": "codex/role-17-component-trader",
+    "commit": "0ce36b0ef65d1146f53308b6ffb7e472f52511a9",
+    "handoff": "docs/role-runs/17-component-trader/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/0ce36b0ef65d1146f53308b6ffb7e472f52511a9/docs/role-runs/17-component-trader/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "18-soul-seller",
+    "branch": "codex/role-18-soul-seller",
+    "commit": "a2a97e7ae1a865bb1c88098a278aa5786fb03c37",
+    "handoff": "docs/role-runs/18-soul-seller/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/a2a97e7ae1a865bb1c88098a278aa5786fb03c37/docs/role-runs/18-soul-seller/ecosystem-v2/handoff.md"
+  },
+  {
+    "role": "release-ops",
+    "branch": "codex/role-release-ops",
+    "commit": "23f262da1b49bdd800756c8c934b55feabf07ce0",
+    "handoff": "docs/role-runs/release-ops/ecosystem-v2/handoff.md",
+    "evidence": "https://github.com/redefine-digital-labs/soulidity-h5/blob/23f262da1b49bdd800756c8c934b55feabf07ce0/docs/role-runs/release-ops/ecosystem-v2/handoff.md"
+  }
+]

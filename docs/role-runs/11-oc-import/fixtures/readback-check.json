@@ -1,0 +1,26 @@
+{
+  "fixtureMode": "Reconstructed issued ledger in a fresh context with the same published model and input values. Readback UI exercised without repeating creation steps. Cover uses the original square asset in this fixture.",
+  "browser": "156.0.8078.80",
+  "id": "SOUL-00102",
+  "ocId": "OC-00102",
+  "sourceName": "lantern-keeper-oc.json",
+  "mapping": {
+    "character_title": "name",
+    "short_bio": "description",
+    "world_note": ""
+  },
+  "description": "A night archivist who relights the lost route markers.",
+  "characterDownloadMatches": true,
+  "memoryMatches": true,
+  "buyerCannotReadPersona": true,
+  "mobile": {
+    "cssViewport": [
+      390,
+      844
+    ],
+    "overflow": false,
+    "overviewSourceAndId": true,
+    "characterAfterReload": true
+  },
+  "errors": []
+}
