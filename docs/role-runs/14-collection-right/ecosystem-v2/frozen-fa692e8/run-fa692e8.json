@@ -1,0 +1,555 @@
+{
+  "date": "2026-11-17",
+  "chrome": "157.0.8103.79",
+  "origin": "http://127.0.0.1:8933",
+  "entry": "/journeys/index.html#14-collection-right",
+  "productCommit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "archiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+  "fingerprints": {
+    "/app.js": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+    "/theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "/journeys/index.html": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "/journeys/manifest.json": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da",
+    "/journeys/catalog.json": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+    "/journeys/ecosystem/index.html": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+    "/journeys/ecosystem/catalog.json": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8"
+  },
+  "scope": "role 14 crossover on the published frozen H5",
+  "errors": [],
+  "cases": {
+    "memberWithPack": {
+      "maker": "MAKER-00104",
+      "pack": "PACK-00107",
+      "pass": "PASS-00109",
+      "items": {
+        "worn": "ITEM-00114",
+        "stored": "ITEM-00116",
+        "returned": "ITEM-00118"
+      },
+      "soul": "SOUL-WAYFINDER",
+      "right": "COLL-ARCHIVE",
+      "receipt": {
+        "rightFirst": {
+          "id": "REQ-00101",
+          "actor": "buyer",
+          "kind": "buy",
+          "results": {
+            "assetId": "COLL-ARCHIVE",
+            "delivery": "collection"
+          },
+          "split": {
+            "price": 18,
+            "creator": 0,
+            "source": 0,
+            "collection": 0,
+            "protocol": 0.45,
+            "seller": 17.55
+          },
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "amount": 18
+            }
+          ]
+        },
+        "unlist": {
+          "id": "REQ-00102",
+          "actor": "creator",
+          "kind": "delist",
+          "results": {
+            "assetId": "SOUL-WAYFINDER"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00102/1/1",
+              "amount": 0.02
+            }
+          ]
+        },
+        "wardrobe": {
+          "id": "REQ-00103",
+          "actor": "creator",
+          "kind": "enableWardrobe",
+          "results": {
+            "soulId": "SOUL-WAYFINDER"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00103/1/1",
+              "amount": 0.04
+            },
+            {
+              "ref": "REQ-00103/2/1",
+              "amount": 0.06
+            }
+          ]
+        },
+        "source": {
+          "id": "REQ-00105",
+          "actor": "creator",
+          "kind": "activateWardrobeMaker",
+          "results": {
+            "makerId": "MAKER-00104",
+            "version": 1,
+            "soulId": "SOUL-WAYFINDER"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00105/1/1",
+              "amount": 0.04
+            },
+            {
+              "ref": "REQ-00105/2/1",
+              "amount": 0.06
+            }
+          ]
+        },
+        "packPublication": {
+          "id": "REQ-00106",
+          "actor": "buyer",
+          "kind": "publishPack",
+          "results": {
+            "packId": "PACK-00107"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00106/1/1",
+              "amount": 0.04
+            },
+            {
+              "ref": "REQ-00106/2/1",
+              "amount": 0.04
+            }
+          ]
+        },
+        "packPurchase": {
+          "id": "REQ-00108",
+          "actor": "creator",
+          "kind": "packAccess",
+          "results": {
+            "soulId": "SOUL-WAYFINDER",
+            "passId": "PASS-00109",
+            "heldPackId": "PACK-00107"
+          },
+          "split": {
+            "price": 4,
+            "creator": 0,
+            "source": 0,
+            "collection": 0,
+            "protocol": 0.1,
+            "seller": 3.9
+          },
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00108/1/1",
+              "amount": 4
+            }
+          ]
+        },
+        "product": {
+          "id": "REQ-00111",
+          "actor": "creator",
+          "kind": "publishItemProduct",
+          "results": {
+            "productId": "PRODUCT-00112"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00111/1/1",
+              "amount": 0.04
+            },
+            {
+              "ref": "REQ-00111/2/1",
+              "amount": 0.06
+            }
+          ]
+        },
+        "wornIssue": {
+          "id": "REQ-00113",
+          "actor": "creator",
+          "kind": "issueItem",
+          "results": {
+            "assetId": "ITEM-00114",
+            "delivery": "item",
+            "productId": "PRODUCT-00112"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00113/1/1",
+              "amount": 0.04
+            }
+          ]
+        },
+        "storedIssue": {
+          "id": "REQ-00115",
+          "actor": "creator",
+          "kind": "issueItem",
+          "results": {
+            "assetId": "ITEM-00116",
+            "delivery": "item",
+            "productId": "PRODUCT-00112"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00115/1/1",
+              "amount": 0.04
+            }
+          ]
+        },
+        "returnedIssue": {
+          "id": "REQ-00117",
+          "actor": "creator",
+          "kind": "issueItem",
+          "results": {
+            "assetId": "ITEM-00118",
+            "delivery": "item",
+            "productId": "PRODUCT-00112"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00117/1/1",
+              "amount": 0.04
+            }
+          ]
+        },
+        "storedStore": {
+          "id": "REQ-00120",
+          "actor": "creator",
+          "kind": "moveWardrobeItem",
+          "results": {
+            "soulId": "SOUL-WAYFINDER",
+            "movedItemId": "ITEM-00116"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00120/1/1",
+              "amount": 0
+            }
+          ]
+        },
+        "returnedStore": {
+          "id": "REQ-00121",
+          "actor": "creator",
+          "kind": "moveWardrobeItem",
+          "results": {
+            "soulId": "SOUL-WAYFINDER",
+            "movedItemId": "ITEM-00118"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00121/1/1",
+              "amount": 0
+            }
+          ]
+        },
+        "returnedMove": {
+          "id": "REQ-00122",
+          "actor": "creator",
+          "kind": "moveWardrobeItem",
+          "results": {
+            "soulId": "SOUL-WAYFINDER",
+            "movedItemId": "ITEM-00118"
+          },
+          "split": null,
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00122/1/1",
+              "amount": 0
+            }
+          ]
+        },
+        "rightListing": {
+          "id": "REQ-00123",
+          "actor": "buyer",
+          "kind": "list",
+          "results": {
+            "assetId": "COLL-ARCHIVE"
+          },
+          "split": {
+            "price": 25,
+            "creator": 0,
+            "source": 0,
+            "collection": 0,
+            "protocol": 0.625,
+            "seller": 24.375
+          },
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00123/1/1",
+              "amount": 0.02
+            }
+          ]
+        },
+        "rightSale": {
+          "id": "REQ-00124",
+          "actor": "nft",
+          "kind": "buy",
+          "results": {
+            "assetId": "COLL-ARCHIVE",
+            "delivery": "collection"
+          },
+          "split": {
+            "price": 25,
+            "creator": 0,
+            "source": 0,
+            "collection": 0,
+            "protocol": 0.625,
+            "seller": 24.375
+          },
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00124/1/1",
+              "amount": 25
+            }
+          ]
+        },
+        "memberListing": {
+          "id": "REQ-00125",
+          "actor": "creator",
+          "kind": "list",
+          "results": {
+            "assetId": "SOUL-WAYFINDER"
+          },
+          "split": {
+            "price": 12,
+            "creator": 0.6,
+            "source": 0,
+            "collection": 0.6,
+            "protocol": 0.3,
+            "seller": 10.5
+          },
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00125/1/1",
+              "amount": 0.02
+            }
+          ]
+        },
+        "memberSale": {
+          "id": "REQ-00126",
+          "actor": "player",
+          "kind": "buy",
+          "results": {
+            "wardrobeDelivery": {
+              "revision": 7,
+              "epoch": 0,
+              "items": [
+                {
+                  "id": "ITEM-00116",
+                  "name": "Wayfinder Signal Component",
+                  "bound": false,
+                  "position": null
+                },
+                {
+                  "id": "ITEM-00114",
+                  "name": "Wayfinder Signal Component",
+                  "bound": false,
+                  "position": "signal"
+                }
+              ],
+              "passes": [
+                {
+                  "id": "PASS-00109",
+                  "packId": "PACK-00107",
+                  "name": "Wayfinder Relay Pack"
+                }
+              ],
+              "worn": [
+                {
+                  "id": "signal",
+                  "part": "Signal overlay",
+                  "selection": "ITEM-00114"
+                }
+              ]
+            },
+            "assetId": "SOUL-WAYFINDER",
+            "delivery": "soul"
+          },
+          "split": {
+            "price": 12,
+            "creator": 0.6,
+            "source": 0,
+            "collection": 0.6,
+            "protocol": 0.3,
+            "seller": 10.5
+          },
+          "amount": null,
+          "receipts": [
+            {
+              "ref": "REQ-00126/1/1",
+              "amount": 12
+            }
+          ]
+        },
+        "withdrawal": {
+          "id": "REQ-00128",
+          "actor": "nft",
+          "kind": "withdraw",
+          "results": {},
+          "split": null,
+          "amount": 0.6,
+          "receipts": [
+            {
+              "ref": "REQ-00128/1/1",
+              "amount": 0
+            }
+          ]
+        }
+      },
+      "sellerManifest": {
+        "revision": 7,
+        "epoch": 0,
+        "items": [
+          {
+            "id": "ITEM-00116",
+            "name": "Wayfinder Signal Component",
+            "bound": false,
+            "position": null
+          },
+          {
+            "id": "ITEM-00114",
+            "name": "Wayfinder Signal Component",
+            "bound": false,
+            "position": "signal"
+          }
+        ],
+        "passes": [
+          {
+            "id": "PASS-00109",
+            "packId": "PACK-00107",
+            "name": "Wayfinder Relay Pack"
+          }
+        ],
+        "worn": [
+          {
+            "id": "signal",
+            "part": "Signal overlay",
+            "selection": "ITEM-00114"
+          }
+        ]
+      },
+      "memberPayments": {
+        "Collection royalty": [
+          "nft",
+          0.6
+        ],
+        "Soul creator royalty": [
+          "creator",
+          0.6
+        ],
+        "Sale proceeds": [
+          "creator",
+          10.5
+        ]
+      },
+      "royalty": {
+        "wallet": "nft",
+        "amount": 0.6,
+        "assetId": "SOUL-WAYFINDER",
+        "assetName": "TINY Wayfinder",
+        "assetType": "soul",
+        "sale": "REQ-00126",
+        "reason": "Collection royalty",
+        "right": "COLL-ARCHIVE",
+        "withdrawal": "REQ-00128"
+      },
+      "finalBalances": {
+        "creator": 95.5,
+        "player": 87.98,
+        "nft": 75.6,
+        "buyer": 81.9
+      }
+    }
+  },
+  "screens": {
+    "01-paid-pack-for-member": {
+      "route": "#/request/REQ-00108",
+      "wallet": "Maker Creator",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "02-right-only-review": {
+      "route": "#/so/collection/COLL-ARCHIVE",
+      "wallet": "NFT Holder",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "03-member-seller-manifest": {
+      "route": "#/so/soul/SOUL-WAYFINDER/sell",
+      "wallet": "Maker Creator",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "04-member-buyer-manifest": {
+      "route": "#/so/soul/SOUL-WAYFINDER",
+      "wallet": "OC Owner",
+      "viewport": [
+        1440,
+        1000,
+        1440
+      ]
+    },
+    "05-member-buyer-inherited": {
+      "route": "#/so/wardrobe/SOUL-WAYFINDER",
+      "wallet": "OC Owner",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    },
+    "06-buyer-used-existing-pack": {
+      "route": "#/so/wardrobe/SOUL-WAYFINDER",
+      "wallet": "OC Owner",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    },
+    "07-right-holder-member-royalty": {
+      "route": "#/so/mine/activity",
+      "wallet": "NFT Holder",
+      "viewport": [
+        390,
+        844,
+        390
+      ]
+    }
+  }
+}

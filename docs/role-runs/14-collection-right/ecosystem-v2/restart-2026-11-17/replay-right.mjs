@@ -5,13 +5,14 @@ import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {chromium} from 'playwright'
 
-const output=dirname(fileURLToPath(import.meta.url))
+const output=process.env.ROLE14_OUTPUT || dirname(fileURLToPath(import.meta.url))
+const expectedCommit=process.env.ROLE14_EXPECTED_COMMIT || '7ff640852ada1efd62ec36f37b5b1da9411e75ae'
 const origin=new URL(process.env.ROLE14_ORIGIN || 'http://127.0.0.1:8931/').origin
 const freezeRoot=process.env.ROLE14_FREEZE
 if (!freezeRoot) throw new Error('Set ROLE14_FREEZE to the directory containing freeze.json and preview.tar.gz')
 const freeze=JSON.parse(await readFile(join(freezeRoot,'freeze.json'),'utf8'))
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
-assert.equal(freeze.commit,'7ff640852ada1efd62ec36f37b5b1da9411e75ae')
+assert.equal(freeze.commit,expectedCommit)
 assert.equal(digest(await readFile(join(freezeRoot,'preview.tar.gz'))),freeze.archiveSha256)
 const paths={app:'/app.js',theme:'/theme.css',entry:'/journeys/index.html',catalog:'/journeys/catalog.json',
  manifest:'/journeys/manifest.json',ecosystemEntry:'/journeys/ecosystem/index.html',ecosystemCatalog:'/journeys/ecosystem/catalog.json'}
@@ -226,6 +227,6 @@ try{
   report.cases.boundZero={bound,memberId,created,issued,sale,payments,balances:s.balances}
  } finally {await mobile.close()}
  assert.deepEqual(report.errors,[])
- await writeFile(join(output,'run-7ff6408.json'),JSON.stringify(report,null,2)+'\n')
+ await writeFile(join(output,'run-'+expectedCommit.slice(0,7)+'.json'),JSON.stringify(report,null,2)+'\n')
  console.log(JSON.stringify(report.cases,null,2))
 } finally {await browser.close()}

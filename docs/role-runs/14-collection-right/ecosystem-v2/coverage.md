@@ -54,8 +54,8 @@
 | Q06.17 | 从角色 13 接续新发行的可转移系列，而非种子。 | 沿实际交接入口保留 Collection ID，买入同一 Right，两个已发行成员和作者权限继续留在原钱包。 | B [同对象交接](prototype/index.html#40-new-collection-receipt) |
 | Q06.18 | 已持成员由原 owner 上传同尺寸 PNG、永久开衣柜、保存当前样式后独立转售。 | 买家用同 Soul 和原 V1 继续实装。原 owner 与 Right holder 均无成员管理权。确认挂牌卸当前可换样式，衣柜能力保持。I14-07 待补可读卸装名称。 | B/D [成员衣柜交割](prototype/index.html#n-upload) |
 | Q06.19 | 新 Right holder 再挂牌，成员在该挂牌尚未成交期间独立成交。 | 仍以当前 holder 发出 0.60。撤 Right 挂牌后原来源可提。成员仍由买家独立穿戴。 | B [挂牌期间分成](prototype/index.html#n-royalty-listed) |
-| Q06.20 | Right 受让者再次卖同一 Right，前后各有一笔独立成员成交。 | 旧 0.60 和新 0.70 各归当期 holder，旧钱包还可提取自身 Right 卖款。同一 Soul 与作者保持独立。 | 旧冻结 H5 `7ff6408` [二次交割实拍](prototype/index.html#r-right-transferred) |
-| Q06.21 | 新规则下，已购兼容付费 Pack 的可交易 Collection 成员与同集合 Right 可分别出售。 | 只售 Right 时成员的 Pack、衣柜与穿戴保持在成员。单卖成员才交付衣柜、随 Soul 的付费 Pack、已归入衣柜的装备和有效穿戴。双方核对交付清单和收益。 | D [两类确认对照](prototype/index.html#r-right-target)，新冻结待双钱包验收 |
+| Q06.20 | Right 受让者再次卖同一 Right，前后各有一笔独立成员成交。 | 旧 0.60 和新 0.70 各归当期 holder，旧钱包还可提取自身 Right 卖款。同一 Soul 与作者保持独立。 | 冻结 H5 `fa692e8` [同包回归](frozen-fa692e8/README.md#right-权限及逐笔收益回归)；旧冻结 [历史实拍](prototype/index.html#r-right-transferred) |
+| Q06.21 | 新规则下，已购兼容付费 Pack 的可交易 Collection 成员与同集合 Right 可分别出售。 | 只售 Right 时成员的 Pack、衣柜与穿戴保持在成员。单卖成员才交付衣柜、随 Soul 的付费 Pack、已归入衣柜的装备和有效穿戴。双方核对交付清单和收益。 | 冻结 H5 `fa692e8` [Wayfinder 专项与同包双钱包证据](frozen-fa692e8/README.md) · D [两类确认对照](prototype/index.html#r-right-target) |
 
 ## Q07 · 永久绑定 Right
 
@@ -65,7 +65,7 @@
 | Q07.02 | 当前绑定持有人试图挂牌/改价/撤单/改回可转移。 | 界面显示禁售原因，无请求与费用。模型直接调用挂牌被拒，绑定状态与钱保持。原收益可用。 | B/M [持有人](prototype/index.html#32-bound-holder) |
 | Q07.03 | 其他钱包看到同一绑定 Right 详情或搜索市场。 | 可读，不能买或使用收益/新增。市场空状态和知道此对象已绑定的状态分开读。 | B [外部钱包与搜索](prototype/index.html#33-bound-outsider) |
 | Q07.04 | 绑定系列的成员独立合法挂牌。 | 买家只得成员。绑定 holder 可得 0.60，原作者、卖家同钱包时单独计入三行，实际提取 11.70。 | B [成员与收益](prototype/index.html#35-bound-member-launch) |
-| Q07.05 | 成员有真实成交，Collection 已知 0% 费率。 | 不生成虚构零额收入，成员、卖家和作者正常结算。与 5% 尚未成交、或费率读取失败分开。 | 旧冻结 H5 `7ff6408` [0% 绑定实测](prototype/index.html#r-bound-zero) · M/D [原设计](prototype/index.html#d-zero-rate) |
+| Q07.05 | 成员有真实成交，Collection 已知 0% 费率。 | 不生成虚构零额收入，成员、卖家和作者正常结算。与 5% 尚未成交、或费率读取失败分开。 | 冻结 H5 `fa692e8` [0% 绑定回归](frozen-fa692e8/right-regression/screens/07-bound-zero-member-quote.jpg) · [旧冻结实测](prototype/index.html#r-bound-zero) · M/D [原设计](prototype/index.html#d-zero-rate) |
 | Q07.06 | 正确作者，但 1 / 1 满额。 | **Add member** 隐藏，原路由拦截。目前复用「作者且有容量」提示，目标显示容量原因，继续可查收益。 | B/D [容量门禁](prototype/index.html#37a-bound-capacity-denied) |
 | Q07.07 | 候选对象版本、绑定关系或协议身份读不到。 | 交易资格未知，须读回对象/链/托管；不得默认当成绑定或可交易。 | S/D [对象未读回](prototype/index.html#d-native-unverified) |
 
