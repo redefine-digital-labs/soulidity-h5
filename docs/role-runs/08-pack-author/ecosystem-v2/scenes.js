@@ -24,6 +24,12 @@ const J = (id,title,tier,actor,pre,entry,steps,result,accept,branches=[]) =>
   ({id,title,tier,actor,pre,entry,steps,result,accept,branches})
 const D = '桌面夹具 · External Signal Atlas · PACK-00102 / MAKER-TINY V1'
 const U = '移动夹具 · TINY Official Signal · 独立浏览器库'
+Object.assign(F, {
+  purchasedOnly:'x1440-pass-only', unselected:'x1440-unselected-quote', sellerEquipped:'x1440-seller-v1-equipped',
+  listQuote:'x1440-list-confirmation', saleQuote:'x390-sale-confirmation', buyerGate:'x390-buyer-access-required',
+  buyerEquipped:'x390-buyer-v1-equipped', sellerGate:'x390-seller-owner-gate', sellerPass:'x390-seller-retains-pass'
+})
+const handoffFixture = '7ec8ccf · SOUL-DEMO-TINY / MAKER-TINY V1 / PACK-ARCHIVE，桌面与手机各自从空账本开始。'
 const native = '原版原型 / Runtime；H5 未接入此管理动作'
 const studio = 'Animacraft → TINY man → Expansion Pack → Open Expansion Pack Studio'
 const offer = 'Soulidity → Paid Packs / Pack release → 精确 Pack ID'
@@ -42,6 +48,11 @@ J('B01.02','选已发布旧版，避免随母版最新版漂移','C','Maker Crea
  S('Review Pack publication → 发布 → 买家 Open compatible Player','v1Player','精确 V1 Player 显示该 Pack','PACK-00103 对应 MAKER-TINY / v1；买家尚未购买。'),
  S('Open V2 Player → Start making → Expansion Packs','v2Gate','V2 不列 V1 Pack','V1 访问权不能用于 V2；不静默升级或重新计费。')
 ], 'V2 已发布，V1 Pack 仍绑定 V1。返回精确 V1 或为 V2 另建 Pack。','浏览器中 V1/V2 同时存在并分别打开；模型另核对 V2 有 Maker access 也不能使用 V1 Pack。',['B02.02','B02.04','B03.10']),
+J('B01.03','Maker V2 上线后，旧 V1 Soul 继续换装','C','Maker Creator → OC Owner → Market Buyer',handoffFixture,'Maker → Publish；Pack 详情 → Open Wardrobe · TINY Starfarer',[
+ S('','purchasedOnly','核对旧 Pack 绑定 V1','Maker 最新已是 V2。Pack 和已有 Soul 都仍用 V1。'),
+ S('Open Wardrobe → Attach Pack definition → 选 Gear → Review equipment request','sellerEquipped','旧 Soul 实际穿上 V1 Pack','原钱包附加与装备分两笔，各 0.02 demo USDC。刷新到原 Soul，装备修订为 3。'),
+ S('完成 B06.08 交易 → 买家另购 Pass → 在同一 Soul 重新装备','buyerEquipped','新主人也走原 V1','原封面、原配方和永久衣柜保留。买家附加后实际装备，刷新修订为 7。')
+], '同一 Soul 保持 V1，并在两个持有期内分别保存同一兼容样式。','连同 B01.02 的 V2 Player 负例核对。错版本改走精确 V1，禁止自动重绑。',['B01.02','B06.08']),
 J('B02.01','外部作者直接发布并交给买家','C','OC Owner（外部作者）',D+'；Maker Creator 是母版所有者，作者钱包有模拟发布费用。',studio,[
  S('','entry','从公开 Maker 找到 Studio','公开母版只供读取，进入外部 Pack 草稿。'),
  S('Open Expansion Pack Studio → New Pack draft → Save draft','art','绑定 V1 Gear 并保存','使用原 Expedition Gear C PNG，刷新复选可恢复。'),
@@ -112,6 +123,11 @@ J('B03.11','余额不足：发布、领取与使用分段失败','M','作者 / �
  S('','','发起当前步骤 → 明确失败','当前段无扣款/交付；发布若已付存储，保留已成功的 0.04 回执。'),
  S('核对余额与报价 → Resume original request','','修复后续签当前段','金额或额度变更需回原入口评审；未知结果仍先查询原交易。')
 ], '未成功段不发 Pack/Pass/Soul 或用量，先前成功段不自动撤销。','用少于 0.04 的当前发布余额验证原游标；独立验证 7.50 领取、2.00 Complete 不足的回滚。',['B03.02','B05.04','B05.05']),
+J('B03.12','已购 Pass，尚未使用 Pack Style','C','OC Owner',handoffFixture+' 买下已有 V1 Pack。','Pack 详情 → Review Pack purchase → Approve and continue',[
+ S('','purchasedOnly','钱包取得 PASS-00103','领取 4.00 demo USDC。既有 Soul 装备未改、定义尚未附加。'),
+ S('Open compatible Player → Start making → Export & Complete','unselected','未选 Pack 的 Complete 报价','没有 Pack completion fees 行，Pack 用量未开始计数。'),
+ S('Continue editing','','返回 Player 编辑','只退出评审。主动选样后另行计价和提交。')
+], '钱包资格可在原详情使用。并行打开 Soul，穿戴仍走附加与装备两个明确动作。','读取同一钱包 Pass、Soul 的当前 Gear 和附加列表，核对原账本无 Complete 消费。',['B03.02','B06.08','B01.03']),
 J('B05.01','发布版：外部 Pack 等待 Maker 准入','L','外部作者 → 06 Maker owner → 04 买家','独立旧版浏览器库；发布两段成功，仍无销售资格。','旧版 Animacraft Pack 发布回执 → Open Pack release',[
  S('','legacy','Awaiting Maker admission','外部作者没有审批按钮；未持有的买家没有购买入口。'),
  S('切换 Maker Creator → Review Pack admission','admission','06 的审批评审','必须能读回准确 Pack 与 V1；当前回放止于评审，不替 06 签。')
@@ -154,6 +170,12 @@ J('B05.10','签名成功但尚未读到发布或索引','S','准备者 / 04 接�
  S('','receipt','H5 有回执出口；本地模拟读回即时','原版产品需要分别核对交易成功、对象及买家入口。'),
  S('保留原交易 → 查询 / 重开精确发布地址','','等对象与索引同步','不能重发或把可买写成已验收；若最终失败，回到确认失败分支。')
 ], '只有对象、版本、可达目标钱包和原交易一致时标为可交接。','需要能注入确认成功而索引延迟的冻结环境；现有 H5 未覆盖。',['B05.05','B02.01']),
+J('B05.11','Pack 准入撤销后清除旧选择和门禁','N','06 Maker Root Admin → 原 PackPass / Loadout holder','原 Runtime v8 同一 Root、Registry、Pack、Pass、已有选择及 Loadout revision。','原 Pack Registry → 撤销 → 原 Loadout',[
+ S('','','撤销 Registry 记录','revocation 更新 Registry revision，保留原 Pass 与 Loadout 引用。先读取撤销前后的对象。'),
+ S('查看原 Loadout','','区分保留和证明','现有选择引用可读。新选样与选择证明查准入。装备型定义校验独立，不能代替选择或 Complete 证明。'),
+ S('清除原 Pack 选择','','原持有人按当前修订清除','clear_non_external_selection_v8 校验持有人与修订，对 Pack 选择无需 active admission。'),
+ S('再次选同一 Pack Style','','同一 Pass 仍受已撤销准入门槛','合约门槛为已撤销。核对旧 Pass ID、清除后空槽和失败时修订。')
+], '控制者撤销，新动作按当前状态验证。历史显示、重新渲染、证明和可卸下的产品入口仍需部署实跑。','C03 的 External Item 是独立资产，沿角色 17 的同 Item 证据复验。候选 H5 已退役旧审批，Native 本轮只读核对。',['B05.09','B06.05','B06.06']),
 J('B06.01','当前作者暂停和恢复新购买','C','OC Owner（该 Pack creator）',D+'；新 offer 打开，掌握原控制钱包。',offer,[
  S('','release','当前 Pack 发布页','只有精确 creator 可见管理按钮。'),
  S('Pause new purchases','pause','评审暂停','仅关掉新的购买或领取，Pack 仍 Published；暂停、恢复各 0.02 demo USDC。'),
@@ -186,6 +208,14 @@ J('B06.07','归档后未提取金库与历史收入分开','N','当前 Cap 控�
  S('','','回读原 Treasury 对象和余额','归档不把余额移到另一个 Pack；读取当前 owner/Cap 及匹配 Treasury。'),
  S('查已提历史 → 核对当前提款权限','','不执行演示提款','原 v8 当前精确控制者可走提款；历史已提资金、已发生付款与回执不移动。')
 ], '18 分开显示历史资金和当前对象可提款范围；H5 收益不替代链上 Treasury。','需链上 Treasury ID、交易前后币种余额、错误 Cap 和原回执。',['B07.01','B09.03']),
+J('B06.08','付费 Pack 已装，出售 Soul 后重新取得使用资格','C','OC Owner → Market Buyer → 原 OC Owner',handoffFixture,'My Souls → Owned → 同 Soul 的 Sell',[
+ S('','sellerEquipped','出售前已装同一 Pack','卖家自持 PASS-00103。原 V1 Soul 已附加并实际穿上 Pack。'),
+ S('Sell','listQuote','核对将移除 Gear，再确认挂牌','Cancel review 保留原装。续签挂牌 0.02，清除槽选择，原附加直到交割才清除。'),
+ S('切换 Market Buyer → Market → View → Buy Soul','saleQuote','独立购买 Soul','买家确认 10.00。交易评审可再提前说明旧 Pack 附加与钱包 Pass 的去向。'),
+ S('Prepare purchase request → Approve and continue → My Souls → Manage → Open Wardrobe','buyerGate','同 Soul 入买家钱包，Pack 显示 Access required','原封面、配方、版本及衣柜保留。持有期 0→1，旧附加清空。买家已有独立权益时可按当前版本重新附加。'),
+ S('Open Pack offer → Review Pack purchase → Attach → 选 Gear → 保存','buyerEquipped','买家按本人 Pass 实际穿戴','另付 4.00 得 PASS-00109。附加与保存各 0.02。刷新为原 Soul 的 Gear 与修订 7。'),
+ S('切回 OC Owner → Pack access','sellerPass','原 Pass 仍在卖家','卖家失去同一 Soul 的写入口，仍持 PASS-00103。出售所得和原创版税合计 9.55，Maker 得 0.20。')
+], '08 把 Pack、版本、访问和费用交给 04 / 07 / 09 / 18。买家自主选择重新购买，Soul 成交和 Pack 访问是独立请求。','按出售前、挂牌后、交割后、再购与穿戴分别对照。两边 Pass、原 Soul、版本、权益、用量和余额逐项回读。',['B03.12','B01.03','B06.03','B09.03']),
 J('B07.01','原控制者移交 Pack 管理权','N','当前 PackAdminCap owner','原 v8 精确 release、AdminCap、owner/epoch；有效且不同的接收地址；允许 Active / Paused / Archived。',native+' → Pack controller',[
  S('','','检查当前控制范围','核对同一个 Pack，保留 Maker ID/版本、Slot/价格/政策；准备接收钱包。'),
  S('Review transfer','','复核接收地址和权限边界','转的是 Pack 控制与同一 Cap；不转母版、Pass、已完成结果或已提历史收入。'),

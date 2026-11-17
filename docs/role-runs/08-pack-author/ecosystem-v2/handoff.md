@@ -33,3 +33,11 @@
 5. 以同一 Pack/Cap/Pass/Soul/Loadout/Treasury 执行原生正反：ACTIVE 正常发放/选择/证明；暂停阻断新用、恢复且准入仍有效；撤销后错误 resume；归档后拒绝恢复、历史读回；移交后 owner 和 Cap ownership 同时切换且 epoch +1；旧钱包/旧请求拒绝，原 Pass 与既有引用不漂移；当前未提余额与历史已提现分开。签后未知用原 tx digest 查询，核对 effects 和对象所有权，未读回前不重签或宣布成功。浏览器设计补图不当作链上截图。
 
 **生产参考的限度。** 白皮书 E14 索引中的 `p1-wallet-player-complete-live.json` 本地读回 SHA-256 与索引一致（`b3a7e0ebe713a3c04a6de395bff5639689b5ed2b43a47c81922225c8051aee65`）。同目录 `production-management-handoff.json` 本地副本更新为 2026-11-09 11:56 UTC，SHA-256 `14441ca576183a740aeb33872f4305c433b8bbcde06c71e26e765b5c6a6684af`，与 E14 记录的 `bc176f8a…` 快照不同。后者不能当作这一副本的摘要。该副本 pending 明确记录 Free Pack REGISTER 旧交易未上链、最新为隔离模拟且 Walrus 报价曾变、Violet 与普通 Player 已有证据但 active Pack Style 待验、正式 Pack 编译器承诺修复及真实付费获取/Pack Soul 待验；待验 PR #123–#126 分别涉及 Pass 库存、生命周期/金库、Pack 版本、编译承诺。这些都是当时记录，不断言今天的部署状态。交接需重新读目标配置和交易，不用本地模拟对象替代。
+
+## 2026-11-17 续审接续
+
+[本轮实跑与版本](continuation-2026-11-17.md) · [清单映射](coverage.md#drive-验收清单的-08-映射) · [精确回执](evidence/sale-handoff-2026-11-17.json)
+
+- **08 → 04／07／09／18。** 用 `7ec8ccf` 新账本重现同一个 `SOUL-DEMO-TINY`、`PACK-ARCHIVE`、`MAKER-TINY V1`。把 B01.03、B03.12、B06.08 收进角色目录。买卖评审按 C01 增加交付说明，明确挂牌卸下的是当前槽选择，成交清掉旧持有期附加，Pass 留购买钱包。买家在成交前应清楚 10.00 的交付与另行使用 Pack 的条件。验收查数字、钱包、实际装备和原 Soul，保持 Owned 卡的 Manage / Sell 层级。
+- **06／07／17 与 08。** C03 的 External Product / Item 用角色 17 已装备→撤销→卸下→买回仍禁装轨迹。B05.11 独立核 Pack Registry、当前 Pass、Loadout holder 与 revision，按部署逐项读旧选择、清除、重选与证明。在冻结候选单列首次准入规则和已撤销历史对象状态。需要目标 Pack release 与相符的 Registry、Root、Pass、Loadout，以及可执行清除的实际入口。
+- **集成 → 验收。** `7ec8ccf` 已通过本轮浏览器专项。工作树上还存在针对外部 Pack 文案和旧装备撤销的后续修改。本轮以归档校验的提交为准。冻结包到手后，复查两项 P1 的用户可见结果和 Included 提交门槛，接着复跑 J06、C01、C02、C03、C04 与 C08 的相关上下游，记录 A02–A06。Drive 由验收任务统一核对回填。

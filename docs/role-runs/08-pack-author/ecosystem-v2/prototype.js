@@ -33,9 +33,10 @@ function render(){
     } else el.removeAttribute('aria-current')
   }
   const src=step.frame?'screens/'+step.frame+'.jpg':''
+  const mobileFrame = /^(m|x390-)/.test(step.frame)
   const frame=src?
-    '<figure><div class="capture-window" tabindex="0" aria-label="可滚动原界面截图"><img class="'+(step.frame.startsWith('m')?'mobile-frame':'')+'" src="'+src+'" alt="'+text(step.title)+'"></div><figcaption>'+
-    (step.frame.startsWith('b')?'已发布 H5 · 历史回放':step.frame.startsWith('m')?'候选 H5 · 390 px':'候选 H5 · 1440 px')+
+    '<figure><div class="capture-window" tabindex="0" aria-label="可滚动原界面截图"><img class="'+(mobileFrame?'mobile-frame':'')+'" src="'+src+'" alt="'+text(step.title)+'"></div><figcaption>'+
+    (step.frame.startsWith('b')?'已发布 H5 · 历史回放':step.frame.startsWith('x') ? '集成构建 7ec8ccf · '+(mobileFrame?'390':'1440')+' px' : mobileFrame?'候选 H5 · 390 px':'候选 H5 · 1440 px')+
     ' · <a href="'+src+'" target="_blank" rel="noopener">查看原始截图 ↗</a></figcaption></figure>'
     : design(scene,step,n)
   const control='<section class="audit-controls panel" aria-label="当前步骤"><span class="audit-caption">步骤 '+n+' / '+scene.steps.length+'</span><h2>'+text(step.title)+'</h2><p>'+text(step.effect)+'</p>'+

@@ -76,3 +76,5 @@ node "$run/model-replay.mjs" /path/to/temporary/model
 结果：[候选桌面](evidence/desktop.json) · [候选移动](evidence/mobile.json) · [版本/断开钱包](evidence/versions.json) · [旧发布版](evidence/baseline.json) · [模型组合与负例](evidence/model-replay.json)。候选归档的 `node --test qa/model.test.mjs` 19 项全部通过；补充模型 12 个访问×使用组合执行了真实模拟结算，并单列一个合成请求缺口。首轮审计不替代独立复验。
 
 [原型导航复验](evidence/prototype.json)：1440 和 390 各走全部子场景的 100 个步骤，检查主动作跳转、截图加载、无横向溢出、控制范围输入和跨分支回链。[`prototype-screens`](prototype-screens/) 保存回放界面和 Archive 只读设计的两个尺寸；[`screens`](screens/) 只存 H5 实机截图。
+
+[2026-11-17 续审](continuation-2026-11-17.md)补充 `7ec8ccf` 上的实际买卖及双向使用、V2 发布后的 V1 旧 Soul、已购未选时的 Complete 报价，以及 Pack 准入撤销后清除与重选的源码边界。

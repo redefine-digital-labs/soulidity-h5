@@ -1,0 +1,148 @@
+{
+  "sourceCommit": "7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f",
+  "base": "http://127.0.0.1:8878/",
+  "browser": "157.0.8103.79",
+  "hashes": {
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "app.js": "3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+  },
+  "results": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "soulId": "SOUL-DEMO-TINY",
+      "makerId": "MAKER-TINY",
+      "sourceVersion": 1,
+      "latestVersion": 2,
+      "v2": "REQ-00101",
+      "packId": "PACK-ARCHIVE",
+      "sellerPurchase": "REQ-00102",
+      "sellerPass": "PASS-00103",
+      "sellerWardrobe": [
+        "REQ-00104",
+        "REQ-00105"
+      ],
+      "listing": "REQ-00106",
+      "sale": "REQ-00107",
+      "buyerPurchase": "REQ-00108",
+      "buyerPass": "PASS-00109",
+      "buyerWardrobe": [
+        "REQ-00110",
+        "REQ-00111"
+      ],
+      "ownerEpoch": [
+        0,
+        1
+      ],
+      "equippedGear": "PACK-ARCHIVE",
+      "revision": 7,
+      "completeUsage": null,
+      "balances": {
+        "creator": 99.9,
+        "player": 95.94,
+        "nft": 100,
+        "buyer": 85.96
+      },
+      "earnings": [
+        {
+          "wallet": "creator",
+          "amount": 0.2,
+          "assetId": "SOUL-DEMO-TINY",
+          "assetName": "TINY Starfarer",
+          "assetType": "soul",
+          "sale": "REQ-00107",
+          "reason": "Maker royalty"
+        },
+        {
+          "wallet": "player",
+          "amount": 0.5,
+          "assetId": "SOUL-DEMO-TINY",
+          "assetName": "TINY Starfarer",
+          "assetType": "soul",
+          "sale": "REQ-00107",
+          "reason": "Soul creator royalty"
+        },
+        {
+          "wallet": "player",
+          "amount": 9.05,
+          "assetId": "SOUL-DEMO-TINY",
+          "assetName": "TINY Starfarer",
+          "assetType": "soul",
+          "sale": "REQ-00107",
+          "reason": "Sale proceeds"
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "soulId": "SOUL-DEMO-TINY",
+      "makerId": "MAKER-TINY",
+      "sourceVersion": 1,
+      "latestVersion": 2,
+      "v2": "REQ-00101",
+      "packId": "PACK-ARCHIVE",
+      "sellerPurchase": "REQ-00102",
+      "sellerPass": "PASS-00103",
+      "sellerWardrobe": [
+        "REQ-00104",
+        "REQ-00105"
+      ],
+      "listing": "REQ-00106",
+      "sale": "REQ-00107",
+      "buyerPurchase": "REQ-00108",
+      "buyerPass": "PASS-00109",
+      "buyerWardrobe": [
+        "REQ-00110",
+        "REQ-00111"
+      ],
+      "ownerEpoch": [
+        0,
+        1
+      ],
+      "equippedGear": "PACK-ARCHIVE",
+      "revision": 7,
+      "completeUsage": null,
+      "balances": {
+        "creator": 99.9,
+        "player": 95.94,
+        "nft": 100,
+        "buyer": 85.96
+      },
+      "earnings": [
+        {
+          "wallet": "creator",
+          "amount": 0.2,
+          "assetId": "SOUL-DEMO-TINY",
+          "assetName": "TINY Starfarer",
+          "assetType": "soul",
+          "sale": "REQ-00107",
+          "reason": "Maker royalty"
+        },
+        {
+          "wallet": "player",
+          "amount": 0.5,
+          "assetId": "SOUL-DEMO-TINY",
+          "assetName": "TINY Starfarer",
+          "assetType": "soul",
+          "sale": "REQ-00107",
+          "reason": "Soul creator royalty"
+        },
+        {
+          "wallet": "player",
+          "amount": 9.05,
+          "assetId": "SOUL-DEMO-TINY",
+          "assetName": "TINY Starfarer",
+          "assetType": "soul",
+          "sale": "REQ-00107",
+          "reason": "Sale proceeds"
+        }
+      ]
+    }
+  ]
+}
