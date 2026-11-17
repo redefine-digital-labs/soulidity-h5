@@ -94,3 +94,7 @@ C01 的补验用同一归档重跑「只购未附加」及「已附加未穿戴�
 ## Pack 与衣柜交割新规则
 
 设计提交 `7e4d2be` 确定付费 Pack 绑定现有 Soul、衣柜内装备连同当前穿戴交割，以及历史撤销装备的换手与重装边界。历史 `7ff6408` 保留原规则、回执、两轮结论。首轮集成与第二轮独立 Chrome 实跑均待新制品。新的两钱包用例、拒绝分支、明确数据和签收要求已登记。 [独立执行单](soul-dlc-acceptance.md) · [Drive 新规则页](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1974111704)
+
+### 重启后的付费 Pack 预检
+
+新执行单已对齐规则 `6942c3c` 与产品经理交接 `d02c692`。独立 390px 开发预检查到仅合格的自持 Soul 可购、另一个兼容 Soul 无法借用、取消恢复后同一请求只付一次、购后从同一入口穿戴并刷新，以及错钱包拒绝。之前的超时由独立脚本以链接查找实际按钮造成，已校正。集成工作版的 C01/C03 有试跑读回，正式第一轮和同一冻结包的独立第二轮待签收。 [开发预检与实拍](evidence/paid-pack-development-501b389/README.md) · [独立执行单](soul-dlc-acceptance.md)

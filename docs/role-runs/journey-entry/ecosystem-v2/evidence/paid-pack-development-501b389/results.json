@@ -1,0 +1,53 @@
+{
+  "commitOrBase": "d7345b14c284c4ea52817295fcef3f0bc0eea854",
+  "scope": "development-snapshot",
+  "appSha": "501b3891f381f45264e9d405d0291fb75505d683bf108721557759b9332ae0d5",
+  "origin": "http://127.0.0.1:51244/",
+  "chrome": "157.0.8103.79",
+  "utc": "2026-11-17T05:36:38.638Z",
+  "checks": {
+    "noSoulAndWrongWallet": "blocked without request or charge",
+    "purchase": {
+      "target": "SOUL-00102",
+      "other": "SOUL-00104",
+      "wallet": "Market Buyer",
+      "pack": "PACK-ARCHIVE",
+      "request": "REQ-00105",
+      "pass": "PASS-00106",
+      "amount": 4,
+      "balanceBefore": 99.8,
+      "balanceAfter": 95.8
+    },
+    "ownedPackEntry": {
+      "target": "SOUL-00102",
+      "appliedAfterRefresh": true
+    },
+    "walletIsolation": {
+      "originalPayer": "Market Buyer",
+      "deniedWallet": "OC Owner"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "01-pack-wrong-wallet.png",
+      "sha256": "ff52367ea61e447049b2f3cc0732a1aef80ab5f2dfc94c99b7b440eb3140649a",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-DEMO-TINY"
+    },
+    {
+      "file": "02-pack-purchase-receipt.png",
+      "sha256": "67cee3bc70e3507cb628e936bbe5ddf106533fa255cb662a2eed42e28d86928b",
+      "route": "#/request/REQ-00105"
+    },
+    {
+      "file": "03-pack-other-soul.png",
+      "sha256": "e834607e4ad6aa6c3d3b3d8b9400544feb85b26633c40df3a566a44239ff8bd2",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-00104"
+    },
+    {
+      "file": "04-pack-used-after-refresh.png",
+      "sha256": "9e31e46fd05156a5e472be48f280de1344b3b11f9453a0cfb138a9edd27427b2",
+      "route": "#/so/wardrobe/SOUL-00102/PACK-ARCHIVE"
+    }
+  ],
+  "errors": []
+}
