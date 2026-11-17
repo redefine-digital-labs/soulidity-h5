@@ -8,7 +8,7 @@
 | 可浏览入口与覆盖 | [index.html](index.html) · [coverage.md](coverage.md) · [桌面/手机设计图](screens/) |
 | 第一轮角色自审 | [audit-round-1.json](audit-round-1.json) 固定原型与主题、图稿指纹和每种视口的用例。自审另对照[角色清单](../../../ecosystem-roles/角色原型清单.md)与[发布证据](release-register.md)。 |
 | 第二轮独立复验 | `fa692e8` 的两轮均绑定原归档，18 项业务检查均通过。已修正文案的 `fbdcff8` 有发布侧全量复跑，待同包独立签收。 [两轮证据](pack-freeze-fa692e8.json) · [修正候选](pack-copy-candidate-fbdcff8.json) |
-| 发布结论 | **待集成统一候选和独立同包验收。** `fbdcff8` 通过购后文案，`9b91ed4` 通过手机入口。两项已在隔离构建同时验证。受控演示回退仅验证了 `fbdcff8` 与 `fa692e8`，旧模型 H5 `7ff6408` 禁止对新账本可写回退。正式官网与主网按工程待审路径签收。 [放行与回退审查](pack-release-review.md) |
+| 发布结论 | **统一候选 `0d5e420` 已冻结，待集成接收和独立同包验收。** 手机入口、购后文案、18 项业务和 20 项模型检查通过发布侧复跑。演示冷切回 `9b91ed4` 可保留原付费、穿戴和橱窗状态。正式官网与主网按工程待审路径签收。 [冻结证据](pack-showcase-candidate-0d5e420.json) · [放行与回退审查](pack-release-review.md) |
 
 ## 台账补丁建议
 
@@ -46,6 +46,6 @@
 
 本轮发布口径、双钱包对账和回退检查均落在 [Pack 发布审查](pack-release-review.md)。保留历史 `05c0cea`、私有部署 `e272e25` 及 `7ff6408` 原规则两轮。新版 `fa692e8` 两轮查同一归档，入账 13.37 demo USDC 与发布侧逐笔模型复验一致。 [历史读回](pack-freeze-provenance-2026-11-17.json) · [私有部署留档](historical-e272e25-readback.json) · [新版两轮证据](pack-freeze-fa692e8.json)
 
-- **集成 → 发布和独立验收。** 以同一最终候选收敛手机标签换行和购后样式提示。若同轮交橱窗，`9b91ed4` 可直接应用 [已购样式补丁](pack-owned-style-copy.patch)，两项在隔离构建已通过。若仅交 Pack，`fbdcff8` 可精确重建，另需合入 `00b5486` 的市场标签改动。记录最终归档、入口、七项指纹和首轮，由独立验收对同一归档重跑。 [交叉检查](pack-showcase-comparison-2026-11-17.json) · [重建工具](reproduce-pack-archive.py)
+- **集成 → 发布和独立验收。** 统一候选 `0d5e420` 取自橱窗 `9b91ed4`，已合入购后样式补丁和原验收状态的版本标注。从 [Git 源码包](pack-showcase-source-0d5e420.bundle) 取精确提交并登记接收的归档、入口和首轮。独立验收从同一归档重跑双钱包交割、购后样式、手机市场、C03 和关窗行为。Pack 单独交付时从 `fbdcff8` 合入 `00b5486` 的市场标签改动。 [统一冻结](pack-showcase-candidate-0d5e420.json) · [重建工具](reproduce-pack-archive.py)
 - **独立验收 → 发布。** 已收到同一冻结包回执，包含 A 买原 Pack、B 交割后继续使用、A 保留装备和原付款、旧报价拒绝、历史撤销及 320px 收纳变体。待文案修复重跑相应入口和相关业务。Drive 由独立验收任务维护。
-- **发布 / HARBOR。** 已复现 `7ff6408` 的重复扣款、原未知请求钱包入账、清掉穿戴和错误交割实例。保持旧模型对新账本止写。文案修正版 `fbdcff8` 和同模型的 `fa692e8` 已双向冷切，原付费与成交保留，另一只 Soul 的原请求只结算一次。正式官网可写切换依当前 ABI、原状态、原批准和证据。 [切换回执](pack-copy-rollback-fbdcff8.json)
+- **发布 / HARBOR。** 保持旧模型 `7ff6408` 对新账本止写。统一候选 `0d5e420` 的演示回退目标为 `9b91ed4`，双向冷切保留原账与橱窗，另一只 Soul 的原请求只结算一次。正式官网可写切换依当前 ABI、原状态、原批准和证据。 [统一候选切换回执](pack-showcase-rollback-0d5e420.json) · [Pack 历史切换回执](pack-copy-rollback-fbdcff8.json)
