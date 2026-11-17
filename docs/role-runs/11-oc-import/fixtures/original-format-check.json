@@ -1,0 +1,23 @@
+{
+  "baselineCommit": "0cfb60a29b2b378dd9fbf31970b324b2ef2e301e",
+  "harness": "output/user-guide-confirmed-ui/site-branches/?path=/import",
+  "browser": "156.0.8078.80",
+  "runs": [
+    {
+      "file": "keeper-original.md",
+      "mime": "text/markdown",
+      "accept": ".json,.md,.txt,.character,application/json,text/markdown,text/plain",
+      "parsedFields": 2,
+      "mappingReached": true,
+      "nestedField": null
+    },
+    {
+      "file": "keeper-original.character",
+      "mime": "application/octet-stream",
+      "accept": ".json,.md,.txt,.character,application/json,text/markdown,text/plain",
+      "parsedFields": 2,
+      "mappingReached": true,
+      "nestedField": "character.name"
+    }
+  ]
+}

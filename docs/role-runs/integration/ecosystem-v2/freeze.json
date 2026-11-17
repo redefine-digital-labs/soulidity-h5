@@ -1,0 +1,23 @@
+{
+  "commit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+  "branch": "codex/ecosystem-v2-integration",
+  "buildCommand": "npm run build",
+  "origin": "http://127.0.0.1:8931/",
+  "entry": "/journeys/index.html",
+  "ecosystemEntry": "/journeys/ecosystem/index.html",
+  "fingerprints": {
+    "app": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+    "manifest": "a46b3573b2923739ec11e451c32507e83846fffe0f41ff906bb005665604cfe2",
+    "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+    "ecosystemCatalog": "b58af9cbeb37b8d9914ef8c371c3dabe13b7d56b4ee6f36a746650c55dbee64b"
+  },
+  "archiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+  "archiveFileCount": 350,
+  "catalogFileCount": 307,
+  "fixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+  "releaseScope": "browser-local candidate",
+  "secondRound": "pending independent review"
+}

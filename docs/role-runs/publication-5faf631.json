@@ -1,0 +1,93 @@
+{
+  "productGit": "5faf63173df733a94d495a5dffab62f7324a3f4c",
+  "acceptance": {
+    "independent": "2660b31",
+    "product": "d95f5a9",
+    "roleJourneys": 18,
+    "productHandoffs": 15,
+    "report": "https://github.com/redefine-digital-labs/soulidity-h5/blob/2660b31/docs/role-runs/mobile-header-follow-up-round-2.md"
+  },
+  "project": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+  "url": "https://soulidity-18-role-journeys-h5.hixiaopai.chatgpt.site/journeys/index.html",
+  "access": {
+    "users": [
+      {
+        "role": "owner"
+      }
+    ],
+    "groups": 0,
+    "editors": 0,
+    "externalVisitors": 0,
+    "revision": 1
+  },
+  "prior": {
+    "version": "appgprj_6af1fbd9ecac8191b700c5cf045996ab~appgver_6bee98e7158081918441509fe3cc5bab",
+    "number": 1,
+    "sourceGit": "ea7badf2ae6b49ff6b15ab63647d3c9982b97c9b",
+    "deployment": "appgdep_6af1ff39767881918b448ff0fbcff161",
+    "status": "succeeded",
+    "publishedAt": "2026-11-09T17:14:04.834123+00:00"
+  },
+  "published": {
+    "version": "appgprj_6af1fbd9ecac8191b700c5cf045996ab~appgver_46954a5196808191bb21cd2c3ee94218",
+    "number": 2,
+    "sourceGit": "1c339ae6d870feb343ffb2b306cccb959750c2f5",
+    "deployment": "appgdep_6af21abfeba88191a5397dc234d4db0f",
+    "status": "succeeded",
+    "publishedAt": "2026-11-09T19:11:04.914401+00:00",
+    "storedArchive": {
+      "archive_format": "tar",
+      "content_hash": "sha256:de882e01bacc44406267ca7996b62d1e6c270b3455d67308b53a35b37c4002e7",
+      "size_bytes": 109004800,
+      "file_count": 800
+    }
+  },
+  "originalSite": {
+    "id": "appgprj_6af135775d548191bbc1cfe47e361d58",
+    "url": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site",
+    "versionBefore": 6,
+    "versionAfter": 6,
+    "access": {
+      "users": [
+        {
+          "role": "owner"
+        }
+      ],
+      "groups": 0,
+      "editors": 0,
+      "externalVisitors": 0,
+      "revision": 1
+    }
+  },
+  "browser": {
+    "liveEntry": "ChatGPT sign-in gate verified in the in-app browser",
+    "authenticatedMySouls": "The browser required a fresh sign-in. The two rounds exercised My Souls and the responsive menu on the identical frozen payload."
+  },
+  "github": {
+    "remote": "https://github.com/redefine-digital-labs/soulidity-h5.git",
+    "visibility": "PRIVATE",
+    "productBranch": "codex/journey-prototype-h5",
+    "auditBranch": "codex/journey-entry",
+    "auditHead": "2660b31",
+    "checkedUniqueBlobs": 523,
+    "credentialPatternMatches": 0,
+    "estimatedIncrementalPackBytes": 87238148,
+    "mainBefore": "aaa414b7acaf1e015b5869742c04631962ca0d4f"
+  },
+  "package": {
+    "productGit": "5faf63173df733a94d495a5dffab62f7324a3f4c",
+    "siteGit": "1c339ae6d870feb343ffb2b306cccb959750c2f5",
+    "freezeArchiveSha256": "45e3ae8e27c680a7534158f71bebd188470d5f52561f480c2ec9685ecfec6add",
+    "deploymentArchiveSha256": "254eb099045bc854346d716be70f2837789bf15ee61476e407e6f0aa302767c9",
+    "deploymentArchiveBytes": 96284557,
+    "matchedPayloadFiles": 799,
+    "hostingManifestSha256": "9831197ec11a3d3e1b50e01cc8b0872f9f2bf277ce7a9ca5a8ba533200c7a177",
+    "fingerprints": {
+      "app": "2d3f208240513a457884244cf4697c3ae5ec42f3aeb50d82c81689b011688873",
+      "theme": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+      "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+      "catalog": "230a550d01c1bcf618ee9739ed8747efc9dfa755845a750d8f149b02c9ca084e",
+      "manifest": "5871b498824c9069532e2a4bfad500b2b55db22f668efc4cd9d4cc5e6e5e548a"
+    }
+  }
+}
