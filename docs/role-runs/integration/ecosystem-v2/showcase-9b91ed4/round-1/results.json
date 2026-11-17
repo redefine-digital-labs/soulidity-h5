@@ -1,0 +1,221 @@
+{
+  "origin": "http://127.0.0.1:8771/",
+  "fingerprints": {
+    "app": "46b92c89f09593bd2a0947990e15440daaaa0ad8f898cfd88727622510518c6c",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "6afbe9e89dce54080233b2b5b122184aecc9898a566a1beaeb4211421eed8cb0",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "8e3e8069be014e62f757240731ea2de6f78a9f835dba82baaf2e1fe06c0f548c"
+  },
+  "results": [
+    {
+      "id": "01-visitor",
+      "passed": true,
+      "entry": "/?journey=01-visitor#/so/market",
+      "readback": {
+        "setUp": "SOUL-WAYFINDER",
+        "inherited": "SOUL-DEMO-PREVIEW",
+        "owner": "buyer",
+        "showcase": {
+          "previewReadOnly": true,
+          "ownerToggle": true,
+          "closedOnTransfer": true,
+          "relist": "REQ-00106"
+        }
+      }
+    },
+    {
+      "id": "02-uploader",
+      "passed": true,
+      "entry": "/?journey=02-uploader#/so/create/create",
+      "readback": {
+        "soul": "SOUL-00102",
+        "source": "MAKER-00104",
+        "activation": "REQ-00106",
+        "product": "PRODUCT-00108",
+        "item": "ITEM-00110"
+      }
+    },
+    {
+      "id": "03-maker",
+      "passed": true,
+      "entry": "/?journey=03-maker#/ac/studio",
+      "readback": {
+        "maker": "MAKER-TINY",
+        "version": 2,
+        "paidAccess": "REQ-00102",
+        "completedV2": "SOUL-00104",
+        "oldSoul": "SOUL-DEMO-TINY",
+        "oldSoulVersion": 1,
+        "v1Pack": "PACK-ARCHIVE",
+        "v2Pack": "PACK-00106",
+        "versionItems": [
+          "ITEM-00110",
+          "ITEM-00114"
+        ],
+        "privateReceipt": "wallet-gated"
+      }
+    },
+    {
+      "id": "04-player",
+      "passed": true,
+      "entry": "/?journey=04-player#/ac/player/MAKER-TINY/v1",
+      "readback": {
+        "soul": "SOUL-00102",
+        "pass": "PASS-00104",
+        "purchase": "REQ-00103"
+      }
+    },
+    {
+      "id": "05-item-author",
+      "passed": true,
+      "entry": "/?journey=05-item-author#/ac/items/MAKER-TINY/v1",
+      "readback": {
+        "product": "PRODUCT-00102",
+        "item": "ITEM-00104",
+        "controller": "buyer",
+        "recipient": "player"
+      }
+    },
+    {
+      "id": "07-wearer",
+      "passed": true,
+      "entry": "/?journey=07-wearer#/so/wardrobe/SOUL-DEMO-TINY",
+      "readback": {
+        "soulId": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "08-pack-author",
+      "passed": true,
+      "entry": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+      "readback": {
+        "packId": "PACK-00102",
+        "pass": "PASS-00106",
+        "soul": "SOUL-00104"
+      }
+    },
+    {
+      "id": "09-resale",
+      "passed": true,
+      "entry": "/?journey=09-resale#/so/market",
+      "readback": {
+        "stale": "REQ-00101",
+        "current": "REQ-00103",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "10-oc-grow",
+      "passed": true,
+      "entry": "/?journey=10-oc-grow#/so/create/create",
+      "readback": {
+        "soul": "SOUL-00102",
+        "source": "MAKER-00109",
+        "loadout": "LOOK-00112"
+      }
+    },
+    {
+      "id": "11-oc-import",
+      "passed": true,
+      "entry": "/?journey=11-oc-import#/so/create/import",
+      "readback": {
+        "soul": "SOUL-00102"
+      }
+    },
+    {
+      "id": "12-nft-join",
+      "passed": true,
+      "entry": "/?journey=12-nft-join#/so/create/join",
+      "readback": {
+        "soul": "SOUL-00102",
+        "nft": "NFT-STARFARER-001"
+      }
+    },
+    {
+      "id": "13-collection-author",
+      "passed": true,
+      "entry": "/?journey=13-collection-author#/so/create/collection",
+      "readback": {
+        "collectionId": "COLL-00102",
+        "members": [
+          "SOUL-00103",
+          "SOUL-00104"
+        ]
+      }
+    },
+    {
+      "id": "14-collection-right",
+      "passed": true,
+      "entry": "/?journey=14-collection-right#/so/collection/COLL-ARCHIVE",
+      "readback": {
+        "right": "COLL-ARCHIVE",
+        "withdrawn": 0.6
+      }
+    },
+    {
+      "id": "15-memory-collaborator",
+      "passed": true,
+      "entry": "/?journey=15-memory-collaborator#/so/soul/SOUL-WAYFINDER/access",
+      "readback": {
+        "soul": "SOUL-WAYFINDER",
+        "memories": 2
+      }
+    },
+    {
+      "id": "16-content-reader",
+      "passed": true,
+      "entry": "/?journey=16-content-reader#/so/soul/SOUL-WAYFINDER/character",
+      "readback": {
+        "request": "REQ-00101",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "17-component-trader",
+      "passed": true,
+      "entry": "/?journey=17-component-trader#/so/market/components",
+      "readback": {
+        "item": "ITEM-BODY-B",
+        "soul": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": true,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "readback": {
+        "soul": "SOUL-DEMO-TINY",
+        "second": "SOUL-00102",
+        "packId": "PACK-ARCHIVE",
+        "pass": "PASS-00104",
+        "purchaseId": "REQ-00103",
+        "firstListing": "REQ-00117",
+        "listing": "REQ-00121",
+        "stale": "REQ-00118",
+        "sale": "REQ-00122",
+        "worn": "ITEM-BODY-B",
+        "stored": "ITEM-GEAR-C",
+        "returned": "ITEM-00113",
+        "walletOnly": "ITEM-00115",
+        "proceeds": 13.37
+      }
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "readback": {
+        "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+        "productId": "PRODUCT-00102",
+        "itemId": "ITEM-00105",
+        "soulId": "SOUL-DEMO-TINY",
+        "revoke": "REQ-00108",
+        "listing": "REQ-00109",
+        "sale": "REQ-00110",
+        "receivedSameWornItem": true,
+        "storedThenReturned": true
+      }
+    }
+  ],
+  "faults": []
+}
