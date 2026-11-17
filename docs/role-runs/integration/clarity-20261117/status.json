@@ -37,7 +37,9 @@
     "caseCommit": "fcb7809ff956417e2d3b1ef5529902b97dc59ff7",
     "cases": 22,
     "report": "candidate-2/round-2/report.json",
-    "independentOrigin": "http://127.0.0.1:8982/"
+    "independentOrigin": "http://127.0.0.1:8982/",
+    "evidenceCommit": "b1205c1337afb6edfbfa4b05bb1b1aac8fbc8d73",
+    "acceptanceLedger": "https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1772026117"
   },
   "publication": {
     "status": "authorized-two-round-passed-freeze",
