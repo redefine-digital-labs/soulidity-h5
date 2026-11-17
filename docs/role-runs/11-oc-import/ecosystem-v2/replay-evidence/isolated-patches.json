@@ -1,0 +1,158 @@
+{
+  "buildKind": "isolated-app-override",
+  "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "ruleCommit": "6942c3c",
+  "baseArchiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+  "served": {
+    "app": "c0ec89aae11f40b64235f2d9c196233e213e6b307b568d759dd3c868d73f4869",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+    "manifest": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da",
+    "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+    "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8"
+  },
+  "browser": "157.0.8103.79",
+  "roleEntry": "http://127.0.0.1:18843/journeys/index.html#11-oc-import",
+  "runs": [
+    {
+      "scenario": "json-handoff",
+      "width": 1440,
+      "passed": true,
+      "failedChecks": [],
+      "readback": {
+        "checks": {
+          "invalidSourceDisablesContinue": true,
+          "multiRowCsvRejected": true,
+          "reviewShowsMapping": true,
+          "deliveryShowsStyleName": true
+        },
+        "importRequest": "REQ-00101",
+        "originalSignedRef": "REQ-00101/2/1",
+        "issueReceipts": [
+          {
+            "ref": "REQ-00101/1/1",
+            "amount": 0.04
+          },
+          {
+            "ref": "REQ-00101/2/1",
+            "amount": 0.06
+          }
+        ],
+        "soulId": "SOUL-00102",
+        "stateId": "STATE-00102",
+        "wardrobeSetup": "#/so/wardrobe-setup/SOUL-00102",
+        "wardrobeRequest": "REQ-00103",
+        "listing": "#/so/soul/SOUL-00102",
+        "listingRequests": [
+          "REQ-00106",
+          "REQ-00107",
+          "REQ-00108"
+        ],
+        "saleRequest": "REQ-00109",
+        "source": "MAKER-00104",
+        "sourceController": "player",
+        "release": 1,
+        "epoch": 1,
+        "revision": 4,
+        "deliveryCopy": "Soul delivery\nWardrobe\nPermanently enabled\nPaid Packs\nNone\nWardrobe Items\nNone\nCurrent appearance\nLantern signal · Amber signal",
+        "sellerProceeds": 9.75,
+        "balances": {
+          "creator": 100,
+          "player": 99.72,
+          "nft": 100,
+          "buyer": 89.98
+        }
+      },
+      "screenshots": [
+        "json-handoff-seller-delivery-1440.jpg",
+        "json-handoff-buyer-delivery-1440.jpg",
+        "json-handoff-original-receipt-after-equip-1440.jpg"
+      ]
+    },
+    {
+      "scenario": "json-handoff",
+      "width": 390,
+      "passed": true,
+      "failedChecks": [],
+      "readback": {
+        "checks": {
+          "invalidSourceDisablesContinue": true,
+          "multiRowCsvRejected": true,
+          "reviewShowsMapping": true,
+          "deliveryShowsStyleName": true
+        },
+        "importRequest": "REQ-00101",
+        "originalSignedRef": "REQ-00101/2/1",
+        "issueReceipts": [
+          {
+            "ref": "REQ-00101/1/1",
+            "amount": 0.04
+          },
+          {
+            "ref": "REQ-00101/2/1",
+            "amount": 0.06
+          }
+        ],
+        "soulId": "SOUL-00102",
+        "stateId": "STATE-00102",
+        "wardrobeSetup": "#/so/wardrobe-setup/SOUL-00102",
+        "wardrobeRequest": "REQ-00103",
+        "listing": "#/so/soul/SOUL-00102",
+        "listingRequests": [
+          "REQ-00106",
+          "REQ-00107",
+          "REQ-00108"
+        ],
+        "saleRequest": "REQ-00109",
+        "source": "MAKER-00104",
+        "sourceController": "player",
+        "release": 1,
+        "epoch": 1,
+        "revision": 4,
+        "deliveryCopy": "Soul delivery\nWardrobe\nPermanently enabled\nPaid Packs\nNone\nWardrobe Items\nNone\nCurrent appearance\nLantern signal · Amber signal",
+        "sellerProceeds": 9.75,
+        "balances": {
+          "creator": 100,
+          "player": 99.72,
+          "nft": 100,
+          "buyer": 89.98
+        }
+      },
+      "screenshots": [
+        "json-handoff-bad-replacement-390.jpg",
+        "json-handoff-multi-row-csv-390.jpg",
+        "json-handoff-issue-preview-390.jpg",
+        "json-handoff-reloaded-unknown-390.jpg",
+        "json-handoff-inherited-amber-390.jpg"
+      ]
+    },
+    {
+      "scenario": "csv-recovery",
+      "width": 390,
+      "passed": true,
+      "failedChecks": [],
+      "readback": {
+        "importRequest": "REQ-00101",
+        "originalSignedRef": "REQ-00101/2/1",
+        "receiptRefs": [
+          "REQ-00101/1/1",
+          "REQ-00101/2/1"
+        ],
+        "soulId": "SOUL-00102",
+        "stateId": "STATE-00102",
+        "source": "lantern-keeper.csv",
+        "mapping": {
+          "character_title": "name",
+          "short_bio": "description",
+          "world_note": ""
+        }
+      },
+      "screenshots": [
+        "csv-recovery-restored-original-request-390.jpg",
+        "csv-recovery-readback-390.jpg"
+      ]
+    }
+  ],
+  "passed": true
+}

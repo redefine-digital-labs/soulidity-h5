@@ -53,9 +53,9 @@ export const scenes = {
     actions:[['Map CSV fields','mapping-csv'],['Change source','upload']],
   },
   'csv-multi': {
-    id:'S03.02-b', title:'Choose one character', basis:design,
-    body:'文件含多个角色。当前 H5 仅使用第一条数据行。目标要求明确选择目标行或先拆成单角色文件。',
-    rows:[['Source file','two-characters.csv'],['Data rows','2'],['Target','未选择']],
+    id:'S03.02-b', title:'Import one character at a time', basis:design,
+    body:'文件含两条角色数据。拆成各有一行角色数据的 CSV，再上传要导入的那份文件。',
+    rows:[['Rejected file','two-characters.csv'],['Current source','空']],
     disabled:'Continue', actions:[['上传单行文件','csv'],['Change source','upload']],
   },
   format: {

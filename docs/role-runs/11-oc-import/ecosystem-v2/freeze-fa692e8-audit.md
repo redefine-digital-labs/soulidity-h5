@@ -25,3 +25,31 @@
 - **C03，390px 与 320px。** 历史撤销的 **06 C03 Revocation Signal · ITEM-00105** 实装时列为 Worn 并显示在 Current appearance。先卸下后交割的变体列为 Stored，Current appearance 保留原基础外观。两种报价和各自成交回执的名称、状态吻合。买家收原 Item，卸装后仍禁止重装。[390 买方报价](import-patch-evidence/delivery-labels/C03-buyer-worn-delivery.jpg) · [320 买方报价](import-patch-evidence/delivery-labels/C03-stored-buyer-quote-320.jpg) · [320 读回](import-patch-evidence/delivery-labels/c03-stored.json)
 
 角色 11 的问题关闭仍需共享集成纳入补丁、用新版完整冻结包复跑并由独立验收登记。同源旧对象的 S04 写入和旧交易查询仍依赖真实的原对象、操作及权限证据。
+
+## 独立复跑命令
+
+准备集成同批交付的 `freeze.json` 与完整归档。核对归档 SHA-256，解到新目录，用回环端口提供静态页面。归档文件数和 HTTP 指纹也可用验收仓内的读取脚本校验。[验收归档校验脚本](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b45/docs/role-runs/journey-entry/ecosystem-v2/verify-dlc-freeze.py) · [本次归档校验](replay-evidence/archive-readback.json)
+
+```sh
+freeze_dir=/absolute/path/to/freeze
+role11_site=$(mktemp -d)
+(
+  cd "$freeze_dir" &&
+  jq -r '"\(.archiveSha256)  \(.archive)"' freeze.json | shasum -a 256 -c -
+) &&
+tar -xzf "$freeze_dir/preview.tar.gz" -C "$role11_site" &&
+python3 -m http.server 18842 --bind 127.0.0.1 --directory "$role11_site"
+```
+
+另开终端，在角色仓库根目录用已安装的 Playwright 与 Chrome 运行。为三条用例使用全新的浏览器会话，并指定一个尚未建立的输出目录。
+
+```sh
+node docs/role-runs/11-oc-import/ecosystem-v2/replay-frozen.mjs \
+  --freeze /absolute/path/to/freeze/freeze.json \
+  --origin http://127.0.0.1:18842/ \
+  --output /tmp/role11-next-freeze
+```
+
+脚本在打开浏览器前校对七项 HTTP 指纹，触达角色目录实际 H5 入口。JSON 线在 1440 与 390 完成换档、原请求、同 Soul 交割和回执再读，390 会话另在 320 检查衣柜按钮。CSV 线在 390 导出 1/2 未知请求，另开浏览器会话拒绝错钱包和错口令，再恢复、查询、发行并读回原映射及内容。任一失败返回 1，业务结果与截图写入 `--output`。原 `fa692e8` 的 JSON 主线完整跑完并记录四项失败，CSV 冷恢复通过。[复跑脚本](replay-frozen.mjs) · [原包复跑](replay-evidence/fa692e8.json) · [冷恢复原请求](replay-evidence/csv-recovery-restored-original-request-390.jpg) · [CSV 发行后读回](replay-evidence/csv-recovery-readback-390.jpg)
+
+补丁诊断在原归档的副本只替换 `app.js`，再给命令传 `--diagnostic-app-sha` 和实际新散列。报告标记 `isolated-app-override`。本次隔离构建三条均通过。正式候选使用自己的归档和清单直接执行。[隔离复跑](replay-evidence/isolated-patches.json)
