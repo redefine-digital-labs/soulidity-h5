@@ -1,0 +1,20 @@
+{
+  "origin": "http://127.0.0.1:52917/",
+  "fingerprints": {
+    "app": "34e357f04a1280b1dba6e70c6fdaaf9b8c8ae033516527e140ac27db56a43762",
+    "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+    "entry": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+    "catalog": "a16d07e9ab4b1f9de7e539be240b3b4e9137bf04a32223176df32d47fc66cf0c",
+    "manifest": "628ac332bcba53432d972e81deb5543eb5f72397a12ac0a0b7e06e887766d077"
+  },
+  "results": [
+    {
+      "id": "09-resale",
+      "passed": false,
+      "entry": "/?journey=09-resale#/so/market",
+      "error": "locator.selectOption: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Simulated wallet response', { exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <select aria-label=\"Simulated wallet response\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "at": "http://127.0.0.1:52917/#/request/REQ-00103"
+    }
+  ],
+  "faults": []
+}

@@ -1,0 +1,261 @@
+{
+  "base": "http://127.0.0.1:8912/",
+  "date": "2026-11-17",
+  "source": "5b86317",
+  "playerContinuation": "6b1eb3a · resultLinks only",
+  "fingerprints": {
+    "app.js": "fbe7d0ece7f3fd0fa0efcf558e7bf9f0975e8f8155badd21e7a38239df47b8e2",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020"
+  },
+  "cases": [
+    {
+      "width": 1440,
+      "journey": "Market → Pack → create → Complete → original Pack → separate purchase → available Pack styles → try-on → save → refresh",
+      "soul": "SOUL-00102",
+      "complete": "REQ-00101",
+      "purchase": "REQ-00103",
+      "pass": "PASS-00104",
+      "balance": 95.88,
+      "revision": 3
+    },
+    {
+      "width": 390,
+      "journey": "Market → Pack → create → Complete → original Pack → separate purchase → available Pack styles → try-on → save → refresh",
+      "soul": "SOUL-00102",
+      "complete": "REQ-00101",
+      "purchase": "REQ-00103",
+      "pass": "PASS-00104",
+      "balance": 95.88,
+      "revision": 3
+    },
+    {
+      "fixture": "version",
+      "next": "Create a compatible Soul",
+      "noPurchase": true
+    },
+    {
+      "fixture": "wardrobe",
+      "next": "Set up wardrobe",
+      "noPurchase": true
+    },
+    {
+      "fixture": "listed",
+      "next": "Manage listing",
+      "noPurchase": true
+    },
+    {
+      "fixture": "holder",
+      "next": "Switch wallet",
+      "noPurchase": true
+    },
+    {
+      "fixture": "parts",
+      "next": "Find a compatible Soul",
+      "noPurchase": true
+    },
+    {
+      "kind": "FREE",
+      "walletAccess": true
+    },
+    {
+      "kind": "INCLUDED_WITH_MAKER",
+      "walletAccess": true
+    },
+    {
+      "acquisition": "REQ-00101",
+      "target": "SOUL-DEMO-TINY",
+      "continuation": "/so/pack/PACK-ARCHIVE/SOUL-DEMO-TINY",
+      "fixture": "OC Owner Starfarer listed at 8"
+    }
+  ],
+  "screens": {
+    "01-disconnected-1440.jpg": {
+      "sha256": "1f25f5a346d87f54ef1156454ca1039012fe1d1a680abc710b1d4d8e4bf1380a",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "02-no-soul-1440.jpg": {
+      "sha256": "6431068caed13d2e166fa0ebc29b8ef29695981891140f129d00e65a3b9877cb",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "03-complete-1440.jpg": {
+      "sha256": "35049d496f49af4af33cc6178db96b8f616e9ed288e608d823724573bda19c3d",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "04-target-1440.jpg": {
+      "sha256": "26b0351c069d201a1aeab9b62599346129d83970640cfb079dff1afab277d3df",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "05-try-on-1440.jpg": {
+      "sha256": "5be6833251cdcfc3d2def19398eca01200f40dce95041177db83f99d82335826",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "06-saved-1440.jpg": {
+      "sha256": "731862ad3c1f418f684f7fbc0a0a3e2fb4cce8920cfb34bf425bdf0deaf77b38",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "01-disconnected-390.jpg": {
+      "sha256": "bb59c9ace91eb94bf2edc3a05579116fc262d2441a1d9e8215682867eb039e7a",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "02-no-soul-390.jpg": {
+      "sha256": "1f1f9643199ecf6977b4f8b72ef03cbfe9adaa5a89a8cef852e80e049b6f86d3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "03-complete-390.jpg": {
+      "sha256": "c659884149d20fe1318ff5b98cb48812aed2328b7750832d6bbcdbafd494fa13",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "04-target-390.jpg": {
+      "sha256": "bb8ef91ecb34bda4d50ec192fa3173800b2517ab9b424441b1252ce13615b08b",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "05-try-on-390.jpg": {
+      "sha256": "9a61817008d97a34ab7d9ee5b12147441336a3f98bc65dd4197888d961a1bf38",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "06-saved-390.jpg": {
+      "sha256": "86f3f1d1279ab835586ec1ce00e9a74d724dc65a11d62973615c89a0aadf3347",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "01-disconnected-320.jpg": {
+      "sha256": "1030b19981b49c1d836381019cf5e6329b37277f81a3991383f1896e48761779",
+      "viewport": {
+        "width": 320,
+        "height": 720
+      }
+    },
+    "02-no-soul-320.jpg": {
+      "sha256": "05473092627d630e95ed06acde6822946c026a8f99758d31b937921c199cfe26",
+      "viewport": {
+        "width": 320,
+        "height": 720
+      }
+    },
+    "07-version.jpg": {
+      "sha256": "df814ec749399b32b76d54d1a996fe15534d17704970337d9ec6721e5f7c7b81",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-wardrobe.jpg": {
+      "sha256": "c23d242863a97e9f48a716103f3509cae0b7805765de5123e699b0cbcf1539ac",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-listed.jpg": {
+      "sha256": "fcbcf869ed056a7b21ca30012c3dff626102e8886dcbe83570d18a70b3ddb560",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-holder.jpg": {
+      "sha256": "5bb41818c95e7898f122df889ed5b7c12b25bee0eda92539e8b0cab30c15de68",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-parts.jpg": {
+      "sha256": "b3e9d6b0f50cdf12daa9e9e3eb0c960fb8a4f8300158a5ecab429309609060b6",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "07-version-390.jpg": {
+      "sha256": "a324403b153441b233c3aca45ba230dc4da205217b48c38be65b190699c49f4b",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-wardrobe-390.jpg": {
+      "sha256": "75ad62e3d8ad6244d70931b76f08fedd95c4c337db5c65e453edf03af5fbbda8",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-listed-390.jpg": {
+      "sha256": "7a3ad32e37ea6eed72a9aae46ba144771fe26450d69f56ad0413b73e231af70f",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-holder-390.jpg": {
+      "sha256": "040156dae5a71c3c2d3556b9095dc93b2ad4743d214236fba6ebd645711b6c07",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-parts-390.jpg": {
+      "sha256": "d9f6e891db3fcdbae7e6b24f11eb0434ab701bb0f17bc62a81065a74affc8e94",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "08-separate-souls.jpg": {
+      "sha256": "2689d0a6cff120bd4b9170f9c1711914b8cf36aa802931060f02ea90dcddc1de",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "09-received-soul.jpg": {
+      "sha256": "ccf00c33261c0cdb37702d30bd31ba2f0b6d914792fbd954a4d5f1d4879b992c",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  },
+  "errors": [],
+  "chrome": "157.0.8103.79",
+  "codeBase": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "roleCode": "5b86317",
+  "playerOverlay": "04-result-links.patch, extracted from 6b1eb3a"
+}

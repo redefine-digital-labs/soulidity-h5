@@ -326,7 +326,7 @@ export function PackOffer({ id, market = false, targetId }) {
       <Row><Badge color="teal">{accessLabels[kind]}</Badge>{owned && <Badge color="success">Access held</Badge>}{pack.offerPaused && <Badge color="gold">New claims paused</Badge>}</Row>
       <Meta rows={[[ 'Maker',maker?.data.name + ' · V' + (pack.makerVersion || 1)],['Creator',roles[pack.creator].name],['One-time access',currency(pack.price)],
         ...(paid ? [['Purchase target','One existing Soul']] : [['Player Complete',completionLabels[policy.mode]]]),...(!paid && policy.price ? [['Per-Complete fee',currency(policy.price)]] : []),...(!paid && policy.freeQuota ? [['Free completions left',Math.max(0,policy.freeQuota-completed)]] : []),
-        ...(!paid && policy.totalCap ? [['Total completion cap',policy.totalCap]] : []),...(!paid && pass ? [['Your Pack pass',pass.id]] : [])]}/>
+        ...(!paid && policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])]}/>
       {paid && <>
         <Notice>Buy this Pack once for one compatible Soul you hold. It stays with that Soul when sold. Choose its styles in the wardrobe after purchase.</Notice>
         {!app.state.connected ? <>

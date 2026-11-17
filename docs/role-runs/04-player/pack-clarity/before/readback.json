@@ -1,0 +1,225 @@
+{
+  "origin": "http://127.0.0.1:8963/",
+  "appSha256": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+  "baseline": true,
+  "browser": "157.0.8103.79",
+  "fixtureSource": "initialState with explicit gate and acquisition variations",
+  "rows": [
+    {
+      "kind": "disconnected",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "no-soul",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-maker",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-version",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "no-wardrobe",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "fixed-slot",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "listed",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-holder",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "free",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "included",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "acquire",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "acquire-inherited",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "disconnected",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "no-soul",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-maker",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-version",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "no-wardrobe",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "fixed-slot",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "listed",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-holder",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "free",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "included",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "acquire",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "acquire-inherited",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "disconnected",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "no-soul",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-maker",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-version",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "no-wardrobe",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "fixed-slot",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "listed",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "wrong-holder",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "free",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "included",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "acquire",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    },
+    {
+      "kind": "acquire-inherited",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "fixture": true
+    }
+  ]
+}

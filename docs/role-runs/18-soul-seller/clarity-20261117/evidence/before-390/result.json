@@ -1,0 +1,54 @@
+{
+  "before": true,
+  "width": 390,
+  "origin": "http://127.0.0.1:8841/",
+  "appHash": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+  "purchase": "REQ-00101",
+  "pass": "PASS-00102",
+  "first": "REQ-00113",
+  "delist": "REQ-00114",
+  "returned": "REQ-00115",
+  "returnedId": "ITEM-00111",
+  "listing": "REQ-00116",
+  "sale": "REQ-00117",
+  "withdrawal": "REQ-00118",
+  "sellerEarnings": 13.37,
+  "delivery": {
+    "revision": 7,
+    "epoch": 0,
+    "items": [
+      {
+        "id": "ITEM-BODY-B",
+        "name": "Arctic Vanguard B",
+        "bound": false,
+        "position": "body"
+      },
+      {
+        "id": "ITEM-GEAR-C",
+        "name": "Expedition Gear C",
+        "bound": false,
+        "position": null
+      }
+    ],
+    "passes": [
+      {
+        "id": "PASS-00102",
+        "packId": "PACK-ARCHIVE",
+        "name": "Archive Expedition Pack"
+      }
+    ],
+    "worn": [
+      {
+        "id": "body",
+        "part": "Body",
+        "selection": "ITEM-BODY-B"
+      },
+      {
+        "id": "gear",
+        "part": "Gear",
+        "selection": "PACK-ARCHIVE"
+      }
+    ]
+  },
+  "faults": []
+}

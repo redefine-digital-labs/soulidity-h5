@@ -1,0 +1,429 @@
+{
+  "origin": "http://127.0.0.1:52917/",
+  "appSha256": "34e357f04a1280b1dba6e70c6fdaaf9b8c8ae033516527e140ac27db56a43762",
+  "baseline": false,
+  "browser": "157.0.8103.79",
+  "fixtureSource": "initialState with explicit gate and acquisition variations",
+  "rows": [
+    {
+      "kind": "disconnected",
+      "width": 1440,
+      "message": "Connect your wallet to choose a Soul for this Pack.",
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "next": [
+        "+ New",
+        "Connect demo wallet",
+        "Demo controls",
+        "Connect wallet"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "no-soul",
+      "width": 1440,
+      "message": "You have no Souls in this wallet. Create or buy a compatible Soul before purchasing this Pack.",
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "next": [
+        "+ New",
+        "Market Buyer",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "wrong-maker",
+      "width": 1440,
+      "message": "This Soul comes from a different Maker.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "+ New",
+        "Market Buyer",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "wrong-version",
+      "width": 1440,
+      "message": "This Soul uses V2. This Pack requires V1.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "+ New",
+        "Market Buyer",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "no-wardrobe",
+      "width": 1440,
+      "message": "This Soul has no enabled wardrobe.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "+ New",
+        "Market Buyer",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "fixed-slot",
+      "width": 1440,
+      "message": "This wardrobe has no compatible gear slot.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "+ New",
+        "Market Buyer",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "listed",
+      "width": 1440,
+      "delisted": "REQ-00101",
+      "soul": "SOUL-PACK-GATE",
+      "returnedToPack": true
+    },
+    {
+      "kind": "wrong-holder",
+      "width": 1440,
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "+ New",
+        "Market Buyer",
+        "Demo controls",
+        "Switch wallet",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "free",
+      "width": 1440,
+      "request": "REQ-00101",
+      "amount": 0,
+      "walletAccess": true
+    },
+    {
+      "kind": "included",
+      "width": 1440,
+      "request": "REQ-00101",
+      "amount": 2,
+      "walletAccess": true
+    },
+    {
+      "kind": "acquire",
+      "width": 1440,
+      "soul": "SOUL-PACK-GATE",
+      "sale": "REQ-00101",
+      "packPurchaseCount": 1,
+      "pass": "PASS-00103",
+      "worn": "PACK-ARCHIVE",
+      "balance": 81.98,
+      "saveFee": 0.02
+    },
+    {
+      "kind": "acquire-inherited",
+      "width": 1440,
+      "soul": "SOUL-PACK-GATE",
+      "sale": "REQ-00101",
+      "packPurchaseCount": 0,
+      "pass": "PASS-INHERITED-GATE",
+      "worn": "PACK-ARCHIVE",
+      "balance": 85.98,
+      "saveFee": 0.02
+    },
+    {
+      "kind": "disconnected",
+      "width": 390,
+      "message": "Connect your wallet to choose a Soul for this Pack.",
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "next": [
+        "Connect demo wallet",
+        "Open menu",
+        "Demo controls",
+        "Connect wallet"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "no-soul",
+      "width": 390,
+      "message": "You have no Souls in this wallet. Create or buy a compatible Soul before purchasing this Pack.",
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "wrong-maker",
+      "width": 390,
+      "message": "This Soul comes from a different Maker.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "wrong-version",
+      "width": 390,
+      "message": "This Soul uses V2. This Pack requires V1.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "no-wardrobe",
+      "width": 390,
+      "message": "This Soul has no enabled wardrobe.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "fixed-slot",
+      "width": 390,
+      "message": "This wardrobe has no compatible gear slot.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "listed",
+      "width": 390,
+      "delisted": "REQ-00101",
+      "soul": "SOUL-PACK-GATE",
+      "returnedToPack": true
+    },
+    {
+      "kind": "wrong-holder",
+      "width": 390,
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Switch wallet",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "free",
+      "width": 390,
+      "request": "REQ-00101",
+      "amount": 0,
+      "walletAccess": true
+    },
+    {
+      "kind": "included",
+      "width": 390,
+      "request": "REQ-00101",
+      "amount": 2,
+      "walletAccess": true
+    },
+    {
+      "kind": "acquire",
+      "width": 390,
+      "soul": "SOUL-PACK-GATE",
+      "sale": "REQ-00101",
+      "packPurchaseCount": 1,
+      "pass": "PASS-00103",
+      "worn": "PACK-ARCHIVE",
+      "balance": 81.98,
+      "saveFee": 0.02
+    },
+    {
+      "kind": "acquire-inherited",
+      "width": 390,
+      "soul": "SOUL-PACK-GATE",
+      "sale": "REQ-00101",
+      "packPurchaseCount": 0,
+      "pass": "PASS-INHERITED-GATE",
+      "worn": "PACK-ARCHIVE",
+      "balance": 85.98,
+      "saveFee": 0.02
+    },
+    {
+      "kind": "disconnected",
+      "width": 320,
+      "message": "Connect your wallet to choose a Soul for this Pack.",
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "next": [
+        "Connect demo wallet",
+        "Open menu",
+        "Demo controls",
+        "Connect wallet"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "no-soul",
+      "width": 320,
+      "message": "You have no Souls in this wallet. Create or buy a compatible Soul before purchasing this Pack.",
+      "route": "#/so/pack/PACK-ARCHIVE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "wrong-maker",
+      "width": 320,
+      "message": "This Soul comes from a different Maker.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "wrong-version",
+      "width": 320,
+      "message": "This Soul uses V2. This Pack requires V1.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "no-wardrobe",
+      "width": 320,
+      "message": "This Soul has no enabled wardrobe.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "fixed-slot",
+      "width": 320,
+      "message": "This wardrobe has no compatible gear slot.",
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "listed",
+      "width": 320,
+      "delisted": "REQ-00101",
+      "soul": "SOUL-PACK-GATE",
+      "returnedToPack": true
+    },
+    {
+      "kind": "wrong-holder",
+      "width": 320,
+      "route": "#/so/pack/PACK-ARCHIVE/SOUL-PACK-GATE",
+      "next": [
+        "Market Buyer",
+        "Open menu",
+        "Demo controls",
+        "Switch wallet",
+        "Create a compatible Soul",
+        "Find a compatible Soul"
+      ],
+      "noRequests": true
+    },
+    {
+      "kind": "free",
+      "width": 320,
+      "request": "REQ-00101",
+      "amount": 0,
+      "walletAccess": true
+    },
+    {
+      "kind": "included",
+      "width": 320,
+      "request": "REQ-00101",
+      "amount": 2,
+      "walletAccess": true
+    },
+    {
+      "kind": "acquire",
+      "width": 320,
+      "soul": "SOUL-PACK-GATE",
+      "sale": "REQ-00101",
+      "packPurchaseCount": 1,
+      "pass": "PASS-00103",
+      "worn": "PACK-ARCHIVE",
+      "balance": 81.98,
+      "saveFee": 0.02
+    },
+    {
+      "kind": "acquire-inherited",
+      "width": 320,
+      "soul": "SOUL-PACK-GATE",
+      "sale": "REQ-00101",
+      "packPurchaseCount": 0,
+      "pass": "PASS-INHERITED-GATE",
+      "worn": "PACK-ARCHIVE",
+      "balance": 85.98,
+      "saveFee": 0.02
+    }
+  ]
+}

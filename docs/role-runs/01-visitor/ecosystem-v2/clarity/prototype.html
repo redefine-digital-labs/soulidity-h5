@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pack 首次进入 · 前后对照</title>
+<style>
+:root{color-scheme:dark;background:#100c20;color:#f6f1fc;font:16px/1.6 system-ui}
+body{margin:0}header{border-bottom:1px solid #594078;padding:1rem}header strong{color:#c5a4f6}
+main{max-width:1100px;margin:auto;padding:1rem 1rem 4rem}
+a{color:#d6b9ff}nav,.actions{display:flex;gap:.5rem;flex-wrap:wrap}nav a,.actions a{border:1px solid #614283;border-radius:6px;padding:.4rem .65rem;text-decoration:none}
+nav a[aria-current=step],.actions a:first-child{background:#6631ac;color:white}
+section{margin-top:1.5rem}h2{margin-bottom:.4rem}p{color:#e1d4ee}
+.frames{display:flex;gap:1rem;align-items:start;justify-content:center}.frames figure{margin:0;min-width:0;flex:1;max-width:460px}
+.frames img{display:block;width:100%;height:auto;border:1px solid #533c73;box-sizing:border-box;border-radius:7px}
+figcaption{margin:.3rem 0;color:#cdb7e5}.actions{margin:1rem 0}
+a:focus-visible{outline:3px solid #e7c7ff;outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:600px){.frames{flex-direction:column}.frames figure{width:100%;max-width:100%}}
+</style>
+<header><strong>Soulidity</strong> · Pack 首次进入</header><main>
+<h1>资格、原因与下一步</h1>
+<nav aria-label="场景"><a href="#disconnected">连接钱包</a><a href="#no-soul">没有 Soul</a><a href="#version">版本不同</a><a href="#wardrobe">衣柜未开启</a><a href="#holder">其他持有人</a><a href="#listed">已挂牌</a><a href="#complete">创建后接回 Pack</a><a href="#target">选择目标并单独买</a><a href="#try">只试穿</a><a href="#save">保存并刷新</a><a href="#receive">接收后接回 Pack</a></nav>
+<section id="disconnected" hidden tabindex="-1">
+<h2>连接钱包</h2><p>公开阅读 Pack 后连接钱包，取消返回原页。普通入口现在从未连接开始。</p>
+<div class="frames"><figure><figcaption>修复前 · 0d5e420</figcaption><a href="before/01-disconnected-390.jpg"><img src="before/01-disconnected-390.jpg" alt="连接钱包修复前" loading="lazy"></a></figure>
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/01-disconnected-390.jpg"><img src="evidence/01-disconnected-390.jpg" alt="连接钱包修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#no-soul">继续 · 没有 Soul</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="no-soul" hidden tabindex="-1">
+<h2>没有 Soul</h2><p>直接选择创建兼容 Soul 或查看兼容挂牌。匹配列表为空时仍可创建并返回原 Pack。</p>
+<div class="frames"><figure><figcaption>修复前 · 0d5e420</figcaption><a href="before/02-no-soul-390.jpg"><img src="before/02-no-soul-390.jpg" alt="没有 Soul修复前" loading="lazy"></a></figure>
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/02-no-soul-390.jpg"><img src="evidence/02-no-soul-390.jpg" alt="没有 Soul修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#version">继续 · 版本不同</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="version" hidden tabindex="-1">
+<h2>版本不同</h2><p>选择自己的 Soul 后显示所需 Maker 和版本。原 Soul 的版本保持可核对。</p>
+<div class="frames"><figure><figcaption>修复前 · 0d5e420</figcaption><a href="before/07-version-390.jpg"><img src="before/07-version-390.jpg" alt="版本不同修复前" loading="lazy"></a></figure>
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/07-version-390.jpg"><img src="evidence/07-version-390.jpg" alt="版本不同修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#wardrobe">继续 · 衣柜未开启</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="wardrobe" hidden tabindex="-1">
+<h2>衣柜未开启</h2><p>Set up wardrobe 打开同一 Soul 的设置，兼容资格按最终绑定重新核对。</p>
+<div class="frames"><figure><figcaption>修复前 · 0d5e420</figcaption><a href="before/07-wardrobe-390.jpg"><img src="before/07-wardrobe-390.jpg" alt="衣柜未开启修复前" loading="lazy"></a></figure>
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/07-wardrobe-390.jpg"><img src="evidence/07-wardrobe-390.jpg" alt="衣柜未开启修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#holder">继续 · 其他持有人</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="holder" hidden tabindex="-1">
+<h2>其他持有人</h2><p>Switch wallet 打开钱包选择。切回当前持有人后重新核对该 Soul。</p>
+<div class="frames"><figure><figcaption>修复前 · 0d5e420</figcaption><a href="before/07-holder-390.jpg"><img src="before/07-holder-390.jpg" alt="其他持有人修复前" loading="lazy"></a></figure>
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/07-holder-390.jpg"><img src="evidence/07-holder-390.jpg" alt="其他持有人修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#listed">继续 · 已挂牌</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="listed" hidden tabindex="-1">
+<h2>已挂牌</h2><p>Manage listing 直达当前 Soul 的挂牌管理，处理后重审购买。</p>
+<div class="frames"><figure><figcaption>修复前 · 0d5e420</figcaption><a href="before/07-listed-390.jpg"><img src="before/07-listed-390.jpg" alt="已挂牌修复前" loading="lazy"></a></figure>
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/07-listed-390.jpg"><img src="evidence/07-listed-390.jpg" alt="已挂牌修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#complete">继续 · 创建后接回 Pack</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="complete" hidden tabindex="-1">
+<h2>创建后接回 Pack</h2><p>04 的回执约定保留 Pack 和版本，返回时选中刚完成的 Soul。</p>
+<div class="frames">
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/03-complete-390.jpg"><img src="evidence/03-complete-390.jpg" alt="创建后接回 Pack修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#target">继续 · 选择目标并单独买</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="target" hidden tabindex="-1">
+<h2>选择目标并单独买</h2><p>为这一只 Soul 付款。另一只 Soul 会独立核验资格，已购的当前 Soul 可以直接进入衣柜。</p>
+<div class="frames">
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/04-target-390.jpg"><img src="evidence/04-target-390.jpg" alt="选择目标并单独买修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#try">继续 · 只试穿</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="try" hidden tabindex="-1">
+<h2>只试穿</h2><p>预览前后账本逐字节一致，实际穿戴保持原值。</p>
+<div class="frames">
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/05-try-on-390.jpg"><img src="evidence/05-try-on-390.jpg" alt="只试穿修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#save">继续 · 保存并刷新</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="save" hidden tabindex="-1">
+<h2>保存并刷新</h2><p>此版本保存穿戴费用为 0.02 demo USDC。刷新读回同一 Soul 的 Gear 与 Pass。</p>
+<div class="frames">
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/06-saved-390.jpg"><img src="evidence/06-saved-390.jpg" alt="保存并刷新修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#receive">继续 · 接收后接回 Pack</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section><section id="receive" hidden tabindex="-1">
+<h2>接收后接回 Pack</h2><p>从匹配市场买入后，回执带回原 Pack 和已接收的同一 Soul。</p>
+<div class="frames">
+<figure><figcaption>修复后 · 访客补丁与 04 回执组合</figcaption><a href="evidence/09-received-soul.jpg"><img src="evidence/09-received-soul.jpg" alt="接收后接回 Pack修复后" loading="lazy"></a></figure></div>
+<div class="actions"><a href="#disconnected">继续 · 连接钱包</a><a href="http://127.0.0.1:8912/#/so/market">打开实际 H5</a></div></section>
+<p><a href="README.md">实测、费用与版本</a> · <a href="handoff.md">集成接续</a></p>
+</main><script>
+const sections=Array.from(document.querySelectorAll('main section'));
+function show() {
+ const current=sections.find(section=>'#'+section.id===location.hash)||sections[0];
+ for(const section of sections) section.hidden=section!==current;
+ for(const link of document.querySelectorAll('nav a')) {
+  if(link.hash==='#'+current.id) link.setAttribute('aria-current','step');
+  else link.removeAttribute('aria-current');
+ }
+ current.focus({preventScroll:true});
+}
+addEventListener('hashchange',show);show();
+</script></html>

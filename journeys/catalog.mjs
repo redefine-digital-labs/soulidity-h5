@@ -214,3 +214,15 @@ export const roles = [
       step('settlement', '卖家核对成交收益', '切回 OC Owner，查看 Activity 中的成交收益。提取后从原请求及余额读回。', '可以核对成交收益和提取状态。', historic('screens/seller-proceeds.jpg', at('/so/mine/activity'))),
     ]),
 ]
+
+// Current clarity captures come from the unified candidate; earlier captures remain version history.
+const clarityScreens = {
+  '04-player': {receipt:'04-complete-return.jpg','pack-locked':'04-pack-player.jpg','pack-buy':'04-pack-receipt.jpg','pack-style':'04-pack-worn.jpg'},
+  '07-wearer': {'receipt-wallet':'07-wallet.jpg',inventory:'07-wallet.jpg','try-on':'07-preview.jpg',review:'07-review.jpg',equipped:'07-worn.jpg',empty:'07-stored.jpg'},
+  '09-resale': {'fresh-quote':'09-review.png',delivery:'09-receipt.png'},
+  '18-soul-seller': {manage:'18-manage.png',listing:'18-listing.png',sign:'18-wallet.png',settlement:'18-proceeds.png'},
+}
+for (const item of roles) for (const scene of item.steps) {
+  const file = clarityScreens[item.id]?.[scene.id]
+  if (file) Object.assign(scene,{image:'clarity/' + file,imageKind:'observed'})
+}

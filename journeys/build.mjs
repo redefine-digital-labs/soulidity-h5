@@ -19,7 +19,7 @@ const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const numberedRole = /^[0-9]{2}-/
 const currentReports = new Set(['01-visitor', '03-maker', '04-player', '05-item-author', '07-wearer', '08-pack-author', '09-resale', '18-soul-seller'])
 const validRoute = /^\/(?:requests|(?:so|ac)(?:\/[\w-]+)+)$/
-const validImage = /^(?:round-3-prototypes|round-3-screens|prototypes|screens|integration)\/[\w.-]+\.(?:png|jpe?g|webp)$/i
+const validImage = /^(?:round-3-prototypes|round-3-screens|prototypes|screens|integration|clarity)\/[\w.-]+\.(?:png|jpe?g|webp)$/i
 const allowedEvidence = /^(?:docs\/(?:role-runs|role-images)\/[\w./-]+|SOURCES\.md|ROLE-JOURNEYS\.md|v3-index\.json)$/
 const safeEvidenceExtension = new Set(['.md', '.jpg', '.jpeg', '.png', '.webp', '.json', '.csv', '.zip'])
 const assert = (condition, message) => { if (!condition) throw new Error(message) }
@@ -120,7 +120,9 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
         assert(byRole.get(handoff.to)?.steps.some(target => target.id === handoff.at), 'Missing handoff target in ' + label)
         assert(handoff.label && handoff.note && (!handoff.route || validRoute.test(handoff.route)), 'Incomplete handoff in ' + label)
       }
-      const image = addEvidence(step.image.startsWith('integration/')
+      const image = addEvidence(step.image.startsWith('clarity/')
+        ? evidenceRoot + '/integration/clarity-20261117/public-screens/' + step.image.slice('clarity/'.length)
+        : step.image.startsWith('integration/')
         ? evidenceRoot + '/integration/ecosystem-v2/soul-pack/screens/' + step.image.slice('integration/'.length)
         : evidenceRoot + '/' + role.id + '/' + step.image)
       steps.push({ ...step, image })

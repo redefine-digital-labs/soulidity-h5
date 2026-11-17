@@ -4,7 +4,7 @@ import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
 export const roles = {
-  creator: { name: 'Maker Creator', address: '0x' + 'ca'.repeat(32), caption: 'Publishes Makers and Expansion Packs' },
+  creator: { name: 'Maker Creator', address: '0x' + 'ca'.repeat(32), caption: 'Publishes Makers and Packs' },
   player: { name: 'OC Owner', address: '0x' + 'a1'.repeat(32), caption: 'Player Complete, direct creation, Import and Collection' },
   nft: { name: 'NFT Holder', address: '0x' + 'b2'.repeat(32), caption: 'Holds TINY Starfarer Original for Personal Join' },
   buyer: { name: 'Market Buyer', address: '0x' + 'd4'.repeat(32), caption: 'Purchases Souls, Components and Collection Rights' },

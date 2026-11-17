@@ -1,0 +1,15 @@
+{
+  "codeBase": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "roleCode": "5b86317",
+  "overlay": "04-result-links.patch, extracted from 6b1eb3a",
+  "origin": "http://127.0.0.1:8912/",
+  "entry": "/#/so/market",
+  "fingerprints": {
+    "app.js": "fbe7d0ece7f3fd0fa0efcf558e7bf9f0975e8f8155badd21e7a38239df47b8e2",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020"
+  },
+  "archive": "outputs/visitor-clarity-preview/visitor-clarity-with-player-return.tar.gz",
+  "archiveSha256": "ace4172940ea4ced50b893f4155ed81cdcdb5f7ec4788845d2552c13439720ab",
+  "audit": "author composite verification; awaiting unified integration and independent replay"
+}

@@ -1,0 +1,45 @@
+{
+  "origin": "http://127.0.0.1:19009/",
+  "fingerprints": {
+    "app": "70ec588f45e13f0da8f07a2d03730081c06122666b2386c4291ab528d509419a",
+    "theme": "1cd7a7629db8cbe4c75fcae2fa792da96145d3a6a682c7f6ba82bf5ebb51c163",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "4ccfab57ad78627656871f4885589eb6b62c511f619e97808df6c085e81dc996"
+  },
+  "results": [
+    {
+      "id": "09-resale",
+      "passed": true,
+      "entry": "/?journey=09-resale#/so/market",
+      "readback": {
+        "stale": "REQ-00101",
+        "current": "REQ-00103",
+        "soul": "SOUL-WAYFINDER"
+      }
+    },
+    {
+      "id": "18-soul-seller",
+      "passed": false,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "error": "Expected values to be strictly equal:\n\n0 !== 1\n",
+      "at": "http://127.0.0.1:19009/#/so/soul/SOUL-DEMO-TINY"
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "readback": {
+        "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+        "productId": "PRODUCT-00102",
+        "itemId": "ITEM-00105",
+        "soulId": "SOUL-DEMO-TINY",
+        "revoke": "REQ-00108",
+        "listing": "REQ-00109",
+        "sale": "REQ-00110",
+        "receivedSameWornItem": true,
+        "storedThenReturned": true
+      }
+    }
+  ],
+  "faults": []
+}
