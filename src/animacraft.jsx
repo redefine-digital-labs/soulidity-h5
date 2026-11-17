@@ -48,7 +48,7 @@ export function MakerLibrary() {
     </Modal>}
   </main>
 }
-const tabs = [['components','Components'],['info','Maker Info'],['layers','Layers'],['colors','Colors'],['rules','Rules'],['composable','Composable Items'],['pack','Expansion Pack'],['commerce','Commerce'],['persona','Soul Defaults']]
+const tabs = [['components','Components'],['info','Maker Info'],['layers','Layers'],['colors','Colors'],['rules','Rules'],['composable','Composable Items'],['pack','Pack'],['commerce','Commerce'],['persona','Soul Defaults']]
 const toolTabMap = Object.fromEntries(tabs)
 const staticShell = renderMakerEditorShell({
   instanceId: 'makerJourney', title: { eyebrow: 'CREATOR STUDIO', contentHtml: '<span data-slot="title"></span>' },
@@ -63,7 +63,7 @@ const packShellMarkup = { __html: renderMakerEditorShell({
   className:'expansion-pack-workspace', shellAttributes:'data-expansion-pack-workspace',
   title:{eyebrow:'EXPANSION PACK STUDIO',contentHtml:'<span data-slot="title"></span>'},
   save:{phase:'saved',label:'Saved locally'}, actionsHtml:'<div class="row" data-slot="actions"></div>',
-  tabs:packTools.map(([id,label]) => ({id,label})),activeTab:'artwork',tabDataKey:'tool',tabsLabel:'Expansion Pack tools',
+  tabs:packTools.map(([id,label]) => ({id,label})),activeTab:'artwork',tabDataKey:'tool',tabsLabel:'Pack tools',
   leftLabel:'Parent Parts',leftHtml:'<div data-slot="left"></div>',centerHtml:'<div data-slot="center"></div>',
   rightLabel:'Pack inspector',rightHtml:'<div data-slot="right"></div>',
 }) }
@@ -240,7 +240,7 @@ export function MakerEditor({ id }) {
       })}>Configure fixed Parts and Slots</Button>}
       <Button variant="outline" to={'/ac/items/' + id} disabled={m.status !== 'Published'}>Open Item Studio</Button>
       {m.status !== 'Published' && <p className="muted">Publish a compatible Maker release to create Item Products for it.</p>}</>,
-    pack: <><Notice>Expansion Packs are independent projects bound to a published parent Maker release.</Notice><Button to={'/ac/packs/' + id} disabled={!m.versions.length}>Open Expansion Pack Studio</Button>{!m.versions.length && <p className="muted">Publish this Maker to establish an eligible version.</p>}</>,
+    pack: <><Notice>Packs are independent projects bound to a published parent Maker release.</Notice><Button to={'/ac/packs/' + id} disabled={!m.versions.length}>Open Pack Studio</Button>{!m.versions.length && <p className="muted">Publish this Maker to establish an eligible version.</p>}</>,
     commerce: <>{[['Access fee','accessFee'],['Player Complete fee','completeFee'],['Soul creator royalty (%)','royalty'],['Source Maker royalty (%)','sourceRoyalty'],['Maker resale royalty (%)','resaleRoyalty']].map(([label,key]) => <React.Fragment key={key}>{field(label,key,{ type: 'number', min: 0, step: .01, max: key.toLowerCase().includes('royalty') ? 25 : MAX_MAKER_FEE })}</React.Fragment>)}</>,
     persona: <><TextContent label="Default persona" value={d.persona} onChange={v => prop('persona',v)} name="soul.md" /><TextContent label="Default initial memory" value={d.memory} onChange={v => prop('memory',v)} name="memory.md" /></>,
   }
@@ -307,7 +307,7 @@ export function MakerEditor({ id }) {
       <Meta rows={[[ 'Maker ID',m.id ], ['Lifecycle',m.status], ['Published versions',m.versions.length], ['Latest asset targets',m.versions.at(-1)?.data.parts.map(p => p.key).join(', ') || '—']]} />
       <Row><Button variant="outline" disabled={!m.versions.length || m.status !== 'Published'} to={'/ac/player/' + id}>Open in Player</Button>
         <Button variant="outline" disabled={!m.versions.length || !editable || m.status === 'Private source'} onClick={() => save((_d,m) => { m.status = m.status === 'Published' ? 'Unlisted' : 'Published' }, 'Maker visibility updated')}>{m.status === 'Published' ? 'Unlist Maker' : 'Relist Maker'}</Button>
-        <Button variant="outline" disabled={m.status !== 'Published'} to={'/ac/packs/' + id}>Expansion Packs</Button><Button variant="outline" disabled={m.status !== 'Published'} to={'/ac/items/' + id}>Item Studio</Button></Row>
+        <Button variant="outline" disabled={m.status !== 'Published'} to={'/ac/packs/' + id}>Packs</Button><Button variant="outline" disabled={m.status !== 'Published'} to={'/ac/items/' + id}>Item Studio</Button></Row>
     </Modal>}
   </main>
 }
@@ -357,7 +357,7 @@ export function PackStudio({ id, pinned }) {
       return app.flash('This Pack draft changed. Close and review the current draft.')
     }
     const draft = review.draft
-    app.request({ key:review.publishKey,kind:'publishPack',title:'Publish Expansion Pack',
+    app.request({ key:review.publishKey,kind:'publishPack',title:'Publish Pack',
       payload:{ ...draft,makerId:id,makerVersion:review.version,slots:[...new Set(draft.styles.map(s => s.slot))],
         completion:{...draft.completion,price:draft.completion.mode.includes('PAID') ? draft.completion.price : 0,freeQuota:draft.completion.mode.startsWith('FREE_QUOTA') ? draft.completion.freeQuota : 0} },
       phases:[phase('Approve Pack asset storage',.04),phase('Publish exact Pack release',.04,'publishPack')] })
@@ -385,14 +385,14 @@ export function PackStudio({ id, pinned }) {
   const newProject = () => {
     const next = crypto.randomUUID().slice(0,8)
     app.act(s => {
-      s.drafts[prefix + '/' + chosenVersion + '/' + next] = {...fresh,name:'New Expansion Pack'}
+      s.drafts[prefix + '/' + chosenVersion + '/' + next] = {...fresh,name:'New Pack'}
       rememberProject(s,chosenVersion,next)
     })
     setStyleId('');setTab('artwork')
   }
   return <main className="wrap wide studio-page">
     <Back to={'/ac/maker/' + id}>Maker workspace</Back>
-    <PageTitle label="CREATOR STUDIO" title="Expansion Pack Studio" subtitle={(parent?.name || maker.id) + ' · ' + maker.id}/>
+    <PageTitle label="CREATOR STUDIO" title="Pack Studio" subtitle={(parent?.name || maker.id) + ' · ' + maker.id}/>
     {!parts.length && <Notice variant="warning">Choose a published Maker release with equipment Parts.</Notice>}
     {maker.owner !== app.state.role && <Notice>Publish this Pack for the selected Maker release and compatible Slots.</Notice>}
     <StudioShell pack tab={tab} change={setTab}
@@ -472,7 +472,7 @@ export function PackStudio({ id, pinned }) {
       <div className="tiles">{app.state.packs.filter(p => p.makerId === id && (p.status === 'Published' || [p.creator,maker.owner].includes(app.state.role))).map(p =>
         <Tile key={p.id} title={p.name} badge={p.offerPaused ? 'Offer paused' : p.status} subtitle={p.id + ' · V' + (p.makerVersion || 1)} to={'/ac/pack/' + p.id} />)}</div>
     </section>
-    {review && <Modal title="Review Expansion Pack" onClose={() => setReview(null)}>
+    {review && <Modal title="Review Pack" onClose={() => setReview(null)}>
       <Meta rows={[[ 'Pack',review.draft.name ],['Maker',id + ' · V' + review.version],['Styles',review.draft.styles.map(s => s.label + ' (' + s.slot + ')').join(', ')],
         ['Access price',currency(review.draft.price)],...(isPaidPack(review.draft) ? [['Purchase target','One existing compatible Soul']]
           : [['Completion policy',completionLabels[review.draft.completion.mode]],['Completion fee',currency(review.draft.completion.mode.includes('PAID') ? review.draft.completion.price : 0)]]),
@@ -520,7 +520,7 @@ export function PlayerBrowser() {
     <section className="plaza-heading">
       <div><div className="eyebrow">TEMPLATE PLAZA</div><h1>Choose an artist-made template, then make your OC</h1>
         <p className="muted">Choose a Maker, combine Parts and save the character with its recipe, license, provenance and Soul ID.</p></div>
-      <div className="plaza-stats"><div><strong>{all.length}</strong><span>Published Makers</span></div><div><strong>{app.state.packs.length}</strong><span>Expansion Packs</span></div><div><strong>Demo</strong><span>Local wallet</span></div></div>
+      <div className="plaza-stats"><div><strong>{all.length}</strong><span>Published Makers</span></div><div><strong>{app.state.packs.length}</strong><span>Packs</span></div><div><strong>Demo</strong><span>Local wallet</span></div></div>
     </section>
     <section className="plaza-search">
       <Field label="Search" value={search} onChange={setSearch} placeholder="Search style, creator, license…" />
@@ -549,7 +549,7 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
   const pack = packs.find(p => p.id === view?.id)
   const open = (id, choosing = false) => setView({ id, choosing })
   if (!pack) return <>
-    <h2>Expansion Packs</h2>
+    <h2>Packs</h2>
     <p className="muted">Explore Packs for V{version}. Complete your Soul with built-in, free or included parts. Paid Pack access opens after creation.</p>
     {packs.map(p => {
       const owned = packAllowed(app.state,p)
@@ -579,7 +579,7 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
   const policy = pack.completion || { mode:'UNLIMITED_FREE' }
   const returnTo = '/ac/player/' + makerId + '/v' + version + '/' + pack.id
   return <>
-    <Row><Button size="sm" variant="outline" onClick={() => choosing ? open(pack.id) : setView(null)}>{choosing ? 'Back to Pack details' : 'All Expansion Packs'}</Button></Row>
+    <Row><Button size="sm" variant="outline" onClick={() => choosing ? open(pack.id) : setView(null)}>{choosing ? 'Back to Pack details' : 'All Packs'}</Button></Row>
     <div className="stack compact"><Row><h2>{pack.name}</h2>{owned && <Badge color="success">Owned</Badge>}</Row><p>{pack.description}</p></div>
     {!choosing && <>
       <Meta rows={[[ 'Maker release', 'V' + version ],['One-time access',included ? 'Included with Maker' : currency(pack.price)],
@@ -696,7 +696,7 @@ export function Player({ id, pinned, initialPack }) {
     <section className="v4-player-shell">
       <header className="v4-player-header"><div><span className="v4-eyebrow">PLAYER</span><h1>{d.name}</h1><Badge color="teal">V{session.version}</Badge><p>{d.description}</p>{latest.number > session.version && <Link to={'/ac/player/' + id + '/v' + latest.number}>Open V{latest.number} Player</Link>}</div>
         <Row><Button size="sm" variant="outline" onClick={() => setModal('license')}>Maker license</Button><Button size="sm" variant="outline" to={'/ac/maker/' + id}>Return to Maker</Button></Row></header>
-      <nav className="player-tabs" aria-label="Player tools">{[['components','Components'],['identity','Identity'],['soul','Soul Content'],['packs','Expansion Packs']].map(([key,label]) => <Button size="sm" className={tab === key ? 'active' : ''} variant="outline" key={key} onClick={() => setTab(key)}>{label}</Button>)}</nav>
+      <nav className="player-tabs" aria-label="Player tools">{[['components','Components'],['identity','Identity'],['soul','Soul Content'],['packs','Packs']].map(([key,label]) => <Button size="sm" className={tab === key ? 'active' : ''} variant="outline" key={key} onClick={() => setTab(key)}>{label}</Button>)}</nav>
       <div className="player-grid">
         <div className="player-canvas stack"><Row><Badge color="teal">Live OC preview</Badge><small>{d.width} × {d.height}</small></Row>
           <Composition look={look} {...renderOpts} label="Player character preview" />
