@@ -1,0 +1,12 @@
+{
+  "route": "/so/market/packs",
+  "offer": "/so/pack/PACK-ARCHIVE",
+  "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "appSha": "c61969bc3df6a656b627d3a51764064a88e16fe715f5a234741798a8cb070381",
+  "scope": "unfrozen-isolated-copy-fix-probe",
+  "browser": "157.0.8103.79",
+  "wallet": "Market Buyer",
+  "marketCopy": "Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules.",
+  "actualOfferGate": "Acquire or complete a compatible Soul before purchasing this Pack.",
+  "result": "proposed-market-copy-matches-paid-pack-offer"
+}

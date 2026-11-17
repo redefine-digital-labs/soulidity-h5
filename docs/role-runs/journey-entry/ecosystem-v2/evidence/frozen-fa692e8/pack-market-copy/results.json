@@ -1,0 +1,12 @@
+{
+  "route": "/so/market/packs",
+  "offer": "/so/pack/PACK-ARCHIVE",
+  "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "appSha": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+  "scope": "independent-frozen-h5",
+  "browser": "157.0.8103.79",
+  "wallet": "Market Buyer",
+  "marketCopy": "Expansion Packs grant wallet access to one Maker release.",
+  "actualOfferGate": "Acquire or complete a compatible Soul before purchasing this Pack.",
+  "result": "market-copy-conflicts-with-paid-pack-offer"
+}
