@@ -1,0 +1,16 @@
+{
+  "commit": "2c5dd2b3c706e89918e1c17b4d94ec9e696c4bb6",
+  "archiveSha256": "692eccdb38cb1603623bb7d1a74bf16149e4dbcc614f4b23c9636b626b576672",
+  "archiveFileCount": 368,
+  "origin": "http://127.0.0.1:8964/",
+  "fingerprints": {
+    "app": "8c449c6c6f9cbd777f584279193b80b235fbb407812d604831c9d8339d83aac0",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "0f0ae9b778db74dc5227865655785dfc1a472e69d4fef0740eb22215d83be431",
+    "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+    "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8"
+  },
+  "checkedAt": "2026-11-17T17:54:22.205674+00:00"
+}
