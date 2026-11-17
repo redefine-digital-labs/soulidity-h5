@@ -1,0 +1,137 @@
+{
+  "checkedAt": "2026-11-17T05:50:24.080632+00:00",
+  "scope": "history, original publication receipts and local private Sites payload",
+  "product": "e272e25c77d5982c87e3b03c18e0b6afb172f670",
+  "freezeArchiveSha256": "d26eaf114500c55c7710cd5a1de05becfbcb96d468a1e12589af8c1cb2a08bf3",
+  "fingerprints": {
+    "app": "5bbd450ddd3c977b6ca2c5f067bf6ee0f89761112d4d7368f0c985441151b687",
+    "theme": "5d6a3eff0f99c62d626590ca358fa11565839be574debbec1ef57f0969427ff3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "a2b53b5c21039ae7962ce8c3b611cb617201ec029f077b95e8a6026a435e7a9e",
+    "manifest": "be435864623d35bb57416e10404a556b59e6b8da4fec249d9d54a1a71b688f70"
+  },
+  "payloadFilesVerified": 799,
+  "initialPublication": {
+    "artifact": "e272e25c77d5982c87e3b03c18e0b6afb172f670",
+    "url": "https://soulidity-18-role-journeys-h5.hixiaopai.chatgpt.site/journeys/index.html",
+    "site": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+    "version": "appgprj_6af1fbd9ecac8191b700c5cf045996ab~appgver_6bee98e7158081918441509fe3cc5bab",
+    "deployment": "appgdep_6af1ff39767881918b448ff0fbcff161",
+    "publishedAt": "2026-11-09T17:14:04.834123+00:00",
+    "siteSource": "ea7badf2ae6b49ff6b15ab63647d3c9982b97c9b",
+    "archive": {
+      "file_count": 799,
+      "archive_size": 96283011,
+      "archive_sha256": "d2ba07f065e05a8ebbd25dae70e2cbfdbcf9d416ef5d0c7607ea24628f81d893"
+    },
+    "original": {
+      "id": "appgprj_6af135775d548191bbc1cfe47e361d58",
+      "mode": "custom",
+      "role": "owner",
+      "version": 6,
+      "live": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site",
+      "allowedUsers": 1,
+      "allowedGroups": 0
+    }
+  },
+  "independentPublication": {
+    "entry": "https://soulidity-18-role-e272e25.hixiaopai.chatgpt.site/journeys/index.html",
+    "deployment": {
+      "id": "appgdep_6af2333946308191a3a858db4f920908",
+      "project_id": "appgprj_6af231ca80fc8191b67f0fa8f702e30b",
+      "title": "Soulidity \u00d7 Animacraft\uff5c18 \u89d2\u8272 H5 \u00b7 e272e25",
+      "version_id": "appgprj_6af231ca80fc8191b67f0fa8f702e30b~appgver_bb23fc5d5bb0819190da78e45bc015bf",
+      "type": "publish",
+      "status": "succeeded",
+      "url": "https://soulidity-18-role-e272e25.hixiaopai.chatgpt.site",
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "site---6af231ca80fc8191b67f0fa8f702e30b",
+      "failure_message": null,
+      "env_set_revision": 0,
+      "updated_at": "2026-11-09T20:55:55.462153+00:00"
+    },
+    "savedVersion": {
+      "id": "appgprj_6af231ca80fc8191b67f0fa8f702e30b~appgver_bb23fc5d5bb0819190da78e45bc015bf",
+      "commit": "e636a729ae6900509f874c5ec012d33e6f8634dd",
+      "version": 1,
+      "archive": {
+        "hash": "sha256:2fbb7f215f83ac4bf880d707f6b9644eeda7a7fa0a3f3adb7d475e2514b26181",
+        "bytes": 108994560,
+        "files": 800
+      }
+    },
+    "access": {
+      "id": "appgprj_6af231ca80fc8191b67f0fa8f702e30b",
+      "url": "https://soulidity-18-role-e272e25.hixiaopai.chatgpt.site",
+      "version": 1,
+      "status": "active",
+      "role": "owner",
+      "access": "custom",
+      "revision": 1,
+      "users": [
+        "owner"
+      ],
+      "editors": 0,
+      "groups": 0,
+      "external": 0
+    },
+    "signedOutHttpStatusAtPublication": 401,
+    "independentReview": {
+      "commit": "2f68d84de5fc71eb889c4c4c5e386aac13b8c78f",
+      "report": "https://github.com/redefine-digital-labs/soulidity-h5/blob/2f68d84de5fc71eb889c4c4c5e386aac13b8c78f/docs/role-runs/e272e25-priority-round-2/README.md",
+      "status": "pass",
+      "roleJourneys": 18,
+      "productHandoffs": 15,
+      "steps": 141,
+      "directoryHandoffs": 22,
+      "h5Entries": 47,
+      "environment": "Chrome with demo wallets"
+    },
+    "packageCheck": {
+      "siteSourceGit": "e636a729ae6900509f874c5ec012d33e6f8634dd",
+      "archiveSha256": "d66d11c6cd26291ae71a8a9973ae66da1817474c61df7a0d281e2c51a818679a",
+      "archiveBytes": 96256211,
+      "payloadFiles": 799,
+      "archiveFiles": 800
+    },
+    "preservedSitesAtPublication": [
+      {
+        "id": "appgprj_6af135775d548191bbc1cfe47e361d58",
+        "url": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site",
+        "version": 6,
+        "status": "active",
+        "role": "owner",
+        "access": "custom",
+        "revision": 1,
+        "users": [
+          "owner"
+        ],
+        "editors": 0,
+        "groups": 0,
+        "external": 0
+      },
+      {
+        "id": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+        "url": "https://soulidity-18-role-journeys-h5.hixiaopai.chatgpt.site",
+        "version": 3,
+        "status": "active",
+        "role": "owner",
+        "access": "custom",
+        "revision": 1,
+        "users": [
+          "owner"
+        ],
+        "editors": 0,
+        "groups": 0,
+        "external": 0
+      }
+    ]
+  },
+  "receiptSha256": {
+    "payload-check.json": "ea85760676801581b428b00246f30c9948faca6c34d2190cb66434c68dff935b",
+    "deployment-receipt.json": "7db2e1c3183323923f48bc9e66d2eb95abcdfd7c87e3588c7ed2fb239edda3f9",
+    "deployment-package-check.json": "c3691c94ae8c777bd5bea96904a22f997082e23e127e1c03cf200337f21ad331",
+    "publication-e272e25.json": "ae46cae5d160d9f4ba7ea0a52b3e02aae3a5f1e9b59f92385ed89216e774bebc"
+  }
+}

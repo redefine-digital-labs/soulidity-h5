@@ -1,0 +1,232 @@
+{
+  "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "archiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+  "archiveFileCount": 352,
+  "origin": "http://127.0.0.1:51165/",
+  "fingerprints": {
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "app": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+    "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "manifest": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da",
+    "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+    "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+    "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8"
+  },
+  "checkedAt": "2026-11-17T05:44:32.467662+00:00",
+  "archiveManifestSha256": "c077f1c918c62bfe8f378ca1667340603e2087bb33b260c7b8d1a1d8087ccea2",
+  "fixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+  "gitBlobFingerprintsMatch": [
+    "dist/app.js",
+    "dist/theme.css",
+    "docs/role-runs/integration/ecosystem-v2/c03-legacy-fixture.json"
+  ],
+  "verifierSha256": "b3c6dd3d96386caabf6a331667533b35d21c9b4442f20b9709e17377e8470414",
+  "lockSha256": "44e011ba891221a71a31dd46b9f22221371a32d2ad7bc485734d933858c7ec2a",
+  "buildCommand": "npm run build",
+  "catalogFileCount": 309,
+  "firstRound": {
+    "environment": "local frozen H5, demo wallets",
+    "integrationRef": "fa692e894aa3e8ac562912f68478d678920de0a7",
+    "localArtifact": "outputs/soul-pack-fa692e894aa3e8ac562912f68478d678920de0a7/preview.tar.gz",
+    "productReportSha256": "3328861cf8c55ca25eee906e81b7f0c24ef256f2b4f797375c76bc5ad883139c",
+    "entryReportSha256": "85a2a38f1c8fd3f0ada0403af4c067d5b238c58d8ac4ea653e8796344edf43b6",
+    "passedCases": [
+      "01-visitor",
+      "02-uploader",
+      "03-maker",
+      "04-player",
+      "05-item-author",
+      "07-wearer",
+      "08-pack-author",
+      "09-resale",
+      "10-oc-grow",
+      "11-oc-import",
+      "12-nft-join",
+      "13-collection-author",
+      "14-collection-right",
+      "15-memory-collaborator",
+      "16-content-reader",
+      "17-component-trader",
+      "18-soul-seller",
+      "C03"
+    ],
+    "entry": {
+      "roleCount": 17,
+      "stepCount": 126
+    },
+    "entryChecks": {
+      "routes": 47,
+      "handoffs": 14,
+      "sceneLaunches": 17
+    },
+    "demoWallets": {
+      "seller": "OC Owner",
+      "buyer": "Market Buyer"
+    },
+    "C01": {
+      "soul": "SOUL-DEMO-TINY",
+      "second": "SOUL-00102",
+      "packId": "PACK-ARCHIVE",
+      "pass": "PASS-00104",
+      "purchaseId": "REQ-00103",
+      "firstListing": "REQ-00117",
+      "listing": "REQ-00121",
+      "stale": "REQ-00118",
+      "sale": "REQ-00122",
+      "worn": "ITEM-BODY-B",
+      "stored": "ITEM-GEAR-C",
+      "returned": "ITEM-00113",
+      "walletOnly": "ITEM-00115",
+      "proceeds": 13.37
+    },
+    "C03": {
+      "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+      "productId": "PRODUCT-00102",
+      "itemId": "ITEM-00105",
+      "soulId": "SOUL-DEMO-TINY",
+      "revoke": "REQ-00108",
+      "listing": "REQ-00109",
+      "sale": "REQ-00110",
+      "receivedSameWornItem": true,
+      "storedThenReturned": true
+    },
+    "ecosystemReportSha256": "843e289bdb9282fe0ccdd9865441f1f16cd750cff31fe1b79b13402ac2fd8939",
+    "reportRef": "7acdf1668967932bc88de1d7343e464dc5f74af4"
+  },
+  "independentPreflight": {
+    "commit": "3b76ac7440c89cd3feb08ae536b30489f4a33986",
+    "appliesToFreeze": false,
+    "app": "501b3891f381f45264e9d405d0291fb75505d683bf108721557759b9332ae0d5",
+    "receiptSha256": "a39e79c74df4187ddbcfe6d0a6754b4eda40f76fc16fcbcd53ca83d6755c3cd2",
+    "screenshotsVerified": 4,
+    "readback": {
+      "noSoulAndWrongWallet": "blocked without request or charge",
+      "purchase": {
+        "target": "SOUL-00102",
+        "other": "SOUL-00104",
+        "wallet": "Market Buyer",
+        "pack": "PACK-ARCHIVE",
+        "request": "REQ-00105",
+        "pass": "PASS-00106",
+        "amount": 4,
+        "balanceBefore": 99.8,
+        "balanceAfter": 95.8
+      },
+      "ownedPackEntry": {
+        "target": "SOUL-00102",
+        "appliedAfterRefresh": true
+      },
+      "walletIsolation": {
+        "originalPayer": "Market Buyer",
+        "deniedWallet": "OC Owner"
+      }
+    }
+  },
+  "independentSecondRound": {
+    "acceptanceRef": "5945b4538034ec433ba64531729498d98b11fa52",
+    "environment": "local frozen H5 independently extracted and served, demo wallets",
+    "origin": "http://127.0.0.1:63105/",
+    "statuses": {
+      "product": 0,
+      "navigation": 0,
+      "ecosystem": 0,
+      "paidPack": 0,
+      "model": 0
+    },
+    "reportSha256ByPath": {
+      "readback.json": "8ec76cd8346c16b8dc4a6d99aea5461734b9beb0143faacf3efe0922e6360930",
+      "product/results.json": "6ab0f717e55446eee0b9d4f414d6b97c582691d8e03600a3f32df4a12acd3e94",
+      "navigation/entry-checks.json": "85a2a38f1c8fd3f0ada0403af4c067d5b238c58d8ac4ea653e8796344edf43b6",
+      "ecosystem/results.json": "43a78543ac298d1e91709e2642b33bcabbce68f1016d3d265f43a122fb0bf274",
+      "paid-pack/results.json": "35c9ecd86782469a3663b0c523edc614b14d18960af44fce4062fe2010400b83",
+      "c03-stored/results.json": "e4b19490c6fe9f80f187943c049257dae05bca55a76ce2f185cbae90d7b9af9e",
+      "c03-stored/readback.json": "9848771855978b99a035adaed25760709ee6b8c894ad2a3a982323986accb7a1",
+      "status.json": "c82adc2507784510427f0c15206592e9dbf350a17c1c48047f64dba5436c497f",
+      "model.tap": "fee8324baf78b48399d0c96836c4883aa34fa3241f5ea14639fd5226e9116c03",
+      "round-1/pre-freeze-c01-failure.json": "4015e3633f09e6a28d29c7dff109278235a480115e7c31bb0415d00a889dc30a"
+    },
+    "productCaseCount": 18,
+    "C01MatchesFirstRound": true,
+    "C03MatchesFirstRound": true,
+    "paidPack390": {
+      "noSoulAndWrongWallet": "blocked without request or charge",
+      "purchase": {
+        "target": "SOUL-00102",
+        "other": "SOUL-00104",
+        "wallet": "Market Buyer",
+        "pack": "PACK-ARCHIVE",
+        "request": "REQ-00105",
+        "pass": "PASS-00106",
+        "amount": 4,
+        "balanceBefore": 99.8,
+        "balanceAfter": 95.8
+      },
+      "ownedPackEntry": {
+        "target": "SOUL-00102",
+        "appliedAfterRefresh": true
+      },
+      "walletIsolation": {
+        "originalPayer": "Market Buyer",
+        "deniedWallet": "OC Owner"
+      }
+    },
+    "paidPackScreenshotsVerified": 4,
+    "C03Stored320": {
+      "id": "C03-stored-before-sale",
+      "pass": true,
+      "width": 320,
+      "soulId": "SOUL-DEMO-TINY",
+      "itemId": "ITEM-00105",
+      "productId": "PRODUCT-00102",
+      "revoke": "REQ-00108",
+      "listing": "REQ-00110",
+      "sale": "REQ-00111",
+      "storedOwner": "buyer",
+      "wardrobeSoulId": "SOUL-DEMO-TINY"
+    },
+    "ecosystem": 61,
+    "viewports": [
+      1440,
+      390,
+      320
+    ],
+    "modelTestsPassed": 20
+  },
+  "rollbackReplay": {
+    "receiptSha256": "fac31f6c3a31c0ad2ec0ca720fd2cca8e094ee887d4e7ff647e484af437a06af",
+    "writableH5Fallback": "blocked"
+  },
+  "releaseBrowserReadback": {
+    "receiptSha256": "866db496af56424bd9c4b373ab32abe6a8a2ac7a4854a2bb901244b59876266e",
+    "sameSoulAndPaidPackAfterClosingChrome": true,
+    "findings": [
+      {
+        "id": "R04-market-scope-copy",
+        "route": "#/so/market/packs",
+        "actual": "Expansion Packs grant wallet access to one Maker release. Independently owned Components have a separate market.",
+        "expected": "Distinguish paid access for a specific Soul from non-paid wallet or Maker access."
+      },
+      {
+        "id": "R04-owned-style-copy",
+        "route": "#/so/pack/PACK-ARCHIVE/SOUL-DEMO-TINY",
+        "actual": "Get Pack access to use this style",
+        "expected": "When the selected Soul has an eligible pass, show that the style is available on that Soul."
+      }
+    ]
+  },
+  "releaseDecision": {
+    "frozenDemoBusinessAcceptance": "passed both rounds",
+    "h5Release": "hold pending corrected ownership copy and tested replacement archive",
+    "previousH5WritableRollback": "blocked",
+    "productionReadiness": "separate engineering and authorization"
+  },
+  "isolatedCopyFix": {
+    "base": "fa692e894aa3e8ac562912f68478d678920de0a7",
+    "unfrozenAppSha256": "9707014fa9a32799b1d4e0ac8214ea1bd5fb3beefaa0ac108a3c3b90151d15dc",
+    "marketPatchAcceptanceRef": "ca3bbb2a2c9ff64dac4d1cf339b42d0bc785cc1d",
+    "marketPatchSha256": "1da7b4bd45858b33273a16dea9abacb1e47ab9635cb3dbe6a029f7ac98664428",
+    "stylePatchSha256": "caf644457c81f87c6f5adfb5eb0213ff4b309fa144e765f7757b4bfae4a7f074",
+    "receiptSha256": "03217f50946b82f02b02c37e1c760ed519ae90d1933bd1d2d003fc36ca6190b1",
+    "modelTestsPassed": 20
+  }
+}

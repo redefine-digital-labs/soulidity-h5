@@ -1,0 +1,48 @@
+{
+  "scope": "isolated H5 persistent demo Chrome profile with full close and reopen; local demo ledger",
+  "archiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+  "appSha256": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+  "origin": "http://127.0.0.1:55265/",
+  "viewport": 390,
+  "browser": "157.0.8103.79",
+  "paidPackColdOpen": {
+    "role": "player",
+    "soulId": "SOUL-DEMO-TINY",
+    "owner": "player",
+    "gear": "PACK-ARCHIVE",
+    "pass": {
+      "id": "PASS-00102",
+      "packId": "PACK-ARCHIVE",
+      "makerId": "MAKER-TINY",
+      "makerVersion": 1,
+      "paid": 4,
+      "soulId": "SOUL-DEMO-TINY",
+      "purchaseRequest": "REQ-00101"
+    },
+    "receipts": [
+      {
+        "ref": "REQ-00101/1/1",
+        "actor": "player",
+        "action": "Approve Pack purchase for this Soul",
+        "kind": "packAccess",
+        "amount": 4,
+        "at": "2026-11-17T05:49:44.483Z",
+        "requestId": "REQ-00101",
+        "asset": "SOUL-DEMO-TINY"
+      }
+    ]
+  },
+  "marketCopy": {
+    "route": "#/so/market/packs",
+    "actual": "Expansion Packs grant wallet access to one Maker release. Independently owned Components have a separate market.",
+    "scope": "printed beside the paid Pack offer"
+  },
+  "ownedStyleCopy": {
+    "route": "#/so/pack/PACK-ARCHIVE/SOUL-DEMO-TINY",
+    "actual": "Get Pack access to use this style",
+    "scope": "printed after purchase alongside Open Soul wardrobe"
+  },
+  "verdict": "paid ownership and cold readback pass; Pack status copy contradicts per-Soul access",
+  "checkedAt": "2026-11-17T05:49:45.027Z",
+  "commit": "fa692e894aa3e8ac562912f68478d678920de0a7"
+}

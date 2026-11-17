@@ -1,0 +1,301 @@
+{
+  "scope": "local H5 model replay with synthetic accounts and demo USDC",
+  "previous": {
+    "commit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+    "sources": {
+      "model.js": "c1163ef6a9448044161746c3c75cbc0bd106641337466b71c7a5d5d265f7f1cd",
+      "equipment.js": "354e570ef270be21fde57ec06a1d4ea6346baa259121140aeecd5802bb99c0e3",
+      "samples.js": "963b8afba0a68798b6cf2d94e50e8cc304afe53364eca962fc10b4ffbd77663b"
+    }
+  },
+  "candidate": {
+    "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+    "sources": {
+      "model.js": "3c549f8b3a9450cdb5629d62d5190ce3dd8c77e3b6812a65f22976df88f508d1",
+      "equipment.js": "20bf41fceeb469bc5dab7d7959ed51c50fdbff802e75c8754662531a3c76fce6",
+      "samples.js": "963b8afba0a68798b6cf2d94e50e8cc304afe53364eca962fc10b4ffbd77663b"
+    }
+  },
+  "sharedStorageKey": "ac-so-journey-v1",
+  "current": {
+    "purchase": {
+      "ref": "REQ-00101/1/1",
+      "actor": "player",
+      "action": "packAccess",
+      "kind": "packAccess",
+      "amount": 4,
+      "at": "2026-11-17T05:45:44.956Z",
+      "requestId": "REQ-00101",
+      "asset": "SOUL-DEMO-TINY"
+    },
+    "purchaseSettlement": {
+      "currency": "demo USDC",
+      "unitsPerDemoUsdc": 10000,
+      "debit": 40000,
+      "credits": {
+        "creator": 39000,
+        "protocol": 1000
+      },
+      "before": {
+        "payer": 100,
+        "recipients": {
+          "creator": 0,
+          "protocol": 0
+        }
+      },
+      "after": {
+        "payer": 96,
+        "recipients": {
+          "creator": 3.9,
+          "protocol": 0.1
+        }
+      }
+    },
+    "sale": {
+      "ref": "REQ-00108/1/1",
+      "actor": "buyer",
+      "action": "buy",
+      "kind": "buy",
+      "amount": 14,
+      "at": "2026-11-17T05:45:44.960Z",
+      "requestId": "REQ-00108",
+      "asset": "SOUL-DEMO-TINY"
+    },
+    "saleSettlement": {
+      "currency": "demo USDC",
+      "unitsPerDemoUsdc": 10000,
+      "debit": 140000,
+      "credits": {
+        "player": 133700,
+        "creator": 2800,
+        "protocol": 3500
+      },
+      "before": {
+        "payer": 100,
+        "recipients": {
+          "player": 0,
+          "creator": 9.75,
+          "protocol": 0.25
+        }
+      },
+      "after": {
+        "payer": 86,
+        "recipients": {
+          "player": 13.37,
+          "creator": 10.03,
+          "protocol": 0.6
+        }
+      }
+    },
+    "beforeList": {
+      "soulId": "SOUL-DEMO-TINY",
+      "owner": "player",
+      "listingPrice": null,
+      "marketRevision": 0,
+      "pass": {
+        "id": "PASS-00102",
+        "packId": "PACK-ARCHIVE",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "paid": 4,
+        "soulId": "SOUL-DEMO-TINY",
+        "purchaseRequest": "REQ-00101"
+      },
+      "attached": true,
+      "worn": "ITEM-BODY-B",
+      "bodySelection": "b",
+      "items": [
+        {
+          "id": "ITEM-BODY-B",
+          "owner": "player",
+          "wardrobe": "SOUL-DEMO-TINY"
+        },
+        {
+          "id": "ITEM-GEAR-C",
+          "owner": "player",
+          "wardrobe": "SOUL-DEMO-TINY"
+        }
+      ],
+      "balances": {
+        "player": 89.96,
+        "buyer": 100
+      }
+    },
+    "delivered": {
+      "soulId": "SOUL-DEMO-TINY",
+      "owner": "buyer",
+      "listingPrice": null,
+      "marketRevision": 2,
+      "pass": {
+        "id": "PASS-00102",
+        "packId": "PACK-ARCHIVE",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "paid": 4,
+        "soulId": "SOUL-DEMO-TINY",
+        "purchaseRequest": "REQ-00101"
+      },
+      "attached": true,
+      "worn": "ITEM-BODY-B",
+      "bodySelection": "b",
+      "items": [
+        {
+          "id": "ITEM-BODY-B",
+          "owner": "buyer",
+          "wardrobe": "SOUL-DEMO-TINY"
+        },
+        {
+          "id": "ITEM-GEAR-C",
+          "owner": "buyer",
+          "wardrobe": "SOUL-DEMO-TINY"
+        }
+      ],
+      "balances": {
+        "player": 89.94,
+        "buyer": 86
+      }
+    }
+  },
+  "previousList": {
+    "soulId": "SOUL-DEMO-TINY",
+    "owner": "player",
+    "listingPrice": 14,
+    "marketRevision": 1,
+    "pass": {
+      "id": "PASS-00102",
+      "packId": "PACK-ARCHIVE",
+      "makerId": "MAKER-TINY",
+      "makerVersion": 1,
+      "paid": 4,
+      "soulId": "SOUL-DEMO-TINY",
+      "purchaseRequest": "REQ-00101"
+    },
+    "attached": true,
+    "worn": null,
+    "bodySelection": "none",
+    "items": [
+      {
+        "id": "ITEM-BODY-B",
+        "owner": "player",
+        "wardrobe": "SOUL-DEMO-TINY"
+      },
+      {
+        "id": "ITEM-GEAR-C",
+        "owner": "player",
+        "wardrobe": "SOUL-DEMO-TINY"
+      }
+    ],
+    "balances": {
+      "player": 89.94,
+      "buyer": 100
+    }
+  },
+  "previousSale": {
+    "receipt": {
+      "ref": "REQ-00108/1/1",
+      "actor": "buyer",
+      "action": "buy",
+      "kind": "buy",
+      "amount": 14,
+      "at": "2026-11-17T05:45:44.960Z",
+      "requestId": "REQ-00108",
+      "asset": "SOUL-DEMO-TINY"
+    },
+    "readback": {
+      "soulId": "SOUL-DEMO-TINY",
+      "owner": "buyer",
+      "listingPrice": null,
+      "marketRevision": 2,
+      "pass": {
+        "id": "PASS-00102",
+        "packId": "PACK-ARCHIVE",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "paid": 4,
+        "soulId": "SOUL-DEMO-TINY",
+        "purchaseRequest": "REQ-00101"
+      },
+      "attached": false,
+      "worn": null,
+      "bodySelection": "none",
+      "items": [
+        {
+          "id": "ITEM-BODY-B",
+          "owner": "player",
+          "wardrobe": "SOUL-DEMO-TINY"
+        },
+        {
+          "id": "ITEM-GEAR-C",
+          "owner": "player",
+          "wardrobe": "SOUL-DEMO-TINY"
+        }
+      ],
+      "balances": {
+        "player": 89.94,
+        "buyer": 86
+      }
+    }
+  },
+  "previousPurchaseAfterDelivery": {
+    "receipt": {
+      "ref": "REQ-00109/1/1",
+      "actor": "buyer",
+      "action": "packAccess",
+      "kind": "packAccess",
+      "amount": 4,
+      "at": "2026-11-17T05:45:44.960Z",
+      "requestId": "REQ-00109",
+      "asset": "PACK-ARCHIVE"
+    },
+    "walletPass": "PASS-00110",
+    "readback": {
+      "soulId": "SOUL-DEMO-TINY",
+      "owner": "buyer",
+      "listingPrice": null,
+      "marketRevision": 2,
+      "pass": {
+        "id": "PASS-00102",
+        "packId": "PACK-ARCHIVE",
+        "makerId": "MAKER-TINY",
+        "makerVersion": 1,
+        "paid": 4,
+        "soulId": "SOUL-DEMO-TINY",
+        "purchaseRequest": "REQ-00101"
+      },
+      "attached": true,
+      "worn": "ITEM-BODY-B",
+      "bodySelection": "b",
+      "items": [
+        {
+          "id": "ITEM-BODY-B",
+          "owner": "buyer",
+          "wardrobe": "SOUL-DEMO-TINY"
+        },
+        {
+          "id": "ITEM-GEAR-C",
+          "owner": "buyer",
+          "wardrobe": "SOUL-DEMO-TINY"
+        }
+      ],
+      "balances": {
+        "player": 89.94,
+        "buyer": 82
+      }
+    }
+  },
+  "previousPendingRecovery": {
+    "receipt": {
+      "ref": "REQ-00101/1/1",
+      "actor": "player",
+      "action": "packAccess",
+      "kind": "packAccess",
+      "amount": 4,
+      "at": "2026-11-17T05:45:44.956Z",
+      "requestId": "REQ-00101",
+      "asset": "MAKER-TINY"
+    },
+    "walletPass": "PASS-00102",
+    "soulPass": null
+  },
+  "writableRollback": "blocked"
+}

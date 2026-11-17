@@ -5,11 +5,20 @@
 | 版本与环境 | 已具备的证据 | 签收状态 |
 | --- | --- | --- |
 | 已发布私有 H5 `05c0cea`，发布记录 `cc5cf99` | 历史 Owned、Manage 和交易路径。 | 保留原已发布结果。 [发布记录](../../publication-05c0cea.json) |
+| 已发布私有 H5 `e272e25c77d5982c87e3b03c18e0b6afb172f670` | 已核原站发布收据和独立复验后的 Sites 部署 `appgdep_6af2333946308191a3a858db4f920908`。独立复验报告记录 18 条角色、15 处产品交接。发布侧重算打包目录 799 个服务文件的哈希，全部一致。 | 原部署与独立私有部署的版本、归档、访问范围和回执原样留存。 [历史发布读回](historical-e272e25-readback.json) |
 | 历史冻结 H5 `7ff640852ada1efd62ec36f37b5b1da9411e75ae` · 浏览器演示 | 集成首轮及独立二审绑定同一 SHA-256 `a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181`。发布侧重新读回 350 个文件的归档、7 个制品指纹及实际回环响应，与独立验收原归档和 C01 补验匹配。 | 两轮结论归 7ff6408。C01 演示中卖家保留旧钱包 Pass 与独立 Item，成交清除附加。C03 保留历史装配、允许卸下并拒绝再装及新发。 [首轮](https://github.com/redefine-digital-labs/soulidity-h5/blob/d7345b14c284c4ea52817295fcef3f0bc0eea854/docs/role-runs/integration/ecosystem-v2/handoff.md) · [二审](https://github.com/redefine-digital-labs/soulidity-h5/blob/baa9ada8aa867a0227f11380144d83e309ae63cf/docs/role-runs/journey-entry/ecosystem-v2/handoff.md#7ff6408-冻结-h5-第二轮结果) · [发布侧读回](pack-freeze-provenance-2026-11-17.json) |
-| 新规则 · 待冻结 H5 | 产品决定 `7e4d2be`，界面统一用 Pack 的版本 `6942c3c`，独立验收执行单 `baa9ada`。本地预跑按实际单次报告记录成功和失败。 | 新冻结包、绑定该包的集成首轮和独立双钱包二审待交付。预跑的角色 08、18 失败证据须保留并对照通过后的修复版本。 [独立执行单](https://github.com/redefine-digital-labs/soulidity-h5/blob/baa9ada8aa867a0227f11380144d83e309ae63cf/docs/role-runs/journey-entry/ecosystem-v2/soul-dlc-acceptance.md) |
+| 新规则 · 冻结 H5 `fa692e894aa3e8ac562912f68478d678920de0a7` | 集成首轮 `7acdf16` 与独立二轮 `5945b45` 分别从归档运行 17 条角色主旅程及 C03，18 项各自通过。发布侧核 archive/HTTP 的 7 项指纹，并核 Git 内 app、主题、C03 夹具和依赖锁。归档 SHA-256 `f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c`，352 个文件。 | **双钱包业务通过，H5 放行待修正文案。** 归档位于集成工作树 `outputs/soul-pack-fa692e894aa3e8ac562912f68478d678920de0a7/preview.tar.gz`，打开解包后的 `/journeys/index.html`。 [集成首轮](https://github.com/redefine-digital-labs/soulidity-h5/tree/7acdf1668967932bc88de1d7343e464dc5f74af4/docs/role-runs/integration/ecosystem-v2/soul-pack) · [独立二轮](https://github.com/redefine-digital-labs/soulidity-h5/tree/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8) · [发布侧证据索引](pack-freeze-fa692e8.json) |
 | 正式官网与协议 | 沿 11-17 只读记录保留正式构建与其回退部署的路径及脚本指纹。新产品模型需要消费方绑定准确 ABI、对象、事件、权限与生产钱包实跑。 | 本轮候选按 H5 审查。正式交易、部署和运营放量依各自授权及回执。 [官网和回退只读回执](rollback-readback-2026-11-17.json) |
 
-发布侧读取的预跑记录中，角色 08 的 Pack 作者实装断言失败，角色 18 的卖家检查先后停在装备 Product 样式输入和原请求重试按钮。随后 `revised` 在不同 app 指纹上复跑，Pack 作者与卖家均通过。C03 的通过记录来自较早的预跑，仍需在新版冻结包复验。报告按各自 app 指纹、入口和 SHA-256 留档。 [预跑索引](pack-freeze-provenance-2026-11-17.json)
+预跑先后出现角色 08 实装失败、角色 18 装备样式输入和原请求恢复失败，以及 C01 试穿预览定位超时。冻结版在集成与独立 Chrome 均复验通过。独立验收的早期购后超时来自用链接定位实际按钮，校正脚本后在冻结版重新点进衣柜并保存。 [早期预跑](pack-freeze-provenance-2026-11-17.json) · [冻结前 C01 超时](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/round-1/pre-freeze-c01-failure.json)
+
+## 发布侧抽验与放行
+
+- **双钱包交割。** A（OC Owner）为 `SOUL-DEMO-TINY` 付款 `REQ-00103`，Pass 为 `PASS-00104`。重新挂牌 `REQ-00121`，旧报价 `REQ-00118` 被拒。B（Market Buyer）在成交 `REQ-00122` 接收同一 Soul、原 Pass、实穿件 `ITEM-BODY-B` 和收纳件 `ITEM-GEAR-C`。B 实际穿收纳件再换回 Pack，换回后刷新仍可读，原购买仅有一笔。试穿件 `ITEM-00115` 和取回件 `ITEM-00113` 仍在 A，原购买回执仍由 A 读回。两轮各自生成的数据恰好显示相同 ID。 [两轮回执](pack-freeze-fa692e8.json)
+- **撤销。** 历史撤销 `REQ-00108` 的 `ITEM-00105` 以同一 Gear 槽随 Soul 交付。买家卸下前收到提示，卸下后禁止重装，取回合法；旧 Product 禁新发行。独立二轮用另一账本在 320px 实验先收纳再成交，收件人能查看原实例，新装仍被拦。 [C03 独立收纳变体](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/c03-stored/results.json)
+- **对账。** 发布侧从精确提交重放模型，复核 Pack 4.00 demo USDC 分给作者 3.90、协议 0.10；Soul 成交 14.00 分给卖方 12.67、Soul 创作者 0.70、Maker 0.28、协议 0.35。此例卖方也是 Soul 创作者，合计 13.37，吻合两轮浏览器实测。原 Pack 请求重复查询仍只有一笔付款。 [逐笔余额差与实际分账](pack-rollback-fa692e8.json)
+- **放行待修。** 390px 浏览器在 `#/so/market/packs` 仍把所有 Pack 写作钱包权益。购买完付费 Pack 后，商品详情的样式仍提示 “Get Pack access to use this style”，同时页面已允许打开同一 Soul 的衣柜。发布侧实际使用付费样式后完全关闭 Chrome，再用同一隔离演示档案重开，读回同一个 Soul、样式、Pass 和唯一付款。集成应让市场说明区分付费 Pack 与钱包权益，并让已购样式文案按选中 Soul 的 Pass 判断。重新冻结，按新指纹从市场进商品、购前购后、错钱包、同钱包另一 Soul、非付费 Pack 和交割后买方走查，再签 H5 放行。 [冷重开与两处文案回执](pack-market-readback-fa692e8.json)
+- **修正已在隔离环境验证。** 使用独立验收的市场提示补丁，再让已购样式显示 “Available for this Soul”。购前和切换错钱包仍提示需取得权限，换回原持有人可用，实际穿戴后关闭 Chrome 再重开仍读回唯一付款和同一搭配。20 项模型检查通过。隔离 app 指纹以 `9707014f` 开头，保留正式冻结 `fa692e8` 的原报告。 [市场补丁与验收记录](https://github.com/redefine-digital-labs/soulidity-h5/tree/ca3bbb2a2c9ff64dac4d1cf339b42d0bc785cc1d/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/pack-market-copy) · [已购样式补丁](pack-owned-style-copy.patch) · [合并后隔离验证](pack-copy-fix-probe-fa692e8.json)
 
 ## 同一冻结包的放行与对账
 
@@ -25,6 +34,6 @@
 
 ## 回退审查
 
-1. **回退候选的身份。** `7ff6408` 已核为旧模型的 H5 参考制品。实际回退须核目标归档及入口指纹、部署标识、支持的数据版本与引入的新写入。官网生产回退目标沿其精确部署和最新读回单独确认。
-2. **回退端读已有的新状态。** 在模拟或受控环境用保存的新账本复验前代端。先查同一 S1、已付 Pass、收纳和当前穿戴、报价修订、原未决请求、卖家历史及合法退出。旧源码在购买时把 Pass 写给钱包，成交时清除附加，具备与新规则冲突的路径。凡前代端不能保留新权利或准确恢复付款，阻止把该端作为可写回退目标。 [旧购买逻辑](https://github.com/redefine-digital-labs/soulidity-h5/blob/7ff640852ada1efd62ec36f37b5b1da9411e75ae/src/model.js#L387-L397) · [旧成交处理](https://github.com/redefine-digital-labs/soulidity-h5/blob/7ff640852ada1efd62ec36f37b5b1da9411e75ae/src/model.js#L539-L553)
-3. **止写后的恢复。** 记录故障时的配置、原对象、资金、收据与当前合法退出。需要时准备保留新状态的只读前端或向前修复。切换只针对经验证的前端/SDK，链上已确认归属、付款和授权按原回执读回。切换后让两钱包在干净会话核对同一资产的前后状态，再补完整签收。
+1. **回退候选的身份。** `7ff6408` 为旧规则 H5 参考制品。实际回退须核目标归档及入口指纹、部署标识、支持的数据版本与引入的新写入。官网生产回退目标沿其精确部署和最新读回单独确认。
+2. **禁止向旧 H5 可写回退。** 本地重放两份精确 Git 提交的模型。旧版执行挂牌会清空实穿，执行新版挂牌的成交会清掉附加并把收纳和实穿实例留在卖家钱包。新版交付后的买家进入旧版可再次扣 4.00，生成钱包 Pass。旧版还会沿原未知请求把存量待结算付款写成钱包 Pass，原 Soul 拿不到 Pass。保留旧 H5 历史和新账本，禁止旧页面处理新版数据的付款、挂牌、成交或原请求查询。 [可复跑脚本](replay-pack-rollback.mjs) · [回退演练回执](pack-rollback-fa692e8.json)
+3. **止写后的恢复。** 记录配置、原对象、余额、原请求和合法退出。发布运维与工程主责按 G11.03 从保留新状态的只读前端或向前修复继续。用两钱包复核相同 Soul、已购权益、穿戴与收纳、付款和撤销记录及合法退出，再签放行。正式官网的安全切换仍需原批准，以及当前合约、合法退出和真实钱包证据。

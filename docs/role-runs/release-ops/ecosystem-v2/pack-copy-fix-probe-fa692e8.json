@@ -1,0 +1,50 @@
+{
+  "scope": "unfrozen isolated copy fix against fa692e8; browser-local demo ledger",
+  "baseArchiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+  "appSha256": "9707014fa9a32799b1d4e0ac8214ea1bd5fb3beefaa0ac108a3c3b90151d15dc",
+  "origin": "http://127.0.0.1:56351/",
+  "viewport": 390,
+  "browser": "157.0.8103.79",
+  "paidPackColdOpen": {
+    "role": "player",
+    "soulId": "SOUL-DEMO-TINY",
+    "owner": "player",
+    "gear": "PACK-ARCHIVE",
+    "pass": {
+      "id": "PASS-00102",
+      "packId": "PACK-ARCHIVE",
+      "makerId": "MAKER-TINY",
+      "makerVersion": 1,
+      "paid": 4,
+      "soulId": "SOUL-DEMO-TINY",
+      "purchaseRequest": "REQ-00101"
+    },
+    "receipts": [
+      {
+        "ref": "REQ-00101/1/1",
+        "actor": "player",
+        "action": "Approve Pack purchase for this Soul",
+        "kind": "packAccess",
+        "amount": 4,
+        "at": "2026-11-17T05:54:46.146Z",
+        "requestId": "REQ-00101",
+        "asset": "SOUL-DEMO-TINY"
+      }
+    ]
+  },
+  "marketCopy": {
+    "route": "#/so/market/packs",
+    "actual": "Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules."
+  },
+  "ownedStyleCopy": {
+    "route": "#/so/pack/PACK-ARCHIVE/SOUL-DEMO-TINY",
+    "actual": "Available for this Soul",
+    "accessRequiredBeforePaymentAndForWrongWallet": true
+  },
+  "verdict": "isolated correction verified; integration freeze and acceptance still required",
+  "checkedAt": "2026-11-17T05:54:46.847Z",
+  "baseCommit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "marketPatchSha256": "1da7b4bd45858b33273a16dea9abacb1e47ab9635cb3dbe6a029f7ac98664428",
+  "stylePatchSha256": "caf644457c81f87c6f5adfb5eb0213ff4b309fa144e765f7757b4bfae4a7f074",
+  "modelTestsPassed": 20
+}
