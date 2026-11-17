@@ -21,7 +21,7 @@ try {
   const response = await page.goto(entry.href)
   assert.equal(response.status(), 200)
   await page.locator('#viewer').waitFor()
-  await page.getByText('当前候选待独立复验',{ exact:true }).waitFor()
+  await page.getByText('本轮：操作与信息清晰度',{ exact:true }).waitFor()
   const acceptanceLink = page.getByRole('link',{ name:'橱窗验收记录（9b91ed4）', exact:true })
   const acceptance = await desktop.newPage()
   const acceptanceUrl = new URL(await acceptanceLink.getAttribute('href'),entry)
