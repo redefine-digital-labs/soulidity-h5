@@ -96,7 +96,7 @@ def main():
     # Legacy associations locate a surface. They do not prove the listed entry conditions.
     for scenario in scenarios.values():
         scenario.update(legacyScreens=[], children=[], candidate=None,
-                        pass1="awaiting-role-delivery", pass2="awaiting-frozen-candidate")
+                        pass1="awaiting-role-delivery", pass2="awaiting-scenario-specific-frozen-evidence")
     covered_screens = set()
     for line in (HERE / "baseline-map.txt").read_text().splitlines():
         if not line or line.startswith("#"):
@@ -120,7 +120,7 @@ def main():
             id=case_id, parent=parent, title=title, owner=owner, entry=entry,
             actions=actions.split(" → "), boundary=boundary, classification=classification,
             legacyScreens=screen_ids, candidate=None, pass1="awaiting-role-delivery",
-            pass2="awaiting-frozen-candidate",
+            pass2="awaiting-scenario-specific-frozen-evidence",
         )
     for artifact in intake["roleArtifacts"]:
         for scenario_id in artifact["caseIds"]:
