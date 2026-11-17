@@ -1,0 +1,22 @@
+{
+  "commit": "7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f",
+  "fingerprint": "3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7",
+  "browser": "157.0.8103.79",
+  "fixtureOrigin": "05c0cea UI, after revocation and before unequip",
+  "fixtureSHA256": "0e41d9f7e9e93efefeae0756e876902386a2f832bbf57bc73ec0b72c0765d06d",
+  "wallet": "OC Owner",
+  "soul": "SOUL-DEMO-TINY",
+  "item": "ITEM-00105",
+  "product": "PRODUCT-00102",
+  "admission": "Revoked",
+  "revisions": [
+    2,
+    3,
+    4
+  ],
+  "readbackKept": true,
+  "couldUnequip": true,
+  "canSelect": true,
+  "reequipped": true,
+  "status": "regression"
+}

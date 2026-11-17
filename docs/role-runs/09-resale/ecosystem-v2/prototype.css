@@ -1,0 +1,27 @@
+:root { color-scheme: dark; --canvas:#100e21; --text:#f5efff; --muted:#b7a8ce; --border:#46327c; --panel:#1c143c; --accent:#7936eb }
+body { margin:0; background:radial-gradient(ellipse at top right,#221046 0%,var(--canvas) 65%); min-height:100vh; color:var(--text); font: 15px/1.55 Inter,system-ui,sans-serif }
+.journey-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; padding:13px max(16px,calc((100vw - 1050px)/2)); background:var(--canvas); border-bottom:1px solid var(--border) }
+.journey-bar a { font-weight:700; font-size:18px }
+.journey-bar span { color:var(--muted); font-size:13px }
+#main { width:min(1050px,calc(100% - 32px)); margin:0 auto; padding:30px 0 42px; overflow-wrap:anywhere }
+#main h1 { font-size:clamp(25px,4vw,38px); line-height:1.17; margin:8px 0 12px }
+#main p { margin:0 0 18px }
+#main a:not(.step-action) { color:#dab7ff }
+#main a:focus-visible, #main:focus-visible { outline:2px solid #e4caff; outline-offset:3px }
+.screen { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,275px); gap:22px; align-items:start }
+.screen:has(> :only-child) { grid-template-columns:minmax(0,690px) }
+.sheet,.case-card { min-width:0; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:clamp(15px,3vw,26px) }
+.case-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:12px; list-style:none; margin:18px 0 0; padding:0 }
+.case-card p { margin:4px 0 0 !important; font-size:13px; color:var(--muted) }
+.screen img { width:100%; border-radius:12px; border:1px solid var(--border) }
+.facts { margin:12px 0 20px }
+.facts div { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:10px; padding:8px 9px; border-bottom:1px solid var(--border) }
+.facts dt,.muted { color:var(--muted) }
+.facts dd { margin:0 }
+.steps,.actions { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:12px 0; padding:0 }
+.steps a,.step-action { display:inline-block; border:1px solid var(--border); border-radius:7px; padding:7px 11px }
+.steps a[aria-current] { background:#3b2369 }
+.step-action { color:white; text-decoration:none }
+.actions li:first-child .step-action { background:var(--accent) }
+.crumb { display:inline-block; margin-bottom:13px }
+@media(max-width:630px) { .screen { display:flex; flex-direction:column; align-items:stretch } .screen img { order:-1; max-width:145px } }

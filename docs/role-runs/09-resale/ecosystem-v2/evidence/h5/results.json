@@ -1,0 +1,752 @@
+{
+  "date": "2026-11-17",
+  "scope": "05c0cea browser-local H5 role diagnostic, not ecosystem-v2 independent round two",
+  "origin": "http://127.0.0.1:8848/",
+  "commit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "fingerprints": {
+    "app": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+    "theme": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3",
+    "entry": "2d5c76e952445f9014d5066ed06f11e0513243f8f2f78d88c6a7820ae16683fb",
+    "catalog": "917c3c878cd898932c4a013f4c25a80a9e3c07d95bb48a3db5796788a427c9b8",
+    "manifest": "7218f9910ed9707dddd753e10bb81127a64cc46b4ff1d134d5b6a10cafa5a580"
+  },
+  "browser": "157.0.8103.79",
+  "sessionsStartedEmpty": true,
+  "reads": "UI + local ledger, localhost only",
+  "groups": [
+    {
+      "roles": [
+        {
+          "id": "03-maker",
+          "status": "pass",
+          "readback": {
+            "maker": "MAKER-TINY",
+            "release": 2,
+            "oldRelease": 1
+          }
+        },
+        {
+          "id": "04-player",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-00108",
+            "pass": "PASS-00106",
+            "v2Soul": "SOUL-00104"
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#03-maker/receipt",
+          "to": "#04-player/license?from=03-maker/receipt",
+          "wallet": "OC Owner"
+        }
+      ],
+      "checks": [
+        {
+          "id": "IR-M03-02",
+          "status": "pass",
+          "receipt": "REQ-00101",
+          "maker": "MAKER-TINY",
+          "version": 2,
+          "soul": "SOUL-00104",
+          "wallet": "OC Owner",
+          "access": "REQ-00102",
+          "accessFee": 2.35,
+          "completeFee": 0.25
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "03-maker",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "03-maker-old-v1-after-v2-390.png"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "05-item-author",
+          "status": "pass",
+          "readback": {
+            "product": "PRODUCT-00102",
+            "item": "ITEM-00105",
+            "issuer": "buyer",
+            "recipient": "player"
+          }
+        },
+        {
+          "id": "07-wearer",
+          "status": "pass",
+          "readback": {
+            "item": "ITEM-00105",
+            "soul": "SOUL-DEMO-TINY",
+            "slot": "gear"
+          }
+        },
+        {
+          "id": "06-reviewer",
+          "status": "pass",
+          "readback": {
+            "product": "PRODUCT-00102",
+            "item": "ITEM-00105",
+            "result": "certified, issued, revoked, removed and retained"
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#05-item-author/pending",
+          "to": "#06-reviewer/product?from=05-item-author/pending",
+          "wallet": "Maker Creator"
+        },
+        {
+          "from": "#06-reviewer/return-product",
+          "to": "#05-item-author/issue?from=06-reviewer/return-product",
+          "wallet": "发布此 Product 的钱包（OC Owner 或 Market Buyer）"
+        },
+        {
+          "from": "#05-item-author/receipt",
+          "to": "#07-wearer/receipt-wallet?from=05-item-author/receipt",
+          "wallet": "OC Owner（或发行回执所示收件钱包）"
+        },
+        {
+          "from": "#06-reviewer/revoke",
+          "to": "#07-wearer/revoked?from=06-reviewer/revoke",
+          "wallet": "该 Item 的当前持有人"
+        }
+      ],
+      "checks": [],
+      "screenshots": [
+        {
+          "id": "05-item-author",
+          "url": "#/request/REQ-00104",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "05-item-author-receipt-to-recipient-390.png"
+          ]
+        },
+        {
+          "id": "07-wearer",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY/ITEM-00105",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "07-wearer-issued-item-equipped-320.png"
+          ]
+        },
+        {
+          "id": "06-reviewer",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "06-reviewer-revoked-item-remains-equipped-390.png"
+          ]
+        },
+        {
+          "id": "06-reviewer",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "06-reviewer-revoked-item-retained-in-wallet-320.png"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "02-uploader",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-00102",
+            "revision": 2
+          }
+        },
+        {
+          "id": "10-oc-grow",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-00102",
+            "loadouts": [
+              "R2 Amber in use",
+              "R2 Teal patrol"
+            ]
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#02-uploader/equipped",
+          "to": "#10-oc-grow/wardrobe?from=02-uploader/equipped",
+          "wallet": "OC Owner"
+        }
+      ],
+      "checks": [
+        {
+          "id": "portfolio-single",
+          "status": "pass"
+        },
+        {
+          "id": "portfolio-empty",
+          "status": "pass"
+        },
+        {
+          "id": "portfolio-multiple-long-name",
+          "status": "pass"
+        },
+        {
+          "id": "portfolio-listed-ordinary",
+          "status": "pass"
+        },
+        {
+          "id": "portfolio-disconnected-320",
+          "status": "pass",
+          "viewport": 320,
+          "menuRight": 308,
+          "order": [
+            "Market",
+            "Community",
+            "Create Soul",
+            "Create Collection",
+            "Import Soul",
+            "Expand to Soul",
+            "Docs"
+          ]
+        },
+        {
+          "id": "portfolio-ordinary-list-delist",
+          "status": "pass",
+          "soul": "SOUL-00102",
+          "coverPreserved": true
+        },
+        {
+          "id": "09-self-upload",
+          "status": "pass",
+          "soul": "SOUL-00102",
+          "buyerReceipt": "REQ-00115",
+          "listing": "REQ-00114",
+          "price": 8,
+          "oc": "OC-00102",
+          "epoch": [
+            0,
+            1
+          ],
+          "revision": [
+            4,
+            6,
+            7
+          ],
+          "coverPreserved": true,
+          "formerOwnerBlocked": true
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "02-uploader",
+          "url": "#/so/wardrobe/SOUL-00102",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "02-uploader-same-soul-replacement-390.png"
+          ]
+        },
+        {
+          "id": "09-resale",
+          "url": "#/so/wardrobe/SOUL-00102",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "09-resale-self-upload-buyer-continues-desktop.png",
+            "09-resale-self-upload-buyer-continues-390.png"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "13-collection-author",
+          "status": "pass",
+          "readback": {
+            "collection": "COLL-00102",
+            "members": [
+              "SOUL-00103",
+              "SOUL-00104",
+              "SOUL-00107"
+            ],
+            "creator": "player"
+          }
+        },
+        {
+          "id": "14-collection-right",
+          "status": "pass",
+          "readback": {
+            "right": "COLL-00102",
+            "member": "SOUL-00103",
+            "withdrawn": 0.6,
+            "memberOwner": "nft"
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#13-collection-author/right",
+          "to": "#14-collection-right/quote?from=13-collection-author/right",
+          "wallet": "Market Buyer"
+        }
+      ],
+      "checks": [],
+      "screenshots": [
+        {
+          "id": "14-collection-right",
+          "url": "#/so/mine/activity",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "14-collection-right-independent-member-royalty-390.png"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "09-resale",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-DEMO-TINY",
+            "paid": 12.25,
+            "revision": 8
+          }
+        },
+        {
+          "id": "18-soul-seller",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-DEMO-TINY",
+            "item": "ITEM-BODY-B",
+            "pass": "PASS-00102",
+            "sellerLookReceipt": "REQ-00107",
+            "withdrawal": 11.6987
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#18-soul-seller/reprice",
+          "to": "#09-resale/fresh-quote?from=18-soul-seller/reprice",
+          "wallet": "Market Buyer"
+        },
+        {
+          "from": "#09-resale/delivery",
+          "to": "#07-wearer/inventory?from=09-resale/delivery",
+          "wallet": "Market Buyer"
+        }
+      ],
+      "checks": [
+        {
+          "id": "owned-sell-recovery",
+          "status": "pass",
+          "request": "REQ-00109",
+          "soul": "SOUL-DEMO-TINY",
+          "preparedPrice": 11,
+          "initialReceipts": 0,
+          "approvedReceipts": 1
+        },
+        {
+          "id": "portfolio-listed-permanent",
+          "status": "pass"
+        },
+        {
+          "id": "directory-09-resale/wallets",
+          "status": "pass",
+          "route": "#/so/mine"
+        },
+        {
+          "id": "owned-trade-handover",
+          "status": "pass",
+          "soul": "SOUL-DEMO-TINY",
+          "buyerReceipt": "REQ-00114",
+          "buyer": "buyer",
+          "seller": "player",
+          "routes": [
+            "/sell",
+            "/listing"
+          ]
+        },
+        {
+          "id": "portfolio-permanent-list-delist-sale",
+          "status": "pass",
+          "soul": "SOUL-DEMO-TINY",
+          "oc": "OC-DEMO-TINY",
+          "maker": "MAKER-TINY",
+          "version": 1,
+          "item": "ITEM-BODY-B",
+          "pack": "PASS-00102",
+          "sellerHistory": "REQ-00107",
+          "buyerReceipt": "REQ-00114"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "18-soul-seller",
+          "url": "#/so/soul/SOUL-DEMO-TINY/sell",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "18-soul-seller-sell-before-wallet-review-320.png"
+          ]
+        },
+        {
+          "id": "18-soul-seller",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "18-soul-seller-listed-wardrobe-read-only-320.png"
+          ]
+        },
+        {
+          "id": "18-soul-seller",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "18-soul-seller-delisted-wardrobe-can-equip-320.png"
+          ]
+        },
+        {
+          "id": "09-resale",
+          "url": "#/request/REQ-00112",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "09-resale-stale-quote-before-any-approval-320.png"
+          ]
+        },
+        {
+          "id": "09-resale",
+          "url": "#/so/mine",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "09-resale-buyer-same-soul-holding-320.png"
+          ]
+        },
+        {
+          "id": "09-resale",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "09-resale-same-soul-new-buyer-look-desktop.png"
+          ]
+        },
+        {
+          "id": "18-soul-seller",
+          "url": "#/so/soul/SOUL-DEMO-TINY/listing",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "18-soul-seller-former-owner-trade-gate-320.png"
+          ]
+        },
+        {
+          "id": "18-soul-seller",
+          "url": "#/so/mine/activity",
+          "wallet": "OC Owner",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "18-soul-seller-seller-withdrawal-after-handoff-390.png"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [],
+      "handoffs": [],
+      "checks": [
+        {
+          "id": "IR-M03-01",
+          "status": "pass",
+          "stoppedAt": "preflight",
+          "cases": [
+            {
+              "field": "Access fee",
+              "value": "-1",
+              "walletBalance": 100,
+              "requests": 0,
+              "releaseCount": 1
+            },
+            {
+              "field": "Player Complete fee",
+              "value": "-2",
+              "walletBalance": 100,
+              "requests": 0,
+              "releaseCount": 1
+            }
+          ]
+        }
+      ],
+      "screenshots": [],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "01-visitor",
+          "status": "pass",
+          "readback": {
+            "soul": "SOUL-WAYFINDER",
+            "edition": 1
+          }
+        }
+      ],
+      "handoffs": [],
+      "checks": [
+        {
+          "id": "09-purchase-recovery",
+          "status": "pass",
+          "soul": "SOUL-WAYFINDER",
+          "wallet": "buyer",
+          "request": "REQ-00101",
+          "receipts": [
+            "REQ-00101/1/2"
+          ],
+          "balance": [
+            100,
+            88
+          ],
+          "simulations": [
+            "cancelled",
+            "rejected",
+            "failed",
+            "unknown",
+            "wrong wallet",
+            "reload",
+            "query"
+          ]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "09-resale",
+          "url": "#/request/REQ-00101",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "09-resale-unknown-original-request-390.png"
+          ]
+        },
+        {
+          "id": "09-resale",
+          "url": "#/request/REQ-00101",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "09-resale-queried-original-once-390.png"
+          ]
+        },
+        {
+          "id": "01-visitor",
+          "url": "#/so/wardrobe/SOUL-WAYFINDER",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 320,
+            "page": 320,
+            "main": 320
+          },
+          "files": [
+            "01-visitor-same-wayfinder-permanent-320.png"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "roles": [
+        {
+          "id": "15-memory-collaborator",
+          "status": "pass",
+          "readback": {
+            "grant": "REQ-00101",
+            "append": "REQ-00103",
+            "soul": "SOUL-WAYFINDER"
+          }
+        },
+        {
+          "id": "16-content-reader",
+          "status": "pass",
+          "readback": {
+            "request": "REQ-00109",
+            "scope": "character",
+            "hours": 3
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "#15-memory-collaborator/handoff",
+          "to": "#15-memory-collaborator/compose?from=15-memory-collaborator/handoff",
+          "wallet": "Market Buyer"
+        },
+        {
+          "from": "#15-memory-collaborator/revoked",
+          "to": "#16-content-reader/owner-grant?from=15-memory-collaborator/revoked",
+          "wallet": "Maker Creator"
+        },
+        {
+          "from": "#16-content-reader/owner-grant",
+          "to": "#16-content-reader/read-grant?from=16-content-reader/owner-grant",
+          "wallet": "Market Buyer"
+        }
+      ],
+      "checks": [],
+      "screenshots": [],
+      "errors": []
+    }
+  ],
+  "screenSha256": {
+    "01-visitor-same-wayfinder-permanent-320.png": "ccd082bfd0d3b1512f9cd700a19c196fe92ce26930739e5a99e6166a68a70b04",
+    "02-uploader-same-soul-replacement-390.png": "2e009eac9b5286f01e12cf65ce2a7600db47f0b14d499ad0ce562572e26e269b",
+    "03-maker-old-v1-after-v2-390.png": "9c53f137361cd58a801e5c6e49b610067cee6c245ff4b1ebcbe770e09485b3c0",
+    "05-item-author-receipt-to-recipient-390.png": "a1c79ce70b9f4098c52f707161b68a8781dc2f1275ddf0c53ebfcb17c1e326d4",
+    "06-reviewer-revoked-item-remains-equipped-390.png": "b7008545059346d3e6297d6e39ab278e49ad7f992a42547bdbb42b2c94f17924",
+    "06-reviewer-revoked-item-retained-in-wallet-320.png": "727dd9f3d7068729a7a6a00b4a59a123b29f416643b80b5f9fdcab7c8f38f98e",
+    "07-wearer-issued-item-equipped-320.png": "b56183683cf42cc4e9eaf569ec4e0e815fc924dc4983e759521de8e85f2cb466",
+    "09-resale-buyer-same-soul-holding-320.png": "df05ec3ec8e40af962428073b5fd51eaef384b9912d9f565edfa402e2b9947c7",
+    "09-resale-direct-requote-button-320.png": "6f11eee72006ddc97ce372249987b7a88a15294e4c2b898805cec732a0d0b48c",
+    "09-resale-queried-original-once-390.png": "82e8005ecc762af8c2a77629450dadc875382730a5276007421a4637f8a1c482",
+    "09-resale-same-soul-new-buyer-look-desktop.png": "3945360b0c881aab49381be34514c6d355e3380e04f9a774687478cdf22f9e54",
+    "09-resale-self-upload-buyer-continues-390.png": "6b27b87478b87006a541578fbb53545626ce8a7601f929327e7d44577827df8f",
+    "09-resale-self-upload-buyer-continues-desktop.png": "1bc168fdeabdc72760a7041774689b3b04507d5bef04477e23a201619b9332de",
+    "09-resale-stale-quote-before-any-approval-320.png": "94d5d32ea78f2a9f404003700a85b17a1c7a637a4d503fda70a1318fbb530d38",
+    "09-resale-unknown-original-request-390.png": "99d1fd433a87b6c5714df27516908951aaaef3c1bcaefa6b09e47a877287c574",
+    "14-collection-right-independent-member-royalty-390.png": "4315f76826dc55c895283269db60c64417c92bca31383b18beb0e5c04d201284",
+    "18-soul-seller-delisted-wardrobe-can-equip-320.png": "7603a4f507a224266484e94804f165d196ef55f174cb128417fcdb3da155926c",
+    "18-soul-seller-former-owner-trade-gate-320.png": "a0846a189d71189852844e5e3b3157cf5271900f981086a4424f1194ecb3ea75",
+    "18-soul-seller-listed-wardrobe-read-only-320.png": "7e0adf2e38577d20ca6d66f0679fd34c39c483f3f616c332dd2bc6c184035604",
+    "18-soul-seller-sell-before-wallet-review-320.png": "bc42499f6f48804aa823c5f0f81d4bdcf389d40e6754743103e2637bd5d8c3f5",
+    "18-soul-seller-seller-withdrawal-after-handoff-390.png": "a4f46d4a7c7007423c090eea82ce1bac6cdd17040cfab92ac44f89f087db4349",
+    "09-resale-buyer-v1-gear-after-v2-390.png": "9d67e8a9667bccaf9f123573e254cd355509e46da974b170c437505a394101e8"
+  },
+  "supplementalRuns": [
+    {
+      "browser": "157.0.8103.79",
+      "checks": [
+        {
+          "id": "09-v1-after-v2-sale",
+          "status": "pass",
+          "soul": "SOUL-DEMO-TINY",
+          "buyer": "buyer",
+          "listed": "REQ-00109",
+          "sold": "REQ-00110",
+          "v2": "REQ-00101",
+          "version": 1,
+          "equipped": "b"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "09-resale",
+          "url": "#/so/wardrobe/SOUL-DEMO-TINY",
+          "wallet": "Market Buyer",
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "main": 390
+          },
+          "files": [
+            "09-resale-buyer-v1-gear-after-v2-390.png"
+          ]
+        }
+      ]
+    }
+  ]
+}
