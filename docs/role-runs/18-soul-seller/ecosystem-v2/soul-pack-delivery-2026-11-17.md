@@ -1,6 +1,6 @@
 # 18 · 付费 Pack 与衣柜交割
 
-2026-11-17 角色分支首轮实跑通过。集成候选的首轮和同一冻结包的独立二审待集成发布并登记。原冻结版 `7ff6408` 和 11 月 15 日记录保留为历史。 [当前交互原型](index.html#M14.06/1) · [设计规则 6942c3c](https://github.com/redefine-digital-labs/soulidity-h5/blob/6942c3c/docs/ecosystem-roles/Soul-Pack-%E8%A1%A3%E6%9F%9C%E4%B8%8E%E4%BA%A4%E5%89%B2.md)
+2026-11-17 角色分支首轮实跑通过。集成候选 `fa692e8` 的首轮与同一冻结包的独立二审均已通过。原冻结版 `7ff6408` 和 11 月 15 日记录保留为历史。 [当前交互原型](index.html#M14.06/1) · [设计规则 6942c3c](https://github.com/redefine-digital-labs/soulidity-h5/blob/6942c3c/docs/ecosystem-roles/Soul-Pack-%E8%A1%A3%E6%9F%9C%E4%B8%8E%E4%BA%A4%E5%89%B2.md)
 
 ## 构建与复跑
 
@@ -44,4 +44,11 @@ ROLE_18_VIEWPORT=1440 ROLE_18_QA_OUTPUT=/tmp/role-18-soul-delivery-desktop node 
 - R04 / J06 / C01 / C04 对应购买目标的准确 Soul、Maker 版本、旧钱包凭证与 Complete 门禁。模型覆盖错钱包、无 Soul、错版本、同钱包两只兼容 Soul，及旧报价或错误付款金额无扣款。
 - R05 / J05 / J07 与 A01–A05 用同一个快照检查卖家、买家和回执。`soul.paidPackPasses` 按 Pack ID 存该 Soul 的凭证，`item.wardrobeSoulId` 表示实际入柜，`soul.listingDelivery` 保存挂牌清单。当前穿戴由槽位引用读取。角色分支沿用 07 的显式转入和取回动作，对旧钱包挂载要求卖家先确认转入或卸下。旧钱包付费凭证保留原回执，归属迁移待产品决定。
 - R07 / C03 用上述历史夹具。集成后用候选的实际入柜策略和清单结构核对相同结果，保留历史撤销回执和原装备 ID。
-- 集成任务登记新候选提交、构建指纹和入口并复跑首轮。独立验收用同一个冻结包另开浏览器复跑并登记结果。 [Drive 验收清单](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit)
+## 冻结集成版 · 两轮验收
+
+冻结源码 `fa692e894aa3e8ac562912f68478d678920de0a7`，归档 SHA-256 `f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c`，应用 SHA-256 `d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0`。两轮各通过 17 条角色旅程和 C03。正式验收以这份归档为准，以下回执来自集成版。 [冻结清单](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/freeze.json) · [首轮结果](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/round-1/product.json) · [独立二审](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)
+
+- 角色 18 的最终挂牌 `REQ-00121`、买家旧报价 `REQ-00118` 和成交 `REQ-00122` 均已核对。买家从同一个 Soul 读回原穿戴、收纳和 `PASS-00104`；卖家保留取回的 `ITEM-00113` 与仅试穿的 `ITEM-00115`，入账 13.37 demo USDC。
+- C03 的 `ITEM-00105` 在成交 `REQ-00110` 后保留原穿戴。二审另用 320px 浏览器核对先收纳再交割、买家收到同一件装备、新装仍被拦。 [收纳分支](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b4538034ec433ba64531729498d98b11fa52/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/c03-stored/readback.json)
+
+[Drive 验收清单](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit)
