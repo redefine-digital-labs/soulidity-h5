@@ -1,0 +1,236 @@
+{
+  "origin": "http://127.0.0.1:52905/",
+  "appSha": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+  "browser": "157.0.8103.79",
+  "environment": "Simulated wallet · Browser-local state",
+  "results": [
+    {
+      "width": 320,
+      "marketLabels": [
+        {
+          "label": "Collections",
+          "viewport": 320,
+          "pageWidth": 320,
+          "rects": [
+            {
+              "left": 102.484375,
+              "right": 174.5,
+              "top": 481.765625,
+              "bottom": 498.765625
+            }
+          ],
+          "row": [
+            14,
+            306
+          ],
+          "button": [
+            87.484375,
+            189.5,
+            472.765625,
+            507.765625
+          ]
+        },
+        {
+          "label": "Souls",
+          "viewport": 320,
+          "pageWidth": 320,
+          "rects": [
+            {
+              "left": 29,
+              "right": 64.484375,
+              "top": 481.765625,
+              "bottom": 498.765625
+            }
+          ],
+          "row": [
+            14,
+            306
+          ],
+          "button": [
+            14,
+            79.484375,
+            472.765625,
+            507.765625
+          ]
+        },
+        {
+          "label": "Components",
+          "viewport": 320,
+          "pageWidth": 320,
+          "rects": [
+            {
+              "left": 29,
+              "right": 111.40625,
+              "top": 524.765625,
+              "bottom": 541.765625
+            }
+          ],
+          "row": [
+            14,
+            306
+          ],
+          "button": [
+            14,
+            126.40625,
+            515.765625,
+            550.765625
+          ]
+        },
+        {
+          "label": "Expansion Packs",
+          "viewport": 320,
+          "pageWidth": 320,
+          "rects": [
+            {
+              "left": 149.40625,
+              "right": 257.28125,
+              "top": 524.765625,
+              "bottom": 541.765625
+            }
+          ],
+          "row": [
+            14,
+            306
+          ],
+          "button": [
+            134.40625,
+            272.28125,
+            515.765625,
+            550.765625
+          ]
+        }
+      ],
+      "wallet": "OC Owner",
+      "soul": "SOUL-DEMO-TINY",
+      "pack": "PACK-ARCHIVE",
+      "authorizedLabel": "Available for this Soul",
+      "receipt": {
+        "ref": "REQ-00101/1/1",
+        "actor": "player",
+        "action": "Approve Pack purchase for this Soul",
+        "kind": "packAccess",
+        "amount": 4,
+        "at": "2026-11-17T06:30:02.609Z",
+        "requestId": "REQ-00101",
+        "asset": "SOUL-DEMO-TINY"
+      },
+      "pass": "PASS-00102",
+      "wrongWalletDenied": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "marketLabels": [
+        {
+          "label": "Collections",
+          "viewport": 390,
+          "pageWidth": 390,
+          "rects": [
+            {
+              "left": 102.484375,
+              "right": 174.5,
+              "top": 404.828125,
+              "bottom": 421.828125
+            }
+          ],
+          "row": [
+            14,
+            376
+          ],
+          "button": [
+            87.484375,
+            189.5,
+            395.828125,
+            430.828125
+          ]
+        },
+        {
+          "label": "Souls",
+          "viewport": 390,
+          "pageWidth": 390,
+          "rects": [
+            {
+              "left": 29,
+              "right": 64.484375,
+              "top": 404.828125,
+              "bottom": 421.828125
+            }
+          ],
+          "row": [
+            14,
+            376
+          ],
+          "button": [
+            14,
+            79.484375,
+            395.828125,
+            430.828125
+          ]
+        },
+        {
+          "label": "Components",
+          "viewport": 390,
+          "pageWidth": 390,
+          "rects": [
+            {
+              "left": 212.5,
+              "right": 294.90625,
+              "top": 404.828125,
+              "bottom": 421.828125
+            }
+          ],
+          "row": [
+            14,
+            376
+          ],
+          "button": [
+            197.5,
+            309.90625,
+            395.828125,
+            430.828125
+          ]
+        },
+        {
+          "label": "Expansion Packs",
+          "viewport": 390,
+          "pageWidth": 390,
+          "rects": [
+            {
+              "left": 29,
+              "right": 136.875,
+              "top": 447.828125,
+              "bottom": 464.828125
+            }
+          ],
+          "row": [
+            14,
+            376
+          ],
+          "button": [
+            14,
+            151.875,
+            438.828125,
+            473.828125
+          ]
+        }
+      ],
+      "wallet": "OC Owner",
+      "soul": "SOUL-DEMO-TINY",
+      "pack": "PACK-ARCHIVE",
+      "authorizedLabel": "Available for this Soul",
+      "receipt": {
+        "ref": "REQ-00101/1/1",
+        "actor": "player",
+        "action": "Approve Pack purchase for this Soul",
+        "kind": "packAccess",
+        "amount": 4,
+        "at": "2026-11-17T06:30:07.623Z",
+        "requestId": "REQ-00101",
+        "asset": "SOUL-DEMO-TINY"
+      },
+      "pass": "PASS-00102",
+      "wrongWalletDenied": true,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+FAIL 18-soul-seller locator.click: Timeout 6500ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Open Showcase', exact: true }).first()[22m
+ http://127.0.0.1:52905/#/so/soul/SOUL-DEMO-TINY

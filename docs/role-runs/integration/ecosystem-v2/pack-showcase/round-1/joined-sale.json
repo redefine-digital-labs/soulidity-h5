@@ -1,0 +1,74 @@
+{
+  "origin": "http://127.0.0.1:52905/",
+  "fingerprints": {
+    "app": "25e80b2f89dd72ac7947afdb55cfc6642b707b6b12acfa46497560b1128611ed",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "66d7eefae23afd6b71f114289850044160c906afd83c951a368a1f4ae2b8bd28",
+    "catalog": "b14dd3b51c6f7c6ddaffced7b8b6635386b496c8bee9c753d70f4a422692ae57",
+    "manifest": "6813f8e1169f40ab902585c18173a8940acd6a9e55b9102d3d4466bd4470c3c7"
+  },
+  "results": [
+    {
+      "id": "18-soul-seller",
+      "passed": true,
+      "entry": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "readback": {
+        "soul": "SOUL-DEMO-TINY",
+        "second": "SOUL-00102",
+        "packId": "PACK-ARCHIVE",
+        "pass": "PASS-00104",
+        "purchaseId": "REQ-00103",
+        "firstListing": "REQ-00117",
+        "listing": "REQ-00121",
+        "stale": "REQ-00118",
+        "sale": "REQ-00122",
+        "worn": "ITEM-BODY-B",
+        "stored": "ITEM-GEAR-C",
+        "returned": "ITEM-00113",
+        "walletOnly": "ITEM-00115",
+        "proceeds": 13.37,
+        "joined": {
+          "showOpenedBeforeListing": true,
+          "publicTryOnReadOnly": true,
+          "showClosedAfterSale": true,
+          "buyer": "buyer",
+          "purchaseReceipt": {
+            "ref": "REQ-00103/1/1",
+            "actor": "player",
+            "action": "Approve Pack purchase for this Soul",
+            "kind": "packAccess",
+            "amount": 4,
+            "at": "2026-11-17T06:28:18.394Z",
+            "requestId": "REQ-00103",
+            "asset": "SOUL-DEMO-TINY"
+          },
+          "saleReceipt": {
+            "ref": "REQ-00122/1/1",
+            "actor": "buyer",
+            "action": "Buy Soul",
+            "kind": "buy",
+            "amount": 14,
+            "at": "2026-11-17T06:28:21.260Z",
+            "requestId": "REQ-00122",
+            "asset": "SOUL-DEMO-TINY"
+          },
+          "firstPrice": 13,
+          "finalPrice": 14,
+          "saleSplit": {
+            "price": 14,
+            "creator": 0.7,
+            "source": 0.28,
+            "collection": 0,
+            "protocol": 0.35,
+            "seller": 12.67
+          },
+          "finalGear": "PACK-ARCHIVE",
+          "browser": "157.0.8103.79",
+          "currency": "demo USDC",
+          "environment": "browser demo ledger"
+        }
+      }
+    }
+  ],
+  "faults": []
+}

@@ -1,0 +1,26 @@
+2026-11-17T06:29:02.580Z pw:api => browserType.launch started
+2026-11-17T06:29:02.931Z pw:api <= browserType.launch succeeded
+2026-11-17T06:29:02.932Z pw:api => browser.newContext started
+2026-11-17T06:29:02.959Z pw:api <= browser.newContext succeeded
+2026-11-17T06:29:02.959Z pw:api => browserContext.newPage started
+2026-11-17T06:29:03.117Z pw:api <= browserContext.newPage succeeded
+2026-11-17T06:29:03.117Z pw:api => page.goto started
+2026-11-17T06:29:03.119Z pw:api navigating to "http://127.0.0.1:8877/journeys/index.html", waiting until "load"
+2026-11-17T06:29:03.130Z pw:api <= page.goto failed
+2026-11-17T06:29:03.130Z pw:api => browser.close started
+2026-11-17T06:29:03.139Z pw:api   "commit" event fired
+2026-11-17T06:29:03.139Z pw:api   navigated to "chrome-error://chromewebdata/"
+2026-11-17T06:29:03.598Z pw:api <= browser.close succeeded
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8877/journeys/index.html
+Call log:
+[2m  - navigating to "http://127.0.0.1:8877/journeys/index.html", waiting until "load"[22m
+
+    at /Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/ecosystem-v2-integration/outputs/pack-showcase-round-1-0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69/source/qa/journey-entry.mjs:21:31 {
+  name: 'Error'
+}
+
+Node.js v22.22.0

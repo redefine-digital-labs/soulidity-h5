@@ -1,0 +1,11 @@
+{
+  "origin": "http://127.0.0.1:52905/",
+  "cases": 61,
+  "viewports": [
+    1440,
+    390,
+    320
+  ],
+  "Q17": "bookmark, refresh, wallet isolation and removal",
+  "faults": []
+}
