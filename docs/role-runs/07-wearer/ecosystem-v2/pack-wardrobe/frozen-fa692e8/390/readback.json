@@ -1,0 +1,44 @@
+{
+  "origin": "http://127.0.0.1:49435/",
+  "appSha": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+  "width": 390,
+  "chrome": "157.0.8103.79",
+  "wallet": "OC Owner",
+  "soulId": "SOUL-DEMO-TINY",
+  "itemId": "ITEM-BODY-B",
+  "purchase": "REQ-00101",
+  "returnRequest": "REQ-00104",
+  "before": {
+    "soulRef": null,
+    "itemHolder": "player",
+    "current": null,
+    "revision": 1,
+    "requestCount": 1,
+    "balance": 96.5
+  },
+  "worn": {
+    "soulRef": "SOUL-DEMO-TINY",
+    "itemHolder": "player",
+    "current": "ITEM-BODY-B",
+    "revision": 2,
+    "requestCount": 2,
+    "balance": 96.48
+  },
+  "stored": {
+    "soulRef": "SOUL-DEMO-TINY",
+    "itemHolder": "player",
+    "current": null,
+    "revision": 3,
+    "requestCount": 3,
+    "balance": 96.46
+  },
+  "returned": {
+    "soulRef": null,
+    "itemHolder": "player",
+    "current": null,
+    "revision": 4,
+    "requestCount": 4,
+    "balance": 96.46
+  },
+  "errors": []
+}

@@ -1,0 +1,14 @@
+--- qa/journey-integrated.mjs
++++ qa/journey-integrated.mjs
+@@ -983,0 +984,3 @@
++    const buyerBeforeReuse = (await c.db()).balances.buyer
++    const mountedBeforeReuse = await getSoul()
++    assert.equal(mountedBeforeReuse.equippedItems.gear,gearItem)
+@@ -989,0 +993,4 @@
++    const buyerAfterReuse = (await c.db()).balances.buyer
++    assert.equal(buyerAfterReuse,Number((buyerBeforeReuse-.02).toFixed(2)))
++    assert.equal((await getItem(gearItem)).wardrobeSoulId,soulId)
++    await capture(c,'C01-buyer-reapplies-original-paid-pack')
+@@ -1008 +1015 @@
+-      worn:bodyItem,stored:gearItem,returned:returnedId,walletOnly,proceeds:db.revenue.player }
++      worn:bodyItem,stored:gearItem,returned:returnedId,walletOnly,proceeds:db.revenue.player,buyerBeforeReuse,buyerAfterReuse }
