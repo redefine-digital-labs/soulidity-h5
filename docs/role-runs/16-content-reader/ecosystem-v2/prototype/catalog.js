@@ -3,7 +3,16 @@
 const h5 = (file, title) => ['h5/' + file + '.png', title, 'H5 · 05c0cea 实测']
 const followUp = (file, title) => ['2026-11-17/' + file + '.png', title, 'H5 · 05c0cea · 2026-11-17 实测']
 const design = (file, title, evidence = '设计补图 · 沿用 H5 组件') => ['design/' + file + '.png', title, evidence]
+const packFreeze = (file, title) => ['pack-content-handover/new-freeze-' + file + '.png', title, 'H5 · fa692e8 · 角色实测']
 const screens = {
+  paidReadBeforeSale: packFreeze('reader-receipt','Starfarer Character 的原付费回执'),
+  packBeforeSale: packFreeze('pack-receipt','卖家为同一 Starfarer 买 Pack'),
+  saleReceipt: packFreeze('sale-receipt','同一 Soul 的成交回执'),
+  buyerContentAccess: packFreeze('buyer-access','成交后买家查看当前内容权限'),
+  inheritedPack: packFreeze('buyer-pack','买家读回同一 Soul 已购 Pack'),
+  reappliedPack: packFreeze('buyer-reapplied-pack','买家实际重新装备并刷新'),
+  sellerOldPack: packFreeze('seller-old-pack-receipt','原付款钱包仍可查 Pack 回执'),
+  sellerWardrobeDenied: packFreeze('seller-wardrobe-denied','旧 Pack 回执打开衣柜后受限'),
   exportPending: followUp('01-export-pending-1440','已签待查 · 导出完整演示账本'),
   requestOnly: followUp('02-request-only-cold-390','新会话拒绝只含请求的备份'),
   restoreWrongWallet: followUp('03-wrong-wallet-390','导入时切回原钱包'),
@@ -90,7 +99,7 @@ const way = '/so/soul/SOUL-WAYFINDER'
 const other = '/so/soul/SOUL-DEMO-TINY'
 const setup = 'http://127.0.0.1:8866/journeys/index.html#16-content-reader'
 const step = (screen, action, result, next, branches = []) => ({screen,action,result,next,branches})
-const trip = (id,title,entry,context,steps,acceptance) => ({id,title,entry,context,steps,acceptance})
+const trip = (id,title,entry,context,steps,acceptance,origin) => ({id,title,entry,context,steps,acceptance,origin})
 const trips = [
   trip('C02.01','匿名读公开 Sprite 并取出配对文件',way+'/sprite','断开钱包；同一 Soul 的 Sprite V1 私有、V2 公开；来源为站内上传。',
     [step('publicList','从 Soul 公共详情点 Sprite，在版本列表选择唯一公开项。','现状列表只返回公开条目；H5 标作 V1，实际是第二次提交。','Open'),
@@ -152,8 +161,19 @@ const trips = [
     [step('formerOwnerAccess','在成交后切回 Maker Creator，刷新同一 Soul 的 Access。','授予和定价表单均消失。','切 Market Buyer 查付款历史'),
      step('soldLocked','Market Buyer 在 Saved requests 查旧收据并点 Read unlocked content。','旧付款记录可查，同一 Character 的当前读取已锁定。','切 NFT Holder 并审新 Grant'),
      step('newGrantReview','NFT Holder 从同一 Access 仅勾 Memory，点 Authorize，审核后批准。','新授权只针对同一 Soul、Market Buyer 和 Memory。','Approve and continue'),
-     step('newOwnerMemory','切回 Market Buyer，在同一 Memory 刷新并读 Founding memory。','读到起始记忆，追加仍受限，原 Character 付款也未恢复读权。',null,[['Founding memory · 查看本步结果','stay'],['核对旧 Character','C04.09/2']])],
+     step('newOwnerMemory','切回 Market Buyer，在同一 Memory 刷新并读 Founding memory。','读到起始记忆，追加仍受限，原 Character 付款也未恢复读权。',null,[['Founding memory · 查看本步结果','stay'],['核对旧 Character','C04.09/2'],['同时已有付费 Pack','C04.10']])],
     '核对持有期 0→1、原付款单一收据与余额 98.00；新授权只打开 Memory。'),
+  trip('C04.10','同一 Soul 的内容付款、Pack 交付与历史回执','/so/soul/SOUL-DEMO-TINY/character','OC Owner 持有 Starfarer 并买付费 Pack；Market Buyer 先买 Character 阅读，再买同一 Soul。以下为新规则冻结包的角色实测，独立二审待交接。',
+    [step('paidReadBeforeSale','由 OC Owner 在 Access 定价。Market Buyer 审核 2.00 demo USDC／24 h，签后读回同一 Character。','只获得 Character 读权，实际下载 820 字节。Pack 和 Soul 均未取得。','切 OC Owner 为此 Soul 购买 Pack'),
+     step('packBeforeSale','选 SOUL-DEMO-TINY，为 MAKER-TINY V1 买 PACK-ARCHIVE，打开原衣柜并穿戴。','4.00 demo USDC 对应 PASS-00105，一张 Pack 回执。','从 Owned 挂牌并切买方成交'),
+     step('saleReceipt','Market Buyer 审核并买入同一 Soul，再从 Owned → Manage 进入。','成交付 14.00，持有期 0→1。已购 Pack 随 Soul，旧内容授权和报价失效。','Manage → Access'),
+     step('buyerContentAccess','分别打开 Soul Character 和 Access，核对当前 owner 与读到的原文。','当前持有人可下载原文件。历史内容回执仍是原付款钱包可查的独立记录。','查看这个 Soul 的 Pack'),
+     step('inheritedPack','在当前 Soul 的 Pack 页点 Open Soul wardrobe。','看到同一 PASS-00105 和原穿戴，无需再买。','Open Soul wardrobe'),
+     step('reappliedPack','切换到普通 Gear 款，再选 Archive Expedition Pack，刷新衣柜。','同一 Soul 读回该 Pack 款和原 Pass。两次换装各 0.02，Pack 购买一笔。','切 OC Owner 从 Saved requests 开旧 Pack 回执'),
+     step('sellerOldPack','OC Owner 开原 Pack 回执。另查买家旧内容回执，确认当前钱包看不到。','原 Pack 回执仍归原付款钱包；旧按钮仍显示 Open Soul wardrobe。','Open Soul wardrobe'),
+     step('sellerWardrobeDenied','从原回执进衣柜，并回同一 Character。','两个页面均按当前持有人和访问权判定。原买家可查自己的内容付款，原卖家可查自己的 Pack 付款。',null,[['返回旧 Pack 回执','C04.10/7'],['旧读者换手后重授对照','C04.09']])],
+    '同一 Soul 交付原 Pack、原穿戴并可再次使用。分别核当前读权与两个钱包的历史回执。复验时原卖家的回执应指向可访问的当前入口。',
+    'http://127.0.0.1:8933/'),
   trip('C07.01','首次购买 Character 并在同页实际下载',way+'/character','Market Buyer 余额 100.00；当前 Wayfinder 报价 2.00 demo USDC／24 h。',
     [step('locked','点 Buy reading access。','原页正文隐藏，Buy Soul 是独立的 12.00 挂牌。','Buy reading access'),
      step('quote','核对 Soul Character、24 小时、2.00 总额及其中 0.05 协议费，再准备请求。','待审不扣款。原站内置 soul_doc 不支持付费读取；可售 Kind 的费用与网络 gas 按当次报价。','Prepare access request'),

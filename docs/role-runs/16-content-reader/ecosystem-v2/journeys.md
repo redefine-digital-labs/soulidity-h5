@@ -17,6 +17,7 @@
 - [C04.07 · 手动 Grant 到期或部分撤销](prototype/index.html#C04.07/1)
 - [C04.08 · Soul 换手导致旧 Grant 不再生效](prototype/index.html#C04.08/1)
 - [C04.09 · 成交后新持有人向原读者重授 Memory](prototype/index.html#C04.09/1)
+- [C04.10 · 同一 Soul 的内容付款、Pack 交付与历史回执](prototype/index.html#C04.10/1)
 - [C07.01 · 首次购买 Character 并在同页实际下载](prototype/index.html#C07.01/1)
 - [C07.02 · 单独购买 Memory 并打开起始记忆](prototype/index.html#C07.02/1)
 - [C07.03 · 报价取消、钱包审核取消或拒签](prototype/index.html#C07.03/1)
@@ -217,9 +218,28 @@ SOUL-WAYFINDER 持有期 0→1；NFT Holder 买到原 Soul，Market Buyer 曾获
 | 1 · [前持有人仅见访问状态](screens/2026-11-17/07-former-owner-access-390.png) · H5 · 05c0cea · 2026-11-17 实测 | 在成交后切回 Maker Creator，刷新同一 Soul 的 Access。 | 授予和定价表单均消失。 | [切 Market Buyer 查付款历史](prototype/index.html#C04.09/2) |
 | 2 · [旧付款回执返回现已锁定的 Character](screens/2026-11-17/12-locked-after-sale-390.png) · H5 · 05c0cea · 2026-11-17 实测 | Market Buyer 在 Saved requests 查旧收据并点 Read unlocked content。 | 旧付款记录可查，同一 Character 的当前读取已锁定。 | [切 NFT Holder 并审新 Grant](prototype/index.html#C04.09/3) · [返回上一步](prototype/index.html#C04.09/1) |
 | 3 · [新持有人审核 Memory 授权](screens/2026-11-17/11-new-owner-grant-review-390.png) · H5 · 05c0cea · 2026-11-17 实测 | NFT Holder 从同一 Access 仅勾 Memory，点 Authorize，审核后批准。 | 新授权只针对同一 Soul、Market Buyer 和 Memory。 | [Approve and continue](prototype/index.html#C04.09/4) · [返回上一步](prototype/index.html#C04.09/2) |
-| 4 · [新授权后实际读回 Memory](screens/2026-11-17/08-new-owner-memory-grant-390.png) · H5 · 05c0cea · 2026-11-17 实测 | 切回 Market Buyer，在同一 Memory 刷新并读 Founding memory。 | 读到起始记忆，追加仍受限，原 Character 付款也未恢复读权。 | Founding memory · 查看本步结果 · [核对旧 Character](prototype/index.html#C04.09/2) · [返回上一步](prototype/index.html#C04.09/3) |
+| 4 · [新授权后实际读回 Memory](screens/2026-11-17/08-new-owner-memory-grant-390.png) · H5 · 05c0cea · 2026-11-17 实测 | 切回 Market Buyer，在同一 Memory 刷新并读 Founding memory。 | 读到起始记忆，追加仍受限，原 Character 付款也未恢复读权。 | Founding memory · 查看本步结果 · [核对旧 Character](prototype/index.html#C04.09/2) · [同时已有付费 Pack](prototype/index.html#C04.10) · [返回上一步](prototype/index.html#C04.09/3) |
 
 **验收**　核对持有期 0→1、原付款单一收据与余额 98.00；新授权只打开 Memory。
+
+## C04.10 · 同一 Soul 的内容付款、Pack 交付与历史回执
+
+OC Owner 持有 Starfarer 并买付费 Pack；Market Buyer 先买 Character 阅读，再买同一 Soul。以下为新规则冻结包的角色实测，独立二审待交接。
+
+站内入口 `#/so/soul/SOUL-DEMO-TINY/character`。 [从本情境打开原型](prototype/index.html#C04.10/1)
+
+| 步骤／画面 | 当屏动作 | 状态和结果 | 按钮指向 |
+| --- | --- | --- | --- |
+| 1 · [Starfarer Character 的原付费回执](screens/pack-content-handover/new-freeze-reader-receipt.png) · H5 · fa692e8 · 角色实测 | 由 OC Owner 在 Access 定价。Market Buyer 审核 2.00 demo USDC／24 h，签后读回同一 Character。 | 只获得 Character 读权，实际下载 820 字节。Pack 和 Soul 均未取得。 | [切 OC Owner 为此 Soul 购买 Pack](prototype/index.html#C04.10/2) |
+| 2 · [卖家为同一 Starfarer 买 Pack](screens/pack-content-handover/new-freeze-pack-receipt.png) · H5 · fa692e8 · 角色实测 | 选 SOUL-DEMO-TINY，为 MAKER-TINY V1 买 PACK-ARCHIVE，打开原衣柜并穿戴。 | 4.00 demo USDC 对应 PASS-00105，一张 Pack 回执。 | [从 Owned 挂牌并切买方成交](prototype/index.html#C04.10/3) · [返回上一步](prototype/index.html#C04.10/1) |
+| 3 · [同一 Soul 的成交回执](screens/pack-content-handover/new-freeze-sale-receipt.png) · H5 · fa692e8 · 角色实测 | Market Buyer 审核并买入同一 Soul，再从 Owned → Manage 进入。 | 成交付 14.00，持有期 0→1。已购 Pack 随 Soul，旧内容授权和报价失效。 | [Manage → Access](prototype/index.html#C04.10/4) · [返回上一步](prototype/index.html#C04.10/2) |
+| 4 · [成交后买家查看当前内容权限](screens/pack-content-handover/new-freeze-buyer-access.png) · H5 · fa692e8 · 角色实测 | 分别打开 Soul Character 和 Access，核对当前 owner 与读到的原文。 | 当前持有人可下载原文件。历史内容回执仍是原付款钱包可查的独立记录。 | [查看这个 Soul 的 Pack](prototype/index.html#C04.10/5) · [返回上一步](prototype/index.html#C04.10/3) |
+| 5 · [买家读回同一 Soul 已购 Pack](screens/pack-content-handover/new-freeze-buyer-pack.png) · H5 · fa692e8 · 角色实测 | 在当前 Soul 的 Pack 页点 Open Soul wardrobe。 | 看到同一 PASS-00105 和原穿戴，无需再买。 | [Open Soul wardrobe](prototype/index.html#C04.10/6) · [返回上一步](prototype/index.html#C04.10/4) |
+| 6 · [买家实际重新装备并刷新](screens/pack-content-handover/new-freeze-buyer-reapplied-pack.png) · H5 · fa692e8 · 角色实测 | 切换到普通 Gear 款，再选 Archive Expedition Pack，刷新衣柜。 | 同一 Soul 读回该 Pack 款和原 Pass。两次换装各 0.02，Pack 购买一笔。 | [切 OC Owner 从 Saved requests 开旧 Pack 回执](prototype/index.html#C04.10/7) · [返回上一步](prototype/index.html#C04.10/5) |
+| 7 · [原付款钱包仍可查 Pack 回执](screens/pack-content-handover/new-freeze-seller-old-pack-receipt.png) · H5 · fa692e8 · 角色实测 | OC Owner 开原 Pack 回执。另查买家旧内容回执，确认当前钱包看不到。 | 原 Pack 回执仍归原付款钱包；旧按钮仍显示 Open Soul wardrobe。 | [Open Soul wardrobe](prototype/index.html#C04.10/8) · [返回上一步](prototype/index.html#C04.10/6) |
+| 8 · [旧 Pack 回执打开衣柜后受限](screens/pack-content-handover/new-freeze-seller-wardrobe-denied.png) · H5 · fa692e8 · 角色实测 | 从原回执进衣柜，并回同一 Character。 | 两个页面均按当前持有人和访问权判定。原买家可查自己的内容付款，原卖家可查自己的 Pack 付款。 | [返回旧 Pack 回执](prototype/index.html#C04.10/7) · [旧读者换手后重授对照](prototype/index.html#C04.09) · [返回上一步](prototype/index.html#C04.10/7) |
+
+**验收**　同一 Soul 交付原 Pack、原穿戴并可再次使用。分别核当前读权与两个钱包的历史回执。复验时原卖家的回执应指向可访问的当前入口。
 
 ## C07.01 · 首次购买 Character 并在同页实际下载
 

@@ -1,0 +1,103 @@
+{
+  "checkedOn": "2026-11-17",
+  "timezone": "Europe/Moscow",
+  "browser": "Chrome 157.0.8103.79",
+  "commit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+  "archiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+  "entry": "http://127.0.0.1:8931/journeys/index.html#16-content-reader",
+  "fingerprints": {
+    "app.js": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+    "journeys/index.html": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "journeys/catalog.json": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c"
+  },
+  "runs": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "priced": "REQ-00101",
+      "reader": {
+        "wallet": "Market Buyer",
+        "request": "REQ-00102",
+        "receipt": "REQ-00102/1/1",
+        "amount": 2,
+        "balanceAfterReading": 98,
+        "scope": "character",
+        "file": {
+          "bytes": 820,
+          "sha256": "875b2102dfa0737e3e582f690e8771e696b14e3d7bf9d19eefa18189ad555106"
+        }
+      },
+      "pack": {
+        "wallet": "OC Owner",
+        "release": "PACK-ARCHIVE",
+        "maker": "MAKER-TINY",
+        "makerVersion": 1,
+        "request": "REQ-00104",
+        "receipt": "REQ-00104/1/1",
+        "amount": 4,
+        "pass": "PASS-00105",
+        "appliedBeforeSale": true,
+        "retainedBySellerInThisBuild": true
+      },
+      "sale": {
+        "request": "REQ-00109",
+        "receipt": "REQ-00109/1/1",
+        "listing": "REQ-00108",
+        "soul": "SOUL-DEMO-TINY",
+        "amount": 14,
+        "ownerEpoch": 1,
+        "ownerBefore": "OC Owner",
+        "ownerAfter": "Market Buyer",
+        "buyerBalance": 84,
+        "oldGrants": 0,
+        "oldQuotes": 0
+      },
+      "currentBuyer": "reads by current ownership; old content receipt still private; historical Pack needs a purchase",
+      "seller": "Pack receipt and wallet pass visible; old Soul Character and buyer receipt restricted"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "priced": "REQ-00101",
+      "reader": {
+        "wallet": "Market Buyer",
+        "request": "REQ-00102",
+        "receipt": "REQ-00102/1/1",
+        "amount": 2,
+        "balanceAfterReading": 98,
+        "scope": "character",
+        "file": {
+          "bytes": 820,
+          "sha256": "875b2102dfa0737e3e582f690e8771e696b14e3d7bf9d19eefa18189ad555106"
+        }
+      },
+      "pack": {
+        "wallet": "OC Owner",
+        "release": "PACK-ARCHIVE",
+        "maker": "MAKER-TINY",
+        "makerVersion": 1,
+        "request": "REQ-00104",
+        "receipt": "REQ-00104/1/1",
+        "amount": 4,
+        "pass": "PASS-00105",
+        "appliedBeforeSale": true,
+        "retainedBySellerInThisBuild": true
+      },
+      "sale": {
+        "request": "REQ-00109",
+        "receipt": "REQ-00109/1/1",
+        "listing": "REQ-00108",
+        "soul": "SOUL-DEMO-TINY",
+        "amount": 14,
+        "ownerEpoch": 1,
+        "ownerBefore": "OC Owner",
+        "ownerAfter": "Market Buyer",
+        "buyerBalance": 84,
+        "oldGrants": 0,
+        "oldQuotes": 0
+      },
+      "currentBuyer": "reads by current ownership; old content receipt still private; historical Pack needs a purchase",
+      "seller": "Pack receipt and wallet pass visible; old Soul Character and buyer receipt restricted"
+    }
+  ]
+}

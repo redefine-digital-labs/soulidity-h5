@@ -1,0 +1,188 @@
+{
+  "checkedOn": "2026-11-17",
+  "timezone": "Europe/Moscow",
+  "browser": "Chrome 157.0.8103.79",
+  "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+  "archiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+  "status": "role-specific replay on frozen candidate; independent acceptance separate",
+  "entry": "http://127.0.0.1:8933/journeys/index.html#16-content-reader",
+  "fingerprints": {
+    "app.js": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+    "journeys/index.html": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "journeys/catalog.json": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+    "journeys/manifest.json": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da"
+  },
+  "runs": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "priced": "REQ-00101",
+      "reader": {
+        "wallet": "Market Buyer",
+        "request": "REQ-00102",
+        "receipt": "REQ-00102/1/1",
+        "amount": 2,
+        "balanceAfterReading": 98,
+        "scope": "character",
+        "file": {
+          "bytes": 820,
+          "sha256": "875b2102dfa0737e3e582f690e8771e696b14e3d7bf9d19eefa18189ad555106"
+        }
+      },
+      "pack": {
+        "wallet": "OC Owner",
+        "release": "PACK-ARCHIVE",
+        "maker": "MAKER-TINY",
+        "makerVersion": 1,
+        "request": "REQ-00104",
+        "receipt": "REQ-00104/1/1",
+        "amount": 4,
+        "pass": "PASS-00105",
+        "appliedBeforeSale": true,
+        "passFollowsSoulInThisSnapshot": true,
+        "buyerReappliedAfterSale": true,
+        "packPurchaseCount": 1,
+        "buyerEquipmentFees": [
+          {
+            "id": "REQ-00110",
+            "amount": 0.02
+          },
+          {
+            "id": "REQ-00109",
+            "amount": 0.02
+          }
+        ],
+        "balanceAfterEquipment": 83.96
+      },
+      "sale": {
+        "request": "REQ-00108",
+        "receipt": "REQ-00108/1/1",
+        "listing": "REQ-00107",
+        "soul": "SOUL-DEMO-TINY",
+        "amount": 14,
+        "ownerEpoch": 1,
+        "ownerBefore": "OC Owner",
+        "ownerAfter": "Market Buyer",
+        "buyerBalance": 84,
+        "oldGrants": 0,
+        "oldQuotes": 0
+      },
+      "currentBuyer": "reads by current ownership; old content receipt still private; inherited the same Soul-bound Pack; switched to a base style, reapplied the Pack, and verified it after refresh",
+      "seller": "original Pack receipt visible; old Soul Character, wardrobe and buyer receipt restricted"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "priced": "REQ-00101",
+      "reader": {
+        "wallet": "Market Buyer",
+        "request": "REQ-00102",
+        "receipt": "REQ-00102/1/1",
+        "amount": 2,
+        "balanceAfterReading": 98,
+        "scope": "character",
+        "file": {
+          "bytes": 820,
+          "sha256": "875b2102dfa0737e3e582f690e8771e696b14e3d7bf9d19eefa18189ad555106"
+        }
+      },
+      "pack": {
+        "wallet": "OC Owner",
+        "release": "PACK-ARCHIVE",
+        "maker": "MAKER-TINY",
+        "makerVersion": 1,
+        "request": "REQ-00104",
+        "receipt": "REQ-00104/1/1",
+        "amount": 4,
+        "pass": "PASS-00105",
+        "appliedBeforeSale": true,
+        "passFollowsSoulInThisSnapshot": true,
+        "buyerReappliedAfterSale": true,
+        "packPurchaseCount": 1,
+        "buyerEquipmentFees": [
+          {
+            "id": "REQ-00110",
+            "amount": 0.02
+          },
+          {
+            "id": "REQ-00109",
+            "amount": 0.02
+          }
+        ],
+        "balanceAfterEquipment": 83.96
+      },
+      "sale": {
+        "request": "REQ-00108",
+        "receipt": "REQ-00108/1/1",
+        "listing": "REQ-00107",
+        "soul": "SOUL-DEMO-TINY",
+        "amount": 14,
+        "ownerEpoch": 1,
+        "ownerBefore": "OC Owner",
+        "ownerAfter": "Market Buyer",
+        "buyerBalance": 84,
+        "oldGrants": 0,
+        "oldQuotes": 0
+      },
+      "currentBuyer": "reads by current ownership; old content receipt still private; inherited the same Soul-bound Pack; switched to a base style, reapplied the Pack, and verified it after refresh",
+      "seller": "original Pack receipt visible; old Soul Character, wardrobe and buyer receipt restricted"
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "priced": "REQ-00101",
+      "reader": {
+        "wallet": "Market Buyer",
+        "request": "REQ-00102",
+        "receipt": "REQ-00102/1/1",
+        "amount": 2,
+        "balanceAfterReading": 98,
+        "scope": "character",
+        "file": {
+          "bytes": 820,
+          "sha256": "875b2102dfa0737e3e582f690e8771e696b14e3d7bf9d19eefa18189ad555106"
+        }
+      },
+      "pack": {
+        "wallet": "OC Owner",
+        "release": "PACK-ARCHIVE",
+        "maker": "MAKER-TINY",
+        "makerVersion": 1,
+        "request": "REQ-00104",
+        "receipt": "REQ-00104/1/1",
+        "amount": 4,
+        "pass": "PASS-00105",
+        "appliedBeforeSale": true,
+        "passFollowsSoulInThisSnapshot": true,
+        "buyerReappliedAfterSale": true,
+        "packPurchaseCount": 1,
+        "buyerEquipmentFees": [
+          {
+            "id": "REQ-00110",
+            "amount": 0.02
+          },
+          {
+            "id": "REQ-00109",
+            "amount": 0.02
+          }
+        ],
+        "balanceAfterEquipment": 83.96
+      },
+      "sale": {
+        "request": "REQ-00108",
+        "receipt": "REQ-00108/1/1",
+        "listing": "REQ-00107",
+        "soul": "SOUL-DEMO-TINY",
+        "amount": 14,
+        "ownerEpoch": 1,
+        "ownerBefore": "OC Owner",
+        "ownerAfter": "Market Buyer",
+        "buyerBalance": 84,
+        "oldGrants": 0,
+        "oldQuotes": 0
+      },
+      "currentBuyer": "reads by current ownership; old content receipt still private; inherited the same Soul-bound Pack; switched to a base style, reapplied the Pack, and verified it after refresh",
+      "seller": "original Pack receipt visible; old Soul Character, wardrobe and buyer receipt restricted"
+    }
+  ]
+}

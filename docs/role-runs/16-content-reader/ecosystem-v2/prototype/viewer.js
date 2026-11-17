@@ -35,7 +35,10 @@ function render() {
   el('title').textContent = trip.id + ' · ' + trip.title
   el('context').textContent = trip.context
   el('entry').textContent = '实际站内路由 ' + entry + ' ↗'
-  el('entry').href = new URL('/#' + entry, setup).href
+  el('entry').href = new URL('/#' + entry, trip.origin || setup).href
+  el('h5-start').href = trip.origin
+    ? new URL('/journeys/index.html#16-content-reader', trip.origin).href
+    : setup
   el('screen-title').textContent = (index + 1) + ' / ' + trip.steps.length + ' · ' + title
   el('evidence').textContent = source
   el('screen').alt = title + '。' + source
@@ -63,7 +66,6 @@ for (const trip of trips) {
   option.textContent = trip.id + ' · ' + trip.title
   el('journey').append(option)
 }
-el('h5-start').href = setup
 el('journey').addEventListener('change', event => {
   location.hash = event.target.value + '/1'
 })

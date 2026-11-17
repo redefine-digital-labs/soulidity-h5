@@ -24,7 +24,7 @@
 | 原编号 | 子情境与证据 | 实质差异与同屏归并 |
 | --- | --- | --- |
 | C02 | [公开文件 C02.01](prototype/index.html#C02.01) · [公有摘要／受保护入口 C02.02](prototype/index.html#C02.02) · [历史序号 C02.03](prototype/index.html#C02.03) · [公开与私有报价并存 C02.04](prototype/index.html#C02.04) | 匿名和已连接无额外授权共用公开清单；连接后的支付是另一动作。筛选只改可见集合，不改版本号。混合公开与受保护时，同屏要有各自的打开和核价入口。H5 匿名能下载公开示例；原站 public Seal 读取仍可能需钱包会话签名。 |
-| C04 | [Character C04.01](prototype/index.html#C04.01) · [Memory C04.02](prototype/index.html#C04.02) · [Sprite C04.03](prototype/index.html#C04.03) · [错根／Kind C04.04](prototype/index.html#C04.04) · [错钱包／断连 C04.05](prototype/index.html#C04.05) · [错版本 C04.06](prototype/index.html#C04.06) · [期限／部分撤销 C04.07](prototype/index.html#C04.07) · [换手 C04.08](prototype/index.html#C04.08) · [新持有人单项授权 C04.09](prototype/index.html#C04.09) | Grant、owner、付费能复用同内容打开器，读写权及账本来源保持可区分。Memory 展开、Character 下载与 Sprite 双文件是真正不同的结果。错根／Kind／版本用同受限骨架，返回目标不同；错钱包可以切回，过期和撤销只能检查新资格。错钱包的具体引导仅在本会话已知原身份时出现，公共直达只显示当前权限，不泄露其他钱包的权利或记录。 |
+| C04 | [Character C04.01](prototype/index.html#C04.01) · [Memory C04.02](prototype/index.html#C04.02) · [Sprite C04.03](prototype/index.html#C04.03) · [错根／Kind C04.04](prototype/index.html#C04.04) · [错钱包／断连 C04.05](prototype/index.html#C04.05) · [错版本 C04.06](prototype/index.html#C04.06) · [期限／部分撤销 C04.07](prototype/index.html#C04.07) · [换手 C04.08](prototype/index.html#C04.08) · [新持有人单项授权 C04.09](prototype/index.html#C04.09) · [内容与 Pack 交割 C04.10](prototype/index.html#C04.10) | Grant、owner、付费能复用同内容打开器，读写权及账本来源保持可区分。Memory 展开、Character 下载与 Sprite 双文件是真正不同的结果。错根／Kind／版本用同受限骨架，返回目标不同；错钱包可以切回，过期和撤销只能检查新资格。错钱包的具体引导仅在本会话已知原身份时出现，公共直达只显示当前权限，不泄露其他钱包的权利或记录。 |
 | C07 | [Character 付费 C07.01](prototype/index.html#C07.01) · [Memory 付费 C07.02](prototype/index.html#C07.02) · [取消／拒签 C07.03](prototype/index.html#C07.03) · [已签未知 C07.04](prototype/index.html#C07.04) · [确认失败 C07.05](prototype/index.html#C07.05) · [先获得 Grant C07.06](prototype/index.html#C07.06) · [错请求钱包 C07.07](prototype/index.html#C07.07) · [跨浏览器恢复 C07.08](prototype/index.html#C07.08) | 只改 Kind 时复用报价和签名表单，交付页按 Kind。取消报价无请求，取消审核及拒签有原 ID；未知必须查原签名，确认失败可按实际条件恢复。两种文本付费是 H5 模拟用例。 |
 | C08 | [有效回访 C08.01](prototype/index.html#C08.01) · [撤价后有效 C08.02](prototype/index.html#C08.02) · [无定时到期 C08.03](prototype/index.html#C08.03) · [来源重叠与历史版本 C08.04](prototype/index.html#C08.04) · [索引／存储 C08.05](prototype/index.html#C08.05) | 有限与无定时到期使用同打开器，状态标签和续期资格不同。仍有合法来源可继续读，当前版本策略独立。已付款待读回与已获权但取件失败用同恢复卡骨架，CTA 分别是刷新访问或重试读取。 |
 | C10 | [设置／调整 C10.01](prototype/index.html#C10.01) · [撤价 C10.02](prototype/index.html#C10.02) · [旧报价 C10.03](prototype/index.html#C10.03) · [资格／Kind／输入 C10.04](prototype/index.html#C10.04) · [scope 管理 C10.05](prototype/index.html#C10.05) · [撤 paid C10.06](prototype/index.html#C10.06) | 发布和更新共用一表单，撤价与撤读权分开签。数量/价格变化与同值新修订共用旧报价门禁；H5 同值重挂仍可成交。scope 分组原样标出，精确影响预览属于待核能力。 |
@@ -64,9 +64,15 @@
 | U07 · 手机和桌面 | 旧首轮有 1440、390、320，11 月 17 日新增 1440 导出、390 恢复与交割；新增原型 12 屏按三种宽度核对。 [首轮](audit.md) · [本次补验](follow-up-2026-11-17.md) | 在同一个新冻结版本复跑桌面/手机，补候选钱包弹窗和实际下载。 |
 | R10、A04 · 冲突与回归 | C02.03–.04 版本号及入口，C10.03 同值重发，C15.02 历史收据按钮。保留现状证据及修复后的验证条件。 [交接](handoff.md) | 集成提供修复提交，验收按原用例回归并验证两种 Sprite 最终打开／下载。 |
 | A01、A05 · 首轮与追溯 | 首轮 `deaf6ac` 含 35 个子情境，增量保留原 ID 并补 C04.09、C07.08。H5 构建散列、钱包、同一 Soul、回执和文件摘要见两份证据 JSON。 [补验](follow-up-2026-11-17.md) | 总控和验收登记本次增量提交，保持首轮来源版本。 |
-| A02、A06 · 独立冻结复验与最终验收 | 当前等待新全站冻结入口、构建指纹和同对象测试夹具。新证据来自历史 H5，已记录实际结果。 | 验收与集成接续，现有记录保留历史状态。 |
+| A02、A06 · 独立冻结复验与最终验收 | 新版 Pack 冻结包已做角色补验；独立验收依据同包证据另登记。受保护 Sprite 的真实付费及链上权限仍需对应环境。 | 验收与集成接续，现有记录保留历史状态。 |
 
 清单 J07、J13、J14 分别由交易、内容维护与委托任务负责。16 提供同一 Soul 的成交后旧访问、公开预览、单项读权对照。清单 J02/J04、C01–C03 及 A03 的衣柜、装备和 Pack 验收由各行负责方提供，16 参与 C07 的内容侧交接。 [交接与接续方](handoff.md)
+
+## 重启轮 · 同一 Soul 的内容读取和付费 Pack
+
+- **R08、J15、清单 C07** 对应 C04.08–.10 与 C15.04。旧内容 Grant 和付费授权按持有期失效时，原始付款回执可查。买方凭当前持有者权限读到原文。若原读者不是新 owner，仍需具备新的读取资格。
+- **R04、J06、J07、清单 C01** 作为角色 16 的交接证据，正式 Pack 结论由 04、07、08、09、18 复跑。新版付费 Pack 绑定目标 Soul 并在成交后供新持有人继续使用，原付款回执仍由付款钱包查阅。按同一 Soul 对照新旧冻结包，分别保留实测。 [交割对照](pack-content-handover-2026-11-17.md)
+- **U03、U06、U08、A01–A05** 复查从原付款或成交回执回到当前权限。原卖家旧 Pack 回执仍指向需当前 owner 的衣柜，角色预检已留证，正式结论待集成和独立验收。 [接续条件](handoff.md)
 
 ## 规格定位
 
