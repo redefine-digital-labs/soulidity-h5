@@ -1,3 +1,4 @@
+import { SoulSellerSummary, SoulSellerCosts } from './soul-sale-seller'
 import { WardrobeDeliveryDetails } from './trade'
 import { SoulSaleSummary } from './soul-sale-summary'
 import React, { useEffect, useRef, useState } from 'react'
@@ -373,6 +374,8 @@ function RequestPage({ record: r }) {
   </main>
   const final = r.status === 'complete'
   const soulPurchase = r.kind === 'buy' && r.payload.type === 'soul'
+  const soulListing = r.payload.type === 'soul' && ['list','reprice','delist'].includes(r.kind)
+  const soulTrade = soulListing || soulPurchase
   const step = r.phases[r.cursor]
   const p = r.payload
   const product = p.productId && app.state.products.find(row => row.id === p.productId)
@@ -396,7 +399,7 @@ function RequestPage({ record: r }) {
   const currentPack = staleQuote && r.kind === 'packAccess' && app.state.packs.find(pack => pack.id === p.packId)
   return <>{flow && <FlowBar steps={flow.map(label => ({label}))} currentStep={flow.length - (final ? 1 : 2)} className="product-flow" />}<main className="wrap narrow request-page">
     <Back to={r.returnTo}>Return to original page</Back>
-    <PageTitle title={final ? r.title + ' · Success' : r.title} label={soulPurchase ? 'PURCHASE' : 'SIMULATED REQUEST'} subtitle={soulPurchase ? roles[r.actor].name : r.id + ' · ' + roles[r.actor].name} />
+    <PageTitle title={final ? r.title + ' · Success' : r.title} label={soulTrade ? undefined : 'SIMULATED REQUEST'} subtitle={soulTrade ? roles[r.actor].name : r.id + ' · ' + roles[r.actor].name} />
     <section className="panel stack">
       <Row><Badge color={final ? 'success' : r.status === 'unknown' ? 'gold' : 'purple'}>{labels[r.status]}</Badge><span className="muted">{r.cursor} of {r.phases.length} confirmed</span></Row>
       {r.results.soulId && <Meta rows={[[ 'Soul ID', <code data-testid="result-soul">{r.results.soulId}</code> ], ['OC ID', app.state.souls.find(a => a.id === r.results.soulId)?.ocId || '—']]} />}
@@ -408,7 +411,7 @@ function RequestPage({ record: r }) {
       {!!r.results.members?.length && <div className="stack"><strong>Issued members</strong>
         {r.results.members.map((id,index) => <Link key={id} to={'/so/soul/' + id}>{p.members?.[index]?.name || 'Member'} · {id}</Link>)}
       </div>}
-      {r.results.assetId && !soulPurchase && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
+      {r.results.assetId && !soulTrade && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
       {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
       {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],[r.results.soulId ? 'Bound Soul' : 'Original payer',r.results.soulId || roles[r.actor].name]]} />}
@@ -416,10 +419,13 @@ function RequestPage({ record: r }) {
         presentation={final ? r.results.assetSnapshot || p.assetSnapshot : p.assetSnapshot}
         name={p.name} price={p.price} split={p.split} seller={p.seller}
         delivery={final ? r.results.wardrobeDelivery || p.wardrobeDelivery : p.wardrobeDelivery} historical={final}/>
-        : <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} presentation={p.assetSnapshot}/>}
-      {soulPurchase && <details className="preview-detail sale-transaction-details"><summary>Transaction details</summary>
+        : soulListing ? <SoulSellerSummary presentation={p.assetSnapshot} delivery={p.wardrobeDelivery} name={p.name} seller={p.seller} historical={final}>
+          {r.kind !== 'delist' && <Meta rows={[[ 'Listing price',currency(p.price) ]]}/>}
+          <SoulSellerCosts split={p.split} earnings={p.sellerEarnings} action={r.kind} fee={r.phases[0].amount} confirmed={final}/>
+        </SoulSellerSummary> : <WardrobeDeliveryDetails delivery={p.wardrobeDelivery} presentation={p.assetSnapshot}/>}
+      {soulTrade && <details className="preview-detail sale-transaction-details"><summary>Transaction details</summary>
         <Meta rows={[[ 'Request',r.id],['Soul ID',p.id],['Seller',roles[p.seller]?.name || p.seller],
-          ['Buyer',roles[r.actor].name],['Receipt',r.receipts[0]?.ref || 'Awaiting confirmation']]}/>
+          ...(soulPurchase ? [['Buyer',roles[r.actor].name]] : []),['Receipt',r.receipts[0]?.ref || 'Awaiting confirmation']]}/>
       </details>}
       {r.results.movedItemId && <Meta rows={[[ 'Item',r.results.movedItemId ],['Location',p.direction === 'store' ? 'Soul wardrobe' : 'Wallet Components']]} />}
       {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ],...(issuedTo ? [['Issued to',issuedTo]] : [])]} />}
@@ -430,17 +436,17 @@ function RequestPage({ record: r }) {
       {!final && r.status !== 'archived' && <>
         {r.kind === 'enableWardrobe' && <Notice variant="warning">This confirms permanent Wardrobe access for the current Soul. The owner can still change its equipped items.</Notice>}
         {p.uploadedWardrobe && <Notice variant="warning">Confirming issuance permanently enables Wardrobe for this Soul. Current selections remain editable by the owner.</Notice>}
-        {!soulPurchase && <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />}
+        {!soulTrade && <Meta rows={[[ 'Current phase', step?.title ], ['Fee / payment', currency(step?.amount || 0)], ['Wallet balance', currency(app.state.balances[r.actor])], ['Target', p.name || p.id || p.makerId || p.packId || r.title]]} />}
         {product && <Meta rows={[[ 'Item Product',p.productId ],['Maker release',product.makerId + ' · V' + product.makerVersion],
           ['Target Part',product.slot],['Reviewed revision',p.productRevision],...(p.recipient ? [['Recipient',roles[p.recipient]?.name || p.recipient]] : [])]}/>}
         {r.kind === 'complete' && <div className="inline-item request-oc"><Art src={p.cover} alt="Reviewed OC artwork"/><span><strong>{p.name}</strong><small>{p.makerId} · V{p.makerVersion}</small></span></div>}
-        {p.id && r.kind !== 'complete' && !soulPurchase && <Meta rows={[[ 'Object ID',p.id ]]}/>}
+        {p.id && r.kind !== 'complete' && !soulTrade && <Meta rows={[[ 'Object ID',p.id ]]}/>}
         {r.kind === 'memory' && <details open><summary>Memory to append</summary><pre>{p.text}</pre></details>}
         {r.kind === 'packAccess' && <Meta rows={[[ 'Pack release',p.packId ],...(p.makerId ? [['Maker release',p.makerId + ' · V' + p.makerVersion]] : []),['Payment type',p.soulId ? 'One-time Paid Pack' : 'Wallet access'],...(p.soulId ? [['Target Soul',p.soulName + ' · ' + p.soulId]] : [])]}/>}
         {r.kind === 'packAccess' && p.soulId && <Notice>The pass stays with this Soul when it is sold. Use its wardrobe to select Pack styles.</Notice>}
         {p.scope && <Meta rows={[[ 'Content scope',p.scope ],...(r.kind === 'buyContent' ? [['Duration',p.hours ? p.hours + ' hours' : 'No expiry']] : [])]}/>}
         {p.scopes && <Meta rows={[[ 'Scopes',p.scopes.join(', ') ],...(p.address ? [['Wallet',p.address],['Expiry',p.expiry || 'No expiry']] : [])]}/>}
-        {p.split && !soulPurchase && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
+        {p.split && !soulTrade && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}
         {p.equipmentRevision != null && <Meta rows={[[ 'Reviewed equipment revision',p.equipmentRevision ]]}/> }
         {!!p.packQuote?.length && <Meta rows={p.packQuote.map(row => [row.name,currency(row.amount)])} />}
         {p.changes?.length > 0 && <Meta rows={p.changes.map(change => ['Slot update ' + (p.changes.indexOf(change) + 1),change])} />}

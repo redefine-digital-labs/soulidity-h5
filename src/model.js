@@ -266,8 +266,9 @@ export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) 
     const issue = requestQuoteIssue(s,{ kind,payload,actor:s.role })
     if (issue) throw new Error(issue)
   }
-  const snapshot = payload.type === 'soul' && ['list','reprice','buy'].includes(kind)
-    ? soulSaleSnapshot(s,ownerAsset(s,'soul',payload.id)) : null
+  const asset = payload.type === 'soul' && ownerAsset(s,'soul',payload.id)
+  const snapshot = asset && ['list','reprice','delist','buy'].includes(kind)
+    ? asset.listingPresentation || soulSaleSnapshot(s,asset) : null
   const record = { id: idFor(s, 'request'), actor: s.role, key, kind, title,
     payload: clone(snapshot ? { ...payload,assetSnapshot:snapshot } : payload), phases: clone(phases),
     returnTo, cursor: 0, results: {}, status: 'review', attempts: 1, queries: 0, receipts: [], createdAt: new Date().toISOString() }
@@ -605,6 +606,10 @@ function commitPhase(s, r, step) {
         if (p.unequip) throw new Error('Prepare a current listing after returning the Item from its wardrobe.')
       }
       if (p.type === 'collection' && !a.tradable) throw new Error('This right is permanently bound.')
+      if (p.type === 'soul') {
+        if (step.action === 'list') a.listingPresentation = clone(p.assetSnapshot)
+        if (step.action === 'delist') delete a.listingPresentation
+      }
       a.price = step.action === 'delist' ? null : p.price
       a.marketRev++
       r.results.assetId = a.id
@@ -639,6 +644,7 @@ function commitPhase(s, r, step) {
         r.results.wardrobeDelivery = p.wardrobeDelivery
         if (p.assetSnapshot) r.results.assetSnapshot = clone(p.assetSnapshot)
       }
+      delete a.listingPresentation
       a.owner = actor
       a.price = null
       a.marketRev++

@@ -12,7 +12,7 @@ function InventoryList({ title, rows, empty }) {
   </section>
 }
 
-export function DeliveryInventory({ delivery, presentation, historical = false }) {
+export function DeliveryInventory({ delivery, presentation, historical = false, seller = false, children }) {
   if (!delivery) return null
   const items = presentation?.items || delivery.items.map(item => ({
     ...item,position:item.position ? delivery.worn.find(slot => slot.id === item.position)?.part || item.position : null,
@@ -30,8 +30,9 @@ export function DeliveryInventory({ delivery, presentation, historical = false }
     <InventoryList title="Stored in the wardrobe" rows={items.filter(item => !item.position).map(item => ({
       ...item,note:item.bound ? 'Permanently bound' : 'Available from this Soul’s wardrobe',
     }))} empty="No stored equipment"/>
-    {!!presentation?.returnedItems?.length && <InventoryList title="Stays with the seller" rows={presentation.returnedItems.map(item =>
-      ({...item,note:'Returned to the seller’s wallet before listing'}))}/>}
+    {!!presentation?.returnedItems?.length && <InventoryList title={seller ? 'You keep in your wallet' : 'Stays with the seller'} rows={presentation.returnedItems.map(item =>
+      ({...item,note:'Returned to wallet · Excluded from this sale'}))}/>}
+    {children}
     <details className="preview-detail sale-object-details">
       <summary>Object details</summary>
       <Meta rows={[
@@ -50,11 +51,11 @@ export function DeliveryInventory({ delivery, presentation, historical = false }
 export function SoulSaleSummary({ presentation, name, price, split, seller, delivery, historical = false }) {
   return <section className="sale-summary stack" aria-label={historical ? 'Soul purchase receipt' : 'Soul purchase summary'}>
     <div className="sale-hero">
-      {presentation.cover && <figure>{presentation.appearance
+      {presentation?.cover && <figure>{presentation.appearance
         ? <Composition {...presentation.appearance} label={presentation.name}/>
         : <Art src={presentation.cover} alt={presentation.name}/>}
         <figcaption>{historical ? 'Appearance at purchase' : 'Appearance included'}</figcaption></figure>}
-      <div><h3>{presentation.name || name}</h3>
+      <div><h3>{presentation?.name || name}</h3>
         <p>{historical ? 'Received in My Souls' : 'Delivered to My Souls after purchase'}</p>
         {seller && <p className="muted">Seller · {roles[seller]?.name || seller}</p>}
         <div className="sale-total"><span>{historical ? 'Paid' : 'You pay'}</span><strong>{currency(price)}</strong></div>

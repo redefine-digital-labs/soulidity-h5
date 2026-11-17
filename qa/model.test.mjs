@@ -404,3 +404,29 @@ test('Invalid Maker fees block new and legacy publish requests before charging',
     }
   }
 })
+
+test('Seller and buyer use the listing snapshot even after the excluded Item changes wallets', () => {
+  const state = initialState()
+  state.role = 'player'
+  const soul = state.souls[0]
+  const gear = state.items.find(item => item.id === 'ITEM-GEAR-C')
+  Object.assign(gear,{owner:'player',price:null,wardrobeSoulId:soul.id})
+  const returning = review(state,'moveWardrobeItem',{id:soul.id,epoch:soul.epoch,revision:soul.revision,
+    itemId:gear.id,itemRevision:gear.marketRev,direction:'return'},[phase('Return',.02,'moveWardrobeItem')])
+  assert.equal(advance(state,returning.id,'confirm').status,'complete')
+  const current = state.souls[0]
+  const listing = review(state,'list',{id:current.id,type:'soul',price:14,marketRev:current.marketRev,
+    wardrobeDelivery:wardrobeDelivery(state,current)},[phase('List',.02,'list')])
+  assert.equal(advance(state,listing.id,'confirm').status,'complete')
+  const snapshot = structuredClone(state.souls[0].listingPresentation)
+  assert.deepEqual(snapshot.returnedItems.map(item => item.id),[gear.id])
+  state.items.find(item => item.id === gear.id).owner = 'nft'
+  state.role = 'buyer'
+  const asset = state.souls[0]
+  const purchase = review(state,'buy',{id:asset.id,type:'soul',seller:'player',price:14,marketRev:asset.marketRev,
+    wardrobeDelivery:wardrobeDelivery(state,asset)},[phase('Buy',14,'buy')])
+  assert.deepEqual(purchase.payload.assetSnapshot,snapshot)
+  assert.equal(advance(state,purchase.id,'confirm').status,'complete')
+  assert.deepEqual(state.requests.find(request => request.id === purchase.id).results.assetSnapshot,snapshot)
+  assert.deepEqual(state.requests.find(request => request.id === listing.id).payload.assetSnapshot,snapshot)
+})
