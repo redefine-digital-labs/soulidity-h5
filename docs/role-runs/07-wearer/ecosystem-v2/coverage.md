@@ -38,3 +38,7 @@
 - **Free。** 实例 ID 随钱包持有及合法交易更新。装入加锁，退出释放同一 ID。挂牌与装配可用性各自查。原 v8 的 `EquipLockV8` 绑定实际 Loadout、修订与槽索引，H5 账本应用与生产证明是独立证据。
 
 规则来源为《Soulidity 生态白皮书》“目标标准规定三类组件关系”段、mainnet v1 规格 V1-06/V1-08/V1-09/V1-11、`animacraft_v8_runtime/README.md` 的 Place profile、Canonical loadout 与 Output proof 章节。H5 行为分别核 `05c0cea:src/soulidity.jsx`、`src/equipment.js`、`src/model.js`、`src/trade.jsx`，无审批候选核 `ffcd748` 对应文件。不要把白皮书的三类权属投射成旧版接口或挂单资格。
+
+## Pack 规则重启后的角色覆盖
+
+[本轮读回](pack-wardrobe/README.md) · [最新接续](handoff.md#2026-11-17--pack-规则重启)。R05/J04/J05 对应 W08.02、W09.02。R02/J07/C01/C06 对应 W12.03，本轮验证装备交割部分。R07/C03 对应 W11.03。旧版钱包 Pack 结论属于原 H5。R04/J06/C01 的付费 Pack 随 Soul 与 A02 的独立复验读取新的集成冻结包。

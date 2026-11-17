@@ -5,9 +5,31 @@ const upload = 'screens/uploaded-handoff/'
 const version = 'screens/version-pack/'
 const revoke = 'screens/revocation-compatible/'
 const sale = 'screens/sale/'
+const custody = 'pack-wardrobe/1440/'
 const step = (title, instruction, image, next) => ({title, instruction, image, next})
 
 window.wearerScenarios = [
+  ['W08.02', '试穿、转入与实装', 'R05 · J04 · J05 · U04', '07 角色候选实测', 'OC Owner 持有五个准确实例，目标 SOUL-DEMO-TINY 绑定 TINY V1。', [
+    step('钱包试穿', '从 Owned 的 Manage 打开同一 Soul 和 Gear。选 ITEM-00109 的 Try from wallet，画布显示预览，实例仍在钱包，应用不可用。', custody+'wallet-preview-without-transfer.jpg','Transfer into Wardrobe'),
+    step('确认转入', '选 ITEM-00105 转入。审核列实例、Soul ID、0.02 demo USDC 与交付效果。取消原请求不改变任何归属，可恢复原请求。', custody+'transfer-confirmation.jpg','Approve and continue'),
+    step('转入后先收纳', '确认后从 Wardrobe components 读取 Stored in Wardrobe。已有槽保持原样。', custody+'transferred-but-not-equipped.jpg','Select Style → Equip component'),
+    step('穿戴后刷新', 'Gear 指向同一个 ITEM-00105。预览、实际转入和已生效穿戴各有独立读回。', custody+'confirmed-wear.jpg','去挂牌确认')
+  ], 'W12.03'],
+  ['W09.02', '收纳与取回钱包', 'R05 · J05 · U04', '07 角色候选实测', 'ITEM-00105 在 Gear 槽，ITEM-GEAR-C 在同一衣柜收纳。', [
+    step('只脱下并收纳', 'Store in Wardrobe 清除穿戴槽。该实例仍归同一 Soul，继续列在 Wardrobe components 和交付清单。受限实例在确认前提示再装门槛。', custody+'confirm-removal-keeps-storage.jpg','查看取回钱包'),
+    step('明确取回', '对未挂牌 Soul 的可取回实例点 Take back to wallet 并确认。同一 ITEM-GEAR-C 回到钱包，随后重新挂牌时从清单移除。永久绑定实例不提供取回动作。', custody+'returned-item-in-wallet.jpg','转入交割')
+  ], 'W12.03'],
+  ['W12.03', '挂牌及两钱包交割保留穿戴', 'R02 · R05 · J05 · J07 · C01 · C06', '07 角色候选实测到装备交付', 'OC Owner 挂牌 SOUL-DEMO-TINY，Market Buyer 核对同一份交付清单。', [
+    step('第一次挂牌', '确认含已装 ITEM-00105、收纳 ITEM-BODY-B 和 ITEM-00107，以及待取回的 ITEM-GEAR-C。保持当前穿戴。', custody+'seller-original-delivery.jpg','Manage listing → Delist'),
+    step('取回后重挂', '撤单后取回 ITEM-GEAR-C，重新挂牌。收纳和穿戴仍在清单，原钱包试穿实例 ITEM-00109 继续留在钱包。', custody+'seller-reviewed-delivery.jpg','切钱包 → Buy Soul'),
+    step('买家核同一交付范围', '买家确认时看到相同的 Worn Component 与 Stored Component。对照对应 ID 后继续付款。冻结集成版还须列并交割付费 Pack。', custody+'buyer-same-delivery.jpg','买家 Owned → Manage'),
+    step('同一 Soul 的当前穿戴', '成交后刷新，买家看到同一个 Gear 实例，同时可管理收纳。切回 OC Owner 只能维护仍在自己钱包的物件。', custody+'buyer-wears-inherited-instance.jpg','查看撤销后的行为')
+  ], 'W11.03'],
+  ['W11.03', '历史撤销装备保留，退出后禁再装', 'R07 · J05 · J07 · C03', '07 角色候选实测', '旧准入 Product 已撤销，ITEM-00105 历史合法穿戴，ITEM-00107 已转入收纳。', [
+    step('买家接手后先读已装', '切 Market Buyer，刷新同一 Soul。同一 ITEM-00105 继续穿戴，收纳 ITEM-00107 可见但不可新装。', custody+'buyer-wears-inherited-instance.jpg','Store in Wardrobe'),
+    step('确认卸下前的后果', '对当前已穿戴实例说明：撤销期间一旦离开槽位就无法再装。继续确认，实例仍在衣柜。', custody+'confirm-removal-keeps-storage.jpg','Confirm equipment change'),
+    step('收纳与再装门禁', '刷新后两件撤销实例均无法选款。对可取回实例可另行退回买方钱包，原 Product 仍禁止新发行。', custody+'stored-revoked-reequip-blocked.jpg','返回情境')
+  ]],
   ['W01.01', '自上传 Soul 永久开启衣柜', 'R03 · J02 · U04', '无审批候选实测', 'OC Owner 持有自上传 Soul。准备同画布的固定底层和 Signal 叠层。', [
     step('Owned → Manage', '打开原 Soul，进入 Set up wardrobe。填入固定底层与 Signal 叠层，设 Signal 为 Wardrobe Slot。', prototype+'01-soul-entry.png','Review wardrobe setup'),
     step('Review uploaded wardrobe', '核对原 Soul ID、可装备部位、费用及不可逆说明。可取消钱包审核并从原请求恢复。', upload+'01-permanent-wardrobe-review.jpg','Confirm setup'),

@@ -26,6 +26,7 @@ function catalog() {
 }
 
 function sourceLabel(path) {
+  if (path.startsWith('pack-wardrobe/')) return '本轮角色候选实拍 · ccfc45d'
   if (path.startsWith('../round-3-prototypes/')) return '既有设计稿'
   if (path.startsWith('../round-3-screens/')) return '既有第三轮 H5 截图'
   if (path.startsWith('../round-2-replay/')) return '既有第二轮 H5 截图'

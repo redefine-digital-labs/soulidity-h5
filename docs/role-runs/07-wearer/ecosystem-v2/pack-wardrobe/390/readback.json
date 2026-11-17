@@ -1,0 +1,65 @@
+{
+  "width": 390,
+  "checks": {
+    "two-wallet-sale": {
+      "soulId": "SOUL-DEMO-TINY",
+      "purchases": [
+        "REQ-00114",
+        "REQ-00115"
+      ],
+      "product": "PRODUCT-00102",
+      "instance": "ITEM-00105",
+      "publish": "REQ-00101",
+      "admit": "REQ-00103",
+      "issues": [
+        {
+          "id": "ITEM-00105",
+          "request": "REQ-00104"
+        },
+        {
+          "id": "ITEM-00107",
+          "request": "REQ-00106"
+        },
+        {
+          "id": "ITEM-00109",
+          "request": "REQ-00108"
+        }
+      ],
+      "transfer": "REQ-00110",
+      "revoke": "REQ-00113",
+      "stored": "REQ-00116",
+      "restrictedStored": "REQ-00111",
+      "extra": "REQ-00117",
+      "listing": "REQ-00118",
+      "delist": "REQ-00119",
+      "returned": "REQ-00120",
+      "signedListing": "REQ-00121",
+      "sale": "REQ-00122",
+      "buyerReturn": "REQ-00125",
+      "retainedRevision": 4,
+      "wornAfterSale": "ITEM-00105",
+      "storedAfterSale": [
+        "ITEM-BODY-B",
+        "ITEM-00107"
+      ],
+      "returnedToSeller": "ITEM-GEAR-C",
+      "walletOnly": "ITEM-00109",
+      "sellerBuyerSameDelivery": true,
+      "buyerEquippedStoredBody": true,
+      "errors": []
+    }
+  },
+  "fingerprints": {
+    "http://127.0.0.1:8949": {
+      "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+      "app.js": "46692dd22b3eab41f11cf553d98e598dd9c7db491d360f2bfe08a4eadd7bc3ce",
+      "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+    },
+    "http://127.0.0.1:8948": {
+      "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+      "app.js": "7fffc3ae87fc4492d6b918b9573d908a128b7a6d795853acf499ec94b69873ca",
+      "theme.css": "abd7f55eee5c826bb9deb99ea711d56691e7c78c75e1e81ef43573265f3245b3"
+    }
+  },
+  "chrome": "157.0.8103.79"
+}

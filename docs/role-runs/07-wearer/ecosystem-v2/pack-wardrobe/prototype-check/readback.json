@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "scenarios": 25,
+      "screens": 64
+    },
+    {
+      "width": 390,
+      "scenarios": 25,
+      "screens": 64
+    },
+    {
+      "width": 320,
+      "scenarios": 25,
+      "screens": 64
+    }
+  ],
+  "errs": []
+}

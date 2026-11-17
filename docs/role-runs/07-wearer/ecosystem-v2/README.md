@@ -42,3 +42,5 @@ Market Buyer 从 V1 Player Complete 创建 `SOUL-00111`（`REQ-00110`），经 C
 [逐屏原型](index.html#catalog)沿用成熟 H5 的素材与画面，以各场景的产品动作串联真实截图和设计画面。可点击原型中的按钮切换步骤。原型首轮独立于产品交易，实际可用结论以上述浏览器、请求及对象读回为证。R05 原生 Soul-bound、C05 同一 Player 配方的占用、C08 生命周期矩阵及新冻结全站的 A02/A03 待执行。[相关冲突和接续条件](handoff.md)
 
 原型在 Chrome 1440、390、320 三种宽度逐屏验证，21 个情境的 51 屏均可通过按钮到达，截图加载正常，未见页面横向溢出。[1440 转手](prototype-screens/W12.02-1440.jpg) · [390 穿戴读回](prototype-screens/W08.01-390.jpg) · [320 Soul-bound 设计画面](prototype-screens/W07.01-320.jpg) · [原型读回](prototype-screens/readback.json)
+
+2026-11-17 Pack 规则重启后的角色候选与三种屏宽证据见[衣柜与双钱包交割](pack-wardrobe/README.md)。以上历史 H5、历史原型及旧结论继续按各自记录的构建查阅。
