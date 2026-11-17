@@ -1,0 +1,127 @@
+{
+  "commit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+  "archiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+  "archiveFileCount": 350,
+  "origin": "http://127.0.0.1:50763/",
+  "fingerprints": {
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "app": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+    "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "manifest": "a46b3573b2923739ec11e451c32507e83846fffe0f41ff906bb005665604cfe2",
+    "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+    "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+    "ecosystemCatalog": "b58af9cbeb37b8d9914ef8c371c3dabe13b7d56b4ee6f36a746650c55dbee64b"
+  },
+  "checkedAt": "2026-11-17T05:36:19.919658+00:00",
+  "independent": {
+    "receiptSha256": "957492dbb504618d46b91ee85ac12b2293e16042a66f747939d45a1bfb3d784d",
+    "matches": true
+  },
+  "independentC01": {
+    "receiptSha256": "aa5ee22d746fdfb41e5ee68477ad1f49b14a65bc478f1b1bba4e3bb4cc424f13",
+    "matches": true
+  },
+  "classification": "historical H5 provenance and loopback HTTP check",
+  "reviewedAtMoscow": "2026-11-17T08:38:09+03:00",
+  "refs": {
+    "productHandoff": "d02c6925a3e8fc4666407553e47e481622207b42",
+    "integration": "d7345b14c284c4ea52817295fcef3f0bc0eea854",
+    "independentAcceptance": "3b76ac7440c89cd3feb08ae536b30489f4a33986"
+  },
+  "newPackRule": {
+    "rule": "6942c3c54d2c2b8a7663789d860715e2a1765962",
+    "frozenProduct": null,
+    "archiveSha256": null,
+    "firstRound": null,
+    "independentSecondRound": null,
+    "observedPrereleaseLocalReports": [
+      {
+        "pathRelativeToIntegration": "outputs/soul-pack-first/current/results.json",
+        "reportSha256": "e26419518d22deb83decbbd63581b53eafa0b096d96e44e7d62fd9564bf2d8dc",
+        "origin": "http://127.0.0.1:8932/",
+        "fingerprints": {
+          "app": "501b3891f381f45264e9d405d0291fb75505d683bf108721557759b9332ae0d5",
+          "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+          "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+          "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+          "manifest": "e88631b4db6d4f1253aeb0ba8fb19b21e890ecd8e5e4447036ca674a7d00f3c3"
+        },
+        "reportedFailures": [
+          "08-pack-author"
+        ],
+        "reportedPasses": [
+          "01-visitor",
+          "02-uploader",
+          "03-maker",
+          "04-player",
+          "05-item-author",
+          "07-wearer",
+          "09-resale",
+          "10-oc-grow",
+          "11-oc-import",
+          "12-nft-join",
+          "13-collection-author",
+          "14-collection-right",
+          "15-memory-collaborator",
+          "16-content-reader",
+          "17-component-trader",
+          "18-soul-seller",
+          "C03"
+        ]
+      },
+      {
+        "pathRelativeToIntegration": "outputs/soul-pack-first/priority/results.json",
+        "reportSha256": "ae4e01494eef71c271b64dd0223c6c8bda457a3c73bdce66284310ab3f1f797b",
+        "origin": "http://127.0.0.1:8932/",
+        "fingerprints": {
+          "app": "501b3891f381f45264e9d405d0291fb75505d683bf108721557759b9332ae0d5",
+          "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+          "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+          "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+          "manifest": "e88631b4db6d4f1253aeb0ba8fb19b21e890ecd8e5e4447036ca674a7d00f3c3"
+        },
+        "reportedFailures": [
+          "18-soul-seller"
+        ],
+        "reportedPasses": [
+          "C03"
+        ]
+      },
+      {
+        "pathRelativeToIntegration": "outputs/soul-pack-first/priority2/results.json",
+        "reportSha256": "198614305473db01125ed4b79cf92a25a432fca3e9934a6d3dde883225b07ff0",
+        "origin": "http://127.0.0.1:8932/",
+        "fingerprints": {
+          "app": "501b3891f381f45264e9d405d0291fb75505d683bf108721557759b9332ae0d5",
+          "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+          "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+          "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+          "manifest": "e88631b4db6d4f1253aeb0ba8fb19b21e890ecd8e5e4447036ca674a7d00f3c3"
+        },
+        "reportedFailures": [
+          "18-soul-seller"
+        ],
+        "reportedPasses": [
+          "C03"
+        ]
+      },
+      {
+        "pathRelativeToIntegration": "outputs/soul-pack-first/revised/results.json",
+        "reportSha256": "8bd0bd7378f34a243b02e768c1646d17ba15319053a65af87beacbe07dd17e21",
+        "origin": "http://127.0.0.1:8932/",
+        "fingerprints": {
+          "app": "82a72aac203a3894b640123e92183c58dffba47bb5742d9e00920c17a7f0fe8c",
+          "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+          "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+          "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+          "manifest": "119a3cc057e6cc6bc8345104ae09f05cec49809fd174420673e14cc192e476d1"
+        },
+        "reportedFailures": [],
+        "reportedPasses": [
+          "08-pack-author",
+          "18-soul-seller"
+        ]
+      }
+    ]
+  }
+}

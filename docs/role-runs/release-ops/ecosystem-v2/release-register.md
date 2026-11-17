@@ -25,6 +25,8 @@
 | `r1-current-website-recovery-evidence.json` | `959189b4b54babf65c0be0093d80eabdc1de2d49e3a402983ab4f63e5a6697b1` | 官网本轮原操作状态，避免误判拒签或重发 |
 | `r1-expiry-graph-final.json` | `06b7bf44797c266a0ba7ec8358cd809a91d11bb888b89115f352e120b0845aeb` | 原摘要只读查询时点、checkpoint 与 epoch |
 
+11-17 重开后的制品和两轮证据以 [Pack 发布审查](pack-release-review.md) 为入口。原历史 H5 `7ff6408` 的两轮已重新核对来源。付费 Pack 绑定 Soul、衣柜与当前穿戴交割等新版行为需要新冻结及两轮证据。
+
 ## 新冻结候选需要的字段
 
 | 检查 | 负责与签收 | 回填到原发布卡的证据 |
