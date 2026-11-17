@@ -1,0 +1,22 @@
+PASS 01-visitor {
+  setUp: 'SOUL-WAYFINDER',
+  inherited: 'SOUL-DEMO-PREVIEW',
+  owner: 'buyer',
+  showcase: {
+    previewReadOnly: true,
+    ownerToggle: true,
+    closedOnTransfer: true,
+    relist: 'REQ-00106'
+  }
+}
+PASS C03 {
+  sourceGit: '05c0cea16454531ff5a633e914e33830e9aaf287',
+  productId: 'PRODUCT-00102',
+  itemId: 'ITEM-00105',
+  soulId: 'SOUL-DEMO-TINY',
+  revoke: 'REQ-00108',
+  listing: 'REQ-00109',
+  sale: 'REQ-00110',
+  receivedSameWornItem: true,
+  storedThenReturned: true
+}

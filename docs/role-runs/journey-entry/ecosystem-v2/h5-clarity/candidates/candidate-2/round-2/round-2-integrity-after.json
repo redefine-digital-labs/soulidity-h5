@@ -1,0 +1,16 @@
+{
+  "commit": "c3d332edac88f84b0260119f76fe4c850c588214",
+  "archiveSha256": "877042ce1081daa91b5f02164cd7048a5b6a84fff5b8a14052dfc8445298bdca",
+  "archiveFileCount": 372,
+  "origin": "http://127.0.0.1:8982/",
+  "fingerprints": {
+    "app": "71a49c7f2528c03f2c6b46d10cf9dbd9b5403066e3f6e3b4dfc00cba36e784b3",
+    "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+    "entry": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+    "catalog": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+    "manifest": "c6bc07c6b2d9f12b7ebe4cf8a336c45c742bab83df862aa379b3bac1423a0bdd",
+    "index": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "guide": "df7f0edcc94aebfbb6e125eeb16d114678b64d09e8e8d5c8374335dbf12c1e68"
+  },
+  "checkedAt": "2026-11-17T18:37:09.819139+00:00"
+}

@@ -1,0 +1,290 @@
+{
+  "before": false,
+  "width": 320,
+  "origin": "http://127.0.0.1:8982/",
+  "appHash": "71a49c7f2528c03f2c6b46d10cf9dbd9b5403066e3f6e3b4dfc00cba36e784b3",
+  "oldQuote": "REQ-00114",
+  "purchase": "REQ-00101",
+  "pass": "PASS-00102",
+  "first": "REQ-00113",
+  "delist": "REQ-00115",
+  "returned": "REQ-00116",
+  "returnedId": "ITEM-00111",
+  "listing": "REQ-00117",
+  "sale": "REQ-00118",
+  "withdrawal": "REQ-00120",
+  "sellerEarnings": 13.37,
+  "delivery": {
+    "revision": 7,
+    "epoch": 0,
+    "items": [
+      {
+        "id": "ITEM-BODY-B",
+        "name": "Arctic Vanguard B",
+        "bound": false,
+        "position": "body"
+      },
+      {
+        "id": "ITEM-GEAR-C",
+        "name": "Expedition Gear C",
+        "bound": false,
+        "position": null
+      }
+    ],
+    "passes": [
+      {
+        "id": "PASS-00102",
+        "packId": "PACK-ARCHIVE",
+        "name": "Archive Expedition Pack"
+      }
+    ],
+    "worn": [
+      {
+        "id": "body",
+        "part": "Body",
+        "selection": "ITEM-BODY-B"
+      },
+      {
+        "id": "gear",
+        "part": "Gear",
+        "selection": "PACK-ARCHIVE"
+      }
+    ]
+  },
+  "presentation": {
+    "id": "SOUL-DEMO-TINY",
+    "name": "TINY Starfarer",
+    "cover": "./assets/oc/oc-look-a.png",
+    "ocId": "OC-DEMO-TINY",
+    "makerId": "MAKER-TINY",
+    "makerVersion": 1,
+    "appearance": {
+      "look": {
+        "background": "default",
+        "body": "b",
+        "face": "default",
+        "mouth": "default",
+        "eye": "default",
+        "hair": "default",
+        "gear": "PACK-ARCHIVE"
+      },
+      "styles": {
+        "body": "default"
+      },
+      "parts": [
+        {
+          "key": "background",
+          "visible": true,
+          "items": [
+            {
+              "id": "default",
+              "styles": [
+                {
+                  "id": "default",
+                  "name": "Default",
+                  "asset": "./assets/layers/base-background.png",
+                  "x": 0,
+                  "y": 0,
+                  "scale": 1,
+                  "rotation": 0,
+                  "opacity": 100,
+                  "blend": "source-over",
+                  "visible": true,
+                  "condition": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "body",
+          "partKey": "body",
+          "visible": true,
+          "items": [
+            {
+              "id": "b",
+              "styles": [
+                {
+                  "id": "default",
+                  "name": "Default",
+                  "asset": "./assets/layers/body-b.png",
+                  "x": 0,
+                  "y": 0,
+                  "scale": 1,
+                  "rotation": 0,
+                  "opacity": 100,
+                  "blend": "source-over",
+                  "visible": true,
+                  "condition": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "face",
+          "visible": true,
+          "items": [
+            {
+              "id": "default",
+              "styles": [
+                {
+                  "id": "default",
+                  "name": "Default",
+                  "asset": "./assets/layers/base-face.png",
+                  "x": 0,
+                  "y": 0,
+                  "scale": 1,
+                  "rotation": 0,
+                  "opacity": 100,
+                  "blend": "source-over",
+                  "visible": true,
+                  "condition": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "mouth",
+          "visible": true,
+          "items": [
+            {
+              "id": "default",
+              "styles": [
+                {
+                  "id": "default",
+                  "name": "Default",
+                  "asset": "./assets/layers/base-mouth.png",
+                  "x": 0,
+                  "y": 0,
+                  "scale": 1,
+                  "rotation": 0,
+                  "opacity": 100,
+                  "blend": "source-over",
+                  "visible": true,
+                  "condition": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "eye",
+          "visible": true,
+          "items": [
+            {
+              "id": "default",
+              "styles": [
+                {
+                  "id": "default",
+                  "name": "Default",
+                  "asset": "./assets/layers/base-eye.png",
+                  "x": 0,
+                  "y": 0,
+                  "scale": 1,
+                  "rotation": 0,
+                  "opacity": 100,
+                  "blend": "source-over",
+                  "visible": true,
+                  "condition": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "hair",
+          "visible": true,
+          "items": [
+            {
+              "id": "default",
+              "styles": [
+                {
+                  "id": "default",
+                  "name": "Default",
+                  "asset": "./assets/layers/base-hair.png",
+                  "x": 0,
+                  "y": 0,
+                  "scale": 1,
+                  "rotation": 0,
+                  "opacity": 100,
+                  "blend": "source-over",
+                  "visible": true,
+                  "condition": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "gear",
+          "partKey": "gear",
+          "visible": true,
+          "items": [
+            {
+              "id": "PACK-ARCHIVE",
+              "styles": [
+                {
+                  "id": "default",
+                  "asset": "./assets/layers/gear-c.png"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 800,
+      "height": 800,
+      "tints": {}
+    },
+    "worn": [
+      {
+        "slot": "body",
+        "part": "Body",
+        "id": "ITEM-BODY-B",
+        "name": "Arctic Vanguard B",
+        "cover": "./assets/layers/body-b.png"
+      },
+      {
+        "slot": "gear",
+        "part": "Gear",
+        "id": "PACK-ARCHIVE",
+        "name": "Archive Expedition Pack",
+        "cover": "./assets/layers/gear-c.png"
+      }
+    ],
+    "items": [
+      {
+        "id": "ITEM-BODY-B",
+        "name": "Arctic Vanguard B",
+        "cover": "./assets/layers/body-b.png",
+        "bound": false,
+        "position": "Body"
+      },
+      {
+        "id": "ITEM-GEAR-C",
+        "name": "Expedition Gear C",
+        "cover": "./assets/layers/gear-c.png",
+        "bound": false,
+        "position": null
+      }
+    ],
+    "packs": [
+      {
+        "id": "PASS-00102",
+        "packId": "PACK-ARCHIVE",
+        "name": "Archive Expedition Pack",
+        "cover": "./assets/layers/gear-c.png"
+      }
+    ],
+    "returnedItems": [
+      {
+        "id": "ITEM-00111",
+        "name": "Retained signal",
+        "cover": "local:deb81ae8-81a1-4929-b096-a00d8e1faf2b"
+      }
+    ]
+  },
+  "faults": []
+}
