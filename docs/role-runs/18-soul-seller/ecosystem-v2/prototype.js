@@ -84,9 +84,9 @@ function disposition(choices, current, submit) {
   return label;
 }
 
-function evidence(screen) {
+function evidence(screen,journey) {
   const details = element('details', null, 'panel compact preview-detail');
-  details.append(element('summary', '05c0cea 实测截图 · ' + screen.title));
+  details.append(element('summary', (journey.id === 'M14.06' ? '2026-11-17 首轮实测截图 · ' : '历史 H5 截图 · ') + screen.title));
   const open = link('', screen.shot);
   open.target = '_blank';
   open.rel = 'noopener';
@@ -116,9 +116,9 @@ function draw() {
 
   const scene = element('section', null, 'panel stack prototype-screen');
   scene.append(
-    element('p', journey.id + ' · ' + journey.status, 'eyebrow'),
+    element('p', journey.id + ' · ' + (journey.id === 'M14.06' ? journey.status : '历史版本 · ' + journey.status), 'eyebrow'),
     element('h2', screen.title, 'prototype-kind'),
-    meta([['钱包／权限', journey.wallet], ['对象', journey.obj], ['站内入口', journey.route], ...Object.entries(screen.facts)])
+    meta([['钱包／权限', screen.wallet || journey.wallet], ['对象', journey.obj], ['站内入口', journey.route], ...Object.entries(screen.facts)])
   );
 
   const primaryTarget = screen.links[screen.button] ?? next;
@@ -156,7 +156,7 @@ function draw() {
   acceptance.append(element('h3', '目标与验收'), element('p', journey.goal), element('p', journey.accept));
   acceptance.append(element('small', journey.source, 'muted'));
   body.replaceChildren(scene, acceptance);
-  if (screen.shot) body.append(evidence(screen));
+  if (screen.shot) body.append(evidence(screen,journey));
 }
 
 const parents = new Map();

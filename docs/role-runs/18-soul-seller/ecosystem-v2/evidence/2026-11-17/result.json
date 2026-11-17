@@ -1,0 +1,90 @@
+{
+  "browser": "157.0.8103.79",
+  "origin": "http://127.0.0.1:8838/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "appHash": "6f4618e24f87812f617ec1b1bfccefd4c5300d6506914230499bfbdc5e4b73b9",
+  "delivery": {
+    "soulId": "SOUL-DEMO-TINY",
+    "packId": "PACK-ARCHIVE",
+    "pass": "PASS-00102",
+    "passRequest": "REQ-00101",
+    "deposits": [
+      "REQ-00110",
+      "REQ-00111",
+      "REQ-00112"
+    ],
+    "initialListing": "REQ-00114",
+    "delisting": "REQ-00115",
+    "reclaimed": "REQ-00116",
+    "retained": "ITEM-00109",
+    "listing": "REQ-00117",
+    "buyerRequest": "REQ-00118",
+    "buyerPurchaseBalance": [
+      99.86,
+      85.86
+    ],
+    "buyerFinalBalance": 85.82,
+    "withdrawal": "REQ-00121",
+    "sellerBalance": [
+      89.82,
+      103.19
+    ],
+    "withdrawn": 13.37,
+    "delivery": {
+      "soulId": "SOUL-DEMO-TINY",
+      "makerId": "MAKER-TINY",
+      "makerVersion": 1,
+      "wardrobe": true,
+      "paidPacks": [
+        {
+          "id": "PASS-00102",
+          "packId": "PACK-ARCHIVE",
+          "name": "Archive Expedition Pack"
+        }
+      ],
+      "items": [
+        {
+          "id": "ITEM-BODY-B",
+          "name": "Arctic Vanguard B",
+          "slot": "body",
+          "bound": false
+        },
+        {
+          "id": "ITEM-GEAR-C",
+          "name": "Expedition Gear C",
+          "slot": null,
+          "bound": false
+        }
+      ],
+      "wearing": [
+        {
+          "slot": "body",
+          "name": "Body",
+          "selection": "b",
+          "label": "Arctic Vanguard B",
+          "itemId": "ITEM-BODY-B",
+          "styleId": "default",
+          "tint": null
+        },
+        {
+          "slot": "gear",
+          "name": "Gear",
+          "selection": "PACK-ARCHIVE",
+          "label": "Archive Expedition Pack",
+          "itemId": null,
+          "styleId": null,
+          "tint": null
+        }
+      ]
+    }
+  },
+  "legacy": {
+    "productId": "PRODUCT-00102",
+    "itemId": "ITEM-00105",
+    "revoke": "REQ-00108",
+    "sale": "REQ-00111"
+  }
+}

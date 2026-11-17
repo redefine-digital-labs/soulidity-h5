@@ -41,7 +41,10 @@ async function open(name,ledger) {
   const soul = async () => (await db()).souls.find(row => row.id === soulId)
   const component = id => page.locator('.equipment-wallet-item').filter({hasText:id})
   const manifest = () => page.getByRole('region',{name:'Soul delivery'}).innerText()
-  const shot = label => page.screenshot({path:evidence + '/' + label + '.png',animations:'disabled',fullPage:true})
+  const shot = async (label,delivery = false) => {
+    if (delivery) await page.getByRole('region',{name:'Soul delivery'}).scrollIntoViewIfNeeded()
+    await page.screenshot({path:evidence + '/' + label + '.png',animations:'disabled',fullPage:!delivery})
+  }
   const title = name => page.getByRole('heading',{name,exact:true}).first().waitFor()
   async function role(name) {
     await page.locator('.wallet-button').click()
@@ -166,7 +169,7 @@ async function replay() {
   assert(!sellerManifest.includes(retained))
   assert(sellerManifest.includes(pass.results.passId))
   await c.fit()
-  await shot('02-seller-listing')
+  await shot('02-seller-listing',true)
   await click('Continue to wallet review')
   assert.equal(await manifest(),sellerManifest)
   const listing = await settle('List Soul')
@@ -178,7 +181,7 @@ async function replay() {
   const buyerManifest = await manifest()
   assert.equal(buyerManifest,sellerManifest)
   await c.fit()
-  await shot('03-buyer-quote')
+  await shot('03-buyer-quote',true)
   const buyerBefore = (await db()).balances.buyer
   await click('Prepare purchase request')
   assert.equal(await manifest(),sellerManifest)

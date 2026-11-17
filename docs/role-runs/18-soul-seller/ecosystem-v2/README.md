@@ -1,5 +1,9 @@
 # 18 · Soul 卖家、挂牌与结算
 
+[2026-11-17 付费 Pack 与衣柜交割](soul-pack-delivery-2026-11-17.md) · [当前交互原型](index.html#M14.06/1)
+
+下文记录原版本的设计、截图及验收。
+
 [打开可点击原型](index.html#M01.01/1) · [子情境与状态覆盖](coverage.md) · [集成和独立验收交接](handoff.md) · [原角色旅程](../journey.md)
 
 卖家在 **My Souls → Owned** 找自己的 Soul，点 **Sell**，核对标的、费用和实际卸装范围。确认挂牌后，把同一 Soul ID 交给 09。需要改价或撤单时，回原行点 **Manage listing**。成交后卖家从 **Activity** 对账。普通出售无需购买 Pack、开启衣柜或先换装。已有装备、独立 Item 或 Pack 时，按实际状态复核。衣柜永久开启，持仓卡只提供 Manage 与 Sell / Manage listing。

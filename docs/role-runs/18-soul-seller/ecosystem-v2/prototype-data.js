@@ -2960,3 +2960,115 @@ const journeys = [
     ]
   }
 ];
+journeys.unshift({
+  "id": "M14.06",
+  "title": "付费 Pack、取回一件与双钱包交割",
+  "status": "2026-11-17 · 角色分支首轮",
+  "route": "#/so/mine/souls",
+  "wallet": "OC Owner",
+  "obj": "TINY Starfarer · SOUL-DEMO-TINY",
+  "axes": [],
+  "goal": "用两个钱包交接同一个 Soul，核对当前穿戴、衣柜库存、付费 Pack 和原钱包保留项。",
+  "accept": "挂牌、撤单与成交都保留当前穿戴。卖家与买家看到同一份交付清单，成交后买家使用原 Pack，卖家回读取回的装备与历史回执。",
+  "source": "角色 18 · 双钱包 H5 复跑",
+  "screens": [
+    {
+      "title": "为已有 Soul 购买付费 Pack",
+      "kind": "Pack 购买",
+      "action": "在 Pack 页选择 SOUL-DEMO-TINY，确认后打开该 Soul 的衣柜。",
+      "effect": "凭证绑定 SOUL-DEMO-TINY。Gear 可以选择已购 Pack 的样式。",
+      "button": "Open Wardrobe",
+      "facts": {
+        "Paid Pack": "PACK-ARCHIVE · PASS-00102",
+        "Bound Soul": "SOUL-DEMO-TINY"
+      },
+      "shot": "evidence/2026-11-17/01-paid-pack-receipt.png",
+      "links": {
+        "Open Wardrobe": "M14.06/2"
+      }
+    },
+    {
+      "title": "取回要留的装备",
+      "kind": "衣柜",
+      "action": "把三件装备转入衣柜。穿戴 ITEM-BODY-B，收纳 ITEM-GEAR-C 和 ITEM-00109。首次挂牌后撤单，从衣柜取回 ITEM-00109。",
+      "effect": "ITEM-00109 回到卖家钱包。Body 与当前 Pack Gear 保留。衣柜中收纳的 ITEM-GEAR-C 随 Soul 交付。",
+      "button": "My Souls → Owned",
+      "facts": {
+        "Equipped": "ITEM-BODY-B",
+        "Stored": "ITEM-GEAR-C",
+        "Wallet": "ITEM-00109"
+      },
+      "shot": "evidence/2026-11-17/06-seller-retained-component.png",
+      "links": {
+        "My Souls → Owned": "M14.06/3"
+      }
+    },
+    {
+      "title": "确认最终挂牌",
+      "kind": "挂牌表单",
+      "action": "在同一行点 Sell，以 14.00 demo USDC 挂牌。核对回执中的交付清单。",
+      "effect": "永久衣柜、PASS-00102、ITEM-BODY-B 和 ITEM-GEAR-C 进入报价。当前 Body 和 Gear 保持穿戴。",
+      "button": "交给买家核对",
+      "facts": {
+        "Listing price": "14.00 demo USDC",
+        "Wardrobe": "Permanent",
+        "Paid Pack": "PACK-ARCHIVE · PASS-00102",
+        "Equipment": "ITEM-BODY-B · Equipped / ITEM-GEAR-C · Stored"
+      },
+      "shot": "evidence/2026-11-17/02-seller-listing.png",
+      "links": {
+        "交给买家核对": "M14.06/4"
+      }
+    },
+    {
+      "title": "买家核对同一份清单",
+      "kind": "购买审核",
+      "action": "切换 Market Buyer，打开这个 Soul 的市场页并核对，再准备钱包请求。",
+      "effect": "卖家挂牌清单与买家报价和钱包审核的清单一致。",
+      "button": "确认购买",
+      "facts": {
+        "Buyer pays": "14.00 demo USDC",
+        "Paid Pack": "PACK-ARCHIVE · PASS-00102",
+        "Equipment": "ITEM-BODY-B · Equipped / ITEM-GEAR-C · Stored"
+      },
+      "shot": "evidence/2026-11-17/03-buyer-quote.png",
+      "links": {
+        "确认购买": "M14.06/5"
+      },
+      "wallet": "Market Buyer"
+    },
+    {
+      "title": "买家从 Owned 接手",
+      "kind": "衣柜",
+      "action": "在买家 Owned 的资产行点 Manage，再点 Open Wardrobe。刷新后查看 Body 和 Gear。",
+      "effect": "同一 Soul、已穿戴的 Body、收纳的 Gear 和可用付费 Pack 一起到账。",
+      "button": "回卖家 Activity",
+      "facts": {
+        "Soul ID": "SOUL-DEMO-TINY",
+        "Paid Pack": "PACK-ARCHIVE · PASS-00102",
+        "Current Body": "ITEM-BODY-B"
+      },
+      "shot": "evidence/2026-11-17/05-buyer-wearing.png",
+      "links": {
+        "回卖家 Activity": "M14.06/6"
+      },
+      "wallet": "Market Buyer"
+    },
+    {
+      "title": "卖家回查收益与保留项",
+      "kind": "成交结算",
+      "action": "回到 OC Owner，从 Components 查取回的装备，从 Activity 提取收益。",
+      "effect": "到账 13.37 demo USDC。原 Pack 购买和挂牌回执可查，Soul 的衣柜管理改由买家持有。",
+      "button": "重走此路径",
+      "facts": {
+        "Retained Item": "ITEM-00109",
+        "Withdrawn": "13.37 demo USDC",
+        "Withdraw receipt": "REQ-00121"
+      },
+      "shot": "evidence/2026-11-17/07-seller-withdrawal.png",
+      "links": {
+        "重走此路径": "M14.06/1"
+      }
+    }
+  ]
+});
