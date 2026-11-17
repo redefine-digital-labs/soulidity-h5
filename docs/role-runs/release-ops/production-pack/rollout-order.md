@@ -27,6 +27,7 @@
 | 同提交 / M03 | Base/External return 对父装备、同 Item selection、class、epoch 的工作树检查已读回。 | Receiving/proof/return/finish 的 VM 组合及跨普通 Player loadout 绕过反例。 |
 | 正式前端 `0b9b5a888317051c46de628f5088141176230ec6` | 指定 Soul 的 Pack 购买、原摘要恢复、衣柜直链及双方交付审核增量；责任线报告 158 项回归与 web 类型检查通过。 | 最终 Commerce funding／托管 reader／橱窗整合、生产构建与 HANDOFF；不可据此报业务通过。 |
 | Pack `a27e9aca44b423013f2b3050f8b3eccd7cee964a` | Soul-bound Pass、显式旧 Pass 迁移和 Registry 8→9 接口提交；Runtime 与原生衣柜后续增量仍在对齐。 | 冻结后的具体测试输出。旧 purchase/attach/proof/admit/resume 不得绕过新 Soul 资格；旧已付 Pass 和原已签请求按明确规则恢复；准入迁移需真实权限、参数和回执。 |
+| 联合冻结 `feb7b614792ad6990d2147aad47575b856067a9e` | 后继整合输入替代上述中间提交。4593 本地检查通过/10 跳过、Native 202、Runtime 251；发布线核 Git Runtime/SDK、39 个配套 Native 文件和 VM 日志指纹。 | 官网最终配套构建与 HANDOFF、实际可升级包及精确模拟、持有人签名后的新包与 Registry 回执，仍未完成主网验收。 |
 | Native 可升级基线 | 合约线核到原 `grant::issue` 六参数与官网源码七参数不一致，正在移植本轮增量至保留旧 ABI 的 11-09 P1 基线。 | 修正后的精确源、完整 VM、compatible 升级及原字节模拟；不能直接升级官网目录中的不兼容 Native 源。 |
 
 这些是进度证据，尚无一组最终冻结 commits、最终配套 VM 结果或新规则生产回执。接续时覆盖本表中的 pending 状态，保留原失败及修复历史。

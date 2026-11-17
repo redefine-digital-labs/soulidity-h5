@@ -1,0 +1,53 @@
+{
+  "schema": "soulidity.h5.clarity.prerelease.v1",
+  "observedAt": "2026-11-17T18:10:45.643720+00:00",
+  "status": "ARCHIVE_IDENTITY_VERIFIED_AWAITING_FIRST_AND_SECOND_ACCEPTANCE",
+  "productCommit": "db14cf42a7fa2221bc79f2e297c6555d631cc19b",
+  "productBranch": "codex/h5-clarity-20261117",
+  "archivePath": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/h5-clarity-integration/outputs/clarity-unified-freeze-1/preview.tar.gz",
+  "archiveSha256": "b0b1c70a809b873ea5d34684948416549e051936ded6b53e3626f5bab9996c9a",
+  "filesVerified": 372,
+  "expandedFileBytes": 53576090,
+  "unsafeMembers": [],
+  "trackedDistFilesVerifiedAgainstCommit": 42,
+  "frozenFingerprints": {
+    "app": "134cc6612904441f9a0a1fa54dd0c31534737139c539098558057ba7c43efeb9",
+    "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+    "entry": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+    "catalog": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+    "manifest": "91f8cd6a2d0e9cc2b03c5bc09bae56699f0740e65ce64c32c84a897c2d370331",
+    "index": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "guide": "df7f0edcc94aebfbb6e125eeb16d114678b64d09e8e8d5c8374335dbf12c1e68"
+  },
+  "freezeFileSha256": "0f7b947cbd531616d87e9e43176ab732af9d149cec027b1ec8976386916f5a75",
+  "manifestSha256": "97eaa4a299e71efbe719f606cd3277d28b244de496f5a6c1cc110ea216c2a8d7",
+  "siteProject": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
+  "sourceHosting": {
+    "project_id": "appgprj_6af135775d548191bbc1cfe47e361d58",
+    "static": {
+      "directory": "dist"
+    }
+  },
+  "publicationHosting": {
+    "static": {
+      "directory": "dist"
+    },
+    "project_id": "appgprj_6af1fbd9ecac8191b700c5cf045996ab"
+  },
+  "metadataChangePlanned": ".openai/hosting.json project_id only; static.directory remains dist",
+  "staticPayloadMustRemainIdentical": true,
+  "firstAcceptancePassed": true,
+  "secondAcceptancePassed": false,
+  "sourceCheckoutModified": true,
+  "saved": false,
+  "deployed": false,
+  "sourceFilesStagedFromExactCommit": 1922,
+  "sourceFilesVerifiedExceptHosting": 1921,
+  "staticFilesStagedAndVerified": 372,
+  "sourceCheckout": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/h5-clarity-sites-source/.sites-checkout",
+  "sourceRepositoryCommitted": false,
+  "sourceRepositoryPushed": false,
+  "hostingMetadataOnlyDifference": true,
+  "stageTime": "2026-11-17T18:14:25.111852+00:00",
+  "firstAcceptanceEvidenceCommit": "f90da95"
+}

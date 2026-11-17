@@ -1,6 +1,6 @@
 {
   "schema": "soulidity.production-pack.release-state.v1",
-  "observedAt": "2026-11-17T18:04:33.752692+00:00",
+  "observedAt": "2026-11-17T18:15:46.226865+00:00",
   "authorization": {
     "thread": "01a1be38-2e58-77d3-8399-3f4b86bf525a",
     "turn": "01a1ea7a-cc1f-7281-ab2c-dd8c18b88599",
@@ -101,7 +101,7 @@
   ],
   "localRuntimeEvidence": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/release-ops/outputs/pack-production-2026-11-17",
   "checksums": {
-    "README.md": "cb0a3984c875fc5413ca407ebcb213dc962394e9c559aca2cbcc2a4ebe18e710",
+    "README.md": "1f84dd97c618018958ae8d4bfb03b34d9afc83df121a70bc3a313a2014d266ec",
     "SPEC.md": "018c8bdf64076c17aebd3f0f0e1161faf24d66da244ba09692a0534fdb1af068",
     "baseline-current-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
     "baseline-rollback-browser.json": "a3705621866a908d9f7de434008a34e9c305b2fcd96ecee1ca71b33a320a946a",
@@ -111,6 +111,8 @@
     "official-assets-live.json": "7bfc61d8ab634c27cce34dfb5d7556f2cf5b6c66b5470815653eb69d61bb66ec",
     "p1-kiosk-chain-live.json": "fe0a2b7267920b339b8fce35c82ed7594be9bb6cbd0519ef0b13da436fd5e898",
     "p1-kiosk-chain-query.json": "5aedfa63fe8110371675c1b72271cdaafa2fa5331e29e42b0380c780776e0442",
+    "pack-feb7-freeze-readback.json": "a2c7ddd766330d077de907dfca1f3b6345018a9305eb6429aaadd12a42ccbd0e",
+    "pack-feb7-verification.json": "379280e57f5fff88f7cb978ddb71cca6281b912d8d6ffc7da7fbec135374f3b4",
     "pack-pass-live-query.json": "7703c3e5f5458c4e239281fd49a07c5be63491dd15c377c620c285cb37fecba7",
     "pack-pass-live.json": "5de6d0fa987d5b3fbf731f5fc426e04d7a19bb7f1d9488cafee9fe56a312a933",
     "predecessor-browser-assets.json": "df806e574f1261c563cdfbe0a3d19ec7b7466317031c83bad00a5f143414e4c7",
@@ -120,7 +122,7 @@
     "registry-migration-query.json": "7d8bfab8d1c1fc287c21082251e5eabed550e298de2b912217df8ba4719ca5f4",
     "registry-migration.md": "dd41cd05f19681ba6d4d723f328548ceeab8649522d8e080a21583590e05eab7",
     "release-authority-selected.json": "e0de6cd6236bd68203a3f639a345604fdc4f899fdf1aef11060b1a4762e994e1",
-    "rollout-order.md": "3e80d14c439282e59027f49d68819d0ec1cd24d995c5783911e9e7ca4fb0d03f",
+    "rollout-order.md": "96a70cc2a22103dc77629ef6d9aa07d7bd79dc7e07e07183466d34c378ded3ec",
     "vercel-project-live.json": "69d4bf30aa96889257964811768f5228e3e390b2242037c898e2e7e1b33bb690",
     "verify-deployment.mjs": "3cf4e1aa1092e7d7c62752938203e83919d51c37871b875577fe69296bbdd896"
   },
@@ -158,7 +160,14 @@
     },
     "pack": {
       "commit": "a27e9aca44b423013f2b3050f8b3eccd7cee964a",
-      "finalPairedRuntimeFrozen": false
+      "finalPairedRuntimeFrozen": true,
+      "finalJointCommit": "feb7b614792ad6990d2147aad47575b856067a9e",
+      "runtimeSha256": "89ce3337fe5f434f6c431eb455133c5adbea909d2d0d5bd298b4a1c8c00921ea",
+      "sdkSha256": "5a640fe615171730f7730b7343e9826882c449be59eecdffde515556b856174b",
+      "localVerification": "pack-feb7-verification.json",
+      "releaseReadback": "pack-feb7-freeze-readback.json",
+      "frontendFinalIntegrationPending": true,
+      "chainWrites": 0
     },
     "nativeUpgradeCompatibility": {
       "reportedBy": "01a1b4f4-0471-76d1-b68a-cfe68f5b69e5",
@@ -166,7 +175,8 @@
       "originalGrantIssueParameters": 6,
       "websiteSourceGrantIssueParameters": 7,
       "finalVmAndUpgradeSimulationPending": true,
-      "currentCandidateGrantIssueParametersObserved": 6
+      "currentCandidateGrantIssueParametersObserved": 6,
+      "pairedSnapshotVmEvidence": "pack-feb7-verification.json"
     }
   },
   "firstRoundExecution": {

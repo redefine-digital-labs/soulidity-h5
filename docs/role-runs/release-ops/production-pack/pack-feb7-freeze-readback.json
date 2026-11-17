@@ -1,0 +1,26 @@
+{
+  "schema": "soulidity.pack.freeze-readback.v1",
+  "observedAt": "2026-11-17T18:13:13.490305+00:00",
+  "commit": "feb7b614792ad6990d2147aad47575b856067a9e",
+  "runtimeSha256": "89ce3337fe5f434f6c431eb455133c5adbea909d2d0d5bd298b4a1c8c00921ea",
+  "sdkSha256": "5a640fe615171730f7730b7343e9826882c449be59eecdffde515556b856174b",
+  "nativeSnapshotFilesVerified": 39,
+  "nativeSourceManifestSha256Reported": "f5d0128a85d64f110c40cd795e50bb369899825845dd48076ba850216dadf1cf",
+  "nativeSourceManifestHashEncodingMatched": {
+    "sortKeys": true,
+    "indent": null,
+    "compact": true,
+    "trailingNewline": false
+  },
+  "currentContractCandidateDifferencesFromTestedSnapshot": {
+    "missing": [],
+    "extraSources": [],
+    "changed": []
+  },
+  "upstreamVerificationSha256": "379280e57f5fff88f7cb978ddb71cca6281b912d8d6ffc7da7fbec135374f3b4",
+  "vmReceiptLogsHashVerified": true,
+  "testRunBy": "01a14990-fcef-7300-803f-ec769f9f04de",
+  "testsIndependentlyRerun": false,
+  "chainWrites": 0,
+  "productionAccepted": false
+}

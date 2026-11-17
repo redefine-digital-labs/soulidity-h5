@@ -25,6 +25,8 @@
 
 正式工程已提交 `0b9b5a888317051c46de628f5088141176230ec6`，报告 158 项回归及 web 类型检查通过，生产构建、Commerce funding、新托管 reader 和橱窗仍在整合。此提交只作可审阅增量，等待最终 HANDOFF 再 stage。Pack 线已提交 `a27e9aca44b423013f2b3050f8b3eccd7cee964a`，Runtime 后续仍在对齐；不以此代替整组冻结、主网升级或业务验收。
 
+后续收到 Pack／衣柜联合冻结 `feb7b614792ad6990d2147aad47575b856067a9e`，接续整合应使用此 HEAD，保留前述提交作为历史。责任线报告完整检查 4593 通过/0 失败/10 跳过、Native VM 202/202、Runtime VM 251/251 和 36 场景界面矩阵。发布线已从该 Git 提交核 Runtime/SDK SHA，并校验两份 VM 原日志指纹、39 个实际配套 Native 快照文件及其清单哈希；当前共同合约候选的同范围文件一致。[冻结独立读回](pack-feb7-freeze-readback.json) · [责任线验证单](pack-feb7-verification.json)。这些是本地证据，尚无本轮新主网业务回执，官网整合构建和其最终 HANDOFF 仍待交接。
+
 用户最新要求已发给「Soulidity 合约拆包与发布验证长期工程」和「Soulidity 用户旅程工程」，分别负责合约准备与唯一官网候选联调。Create／原交易恢复／两份原文冷重开，与历史 P1 同 Soul 换装保存冷重开分开记证，详见 [首轮执行单](first-round-execution.md)。P1 本轮仍缺配套正式部署的真钱包冷重开验收。
 
 合约线另报告具体升级兼容问题：历史 Soul 的 `grant::issue` 为六参数，官网源码对应入口增加 ProtocolGate 后为七参数，不能直接作为该谱系的兼容升级。合约线已将增量移植到保留旧 ABI 的 11-09 P1 基线，本发布线读到候选 `grant::issue` 已恢复六参数；修正后的完整 VM、升级预检和最终封存仍待交接。最终 Native 产物只采用该精确合约候选。

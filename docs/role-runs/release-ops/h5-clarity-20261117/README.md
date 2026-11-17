@@ -8,7 +8,7 @@
 
 现有入口为 [18 角色 H5](https://soulidity-18-role-journeys-h5.hixiaopai.chatgpt.site/journeys/index.html)。本轮尚未向该入口部署新修复，也未修改其权限。它仍是历史第 3 版；新版入口必须在下列验收与发布完成后签收。
 
-已按 [Sites 技能](/Users/naoernue/.codex/plugins/cache/openai-curated-remote/sites/1.1.6/skills/sites/SKILL.md) 打开现有 source repository，checkout 在本任务 `outputs/h5-clarity-sites-source/.sites-checkout`，保持干净。原 `.openai/hosting.json` 为该 18 角色 Site，static directory `dist`。新冻结预览归档的文件会原样映射到此静态根，源码与包的关联及部署元数据差异单列，使用源 helper 同步和打包，沿已确认的 owner-private native 发布流程保存并部署。凭据仅在会话内存和隐藏 stdin 使用。发布时重新获取短期凭据，不创建替代 Site、不改变受众。
+已按 [Sites 技能](/Users/naoernue/.codex/plugins/cache/openai-curated-remote/sites/1.1.6/skills/sites/SKILL.md) 打开现有 source repository，checkout 在本任务 `outputs/h5-clarity-sites-source/.sites-checkout`。原 `.openai/hosting.json` 为该 18 角色 Site，static directory `dist`。候选 1 源码与静态文件已在此本地准备，尚未由源 helper 提交/推送、打包或保存部署。部署元数据差异单列，最终沿已确认的 owner-private native 发布流程完成。凭据仅在会话内存和隐藏 stdin 使用。发布时重新获取短期凭据，不创建替代 Site、不改变受众。
 
 ## 本轮交接与验收
 
@@ -20,4 +20,10 @@
 - 收到两轮通过的同包证据后，发布线核全部静态文件字节、源 commit 和 Sites 包元数据，包装并部署一个对应保存版本。保存源 commit 与产品 commit 分别记录。
 - 发布回执保留 project/version/deployment ID、归档 SHA、native terminal result 和 literal URL。按用户要求读回入口版本；私有入口的身份校验与未登录 401 分别说明。历史第 3 版及其精确源可作预览回退。
 
-当前状态为 **等待新 H5 冻结与两轮验收**。本轮没有新 H5 保存或部署；生产真钱包验收继续等正式前端、SDK、合约及样例齐备。
+## 候选 1 接收
+
+产品提交 `db14cf42a7fa2221bc79f2e297c6555d631cc19b`，归档 SHA-256 `b0b1c70a809b873ea5d34684948416549e051936ded6b53e3626f5bab9996c9a`。发布线逐一校验全部 372 个文件、路径安全与总归档 SHA，并核源码中的 42 个受 Git 跟踪的 dist 文件相同。全部 1922 个冻结源码文件已本地导入；其中 1921 个逐一匹配，唯一差异为 `.openai/hosting.json` 的 project_id 指向已约定的独立 18 角色站。静态 dist 仍逐文件匹配冻结归档，没有重新构建或修改产品字节。[接收与本地准备回执](archive-identity.json) · [冻结单](candidate-1-freeze.json) · [372 文件指纹](candidate-1-files.json)
+
+集成首轮证据提交 `f90da95` 已明确通过 CL01–CL22：三宽度、36 个门槛读回、23 个模型用例、17 角色/129 步/18 交接/47 路由，页面错误 0。发布线核其 report 绑定相同产品提交与归档 SHA。[首轮报告副本](round-1-report.json)
+
+当前状态为 **首轮通过，等待独立二轮同包验收**。独立验收已在其单独端口/浏览器执行，发布线不并行启动另一套验收。本轮没有新 H5 保存或部署；生产真钱包验收继续等正式前端、SDK、合约及样例齐备。
