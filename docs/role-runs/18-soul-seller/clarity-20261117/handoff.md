@@ -1,6 +1,6 @@
 # 18 · 卖家确认与取回后重新挂牌
 
-本轮从 H5 `0d5e420` 接续，分支 `codex/role-18-seller-confirmation`，工作树 `18-seller-confirmation`。接在 09 的 `803d143` 共用清单与快照之后。主要补丁 `d5dfdb2`。本地可点击原型从 `http://127.0.0.1:8840/#/so/mine` 进入，点本人的 Manage 开始。
+本轮从 H5 `0d5e420` 接续，分支 `codex/role-18-seller-confirmation`，工作树 `18-seller-confirmation`。接在 09 的 `803d143` 共用清单与快照之后。应用补丁 `d5dfdb2`、`92f92e9`。本地可点击原型从 `http://127.0.0.1:8840/#/so/mine` 进入，点本人的 Manage 开始。
 
 | 用户看到的问题 | 补丁后的行为 |
 | --- | --- |

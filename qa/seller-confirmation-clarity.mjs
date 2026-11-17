@@ -166,10 +166,10 @@ try {
   if(!before){
     assert.deepEqual(staged.payload.assetSnapshot.returnedItems.map(i=>i.id),[returnedId])
     assert(!staged.payload.wardrobeDelivery.items.some(i=>i.id===returnedId))
-    await shot('04-wallet-review')
     await page.reload()
     await page.getByText(/Excluded from this sale/).waitFor()
   }
+  await shot('04-wallet-review')
   const listed=await settle('List Soul')
   await role('Market Buyer')
   await go('/so/market')
