@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "92f92e90ac72a43c91da5b62242dcb2f626e3bc9",
+  "branch": "codex/role-18-seller-confirmation",
+  "baseline": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+  "dependency": "803d143",
+  "archivePath": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/18-seller-confirmation/outputs/seller-confirmation-92f92e9-preview.tar.gz",
+  "archiveSha256": "90703e15127e6801597affacbf1d2bc6730f08e91734dbc0b072e0fd275d8e0c",
+  "origin": "http://127.0.0.1:8840/",
+  "entry": "/#/so/mine",
+  "modelTests": 22,
+  "fingerprints": {
+    "app.js": "f8724fa8467a8e8f8f5a0528663b3797a9460f3f9c2900759198168b9454cdbc",
+    "theme.css": "d72b403adcd8a6d2ba922f831f9305b0ca6c1c2ffe1984103b7f8b5649f8fb02",
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020"
+  },
+  "roleRound1": "passed, 1440/390/320, two demo wallets",
+  "integratedRound1": "pending integration candidate",
+  "integratedRound2": "pending independent retest of the same frozen candidate"
+}
