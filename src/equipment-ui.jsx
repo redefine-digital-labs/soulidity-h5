@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, Box, Layers, Package, Plus } from 'lucide-react'
 import { ART, activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
-import { definitionErrors, heldPackPass, isSlot, legacyRevocationIssue, makerRelease, packOwned, packStyles, publicStyle, starterSelection } from './equipment'
+import { definitionErrors, heldPackPass, isSlot, isPaidPack, legacyRevocationIssue, makerRelease, packOwned, packStyles, publicStyle, soulPackCompatible, sourceMatches, starterSelection } from './equipment'
 import { readLayer } from './files'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, useApp } from './ui'
 
@@ -280,45 +280,82 @@ export function requestMakerAccess(app,makerId,version,fee) {
   app.request({ key:'maker-access/' + makerId + '/' + version, kind:'makerAccess', title:'Maker access',
     payload:{ makerId,version }, phases:[phase('Approve Maker access',Number(fee),'makerAccess')] })
 }
-export function requestPackAccess(app,pack,returnTo) {
-  return app.request({ key:'pack-access/' + pack.id,kind:'packAccess',title:pack.price ? 'Purchase Pack access' : 'Claim Pack access',returnTo,
-    payload:{ packId:pack.id,makerId:pack.makerId,makerVersion:pack.makerVersion || 1,name:pack.name,creator:pack.creator,offerRev:pack.offerRev || 0,split:splitPrice(pack,'pack') },
-    phases:[phase(pack.price ? 'Approve Pack access' : 'Claim free Pack access',pack.price,'packAccess')] })
+const packAccessKey = (pack,soul) => 'pack-access/' + pack.id + (soul ? '/' + soul.id : '')
+export function requestPackAccess(app,pack,returnTo,soul) {
+  return app.request({ key:packAccessKey(pack,soul),kind:'packAccess',title:soul ? 'Purchase Pack access' : 'Claim Pack access',returnTo,
+    payload:{ packId:pack.id,makerId:pack.makerId,makerVersion:pack.makerVersion || 1,name:pack.name,creator:pack.creator,offerRev:pack.offerRev || 0,split:splitPrice(pack,'pack'),
+      ...(soul ? {soulId:soul.id,soulName:soul.name,ownershipEpoch:soul.epoch} : {}) },
+    phases:[phase(soul ? 'Approve Pack purchase' : 'Claim free Pack access',pack.price,'packAccess')] })
+}
+function PaidPackOffer({pack, maker, targetSoul}) {
+  const app = useApp()
+  const [chosen,setChosen] = useState(targetSoul || '')
+  const compatible = app.state.connected
+    ? app.state.souls.filter(soul => soul.owner === app.state.role && soulPackCompatible(pack,soul)) : []
+  const soul = compatible.find(row => row.id === chosen)
+  const owned = packOwned(app.state,app.state.role,pack,soul)
+  const pending = soul && activeRequest(app.state,packAccessKey(pack,soul))
+  const player = '/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1)
+  return <section className="panel stack">
+    <h2>Choose a Soul</h2>
+    <p>Buy this Pack for one compatible Soul you own. Its access stays with that Soul when ownership changes.</p>
+    {!app.state.connected ? <Button onClick={app.wallet}>Connect demo wallet</Button> : !compatible.length ? <>
+      <Notice>This wallet has no compatible Soul. Create one with the matching Maker release, or find one in the Soul market.</Notice>
+      <Row>{maker?.maker.status === 'Published' && <Button to={player}>Create a compatible Soul in Player</Button>}
+        <Button variant="outline" to="/so/market">Browse Souls</Button></Row>
+    </> : <>
+      <Field label="Target Soul" value={soul?.id || ''} options={[[ '', 'Choose a Soul' ],...compatible.map(row => [
+        row.id,row.name + ' · ' + row.id + (packOwned(app.state,app.state.role,pack,row) ? ' · Pack owned' : row.price != null ? ' · Listed' : ''),
+      ])]} onChange={setChosen} />
+      {chosen && !soul && <Notice>The requested Soul is unavailable to this wallet for this Maker release.</Notice>}
+      {soul && <>
+        <Meta rows={[[ 'Target Soul',soul.name + ' · ' + soul.id ],['Bound Maker',pack.makerId + ' · V' + soul.makerVersion],
+          ...(owned ? [['Pack pass',soul.packPasses[pack.id].id]] : [])]}/>
+        {owned ? <Button to={'/so/wardrobe/' + soul.id + '/' + pack.id}>Open Wardrobe · {soul.name}</Button>
+          : pending ? <Button to={'/request/' + pending.id}>{pending.status === 'unknown' ? 'Query original Pack request' : 'Open Pack purchase request'}</Button>
+          : soul.price != null ? <Notice>Delist this Soul before buying this Pack for it.</Notice>
+          : pack.offerPaused ? <Badge>New purchases paused</Badge>
+          : <Button variant="gold" onClick={() => requestPackAccess(app,pack,'/so/pack/' + pack.id + '/' + soul.id,soul)}>Review Pack purchase</Button>}
+      </>}
+    </>}
+  </section>
 }
 const accessLabels = { FREE:'Free claim', PAID:'Paid once', INCLUDED_WITH_MAKER:'Included with Maker access' }
 export const completionLabels = { UNLIMITED_FREE:'Unlimited free', PAID_EVERY_TIME:'Paid every time', FREE_QUOTA_THEN_PAID:'Free quota then paid', FREE_QUOTA_THEN_BLOCK:'Free quota then stop' }
-export function PackOffer({ id, market = false }) {
+export function PackOffer({ id, market = false, targetSoul }) {
   const app = useApp()
   const pack = app.state.packs.find(p => p.id === id)
   if (!pack) return <main className="wrap"><Notice>Pack release unavailable.</Notice></main>
+  const paid = isPaidPack(pack)
   const owned = app.state.connected && packOwned(app.state,app.state.role,pack)
-  const pass = heldPackPass(app.state,app.state.role,pack.id)
+  const pass = !paid && app.state.connected && heldPackPass(app.state,app.state.role,pack.id)
   const owner = app.state.connected && pack.creator === app.state.role
-  const pending = activeRequest(app.state,'pack-access/' + id)
+  const pending = !paid && activeRequest(app.state,packAccessKey(pack))
   const published = pack.status === 'Published'
   const completed = app.state.packUsage[id]?.[app.state.role] || 0
   const policy = pack.completion || { mode:'UNLIMITED_FREE' }
   const maker = makerRelease(app.state,pack.makerId,pack.makerVersion)
-  const compatible = app.state.souls.filter(s => s.owner === app.state.role && s.original && s.makerId === pack.makerId && (!pack.makerVersion || s.makerVersion === pack.makerVersion))
+  const compatible = app.state.souls.filter(s => s.owner === app.state.role && s.original && sourceMatches(pack,s))
   const kind = pack.accessKind || (pack.price ? 'PAID' : 'FREE')
   return <main className="wrap">
     <Back to={market ? '/so/market/packs' : '/ac/packs/' + pack.makerId}>{market ? 'Expansion Pack market' : 'Expansion Packs'}</Back>
     <PageTitle title={pack.name} label="EXPANSION PACK RELEASE" subtitle={pack.description} />
     <section className="panel stack">
-      <Row><Badge color="teal">{accessLabels[kind]}</Badge>{owned && <Badge color="success">Access held</Badge>}{pack.offerPaused && <Badge color="gold">New claims paused</Badge>}</Row>
+      <Row><Badge color="teal">{paid ? 'Paid Pack per Soul' : accessLabels[kind]}</Badge>{owned && <Badge color="success">Access held</Badge>}{pack.offerPaused && <Badge color="gold">New claims paused</Badge>}</Row>
       <Meta rows={[[ 'Pack release',pack.id ],['Maker',maker?.data.name + ' · V' + (pack.makerVersion || 1)],['Creator',roles[pack.creator].name],['One-time access',currency(pack.price)],
-        ['Player Complete',completionLabels[policy.mode]],...(policy.price ? [['Per-Complete fee',currency(policy.price)]] : []),...(policy.freeQuota ? [['Free completions left',Math.max(0,policy.freeQuota-completed)]] : []),
-        ...(policy.totalCap ? [['Total completion cap',policy.totalCap]] : []),...(pass ? [['Your Pack pass',pass.id]] : [])]}/>
-      {!owned && published && !compatible.length && <p className="muted">This wallet can use the Pack in Player for the pinned Maker. Equip on a Soul from that same release after acquiring access.</p>}
-      <Notice>Access belongs to this wallet for the exact release. Apply Pack styles in a compatible Wardrobe after attaching the definitions. Player Complete checks its own fees and quota.</Notice>
+        ...(paid ? [] : [['Player Complete',completionLabels[policy.mode]],...(policy.price ? [['Per-Complete fee',currency(policy.price)]] : []),
+          ...(policy.freeQuota ? [['Free completions left',Math.max(0,policy.freeQuota-completed)]] : []),...(policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])]),...(pass ? [['Your Pack pass',pass.id]] : [])]}/>
+      {!paid && !owned && published && !compatible.length && <p className="muted">This wallet can use the Pack in Player for the pinned Maker. Equip on a Soul from that same release after acquiring access.</p>}
+      {!paid && <Notice>Access belongs to this wallet for the exact release. Apply Pack styles in a compatible Wardrobe after attaching the definitions. Player Complete checks its own fees and quota.</Notice>}
       <Row>
-        {pending ? <Button to={'/request/' + pending.id}>{pending.status === 'unknown' ? 'Query Pack access request' : pack.offerPaused || pending.payload.offerRev !== (pack.offerRev || 0) ? 'View prior Pack quote' : 'Resume Pack access'}</Button> : published && !owned && !pack.offerPaused && kind !== 'INCLUDED_WITH_MAKER' && <Button variant="gold" onClick={() => requestPackAccess(app,pack)}>{pack.price ? 'Review Pack purchase' : 'Claim free Pack'}</Button>}
-        {maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1) + '/' + pack.id}>Open compatible Player</Button>}
+        {pending ? <Button to={'/request/' + pending.id}>{pending.status === 'unknown' ? 'Query Pack access request' : pack.offerPaused || pending.payload.offerRev !== (pack.offerRev || 0) ? 'View prior Pack quote' : 'Resume Pack access'}</Button> : !paid && published && !owned && !pack.offerPaused && kind !== 'INCLUDED_WITH_MAKER' && <Button variant="gold" onClick={() => requestPackAccess(app,pack)}>Claim free Pack</Button>}
+        {!paid && maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1) + '/' + pack.id}>Open compatible Player</Button>}
         {owner && published && <Button variant="outline" onClick={() => app.request({key:'pack-offer/' + id,kind:'packOffer',title:pack.offerPaused ? 'Resume Pack offer' : 'Pause Pack offer',
           payload:{packId:id,offerRev:pack.offerRev || 0,paused:!pack.offerPaused,name:pack.name},phases:[phase('Update access offer',.02,'packOffer')]})}>{pack.offerPaused ? 'Resume new purchases' : 'Pause new purchases'}</Button>}
       </Row>
       {owned && compatible.map(s => <Button key={s.id} variant="outline" to={'/so/wardrobe/' + s.id + '/' + pack.id}>Open Wardrobe · {s.name}</Button>)}
     </section>
+    {paid && published && <PaidPackOffer key={id + '/' + targetSoul + '/' + app.state.role + '/' + app.state.connected} pack={pack} maker={maker} targetSoul={targetSoul}/>}
     <section className="panel stack"><h2>Pack contents</h2>
       <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={published || owner ? style.asset : undefined} subtitle={owned || owner ? 'Available for this release' : 'Get Pack access to use this style'} />)}</div>
     </section>

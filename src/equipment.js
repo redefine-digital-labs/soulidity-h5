@@ -102,8 +102,15 @@ export function makerAccess(state,role,makerId,version) {
   const m = makerRelease(state,makerId,version)
   return !!m && (!Number(m.data.accessFee) || m.maker.owner === role || !!state.entitlements[role + '/' + makerId + '/' + version])
 }
-export function packOwned(state,role,pack) {
+export function isPaidPack(pack) {
+  return pack.accessKind === 'PAID' || (!pack.accessKind && pack.price > 0)
+}
+export function soulPackCompatible(pack,soul) {
+  return !!soul?.original && soul.makerId === pack.makerId && soul.makerVersion === (pack.makerVersion || 1)
+}
+export function packOwned(state,role,pack,soul) {
   if (!pack || pack.status !== 'Published') return false
+  if (isPaidPack(pack)) return soul?.owner === role && soulPackCompatible(pack,soul) && !!soul.packPasses?.[pack.id]
   if (pack.creator === role) return true
   if (heldPackPass(state,role,pack.id)) return true
   return pack.accessKind === 'INCLUDED_WITH_MAKER' && makerAccess(state,role,pack.makerId,pack.makerVersion)
@@ -111,6 +118,7 @@ export function packOwned(state,role,pack) {
 export function packCompletionQuote(state,role,ids) {
   const rows = [...new Set(ids)].map(id => {
     const pack = state.packs.find(p => p.id === id)
+    if (pack && isPaidPack(pack)) throw new Error('Remove the paid Pack style to complete this draft. You can buy the Pack for the Soul after creation.')
     if (!pack || !packOwned(state,role,pack)) throw new Error('A selected Pack is missing access in this wallet.')
     const policy = pack.completion || { mode:'UNLIMITED_FREE' }
     const used = state.packUsage?.[id]?.[role] || 0

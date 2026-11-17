@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
-import { itemCompatibility } from '../src/equipment.js'
+import { itemCompatibility, packOwned } from '../src/equipment.js'
 
 const review = (state,kind,payload,steps) => makeRequest(state,{ key:kind,kind,title:kind,payload,phases:steps,returnTo:'/' })
 test('Collection resumes the saved batch without recreating issued members',() => {
@@ -90,27 +90,65 @@ test('Private uploaded source keeps the existing Soul identity and original cove
   assert.match(advance(s,lock,'confirm').error,/fixed in the base/)
   assert.equal(s.souls.find(a=>a.id===row.id).equipment.base,'one')
 })
-test('A signed Pack access request settles once and stays with the buying wallet',() => {
-  const s=initialState()
-  const pack=s.packs[0]
-  s.role='buyer'
-  const id=review(s,'packAccess',{packId:pack.id,offerRev:0},[phase('Access',4,'packAccess')]).id
+test('A paid Pack requires the exact held Soul and settles the original request once',() => {
+  const s = initialState()
+  const pack = s.packs[0]
+  const soul = s.souls[0]
+  s.role = 'buyer'
+  const payload = {packId:pack.id,offerRev:0,soulId:soul.id,ownershipEpoch:soul.epoch}
+  const steps = [phase('Access',4,'packAccess')]
+  assert.throws(() => review(s,'packAccess',{packId:pack.id},steps),/compatible Soul owned/)
+  assert.throws(() => review(s,'packAccess',payload,steps),/compatible Soul owned/)
+  s.role = 'player'
+  const another = {...structuredClone(soul),id:'SOUL-ANOTHER'}
+  s.souls.push(another)
+  const otherVersion = {...structuredClone(another),id:'SOUL-V2',makerVersion:2}
+  s.souls.push(otherVersion)
+  assert.throws(() => review(s,'packAccess',{...payload,soulId:otherVersion.id},steps),/does not match/)
+  const id = review(s,'packAccess',payload,steps).id
   advance(s,id,'unknown')
-  assert.equal(s.balances.buyer,100)
+  assert.equal(s.balances.player,100)
   advance(s,id,'query')
   advance(s,id,'query')
-  assert.equal(s.balances.buyer,96)
+  assert.equal(s.balances.player,96)
   assert.equal(s.requests[0].receipts.length,1)
-  assert.equal(s.entitlements['buyer/'+pack.id].owner,'buyer')
-  assert.equal(s.entitlements['player/'+pack.id],undefined)
+  const target = s.souls.find(row => row.id === soul.id)
+  const pass = target.packPasses[pack.id]
+  assert.equal(pass.soulId,soul.id)
+  assert.equal(packOwned(s,'player',pack,another),false)
+  assert.equal(packOwned(s,'player',pack),false)
   assert.equal(s.packUsage[pack.id],undefined)
+  assert.throws(() => review(s,'packAccess',payload,steps),/already has/)
+  const sale = review(s,'list',{type:'soul',id:target.id,price:10,marketRev:target.marketRev,equipmentRevision:target.revision,ownershipEpoch:target.epoch},[phase('List',.02,'list')])
+  assert.equal(advance(s,sale.id,'confirm').status,'complete')
+  s.role = 'buyer'
+  const listing = s.souls.find(row => row.id === target.id)
+  const order = review(s,'buy',{type:'soul',id:listing.id,seller:'player',price:10,marketRev:listing.marketRev},[phase('Buy',10,'buy')])
+  assert.equal(advance(s,order.id,'confirm').status,'complete')
+  const delivered = s.souls.find(row => row.id === target.id)
+  assert.equal(packOwned(s,'buyer',pack,delivered),true)
+  assert.equal(packOwned(s,'player',pack,delivered),false)
+  assert.deepEqual(delivered.packPasses[pack.id],pass)
+})
+test('A signed paid Pack request rechecks the owner and epoch before payment', () => {
+  const s = initialState()
+  const soul = s.souls[0]
+  const pack = s.packs[0]
+  s.role = soul.owner
+  const request = review(s,'packAccess',{packId:pack.id,soulId:soul.id,ownershipEpoch:soul.epoch},[phase('Access',4,'packAccess')])
+  advance(s,request.id,'unknown')
+  s.souls[0].epoch++
+  const result = advance(s,request.id,'query')
+  assert.equal(result.status,'failed')
+  assert.equal(s.balances.player,100)
+  assert.equal(s.souls[0].packPasses,undefined)
 })
 test('Pack access does not apply equipment until that exact definition is attached',() => {
   const s=initialState()
   const pack=s.packs[0]
   s.role='player'
-  s.entitlements['player/'+pack.id]=true
   const soul=s.souls[0]
+  soul.packPasses = {[pack.id]:{id:'PASS-TEST',packId:pack.id,soulId:soul.id}}
   const pick={id:soul.id,epoch:soul.epoch,revision:soul.revision,look:{...soul.equipment,gear:pack.id}}
   const id=review(s,'equip',pick,[phase('Equip',.02,'equip')]).id
   assert.match(advance(s,id,'confirm').error,/attach the eligible Pack/)
@@ -181,10 +219,11 @@ test('A compatible third-party Pack is published and purchasable immediately', (
   const pack = state.packs.find(row => row.id === published.results.packId)
   assert.equal(pack.status,'Published')
   assert.equal(pack.creator,'player')
-  state.role = 'buyer'
-  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev},[phase('Buy',4,'packAccess')])
+  state.role = 'player'
+  const soul = state.souls[0]
+  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev,soulId:soul.id,ownershipEpoch:soul.epoch},[phase('Buy',4,'packAccess')])
   assert.equal(advance(state,purchase.id,'confirm').status,'complete')
-  assert.equal(state.entitlements['buyer/' + pack.id].owner,'buyer')
+  assert.equal(state.souls[0].packPasses[pack.id].soulId,soul.id)
 })
 
 test('Saved approval requests retire without fees and legacy revocation still gates issuance and placement', () => {

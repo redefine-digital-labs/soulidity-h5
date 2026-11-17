@@ -1,4 +1,4 @@
-import { definitionErrors, equipmentSlots, isSlot, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, selectionExcluded, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
+import { definitionErrors, equipmentSlots, isSlot, isPaidPack, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packOwned, packStyles, partOf, publicStyle, selectionExcluded, soulPackCompatible, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -149,6 +149,17 @@ export function requestQuoteIssue(state, { kind,payload:p,actor }) {
     const pack = state.packs.find(row => row.id === p.packId)
     if (!pack || pack.status !== 'Published' || pack.offerPaused || p.split?.price !== undefined && pack.price !== p.split.price
       || p.offerRev !== undefined && p.offerRev !== (pack.offerRev || 0)) return 'Pack quote changed. Return to the Pack to prepare a fresh request.'
+    if (isPaidPack(pack)) {
+      const soul = ownerAsset(state,'soul',p.soulId)
+      if (!soul || soul.owner !== actor || soul.epoch !== p.ownershipEpoch) return 'Choose a compatible Soul owned by this wallet to buy this Pack.'
+      if (!soulPackCompatible(pack,soul)) return 'The Soul does not match this Pack’s Maker release and wardrobe.'
+      if (soul.price != null) return 'Delist this Soul before buying this Pack for it.'
+      if (packOwned(state,actor,pack,soul)) return 'This Soul already has this Pack.'
+    } else if (p.soulId) return 'Pack access terms changed. Review the current offer.'
+  }
+  if (kind === 'complete' && Object.values(p.selections || p.look || {}).some(item =>
+    state.packs.some(pack => pack.id === packIdFor(item) && isPaidPack(pack)))) {
+    return 'This saved draft uses a paid Pack. Remove it, complete the Soul, then purchase the Pack separately.'
   }
   if (kind === 'buyContent') {
     const a = ownerAsset(state,'soul',p.id)
@@ -164,6 +175,7 @@ export function requestQuoteIssue(state, { kind,payload:p,actor }) {
 }
 function equipmentMutationTargets(record) {
   const p = record.payload
+  if (record.kind === 'packAccess' && p.soulId) return ['soul/' + p.soulId]
   if (['equip','attachPack','enableWardrobe'].includes(record.kind)) {
     return ['soul/' + p.id,...Object.values(p.itemRefs || {}).map(id => 'item/' + id)]
   }
@@ -200,6 +212,10 @@ export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) 
     return current
   }
   assertNoUnknownEquipmentConflict(s,{ kind,payload })
+  if (kind === 'packAccess') {
+    const issue = requestQuoteIssue(s,{kind,payload,actor:s.role})
+    if (issue) throw new Error(issue)
+  }
   if (kind === 'publishMaker') verifyMakerFees(payload.data)
   const record = { id: idFor(s, 'request'), actor: s.role, key, kind, title, payload: clone(payload), phases: clone(phases),
     returnTo, cursor: 0, results: {}, status: 'review', attempts: 1, queries: 0, receipts: [], createdAt: new Date().toISOString() }
@@ -306,7 +322,7 @@ export function verifyEquipmentTarget(s,a,p,actor = s.role) {
       if (p.tints?.[key] && item.swatches && !item.swatches.some(c => c.value === p.tints[key])) throw new Error('This Component does not offer that color.')
     } else if (packIdFor(value)) {
       const pack = s.packs.find(p => p.id === packIdFor(value))
-      if (!pack || !sourceMatches(pack,a) || !packOwned(s,actor,pack) || !a.attachedPacks.includes(pack.id)
+      if (!pack || !sourceMatches(pack,a) || !packOwned(s,actor,pack,a) || !a.attachedPacks.includes(pack.id)
         || !packStyles(pack).some(style => style.slot === track.partKey && (value === pack.id || value === pack.id + '/' + style.id))) throw new Error('Open and attach the eligible Pack before selecting its Style.')
     } else if (value === 'none') {
       if (a.wardrobeDefinition?.explicitEquipment && track.required) throw new Error(track.name + ' requires its included default or another eligible style.')
@@ -386,10 +402,19 @@ function commitPhase(s, r, step) {
     }
     case 'packAccess': {
       const pack = s.packs.find(x => x.id === p.packId)
-      if (!pack || pack.status !== 'Published' || pack.offerPaused || pack.price !== step.amount || (p.offerRev !== undefined && p.offerRev !== (pack.offerRev || 0))) throw new Error('Pack quote changed. Return to the Pack to prepare a fresh request.')
-      if (packOwned(s,actor,pack)) throw new Error('This wallet already has Pack access.')
-      const pass = { id:idFor(s,'pass'), packId:pack.id, owner:actor, makerId:pack.makerId, makerVersion:pack.makerVersion, paid:step.amount }
-      s.entitlements[actor + '/' + p.packId] = pass
+      const issue = requestQuoteIssue(s,r)
+      if (issue) throw new Error(issue)
+      if (pack.price !== step.amount) throw new Error('Pack price changed. Review the current offer.')
+      const soul = ownerAsset(s,'soul',p.soulId)
+      if (packOwned(s,actor,pack,soul)) throw new Error('This wallet already has Pack access.')
+      const pass = { id:idFor(s,'pass'), packId:pack.id, makerId:pack.makerId, makerVersion:pack.makerVersion || 1, paid:step.amount }
+      if (soul) {
+        soul.packPasses ||= {}
+        soul.packPasses[pack.id] = { ...pass, soulId:soul.id, purchaseRequest:r.id }
+        soul.marketRev++
+      } else {
+        s.entitlements[actor + '/' + p.packId] = { ...pass, owner:actor }
+      }
       const split = splitPrice(pack,'pack',step.amount)
       credit(s,pack.creator,split.seller)
       credit(s,'protocol',split.protocol)
@@ -448,6 +473,8 @@ function commitPhase(s, r, step) {
       return
     }
     case 'createSoul': {
+      const issue = requestQuoteIssue(s,r)
+      if (issue) throw new Error(issue)
       if (r.kind === 'complete' && p.packQuote) {
         const target = makerRelease(s,p.makerId,p.makerVersion)
         if (!target || target.maker.status !== 'Published') throw new Error('The exact Maker release is unavailable for Complete.')
@@ -607,7 +634,7 @@ function commitPhase(s, r, step) {
       if (step.action === 'attachPack') {
         if (!makerAccess(s,actor,a.makerId,a.makerVersion)) throw new Error('Acquire Maker access for this bound release before attaching a Pack.')
         if (p.revision != null && a.revision !== p.revision) throw new Error('Equipment revision changed. Refresh and review again.')
-        if (!s.packs.some(pack => pack.id === p.packId && sourceMatches(pack,a) && packOwned(s,actor,pack))) throw new Error('An eligible Pack is required.')
+        if (!s.packs.some(pack => pack.id === p.packId && sourceMatches(pack,a) && packOwned(s,actor,pack,a))) throw new Error('An eligible Pack is required.')
         if (a.attachedPacks.includes(p.packId)) throw new Error('This Pack is already attached.')
         a.attachedPacks.push(p.packId)
         a.revision++

@@ -12,7 +12,7 @@ import { LoadoutContext } from './loadout-adapter'
 import { EquipmentBoard } from './equipment-board'
 import { RecoveryBackup } from './main'
 import { requestMakerAccess } from './equipment-ui'
-import { equipmentSlots, externalPlacementIssue, heldPackPass, isSlot, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, packStyles, publicStyle, selectionExcluded, sourceMatches } from './equipment'
+import { equipmentSlots, externalPlacementIssue, heldPackPass, isSlot, isPaidPack, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, packStyles, publicStyle, selectionExcluded, sourceMatches } from './equipment'
 
 function Tabs({ values, active, onChange }) {
   return <TabStrip className="product-tabs" tabs={values.map(([id,label]) => ({ id,label }))} activeId={active} onChange={onChange} />
@@ -54,7 +54,7 @@ export function Market({ section }) {
     <div className="section-line"><span>{matching.length} active {matching.length === 1 ? 'listing' : 'listings'}</span><Button size="sm" variant="ghost" onClick={() => app.act(() => {},'Market readback refreshed')}><RefreshCcw size={14}/> Refresh</Button></div>
     {tab === 'collections' && <Notice>Collection Right listings transfer royalty rights. Individual member Souls have their own listings.</Notice>}
     {tab === 'components' && <Notice>Standalone Components deliver to the buyer wallet. Equipment is managed separately on a compatible Soul.</Notice>}
-    {tab === 'packs' && <Notice>Expansion Packs grant wallet access to one Maker release. Independently owned Components have a separate market.</Notice>}
+    {tab === 'packs' && <Notice>Each paid Pack is purchased for a compatible Soul. Free and Maker-included Packs show their access terms on the offer.</Notice>}
     <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} />)}</div>
     {!matching.length && <section className="panel empty"><Search size={25}/><h3>No matching listings</h3><p>Change the search or filters to see other assets.</p></section>}
   </main>
@@ -118,6 +118,10 @@ export function MySouls({ section }) {
   const collections = app.state.collections.filter(c => c.owner === role || c.creator === role)
   const items = app.state.items.filter(i => i.owner === role)
   const packs = app.state.packs.filter(p => connected && packOwned(app.state,role,p))
+  const paidPacks = connected ? owned.flatMap(soul => Object.values(soul.packPasses || {}).flatMap(pass => {
+    const definition = app.state.packs.find(pack => pack.id === pass.packId)
+    return definition ? [{soul,pass,definition}] : []
+  })) : []
   const revenue = app.state.revenue[role] || 0
   const transactions = app.state.activities.filter(a => a.actor === role)
   const earnings = (app.state.earnings || []).filter(row => row.wallet === role)
@@ -143,9 +147,11 @@ export function MySouls({ section }) {
       {tab === 'components' && <><div className="section-line"><span>{items.length} owned Components</span><Button size="sm" variant="outline" to="/so/market/components">Browse Components</Button></div>
         <div className="portfolio-components">{items.map(item => <ComponentHolding key={item.id} item={item}/>)}</div>
         {!items.length && <Notice>Standalone Components are delivered here after a confirmed purchase.</Notice>}</>}
-      {tab === 'packs' && <section className="stack"><div className="section-line"><span>{packs.length} eligible Pack releases</span><Button variant="outline" size="sm" to="/so/market/packs">Browse Packs</Button></div>
-        <div className="tiles">{packs.map(p => <Tile key={p.id} title={p.name} badge="Wallet access" subtitle={heldPackPass(app.state,role,p.id)?.id || (p.creator === role ? 'Author access' : 'Included with Maker access')} to={'/so/pack/' + p.id} />)}</div>
-        {!packs.length && <Notice>Claim or purchase access to a Pack for your Maker. The pass is recorded here when confirmed.</Notice>}</section>}
+      {tab === 'packs' && <section className="stack"><div className="section-line"><span>Pack access</span><Button variant="outline" size="sm" to="/so/market/packs">Browse Packs</Button></div>
+        <div className="tiles">{packs.map(p => <Tile key={p.id} title={p.name} badge="Wallet access" subtitle={heldPackPass(app.state,role,p.id)?.id || (p.creator === role ? 'Author access' : 'Included with Maker access')} to={'/so/pack/' + p.id} />)}
+          {paidPacks.map(({soul,pass,definition}) => <Tile key={pass.id} title={definition.name} badge="Paid Pack" subtitle={soul.name + ' · ' + soul.id + ' · ' + pass.id}
+            to={'/so/pack/' + definition.id + '/' + soul.id} />)}</div>
+        {!packs.length && !paidPacks.length && <Notice>Pack access appears here once you claim it or buy it for a Soul.</Notice>}</section>}
       {tab === 'activity' && <section className="panel stack">
         <Row><h2>Activity and earnings</h2><span className="spacer"/><Button variant="gold" disabled={!revenue} onClick={() => app.request({
           key:'withdraw',kind:'withdraw',title:'Withdraw demo earnings',payload:{ amount: revenue, name:currency(revenue) },phases:[phase('Review earnings withdrawal',0,'withdraw')],
@@ -551,7 +557,7 @@ function WardrobeControls({ soul, initialPack }) {
   const track = slots.find(t => t.key === slot) || slots[0]
   const eligible = app.state.packs.filter(p => p.status === 'Published' && sourceMatches(p,soul))
   const targetPack = eligible.find(p => p.id === pack)
-  const allowed = p => packOwned(app.state,app.state.role,p)
+  const allowed = p => packOwned(app.state,app.state.role,p,soul)
   const held = app.state.items.filter(i => i.owner === app.state.role && i.slot === track?.partKey && (walletKind === 'all' || i.type === walletKind))
   const source = makerRelease(app.state,soul.makerId,soul.makerVersion)
   const hasMakerAccess = makerAccess(app.state,app.state.role,soul.makerId,soul.makerVersion)
@@ -747,13 +753,13 @@ function WardrobeControls({ soul, initialPack }) {
     <div className="wardrobe-lower">
       <section className="panel stack">
         <h2>Pack content</h2>
-        <p className="muted">Use an access pass already held by this wallet. Attaching and equipping do not consume a Player Complete allowance. Attachment applies during this ownership period. The pass stays with the wallet if the Soul is sold.</p>
+        <p className="muted">Each paid Pack belongs to this Soul. Wallet Pack access is checked separately. Attach an available Pack to choose its styles.</p>
         <Row><Button variant="outline" onClick={() => setPackOpen(!packOpen)}>{packOpen ? 'Close Pack access' : 'Browse Pack access'}</Button><Button variant="ghost" to="/so/market/packs">Find paid and free Packs</Button></Row>
         {packOpen && <>
           <Field label="Choose Expansion Pack" value={pack} options={[[ '', 'Select a Pack' ],...eligible.map(p => [p.id,p.name])]} onChange={setPack} />
-          {targetPack && <div className="panel compact stack"><Row><strong>{targetPack.name}</strong><Badge color={allowed(targetPack) ? 'success' : 'muted'}>{soul.attachedPacks.includes(pack) ? 'Attached' : allowed(targetPack) ? 'Access held' : 'Access required'}</Badge></Row>
+          {targetPack && <div className="panel compact stack"><Row><strong>{targetPack.name}</strong><Badge color={allowed(targetPack) ? 'success' : 'muted'}>{allowed(targetPack) ? soul.attachedPacks.includes(pack) ? 'Attached' : 'Access held' : 'Access required'}</Badge></Row>
             <p>{targetPack.description}</p>
-            {attachmentPending && soul.price == null ? <Button variant="outline" to={'/request/' + attachmentPending.id}>Resume Pack attachment</Button> : !allowed(targetPack) ? <Button variant="outline" to={'/so/pack/' + pack}>Open Pack offer</Button>
+            {attachmentPending && soul.price == null ? <Button variant="outline" to={'/request/' + attachmentPending.id}>Resume Pack attachment</Button> : !allowed(targetPack) ? <Button variant="outline" to={'/so/pack/' + pack + (isPaidPack(targetPack) ? '/' + soul.id : '')}>Open Pack offer</Button>
               : !soul.attachedPacks.includes(pack) ? <Button variant="outline" disabled={soul.price !== null || !hasMakerAccess} onClick={() => app.request({ key:'attachPack/' + soul.id,kind:'attachPack',title:'Attach Pack definition',returnTo:'/so/wardrobe/' + soul.id + '/' + pack,
                 payload:{id:soul.id,name:soul.name,epoch:soul.epoch,revision:soul.revision,packId:pack},phases:[phase('Attach Pack definitions to this Soul',.02,'attachPack')] })}>Attach Pack definition</Button>
               : <div className="stack">{packStyles(targetPack).map(style => <div className="inline-item" key={style.id}><span><strong>{style.label}</strong><small>{style.slot}</small></span>

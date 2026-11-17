@@ -1,0 +1,69 @@
+{
+  "origin": "http://127.0.0.1:8880/",
+  "browser": "157.0.8103.79",
+  "fingerprints": {
+    "app.js": "501b3891f381f45264e9d405d0291fb75505d683bf108721557759b9332ae0d5",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "journeys/index.html": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "journeys/catalog.json": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+    "journeys/manifest.json": "e88631b4db6d4f1253aeb0ba8fb19b21e890ecd8e5e4447036ca674a7d00f3c3"
+  },
+  "readbacks": [
+    {
+      "width": 1440,
+      "offer": "/so/pack/PACK-ARCHIVE",
+      "firstId": "SOUL-00102",
+      "secondId": "SOUL-00107",
+      "v2Soul": "SOUL-00111",
+      "options": [
+        "SOUL-00107",
+        "SOUL-00102"
+      ],
+      "firstComplete": "REQ-00101",
+      "packRequest": "REQ-00103",
+      "pass": "PASS-00104",
+      "paid": {
+        "complete": [
+          0.04,
+          0.06
+        ],
+        "pack": 4,
+        "makerAccess": 2.35,
+        "v2Complete": [
+          0.04,
+          0.31
+        ]
+      },
+      "wardrobe": "PACK-ARCHIVE",
+      "wrongWalletBlocked": true
+    },
+    {
+      "width": 390,
+      "offer": "/so/pack/PACK-ARCHIVE",
+      "firstId": "SOUL-00102",
+      "secondId": "SOUL-00107",
+      "v2Soul": "SOUL-00111",
+      "options": [
+        "SOUL-00107",
+        "SOUL-00102"
+      ],
+      "firstComplete": "REQ-00101",
+      "packRequest": "REQ-00103",
+      "pass": "PASS-00104",
+      "paid": {
+        "complete": [
+          0.04,
+          0.06
+        ],
+        "pack": 4,
+        "makerAccess": 2.35,
+        "v2Complete": [
+          0.04,
+          0.31
+        ]
+      },
+      "wardrobe": "PACK-ARCHIVE",
+      "wrongWalletBlocked": true
+    }
+  ]
+}

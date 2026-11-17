@@ -5,7 +5,7 @@ import { ART, activeRequest, basicLook, currency, defaultParts, idFor, MAKER_FEE
 import { Art, Badge, Back, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, TextContent, Tile, exportPNG, paint, useApp } from './ui'
 import { download, getFile, loadSample, readLayer, storeFile } from './files'
 import { completionLabels, CompositionPolicy, requestMakerAccess, requestPackAccess } from './equipment-ui'
-import { definitionErrors, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
+import { definitionErrors, isSlot, isPaidPack, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
 import { MakerParts } from './maker-parts'
 import { renderMakerEditorShell } from './vendor/maker-editor-shell'
 
@@ -457,12 +457,14 @@ export function PackStudio({ id, pinned }) {
           <Field label="Description" area value={d.description} onChange={description => change({description})} disabled={!editable}/>
         </> : <fieldset className="stack" disabled={!editable}>
           <h3>Pack access and completion</h3>
-          <Field label="Pack access policy" value={d.accessKind} options={[[ 'PAID','Paid once' ],['FREE','Free claim'],['INCLUDED_WITH_MAKER','Included with Maker access']]} onChange={accessKind => change({accessKind,price:accessKind === 'PAID' ? d.price || 4 : 0})}/>
+          <Field label="Pack access policy" value={d.accessKind} options={[[ 'PAID','Paid per Soul' ],['FREE','Free claim'],['INCLUDED_WITH_MAKER','Included with Maker access']]} onChange={accessKind => change({accessKind,price:accessKind === 'PAID' ? d.price || 4 : 0})}/>
           {d.accessKind === 'PAID' && <Field label="Access fee (demo USDC)" type="number" min=".01" max="100" step=".01" value={d.price} onChange={price => change({price:+price})}/>}
+          {isPaidPack(d) ? <p className="muted">Players buy this Pack for an existing compatible Soul and use it in Wardrobe.</p> : <>
           <Field label="Pack completion policy" value={d.completion.mode} options={Object.entries(completionLabels)} onChange={v => complete('mode',v)}/>
           {d.completion.mode.includes('PAID') && <Field label="Per-Complete fee (demo USDC)" type="number" min=".01" max="100" step=".01" value={d.completion.price} onChange={v => complete('price',+v)}/>}
           {d.completion.mode.startsWith('FREE_QUOTA') && <Field label="Free completions per wallet" type="number" min="1" max="100" value={d.completion.freeQuota} onChange={v => complete('freeQuota',+v)}/>}
           <Field label="Total completion cap (0 = unlimited)" type="number" min="0" max="1000" value={d.completion.totalCap} onChange={v => complete('totalCap',+v)}/>
+          </>}
         </fieldset>}
         {!!errors.length && <Notice variant="warning">{errors.join(' ')}</Notice>}
       </div>}/>
@@ -472,9 +474,10 @@ export function PackStudio({ id, pinned }) {
     </section>
     {review && <Modal title="Review Expansion Pack" onClose={() => setReview(null)}>
       <Meta rows={[[ 'Pack',review.draft.name ],['Maker',id + ' · V' + review.version],['Styles',review.draft.styles.map(s => s.label + ' (' + s.slot + ')').join(', ')],
-        ['Access price',currency(review.draft.price)],['Completion policy',completionLabels[review.draft.completion.mode]],['Completion fee',currency(review.draft.completion.mode.includes('PAID') ? review.draft.completion.price : 0)],
+        [isPaidPack(review.draft) ? 'Access price per Soul' : 'Access price',currency(review.draft.price)],
+        ...(isPaidPack(review.draft) ? [] : [['Completion policy',completionLabels[review.draft.completion.mode]],['Completion fee',currency(review.draft.completion.mode.includes('PAID') ? review.draft.completion.price : 0)],
         ...(review.draft.completion.mode.startsWith('FREE_QUOTA') ? [['Free completions per wallet',review.draft.completion.freeQuota]] : []),
-        ['Total completion cap',review.draft.completion.totalCap || 'Unlimited']]}/>
+        ['Total completion cap',review.draft.completion.totalCap || 'Unlimited']]) ]}/>
       {packChanged && <Notice variant="warning">The Pack draft changed in another tab. Close and review the current draft before publishing.</Notice>}
       <FormActions onBack={() => setReview(null)}><Button disabled={packChanged} onClick={publishPack}>Publish Pack</Button></FormActions>
     </Modal>}
@@ -556,7 +559,7 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
           <Art className="player-pack-cover" src={styles[0]?.asset} alt="" />
           <div className="stack compact"><Row><strong>{p.name}</strong>{owned && <Badge color="success">Owned</Badge>}
             {Object.values(look).some(item => packIdFor(item) === p.id) && <Badge color="teal">In use</Badge>}</Row>
-            <p className="muted">{styles.length} {styles.length === 1 ? 'style' : 'styles'} · {p.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included with Maker' : p.price ? currency(p.price) + ' once' : 'Free'}</p>
+            <p className="muted">{styles.length} {styles.length === 1 ? 'style' : 'styles'} · {p.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included with Maker' : isPaidPack(p) ? currency(p.price) + ' per Soul' : 'Free'}</p>
           </div>
         </div>
         <p>{p.description}</p>
@@ -571,6 +574,7 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
   const choosing = owned && view.choosing
   const styles = packStyles(pack)
   const pending = activeRequest(app.state,'pack-access/' + pack.id)
+  const paid = isPaidPack(pack)
   const included = pack.accessKind === 'INCLUDED_WITH_MAKER'
   const policy = pack.completion || { mode:'UNLIMITED_FREE' }
   const returnTo = '/ac/player/' + makerId + '/v' + version + '/' + pack.id
@@ -578,10 +582,10 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
     <Row><Button size="sm" variant="outline" onClick={() => choosing ? open(pack.id) : setView(null)}>{choosing ? 'Back to Pack details' : 'All Expansion Packs'}</Button></Row>
     <div className="stack compact"><Row><h2>{pack.name}</h2>{owned && <Badge color="success">Owned</Badge>}</Row><p>{pack.description}</p></div>
     {!choosing && <>
-      <Meta rows={[[ 'Maker release', 'V' + version ],['One-time access',included ? 'Included with Maker' : currency(pack.price)],
-        ['Player Complete',completionLabels[policy.mode]],...(policy.price ? [['Applicable per-Complete fee',currency(policy.price)]] : []),
-        ...(policy.freeQuota ? [['Free completions per wallet',policy.freeQuota]] : []),...(policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])]} />
-      <p className="muted">{owned ? 'Open the Pack to choose which styles to add to your current OC.' : 'Preview the styles below. Get access to use them in your OC.'} Complete fees apply only to the Packs used in the final selection.</p>
+      <Meta rows={[[ 'Maker release', 'V' + version ],[paid ? 'One-time access per Soul' : 'One-time access',included ? 'Included with Maker' : currency(pack.price)],
+        ...(paid ? [] : [['Player Complete',completionLabels[policy.mode]],...(policy.price ? [['Applicable per-Complete fee',currency(policy.price)]] : []),
+          ...(policy.freeQuota ? [['Free completions per wallet',policy.freeQuota]] : []),...(policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])])]} />
+      {paid ? <Notice>Complete or obtain a compatible Soul first, then buy this Pack for that Soul and use it in Wardrobe.</Notice> : <p className="muted">{owned ? 'Open the Pack to choose which styles to add to your current OC.' : 'Preview the styles below. Get access to use them in your OC.'} Complete fees apply only to the Packs used in the final selection.</p>}
     </>}
     <h3>{choosing ? 'Pack styles' : 'Pack contents'}</h3>
     {choosing && <p className="muted">Choosing a style replaces the item in its listed part. All other selections stay in place.</p>}
@@ -596,11 +600,12 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
         : <div key={style.id} className="item-choice player-pack-preview">{content}</div>
     })}</div>
     {!choosing && <Row>
-      {owned ? <Button onClick={() => open(pack.id,true)}>Show Pack Styles</Button>
+      {paid ? <Button to={'/so/pack/' + pack.id}>View paid Pack offer</Button>
+        : owned ? <Button onClick={() => open(pack.id,true)}>Show Pack Styles</Button>
         : pending ? <Button to={'/request/' + pending.id}>Open Pack access request</Button>
         : pack.offerPaused ? <Badge color="gold">New claims paused</Badge>
         : included ? <Badge>Requires Maker access</Badge>
-        : <Button onClick={() => requestPackAccess(app,pack,returnTo)}>{pack.price ? 'Review Pack purchase' : 'Claim free Pack'}</Button>}
+        : <Button onClick={() => requestPackAccess(app,pack,returnTo)}>Claim free Pack</Button>}
     </Row>}
   </>
 }
@@ -632,6 +637,7 @@ export function Player({ id, pinned, initialPack }) {
   const excluded = selectionExcluded(d,look)
   const defaultExcluded = selectionExcluded(d,starterSelection(d.parts))
   const usedPacks = Object.values(look).map(packIdFor).filter(Boolean)
+  const legacyPaidPackSelection = app.state.packs.some(pack => usedPacks.includes(pack.id) && isPaidPack(pack))
   let packQuote = [], packIssue = ''
   try { packQuote = packCompletionQuote(app.state,app.state.role,usedPacks) } catch(e) { packIssue = e.message }
   const packFee = Math.round(packQuote.reduce((sum,row) => sum + row.amount,0) * 10000) / 10000
@@ -694,6 +700,7 @@ export function Player({ id, pinned, initialPack }) {
       <div className="player-grid">
         <div className="player-canvas stack"><Row><Badge color="teal">Live OC preview</Badge><small>{d.width} × {d.height}</small></Row>
           <Composition look={look} {...renderOpts} label="Player character preview" />
+          {legacyPaidPackSelection && <Notice variant="warning">This saved draft uses a paid Pack. Replace its selection with a Maker style before exporting or completing.</Notice>}
           {excluded && <Notice variant="warning">The selection conflicts with a Maker rule. Change one of the selected items before completing.</Notice>}
           <Row><Button size="sm" variant="outline" disabled={!session.history.length} onClick={() => set(s => Object.assign(s,s.history.pop()))}><RotateCcw size={14}/> Undo</Button>
             <Button size="sm" variant="outline" disabled={!app.state.connected || !session.licensed || defaultExcluded} onClick={() => set(s => Object.assign(s, { look: suggestedLook(d.parts), styles: {}, history: [] }))}>Reset selection</Button>
@@ -745,8 +752,8 @@ export function Player({ id, pinned, initialPack }) {
         <Notice>Downloads save a file. Player Complete issues this OC as a Soul in the connected demo wallet.</Notice>
       </div></div>
       <FormActions onBack={() => setModal('')} back="Continue editing">
-        <Button variant="outline" onClick={() => download('oc-recipe.json',{ schema:'animacraft.demo-recipe.v1', makerId: id, version: session.version, selections: look, styles: session.styles, profile: session.profile, swatch: session.swatch })}><Download size={14}/> Recipe JSON</Button>
-        <Button variant="outline" onClick={async () => { try { await exportPNG(session.profile.name || 'OC',look,exportOpts) } catch(e) { app.flash(e.message) } }}>Download PNG</Button>
+        <Button variant="outline" disabled={legacyPaidPackSelection} onClick={() => download('oc-recipe.json',{ schema:'animacraft.demo-recipe.v1', makerId: id, version: session.version, selections: look, styles: session.styles, profile: session.profile, swatch: session.swatch })}><Download size={14}/> Recipe JSON</Button>
+        <Button variant="outline" disabled={legacyPaidPackSelection} onClick={async () => { try { await exportPNG(session.profile.name || 'OC',look,exportOpts) } catch(e) { app.flash(e.message) } }}>Download PNG</Button>
         {done ? <><Button to={'/request/' + done.id}>Open completed Soul</Button><Button variant="outline" onClick={() => { set(s => { s.run++ }); setModal('') }}>Start another OC</Button></>
           : pending ? <Button to={'/request/' + pending.id}>Resume Player Complete</Button>
           : <Button disabled={busy || excluded || !!packIssue || !session.profile.name.trim() || !session.persona.trim()} onClick={complete}>{busy ? 'Preparing…' : 'Player Complete'}</Button>}
