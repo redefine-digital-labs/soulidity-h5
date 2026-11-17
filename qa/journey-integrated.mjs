@@ -550,8 +550,17 @@ const flows = {
     assert.equal(await c.button('Show Pack Styles').count(),0)
     await c.go('/so/market/packs')
     await c.see('Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules.')
-    await c.page.setViewportSize({width:390,height:844})
-    await c.layout()
+    for (const width of [320,390]) {
+      await c.page.setViewportSize({width,height:844})
+      await c.layout()
+      const tab = await c.button('Expansion Packs').evaluate(button => {
+        const bounds = button.getBoundingClientRect()
+        const strip = button.parentElement.getBoundingClientRect()
+        return { inside:bounds.left >= strip.left && bounds.right <= strip.right }
+      })
+      assert(tab.inside, 'Market Pack tab is clipped at ' + width + 'px')
+    }
+    await c.page.locator('.toast').waitFor({state:'hidden'})
     await capture(c,'04-pack-market-soul-binding')
     const pass = await buyPackForSoul(c,'PACK-ARCHIVE',base.results.soulId)
     await c.click('Open Soul wardrobe')

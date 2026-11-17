@@ -50,7 +50,7 @@ export function Market({ section }) {
       {tab === 'souls' && <Field label="Persona source" options={[[ '', 'All sources' ],'Animacraft','Direct create','Import','Personal Join','Collection member']} value={filter.origin} onChange={v => set('origin',v)} />}
       <Button size="sm" variant="ghost" onClick={() => setFilter({ min:'',max:'',creator:'',origin:'' })}>Clear filters</Button>
     </section>}
-    <FilterTabs tabs={marketTabs.map(([id,label]) => ({id,label}))} activeId={tab} onChange={t => app.nav('/so/market/' + t)} />
+    <FilterTabs className="flex-wrap" tabs={marketTabs.map(([id,label]) => ({id,label}))} activeId={tab} onChange={t => app.nav('/so/market/' + t)} />
     <div className="section-line"><span>{matching.length} active {matching.length === 1 ? 'listing' : 'listings'}</span><Button size="sm" variant="ghost" onClick={() => app.act(() => {},'Market readback refreshed')}><RefreshCcw size={14}/> Refresh</Button></div>
     {tab === 'collections' && <Notice>Collection Right listings transfer royalty rights. Individual member Souls have their own listings.</Notice>}
     {tab === 'components' && <Notice>Standalone Components deliver to the buyer wallet. Equipment is managed separately on a compatible Soul.</Notice>}
