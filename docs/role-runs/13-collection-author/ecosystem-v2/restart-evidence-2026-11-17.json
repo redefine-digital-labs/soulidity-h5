@@ -1,0 +1,397 @@
+{
+  "date": "2026-11-17",
+  "role": "13-collection-author",
+  "scope": "historical frozen H5, browser-local demo",
+  "version": {
+    "commit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+    "freezeRecordedIn": "727ee8b",
+    "archiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+    "verifiedFingerprints": {
+      "app": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+      "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+      "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+      "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+      "manifest": "a46b3573b2923739ec11e451c32507e83846fffe0f41ff906bb005665604cfe2"
+    },
+    "readFromOrigin": "http://127.0.0.1:8943/",
+    "verifiedAgainst": [
+      "archive entries",
+      "extracted files",
+      "served HTTP bytes"
+    ]
+  },
+  "runs": [
+    {
+      "width": 1440,
+      "images": [
+        "screens/restart-2026-11-17/1440-01-failed-reopen.png",
+        "screens/restart-2026-11-17/1440-04-batch-complete.png",
+        "screens/restart-2026-11-17/1440-05-right-holder-denied.png",
+        "screens/restart-2026-11-17/1440-09-right-royalty.png"
+      ],
+      "pageErrors": [],
+      "browser": "157.0.8103.79",
+      "entry": {
+        "roleEntry": "http://127.0.0.1:8943/journeys/index.html#13-collection-author",
+        "target": "http://127.0.0.1:8943/#/so/create/collection",
+        "wallet": "OC Owner",
+        "priorRequests": 0
+      },
+      "batch": {
+        "batch": "REQ-00101",
+        "collection": "COLL-00102",
+        "members": [
+          "SOUL-00103",
+          "SOUL-00104"
+        ],
+        "failed": {
+          "status": "failed",
+          "phase": 3,
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "kind": "collection",
+              "amount": 0.04,
+              "at": "2026-11-17T05:39:48.263Z",
+              "requestId": "REQ-00101",
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "player",
+              "action": "Issue Collection and right",
+              "kind": "collection",
+              "amount": 0.06,
+              "at": "2026-11-17T05:39:48.296Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/3/1",
+              "actor": "player",
+              "action": "Issue member 1 of 2 · TINY Starfarer",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:39:48.330Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            }
+          ]
+        },
+        "unknown": {
+          "status": "unknown",
+          "originalSignature": "REQ-00101/4/2"
+        },
+        "settled": {
+          "status": "complete",
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "kind": "collection",
+              "amount": 0.04,
+              "at": "2026-11-17T05:39:48.263Z",
+              "requestId": "REQ-00101",
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "player",
+              "action": "Issue Collection and right",
+              "kind": "collection",
+              "amount": 0.06,
+              "at": "2026-11-17T05:39:48.296Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/3/1",
+              "actor": "player",
+              "action": "Issue member 1 of 2 · TINY Starfarer",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:39:48.330Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/4/2",
+              "actor": "player",
+              "action": "Issue member 2 of 2 · TINY Wayfinder",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:39:48.748Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            }
+          ]
+        },
+        "wrongWalletReadDenied": true
+      },
+      "access": {
+        "rightRequest": "REQ-00105",
+        "rightDisplayedAsCollectionId": "COLL-00102",
+        "addRequest": "REQ-00106",
+        "creator": "player",
+        "rightHolder": "buyer",
+        "third": "SOUL-00107",
+        "membersAtCapacity": 3,
+        "fullCreatorDirectGate": true
+      },
+      "transfer": {
+        "listRequest": "REQ-00108",
+        "buyRequest": "REQ-00109",
+        "managed": "http://127.0.0.1:8943/#/so/soul/SOUL-00103",
+        "member": "SOUL-00103",
+        "collection": "COLL-00102",
+        "seller": "player",
+        "buyer": "nft",
+        "rightHolder": "buyer",
+        "royalty": {
+          "amount": 0.6,
+          "soulId": "SOUL-00103",
+          "collectionId": "COLL-00102",
+          "recipient": "buyer"
+        },
+        "addMemberDenied": true,
+        "otherMembers": [
+          "SOUL-00104",
+          "SOUL-00107"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "images": [
+        "screens/restart-2026-11-17/390-02-signed-query-320.png",
+        "screens/restart-2026-11-17/390-03-wrong-wallet.png",
+        "screens/restart-2026-11-17/390-06-creator-full.png",
+        "screens/restart-2026-11-17/390-07-buyer-owned.png",
+        "screens/restart-2026-11-17/390-08-same-managed-soul.png"
+      ],
+      "pageErrors": [],
+      "browser": "157.0.8103.79",
+      "entry": {
+        "roleEntry": "http://127.0.0.1:8943/journeys/index.html#13-collection-author",
+        "target": "http://127.0.0.1:8943/#/so/create/collection",
+        "wallet": "OC Owner",
+        "priorRequests": 0
+      },
+      "batch": {
+        "batch": "REQ-00101",
+        "collection": "COLL-00102",
+        "members": [
+          "SOUL-00103",
+          "SOUL-00104"
+        ],
+        "failed": {
+          "status": "failed",
+          "phase": 3,
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "kind": "collection",
+              "amount": 0.04,
+              "at": "2026-11-17T05:39:39.454Z",
+              "requestId": "REQ-00101",
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "player",
+              "action": "Issue Collection and right",
+              "kind": "collection",
+              "amount": 0.06,
+              "at": "2026-11-17T05:39:39.487Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/3/1",
+              "actor": "player",
+              "action": "Issue member 1 of 2 · TINY Starfarer",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:39:39.522Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            }
+          ]
+        },
+        "unknown": {
+          "status": "unknown",
+          "originalSignature": "REQ-00101/4/2"
+        },
+        "settled": {
+          "status": "complete",
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "kind": "collection",
+              "amount": 0.04,
+              "at": "2026-11-17T05:39:39.454Z",
+              "requestId": "REQ-00101",
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "player",
+              "action": "Issue Collection and right",
+              "kind": "collection",
+              "amount": 0.06,
+              "at": "2026-11-17T05:39:39.487Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/3/1",
+              "actor": "player",
+              "action": "Issue member 1 of 2 · TINY Starfarer",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:39:39.522Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/4/2",
+              "actor": "player",
+              "action": "Issue member 2 of 2 · TINY Wayfinder",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:39:39.987Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            }
+          ]
+        },
+        "wrongWalletReadDenied": true
+      },
+      "access": {
+        "rightRequest": "REQ-00105",
+        "rightDisplayedAsCollectionId": "COLL-00102",
+        "addRequest": "REQ-00106",
+        "creator": "player",
+        "rightHolder": "buyer",
+        "third": "SOUL-00107",
+        "membersAtCapacity": 3,
+        "fullCreatorDirectGate": true
+      },
+      "transfer": {
+        "listRequest": "REQ-00108",
+        "buyRequest": "REQ-00109",
+        "managed": "http://127.0.0.1:8943/#/so/soul/SOUL-00103",
+        "member": "SOUL-00103",
+        "collection": "COLL-00102",
+        "seller": "player",
+        "buyer": "nft",
+        "rightHolder": "buyer",
+        "royalty": {
+          "amount": 0.6,
+          "soulId": "SOUL-00103",
+          "collectionId": "COLL-00102",
+          "recipient": "buyer"
+        },
+        "addMemberDenied": true,
+        "otherMembers": [
+          "SOUL-00104",
+          "SOUL-00107"
+        ]
+      }
+    }
+  ],
+  "diagnostics": {
+    "width": 390,
+    "capacity": {
+      "collection": "COLL-00102",
+      "batch": "REQ-00101",
+      "signed": "REQ-00101/4/1",
+      "issued": [
+        "SOUL-00103"
+      ],
+      "separate": {
+        "req": "REQ-00104",
+        "soul": "SOUL-00105"
+      },
+      "cursor": 3,
+      "status": "failed",
+      "error": "This Collection is already full.",
+      "stopError": "A partially issued Collection must resume its remaining member batches.",
+      "image": "screens/restart-2026-11-17/390-Q02.12-capacity.png"
+    },
+    "floor": {
+      "collection": "COLL-00102",
+      "floor": 4,
+      "listedAsk": 1,
+      "manageListingMinimum": 4,
+      "req": "REQ-00103",
+      "soul": "SOUL-00104",
+      "image": "screens/restart-2026-11-17/390-Q03.06-floor.png"
+    },
+    "separateLedgers": true
+  },
+  "images": {
+    "screens/restart-2026-11-17/1440-01-failed-reopen.png": {
+      "width": 1440,
+      "height": 1111,
+      "sha256": "edd7f1df2316ffe2d1a7db13e4231f56bd1ef9efe3cb9a3485bfe330236b26f0"
+    },
+    "screens/restart-2026-11-17/1440-04-batch-complete.png": {
+      "width": 1440,
+      "height": 980,
+      "sha256": "794fc89b6c82d5aefaccce5379fe8431f6fd3c07968134cfe1868509da2725f4"
+    },
+    "screens/restart-2026-11-17/1440-05-right-holder-denied.png": {
+      "width": 1440,
+      "height": 980,
+      "sha256": "ce96bc37157eb05cd80e3ba0668cd4475c1022fb86a50c6c3ebc1d745f45dc91"
+    },
+    "screens/restart-2026-11-17/1440-09-right-royalty.png": {
+      "width": 1440,
+      "height": 980,
+      "sha256": "267c83d7d69e6db646a29c79266fa79dbd21376b96b7ddd76d72af25e262b0f8"
+    },
+    "screens/restart-2026-11-17/390-02-signed-query-320.png": {
+      "width": 320,
+      "height": 1287,
+      "sha256": "2c19031ecf4b961d5eddc5fcdd60fa455cf00e7d21bfe29c32860d19685c523d"
+    },
+    "screens/restart-2026-11-17/390-03-wrong-wallet.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "749bbc7b987751021990e08fb54e50cb551129da4af9f90105ecc02ca7b2b35f"
+    },
+    "screens/restart-2026-11-17/390-06-creator-full.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "28c57a8d881bb0325f07e7e1f40655f3ea9f4a468d0110b38ed81521d9b1d472"
+    },
+    "screens/restart-2026-11-17/390-07-buyer-owned.png": {
+      "width": 390,
+      "height": 880,
+      "sha256": "4ba89d737e98de443676f02c3d6ad65106542cdec4eb5fe8d712dfd9c1fd18bc"
+    },
+    "screens/restart-2026-11-17/390-08-same-managed-soul.png": {
+      "width": 390,
+      "height": 1578,
+      "sha256": "fc3cd13e7c0d4775408610b75eb9df6d379dba1eb8e71932dbdf1648a1777126"
+    },
+    "screens/restart-2026-11-17/390-Q02.12-capacity.png": {
+      "width": 390,
+      "height": 1352,
+      "sha256": "7baf197a22c8548e415059919fe75e4f81decc67b1840af2294d558e6ece2a45"
+    },
+    "screens/restart-2026-11-17/390-Q03.06-floor.png": {
+      "width": 390,
+      "height": 1691,
+      "sha256": "1db7f5824fabb1e1607ed117b0393f572de73d83b0902c64d7152136ff0b0e09"
+    }
+  }
+}

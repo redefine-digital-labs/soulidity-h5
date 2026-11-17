@@ -1,0 +1,897 @@
+{
+  "date": "2026-11-17",
+  "role": "13-collection-author",
+  "scope": "current frozen H5, role regression and same-member trade",
+  "rulesCommit": "6942c3c54d2c2b8a7663789d860715e2a1765962",
+  "freezeVerification": {
+    "commit": "fa692e894aa3e8ac562912f68478d678920de0a7",
+    "archiveSha256": "f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c",
+    "archiveFileCount": 352,
+    "origin": "http://127.0.0.1:8933/",
+    "fingerprints": {
+      "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+      "app": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+      "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+      "manifest": "a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da",
+      "catalog": "15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6",
+      "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+      "ecosystemCatalog": "c157b17dfba682f11db8672ce7e0d6686bc94bf0a5b5d142138a27d25aaa62e8"
+    },
+    "checkedAt": "2026-11-17T05:45:55.611914+00:00"
+  },
+  "runs": [
+    {
+      "width": 1440,
+      "images": [
+        "screens/frozen-fa692e8/1440-01-failed-reopen.png",
+        "screens/frozen-fa692e8/1440-04-batch-complete.png",
+        "screens/frozen-fa692e8/1440-05-right-holder-denied.png",
+        "screens/frozen-fa692e8/1440-09-right-royalty.png"
+      ],
+      "pageErrors": [],
+      "browser": "157.0.8103.79",
+      "entry": {
+        "roleEntry": "http://127.0.0.1:8933/journeys/index.html#13-collection-author",
+        "target": "http://127.0.0.1:8933/#/so/create/collection",
+        "wallet": "OC Owner",
+        "priorRequests": 0
+      },
+      "batch": {
+        "batch": "REQ-00101",
+        "collection": "COLL-00102",
+        "members": [
+          "SOUL-00103",
+          "SOUL-00104"
+        ],
+        "failed": {
+          "status": "failed",
+          "phase": 3,
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "kind": "collection",
+              "amount": 0.04,
+              "at": "2026-11-17T05:44:10.533Z",
+              "requestId": "REQ-00101",
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "player",
+              "action": "Issue Collection and right",
+              "kind": "collection",
+              "amount": 0.06,
+              "at": "2026-11-17T05:44:10.566Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/3/1",
+              "actor": "player",
+              "action": "Issue member 1 of 2 · TINY Starfarer",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:44:10.600Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            }
+          ]
+        },
+        "unknown": {
+          "status": "unknown",
+          "originalSignature": "REQ-00101/4/2"
+        },
+        "settled": {
+          "status": "complete",
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "kind": "collection",
+              "amount": 0.04,
+              "at": "2026-11-17T05:44:10.533Z",
+              "requestId": "REQ-00101",
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "player",
+              "action": "Issue Collection and right",
+              "kind": "collection",
+              "amount": 0.06,
+              "at": "2026-11-17T05:44:10.566Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/3/1",
+              "actor": "player",
+              "action": "Issue member 1 of 2 · TINY Starfarer",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:44:10.600Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/4/2",
+              "actor": "player",
+              "action": "Issue member 2 of 2 · TINY Wayfinder",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:44:11.033Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            }
+          ]
+        },
+        "wrongWalletReadDenied": true
+      },
+      "access": {
+        "rightRequest": "REQ-00105",
+        "rightDisplayedAsCollectionId": "COLL-00102",
+        "addRequest": "REQ-00106",
+        "creator": "player",
+        "rightHolder": "buyer",
+        "third": "SOUL-00107",
+        "membersAtCapacity": 3,
+        "fullCreatorDirectGate": true
+      },
+      "transfer": {
+        "listRequest": "REQ-00108",
+        "buyRequest": "REQ-00109",
+        "managed": "http://127.0.0.1:8933/#/so/soul/SOUL-00103",
+        "member": "SOUL-00103",
+        "collection": "COLL-00102",
+        "seller": "player",
+        "buyer": "nft",
+        "rightHolder": "buyer",
+        "royalty": {
+          "amount": 0.6,
+          "soulId": "SOUL-00103",
+          "collectionId": "COLL-00102",
+          "recipient": "buyer"
+        },
+        "addMemberDenied": true,
+        "otherMembers": [
+          "SOUL-00104",
+          "SOUL-00107"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "images": [
+        "screens/frozen-fa692e8/390-02-signed-query-320.png",
+        "screens/frozen-fa692e8/390-03-wrong-wallet.png",
+        "screens/frozen-fa692e8/390-06-creator-full.png",
+        "screens/frozen-fa692e8/390-07-buyer-owned.png",
+        "screens/frozen-fa692e8/390-08-same-managed-soul.png"
+      ],
+      "pageErrors": [],
+      "browser": "157.0.8103.79",
+      "entry": {
+        "roleEntry": "http://127.0.0.1:8933/journeys/index.html#13-collection-author",
+        "target": "http://127.0.0.1:8933/#/so/create/collection",
+        "wallet": "OC Owner",
+        "priorRequests": 0
+      },
+      "batch": {
+        "batch": "REQ-00101",
+        "collection": "COLL-00102",
+        "members": [
+          "SOUL-00103",
+          "SOUL-00104"
+        ],
+        "failed": {
+          "status": "failed",
+          "phase": 3,
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "kind": "collection",
+              "amount": 0.04,
+              "at": "2026-11-17T05:44:03.291Z",
+              "requestId": "REQ-00101",
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "player",
+              "action": "Issue Collection and right",
+              "kind": "collection",
+              "amount": 0.06,
+              "at": "2026-11-17T05:44:03.324Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/3/1",
+              "actor": "player",
+              "action": "Issue member 1 of 2 · TINY Starfarer",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:44:03.357Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            }
+          ]
+        },
+        "unknown": {
+          "status": "unknown",
+          "originalSignature": "REQ-00101/4/2"
+        },
+        "settled": {
+          "status": "complete",
+          "receipts": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "kind": "collection",
+              "amount": 0.04,
+              "at": "2026-11-17T05:44:03.291Z",
+              "requestId": "REQ-00101",
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "player",
+              "action": "Issue Collection and right",
+              "kind": "collection",
+              "amount": 0.06,
+              "at": "2026-11-17T05:44:03.324Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/3/1",
+              "actor": "player",
+              "action": "Issue member 1 of 2 · TINY Starfarer",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:44:03.357Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            },
+            {
+              "ref": "REQ-00101/4/2",
+              "actor": "player",
+              "action": "Issue member 2 of 2 · TINY Wayfinder",
+              "kind": "collection",
+              "amount": 0.03,
+              "at": "2026-11-17T05:44:03.824Z",
+              "requestId": "REQ-00101",
+              "asset": "COLL-00102"
+            }
+          ]
+        },
+        "wrongWalletReadDenied": true
+      },
+      "access": {
+        "rightRequest": "REQ-00105",
+        "rightDisplayedAsCollectionId": "COLL-00102",
+        "addRequest": "REQ-00106",
+        "creator": "player",
+        "rightHolder": "buyer",
+        "third": "SOUL-00107",
+        "membersAtCapacity": 3,
+        "fullCreatorDirectGate": true
+      },
+      "transfer": {
+        "listRequest": "REQ-00108",
+        "buyRequest": "REQ-00109",
+        "managed": "http://127.0.0.1:8933/#/so/soul/SOUL-00103",
+        "member": "SOUL-00103",
+        "collection": "COLL-00102",
+        "seller": "player",
+        "buyer": "nft",
+        "rightHolder": "buyer",
+        "royalty": {
+          "amount": 0.6,
+          "soulId": "SOUL-00103",
+          "collectionId": "COLL-00102",
+          "recipient": "buyer"
+        },
+        "addMemberDenied": true,
+        "otherMembers": [
+          "SOUL-00104",
+          "SOUL-00107"
+        ]
+      }
+    }
+  ],
+  "sameMemberWardrobeSale": {
+    "width": 1440,
+    "images": [
+      "screens/frozen-fa692e8/1440-10-collection-soul-paid-pack.png",
+      "screens/frozen-fa692e8/1440-11-collection-seller-delivery.png",
+      "screens/frozen-fa692e8/1440-12-collection-buyer-delivery.png",
+      "screens/frozen-fa692e8/390-13-collection-buyer-manage.png",
+      "screens/frozen-fa692e8/390-14-collection-buyer-inventory.png",
+      "screens/frozen-fa692e8/390-15-collection-buyer-paid-pack-use.png"
+    ],
+    "pageErrors": [],
+    "browser": "157.0.8103.79",
+    "entry": {
+      "roleEntry": "http://127.0.0.1:8933/journeys/index.html#13-collection-author",
+      "target": "http://127.0.0.1:8933/#/so/create/collection",
+      "wallet": "OC Owner",
+      "priorRequests": 0
+    },
+    "batch": {
+      "batch": "REQ-00101",
+      "collection": "COLL-00102",
+      "members": [
+        "SOUL-00103",
+        "SOUL-00104"
+      ],
+      "failed": {
+        "status": "failed",
+        "phase": 3,
+        "receipts": [
+          {
+            "ref": "REQ-00101/1/1",
+            "actor": "player",
+            "action": "Review storage cost",
+            "kind": "collection",
+            "amount": 0.04,
+            "at": "2026-11-17T05:46:12.820Z",
+            "requestId": "REQ-00101",
+            "asset": "—"
+          },
+          {
+            "ref": "REQ-00101/2/1",
+            "actor": "player",
+            "action": "Issue Collection and right",
+            "kind": "collection",
+            "amount": 0.06,
+            "at": "2026-11-17T05:46:12.854Z",
+            "requestId": "REQ-00101",
+            "asset": "COLL-00102"
+          },
+          {
+            "ref": "REQ-00101/3/1",
+            "actor": "player",
+            "action": "Issue member 1 of 2 · TINY Starfarer",
+            "kind": "collection",
+            "amount": 0.03,
+            "at": "2026-11-17T05:46:12.887Z",
+            "requestId": "REQ-00101",
+            "asset": "COLL-00102"
+          }
+        ]
+      },
+      "unknown": {
+        "status": "unknown",
+        "originalSignature": "REQ-00101/4/2"
+      },
+      "settled": {
+        "status": "complete",
+        "receipts": [
+          {
+            "ref": "REQ-00101/1/1",
+            "actor": "player",
+            "action": "Review storage cost",
+            "kind": "collection",
+            "amount": 0.04,
+            "at": "2026-11-17T05:46:12.820Z",
+            "requestId": "REQ-00101",
+            "asset": "—"
+          },
+          {
+            "ref": "REQ-00101/2/1",
+            "actor": "player",
+            "action": "Issue Collection and right",
+            "kind": "collection",
+            "amount": 0.06,
+            "at": "2026-11-17T05:46:12.854Z",
+            "requestId": "REQ-00101",
+            "asset": "COLL-00102"
+          },
+          {
+            "ref": "REQ-00101/3/1",
+            "actor": "player",
+            "action": "Issue member 1 of 2 · TINY Starfarer",
+            "kind": "collection",
+            "amount": 0.03,
+            "at": "2026-11-17T05:46:12.887Z",
+            "requestId": "REQ-00101",
+            "asset": "COLL-00102"
+          },
+          {
+            "ref": "REQ-00101/4/2",
+            "actor": "player",
+            "action": "Issue member 2 of 2 · TINY Wayfinder",
+            "kind": "collection",
+            "amount": 0.03,
+            "at": "2026-11-17T05:46:13.237Z",
+            "requestId": "REQ-00101",
+            "asset": "COLL-00102"
+          }
+        ]
+      },
+      "wrongWalletReadDenied": true
+    },
+    "access": {
+      "rightRequest": "REQ-00105",
+      "rightDisplayedAsCollectionId": "COLL-00102",
+      "addRequest": "REQ-00106",
+      "creator": "player",
+      "rightHolder": "buyer",
+      "third": "SOUL-00107",
+      "membersAtCapacity": 3,
+      "fullCreatorDirectGate": true
+    },
+    "wardrobe": {
+      "member": "SOUL-00103",
+      "collection": "COLL-00102",
+      "originalCoverPreserved": true,
+      "maker": "MAKER-00109",
+      "version": 1,
+      "slot": "part-4e41042c",
+      "setup": "REQ-00108",
+      "publishSource": "REQ-00110",
+      "publishPack": "REQ-00111",
+      "pack": "PACK-00112",
+      "purchase": "REQ-00113",
+      "pass": "PASS-00114",
+      "publishProduct": "REQ-00116",
+      "worn": "ITEM-00119",
+      "stored": "ITEM-00121",
+      "storeRequest": "REQ-00123",
+      "wrongWalletPurchaseDenied": true,
+      "sellerDelivery": {
+        "revision": 5,
+        "epoch": 0,
+        "items": [
+          {
+            "id": "ITEM-00121",
+            "name": "Collection member component",
+            "bound": false,
+            "position": null
+          },
+          {
+            "id": "ITEM-00119",
+            "name": "Collection member component",
+            "bound": false,
+            "position": "part-4e41042c"
+          }
+        ],
+        "passes": [
+          {
+            "id": "PASS-00114",
+            "packId": "PACK-00112",
+            "name": "Surveyor paid signal"
+          }
+        ],
+        "worn": [
+          {
+            "id": "part-4e41042c",
+            "part": "Trail signal",
+            "selection": "ITEM-00119"
+          }
+        ]
+      },
+      "buyerDelivery": {
+        "revision": 5,
+        "epoch": 0,
+        "items": [
+          {
+            "id": "ITEM-00121",
+            "name": "Collection member component",
+            "bound": false,
+            "position": null
+          },
+          {
+            "id": "ITEM-00119",
+            "name": "Collection member component",
+            "bound": false,
+            "position": "part-4e41042c"
+          }
+        ],
+        "passes": [
+          {
+            "id": "PASS-00114",
+            "packId": "PACK-00112",
+            "name": "Surveyor paid signal"
+          }
+        ],
+        "worn": [
+          {
+            "id": "part-4e41042c",
+            "part": "Trail signal",
+            "selection": "ITEM-00119"
+          }
+        ]
+      },
+      "buyerPackReadback": true,
+      "sellerHistoryReadable": true,
+      "sellerWardrobeWriteDenied": true,
+      "receipts": [
+        {
+          "id": "REQ-00125",
+          "title": "Buy Soul",
+          "actor": "nft",
+          "results": {
+            "wardrobeDelivery": {
+              "revision": 5,
+              "epoch": 0,
+              "items": [
+                {
+                  "id": "ITEM-00121",
+                  "name": "Collection member component",
+                  "bound": false,
+                  "position": null
+                },
+                {
+                  "id": "ITEM-00119",
+                  "name": "Collection member component",
+                  "bound": false,
+                  "position": "part-4e41042c"
+                }
+              ],
+              "passes": [
+                {
+                  "id": "PASS-00114",
+                  "packId": "PACK-00112",
+                  "name": "Surveyor paid signal"
+                }
+              ],
+              "worn": [
+                {
+                  "id": "part-4e41042c",
+                  "part": "Trail signal",
+                  "selection": "ITEM-00119"
+                }
+              ]
+            },
+            "assetId": "SOUL-00103",
+            "delivery": "soul"
+          },
+          "receipts": [
+            {
+              "ref": "REQ-00125/1/1",
+              "actor": "nft",
+              "action": "Buy Soul",
+              "kind": "buy",
+              "amount": 12,
+              "at": "2026-11-17T05:46:16.236Z",
+              "requestId": "REQ-00125",
+              "asset": "SOUL-00103"
+            }
+          ]
+        },
+        {
+          "id": "REQ-00124",
+          "title": "List Soul",
+          "actor": "player",
+          "results": {
+            "assetId": "SOUL-00103"
+          },
+          "receipts": [
+            {
+              "ref": "REQ-00124/1/1",
+              "actor": "player",
+              "action": "List Soul",
+              "kind": "list",
+              "amount": 0.02,
+              "at": "2026-11-17T05:46:15.970Z",
+              "requestId": "REQ-00124",
+              "asset": "SOUL-00103"
+            }
+          ]
+        },
+        {
+          "id": "REQ-00123",
+          "title": "Store Item in Soul wardrobe",
+          "actor": "player",
+          "results": {
+            "soulId": "SOUL-00103",
+            "movedItemId": "ITEM-00121"
+          },
+          "receipts": [
+            {
+              "ref": "REQ-00123/1/1",
+              "actor": "player",
+              "action": "Store Item in Soul wardrobe",
+              "kind": "moveWardrobeItem",
+              "amount": 0,
+              "at": "2026-11-17T05:46:15.770Z",
+              "requestId": "REQ-00123",
+              "asset": "SOUL-00103"
+            }
+          ]
+        },
+        {
+          "id": "REQ-00116",
+          "title": "Publish Item Product",
+          "actor": "buyer",
+          "results": {
+            "productId": "PRODUCT-00117"
+          },
+          "receipts": [
+            {
+              "ref": "REQ-00116/1/1",
+              "actor": "buyer",
+              "action": "Register and store the PNG sources",
+              "kind": "publishItemProduct",
+              "amount": 0.04,
+              "at": "2026-11-17T05:46:15.154Z",
+              "requestId": "REQ-00116",
+              "asset": "MAKER-00109"
+            },
+            {
+              "ref": "REQ-00116/2/1",
+              "actor": "buyer",
+              "action": "Publish Product definition",
+              "kind": "publishItemProduct",
+              "amount": 0.06,
+              "at": "2026-11-17T05:46:15.186Z",
+              "requestId": "REQ-00116",
+              "asset": "MAKER-00109"
+            }
+          ]
+        },
+        {
+          "id": "REQ-00113",
+          "title": "Purchase Paid Pack",
+          "actor": "player",
+          "results": {
+            "soulId": "SOUL-00103",
+            "passId": "PASS-00114",
+            "heldPackId": "PACK-00112"
+          },
+          "receipts": [
+            {
+              "ref": "REQ-00113/1/1",
+              "actor": "player",
+              "action": "Approve Pack purchase for this Soul",
+              "kind": "packAccess",
+              "amount": 4,
+              "at": "2026-11-17T05:46:14.837Z",
+              "requestId": "REQ-00113",
+              "asset": "SOUL-00103"
+            }
+          ]
+        },
+        {
+          "id": "REQ-00111",
+          "title": "Publish Expansion Pack",
+          "actor": "buyer",
+          "results": {
+            "packId": "PACK-00112"
+          },
+          "receipts": [
+            {
+              "ref": "REQ-00111/1/1",
+              "actor": "buyer",
+              "action": "Approve Pack asset storage",
+              "kind": "publishPack",
+              "amount": 0.04,
+              "at": "2026-11-17T05:46:14.603Z",
+              "requestId": "REQ-00111",
+              "asset": "MAKER-00109"
+            },
+            {
+              "ref": "REQ-00111/2/1",
+              "actor": "buyer",
+              "action": "Publish exact Pack release",
+              "kind": "publishPack",
+              "amount": 0.04,
+              "at": "2026-11-17T05:46:14.637Z",
+              "requestId": "REQ-00111",
+              "asset": "MAKER-00109"
+            }
+          ]
+        },
+        {
+          "id": "REQ-00110",
+          "title": "Publish exact wardrobe source",
+          "actor": "player",
+          "results": {
+            "makerId": "MAKER-00109",
+            "version": 1,
+            "soulId": "SOUL-00103"
+          },
+          "receipts": [
+            {
+              "ref": "REQ-00110/1/1",
+              "actor": "player",
+              "action": "Review uploaded artwork release",
+              "kind": "activateWardrobeMaker",
+              "amount": 0.04,
+              "at": "2026-11-17T05:46:14.337Z",
+              "requestId": "REQ-00110",
+              "asset": "MAKER-00109"
+            },
+            {
+              "ref": "REQ-00110/2/1",
+              "actor": "player",
+              "action": "Activate bound Maker version",
+              "kind": "activateWardrobeMaker",
+              "amount": 0.06,
+              "at": "2026-11-17T05:46:14.371Z",
+              "requestId": "REQ-00110",
+              "asset": "SOUL-00103"
+            }
+          ]
+        },
+        {
+          "id": "REQ-00108",
+          "title": "Set up wardrobe",
+          "actor": "player",
+          "results": {
+            "soulId": "SOUL-00103"
+          },
+          "receipts": [
+            {
+              "ref": "REQ-00108/1/1",
+              "actor": "player",
+              "action": "Review layer storage",
+              "kind": "enableWardrobe",
+              "amount": 0.04,
+              "at": "2026-11-17T05:46:14.170Z",
+              "requestId": "REQ-00108",
+              "asset": "SOUL-00103"
+            },
+            {
+              "ref": "REQ-00108/2/1",
+              "actor": "player",
+              "action": "Create equipment state for this Soul",
+              "kind": "enableWardrobe",
+              "amount": 0.06,
+              "at": "2026-11-17T05:46:14.204Z",
+              "requestId": "REQ-00108",
+              "asset": "SOUL-00103"
+            }
+          ]
+        }
+      ]
+    },
+    "transfer": {
+      "listRequest": "REQ-00124",
+      "buyRequest": "REQ-00125",
+      "managed": "http://127.0.0.1:8933/#/so/soul/SOUL-00103",
+      "member": "SOUL-00103",
+      "collection": "COLL-00102",
+      "seller": "player",
+      "buyer": "nft",
+      "rightHolder": "buyer",
+      "royalty": {
+        "amount": 0.6,
+        "soulId": "SOUL-00103",
+        "collectionId": "COLL-00102",
+        "recipient": "buyer"
+      },
+      "addMemberDenied": true,
+      "otherMembers": [
+        "SOUL-00104",
+        "SOUL-00107"
+      ]
+    },
+    "buyerWardrobeViewport": 390
+  },
+  "diagnostics": {
+    "width": 390,
+    "capacity": {
+      "collection": "COLL-00102",
+      "batch": "REQ-00101",
+      "signed": "REQ-00101/4/1",
+      "issued": [
+        "SOUL-00103"
+      ],
+      "separate": {
+        "req": "REQ-00104",
+        "soul": "SOUL-00105"
+      },
+      "cursor": 3,
+      "status": "failed",
+      "error": "This Collection is already full.",
+      "stopError": "A partially issued Collection must resume its remaining member batches.",
+      "image": "screens/frozen-fa692e8/390-Q02.12-capacity.png"
+    },
+    "floor": {
+      "collection": "COLL-00102",
+      "floor": 4,
+      "listedAsk": 1,
+      "manageListingMinimum": 4,
+      "req": "REQ-00103",
+      "soul": "SOUL-00104",
+      "image": "screens/frozen-fa692e8/390-Q03.06-floor.png"
+    },
+    "separateLedgers": true
+  },
+  "images": {
+    "screens/frozen-fa692e8/1440-01-failed-reopen.png": {
+      "width": 1440,
+      "height": 1111,
+      "sha256": "edd7f1df2316ffe2d1a7db13e4231f56bd1ef9efe3cb9a3485bfe330236b26f0"
+    },
+    "screens/frozen-fa692e8/1440-04-batch-complete.png": {
+      "width": 1440,
+      "height": 980,
+      "sha256": "794fc89b6c82d5aefaccce5379fe8431f6fd3c07968134cfe1868509da2725f4"
+    },
+    "screens/frozen-fa692e8/1440-05-right-holder-denied.png": {
+      "width": 1440,
+      "height": 980,
+      "sha256": "c36b2d64ce81b8ac64d42c7444e869d4607480a2a3f860cca6eea35c1d7757b5"
+    },
+    "screens/frozen-fa692e8/1440-09-right-royalty.png": {
+      "width": 1440,
+      "height": 980,
+      "sha256": "267c83d7d69e6db646a29c79266fa79dbd21376b96b7ddd76d72af25e262b0f8"
+    },
+    "screens/frozen-fa692e8/390-02-signed-query-320.png": {
+      "width": 320,
+      "height": 1287,
+      "sha256": "b2dc6ab410a349501a37cad064206754040d2874a7e16c57e9fe21fec66cffdd"
+    },
+    "screens/frozen-fa692e8/390-03-wrong-wallet.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "749bbc7b987751021990e08fb54e50cb551129da4af9f90105ecc02ca7b2b35f"
+    },
+    "screens/frozen-fa692e8/390-06-creator-full.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "28c57a8d881bb0325f07e7e1f40655f3ea9f4a468d0110b38ed81521d9b1d472"
+    },
+    "screens/frozen-fa692e8/390-07-buyer-owned.png": {
+      "width": 390,
+      "height": 880,
+      "sha256": "7bbc388701fa64b79a75863ffb84f2a528503458bbf884668b315d5c0b1d48d9"
+    },
+    "screens/frozen-fa692e8/390-08-same-managed-soul.png": {
+      "width": 390,
+      "height": 1578,
+      "sha256": "fc3cd13e7c0d4775408610b75eb9df6d379dba1eb8e71932dbdf1648a1777126"
+    },
+    "screens/frozen-fa692e8/1440-10-collection-soul-paid-pack.png": {
+      "width": 1440,
+      "height": 980,
+      "sha256": "4ab0703be3711e4e7204f4c48fa141bcacc7519688dc4c6488d2cc5ff5b14b9e"
+    },
+    "screens/frozen-fa692e8/1440-11-collection-seller-delivery.png": {
+      "width": 1440,
+      "height": 1234,
+      "sha256": "cc0440eda591f3de6b52c2cce008b6dacaf5532313a341155a16fcb94ed4a986"
+    },
+    "screens/frozen-fa692e8/1440-12-collection-buyer-delivery.png": {
+      "width": 1440,
+      "height": 1345,
+      "sha256": "5aa231a287759ab940ac8103a3455d2c48686cbaf76d22c095108f3fe1afc71b"
+    },
+    "screens/frozen-fa692e8/390-13-collection-buyer-manage.png": {
+      "width": 390,
+      "height": 1557,
+      "sha256": "b51457b447e775e727954d459bfa9e72a19273939bcd59c70552c01363274b2e"
+    },
+    "screens/frozen-fa692e8/390-14-collection-buyer-inventory.png": {
+      "width": 390,
+      "height": 2786,
+      "sha256": "32a101e882499551114ce17e10690f81471264a73d7930149b77b199878f0591"
+    },
+    "screens/frozen-fa692e8/390-15-collection-buyer-paid-pack-use.png": {
+      "width": 390,
+      "height": 3097,
+      "sha256": "73d161bff8652275f3a48d774e34d35a9d0dfb0c3982fcecca31fcc7d79102b1"
+    },
+    "screens/frozen-fa692e8/390-Q02.12-capacity.png": {
+      "width": 390,
+      "height": 1352,
+      "sha256": "eda9e4cac88cf1b7499b81d9690476890576f63bd1b447ab1bfe022acfd95e0d"
+    },
+    "screens/frozen-fa692e8/390-Q03.06-floor.png": {
+      "width": 390,
+      "height": 1691,
+      "sha256": "1db7f5824fabb1e1607ed117b0393f572de73d83b0902c64d7152136ff0b0e09"
+    }
+  }
+}
