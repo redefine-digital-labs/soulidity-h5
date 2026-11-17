@@ -102,8 +102,31 @@ export function makerAccess(state,role,makerId,version) {
   const m = makerRelease(state,makerId,version)
   return !!m && (!Number(m.data.accessFee) || m.maker.owner === role || !!state.entitlements[role + '/' + makerId + '/' + version])
 }
+export function isPaidPack(pack) {
+  return (pack?.accessKind || (pack?.price > 0 ? 'PAID' : 'FREE')) === 'PAID'
+}
+
+export function soulPackCompatible(pack, soul) {
+  if (!pack?.makerId || !soul?.equipment || !pack.slots?.length
+    || soul.makerId !== pack.makerId || soul.makerVersion !== (pack.makerVersion ?? 1)) return false
+  const definition = soul.wardrobeDefinition || { parts:soul.tracks }
+  return pack.slots.every(key => {
+    const part = partOf(definition,key)
+    return part && isSlot(part,definition)
+  })
+}
+
+export function soulPackPass(soul, packId) {
+  return soul?.packPasses?.[packId]
+}
+
+export function packUsableOnSoul(state, role, pack, soul) {
+  if (!isPaidPack(pack)) return packOwned(state,role,pack)
+  return soul.owner === role && soulPackCompatible(pack,soul) && !!soulPackPass(soul,pack.id)
+}
+
 export function packOwned(state,role,pack) {
-  if (!pack || pack.status !== 'Published') return false
+  if (!pack || pack.status !== 'Published' || isPaidPack(pack)) return false
   if (pack.creator === role) return true
   if (heldPackPass(state,role,pack.id)) return true
   return pack.accessKind === 'INCLUDED_WITH_MAKER' && makerAccess(state,role,pack.makerId,pack.makerVersion)
@@ -127,6 +150,7 @@ export function packDraftErrors(d, validSlots) {
   if (!d.name.trim()) errors.push('Enter a Pack name.')
   if (!d.styles?.length || d.styles.some(s => !s.label.trim() || !s.asset || !validSlots.includes(s.slot))) errors.push('Add at least one PNG style for a compatible Part.')
   if (d.accessKind === 'PAID' && (!Number.isFinite(+d.price) || +d.price <= 0 || +d.price > 100)) errors.push('Set a positive access price up to 100 demo USDC.')
+  if (isPaidPack(d)) return errors
   const policy = d.completion
   if (['PAID_EVERY_TIME','FREE_QUOTA_THEN_PAID'].includes(policy.mode) && (!(policy.price > 0) || policy.price > 100)) errors.push('Set a positive completion fee up to 100 demo USDC.')
   if (policy.mode.startsWith('FREE_QUOTA') && (!Number.isInteger(policy.freeQuota) || policy.freeQuota < 1 || policy.freeQuota > 100)) errors.push('Free quota must be 1–100 per wallet.')

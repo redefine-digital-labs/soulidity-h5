@@ -30,10 +30,10 @@ try {
   assert.equal(await page.locator('#detail').isVisible(),false)
   await search.fill('C03')
   await page.getByRole('link',{name:/^C03\.01/}).click()
-  await page.getByRole('link',{name:'兼容买家接手'}).click()
-  await page.waitForURL(url => url.hash === '#C03.01/4')
+  await page.getByRole('link',{name:'同一 Soul 成交'}).click()
+  await page.waitForURL(url => url.hash === '#C03.01/2')
   await page.reload()
-  await page.locator('#step-title').getByText('4 / 4 · 兼容买家接手').waitFor()
+  await page.locator('#step-title').getByText('2 / 4 · 同一 Soul 成交').waitFor()
   await page.waitForFunction(() => document.querySelector('#screenshot').naturalWidth > 0)
   assert.equal(await page.locator('#state dt').count(),8)
   const viewports = []

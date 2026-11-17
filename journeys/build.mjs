@@ -19,7 +19,7 @@ const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const numberedRole = /^[0-9]{2}-/
 const currentReports = new Set(['01-visitor', '03-maker', '04-player', '05-item-author', '07-wearer', '08-pack-author', '09-resale', '18-soul-seller'])
 const validRoute = /^\/(?:requests|(?:so|ac)(?:\/[\w-]+)+)$/
-const validImage = /^(?:round-3-prototypes|round-3-screens|prototypes|screens)\/[\w.-]+\.(?:png|jpe?g|webp)$/i
+const validImage = /^(?:round-3-prototypes|round-3-screens|prototypes|screens|integration)\/[\w.-]+\.(?:png|jpe?g|webp)$/i
 const allowedEvidence = /^(?:docs\/(?:role-runs|role-images)\/[\w./-]+|SOURCES\.md|ROLE-JOURNEYS\.md|v3-index\.json)$/
 const safeEvidenceExtension = new Set(['.md', '.jpg', '.jpeg', '.png', '.webp', '.json', '.csv', '.zip'])
 const assert = (condition, message) => { if (!condition) throw new Error(message) }
@@ -68,8 +68,11 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
         assert(step.title && step.action && step.after, 'Incomplete screen in ' + path.id)
         assert(!step.route || validRoute.test(step.route), 'Invalid screen route in ' + path.id)
         if (step.image) {
-          assert(/^screens\/[\w-]+\.(jpg|png)$/.test(step.image), 'Invalid ecosystem image in ' + path.id)
-          addFile('ecosystem/' + step.image, evidenceRoot + '/integration/ecosystem-v2/' + step.image)
+          assert(/^screens\/(?:soul-pack\/)?[\w-]+\.(jpg|png)$/.test(step.image), 'Invalid ecosystem image in ' + path.id)
+          const imagePath = step.image.startsWith('screens/soul-pack/')
+            ? 'soul-pack/screens/' + step.image.slice('screens/soul-pack/'.length)
+            : step.image
+          addFile('ecosystem/' + step.image, evidenceRoot + '/integration/ecosystem-v2/' + imagePath)
         }
       }
     }
@@ -117,7 +120,9 @@ export async function buildJourneys(dist = resolve(root, 'dist')) {
         assert(byRole.get(handoff.to)?.steps.some(target => target.id === handoff.at), 'Missing handoff target in ' + label)
         assert(handoff.label && handoff.note && (!handoff.route || validRoute.test(handoff.route)), 'Incomplete handoff in ' + label)
       }
-      const image = addEvidence(evidenceRoot + '/' + role.id + '/' + step.image)
+      const image = addEvidence(step.image.startsWith('integration/')
+        ? evidenceRoot + '/integration/ecosystem-v2/soul-pack/screens/' + step.image.slice('integration/'.length)
+        : evidenceRoot + '/' + role.id + '/' + step.image)
       steps.push({ ...step, image })
     }
     const startWallet = scenario?.walletName ?? launchWallets[role.id] ?? role.wallet
