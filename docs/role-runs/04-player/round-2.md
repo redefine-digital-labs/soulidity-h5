@@ -1,5 +1,34 @@
 # 04 Player 第二轮复验
 
+## 2026-11-17 · 总任务冻结包 `fa692e8`
+
+用归档 `preview.tar.gz` 启动独立本地服务 `127.0.0.1:8934`。归档 SHA-256 为 `f3c874086a654c85add32692402f0603e16638cb7681260b6c750a99bcdc452c`。已核对归档 352 个文件及七项 HTTP 指纹，实际加载的 `app.js` SHA-256 为 `d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0`。使用独立 Chrome 157 上下文，桌面 1440 × 1000、手机 390 × 844。表中编号来自独立的演示账本。候选的 20 项模型测试通过。 [冻结清单](https://github.com/redefine-digital-labs/soulidity-h5/blob/7acdf16/docs/role-runs/integration/ecosystem-v2/soul-pack/freeze.json) · [归档校验](round-2-frozen-fa692e8/freeze-readback.json) · [浏览器读回](round-2-frozen-fa692e8/core/readback.json)
+
+| 复验项 | 实际结果 | 截图 |
+| --- | --- | --- |
+| 断开钱包时导出 | 断开后点 **Export & Complete**，页面打开钱包选择。PNG、Recipe JSON、Complete 入口均不可用。两种下载、附件和请求的增量均为 0，草稿仍保留 Arctic Vanguard B 与 Phantom Scope B。 | [桌面断开](round-2-frozen-fa692e8/core/1440-02-disconnected.jpg) · [手机断开](round-2-frozen-fa692e8/core/390-02-disconnected.jpg) |
+| 重连时 PNG 与 Recipe JSON | 重连 **OC Owner** 后，两种文件各自与断开前逐字节一致。800 × 800 PNG 的 SHA-256 为 `178eabb46c6cff2472bea552918f8adae2966b919e9deb6481ba4c0d5ecf7aec`，Recipe JSON 为 `accff21a1283425ebe4cbddd30a61e8a08ed7af95effeac61f3f32615c0c5ddf`。Recipe 的 Maker 版本和七个部位与 Complete 请求一致，衣柜原图引用的 PNG 也与下载相同。 | [导出预览](round-2-frozen-fa692e8/core/1440-01-connected-export.jpg) |
+| 单页 Complete 与同一 Soul | `REQ-00101` 先确认存储（0.04 demo USDC），此时尚未发行。再确认发行（0.06），得到 `SOUL-00102 / OC-00102`，回执为 `REQ-00101/1/1` 和 `REQ-00101/2/1`。从回执经 **Open in Soulidity → Open Wardrobe** 进入同一 Soul，Body 与 Gear 均符合导出。写入 1 份 PNG，孤立 0 份。 | [存储审核](round-2-frozen-fa692e8/core/1440-03-storage-review.jpg) · [发行审核](round-2-frozen-fa692e8/core/1440-04-issuance-review.jpg) · [回执](round-2-frozen-fa692e8/core/1440-05-receipt.jpg) · [同一 Soul 衣柜](round-2-frozen-fa692e8/core/390-06-same-soul-wardrobe.jpg) |
+| 双页 Complete · **仍复现** | 同浏览器两页打开同一草稿并近同时提交，共用一个请求并只发行一个 Soul，IndexedDB 有 **2 份 PNG，其中 1 份无账本引用**。审核时和两段确认后数量相同。普通近同时点击曾有一次只写一份，第二次复现两份。让两页的画布编码都完成后再同时放行回调，也复现两份。源码先存 PNG，再创建或复用当前请求。 | [共享请求](round-2-frozen-fa692e8/core/race-overlap-01-shared-request.jpg) · [第二标签页同一回执](round-2-frozen-fa692e8/core/race-overlap-secondary-02-same-receipt.jpg) |
+| Personal Join 独立入口 | 新浏览器上下文进入 Personal Join。OC Owner 无法继续。换 **NFT Holder**，选择 `NFT-STARFARER-001` 并通过两段确认，进入 `SOUL-00102`。详情显示原 NFT。返回入口可从 **Open latest result** 重开原请求，账本只有一次关联。 | [钱包门槛](round-2-frozen-fa692e8/core/join-01-wallet-gate.jpg) · [原 NFT 预览](round-2-frozen-fa692e8/core/join-02-original-nft.jpg) · [Soul 与原 NFT](round-2-frozen-fa692e8/core/join-03-soul-and-source-nft.jpg) |
+
+### 付费 Pack 购买和选用
+
+捏咔将包卡、部件详情和装载分开，付费主题包获得授权后才可装载。基础部件仍在原作品里。Player 采用相同的可浏览、购买、手动选用顺序，付费权限绑定到指定的兼容 Soul。 [捏咔扩展包演示](https://www.neka.cc/posts/neka-introduce-dlc) · [捏咔收费说明](https://docs.neka.cc/pricing/notice) · [捏咔创作说明](https://docs.neka.cc/en-US/tutorial/DLC)
+
+- **冻结包实测。** 未购买可查看 Archive Expedition Pack 缩略图、Gear 样式和价格。用基础部件先完成 V1 Soul（0.04 + 0.06 demo USDC），从衣柜回到指向该 Soul 的商品页。购买审核可取消，切错钱包不能签，签后结果未知时查原单才生成一条 4.00 回执 `REQ-00103` 和 `PASS-00104`。付款前后 Gear 都是 Archive Visor A。手动选用后只替换 Gear，其他槽和 Player 草稿保持原搭配。第二只同钱包 V1 Soul、错版本和错钱包都无法使用这笔购买。V2 Maker 的 2.35 许可与两段 Complete 费用分别有回执。 [购买前详情](round-2-frozen-fa692e8/pack/1440-02-player-preview.jpg) · [钱包审核](round-2-frozen-fa692e8/pack/1440-03-soul-purchase-review.jpg) · [购买回执](round-2-frozen-fa692e8/pack/1440-05-pack-receipt.jpg) · [手机选用](round-2-frozen-fa692e8/pack/390-06-paid-style-equipped.jpg) · [两端账本读回](round-2-frozen-fa692e8/pack/results.json)
+- **补上的续接。** 冻结包从商品去创建时漏带 Pack ID，Complete 后需要绕回衣柜再选商品。补丁 `6b1eb3af67fee32d3d00224f6e0dca79b4a49b03` 保留 Maker、版本和 Pack ID。对于仍可售且适配的 Pack，完成页显示 **Continue to Pack offer** 并预选刚创建的 Soul。用另一套本地构建在桌面和手机完整跑通审核、付款回执、打开衣柜、手动选用，确认付款不替换原 Gear，手动选用只替换 Gear，Player 草稿保持原搭配。 [桌面续接](round-2-frozen-fa692e8/pack-continuation/1440-02b-continue-to-pack.jpg) · [手机续接](round-2-frozen-fa692e8/pack-continuation/390-02b-continue-to-pack.jpg) · [手机购买审核](round-2-frozen-fa692e8/pack-continuation/390-03-soul-purchase-review.jpg) · [补丁构建读回](round-2-frozen-fa692e8/pack-continuation/results.json)
+- **同一冻结包交接。** C01 买家接手同一 Soul、原 Pass、实穿和收纳，卖家仍可查取回件及原回执。C03 买家继承历史已穿戴实例，主动拆下后无法再装。 [角色复跑](round-2-frozen-fa692e8/handoff/results.json) · [独立验收](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b45/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)
+
+从本角色工作树复跑导出、Complete 与 Personal Join。目标为按冻结清单核验后解压并独立提供的静态站点。Pack 走 `b550e1c` 的 `qa/player-paid-pack.mjs`，可设 `JOURNEY_QA_FREEZE` 读取并核对同一冻结清单。
+
+```sh
+PREVIEW_URL=http://127.0.0.1:8934/ JOURNEY_QA_OUTPUT=outputs/player-round-two \
+  node qa/player-round-two.mjs
+```
+
+## 2026-11-09 · 历史记录
+
 2026-11-09 · H5 **v1.4.0**（页脚 v1.4）· 合入提交 `d92cd1b0267db7e8e4d000b69c21810f387918a8`。使用总任务提供的静态构建和全新的 Chrome 156 配置，桌面视口 1440 × 1000。核对了本地 HTTP 实际返回的 `app.js`，SHA-256 为 `d38d0d0370ec5e7774ccb7a6d3564b070b3d8b0f85256e7e734894f263d3582e`。 [v1.3.1 第一轮记录](round-1.md)
 
 在角色工作树根目录启动 Python 静态服务器，先打开 Templates 切换至 **OC Owner**，再打开精确的 Player V1 入口。Personal Join 使用独立入口和 **NFT Holder** 钱包。以下 ID 来自本轮模拟交易。 [Templates](http://127.0.0.1:8774/#/ac/templates) · [Player V1](http://127.0.0.1:8774/#/ac/player/MAKER-TINY/v1) · [Personal Join](http://127.0.0.1:8774/#/so/create/join)

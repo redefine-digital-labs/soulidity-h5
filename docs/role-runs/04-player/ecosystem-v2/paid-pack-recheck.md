@@ -30,3 +30,7 @@ PREVIEW_URL=http://127.0.0.1:PORT/ JOURNEY_QA_OUTPUT=qa/screens/frozen-player-pa
 - **C03。** 使用 `05c0cea` 真实浏览器账本生成的撤销历史夹具，SHA-256 `cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9`。买家通过 `REQ-00110` 接手 `SOUL-DEMO-TINY`，刷新后仍穿着已撤销 Product 的同一 `ITEM-00105`。主动卸下后不能再装，也核了历史撤销商品的新发行门槛。 [买家同实例](screens/paid-pack-handoff-diagnostic/C03-buyer-inherited-original-worn-item.jpg) · [卸下审核](screens/paid-pack-handoff-diagnostic/C03-removal-confirmation.jpg) · [再装门槛](screens/paid-pack-handoff-diagnostic/C03-removed-and-reinstall-blocked.jpg)
 
 这次为开发快照诊断。登记为独立二审还需要集成发布冻结 commit、归档 SHA-256 和统一入口。
+
+## 冻结包复跑交接
+
+已在集成归档 `fa692e894aa3e8ac562912f68478d678920de0a7` 上做独立本地浏览器复跑，桌面与手机均验证无兼容 Soul、先创建后购买、精确 Soul 绑定、同钱包第二只 Soul、错钱包和错版本。另用同一归档完成 C01 和 C03。Player 导出、双页 Complete 和 Personal Join 的完整结果见第二轮报告。 [第二轮报告](../round-2.md) · [归档及 HTTP 校验](../round-2-frozen-fa692e8/freeze-readback.json) · [Pack 读回](../round-2-frozen-fa692e8/pack/results.json) · [C01 与 C03 读回](../round-2-frozen-fa692e8/handoff/results.json) · [独立验收回执](https://github.com/redefine-digital-labs/soulidity-h5/blob/5945b45/docs/role-runs/journey-entry/ecosystem-v2/evidence/frozen-fa692e8/README.md)

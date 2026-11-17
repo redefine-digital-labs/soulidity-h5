@@ -1,0 +1,168 @@
+{
+  "origin": "http://127.0.0.1:8934/",
+  "browser": "157.0.8103.79",
+  "appSha256": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+  "reconnect": [
+    {
+      "width": 1440,
+      "before": {
+        "files": 0,
+        "unreferenced": 0,
+        "requests": 0,
+        "souls": 2
+      },
+      "disconnected": {
+        "files": 0,
+        "unreferenced": 0,
+        "requests": 0,
+        "souls": 2
+      },
+      "review": {
+        "files": 1,
+        "unreferenced": 0,
+        "requests": 1,
+        "souls": 2
+      },
+      "finished": {
+        "files": 1,
+        "unreferenced": 0,
+        "requests": 1,
+        "souls": 3
+      },
+      "png": "178eabb46c6cff2472bea552918f8adae2966b919e9deb6481ba4c0d5ecf7aec",
+      "recipe": "accff21a1283425ebe4cbddd30a61e8a08ed7af95effeac61f3f32615c0c5ddf",
+      "selections": {
+        "background": "default",
+        "body": "b",
+        "face": "default",
+        "mouth": "default",
+        "eye": "default",
+        "hair": "default",
+        "gear": "b"
+      },
+      "request": "REQ-00101",
+      "soul": "SOUL-00102",
+      "oc": "OC-00102",
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04
+        },
+        {
+          "ref": "REQ-00101/2/1",
+          "amount": 0.06
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "before": {
+        "files": 0,
+        "unreferenced": 0,
+        "requests": 0,
+        "souls": 2
+      },
+      "disconnected": {
+        "files": 0,
+        "unreferenced": 0,
+        "requests": 0,
+        "souls": 2
+      },
+      "review": {
+        "files": 1,
+        "unreferenced": 0,
+        "requests": 1,
+        "souls": 2
+      },
+      "finished": {
+        "files": 1,
+        "unreferenced": 0,
+        "requests": 1,
+        "souls": 3
+      },
+      "png": "178eabb46c6cff2472bea552918f8adae2966b919e9deb6481ba4c0d5ecf7aec",
+      "recipe": "accff21a1283425ebe4cbddd30a61e8a08ed7af95effeac61f3f32615c0c5ddf",
+      "selections": {
+        "background": "default",
+        "body": "b",
+        "face": "default",
+        "mouth": "default",
+        "eye": "default",
+        "hair": "default",
+        "gear": "b"
+      },
+      "request": "REQ-00101",
+      "soul": "SOUL-00102",
+      "oc": "OC-00102",
+      "receipts": [
+        {
+          "ref": "REQ-00101/1/1",
+          "amount": 0.04
+        },
+        {
+          "ref": "REQ-00101/2/1",
+          "amount": 0.06
+        }
+      ]
+    }
+  ],
+  "concurrent": [
+    {
+      "delayEncoding": false,
+      "before": {
+        "files": 0,
+        "unreferenced": 0,
+        "requests": 0,
+        "souls": 2
+      },
+      "review": {
+        "files": 2,
+        "unreferenced": 1,
+        "requests": 1,
+        "souls": 2
+      },
+      "finished": {
+        "files": 2,
+        "unreferenced": 1,
+        "requests": 1,
+        "souls": 3
+      },
+      "request": "REQ-00101",
+      "soul": "SOUL-00102",
+      "receiptCount": 2
+    },
+    {
+      "delayEncoding": true,
+      "before": {
+        "files": 0,
+        "unreferenced": 0,
+        "requests": 0,
+        "souls": 2
+      },
+      "review": {
+        "files": 2,
+        "unreferenced": 1,
+        "requests": 1,
+        "souls": 2
+      },
+      "finished": {
+        "files": 2,
+        "unreferenced": 1,
+        "requests": 1,
+        "souls": 3
+      },
+      "request": "REQ-00101",
+      "soul": "SOUL-00102",
+      "receiptCount": 2
+    }
+  ],
+  "join": {
+    "request": "REQ-00101",
+    "soul": "SOUL-00102",
+    "nft": "NFT-STARFARER-001",
+    "receipts": [
+      0.04,
+      0.06
+    ]
+  }
+}
