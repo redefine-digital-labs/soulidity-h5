@@ -29,3 +29,22 @@ PREVIEW_URL=http://127.0.0.1:8967/ QA_WIDTH=1440 JOURNEY_QA_OUTPUT=/tmp/role17-d
 ```
 
 脚本用历史账本建立初始撤销与已穿戴状态。此后的所有购买、收纳、撤单、取回、报价、成交和穿戴均从 H5 控件发起。向 [新规则验收表](https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1974111704) 交接 R05、R07、J05、J07、C03。J17 的 Physical 发行、链上消耗与链外履约另用对应部署及回执验收。
+
+## 集成提交专项复跑
+
+从集成源码提交 `fa692e894aa3e8ac562912f68478d678920de0a7` 单独检出并构建，`app.js` 与该提交所记录的产物逐字节一致。角色 17 在独立 Chromium 会话验证了 [320](fa692e8/320.json)、[390](fa692e8/390.json)、[1440](fa692e8/1440.json) 三种宽度。卖家从 Owned 的 Sell 和 Manage listing 操作。买家成交后从 Owned 的 Manage 进入同一 Soul，刷新读回。原持有人访问衣柜深链时要求切换到当前持有人。
+
+两边交割清单文字一致，卖家请求、买家请求和成交回执的结构化清单也一致。付费 Pack `PASS-00116` 到买家后实际应用于 Gear。历史撤销装备取回后另售的回执为 `REQ-00130`。截图中的页面没有横向溢出，320 像素的支付按钮随审核弹窗滚动可达。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `app.js` | `d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0` |
+| `theme.css` | `ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae` |
+| `index.html` | `10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020` |
+| `journeys/index.html` | `e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63` |
+| `journeys/catalog.json` | `15277862bd06484d06ec2199daba42617ada30baae942e1d51b0b87d32e45df6` |
+| `journeys/manifest.json` | `a0ae4f7d7071a86bae624fdecb20aa7984a75d4491e73f8e07aa08c6634cb2da` |
+
+[320 宽度挂牌确认](fa692e8/seller-320.jpg) · [C03 卸下前提示](fa692e8/c03-removal-confirmation.jpg) · [集成首轮入口](https://github.com/redefine-digital-labs/soulidity-h5/blob/fa692e894aa3e8ac562912f68478d678920de0a7/docs/role-runs/integration/ecosystem-v2/soul-pack/README.md)
+
+独立验收记录以集成正式归档及其指纹为准。本次记录用于锁定角色 17 的额外验证结果和复跑脚本。

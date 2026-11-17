@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "origin": "http://127.0.0.1:64289/",
+  "width": 390,
+  "appSha256": "d46ba3e3a9fda10750becf9acf6043ffb57df8dab7919bfe00f0cfd2fabb23e0",
+  "sourceGit": "05c0cea16454531ff5a633e914e33830e9aaf287",
+  "soulId": "SOUL-DEMO-TINY",
+  "wrongReleaseSoul": "SOUL-00128",
+  "productId": "PRODUCT-00102",
+  "pack": {
+    "id": "PACK-ARCHIVE",
+    "passId": "PASS-00116"
+  },
+  "items": {
+    "revoked": "ITEM-00105",
+    "stored": "ITEM-GEAR-C",
+    "retained": "ITEM-BODY-B",
+    "retrieved": "ITEM-00114"
+  },
+  "revoke": "REQ-00108",
+  "roles": [
+    "OC Owner",
+    "Market Buyer"
+  ],
+  "receipts": {
+    "retainedPurchase": "REQ-00109",
+    "storedPurchase": "REQ-00110",
+    "publish": "REQ-00111",
+    "issue": "REQ-00113",
+    "paidPack": "REQ-00115",
+    "store": "REQ-00117",
+    "depositThenRetrieve": "REQ-00118",
+    "firstListing": "REQ-00119",
+    "delist": "REQ-00120",
+    "retrieve": "REQ-00121",
+    "relist": "REQ-00122",
+    "soulSale": "REQ-00123",
+    "revokedRetrieve": "REQ-00126",
+    "wrongReleaseSoul": "REQ-00127",
+    "revokedList": "REQ-00129",
+    "revokedResale": "REQ-00130"
+  },
+  "sellerDelivery": "Soul delivery\nWardrobe\nPermanently enabled\nPaid Packs\nArchive Expedition Pack · PASS-00116\nWardrobe Items\n06 C03 Revocation Signal · ITEM-00105 · Worn, Expedition Gear C · ITEM-GEAR-C · Stored\nCurrent appearance\nBody · a, Gear · ITEM-00105"
+}

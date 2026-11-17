@@ -43,9 +43,14 @@ const field = name => page.getByLabel(name,{exact:true})
 const db = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)),ledgerKey)
 const item = async id => (await db()).items.find(row => row.id === id)
 const soul = async (id = soulId) => (await db()).souls.find(row => row.id === id)
-const screenshot = name => page.screenshot({path:output + '/' + name + '.jpg',animations:'disabled',quality:90})
+async function screenshot(name) {
+  await page.screenshot({path:output + '/' + name + '.jpg',animations:'disabled',quality:90})
+  if (name !== 'failed') assert(await page.evaluate(() =>
+    document.documentElement.scrollWidth <= window.innerWidth + 1), 'Horizontal page overflow at ' + name)
+}
 const component = id => page.locator('.equipment-wallet-item').filter({hasText:id})
 const itemButton = (id,name) => component(id).getByRole('button',{name,exact:typeof name === 'string'})
+const ownedSoul = () => page.locator('.portfolio-row').filter({has:page.getByText(soulId,{exact:true})})
 const inventory = id => page.getByRole('region',{name:'Soul wardrobe inventory'}).locator('.inline-item').filter({hasText:id})
 const delivery = () => page.getByRole('dialog').getByRole('region',{name:'Soul delivery',exact:true}).innerText()
 
@@ -85,9 +90,8 @@ async function openGear(id = soulId) {
 }
 async function reviewSoulList() {
   await go('/so/mine/souls')
-  const owned = page.locator('.portfolio-row').filter({has:page.getByText(soulId,{exact:true})})
-  await owned.getByRole('button',{name:'Manage',exact:true}).click()
-  await click('List Soul')
+  await ownedSoul().getByRole('button',{name:'Sell',exact:true}).click()
+  await page.getByRole('dialog',{name:'List Soul',exact:true}).waitFor()
   await field('Listing price (demo USDC)').fill('12.50')
   return delivery()
 }
@@ -165,7 +169,8 @@ try {
   assert(await inventory(stored).getByRole('button',{name:'Return to wallet',exact:true}).isDisabled())
   assert.equal((await soul()).equippedItems.gear,revoked)
 
-  await go(soulPath)
+  await go('/so/mine/souls')
+  await ownedSoul().getByRole('button',{name:'Manage listing',exact:true}).click()
   await click('Delist')
   await click('Continue to wallet review')
   receipts.delist = (await settle('Delist Soul')).id
@@ -194,7 +199,10 @@ try {
   assert.deepEqual(sale.payload.wardrobeDelivery,listing.payload.wardrobeDelivery)
   assert.deepEqual(sale.results.wardrobeDelivery,listing.payload.wardrobeDelivery)
 
-  await openGear()
+  await go('/so/mine/souls')
+  await ownedSoul().getByRole('button',{name:'Manage',exact:true}).click()
+  assert.equal(await page.getByTestId('detail-soul').textContent(),soulId)
+  await click('Open Wardrobe')
   await page.reload()
   await click('Gear slot')
   await component(revoked).getByText(/Equipped here|Worn/).waitFor()
@@ -258,6 +266,9 @@ try {
   await click('Continue to wallet review')
   receipts.revokedList = (await settle('List Component')).id
   await switchWallet('OC Owner')
+  await go(wardrobe)
+  await shown(/Connect the current owner/)
+  assert.equal(await button('Gear slot').count(),0)
   await go('/so/mine/components')
   for (const id of [retained,retrieved]) await shown(id)
   assert.equal(await page.getByText(stored,{exact:true}).count(),0)
