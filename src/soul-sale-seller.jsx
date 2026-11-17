@@ -11,7 +11,7 @@ export function SoulSellerCosts({ split, earnings, action, fee = .02, confirmed 
   </section>
   if (!split) return null
   return <section className="stack seller-sale-costs" aria-label="Price and fees">
-    <div className="seller-sale-total"><span>You receive when sold</span><strong>{currency(earnings?.total ?? split.seller)}</strong></div>
+    <div className="seller-sale-total"><span>{earnings ? 'You receive when sold' : 'Seller sale proceeds'}</span><strong>{currency(earnings?.total ?? split.seller)}</strong></div>
     <Meta rows={[[feeLabel,currency(fee)]]} />
     {!!earnings?.royalties && <p className="muted">Includes {currency(earnings.royalties)} in royalties paid to you.</p>}
     <details className="preview-detail"><summary>Sale fee breakdown</summary><Meta rows={[

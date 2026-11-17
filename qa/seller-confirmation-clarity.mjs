@@ -21,7 +21,14 @@ const click=(name,scope)=>button(name,scope).click()
 const field=name=>page.getByLabel(name,{exact:true}).first()
 const title=name=>page.getByRole('heading',{name,exact:true}).first().waitFor()
 const shot=async name=>{
+  await page.locator('.toast').waitFor({state:'hidden'}).catch(()=>{})
   await page.screenshot({path:output+'/'+name+'.png',animations:'disabled',fullPage:true})
+  if (name.endsWith('-listing')) {
+    const fees = before ? page.getByRole('dialog').getByText('Seller proceeds',{exact:true})
+      : page.getByRole('region',{name:'Price and fees'})
+    await fees.scrollIntoViewIfNeeded()
+    await page.screenshot({path:output+'/'+name+'-fees.png',animations:'disabled'})
+  }
 }
 const role=async name=>{
   await page.locator('.wallet-button').click()
