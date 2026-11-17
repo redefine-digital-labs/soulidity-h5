@@ -334,7 +334,7 @@ export function PackOffer({ id, market = false, targetId }) {
         {!app.state.connected ? <Button onClick={app.wallet}>Connect demo wallet</Button> : <>
           {selection && !target && <Notice variant="warning">{incorrectTarget}</Notice>}
           {!eligible.length ? <><Notice>Acquire or complete a compatible Soul before purchasing this Pack.</Notice>
-            <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion ?? 1)}>Open compatible Player</Button></>
+            <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion ?? 1) + '/' + pack.id}>Open compatible Player</Button></>
             : <Field label="Target Soul" options={[[ '', 'Choose your compatible Soul' ],...eligible.map(soul =>
               [soul.id,soul.name + ' · ' + soul.id + (soulPackPass(soul,id) ? ' · Pack owned' : '')])]} value={target?.id || ''} onChange={setSelection}/>}
           {soulPass && <><Meta rows={[[ 'Soul ID',target.id ],['Pack pass',soulPass.id]]} /><Button to={wardrobeLink(target)}>Open Soul wardrobe</Button></>}
