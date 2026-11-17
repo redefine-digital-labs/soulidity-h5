@@ -21,6 +21,15 @@
     "fourJourneyMapping": "recorded",
     "counterexamples": 26,
     "officialSourceReceived": true,
+    "frontendIncrementCheck": {
+      "evidence": "frontend-iteration-1/README.md",
+      "baselineCommit": "e8afd0a2193cf2c7c0a8a23c23f5f4db2a4b3bc2",
+      "candidateFrozen": false,
+      "testsPassed": 78,
+      "testsFailed": 0,
+      "sourceUnchangedDuringRun": true,
+      "scope": "Soul target selector, Wardrobe deep link and existing detail component regressions; mocked chain and wallet"
+    },
     "officialFrontendSdkContractCandidate": "being implemented by original responsible engineering chats",
     "candidateBrowserReplay": "awaiting built candidate",
     "disconnectedCurrentSiteUi": "market timeout and my-souls loading shell recorded",

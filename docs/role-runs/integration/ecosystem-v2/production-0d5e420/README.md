@@ -32,3 +32,5 @@ H5 的 setShowcase 校验当前持有者和持有 epoch，执行 Soul 买入时�
 当前交接未取得已配套新规则的正式候选提交、部署地址、当前链上对象集合或 unsigned 交易。无法从演示的 4.00、13.00、14.00 和 0.02 推导真实交易价格与 gas。逐笔执行单应由真实候选生成，注明 mainnet、A/B 发起地址、币种类型及精度、准确原子金额、目标与版本、依赖对象、gas 报价与预算、有效期、交易摘要及 dry-run 结果，然后交授权持有人签名。成功后在正式域名用原摘要查询交易 effects、余额变动和 A/B 对同一对象的冷刷新读回。 [Sui 模拟发布与费用说明](https://docs.sui.io/develop/publish-upgrade-packages/deploy)
 
 本次官网 HTTP 入口读回通过。Chrome 157 首次直接访问 /market 在 15 秒内未达到 DOMContentLoaded，重试收到 HTTP 200 后等待 main 超时；/my-souls 则读到页头和 Loading，实拍已人工核对，业务页尚未验证。现场留在 [浏览器读回](browser-readback.json) 与 [390px 实拍](my-souls-390.png)。正式候选浏览器验收继续实际验证渲染、四条业务和 320/390 px。 [当前工作状态](status.json)
+
+正式前端第一次入口增量已独立复核：Soul 目标选择器、衣柜直链和详情回归共 **78/78** 通过，六个输入文件在运行前后散列一致。该源码仍在实施，组件测试采用读取与钱包替身，四路径链上验收仍等待配套候选。见 [增量复核记录](frontend-iteration-1/README.md)。

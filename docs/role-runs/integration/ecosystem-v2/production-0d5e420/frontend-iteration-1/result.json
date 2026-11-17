@@ -1,0 +1,421 @@
+{
+  "success": true,
+  "numTotalTests": 78,
+  "numPassedTests": 78,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTotalTestSuites": 3,
+  "numPassedTestSuites": 3,
+  "startTime": 1794936388198,
+  "files": [
+    {
+      "name": "tests/new-web/browser-soul-detail-page.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "manual grant uses selected scopes and expiry; no mirror preflight or arbitrary revoke",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "a late grant resolve cannot clear or show errors in the replacement wallet form",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "a late grant reject cannot clear or show errors in the replacement wallet form",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "finishing an earlier grant preserves a changed draft (true) on the same wallet",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "finishing an earlier grant preserves a changed draft (false) on the same wallet",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "the original grant row exposes partial scope revocation and full revocation separately",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "owner pricing preserves exact USDC decimals and u64 duration, including explicit zero",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invalid pricing 1.0000001 never reaches a transaction",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invalid pricing 18446744073709.551616 never reaches a transaction",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invalid pricing -1 never reaches a transaction",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invalid pricing 1e6 never reaches a transaction",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "visitor sees the frozen complete quote before execute, and confirms that same plan",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "paid finite entry selects explicit renewal or a new purchase correctly",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "paid expired entry selects explicit renewal or a new purchase correctly",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "paid lifetime entry selects explicit renewal or a new purchase correctly",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "paid old-epoch entry selects explicit renewal or a new purchase correctly",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "access recovery survives content-tab changes and purchase Resume asks for the recorded quote",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "access recovery keeps the original SIGNING purchase query and export available",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "access recovery keeps the original SIGNED purchase query and export available",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "delayed quote failure after wallet identity change cannot appear on the new viewer",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "original detail renders chain-only dates/counts without fictitious grant history or invalid Date",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "content recovery stays visible across tabs and checks/exports the original receipt with no connected wallet",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "content recovery limits PREPARED to its valid explicit controls",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "content recovery limits SIGNING to its valid explicit controls",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "content recovery limits SIGNED to its valid explicit controls",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "content recovery limits SUCCEEDED to its valid explicit controls",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "content recovery limits FAILED to its valid explicit controls",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "content recovery limits CANCELLED to its valid explicit controls",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "purge recovery requires the original destructive confirmation and leaves failures available to retry",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "purge recovery does not close the confirmation when the adapter returns a pending checkpoint",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "retained receipts expose query/export but never a new write or cancellation",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "below-floor owner can actually open both reprice and delist modals",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "transient chain errors show verification failure and retry rather than asset absence",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "listed visitor gets a Buy action only when verified checkout is available=true",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "listed visitor gets a Buy action only when verified checkout is available=false",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "paid rows use chain-observation expiry and do not label unknown price as free/comp",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "opens the initial Soul document from Info without offering immutable body mutations",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows partial append availability on Memory, empty=false",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows partial append availability on Memory, empty=true",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "retains a cancelled memory draft and clears only confirmed success: false",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "retains a cancelled memory draft and clears only confirmed success: true",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "preserves the next memory draft typed while the previous append completes",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows successful empty memory only after reading it",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "cached wallet changes dispose decrypted memory without requiring an intervening loading render",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "original delete control handles a rejected mutation without losing the version",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "original set-active control handles a rejected mutation without losing the version",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "original clear-active control handles a rejected mutation without losing the version",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "original memory-delete control handles a rejected mutation without losing the version",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "missing encrypted envelopes are visibly pending and never suggest reminting",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows the original Open action for public sealed content without treating the hint as authority",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows the original Open action for paid sealed content without treating the hint as authority",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "same-address read-session changes immediately dispose plaintext rows",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "discarded MemoryRow cannot publish a late response and wipes its bytes",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "ordinary success URL cannot turn an unlisted chain asset into a listed success",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "ordinary listing receipt uses verified price, with an explicit below-floor caveat",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "renders separate import query, local restore and unfinished restore controls without invoking them on mount",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows the release blocker for an eligible Info read and disables the action",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows the release blocker for an eligible Memory read and disables the action",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows the release blocker for an eligible Persona Sprite read and disables the action",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "opens the original document on a historical Soul without exposing current-release writes",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "retains the content workbench for a listed owner while Market evidence is unavailable",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "verifies exact version-zero bytes in the owner browser for kind 0 without downloading",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "verifies exact version-zero bytes in the owner browser for kind 1 without downloading",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "tests/new-web/native-wardrobe-page.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "opens the one native equipment route regardless of obsolete provenance metadata: null",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "opens the one native equipment route regardless of obsolete provenance metadata: undefined",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "opens the one native equipment route regardless of obsolete provenance metadata: {\"animacraftVersion\":5,\"makerRoyaltyBps\":500}",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "keeps ordinary Soul tabs and never mounts an Animacraft equipment caller",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "cold-opens the exact Soul wardrobe from a Pack handoff and preserves other query parameters",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "ignores unavailable deep-linked tabs and resets the tab when the URL changes",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "unmounts equipment when navigation replaces the Soul with an ordinary one",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "shows native source and Soul creator royalties from verified observations, ignoring retired metadata",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "does not invent a Maker royalty from the Soul creator rate when its source is not verified",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "keeps ordinary creator and Collection royalties distinct without adding a native Maker royalty",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "does not use retired version flags to block the current verified listing journey",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "tests/new-web/soul-pack-target-selector.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "selects an exact compatible owned Soul and keeps another Soul’s Pass separate",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "masks the previous owner’s selection and Pass immediately after a wallet change",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "keeps incompatible releases out of choices and distinguishes partial discovery",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "keeps anonymous browsing and pending operations from selecting a purchase target",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    }
+  ],
+  "sourceUnchangedDuringRun": true
+}

@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-11-17T17:26:27.958915+00:00",
+  "source": "/Users/naoernue/Documents/ChatGPT/soulidity minimac/local-refactor/user-journey-delivery-20261017/j24-pack-production-20261117/source",
+  "baselineCommit": "e8afd0a2193cf2c7c0a8a23c23f5f4db2a4b3bc2",
+  "frozen": false,
+  "files": [
+    {
+      "path": "web/components/souls/soul-pack-target-selector.tsx",
+      "sha256": "ba91d68b6ab00ba1e80c7f72a2fd8cf2b6148efef6a8a956b1a250a11bdd8409",
+      "sha256After": "ba91d68b6ab00ba1e80c7f72a2fd8cf2b6148efef6a8a956b1a250a11bdd8409",
+      "unchangedDuringRun": true
+    },
+    {
+      "path": "web/app/souls/[id]/page.tsx",
+      "sha256": "66961171dc2e22cb2d1c8ac915c428b435e9e6bef1c08def090236f2f4dcf661",
+      "sha256After": "66961171dc2e22cb2d1c8ac915c428b435e9e6bef1c08def090236f2f4dcf661",
+      "unchangedDuringRun": true
+    },
+    {
+      "path": "tests/new-web/soul-pack-target-selector.test.tsx",
+      "sha256": "b4b495867370cb632e5a915107bbbe8693c8274d1d2ca963774b02a6c0cf30ca",
+      "sha256After": "b4b495867370cb632e5a915107bbbe8693c8274d1d2ca963774b02a6c0cf30ca",
+      "unchangedDuringRun": true
+    },
+    {
+      "path": "tests/new-web/native-wardrobe-page.test.tsx",
+      "sha256": "9b72b797236189903f3da1615407b10c104b51e820fe650a5f06e71c76590e8c",
+      "sha256After": "9b72b797236189903f3da1615407b10c104b51e820fe650a5f06e71c76590e8c",
+      "unchangedDuringRun": true
+    },
+    {
+      "path": "tests/new-web/browser-soul-detail-page.test.tsx",
+      "sha256": "642528eb858cc6d0aacfd4f956c9d94b235db0a50d10e2af74fdbdf51a9cca2e",
+      "sha256After": "642528eb858cc6d0aacfd4f956c9d94b235db0a50d10e2af74fdbdf51a9cca2e",
+      "unchangedDuringRun": true
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "ee9ab7e4f4e444dce78583ff359f4cac4855e22059c83d2ebe70b07aabab15bd",
+      "sha256After": "ee9ab7e4f4e444dce78583ff359f4cac4855e22059c83d2ebe70b07aabab15bd",
+      "unchangedDuringRun": true
+    }
+  ],
+  "finishedAt": "2026-11-17T17:26:52.651350+00:00",
+  "changedDuringRun": []
+}
