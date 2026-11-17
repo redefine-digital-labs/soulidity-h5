@@ -1,0 +1,11 @@
+{
+  "commit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+  "archiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+  "independentReadback": "17 role paths plus C03 and both directories verified",
+  "productionStatus": "outside the browser-local freeze",
+  "productEvidence": "product/results.json",
+  "retryEvidence": "import-retry/results.json",
+  "toolingIssue": "Independent runner startup omitted role 11 Git fixtures. Retest with the exact commit fixture passed on the same extracted archive.",
+  "navigationEvidence": "navigation/entry-checks.json",
+  "ecosystemEvidence": "ecosystem/results.json"
+}

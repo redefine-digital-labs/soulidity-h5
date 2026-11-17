@@ -29,7 +29,7 @@
 <header>
   <h1>Soulidity × Animacraft 独立验收</h1>
   <p id="counts" class="muted"></p>
-  <p>目录基线已核查。已收到的角色原型在对应情境下登记。新版 H5 待冻结。下方旧屏和旧入口用于对照。</p>
+  <p>目录基线已核查。已收到的角色原型在对应情境下登记。新版 H5 浏览器范围已复验，见验收交接。下方旧屏和旧入口用于对照。</p>
   <p><a href="./checklist-2026-11-17.md">53 项验收清单映射</a> · <a href="./handoff.md">验收交接</a> · <a href="./cases.md">新增子情境</a> · <a href="./coverage.json">覆盖数据</a></p>
 </header>
 <main class="layout">
@@ -51,7 +51,7 @@
 </main>
 <script type="application/json" id="data">{
   "schemaVersion": 1,
-  "state": "baseline-audited-awaiting-role-delivery-and-integration-freeze",
+  "state": "frozen-ecosystem-v2-independently-replayed-browser-scope",
   "atlas": {
     "commit": "0b3cfce9846f7b82834777f15490f33134bb15ab",
     "path": "docs/ecosystem-roles/角色原型清单.md"
@@ -73,12 +73,34 @@
     "independentReport": "https://github.com/redefine-digital-labs/soulidity-h5/blob/371c8d4f9a5ed3097ced85f75feb7dffc80d2911/docs/role-runs/owned-trade-follow-up-round-2.md",
     "navigationEvidence": "evidence/legacy-navigation/entry-checks.json"
   },
-  "candidate": null,
+  "candidate": {
+    "commit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+    "branch": "codex/ecosystem-v2-integration",
+    "buildCommand": "npm run build",
+    "origin": "http://127.0.0.1:8931/",
+    "entry": "/journeys/index.html",
+    "ecosystemEntry": "/journeys/ecosystem/index.html",
+    "fingerprints": {
+      "app": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+      "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+      "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+      "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+      "manifest": "a46b3573b2923739ec11e451c32507e83846fffe0f41ff906bb005665604cfe2",
+      "ecosystemEntry": "bb9201995a1f85e0e5b0d49bcec5b1df08d037a54c60dfba757c5a79a6e61efc",
+      "ecosystemCatalog": "b58af9cbeb37b8d9914ef8c371c3dabe13b7d56b4ee6f36a746650c55dbee64b"
+    },
+    "archiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+    "archiveFileCount": 350,
+    "catalogFileCount": 307,
+    "fixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+    "releaseScope": "browser-local candidate",
+    "secondRound": "pending independent review"
+  },
   "intake": {
     "integration": {
       "branch": "codex/ecosystem-v2-integration",
-      "lastObservedCommit": "7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f",
-      "state": "awaiting-frozen-ecosystem-v2-build",
+      "lastObservedCommit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+      "state": "frozen-ecosystem-v2-independently-replayed-browser-scope",
       "required": [
         "commit",
         "freeze package SHA-256",
@@ -88,14 +110,18 @@
       ],
       "lastObservedCommittedAppSha256": "3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7",
       "workingBuildAppSha256": "43788c478b5b85365226571a8653b23f71d32d0a5e9597f06e147005f223a27f",
-      "freezeEntry": null,
-      "freezeArtifact": null,
-      "freezeFixtures": null,
+      "freezeEntry": "http://127.0.0.1:8931/journeys/index.html",
+      "freezeArtifact": "evidence/frozen-7ff6408/freeze.json",
+      "freezeFixtures": {
+        "c03GitPath": "docs/role-runs/integration/ecosystem-v2/c03-legacy-fixture.json",
+        "sha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
+      },
       "developmentEntry": "http://127.0.0.1:8929/journeys/index.html",
       "workingFixture": {
         "path": "docs/role-runs/integration/ecosystem-v2/c03-legacy-fixture.json",
         "sha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
-      }
+      },
+      "independentReadback": "evidence/frozen-7ff6408/summary.json"
     },
     "localPrototype": {
       "productGit": "ffcd748dfe6721bc7f5cddc31fbca86c6624b7b5",
@@ -339,7 +365,7 @@
       "id": "C03",
       "sheetRow": 39,
       "roleScenarios": "I05.01、I03.04–05、M09.06、M17.07、W11 · 06/07/17",
-      "review": "已确认缺陷，迁入 ffcd748 后同 Product 显示 Revoked，却可重新发行和穿戴。待冻结修复回归。"
+      "review": "已确认缺陷，迁入 ffcd748 后同 Product 显示 Revoked，却可重新发行和穿戴。7ff6408 已复验旧装读回、合法卸下、禁新发及禁重装，兼容买家也受限。"
     },
     {
       "id": "C04",
@@ -441,7 +467,7 @@
       "id": "A02",
       "sheetRow": 56,
       "roleScenarios": "G06.01–02 · 集成/验收",
-      "review": "待新冻结入口、精确构建与可执行夹具。"
+      "review": "已收到 7ff6408 的固定入口、归档指纹与 C03 夹具，完成浏览器范围独立复跑。"
     },
     {
       "id": "A03",

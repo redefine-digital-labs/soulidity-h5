@@ -150,14 +150,14 @@ def main():
     assert len(base_rows) == 168
     coverage = {
         "schemaVersion": 1,
-        "state": "baseline-audited-awaiting-role-delivery-and-integration-freeze",
+        "state": intake["integration"]["state"],
         "atlas": {"commit": ATLAS_GIT, "path": "docs/ecosystem-roles/角色原型清单.md"},
         "historical": {
             **freeze, "environment": "simulated-h5",
             "independentReport": f"{REPO}/blob/{AUDIT_GIT}/docs/role-runs/owned-trade-follow-up-round-2.md",
             "navigationEvidence": "evidence/legacy-navigation/entry-checks.json",
         },
-        "candidate": None,
+        "candidate": load(HERE / intake["integration"]["freezeArtifact"]),
         "intake": intake,
         "checklistRows": checklist_rows,
         "counts": {

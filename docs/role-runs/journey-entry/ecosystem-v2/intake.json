@@ -1,8 +1,8 @@
 {
   "integration": {
     "branch": "codex/ecosystem-v2-integration",
-    "lastObservedCommit": "7ec8ccf563d8dc33e53a6f9ec73333f5277afd2f",
-    "state": "awaiting-frozen-ecosystem-v2-build",
+    "lastObservedCommit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+    "state": "frozen-ecosystem-v2-independently-replayed-browser-scope",
     "required": [
       "commit",
       "freeze package SHA-256",
@@ -12,14 +12,18 @@
     ],
     "lastObservedCommittedAppSha256": "3670ab3fd4b2c5100cecf62dc1166dfb6ac9630b1bf8451e8b02e4ec3a2c17f7",
     "workingBuildAppSha256": "43788c478b5b85365226571a8653b23f71d32d0a5e9597f06e147005f223a27f",
-    "freezeEntry": null,
-    "freezeArtifact": null,
-    "freezeFixtures": null,
+    "freezeEntry": "http://127.0.0.1:8931/journeys/index.html",
+    "freezeArtifact": "evidence/frozen-7ff6408/freeze.json",
+    "freezeFixtures": {
+      "c03GitPath": "docs/role-runs/integration/ecosystem-v2/c03-legacy-fixture.json",
+      "sha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
+    },
     "developmentEntry": "http://127.0.0.1:8929/journeys/index.html",
     "workingFixture": {
       "path": "docs/role-runs/integration/ecosystem-v2/c03-legacy-fixture.json",
       "sha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
-    }
+    },
+    "independentReadback": "evidence/frozen-7ff6408/summary.json"
   },
   "localPrototype": {
     "productGit": "ffcd748dfe6721bc7f5cddc31fbca86c6624b7b5",

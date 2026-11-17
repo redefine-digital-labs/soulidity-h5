@@ -79,3 +79,12 @@ C03 的模拟迁移先在旧版 UI 构造交易历史，只将测试 PNG 的地�
 以 18 和 09 双向回查为例，卖家提供同一挂牌的 Soul ID、价格与所有权代际。买家从角色入口核价、成交，经原回执打开 Owned / Manage，读取衣柜状态，随后切回卖家读原回执与收益。若买前改价、撤单或已签未知，按 G08.03、G09.01–04 查原请求与下一步。有效证据包括环境、钱包、对象、截图、前后归属和报价，随候选冻结更新。
 
 首轮独立抽查了 02 永久开启审核、05 同一上传 Soul 的穿戴、06 历史撤销→卸下→候选对照、17 同版本买家的限制和 18 Pack 附加状态。1440、390、320 三种宽度共 15 次打开，未见横向溢出或加载错误。原型用来核用户操作和画面。Drive 已回填 31 行，C03/R07 的第一轮与 A02 的第二轮标为阻塞。 [抽查结果](evidence/prototype-audit-2026-11-17/results.json) · [02 开启审核](evidence/prototype-audit-2026-11-17/02-uploader-390.png) · [18 附加状态](evidence/prototype-audit-2026-11-17/18-soul-seller-390.png)
+
+### 7ff6408 冻结 H5 第二轮结果
+
+归档 `a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181` 的 350 个文件和集成预览逐项一致，七项文件指纹及 Git 内 C03 夹具 SHA-256 匹配。独立浏览器走完 17 条可执行角色旅程及 C03，核 126 屏、46 个 H5 入口、14 处目录交接和生态入口 61 个情境。320、390、1440 均检查。19 项模型测试通过。11 导入首次运行时独立验收目录缺该角色的输入文件，补齐同提交的相应 fixtures 后，用同一归档新会话复跑通过，保留两次结果。 [冻结记录](evidence/frozen-7ff6408/freeze.json) · [独立归档读回](evidence/frozen-7ff6408/archive-readback.json) · [产品实测](evidence/frozen-7ff6408/product/results.json) · [导入补验](evidence/frozen-7ff6408/import-retry/results.json) · [入口实测](evidence/frozen-7ff6408/navigation/entry-checks.json) · [生态目录](evidence/frozen-7ff6408/ecosystem/results.json)
+
+- **C03 通过冻结 H5 验收。** 历史已装可读、可卸，原控制钱包禁新发行。转售后买方持原 ITEM-00105，在新建同源 V1 SOUL-00111 的匹配 Gear 槽仍禁止新装。新外部作者 J04 的正常发行与实穿同时通过。退役审批的未知回执、已有搭配应用以及生产谱系继续按 R07/U05 的细分条件取证。 [兼容买家](evidence/frozen-7ff6408/product/C03-compatible-new-holder-still-blocked.jpg) · [直接发行与装备](evidence/frozen-7ff6408/product/05-item-author-equipped.jpg)
+- **C01、C02、J02、J04 的冻结主线已实跑。** C01 由卖方已买、附加并穿戴开始，核双方报价、同一 Soul、Pass 与原 Item，并由买家刷新后穿戴可用样式。只购及附加未装的两种此前有 05c0cea 历史实测，尚需在本冻结包补验。C02 用同账本 V1/V2 精确对象，V2 Item 被拦，旧 V1 实装刷新成功。J02/J04 分别完成上传 Soul 后开与独立发行给兼容收件人，合并为一条自上传兼容来源的双向链仍需接续。 [C01 买家](evidence/frozen-7ff6408/product/C01-buyer-reopened-and-equipped.jpg) · [C02 V1 实装](evidence/frozen-7ff6408/product/C02-v1-soul-equipped-after-v2.jpg) · [J02 回执](evidence/frozen-7ff6408/product/02-uploader-outcome.png)
+
+生态目录的 61 个情境含设计和候选路径。本轮独立浏览器另实际验证 Q17 书签的添加、刷新、换钱包隔离与移除。受赠、外部客户端、Physical、生产交易、全部恢复边界及未实走的交接仍有各自行。A06 继续待验。

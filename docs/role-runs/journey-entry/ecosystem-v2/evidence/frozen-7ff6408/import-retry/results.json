@@ -1,0 +1,21 @@
+{
+  "origin": "http://127.0.0.1:18965/",
+  "fingerprints": {
+    "app": "1eb47e21e3342fa0444164341d677f826f571d22056e69fb73e7a25ee48fe6b4",
+    "theme": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae",
+    "entry": "e21547526e0767270f974cf9eefa207e351cb257aa7f00d2d88ac2b2f3a00a63",
+    "catalog": "a5b2aff397a0c5381d7f045a401e02e58062623e022fb56a2577b3fdff1a552c",
+    "manifest": "a46b3573b2923739ec11e451c32507e83846fffe0f41ff906bb005665604cfe2"
+  },
+  "results": [
+    {
+      "id": "11-oc-import",
+      "passed": true,
+      "entry": "/?journey=11-oc-import#/so/create/import",
+      "readback": {
+        "soul": "SOUL-00102"
+      }
+    }
+  ],
+  "faults": []
+}

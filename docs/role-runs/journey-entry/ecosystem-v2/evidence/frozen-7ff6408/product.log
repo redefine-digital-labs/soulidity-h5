@@ -1,0 +1,58 @@
+PASS 01-visitor {
+  setUp: 'SOUL-WAYFINDER',
+  inherited: 'SOUL-DEMO-PREVIEW',
+  owner: 'buyer'
+}
+PASS 02-uploader { soul: 'SOUL-00102', source: 'MAKER-00104' }
+PASS 03-maker {
+  maker: 'MAKER-TINY',
+  version: 2,
+  paidAccess: 'REQ-00102',
+  completedV2: 'SOUL-00104',
+  oldSoul: 'SOUL-DEMO-TINY',
+  oldSoulVersion: 1,
+  v1Pack: 'PACK-ARCHIVE',
+  v2Pack: 'PACK-00106',
+  versionItems: [ 'ITEM-00110', 'ITEM-00114' ],
+  privateReceipt: 'wallet-gated'
+}
+PASS 07-wearer { soulId: 'SOUL-DEMO-TINY' }
+PASS 05-item-author {
+  product: 'PRODUCT-00102',
+  item: 'ITEM-00104',
+  controller: 'buyer',
+  recipient: 'player'
+}
+PASS 04-player {
+  baseSoul: 'SOUL-00102',
+  expandedSoul: 'SOUL-00106',
+  pass: 'PASS-00104'
+}
+PASS 09-resale { stale: 'REQ-00101', current: 'REQ-00103', soul: 'SOUL-WAYFINDER' }
+PASS 08-pack-author { packId: 'PACK-00102', pass: 'PASS-00104', soul: 'SOUL-00106' }
+PASS 10-oc-grow { soul: 'SOUL-00102', source: 'MAKER-00109', loadout: 'LOOK-00112' }
+FAIL 11-oc-import ENOENT: no such file or directory, stat 'docs/role-runs/11-oc-import/fixtures/lantern-keeper-oc.json' http://127.0.0.1:18964/#/so/create/import
+PASS 12-nft-join { soul: 'SOUL-00102', nft: 'NFT-STARFARER-001' }
+PASS 13-collection-author { collectionId: 'COLL-00102', members: [ 'SOUL-00103', 'SOUL-00104' ] }
+PASS 16-content-reader { request: 'REQ-00101', soul: 'SOUL-WAYFINDER' }
+PASS 14-collection-right { right: 'COLL-ARCHIVE', withdrawn: 0.6 }
+PASS 15-memory-collaborator { soul: 'SOUL-WAYFINDER', memories: 2 }
+PASS 17-component-trader { item: 'ITEM-BODY-B', soul: 'SOUL-DEMO-TINY' }
+PASS 18-soul-seller {
+  soul: 'SOUL-DEMO-TINY',
+  item: 'ITEM-BODY-B',
+  pass: 'PASS-00102',
+  attachment: 'REQ-00103',
+  listing: 'REQ-00109',
+  sale: 'REQ-00110',
+  proceeds: 13.37
+}
+PASS C03 {
+  sourceGit: '05c0cea16454531ff5a633e914e33830e9aaf287',
+  productId: 'PRODUCT-00102',
+  itemId: 'ITEM-00105',
+  soulId: 'SOUL-DEMO-TINY',
+  revoke: 'REQ-00108',
+  receivingSoul: 'SOUL-00111',
+  sale: 'REQ-00113'
+}
