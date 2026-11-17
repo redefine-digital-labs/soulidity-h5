@@ -31,4 +31,4 @@ C03 单独新建浏览器上下文，载入冻结清单指定的旧账本。A �
 2. 在 `fa692e8` 源码目录使用相同制品的静态素材，确保脚本的 `dist/assets` 与独立 HTTP 归档一致。执行 `PREVIEW_URL=<归档的本地根地址> JOURNEY_QA_OUTPUT=<输出目录> node qa/journey-integrated.mjs 07-wearer 18-soul-seller C03`。本轮将解包目录链接为测试目录的 `dist`，以便脚本读取上传样例。
 3. 针对角色的试穿门禁，从 07 分支运行 `node qa/wardrobe-preview-frozen.mjs <归档的本地根地址> <app SHA-256> <输出目录> 390`，再以 320 重复。脚本拒绝指纹不同的构建。
 
-4. 对 B 重新使用原 Pack 时的余额做同样检查，可把 [附加断言补丁](c01-buyer-readback.patch) 用 `git apply --unidiff-zero` 应用于独立的 `fa692e8` 测试脚本，单跑 `18-soul-seller`。
+4. 对 B 重新使用原 Pack 时的余额做同样检查，可把 [附加断言补丁](c01-buyer-readback.patch) 用 `git apply --unidiff-zero -p0` 应用于独立的 `fa692e8` 测试脚本，单跑 `18-soul-seller`。
