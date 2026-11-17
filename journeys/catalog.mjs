@@ -2,6 +2,8 @@ const target = (file, extras = {}) => ({ image: 'round-3-prototypes/' + file, im
 const proposed = (file, extras = {}) => ({ image: "prototypes/" + file, imageKind: "target", ...extras })
 const observed = (image, extras = {}) => ({ image, imageKind: 'observed', ...extras })
 const baseline = (file, extras = {}) => ({ image: "screens/" + file, imageKind: "baseline", ...extras })
+const historic = (file, extras = {}) => ({ image:file, imageKind:'baseline', ...extras })
+const integrated = (file, extras = {}) => ({ image:'integration/' + file, imageKind:'observed', ...extras })
 const at = (route, routeNote, extras = {}) => ({ route, routeNote, ...extras })
 const role = (id, name, route, wallet, goal, steps) => ({ id, name, route, wallet, goal, steps })
 const step = (id, title, action, result, details = {}) => ({ id, title, action, result, ...details })
@@ -24,7 +26,7 @@ export const imageLabels = {
   observed: '当前 H5 实拍',
   pending: '画面待补',
 }
-export const verification = '画面标签区分当前 H5 实拍、目标画面和历史实跑。角色报告提供操作与证据。'
+export const verification = '画面标签区分当前 H5 实拍、目标画面和历史实跑。角色报告汇集各版本的证据。'
 
 export const roles = [
   role('01-visitor', '已连接钱包的访客', '/so/market', buyer,
@@ -61,16 +63,16 @@ export const roles = [
       step('v1-readback', '回到旧 Soul 核对 V1', '用 OC Owner 在 Owned 找到前面创建的 V1 Soul，点 Manage → Open Wardrobe。实际换一个槽后刷新。', '旧 Soul 仍读回原 Maker V1 和新装扮。', target('08-old-soul-v1-wardrobe.jpg', at('/so/mine', generated, { wallet: owner }))),
     ]),
   role('04-player', 'Player', player, owner,
-    '用已发布 Maker 制作并完成 OC。可在 Player 内加购兼容 Pack，使用扩展样式。', [
+    '用已发布 Maker 完成 OC。为已持有的兼容 Soul 单独购买付费 Pack，再到衣柜使用。', [
       step('license', '确认 Maker 版本与许可', '打开已发布版本，核对作者、用途和价格，再点 Start making。', 'Player 画布与所选版本一致。', target('02-v1-license.jpg', at(player, '此链接打开 TINY V1。若接自作者回执，保留回执里的版本。'))),
       step('base-style', '用 Maker 自带部件制作', '在 Components 选择部件和款式，核对画布效果。', '使用 Maker 自带部件即可继续 Complete。', baseline('d-01b-picker-initial.jpg', { image: 'round-3-screens/d-01b-picker-initial.jpg' })),
       step('identity', '填写身份与内容', '填写角色名、描述、Persona 和 Memory。', '重开同一版本后，草稿仍属于当前钱包。', target('04b-identity-and-content.jpg', at(player))),
       step('export', '导出与核对 Complete', '在 Export & Complete 预览当前搭配，可下载 PNG 或 Recipe，也可发起 Complete。', 'Complete 报价按当前选配计算。', observed('round-3-screens/base-complete.png', at(player))),
       step('receipt', '从原请求回执打开 OC', '依次确认存储和发行，再从原请求进入 My Souls。', '回执显示新 Soul 与 OC ID。', observed('round-3-screens/base-receipt.jpg', at('/requests', generated))),
       step('wardrobe', '为同一 OC 实际换装', '在 Owned 点新 Soul 的 Manage，在详情点 Open Wardrobe。换 Body 后刷新，再回看原成图。', '更换后的 Body 与原成图可分别读回。', target('07-same-oc-in-wardrobe.jpg', at('/so/mine', generated, { handoffs: [to('07-wearer', 'inventory', '装备持有人 · 在衣柜选槽', '保留当前钱包。在 Owned 对刚完成的 Soul 点 Manage，再从详情点 Open Wardrobe。', { route: '/so/mine' })] }))),
-      step('pack-locked', '可选 DLC · 查看扩展 Pack', '在 Player 打开 Expansion Packs，选择与当前 Maker 版本匹配的 Pack，查看样式和条款。', '能区分一次性加购费用和使用扩展样式时的 Complete 费用。', observed('round-3-screens/optional-pack.png', at(player))),
-      step('pack-buy', '可选 DLC · 加购并回到 Player', '在 Player 确认所选 Pack 的一次性购买，从回执返回当前 Maker 版本。', 'Pack pass 归当前钱包，原版本和已选部件保留。', observed('round-3-screens/pack-purchase.jpg', at(player))),
-      step('pack-style', '可选 DLC · 使用已购样式', '在同一 Player 的 Expansion Packs 找到已购 Pack，点 Show Pack Styles 并选中要用的样式，再继续 Complete。', '画布显示选中的样式，Complete 只按实际选用的 Pack 计算适用费用。', observed('round-3-screens/pack-style.jpg', at(player, '使用持有对应 pass 的钱包，并保留 Pack 的准确父版本。'))),
+      step('pack-locked', '在 Player 查看兼容 Pack', '在 Expansion Packs 打开精确 Maker 版本的 Pack，预览样式和条款。', '付费 Pack 等创建或取得兼容 Soul 后购买。', integrated('04-player-pack-preview.jpg', at(player))),
+      step('pack-buy', '为已持有的 Soul 购买付费 Pack', '在 Pack 详情选择确切 Soul ID，核对适配版本、价格和付款钱包，再确认。', 'Pass 绑定回执中的同一 Soul。', integrated('C01-purchase-receipt.jpg', at('/so/pack/PACK-ARCHIVE', '当前钱包须持有匹配版本的 Soul。'))),
+      step('pack-style', '在同一 Soul 的衣柜使用 Pack', '从回执点 Open Soul wardrobe，打开 Gear，选择并保存已购 Pack 的 Style。', '关闭重开后能读回同一 Soul 的 Pass 和穿戴效果。', integrated('04-player-outcome.png', at('/so/mine', '在 Owned 对购买回执里的同一 Soul 点 Manage。'))),
     ]),
   role('05-item-author', '装备作者', itemStudio, owner,
     '为已发布 Maker 的兼容槽位创建外部 Product，发布后由作者直接发行独立 Item。', [
@@ -86,26 +88,26 @@ export const roles = [
       step('receipt-wallet', '从收件钱包找到独立 Item', '在 Components 打开收件回执中的 Item，查看兼容 Soul。', 'ID 与发行回执一致，可进入适用部位。', target('01b-wallet-entry.png', at(components, '沿用发行回执中的收件钱包和 Item ID。', { wallet: 'OC Owner（或发行回执所示收件钱包）' }))),
       step('inventory', '选中目标槽与样式', '在同一个 Soul 打开 Gear，查看钱包组件和 Maker 样式，选 Item。', '已穿戴项、可选库存与拟穿戴样式可辨认。', target('02-inventory.png', at(wardrobe, '此链接打开演示 Starfarer。接自其他旅程时从对方的同一 Soul 进入。'))),
       step('try-on', '比较试穿前后', '试穿所选项，核对当前和候选外观。', '只改变候选预览，确认前保留现有装备。', target('03-try-on.png')),
-      step('review', '审核变更和费用', '核对变更槽、Item 与回钱包去向，再批准。', '保存请求对应同一 Soul 及选中的 Item。', target('04-review.png')),
+      step('review', '审核变更和费用', '核对变更槽、Item 与转入衣柜与取回去向，再批准。', '保存请求对应同一 Soul 及选中的 Item。', target('04-review.png')),
       step('equipped', '读回立绘与装备回执', '确认后重开衣柜，查槽、钱包行、立绘和交易回执。', '都指向同一个穿戴结果。', target('05-equipped.png')),
-      step('replace', '替换成第二件装备', '在同槽选第二件，复核前后 ID 并确认。', '新 Item 出现在槽和画布；旧 Item 返回钱包。', target('07-replaced.png')),
-      step('empty', '卸下后刷新核对空槽', '卸下 Gear 并确认，再刷新。', 'Gear 为空，固定层和其他槽保留，钱包仍持有卸下的装备。', target('09-empty.png')),
+      step('replace', '替换成第二件装备', '在同槽选第二件，复核前后 ID 并确认。', '新 Item 出现在槽和画布；旧 Item 留在衣柜收纳。', target('07-replaced.png')),
+      step('empty', '卸下后刷新核对空槽', '卸下 Gear 并确认，再刷新。', 'Gear 为空，固定层和其他槽保留，原 Item 留在衣柜收纳，仍可按规则取回钱包。', target('09-empty.png')),
     ]),
   role('08-pack-author', 'Pack 作者', '/ac/packs/MAKER-TINY', owner,
-    '为已发布 Maker 的兼容槽位制作可选 DLC，设定费用和配额并直接发布给玩家。', [
+    '为已发布 Maker 的兼容槽位创作 Pack，为精确版本设置一次性价格或免费规则。', [
       step('entry', '从已发布版本进入 Pack Studio', '使用已发布的 TINY V1，核对它的 Parts 和 Expansion Pack 入口。', '打开独立 Pack 项目，同时保留精确父版。', target('p01-maker-entry.jpg', at('/ac/packs/MAKER-TINY/v1'))),
       step('project', '确认父版本并选项目', '选 V1 和新建或继续的草稿。', '看到草稿 ID、尺寸和只读父版。', target('p02-parent-project.jpg', at('/ac/packs/MAKER-TINY/v1'))),
       step('artwork', '向既有 Parts 添加样式', '在 Gear 或 Body 上传匹配尺寸的 PNG，检查合成预览。', '重新打开草稿能找到同一 Style 和预览。', target('p03-artwork-preview.jpg', at('/ac/packs/MAKER-TINY/v1'))),
-      step('terms', '设定访问价、Complete 价和配额', '在条款页分开填访问、Complete 与配额，再复核。', '审核同时显示版本、样式数与实际条款。', target('p04-commerce.jpg')),
+      step('terms', '设定 Pack 价格或免费规则', '为付费 Pack 设置价格。免费及包含的 Pack 沿原 Complete 规则。', '审核同时显示版本、样式数与实际条款。', target('p04-commerce.jpg')),
       step('publish', '审核并发布精确 release', '核对项目和 V1 后分段确认；签后待查时回原请求。', '同一原请求生成一个可由玩家获取的 Pack release。', target('p05-publication-review.jpg')),
-      step('offer', '作者查看发布结果', '用作者钱包从回执打开发布的同一个 Pack，核对父版本和条款。', '记录 Pack release ID，交给 Player 从同一版本查看。', observed('round-3-screens/pack-published.jpg', at('/requests', '从作者的发布回执打开 Pack。', { handoffs: [to('04-player', 'pack-locked', 'Player · 查看兼容 DLC', '保留发布回执中的 Pack 和父版本。在该版本的 Player 打开 Expansion Packs。', { route: player, wallet: buyer })] }))),
+      step('offer', '作者查看发布结果', '用作者钱包从回执打开发布的同一个 Pack，核对父版本和条款。', '记录 Pack release ID，交给 Player 从同一版本查看。', observed('round-3-screens/pack-published.jpg', at('/requests', '从作者的发布回执打开 Pack。', { handoffs: [to('04-player', 'pack-locked', 'Player · 查看兼容 Pack', '保留发布回执中的 Pack 和父版本。在该版本的 Player 打开 Expansion Packs。', { route: player, wallet: buyer })] }))),
     ]),
   role('09-resale', 'Soul 买家', '/so/market', buyer,
     '查看市场挂牌，确认报价，买入并在 Owned 查到同一个 Soul。', [
       step('listing', '查看市场挂牌', '在 Market 打开已挂牌的 Soul，例如 TINY Wayfinder。', '详情显示同一个 Soul、当前持有人和挂牌价。', observed('round-3-screens/buyer-market.jpg')),
-      step('fresh-quote', '核对购买报价', '在所选 Soul 的详情点 Buy Soul，核对资产、价格和分账。价格变化后重新打开当前报价。', '准备的购买请求对应当前挂牌。', observed('round-3-screens/buyer-quote.jpg', at(wayfinder, '默认示例为 TINY Wayfinder。接自卖家时打开对方挂牌的同一个 Soul。'))),
+      step('fresh-quote', '核对购买报价', '从详情点 Buy Soul，核对价格、分账和交付清单，留意穿戴、收纳和已购 Pack。', '旧报价失效时从同一挂牌打开新报价。', integrated('C01-buyer-delivery.jpg', at(wayfinder, '默认 Wayfinder 尚无衣柜。接自卖家时打开交接中的同一 Soul。'))),
       step('delivery', '确认购买', '用 Market Buyer 签署当前购买请求，打开购买回执。', '回执确认交付同一个 Soul。', observed('round-3-screens/buyer-confirmed.jpg', at('/requests', '在当前买家钱包的 Saved requests 打开刚才的购买请求。'))),
-      step('wallets', '在 Owned 查收', '用 Market Buyer 打开 My Souls → Owned，核对买入的 Soul，点 Manage 查看详情。', '详情的 Soul ID 与购买回执一致，当前持有人为买家。', observed('round-3-screens/buyer-owned.jpg', at('/so/mine'))),
+      step('wallets', '在 Owned 查收同一 Soul', '用 Market Buyer 对成交回执中的 Soul 点 Manage。衣柜已开启时打开原衣柜，刷新核对当前穿戴、收纳和 Pack。', '可直接使用该 Soul 已买的 Pack。', integrated('C01-buyer-wardrobe-readback.jpg', at('/so/mine'))),
     ]),
   role('10-oc-grow', '自用 OC 养成者', '/so/create/create', owner,
     '为自己的同一个 Soul 配衣柜、反复换装并管理私有搭配，还能独立回看原图和维护角色内容。', [
@@ -195,16 +197,16 @@ export const roles = [
       step('inventory', '从自己的 Components 查看到账', '在买家钱包打开回执里的 Item，选择兼容 Soul。', 'Item 出现在当前钱包，版本相符且未挂牌的 Soul 才可选。', proposed('t04-wallet.png', at(components, generated, { handoffs: [to('07-wearer', 'receipt-wallet', '装备持有人 · 为兼容 Soul 选款', '保留 Market Buyer，进入本场景买家持有的 V2 Soul。', { wallet: buyer, route: components })] }))),
       step('style', '在匹配版本的 Gear 选样并穿戴', '从 Item 进入对应 Gear，选有效款式，试穿并确认。', '同一 Item ID 在当前槽和立绘可见，刷新能读回。', proposed('t05-style.png', at(components, generated))),
       step('equipped', '核对同一个 Item 的使用结果', '回衣柜确认 Item ID、Gear 和立绘，再回 Item 详情。', '当前装备和独立持有人分别能读回。', proposed('t06-equipped.png', at(components, generated))),
-      step('relist', '核对卸装影响并挂牌', '在 Item 详情核对占用 Soul、Gear、挂牌金额，再签署。', '确认后 Item 进入挂牌，旧 Soul 的该槽释放。', proposed('t07-list-review.png', at(components, generated))),
+      step('relist', '先取回钱包再挂牌', '回该 Soul 的衣柜，在库存点 Return to wallet。签完取回，再从钱包 Item 详情挂牌。', '取回时释放旧槽，挂牌时 Item 已在钱包。', proposed('t07-list-review.png', at(components, generated))),
       step('resold', '新买家买入并核对两边资产', '切 OC Owner 买同一 Item，再分别打开两个钱包。', 'Item 到新钱包；原 Soul 仍由 Market Buyer 持有。V2 Item 在 OC Owner 的 V1 衣柜不可穿。', proposed('t08-delivered.png', at('/so/market/components', generated, { wallet: owner + ' → ' + buyer }))),
     ]),
   role('18-soul-seller', 'Soul 卖家', starfarer, owner,
     '从持有人管理页挂牌、撤单和改价，完成成交后核对卖家收益。', [
-      step('manage', '检查准备出售的同一个 Soul', '以 OC Owner 从 Owned 打开 Starfarer，核对 Soul ID 和持有人。', '确认出售对象和当前持有人。', observed('screens/seller-soul.jpg')),
-      step('listing', '复核挂牌及卸装影响', '在 Owned 对 Starfarer 点 Sell。输入挂牌价，核对交付对象与挂牌后的装备变化，再继续钱包审核。', '签名前仍是原装扮，确认后挂单和卸装一起生效。', observed('screens/seller-listing.jpg', at('/so/mine', '使用 OC Owner，在 Owned 对未挂牌的 Starfarer 点 Sell。'))),
-      step('sign', '确认挂牌或取消审核', '在准备请求的钱包确认对象与费用。可先取消验证旧装扮仍在，再回原资产审核。', '成功后当前挂牌可买，Gear 与 Body 按实际卸装清单更新。', observed('screens/seller-sign.jpg', at('/requests', generated))),
-      step('delist', '验证撤单，再为成交重新挂牌', '用卖家钱包在 Owned 点 Manage listing → Delist。确认后返回 Owned 查看同一行。', '该 Soul 停止挂牌，Owned 行恢复 Sell。', observed('screens/seller-delist.jpg', at('/so/mine', '使用 OC Owner，在已挂牌的 Starfarer 行点 Manage listing。'))),
-      step('reprice', '改价并交给买家重新核价', '在 Owned 的挂牌行点 Manage listing → Change price，填写新价格并确认。', '新价格读回，旧买家报价失效。', observed('screens/seller-reprice.jpg', at('/so/mine', '使用 OC Owner，在已挂牌的 Starfarer 行点 Manage listing。', { handoffs: [to('09-resale', 'fresh-quote', 'Soul 买家 · 核对同一挂牌的新报价', '切 Market Buyer，保留同一 Soul ID，再开新的报价。', { route: starfarer, wallet: buyer })] }))),
-      step('settlement', '卖家核对成交收益', '切回 OC Owner，查看 Activity 中的成交收益。提取后从原请求及余额读回。', '可以核对成交收益和提取状态。', observed('screens/seller-proceeds.jpg', at('/so/mine/activity'))),
+      step('manage', '检查准备出售的同一个 Soul', '以 OC Owner 从 Owned 打开 Starfarer，核对 Soul ID 和持有人。', '确认出售对象和当前持有人。', historic('screens/seller-soul.jpg')),
+      step('listing', '挂牌前核对交付清单', '先从衣柜取回要保留的 Item，再在 Owned 点 Sell。核对当前穿戴、收纳和已购付费 Pack。', '挂牌后穿戴及收纳保留，同一份清单供买方核对。', integrated('C01-seller-delivery.jpg', at('/so/mine', '用 OC Owner 打开未挂牌的 Starfarer。'))),
+      step('sign', '确认挂牌或取消审核', '用准备请求的钱包确认对象、费用和交付清单。取消后可回同一资产继续。', '确认后挂牌可买，当前装备和衣柜资产保持原样。', integrated('C01-seller-delivery.jpg', at('/requests', generated))),
+      step('delist', '验证撤单，再为成交重新挂牌', '用卖家钱包在 Owned 点 Manage listing → Delist。确认后返回 Owned 查看同一行。', '该 Soul 停止挂牌，Owned 行恢复 Sell。', historic('screens/seller-delist.jpg', at('/so/mine', '使用 OC Owner，在已挂牌的 Starfarer 行点 Manage listing。'))),
+      step('reprice', '改价并交给买家重新核价', '在 Owned 的挂牌行点 Manage listing → Change price，填写新价格并确认。', '新价格读回，旧买家报价失效。', historic('screens/seller-reprice.jpg', at('/so/mine', '使用 OC Owner，在已挂牌的 Starfarer 行点 Manage listing。', { handoffs: [to('09-resale', 'fresh-quote', 'Soul 买家 · 核对同一挂牌的新报价', '切 Market Buyer，保留同一 Soul ID，再开新的报价。', { route: starfarer, wallet: buyer })] }))),
+      step('settlement', '卖家核对成交收益', '切回 OC Owner，查看 Activity 中的成交收益。提取后从原请求及余额读回。', '可以核对成交收益和提取状态。', historic('screens/seller-proceeds.jpg', at('/so/mine/activity'))),
     ]),
 ]

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
-import { itemCompatibility } from '../src/equipment.js'
+import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState, newSoul, wardrobeDelivery } from '../src/model.js'
+import { itemCompatibility, packUsableOnSoul } from '../src/equipment.js'
 
 const review = (state,kind,payload,steps) => makeRequest(state,{ key:kind,kind,title:kind,payload,phases:steps,returnTo:'/' })
 test('Collection resumes the saved batch without recreating issued members',() => {
@@ -90,37 +90,68 @@ test('Private uploaded source keeps the existing Soul identity and original cove
   assert.match(advance(s,lock,'confirm').error,/fixed in the base/)
   assert.equal(s.souls.find(a=>a.id===row.id).equipment.base,'one')
 })
-test('A signed Pack access request settles once and stays with the buying wallet',() => {
+function packPurchase(pack,soul) {
+  return { packId:pack.id,offerRev:pack.offerRev || 0, makerId:pack.makerId, makerVersion:pack.makerVersion,
+    soulId:soul.id, ownershipEpoch:soul.epoch, split:{price:pack.price} }
+}
+test('A signed paid Pack purchase settles once on the exact Soul and preserves old wallet receipts',() => {
   const s=initialState()
   const pack=s.packs[0]
+  const soul=s.souls[0]
+  const other=newSoul('SOUL-SECOND',{...soul,look:soul.original},'player')
+  s.souls.push(other)
+  s.entitlements['player/'+pack.id]={ id:'PASS-HISTORICAL', packId:pack.id, owner:'player' }
+  const purchase=packPurchase(pack,soul)
   s.role='buyer'
-  const id=review(s,'packAccess',{packId:pack.id,offerRev:0},[phase('Access',4,'packAccess')]).id
+  assert.throws(()=>review(s,'packAccess',purchase,[phase('Access',4,'packAccess')]),/held by the paying wallet/)
+  s.role='player'
+  assert.throws(()=>review(s,'packAccess',{...purchase,soulId:undefined},[phase('Access',4,'packAccess')]),/held by the paying wallet/)
+  assert.throws(()=>review(s,'packAccess',{...purchase,makerVersion:2},[phase('Access',4,'packAccess')]),/exact compatible Maker/)
+  const id=review(s,'packAccess',purchase,[phase('Access',4,'packAccess')]).id
   advance(s,id,'unknown')
-  assert.equal(s.balances.buyer,100)
+  assert.equal(s.balances.player,100)
   advance(s,id,'query')
   advance(s,id,'query')
-  assert.equal(s.balances.buyer,96)
+  assert.equal(s.balances.player,96)
   assert.equal(s.requests[0].receipts.length,1)
-  assert.equal(s.entitlements['buyer/'+pack.id].owner,'buyer')
-  assert.equal(s.entitlements['player/'+pack.id],undefined)
-  assert.equal(s.packUsage[pack.id],undefined)
+  assert.equal(s.souls[0].packPasses[pack.id].purchaseRequest,id)
+  assert.equal(s.entitlements['player/'+pack.id].id,'PASS-HISTORICAL')
+  assert.equal(packUsableOnSoul(s,'player',pack,s.souls.at(-1)),false)
+  advance(s,id,'archive')
+  assert.throws(()=>review(s,'packAccess',purchase,[phase('Access',4,'packAccess')]),/already has this Pack/)
 })
-test('Pack access does not apply equipment until that exact definition is attached',() => {
+test('A saved paid Pack quote cannot settle after an offer change or Soul transfer', () => {
   const s=initialState()
   const pack=s.packs[0]
   s.role='player'
-  s.entitlements['player/'+pack.id]=true
+  const soul=s.souls[0]
+  const steps=[phase('Access',4,'packAccess')]
+  const priceQuote=review(s,'packAccess',packPurchase(pack,soul),steps)
+  pack.offerRev=1
+  assert.match(advance(s,priceQuote.id,'confirm').error,/Pack quote changed/)
+  advance(s,priceQuote.id,'archive')
+  const ownerQuote=review(s,'packAccess',packPurchase(pack,soul),steps)
+  soul.owner='buyer'
+  soul.epoch++
+  assert.match(advance(s,ownerQuote.id,'confirm').error,/Ownership may have changed/)
+  assert.equal(s.balances.player,100)
+  assert.deepEqual(soul.packPasses,{})
+})
+
+test('Paid Pack style requires the exact Soul pass and is unavailable in Player Complete',() => {
+  const s=initialState()
+  const pack=s.packs[0]
+  s.role='player'
   const soul=s.souls[0]
   const pick={id:soul.id,epoch:soul.epoch,revision:soul.revision,look:{...soul.equipment,gear:pack.id}}
   const id=review(s,'equip',pick,[phase('Equip',.02,'equip')]).id
-  assert.match(advance(s,id,'confirm').error,/attach the eligible Pack/)
-  const attach=review(s,'attachPack',{id:soul.id,epoch:soul.epoch,packId:pack.id},[phase('Attach',.02,'attachPack')]).id
-  assert.equal(advance(s,attach,'confirm').status,'complete')
-  advance(s,id,'resume')
-  assert.match(advance(s,id,'confirm').error,/Equipment revision changed/)
+  assert.match(advance(s,id,'confirm').error,/eligible Pack/)
+  const purchase=review(s,'packAccess',packPurchase(pack,soul),[phase('Access',4,'packAccess')])
+  assert.equal(advance(s,purchase.id,'confirm').status,'complete')
+  assert.throws(()=>review(s,'complete',{selections:pick.look},[phase('Prepare',.04)]),/Complete the Soul first/)
   advance(s,id,'archive')
-  const latest=review(s,'equip',{...pick,revision:s.souls[0].revision},[phase('Equip',.02,'equip')]).id
-  assert.equal(advance(s,latest,'confirm').status,'complete')
+  const equipped=review(s,'equip',{...pick,revision:s.souls[0].revision},[phase('Equip',.02,'equip')])
+  assert.equal(advance(s,equipped.id,'confirm').status,'complete')
   assert.equal(s.souls[0].equipment.gear,pack.id)
   assert.equal(s.packUsage[pack.id],undefined)
 })
@@ -181,10 +212,9 @@ test('A compatible third-party Pack is published and purchasable immediately', (
   const pack = state.packs.find(row => row.id === published.results.packId)
   assert.equal(pack.status,'Published')
   assert.equal(pack.creator,'player')
-  state.role = 'buyer'
-  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev},[phase('Buy',4,'packAccess')])
+  const purchase = review(state,'packAccess',packPurchase(pack,state.souls[0]),[phase('Buy',4,'packAccess')])
   assert.equal(advance(state,purchase.id,'confirm').status,'complete')
-  assert.equal(state.entitlements['buyer/' + pack.id].owner,'buyer')
+  assert.equal(state.souls[0].packPasses[pack.id].soulId,state.souls[0].id)
 })
 
 test('Saved approval requests retire without fees and legacy revocation still gates issuance and placement', () => {
@@ -250,19 +280,19 @@ test('An unknown signed equipment change blocks an overlapping sale until origin
   s.role='player'
   const a=s.souls[0]
   const eq=review(s,'equip',{id:a.id,epoch:a.epoch,revision:a.revision,look:{...a.equipment,gear:'b'}},[phase('Equip',.02,'equip')]).id
-  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev,equipmentRevision:a.revision,ownershipEpoch:a.epoch}
+  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev,wardrobeDelivery:wardrobeDelivery(s,a)}
   const sale=review(s,'list',quote,[phase('List',.02,'list')]).id
   advance(s,eq,'unknown')
   assert.throws(()=>advance(s,sale,'confirm'),/Query the original request/)
   assert.equal(advance(s,eq,'query').status,'complete')
-  assert.equal(advance(s,sale,'confirm').errorCode,'STALE_EQUIPMENT_QUOTE')
+  assert.match(advance(s,sale,'confirm').error,/wardrobe delivery changed/)
   assert.equal(s.souls[0].equipment.gear,'b')
   assert.equal(s.souls[0].price,null)
   advance(s,sale,'archive')
-  const fresh=review(s,'list',{...quote,equipmentRevision:s.souls[0].revision},[phase('List',.02,'list')]).id
+  const fresh=review(s,'list',{...quote,wardrobeDelivery:wardrobeDelivery(s,s.souls[0])},[phase('List',.02,'list')]).id
   assert.equal(advance(s,fresh,'confirm').status,'complete')
   assert.equal(s.souls[0].equipment.face,'default')
-  assert.equal(s.souls[0].equipment.gear,'none')
+  assert.equal(s.souls[0].equipment.gear,'b')
   assert(s.souls[0].original)
 })
 
@@ -350,7 +380,7 @@ test('Wardrobe custody blocks stale standalone listing and purchase without char
   item.price = null
   const listing = review(state,'list',{ id:item.id,type:'item',marketRev:item.marketRev,price:5 },[phase('List Component',.02,'list')])
   item.wardrobeSoulId = soul.id
-  assert.match(advance(state,listing.id,'confirm').error,/Return this Component/)
+  assert.match(advance(state,listing.id,'confirm').error,/Return this Item/)
   assert.equal(item.price,null)
   assert.equal(state.balances.creator,100)
 
@@ -360,7 +390,7 @@ test('Wardrobe custody blocks stale standalone listing and purchase without char
   const purchase = review(state,'buy',{ id:item.id,type:'item',seller:item.owner,marketRev:item.marketRev,price:item.price },[phase('Buy Component',5,'buy')])
   assert.equal(advance(state,purchase.id,'unknown').status,'unknown')
   item.wardrobeSoulId = soul.id
-  assert.match(advance(state,purchase.id,'query').error,/Return this Component/)
+  assert.match(advance(state,purchase.id,'query').error,/Return this Item/)
   assert.equal(item.owner,'creator')
   assert.equal(state.balances.buyer,100)
   assert.equal(state.activities.length,0)

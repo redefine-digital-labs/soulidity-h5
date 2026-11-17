@@ -1,4 +1,6 @@
-# 双站 H5 与生态接续 · 2026-11-17
+# 双站 H5 与生态接续
+
+当前候选以正式 Pack 规则为准。逐屏、状态和本轮复验命令见 [付费 Pack、衣柜与 Soul 交割](soul-pack/README.md)。以下保留 7ff6408 的历史交接与首轮、二审来源。
 
 [验收清单映射](coverage.md) · [19 个任务输入的 Git 固定版本](intake.json) · [冻结记录](freeze.json)
 
