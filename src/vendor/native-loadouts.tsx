@@ -139,13 +139,13 @@ function LoadoutControls({ snapshot, blocked = false, canApply, onApply, actions
       {selected && <div className="space-y-2 rounded-xl border border-[var(--border-soft)] p-3" aria-label="Saved loadout details">
         <h5 className="break-words text-sm font-semibold">{selected.name}</h5>
         <p className="text-xs text-muted">Saved equipment revision {selected.content.capturedEquipmentRevision}. These references are not applied to current equipment.</p>
-        <p className="text-xs text-muted">Apply all slots in one wallet transaction. Current access and component availability are checked before signing; an empty loadout removes all equipment selections.</p>
+        <p className="text-xs text-muted">Try this saved outfit in preview first. Wear and save confirms the change in a wallet review. Current access and equipment availability are checked before saving.</p>
         <Button disabled={locked || !canApply || !snapshot.equipment || snapshot.listed}
           onClick={() => {
             if (locked || !canApply || !snapshot.equipment || snapshot.listed) return
             void invoke(() => onApply(structuredClone(selected.content)))
-          }}>Apply to Soul</Button>
-        {!snapshot.release.writesEnabled && <p className="text-xs text-muted">Applying is disabled until the complete release is accepted. Saved loadouts remain available.</p>}
+          }}>Try on saved outfit</Button>
+        {!snapshot.release.writesEnabled && <p className="text-xs text-muted">Trying on is disabled until the complete release is accepted. Saved loadouts remain available.</p>}
         <ol className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
           {selected.content.slots.map((slot, position) => <li key={position} className="min-w-0 rounded-lg border border-[var(--border-soft)] p-2 text-xs">
             <p className="font-semibold">Slot {position + 1}{slot === null ? ' · Empty' : ''}</p>
