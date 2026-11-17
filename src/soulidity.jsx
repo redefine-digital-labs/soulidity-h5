@@ -17,17 +17,18 @@ import { equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, itemC
 function Tabs({ values, active, onChange }) {
   return <TabStrip className="product-tabs" tabs={values.map(([id,label]) => ({ id,label }))} activeId={active} onChange={onChange} />
 }
-function AssetTile({ asset, type, badge, children }) {
-  return <Tile to={assetRoute(type,asset.id)} src={asset.cover} title={asset.name} subtitle={asset.description || asset.id} badge={badge || typeLabel[type]}>
-    <span className="asset-caption">{asset.price != null ? <strong>{currency(asset.price)}</strong> : <code>{asset.id}</code>}</span>{children || <Link className="small-link" to={assetRoute(type,asset.id)}>View <ChevronRight size={14}/></Link>}
+function AssetTile({ asset, type, badge, children, to = assetRoute(type,asset.id) }) {
+  return <Tile to={to} src={asset.cover} title={asset.name} subtitle={asset.description || asset.id} badge={badge || typeLabel[type]}>
+    <span className="asset-caption">{asset.price != null ? <strong>{currency(asset.price)}</strong> : <code>{asset.id}</code>}</span>{children || <Link className="small-link" to={to}>View <ChevronRight size={14}/></Link>}
   </Tile>
 }
 const marketTabs = [['souls','Souls'],['collections','Collections'],['components','Components'],['packs','Packs']]
 const marketTypes = { souls: 'soul', collections: 'collection', components: 'item', packs:'pack' }
-export function Market({ section }) {
+export function Market({ section, packId }) {
   const app = useApp()
   const tab = marketTypes[section] ? section : 'souls'
   const type = marketTypes[tab]
+  const returnPack = tab === 'souls' && app.state.packs.find(pack => pack.id === packId && isPaidPack(pack))
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState('Newest')
   const [filters, showFilters] = useState(false)
@@ -36,6 +37,7 @@ export function Market({ section }) {
   const max = filter.max ? +filter.max : Infinity
   const set = (k,v) => setFilter(s => ({ ...s,[k]:v }))
   const matching = app.state[tab === 'components' ? 'items' : tab].filter(a => a.price != null && (tab !== 'packs' || a.status === 'Published' && !a.offerPaused) &&
+    (!returnPack || soulPackCompatible(returnPack,a)) &&
     a.price >= min && a.price <= max && (!filter.creator || a.creator === filter.creator) && (!filter.origin || tab !== 'souls' || a.origin === filter.origin) &&
     [a.name,a.description,a.tags,a.type,a.id].some(s => s?.toLowerCase().includes(search.trim().toLowerCase())))
   if (sort !== 'Newest') matching.sort((a,b) => sort === 'Lowest price' ? a.price-b.price : b.price-a.price)
@@ -55,7 +57,8 @@ export function Market({ section }) {
     {tab === 'collections' && <Notice>Collection Right listings transfer royalty rights. Individual member Souls have their own listings.</Notice>}
     {tab === 'components' && <Notice>Standalone Components deliver to the buyer wallet. Equipment is managed separately on a compatible Soul.</Notice>}
     {tab === 'packs' && <Notice>Buy a paid Pack for a compatible Soul you already own. It follows that Soul when sold. Free and included Packs follow their own access rules.</Notice>}
-    <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} />)}</div>
+    {returnPack && <Notice>These Souls support {returnPack.name}. Buy a Soul, then continue from its receipt to purchase the Pack separately. <Link to={'/so/pack/' + returnPack.id}>Return to Pack</Link></Notice>}
+    <div className="tiles">{matching.map(a => type === 'pack' ? <Tile key={a.id} to={'/so/pack/' + a.id} title={a.name} subtitle={a.description} badge={a.price ? currency(a.price) : a.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included' : 'Free claim'} /> : <AssetTile key={a.id} asset={a} type={type} badge={a.type} to={returnPack ? '/so/soul/' + a.id + '/info/' + returnPack.id : undefined} />)}</div>
     {!matching.length && <section className="panel empty"><Search size={25}/><h3>No matching listings</h3><p>Change the search or filters to see other assets.</p></section>}
   </main>
 }
@@ -215,7 +218,7 @@ async function saveReference(ref, name, flash, allowed = () => true) {
     download(name,file)
   } catch(e) { flash(e.message) }
 }
-export function SoulDetail({ id, section }) {
+export function SoulDetail({ id, section, packId }) {
   const app = useApp()
   const s = ownerAsset(app.state,'soul',id)
   const previewPanel = useRef(null)
@@ -224,6 +227,7 @@ export function SoulDetail({ id, section }) {
   const owner = app.state.connected && app.state.role === s?.owner
   const bound = makerRelease(app.state,s?.makerId,s?.makerVersion)
   const showcase = showcaseSource(app.state,s)
+  const returnPack = app.state.packs.find(pack => pack.id === packId && isPaidPack(pack) && soulPackCompatible(pack,s))
   const showcaseOpen = s?.showcaseOpen === true
   const canTry = showcase && showcaseOpen && s.price != null
     && (!Number(showcase.accessFee) || app.state.connected && makerAccess(app.state,app.state.role,s.makerId,s.makerVersion))
@@ -243,7 +247,8 @@ export function SoulDetail({ id, section }) {
   const latestVersion = bound?.maker.versions.at(-1)?.number
   const showcaseBadge = <Badge color={showcaseOpen ? 'teal' : 'muted'}>{showcaseOpen ? 'Showcase open' : 'Showcase closed'}</Badge>
   return <main className="wrap">
-    <Back to={owner ? '/so/mine' : '/so/market'}>{owner ? 'My Souls' : 'Market'}</Back>
+    <Back to={returnPack ? '/so/market/souls/' + returnPack.id : owner ? '/so/mine' : '/so/market'}>{owner ? 'My Souls' : 'Market'}</Back>
+    {returnPack && <Notice>This Soul supports {returnPack.name}. After purchase, continue from the receipt to choose this Soul for the Pack. <Link to={'/so/pack/' + returnPack.id}>Return to Pack</Link></Notice>}
     <section className="panel asset-head"><Art src={s.cover} alt={s.name + ' original artwork'} />
       <div className="stack"><Row><Badge color="teal">{s.origin}</Badge><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Wardrobe not enabled'}</Badge>{tab !== 'wardrobe' && s.original && (owner || s.price != null) && showcaseBadge}{s.activeSprite && <Badge color="success">Active Sprite</Badge>}{s.collectionId && <Link className="small-link" to={'/so/collection/' + s.collectionId}>Collection member <ChevronRight size={13}/></Link>}</Row>
         <h1>{s.name}</h1><p>{s.description}</p><Meta rows={[[ 'Soul ID',<code data-testid="detail-soul">{s.id}</code> ],['OC ID',s.ocId],['Current owner',roles[s.owner].name]]} />
@@ -265,7 +270,7 @@ export function SoulDetail({ id, section }) {
         </div>
       </div>
     </section>
-    <Tabs values={soulTabs} active={tab} onChange={t => app.nav('/so/soul/' + s.id + '/' + t)} />
+    <Tabs values={soulTabs} active={tab} onChange={t => app.nav('/so/soul/' + s.id + '/' + t + (returnPack ? '/' + returnPack.id : ''))} />
     <section ref={previewPanel} className={'panel stack' + (preview && tab === 'wardrobe' ? ' wardrobe-preview-panel' : '')} key={s.id + '/' + app.state.role + '/' + s.epoch + '/' + tab}>
       {tab === 'info' && <>
         <h2>Origin and identity</h2>
