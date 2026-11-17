@@ -1,0 +1,119 @@
+{
+  "source": "2cb28ef7a169e3d638ba0b4db187837d908f6d87",
+  "patched": true,
+  "chrome": "157.0.8103.79",
+  "fingerprints": {
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "app.js": "860aac4e9453ae226c2f86774f91cd809c0bafdda42ea7625b73ea382e46d4d6",
+    "theme.css": "ce8ed98bf032387711eb2cae32766eb33f4821af6ede5f6358364d52b02e73ae"
+  },
+  "cases": {
+    "gates": {
+      "cold": "Maker Creator",
+      "sourceOffer": "/so/pack/PACK-ARCHIVE",
+      "noSoulWallet": "Market Buyer",
+      "holderWallet": "OC Owner",
+      "protectedTarget": "SOUL-DEMO-TINY",
+      "ownerDraft": "REQ-00101",
+      "approvalCount": 0
+    },
+    "create": {
+      "attachment": "REQ-00105",
+      "equipment": "PACK-ARCHIVE",
+      "equipmentRevision": 4,
+      "wallet": "Market Buyer",
+      "complete": "REQ-00101",
+      "soul": "SOUL-00102",
+      "packPurchase": {
+        "pass": "PASS-00104",
+        "request": "REQ-00103"
+      },
+      "automaticReturn": true
+    },
+    "acquire": {
+      "wallet": "Market Buyer",
+      "previousHolder": "Maker Creator",
+      "sale": "REQ-00101",
+      "soul": "SOUL-DEMO-PREVIEW",
+      "packPurchase": {
+        "pass": "PASS-00103",
+        "request": "REQ-00102"
+      },
+      "oldOwnerGated": true,
+      "otherWalletOnlyOffered": "SOUL-DEMO-TINY"
+    }
+  },
+  "screens": {
+    "01-disconnected.jpg": {
+      "sha256": "1068ae01be8948ec53ef4e7ceb89ee41d632045899e4b180aa5a3551e119bc37",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "02-no-compatible.jpg": {
+      "sha256": "c48e4b685a1699e002bf2212af0014c5697678a627f82bfaabbf1fe1bca29d72",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "03-not-current-holder.jpg": {
+      "sha256": "9ae1283202d2db5edb81676246d8b236b150efaf311eaca7549eb7d8a422bea1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "04-created-receipt.jpg": {
+      "sha256": "98e3cbdfa468b2b92a1105a176b9d4640332a9aa13411e48f0bf523de43846d0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "05-created-selected.jpg": {
+      "sha256": "8569a0d6c925bc1f54918c3da9da96736cd1975900794ad00f33b8ef44e5d00c",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "06-review-SOUL-00102.jpg": {
+      "sha256": "b114043bc41645ff33c396fb9d30a5f587f9872d10fd42c9e300e49ee15d5c42",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "09-equipped-after-refresh.jpg": {
+      "sha256": "ff3a9bf7e319b3acac4d294ea9364e665281e2b83fede94cfdc52b8ef7d3fc68",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "07-acquired-selected.jpg": {
+      "sha256": "beb28daf7d4c903acf25e7fb7614ebb90ab3c804cb0e4bcc93b3b80ae26a9ca7",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "06-review-SOUL-DEMO-PREVIEW.jpg": {
+      "sha256": "a5379c966b61387e57d8712a0a97f020627b4920743ece880a1c6fd5424ee417",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "08-former-holder.jpg": {
+      "sha256": "c080aefecb5b6813d36c2ca1eee79dd7007c9d565b495118651cdd455f8ef001",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  },
+  "errors": []
+}

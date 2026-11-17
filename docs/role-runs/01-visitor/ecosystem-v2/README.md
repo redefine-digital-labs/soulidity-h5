@@ -4,6 +4,9 @@
 
 [可点原型](prototype.html) · [验收清单与覆盖矩阵](coverage.md) · [后续责任与验收条件](handoff.md)
 
+
+新版付费 Pack 的访客门禁、创建和接收接续见 [Pack 购买前置](pack-entry/README.md)。
+
 ## 构建与环境
 
 | 项目 | 实测值 |

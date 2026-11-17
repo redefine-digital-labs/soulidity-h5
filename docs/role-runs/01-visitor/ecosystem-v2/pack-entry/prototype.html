@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>访客购买 Pack · Soulidity</title>
+<style>
+:root{color-scheme:dark;background:#100c20;color:#f4effa;font:16px/1.55 system-ui,sans-serif}
+body{margin:0}
+header{background:#100d1f;border-bottom:1px solid #45307a;padding:1rem}
+header div,main{max-width:1080px;margin:auto}
+header strong{color:#cb9cf5} main{padding:1rem 1rem 4rem}
+nav,.actions{display:flex;flex-wrap:wrap;gap:.55rem}
+a{color:#d8b1ff}
+nav a,.actions a,button{padding:.48rem .75rem;border:1px solid #6741a4;border-radius:.5rem;background:#1e143a;color:#f5eeff;font:inherit;text-decoration:none}
+nav a[aria-current="step"],.actions a:first-child,button.primary{background:#6631bc}
+a:focus-visible,button:focus-visible{outline:3px solid #e0bbff;outline-offset:3px}
+.scene{display:none;margin-top:1.5rem}
+.scene.active,.scene:target{display:block}
+.scene h2{margin-bottom:.4rem}
+.scene p{margin:.5rem 0 1rem;color:#d5c9e1}
+.capture img{display:block;width:100%;height:auto;border:1px solid #45307a;border-radius:.65rem;box-sizing:border-box}
+.actions{margin-top:1rem}
+.panel{max-width:38rem;border:1px solid #68409c;background:#1f153a;padding:1.2rem;border-radius:.75rem}
+.panel h3{margin:.1rem 0 .55rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.1rem} dd{margin:0;color:#e2c5ff}
+[hidden]{display:none!important}
+</style>
+<header><div><strong>Soulidity</strong> · 访客购买 Pack</div></header>
+<main>
+<h1>找到可购买 Pack 的 Soul</h1>
+<p>从 Pack 详情选择创建或市场接收。画面来自 Pack 作者候选和访客隔离补丁。</p>
+<nav aria-label="路径"><a href="#visitor">未连接</a><a href="#empty">无兼容 Soul</a><a href="#wrong">其他钱包的 Soul</a><a href="#created">创建后接续</a><a href="#acquired">接收后接续</a></nav>
+<section class="scene" id="visitor" tabindex="-1" hidden>
+<h2>未连接</h2><p>可读 Pack 的版本、部位、样式与价格。购买前先连接钱包。关闭钱包选择会留在当前 Pack。</p>
+<a class="capture" href="source/01-disconnected.jpg"><img src="source/01-disconnected.jpg" alt="未连接" loading="lazy"></a>
+<div class="actions"><a href="#empty">连接 Market Buyer</a></div>
+</section>
+<section class="scene" id="empty" tabindex="-1" hidden>
+<h2>当前钱包没有兼容 Soul</h2><p>当前钱包没有货品所需的 Maker V1、可用 Gear 槽和已开启衣柜的 Soul。可从对应 Player 创建，或在市场取得符合这些条件的 Soul。</p>
+<a class="capture" href="source/02-no-compatible.jpg"><img src="source/02-no-compatible.jpg" alt="当前钱包没有兼容 Soul" loading="lazy"></a>
+<div class="actions"><a href="#created">创建兼容 Soul</a><a href="#acquired">从市场取得兼容 Soul</a><a href="#wrong">打开其他钱包的 Soul 链接</a></div>
+</section>
+<section class="scene" id="wrong" tabindex="-1" hidden>
+<h2>目标 Soul 对当前钱包不可用</h2><p>隔离补丁实拍。目标不属于当前钱包或与版本不符时给出说明。换到当前持有人后，原位置会重新核对。</p>
+<a class="capture" href="patch/03-not-current-holder.jpg"><img src="patch/03-not-current-holder.jpg" alt="目标 Soul 对当前钱包不可用" loading="lazy"></a>
+<div class="actions"><a href="#empty">选择当前钱包已有的兼容 Soul</a><a href="#visitor">回到公开 Pack</a></div>
+</section>
+<section class="scene" id="created" tabindex="-1" hidden>
+<h2>Player 完成并收到 Soul</h2><p>隔离补丁实拍。已创建 SOUL-00102，回执上有返回原 Pack 的入口。</p>
+<a class="capture" href="patch/04-created-receipt.jpg"><img src="patch/04-created-receipt.jpg" alt="Player 完成并收到 Soul" loading="lazy"></a>
+<div class="actions"><a href="#buy-created">Continue to Pack offer</a></div>
+</section>
+<section class="scene" id="buy-created" tabindex="-1" hidden>
+<h2>为刚创建的同一 Soul 单独付款</h2><p>保持同一 Soul ID、Pack 与 Maker V1。复核 4.00 demo USDC，取消可从原目标继续，确认后才产生绑定。</p>
+<a class="capture" href="patch/06-review-SOUL-00102.jpg"><img src="patch/06-review-SOUL-00102.jpg" alt="为刚创建的同一 Soul 单独付款" loading="lazy"></a>
+<div class="actions"><a href="#equipped">模拟确认并查看实装</a><a href="#created">返回创建回执</a></div>
+</section>
+<section class="scene" id="equipped" tabindex="-1" hidden>
+<h2>衣柜刷新后读回 Pack Gear</h2><p>同一 Soul 在 Pack 独立付款后进入衣柜，附加并应用 Gear，刷新仍带有同一 Pack 资产和当前选用。</p>
+<a class="capture" href="patch/09-equipped-after-refresh.jpg"><img src="patch/09-equipped-after-refresh.jpg" alt="衣柜刷新后读回 Pack Gear" loading="lazy"></a>
+<div class="actions"><a href="#visitor">回到公开 Pack</a></div>
+</section>
+<section class="scene" id="acquired" tabindex="-1" hidden>
+<h2>市场买入并通过 Manage 继续</h2><p>角色市场示例为 TINY Trail Scout。收到 SOUL-DEMO-PREVIEW 后进入其已启用衣柜，再从 Pack access 打开同一 Pack。</p>
+<a class="capture" href="source/07-acquired-selected.jpg"><img src="source/07-acquired-selected.jpg" alt="市场买入并通过 Manage 继续" loading="lazy"></a>
+<div class="actions"><a href="#buy-acquired">核对新持有人的报价</a></div>
+</section>
+<section class="scene" id="buy-acquired" tabindex="-1" hidden>
+<h2>为接手的同一 Soul 单独付款</h2><p>审核显示 SOUL-DEMO-PREVIEW 与相符的 Maker V1。付款为这一只 Soul 单独产生 Pass。</p>
+<a class="capture" href="source/06-review-SOUL-DEMO-PREVIEW.jpg"><img src="source/06-review-SOUL-DEMO-PREVIEW.jpg" alt="为接手的同一 Soul 单独付款" loading="lazy"></a>
+<div class="actions"><a href="#seller">切回原持有人</a></div>
+</section>
+<section class="scene" id="seller" tabindex="-1" hidden>
+<h2>原持有人重开旧链接</h2><p>切回 Maker Creator 后，原 Soul 的衣柜拦截，旧的 Pack 目标不可再进入审核。</p>
+<a class="capture" href="source/08-former-holder.jpg"><img src="source/08-former-holder.jpg" alt="原持有人重开旧链接" loading="lazy"></a>
+<div class="actions"><a href="#visitor">回到公开 Pack</a></div>
+</section>
+<p><a href="README.md">实测步骤、版本和验收</a> · <a href="../prototype.html">访客旅程</a></p>
+</main>
+<script>
+const scenes = Array.from(document.querySelectorAll('.scene'));
+const links = document.querySelectorAll('nav a');
+function showScene() {
+  const scene = scenes.find(element => '#' + element.id === location.hash) || scenes[0];
+  for (const element of scenes) {
+    element.hidden = element !== scene;
+    element.classList.toggle('active', element === scene);
+  }
+  for (const link of links) {
+    if (link.hash === '#' + scene.id) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
+  scene.focus();
+}
+addEventListener('hashchange', showScene);
+showScene();
+</script>
+</html>
