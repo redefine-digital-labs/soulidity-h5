@@ -23,7 +23,36 @@
       "path": "docs/role-runs/integration/ecosystem-v2/c03-legacy-fixture.json",
       "sha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9"
     },
-    "independentReadback": "evidence/frozen-7ff6408/summary.json"
+    "independentReadback": "evidence/frozen-7ff6408/summary.json",
+    "c01Completion": {
+      "browserLocalState": "three-pack-states-verified",
+      "productGit": "7ff640852ada1efd62ec36f37b5b1da9411e75ae",
+      "runnerGit": "39cf780718ec17b8869bb4d0079d481a59cd60c9",
+      "archiveSha256": "a3da3f8687fd4df6978df1bedf869e307644f21635953165efcde01891457181",
+      "evidence": "evidence/frozen-7ff6408/c01/README.md",
+      "verified": {
+        "purchased": {
+          "soul": "SOUL-DEMO-TINY",
+          "item": "ITEM-BODY-B",
+          "pass": "PASS-00102",
+          "packState": "purchased",
+          "attachment": null,
+          "listing": "REQ-00107",
+          "sale": "REQ-00108",
+          "proceeds": 13.37
+        },
+        "attached": {
+          "soul": "SOUL-DEMO-TINY",
+          "item": "ITEM-BODY-B",
+          "pass": "PASS-00102",
+          "packState": "attached",
+          "attachment": "REQ-00103",
+          "listing": "REQ-00108",
+          "sale": "REQ-00109",
+          "proceeds": 13.37
+        }
+      }
+    }
   },
   "localPrototype": {
     "productGit": "ffcd748dfe6721bc7f5cddc31fbca86c6624b7b5",
