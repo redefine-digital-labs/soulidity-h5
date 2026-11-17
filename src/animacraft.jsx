@@ -5,7 +5,7 @@ import { ART, activeRequest, basicLook, currency, defaultParts, idFor, MAKER_FEE
 import { Art, Badge, Back, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, TextContent, Tile, exportPNG, paint, useApp } from './ui'
 import { download, getFile, loadSample, readLayer, storeFile } from './files'
 import { completionLabels, CompositionPolicy, requestMakerAccess, requestPackAccess } from './equipment-ui'
-import { definitionErrors, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
+import { definitionErrors, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, isPaidPack, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
 import { MakerParts } from './maker-parts'
 import { renderMakerEditorShell } from './vendor/maker-editor-shell'
 
@@ -579,9 +579,9 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
     <div className="stack compact"><Row><h2>{pack.name}</h2>{owned && <Badge color="success">Owned</Badge>}</Row><p>{pack.description}</p></div>
     {!choosing && <>
       <Meta rows={[[ 'Maker release', 'V' + version ],['One-time access',included ? 'Included with Maker' : currency(pack.price)],
-        ['Player Complete',completionLabels[policy.mode]],...(policy.price ? [['Applicable per-Complete fee',currency(policy.price)]] : []),
-        ...(policy.freeQuota ? [['Free completions per wallet',policy.freeQuota]] : []),...(policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])]} />
-      <p className="muted">{owned ? 'Open the Pack to choose which styles to add to your current OC.' : 'Preview the styles below. Get access to use them in your OC.'} Complete fees apply only to the Packs used in the final selection.</p>
+        ...(isPaidPack(pack) ? [['Access','Purchase separately for an existing Soul']] : [['Player Complete',completionLabels[policy.mode]]]),...(!isPaidPack(pack) && policy.price ? [['Applicable per-Complete fee',currency(policy.price)]] : []),
+        ...(!isPaidPack(pack) && policy.freeQuota ? [['Free completions per wallet',policy.freeQuota]] : []),...(!isPaidPack(pack) && policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])]} />
+      <p className="muted">{isPaidPack(pack) ? 'Preview this paid Pack here. Complete or obtain a Soul before purchasing it for that Soul.' : owned ? 'Open the Pack to choose which styles to add to your current OC.' : 'Preview the styles below. Get access to use them in your OC.'} {!isPaidPack(pack) && 'Complete fees apply only to the Packs used in the final selection.'}</p>
     </>}
     <h3>{choosing ? 'Pack styles' : 'Pack contents'}</h3>
     {choosing && <p className="muted">Choosing a style replaces the item in its listed part. All other selections stay in place.</p>}
@@ -596,7 +596,8 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
         : <div key={style.id} className="item-choice player-pack-preview">{content}</div>
     })}</div>
     {!choosing && <Row>
-      {owned ? <Button onClick={() => open(pack.id,true)}>Show Pack Styles</Button>
+      {isPaidPack(pack) ? <Button to={'/so/pack/' + pack.id}>View paid Pack offer</Button>
+        : owned ? <Button onClick={() => open(pack.id,true)}>Show Pack Styles</Button>
         : pending ? <Button to={'/request/' + pending.id}>Open Pack access request</Button>
         : pack.offerPaused ? <Badge color="gold">New claims paused</Badge>
         : included ? <Badge>Requires Maker access</Badge>

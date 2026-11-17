@@ -1,8 +1,11 @@
 import React, { useState } from 'react'
 import { ArrowRight, Bookmark, Tag as PriceIcon } from 'lucide-react'
-import { activeRequest, currency, defaultParts, phase, roles, splitPrice } from './model'
-import { equipmentSlots, externalPlacementIssue } from './equipment'
+import { activeRequest, currency, phase, roles, splitPrice } from './model'
+import { externalPlacementIssue } from './equipment'
 import { Badge, Button, Field, FormActions, Meta, Modal, Notice, Row, useApp } from './ui'
+
+import { sameSoulDelivery, soulDelivery, soulDeliveryIssue } from './soul-delivery'
+import { SoulDelivery } from './soul-delivery-ui'
 
 export const assetRoute = (type,id) => '/so/' + type + '/' + id
 export const typeLabel = { soul: 'Soul', collection: 'Collection Right', item: 'Component' }
@@ -24,41 +27,45 @@ export function TradeActions({ asset, type, prepareListing = false }) {
   const itemInUse = type === 'item' && app.state.souls.find(s => Object.values(s.equippedItems).includes(asset.id))
   const occupiedKey = itemInUse && Object.entries(itemInUse.equippedItems).find(([,id]) => id === asset.id)?.[0]
   const unequip = itemInUse && { soulId:itemInUse.id,revision:itemInUse.revision,key:occupiedKey }
-  const soulEquipment = type === 'soul' && !!asset.equipment
   const placementIssue = type === 'item' && externalPlacementIssue(app.state,asset)
-  const equipmentKeys = type === 'soul' && new Set(equipmentSlots(asset.tracks || defaultParts(),asset.wardrobeDefinition).filter(t => t.equipment).map(t => t.key))
   const baseFloor = type === 'soul' && asset.collectionId ? app.state.collections.find(c => c.id === asset.collectionId)?.floor || .01 : .01
   const askingPrice = asset.price ?? Math.max(baseFloor,10)
   const [reviewed,setReviewed] = useState(() => prepareListing && own && !listed && !pending ? snapshot('list') : null)
   const [price, setPrice] = useState(askingPrice)
-  const [scope, setScope] = useState('all')
   const [error,setError] = useState('')
   const op = reviewed?.action
   const target = reviewed?.asset || asset
   const reviewedUse = reviewed?.unequip
   const changed = !!reviewed && (target.marketRev !== asset.marketRev || target.owner !== asset.owner
-    || op === 'list' && (target.revision !== asset.revision || JSON.stringify(unequip) !== JSON.stringify(reviewedUse)))
+    || op === 'list' && (target.revision !== asset.revision || JSON.stringify(unequip) !== JSON.stringify(reviewedUse)
+      || type === 'soul' && !sameSoulDelivery(reviewed.delivery,soulDelivery(app.state,asset))))
   const split = op === 'buy' ? splitPrice(target,type) : op && op !== 'delist' && Number(price) > 0 ? splitPrice(target,type,Number(price)) : null
-  const remove = type === 'soul' && target.equipment && op === 'list'
-    ? Object.entries(target.equipment).filter(([key,v]) => equipmentKeys.has(key) && v && v !== 'none').map(([slot,item]) => slot + ' · ' + (target.equippedItems[slot] || item)) : []
+  const delivery = reviewed?.delivery
+  const deliveryIssue = type === 'soul' && op && (
+    op === 'list' ? soulDeliveryIssue(app.state,asset)
+      : op === 'buy' && (!sameSoulDelivery(delivery,soulDelivery(app.state,asset)) || soulDeliveryIssue(app.state,asset))
+        && 'Soul delivery changed. Ask the seller to relist.')
   function snapshot(action) {
-    return { action,asset:structuredClone(asset),unequip,soulName:itemInUse?.name }
+    const delivery = type === 'soul' && (action === 'list' ? soulDelivery(app.state,asset) : asset.listingDelivery)
+    return { action,asset:structuredClone(asset),delivery,unequip,soulName:itemInUse?.name }
   }
   function choose(action) {
     setReviewed(snapshot(action))
-    setPrice(askingPrice); setScope('all'); setError('')
+    setPrice(askingPrice); setError('')
   }
   function review(e) {
     e.preventDefault()
     setError('')
-    if (changed || pending) return
+    if (changed || pending || deliveryIssue) return
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
-    const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, marketRev: target.marketRev, split, remove,
-      ...(op === 'list' && soulEquipment ? { equipmentRevision:target.revision,ownershipEpoch:target.epoch } : {}),
+    const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, marketRev: target.marketRev, split,
+      ...(delivery ? { delivery } : {}),
+      ...(op === 'list' && type === 'soul' ? { equipmentRevision:target.revision,ownershipEpoch:target.epoch } : {}),
       ...(op === 'list' && reviewedUse ? { unequip:reviewedUse,remove:[reviewed.soulName + ' · ' + reviewedUse.key + ' · ' + target.id] } : {}) }
     app.request({ key: 'market/' + asset.id, kind: op, title: verbs[op] + ' ' + label, payload: quote, onError:setError,
       phases: [phase(verbs[op] + ' ' + label, op === 'buy' ? target.price : .02, op)] })
   }
+  if (type === 'item' && asset.wardrobeSoulId) return <Notice>This Item is in a Soul Wardrobe. Take it back to your wallet before listing it separately.</Notice>
   return <>
     <div className="stack trade-controls">
       {listed && <Row><Badge color="gold">Listed</Badge><strong>{currency(asset.price)}</strong></Row>}
@@ -72,18 +79,19 @@ export function TradeActions({ asset, type, prepareListing = false }) {
     {op && !pending && <Modal title={op === 'buy' ? 'Review purchase' : op === 'delist' ? 'Review delisting' : op === 'reprice' ? 'Update listing price' : 'List ' + label} label="DIGITAL ENTITY MARKETPLACE" onClose={() => setReviewed(null)}>
       <form className="stack" onSubmit={review}>
         <Meta rows={[[ 'Asset',asset.name ],['Object ID',asset.id],['Asset type',label],['Seller',roles[target.owner].name],['Payment','Demo USDC'],...(target.makerId ? [['Maker release',target.makerId + ' · V' + target.makerVersion]] : []),
-          ...(target.productId ? [['Item Product',target.productId],['Part',target.slot]] : []), ...(op === 'list' && soulEquipment ? [['Equipment revision',target.revision]] : [])]} />
+          ...(target.productId ? [['Item Product',target.productId],['Part',target.slot]] : []), ...(op === 'list' && type === 'soul' ? [['Equipment revision',target.revision]] : [])]} />
         {['list','reprice'].includes(op) && <Field label="Listing price (demo USDC)" type="number" step=".01" min={baseFloor} max="100" required value={price} onChange={setPrice} />}
-        {!!remove.length && <><Field label="Equipment sale scope" options={[['all','Soul only · remove equipped selections']]} value={scope} onChange={setScope} /><Notice variant="warning">Standalone Items stay with the seller. Slots to remove: {remove.join(', ')}.</Notice></>}
-        {op === 'list' && soulEquipment && <Notice>Confirming removes the equipped selections shown above. The Soul keeps its original art, bound Maker version and permanent Wardrobe. Standalone Items and Pack passes stay in your wallet. Attached Pack definitions stay with this Soul while listed and clear when it sells.</Notice>}
+        <SoulDelivery delivery={delivery} />
+        {op === 'list' && delivery?.wardrobe && <Notice>The Wardrobe, its Items and paid Packs transfer with this Soul. Current equipment stays on. To keep a recoverable Item, take it back to your wallet before listing.</Notice>}
         {op === 'list' && reviewedUse && <Notice variant="warning">This request removes {asset.name} from {reviewed.soulName} · {reviewedUse.key}, then lists that same Item. The Soul retains its identity and other slots.</Notice>}
         {split && <Meta rows={[[op === 'buy' ? 'Buyer pays' : 'Asking price',currency(split.price)],['Soul creator royalty',currency(split.creator)],['Maker royalty',currency(split.source)],['Collection royalty',currency(split.collection)],['Protocol fee',currency(split.protocol)],['Seller proceeds',currency(split.seller)]]} />}
-        {op === 'delist' && <Notice>Delisting retains the existing owner. Equipment previously removed stays in inventory.</Notice>}
-        {op === 'buy' && <Notice>{type === 'collection' ? 'You receive the Collection Right and future Collection royalties. Member ownership and add-member permissions remain separate.' : type === 'item' ? 'The Component is delivered to My Souls → Components. Equip it separately on a compatible Soul.' : soulEquipment ? 'This Soul will appear in My Souls → Owned. It keeps its original artwork, bound Maker release and wardrobe. The sale clears the seller’s attached Pack definitions. Your wallet can add its own eligible Packs.' : 'This Soul will appear in My Souls → Owned after purchase. It keeps its original artwork.'}</Notice>}
+        {op === 'delist' && <Notice>Delisting unlocks Wardrobe changes for the current owner. The reviewed contents stay with this Soul.</Notice>}
+        {op === 'buy' && <Notice>{type === 'collection' ? 'You receive the Collection Right and future Collection royalties. Member ownership and add-member permissions remain separate.' : type === 'item' ? 'The Component is delivered to My Souls → Components. Equip it separately on a compatible Soul.' : 'This Soul appears in My Souls → Owned with the delivery shown above. Wallet Items and wallet access stay with the seller.'}</Notice>}
         {op === 'buy' && placementIssue && <Notice variant="warning">{placementIssue} You can hold or trade this Item. New equipment placements are blocked.</Notice>}
         {changed && <Notice variant="warning">The asset or equipment changed while this review was open. Close it and open a current review.</Notice>}
+        {deliveryIssue && <Notice variant="warning">{deliveryIssue}</Notice>}
         {error && <Notice variant="warning">{error}</Notice>}
-        <FormActions onBack={() => setReviewed(null)} back="Cancel"><Button type="submit" disabled={changed}>{op === 'buy' ? 'Prepare purchase request' : 'Continue to wallet review'}</Button></FormActions>
+        <FormActions onBack={() => setReviewed(null)} back="Cancel"><Button type="submit" disabled={changed || !!deliveryIssue}>{op === 'buy' ? 'Prepare purchase request' : 'Continue to wallet review'}</Button></FormActions>
       </form>
     </Modal>}
   </>

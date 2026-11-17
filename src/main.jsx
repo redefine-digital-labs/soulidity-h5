@@ -12,6 +12,8 @@ import { FlowBar } from './vendor/flow-bar'
 import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
 
 import { equipmentSlots } from './equipment'
+import { SoulDelivery } from './soul-delivery-ui'
+import { soulDelivery } from './soul-delivery'
 import scenes from './journey-scenes.json'
 
 const names = Object.entries(roles)
@@ -45,7 +47,7 @@ function enterJourney() {
     for (const slot of equipmentSlots(listing.tracks,listing.wardrobeDefinition)) {
       if (slot.equipment) listing.equipment[slot.key] = 'none'
     }
-    state.souls.push({ ...listing,price:14,marketRev:1 })
+    state.souls.push({ ...listing,price:14,marketRev:1,listingDelivery:soulDelivery(state,listing) })
   }
   if (!scene) {
     if (addPreview) localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
@@ -135,7 +137,7 @@ function App() {
   }
   const so = {
     home: <Home />, market: <Market section={id} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} />,
-    wardrobe: <Wardrobe id={id} initialPack={extra} />, 'wardrobe-setup': <WardrobeSetup key={id + '/' + state.role} id={id} />, pack:<PackOffer id={id} market />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
+    wardrobe: <Wardrobe id={id} initialPack={extra} />, 'wardrobe-setup': <WardrobeSetup key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + '/' + extra} id={id} initialSoulId={extra} market />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
     collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: <Resource page="community" />,
     docs: <Resource page="so-docs" />, linked: <Resource page={id} />,
   }
@@ -271,7 +273,7 @@ function Resource({ page }) {
         ['Soul holder','Cancel a draft or try-on. Once enabled, Wardrobe is permanent. The holder can replace equipment, remove it and manage their own saved looks.'],
         ['Maker author','Publish a new release and define the Wardrobe Slots available to equipment authors.'],
         ['Equipment author','Pause and resume a Product. Archive permanently. Previously equipped Items stay in place until the holder removes or replaces them.'],
-        ['Pack author','Pause and resume new Pack access purchases. Paid passes stay in the buying wallet.'],
+        ['Pack author','Pause and resume new Pack access purchases. A paid Pack follows its selected Soul.'],
         ['Soul seller and buyer','The purchased Soul appears in the buyer’s Owned list with its original artwork and identity.'],
         ['Component buyer','An independently owned Item can change wallets. For new placements, the current Product status and exact release still apply.'],
       ]}/>
@@ -284,6 +286,7 @@ function resultLinks(record) {
   const r = record.results
   if (r.productId) return [...(r.assetId ? [['Open issued Item','/so/item/' + r.assetId],['Wallet Components','/so/mine/components']] : []),
     ['Open Item Product','/ac/product/' + r.productId],['Return to original page',record.returnTo]]
+  if (r.boundSoulId) return [['Open Wardrobe','/so/wardrobe/' + r.boundSoulId + '/' + r.heldPackId],['Open Pack release','/so/pack/' + r.heldPackId]]
   if (r.heldPackId || r.managedPackId) {
     const playerPurchase = record.kind === 'packAccess' && record.returnTo?.startsWith('/ac/player/')
     return [[playerPurchase ? 'Return to V' + record.payload.makerVersion + ' Player' : 'Return to original page',record.returnTo],
@@ -400,11 +403,12 @@ function RequestPage({ record: r }) {
       {r.results.assetId && <Meta rows={[[ 'Delivered asset', r.results.assetId ], ['Asset type', r.results.delivery || p.type ]]} />}
       {r.results.makerId && <Meta rows={[[ 'Maker ID', r.results.makerId ], ['Published version', r.results.version ]]} />}
       {r.results.packId && <Meta rows={[[ 'Expansion Pack', r.results.packId ]]} />}
-      {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],['Holder',roles[r.actor].name]]} />}
+      {r.results.passId && <Meta rows={[[ 'Pack access pass',r.results.passId ],['Pack release',r.results.heldPackId],...(r.results.boundSoulId ? [['Bound Soul',r.results.boundSoulId],['Purchasing wallet',roles[r.actor].name]] : [['Holder',roles[r.actor].name]])]} />}
       {r.results.productId && <Meta rows={[[ 'Item Product',r.results.productId ],...(issuedTo ? [['Issued to',issuedTo]] : [])]} />}
       {issuedTo && p.recipient !== r.actor && <Notice>Connect {issuedTo} in My Souls → Components to open the delivered Item from that wallet. This receipt remains with {roles[r.actor].name}.</Notice>}
       {p.nftId && <Meta rows={[[ 'Original NFT',p.nftId ]]}/>}
       {staleQuote && <Notice variant="warning">{staleQuote} This request has no confirmed payment. {currentAsset?.price != null && 'Current price: ' + currency(currentAsset.price) + '.'}{currentPack?.offerPaused && ' New claims are paused.'}</Notice>}
+      <SoulDelivery delivery={p.delivery} />
       {r.error && r.error !== staleQuote && <Notice variant="warning">{r.error}</Notice>}
       {!final && r.status !== 'archived' && <>
         {r.kind === 'enableWardrobe' && <Notice variant="warning">This confirms permanent Wardrobe access for the current Soul. The owner can still change its equipped items.</Notice>}
@@ -413,10 +417,12 @@ function RequestPage({ record: r }) {
         {product && <Meta rows={[[ 'Item Product',p.productId ],['Maker release',product.makerId + ' · V' + product.makerVersion],
           ['Target Part',product.slot],['Reviewed revision',p.productRevision],...(p.recipient ? [['Recipient',roles[p.recipient]?.name || p.recipient]] : [])]}/>}
         {r.kind === 'complete' && <div className="inline-item request-oc"><Art src={p.cover} alt="Reviewed OC artwork"/><span><strong>{p.name}</strong><small>{p.makerId} · V{p.makerVersion}</small></span></div>}
+        {p.itemId && <Meta rows={[[ 'Item',p.itemName + ' · ' + p.itemId ]]} />}
         {p.id && r.kind !== 'complete' && <Meta rows={[[ 'Object ID',p.id ]]}/>}
         {r.kind === 'memory' && <details open><summary>Memory to append</summary><pre>{p.text}</pre></details>}
-        {r.kind === 'packAccess' && <Meta rows={[[ 'Pack release',p.packId ],...(p.makerId ? [['Maker release',p.makerId + ' · V' + p.makerVersion]] : []),['Payment type','One-time wallet access']]}/>}
-        {r.kind === 'packAccess' && <Notice>Player Complete fees and limits are checked separately when you complete an OC using Pack styles.</Notice>}
+        {r.kind === 'packAccess' && <Meta rows={[[ 'Pack release',p.packId ],...(p.makerId ? [['Maker release',p.makerId + ' · V' + p.makerVersion]] : []),...(p.soulId ? [['Target Soul',p.soulId],['Payment type','One-time purchase for a Soul']] : [['Payment type','One-time wallet access']])]}/>}
+        {r.kind === 'packAccess' && p.soulId && <Notice>This paid Pack is purchased for this Soul and will follow it when sold.</Notice>}
+        {r.kind === 'packAccess' && !p.soulId && <Notice>Player Complete fees and limits are checked separately when you complete an OC using Pack styles.</Notice>}
         {p.scope && <Meta rows={[[ 'Content scope',p.scope ],...(r.kind === 'buyContent' ? [['Duration',p.hours ? p.hours + ' hours' : 'No expiry']] : [])]}/>}
         {p.scopes && <Meta rows={[[ 'Scopes',p.scopes.join(', ') ],...(p.address ? [['Wallet',p.address],['Expiry',p.expiry || 'No expiry']] : [])]}/>}
         {p.split && <Meta rows={Object.entries(p.split).map(([key,val]) => [key[0].toUpperCase() + key.slice(1), currency(val)])} />}

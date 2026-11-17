@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { initialState, makeRequest, requestQuoteIssue, advance, phase, creationPhases, basicLook, lookB, layerSpec, splitPrice, canRead, roles, upgradeState } from '../src/model.js'
-import { itemCompatibility } from '../src/equipment.js'
+import { itemCompatibility, packCompletionQuote, packOwned } from '../src/equipment.js'
+import { soulDelivery } from '../src/soul-delivery.js'
 
 const review = (state,kind,payload,steps) => makeRequest(state,{ key:kind,kind,title:kind,payload,phases:steps,returnTo:'/' })
 test('Collection resumes the saved batch without recreating issued members',() => {
@@ -90,24 +91,66 @@ test('Private uploaded source keeps the existing Soul identity and original cove
   assert.match(advance(s,lock,'confirm').error,/fixed in the base/)
   assert.equal(s.souls.find(a=>a.id===row.id).equipment.base,'one')
 })
-test('A signed Pack access request settles once and stays with the buying wallet',() => {
-  const s=initialState()
-  const pack=s.packs[0]
-  s.role='buyer'
-  const id=review(s,'packAccess',{packId:pack.id,offerRev:0},[phase('Access',4,'packAccess')]).id
-  advance(s,id,'unknown')
+test('A paid Pack purchase settles once for one compatible Soul and stays with it at sale',() => {
+  const s = initialState()
+  const pack = s.packs[0]
+  const original = s.souls[0]
+  const second = { ...structuredClone(original),id:'SOUL-SECOND' }
+  const wrongVersion = { ...structuredClone(original),id:'SOUL-WRONG',makerVersion:2 }
+  s.souls.push(second,wrongVersion)
+  const target = soul => ({packId:pack.id,offerRev:0,soulId:soul?.id,epoch:soul?.epoch})
+  const steps = [phase('Access',4,'packAccess')]
+  s.role = 'buyer'
+  const stranger = review(s,'packAccess',target(original),steps).id
+  assert.match(advance(s,stranger,'confirm').error,/current owner of the exact compatible/)
   assert.equal(s.balances.buyer,100)
-  advance(s,id,'query')
-  advance(s,id,'query')
-  assert.equal(s.balances.buyer,96)
-  assert.equal(s.requests[0].receipts.length,1)
-  assert.equal(s.entitlements['buyer/'+pack.id].owner,'buyer')
-  assert.equal(s.entitlements['player/'+pack.id],undefined)
+  s.role = 'player'
+  s.entitlements['player/'+pack.id] = true
+  for (const soul of [null,wrongVersion]) {
+    const invalid = review(s,'packAccess',target(soul),steps).id
+    assert.match(advance(s,invalid,'confirm').error,/current owner of the exact compatible/)
+    advance(s,invalid,'archive')
+  }
+  const id = review(s,'packAccess',target(original),steps).id
+  advance(s,id,'unknown')
+  assert.equal(s.balances.player,100)
+  const settled = advance(s,id,'query')
+  assert.equal(advance(s,id,'query').receipts.length,1)
+  assert.equal(s.balances.player,96)
+  const soul = s.souls[0]
+  assert.equal(soul.paidPackPasses[pack.id].id,settled.results.passId)
+  assert.equal(packOwned(s,'player',pack,soul),true)
+  assert.equal(packOwned(s,'player',pack,second),false)
+  assert.throws(() => packCompletionQuote(s,'player',[pack.id]),/missing access/)
+  assert.equal(s.entitlements['player/'+pack.id],true)
+  assert.match(advance(s,review(s,'packAccess',target(soul),steps).id,'confirm').error,/current owner of the exact compatible/)
+
+  const delivery = soulDelivery(s,soul)
+  const listed = review(s,'list',{id:soul.id,type:'soul',price:14,marketRev:soul.marketRev,
+    equipmentRevision:soul.revision,ownershipEpoch:soul.epoch,delivery},[phase('List',.02,'list')]).id
+  assert.equal(advance(s,listed,'confirm').status,'complete')
+  s.role = 'buyer'
+  const listing = s.souls[0]
+  const quote = {id:soul.id,type:'soul',seller:'player',price:14,marketRev:listing.marketRev,delivery}
+  for (const [payload,amount] of [[{...quote,delivery:{...delivery,paidPacks:[]}},14],[quote,1]]) {
+    const stale = review(s,'buy',payload,[phase('Buy',amount,'buy')]).id
+    assert.equal(advance(s,stale,'confirm').status,'failed')
+    assert.equal(s.balances.buyer,100)
+    assert.equal(s.souls[0].owner,'player')
+    advance(s,stale,'archive')
+  }
+  const purchase = review(s,'buy',quote,[phase('Buy',14,'buy')]).id
+  assert.equal(advance(s,purchase,'confirm').status,'complete')
+  assert.equal(packOwned(s,'buyer',pack,s.souls[0]),true)
+  assert.equal(packOwned(s,'player',pack,s.souls[0]),false)
+  assert.equal(s.entitlements['buyer/'+pack.id],undefined)
   assert.equal(s.packUsage[pack.id],undefined)
 })
-test('Pack access does not apply equipment until that exact definition is attached',() => {
+test('Free Pack access does not apply equipment until that exact definition is attached',() => {
   const s=initialState()
   const pack=s.packs[0]
+  pack.accessKind = 'FREE'
+  pack.price = 0
   s.role='player'
   s.entitlements['player/'+pack.id]=true
   const soul=s.souls[0]
@@ -182,9 +225,11 @@ test('A compatible third-party Pack is published and purchasable immediately', (
   assert.equal(pack.status,'Published')
   assert.equal(pack.creator,'player')
   state.role = 'buyer'
-  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev},[phase('Buy',4,'packAccess')])
+  const soul = state.souls[0]
+  soul.owner = 'buyer'
+  const purchase = review(state,'packAccess',{packId:pack.id,offerRev:pack.offerRev,soulId:soul.id,epoch:soul.epoch},[phase('Buy',4,'packAccess')])
   assert.equal(advance(state,purchase.id,'confirm').status,'complete')
-  assert.equal(state.entitlements['buyer/' + pack.id].owner,'buyer')
+  assert.equal(state.souls[0].paidPackPasses[pack.id].soulId,soul.id)
 })
 
 test('Saved approval requests retire without fees and legacy revocation still gates issuance and placement', () => {
@@ -250,7 +295,7 @@ test('An unknown signed equipment change blocks an overlapping sale until origin
   s.role='player'
   const a=s.souls[0]
   const eq=review(s,'equip',{id:a.id,epoch:a.epoch,revision:a.revision,look:{...a.equipment,gear:'b'}},[phase('Equip',.02,'equip')]).id
-  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev,equipmentRevision:a.revision,ownershipEpoch:a.epoch}
+  const quote={id:a.id,type:'soul',price:9,marketRev:a.marketRev,equipmentRevision:a.revision,ownershipEpoch:a.epoch,delivery:soulDelivery(s,a)}
   const sale=review(s,'list',quote,[phase('List',.02,'list')]).id
   advance(s,eq,'unknown')
   assert.throws(()=>advance(s,sale,'confirm'),/Query the original request/)
@@ -259,10 +304,10 @@ test('An unknown signed equipment change blocks an overlapping sale until origin
   assert.equal(s.souls[0].equipment.gear,'b')
   assert.equal(s.souls[0].price,null)
   advance(s,sale,'archive')
-  const fresh=review(s,'list',{...quote,equipmentRevision:s.souls[0].revision},[phase('List',.02,'list')]).id
+  const fresh=review(s,'list',{...quote,equipmentRevision:s.souls[0].revision,delivery:soulDelivery(s,s.souls[0])},[phase('List',.02,'list')]).id
   assert.equal(advance(s,fresh,'confirm').status,'complete')
   assert.equal(s.souls[0].equipment.face,'default')
-  assert.equal(s.souls[0].equipment.gear,'none')
+  assert.equal(s.souls[0].equipment.gear,'b')
   assert(s.souls[0].original)
 })
 
@@ -340,4 +385,30 @@ test('Invalid Maker fees block new and legacy publish requests before charging',
       assert.equal(state.makers[0].versions.length,1)
     }
   }
+})
+
+test('Taking back one stored Item preserves the others and keeps bound Items in the delivery', () => {
+  const state = initialState()
+  state.role = 'player'
+  const soulId = state.souls[0].id
+  const [body,gear] = state.items
+  for (const item of [body,gear]) Object.assign(item,{owner:'player',price:null,wardrobeSoulId:soulId})
+  body.soulBound = true
+  state.souls[0].equippedItems.body = body.id
+  state.souls[0].equipment.body = body.style
+  const takeBack = item => {
+    const soul = state.souls[0]
+    const payload = {id:soulId,itemId:item.id,epoch:soul.epoch,revision:soul.revision,
+      itemRevision:item.marketRev,direction:'return'}
+    const request = review(state,'moveWardrobeItem',payload,[phase('Take back',.02,'moveWardrobeItem')])
+    return advance(state,request.id,'confirm')
+  }
+  const blocked = takeBack(body)
+  assert.match(blocked.error,/permanently bound/)
+  assert.equal(state.balances.player,100)
+  advance(state,blocked.id,'archive')
+  assert.equal(takeBack(gear).status,'complete')
+  assert.equal(state.items.find(item => item.id === gear.id).wardrobeSoulId,undefined)
+  assert.equal(state.souls[0].equippedItems.body,body.id)
+  assert.deepEqual(soulDelivery(state,state.souls[0]).items,[{id:body.id,name:body.name,slot:'body',bound:true}])
 })

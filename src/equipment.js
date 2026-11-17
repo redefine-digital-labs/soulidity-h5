@@ -102,8 +102,23 @@ export function makerAccess(state,role,makerId,version) {
   const m = makerRelease(state,makerId,version)
   return !!m && (!Number(m.data.accessFee) || m.maker.owner === role || !!state.entitlements[role + '/' + makerId + '/' + version])
 }
-export function packOwned(state,role,pack) {
+export const isPaidPack = pack => (pack.accessKind || (pack.price ? 'PAID' : 'FREE')) === 'PAID'
+export function soulPackPass(soul,pack) {
+  const pass = soul?.paidPackPasses?.[pack.id]
+  return pass?.soulId === soul?.id ? pass : null
+}
+export function paidPackTarget(role,pack,soul) {
+  if (!soul?.equipment || soul.owner !== role || soul.price != null || !sourceMatches(pack,soul)) return false
+  const slots = equipmentSlots(soul.tracks || soul.wardrobeDefinition?.parts || [],soul.wardrobeDefinition)
+  const styles = packStyles(pack)
+  return styles.length > 0 && styles.every(style => slots.some(slot => slot.equipment && slot.partKey === style.slot))
+}
+export function packRequestKey(pack,soulId) {
+  return 'pack-access/' + pack.id + (isPaidPack(pack) ? '/' + (soulId || '') : '')
+}
+export function packOwned(state,role,pack,soul) {
   if (!pack || pack.status !== 'Published') return false
+  if (isPaidPack(pack)) return soul?.owner === role && !!soulPackPass(soul,pack)
   if (pack.creator === role) return true
   if (heldPackPass(state,role,pack.id)) return true
   return pack.accessKind === 'INCLUDED_WITH_MAKER' && makerAccess(state,role,pack.makerId,pack.makerVersion)
