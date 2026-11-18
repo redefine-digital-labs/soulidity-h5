@@ -1,0 +1,195 @@
+{
+  "compilerMode": "production",
+  "verifiedSources": true,
+  "frameworkRevision": "722ac4fcf4841346c91775f596c4ce23fb7fbd0f",
+  "sources": {
+    "animacraft_v8_runtime/sources/runtime_v8.move": "c535c3ce40a09f97b643102e8f74d7bb6e7055fd63920fbba2f174bb398deaa7",
+    "soulidity/sources/soul.move": "908d1cbeefa3c4f37885097f6415e13d85215600f1d341d6b4ccdba217f66670",
+    "soulidity/sources/market.move": "9ce9f7596d0de449a2e137fca91af8c03f749f1e1d3b81f550d00e0d368240c8",
+    "soulidity/sources/direct_wardrobe_v1.move": "e6956ef636f1b61bc2bbe8998edc7cd38401ca1ac46065f8ccb610abf60a7fe5",
+    "soulidity/sources/original_slot_v1.move": "365ccd35886a66993e367c848c8b76fad3a5272f8c90d7a1468d1c5a34e14e72"
+  },
+  "packages": {
+    "animacraft_v8_runtime": {
+      "toolchain": "sui 1.80.1-671ba71e69c7",
+      "formula": "MovePackage::size",
+      "compilerMode": "production",
+      "typeAndLinkageInputs": "sui move summary --bytecode, exact compiled production package plus dependencies",
+      "moduleMapBytes": 102508,
+      "modules": [
+        {
+          "module": "runtime_binding_v8",
+          "bytecodeBytes": 2855,
+          "bytecodeSha256": "98dbd61c8c7571d67ccea39fabbeeeafb81049bcce549768db32de4f10f3670d",
+          "typeCount": 1,
+          "originBytes": 72
+        },
+        {
+          "module": "runtime_seal_v8",
+          "bytecodeBytes": 6510,
+          "bytecodeSha256": "8a00b0ec7be988200cc3ef889f3a820c9ded58f1ee6c145a4a587a1e5d3318ae",
+          "typeCount": 0,
+          "originBytes": 0
+        },
+        {
+          "module": "runtime_v8",
+          "bytecodeBytes": 93100,
+          "bytecodeSha256": "b739d967293230b4c00b4728307dbf0a71fdf2707b09e693d811cf71af8cf56d",
+          "typeCount": 113,
+          "originBytes": 7290
+        }
+      ],
+      "linkageBytes": 288,
+      "packageObjectBytes": 110166,
+      "repositoryHardMaxBytes": 102400,
+      "repositoryTargetBytes": 90000,
+      "withinRepositoryHardLimit": false
+    },
+    "soulidity": {
+      "toolchain": "sui 1.80.1-671ba71e69c7",
+      "formula": "MovePackage::size",
+      "compilerMode": "production",
+      "typeAndLinkageInputs": "sui move summary --bytecode, exact compiled production package plus dependencies",
+      "moduleMapBytes": 105685,
+      "modules": [
+        {
+          "module": "animacraft_equipment_adapter_v8",
+          "bytecodeBytes": 4561,
+          "bytecodeSha256": "f4b407f7d420b6a03b4088e1a0aa50548fe4a7a7e3cb081e93595cdbbc8522e8",
+          "typeCount": 0,
+          "originBytes": 0
+        },
+        {
+          "module": "animacraft_pack_adapter_v1",
+          "bytecodeBytes": 2121,
+          "bytecodeSha256": "ce26e86dcc8eb7e6a0b1dc6e62038a2cf8d7596e9ac1b36d9f25797771e73a83",
+          "typeCount": 0,
+          "originBytes": 0
+        },
+        {
+          "module": "animacraft_v8_binding",
+          "bytecodeBytes": 1782,
+          "bytecodeSha256": "6e976887e996863104c08e67e6da30bfc8f03023a1310c8682b1b1bb80f1d7a1",
+          "typeCount": 2,
+          "originBytes": 144
+        },
+        {
+          "module": "collection",
+          "bytecodeBytes": 2647,
+          "bytecodeSha256": "0d50cede63b95a323667d92939d02eeedd149d0686743e45e818f8e101ecd670",
+          "typeCount": 7,
+          "originBytes": 418
+        },
+        {
+          "module": "community_posts",
+          "bytecodeBytes": 3365,
+          "bytecodeSha256": "d2d348b3ce12434b1c92e14f5fa3e0d81badc85c62fe61abcc40454994942880",
+          "typeCount": 8,
+          "originBytes": 500
+        },
+        {
+          "module": "community_votes",
+          "bytecodeBytes": 2145,
+          "bytecodeSha256": "476f5b816ba58e1ca851fe2164c82c27874ca94fc59adc65812156cc3a9cc409",
+          "typeCount": 6,
+          "originBytes": 361
+        },
+        {
+          "module": "content",
+          "bytecodeBytes": 10638,
+          "bytecodeSha256": "807f469e123eb2afa338e22c9438d5c917380bcda4183a7413c47aeb334c2cf3",
+          "typeCount": 11,
+          "originBytes": 609
+        },
+        {
+          "module": "direct_wardrobe_v1",
+          "bytecodeBytes": 6227,
+          "bytecodeSha256": "0b47532826630f8760e41d16c568ae6042e3ce06f19a3c681674fde8f4e7492b",
+          "typeCount": 4,
+          "originBytes": 246
+        },
+        {
+          "module": "grant",
+          "bytecodeBytes": 4757,
+          "bytecodeSha256": "c1cf1d939dccfb0ad435f862e22d16ba3785bbbf9203f9aa2f517079bc0215e5",
+          "typeCount": 7,
+          "originBytes": 372
+        },
+        {
+          "module": "kind_registry",
+          "bytecodeBytes": 4076,
+          "bytecodeSha256": "cd6a4c700af8b564e91f7673095cd986a51be4398a8603b3057a0b85bb574433",
+          "typeCount": 8,
+          "originBytes": 479
+        },
+        {
+          "module": "market",
+          "bytecodeBytes": 31965,
+          "bytecodeSha256": "4ab9132252b0d21b6fef17f72ebb8faf8bfa2c8d18f0665e332a4a3bd0582b91",
+          "typeCount": 44,
+          "originBytes": 2516
+        },
+        {
+          "module": "named_loadout_gated_v2",
+          "bytecodeBytes": 1192,
+          "bytecodeSha256": "a79222dc8a1a4f0f1cdf90d5c34ee437886deeb3e4196d5d7c4f6937c924457c",
+          "typeCount": 1,
+          "originBytes": 73
+        },
+        {
+          "module": "named_loadout_v1",
+          "bytecodeBytes": 4485,
+          "bytecodeSha256": "bd4b1e84f756488f9722165f11ec90a48babd37aaec1e323960c1b79bc7fabce",
+          "typeCount": 5,
+          "originBytes": 286
+        },
+        {
+          "module": "original_slot_v1",
+          "bytecodeBytes": 3997,
+          "bytecodeSha256": "b17fe13df15f6e25049e2409ffcbe9bb1163e2a67dab6db23ec9c5bdeafc3742",
+          "typeCount": 9,
+          "originBytes": 523
+        },
+        {
+          "module": "paid_access",
+          "bytecodeBytes": 5818,
+          "bytecodeSha256": "f2dda6f8c4494845e929479c6b1149b836c94bdea3f3b9a13048480cbe262a9c",
+          "typeCount": 9,
+          "originBytes": 577
+        },
+        {
+          "module": "profile",
+          "bytecodeBytes": 5407,
+          "bytecodeSha256": "43364b6892de33baae899f0ed35f5645fab6eee9312b45280a498ac1426b6762",
+          "typeCount": 11,
+          "originBytes": 624
+        },
+        {
+          "module": "protocol_gate",
+          "bytecodeBytes": 1112,
+          "bytecodeSha256": "9c13980c20d964706c4f9f78879722cec18f8dc7113dd65230b5ece1733a4836",
+          "typeCount": 4,
+          "originBytes": 252
+        },
+        {
+          "module": "social",
+          "bytecodeBytes": 1955,
+          "bytecodeSha256": "3821a1f112a1621c56e600b0b072eb6f3ecda093bd53db1be12173a0dda3dd83",
+          "typeCount": 6,
+          "originBytes": 319
+        },
+        {
+          "module": "soul",
+          "bytecodeBytes": 7173,
+          "bytecodeSha256": "c160190659c2e9f7be81d82fea8a6541ce35d91752a6f9249d8818a38de1845a",
+          "typeCount": 12,
+          "originBytes": 623
+        }
+      ],
+      "linkageBytes": 648,
+      "packageObjectBytes": 115263,
+      "repositoryHardMaxBytes": 102400,
+      "withinRepositoryHardLimit": false
+    }
+  }
+}
