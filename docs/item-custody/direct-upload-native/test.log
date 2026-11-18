@@ -1,0 +1,48 @@
+INCLUDING DEPENDENCY Kiosk
+INCLUDING DEPENDENCY MoveStdlib
+INCLUDING DEPENDENCY Sui
+INCLUDING DEPENDENCY WAL
+INCLUDING DEPENDENCY Walrus
+INCLUDING DEPENDENCY animacraft_v8_core
+INCLUDING DEPENDENCY animacraft_v8_market
+INCLUDING DEPENDENCY animacraft_v8_output
+INCLUDING DEPENDENCY animacraft_v8_physical
+INCLUDING DEPENDENCY animacraft_v8_release
+INCLUDING DEPENDENCY animacraft_v8_runtime
+INCLUDING DEPENDENCY animacraft_v8_seal
+INCLUDING DEPENDENCY soulidity
+INCLUDING DEPENDENCY stablecoin
+INCLUDING DEPENDENCY sui_extensions
+INCLUDING DEPENDENCY usdc
+BUILDING native_soul_v8_graph
+Running Move unit tests
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::a_third_party_cannot_publish_someone_elses_private_reference
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::adopted_slot_cannot_be_replaced
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::another_original_slot_does_not_accept_this_product
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::another_wallet_cannot_issue_authors_edition
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::delist_an_uploaded_soul_before_first_enable
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::foreign_artist_must_match_public_canvas
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::gift_withdrawn_before_listing_keeps_original_id_in_seller_wallet
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::imported_oc_is_not_an_owner_authored_upload
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::incompatible_slot_capacity_is_rejected
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::independent_listing_only_seller_can_cancel
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::independent_listing_requires_exact_price
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::independent_listing_seller_cannot_be_buyer
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::independent_public_oc_slot_third_party_edition_market_sale_kiosk_resale_and_default_restore
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::independent_publication_requires_explicit_reference_permission
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::limited_personal_slot_edition_cannot_be_issued_twice
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::minimum_price_of_40_charges_one_and_pays_39_to_seller
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::nft_join_does_not_authorize_creating_an_original_wardrobe
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::only_the_current_holder_can_enable
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::ordinary_kiosk_sale_delivers_same_uploaded_soul_and_worn_external_item_to_buyer
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::original_market_listing_locks_worn_item
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::original_slot_can_only_be_published_once
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::price_below_minimum_protocol_fee_is_rejected
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::product_for_another_part_cannot_enter_exact_adopted_slot
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::public_reference_cannot_replace_registered_reference_with_original_layers
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::publication_cannot_be_swapped_during_issuance
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::reserved_pack_slots_cannot_be_adopted
+[ PASS    ] native_soul_v8_graph::direct_uploaded_wardrobe_v1::wardrobe_cannot_be_reopened
+Test result: OK. Total tests: 27; passed: 27; failed: 0
+
+[NOTE] Dependencies on Sui, MoveStdlib, Bridge, DeepBook, and SuiSystem are automatically added, but this feature is disabled for your package because you have explicitly included dependencies on MoveStdlib and Sui. Consider removing these dependencies from `Move.toml`.

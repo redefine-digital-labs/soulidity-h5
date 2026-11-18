@@ -18,4 +18,4 @@
 
 ## Move VM 独立核对
 
-用配对的 Animacraft Runtime 与 Soulidity Adapter 在 Sui 1.83.1 测试 VM 跑过十项，包含真实发布、原生 Soul 完成、Pack 领取、使用 Kiosk 挂牌和跨地址交割。免费 Pack 的赠品留在衣柜时买家可取出原 Item，付费 Pack 的赠品预先取回时原卖家继续持有同一 Item，买家仍可读取已购买的 Pass。另行验证了不能跨 Soul 借用 Pass、不能重复领、直接发行与赠品消耗同一份额度；额度充足时第二个 Soul 可独立领取新 ID。另有三项专门验证 Maker 的预留槽。Pack 在另一部位提供永久款式时，赠品仍可交付到已预留的 Back 槽；Pack 不能绑定 Maker 未预留的部位，在购买前也不能把独立物品存入保留槽。运行使用测试币。匹配的合约、测试和 CLI 指纹见[运行记录](move-vm/result.json)与[完整测试输出](move-vm/gift.log)。
+用配对的 Animacraft Runtime 与 Soulidity Adapter 在 Sui 1.83.1 测试 VM 跑过 17 项，包含真实发布、原生 Soul 完成、Pack 领取、使用 Kiosk 挂牌和跨地址交割。免费 Pack 的赠品留在衣柜时买家可取出原 Item，付费 Pack 的赠品预先取回时原卖家继续持有同一 Item，买家仍可读取已购买的 Pass。另行验证了不能跨 Soul 借用 Pass、不能重复领、直接发行与赠品消耗同一份额度；额度充足时第二个 Soul 可独立领取新 ID。另有三项专门验证 Maker 的预留槽。Pack 在另一部位提供永久款式时，赠品仍可交付到已预留的 Back 槽；Pack 不能绑定 Maker 未预留的部位，在购买前也不能把独立物品存入保留槽。其余用例验证 Maker 铸造时原子交付固定赠品、共享限量、报价变化与停止赠送，以及公开免费单的领取和撤回。另已验证 Maker Mint 必须兑现当前赠品、关闭后可恢复普通 Mint、过期报价不能成交，以及免费挂牌可领取或撤回原编号。运行使用测试币。匹配的合约、测试和 CLI 指纹见[运行记录](move-vm/result.json)与[完整测试输出](move-vm/gift.log)。
