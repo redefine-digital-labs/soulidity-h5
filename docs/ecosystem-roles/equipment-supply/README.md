@@ -46,6 +46,8 @@
 | 取走 Pack 赠品后卖 Soul | 买赠品、取回并单独转卖，Soul 最终清单列出原赠品已取走。[成交](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/pack/round-1/06-buyer-delivery.jpg) | 免费 Pack 同样绑定 Soul。带装挂牌、撤回调整后重挂；卖家留下赠品，买家使用随 Soul 的款式。[买方核对](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/pack/round-2/07-buyer-pass.jpg) |
 | 工坊与发售 | 同一设计的不同 Style 可分别发行；定向赠送、免费认领、定价销售共用发行数量。[创作者工作台](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/workshop/01-creator-studio.png) | [查看两轮与工坊的全部截图](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/) |
 
+除表内两轮外，手机还单独复跑了付费 Pack。卖家在挂牌前取出赠品并把它单卖，接手 Soul 的买家仍可使用 Pack、核对原领取记录。[手机付费转售实拍与操作回执](https://github.com/redefine-digital-labs/soulidity-h5/tree/codex/equipment-product-contract-review-20261118/integration/evidence/paid-pack-phone/round-1)
+
 完整操作记录归档于 [H5 验收版本](https://github.com/redefine-digital-labs/soulidity-h5/tree/fe386d2a9629b6459ea20d34213e5c67f9b8b8ea/docs/item-custody)。这次 H5 使用演示钱包。真实前端、Move VM 验收及主网发布条件见[产品与合约候选](https://github.com/redefine-digital-labs/soulidity-h5/blob/codex/equipment-product-contract-review-20261118/integration/README.md)。
 
 ## 从角色的目的开始
