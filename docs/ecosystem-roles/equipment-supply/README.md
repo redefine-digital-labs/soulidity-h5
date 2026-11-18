@@ -35,7 +35,7 @@ Creator Studio 一级保留 **New Maker** 与 **New Item**。从工作台点 New
 
 两条路径进入同一个 Item 工坊，作者都可以制作 Style、试穿和保存草稿。发布时再选发行数量与去向，包括自留、定向赠送或公开发售。兼容范围由所采用的槽规格决定。按某只 OC 起稿也可给其他兼容 OC 使用；从公开规格起稿也可只做一件送人。交易单位始终为一个具体编号的 **Item with Style**。
 
-验收时分别从 Creator Studio、Soul 的槽、Maker 预览的槽进入。工作台能看到两个二级入口，两个槽位直达入口均保留来源和试穿对象，无须重选；没有 Soul 的作者也能从公开规格完成草稿。此节记录已确认的交互设计，后续 H5 验收单独记录。
+验收时分别从 Creator Studio、Soul 的槽、Maker 预览的槽进入。工作台能看到两个二级入口，两个槽位直达入口均保留来源和试穿对象，无须重选；没有 Soul 的作者也能从公开规格完成草稿。桌面与手机的 H5 已跑通两个入口、原槽位直达，以及 Wayfinder 挂牌期间试穿、撤单或买入后开启衣柜的流程。[实际截图和验收记录](https://github.com/redefine-digital-labs/soulidity-h5/tree/6abdbcd/docs/item-custody/entry)。
 
 ## 谁公开规格，谁发行装备
 
