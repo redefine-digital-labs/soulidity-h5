@@ -28,6 +28,7 @@ import { useSoulContentAppend } from '@/lib/hooks/use-soul-content-append'
 import { canAttemptContentRead } from '@/lib/soulidity/content-read-hint'
 import { SkillBundleFormatHint } from '@/components/souls/skill-bundle-format-hint'
 import { EquipmentPortableRecovery } from '@/components/souls/equipment-portable-recovery'
+import { DirectWardrobe,DirectWardrobeHistory } from '@/components/souls/direct-wardrobe'
 import { ScopedNativeWardrobe } from '@/components/souls/scoped-native-wardrobe'
 import { NativeWardrobePanel } from '@/components/souls/native-wardrobe'
 import { NativeShowcase } from '@/components/souls/native-showcase'
@@ -330,7 +331,7 @@ function Hero({
 
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="inline-flex items-center gap-1.5 text-xs text-muted">Soul ID <CopyChip value={soul.onChainId} /></span>
-          {isAnimacraft && <Button size="sm" variant={role === 'owner' ? 'primary' : 'outline'}
+          {(isAnimacraft || soul.provenanceKind==='native' && !soul.legacyReadOnly) && <Button size="sm" variant={role === 'owner' ? 'primary' : 'outline'}
             onClick={() => {
               const tab = document.getElementById('soul-wardrobe-tab')
               tab?.click()
@@ -585,7 +586,7 @@ function Workspace({
 
   const tabs: Array<{ id: TabId; label: string; count: number | string | null }> = [
     { id: 'info', label: 'Info', count: null },
-    ...(soul.provenanceKind === 'animacraft'
+    ...(soul.provenanceKind === 'animacraft' || soul.provenanceKind==='native' && !soul.legacyReadOnly
       ? [{ id: 'wardrobe' as const, label: 'Wardrobe', count: null }]
       : []),
     { id: 'sprite', label: 'Persona Sprite', count: counts.sprite },
@@ -650,6 +651,7 @@ function Workspace({
         <InfoPanel soul={soul} />
         <SoulDocumentPanel soul={soul} role={role} detailQueryId={detailQueryId} viewerId={viewerId} viewerAddress={viewerAddress} />
       </>}
+      {tab==='wardrobe' && soul.provenanceKind==='native' && !soul.legacyReadOnly && <><DirectWardrobe key={soul.onChainId+'/'+soul.currentOwnershipEpoch+'/'+(viewerAddress??'')} soul={soul}/><DirectWardrobeHistory soul={soul}/></>}
       {tab === 'wardrobe' && soul.provenanceKind === 'animacraft' && (
         soul.legacyReadOnly && soul.isOwner ? <ScopedNativeWardrobe soul={soul} />
           : role === 'owner' ? <NativeWardrobePanel
@@ -706,7 +708,7 @@ function InfoPanel({ soul }: { soul: ChainSoulDetail }) {
           <KV k="State object" v={<CopyChip value={soul.stateOnChainId} />} />
           <KV k="Content root" v={<CopyChip value={soul.contentOnChainId} />} />
           {!soul.legacyReadOnly && !isAnimacraft && <KV k="Wardrobe"
-            v={<span>This release requires an Animacraft Maker binding.</span>} />}
+            v={<span>{soul.provenanceKind==='native'?'Open the Wardrobe tab to view this uploaded Soul’s equipment.':'This origin uses its existing artwork.'}</span>} />}
           <KV k="Paid-access list" v={<CopyChip value={soul.paidAccessListOnChainId} />} />
           <KV k="Kiosk" v={<CopyChip value={soul.currentKioskId} />} />
           {soul.listingObjectOnChainId && <KV k="Listing object" v={<CopyChip value={soul.listingObjectOnChainId} />} />}

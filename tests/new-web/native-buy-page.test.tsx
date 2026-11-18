@@ -5,6 +5,9 @@ import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 import BuyPage from '../../web/app/souls/[id]/buy/page'
 import { animacraftSoulDeliveryCommitment } from '@soulidity/sdk'
 const m=vi.hoisted(()=>({soul:null as any,user:null as any,purchase:null as any,toast:vi.fn(),login:vi.fn()}))
+vi.mock('../../web/components/souls/direct-wardrobe',()=>({DirectWardrobeHistory:()=>null,DirectWardrobe:({onRead}:{onRead?:(ready:boolean)=>void})=>{
+  React.useEffect(()=>{onRead?.(true)},[onRead]);return <p>Verified uploaded Soul wardrobe</p>
+}}))
 vi.mock('../../web/lib/hooks/use-login',()=>({useLogin:()=>m.login}))
 vi.mock('../../web/components/providers/auth-provider',()=>({useAuth:()=>({user:m.user,loading:false,getAuthHeaders:vi.fn()})}))
 vi.mock('../../web/lib/hooks/use-souls',()=>({useSoulDetail:()=>({data:m.soul,isLoading:false,error:null})}))

@@ -134,3 +134,5 @@ export * from './private-wallet-bookmarks-read'
 export * from './mint-content-identity'
 
 export * from './tx/animacraft-wardrobe-market-v1'
+
+export * from './tx/direct-wardrobe-v1'

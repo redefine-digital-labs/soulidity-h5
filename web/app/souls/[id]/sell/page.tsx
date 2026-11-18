@@ -10,6 +10,7 @@ import { useNativeMarketListActions } from '@/lib/hooks/use-native-market-list-a
 import { useNativeMarketScope } from '@/lib/hooks/use-native-market-scope'
 import { NativeListingRecovery } from '@/components/souls/native-listing-recovery'
 import { NativeListingQuote } from '@/components/souls/native-listing-quote'
+import { DirectWardrobe } from '@/components/souls/direct-wardrobe'
 import { NativeSoulDelivery } from '@/components/souls/native-soul-delivery'
 import { nativeSoulDelivery } from '@/lib/animacraft/native-soul-delivery-display'
 import { useSoulDetail } from '@/lib/hooks/use-souls'
@@ -183,6 +184,7 @@ export default function SellPage({ params }: { params: Promise<{ id: string }> }
           <p className="break-all">Soul ID: {soul.onChainId}</p>
           <p>Purchased Packs, stored items and current equipment follow this Soul. Take any returnable item you want to keep back to your wallet before listing.</p>
         </section>}
+        {!native && soul.provenanceKind==='native' && <DirectWardrobe soul={soul} sale/>}
         {native && <NativeSoulDelivery manifest={delivery} soulId={soul.onChainId} stateId={soul.stateOnChainId} />}
 
         {/* Listing price input */}

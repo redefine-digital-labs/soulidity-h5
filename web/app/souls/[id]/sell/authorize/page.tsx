@@ -1,6 +1,6 @@
 'use client'
 
-import { use, useEffect } from 'react'
+import { use, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/components/providers/auth-provider'
@@ -9,6 +9,7 @@ import { useToast } from '@/components/ui/toast'
 import { useListSoul } from '@/lib/hooks/use-list-soul'
 import { NativeListingRecovery } from '@/components/souls/native-listing-recovery'
 import { NativeListingQuote } from '@/components/souls/native-listing-quote'
+import { DirectWardrobe } from '@/components/souls/direct-wardrobe'
 import { NativeSoulDelivery } from '@/components/souls/native-soul-delivery'
 import { nativeSoulDelivery } from '@/lib/animacraft/native-soul-delivery-display'
 import { useSoulDetail } from '@/lib/hooks/use-souls'
@@ -24,6 +25,7 @@ function formatAddress(value: string | null | undefined) {
 
 export default function AuthorizePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
+  const [directRead,setDirectRead]=useState(false)
   const router = useRouter()
   const searchParams = useSearchParams()
   const { user, getAuthHeaders } = useAuth()
@@ -187,6 +189,7 @@ export default function AuthorizePage({ params }: { params: Promise<{ id: string
         <h2 className="page-title mb-1">Step 2 — Authorize Listing</h2>
         <p className="text-muted text-sm mb-6">{native ? 'Review this Soul’s complete delivery and gross listing price before signing.' : 'Sign to authorize the marketplace contract to hold your Soul in escrow.'}</p>
 
+        {!native && soul.provenanceKind==='native' && <DirectWardrobe key={soul.onChainId+'/'+(soul.listingObjectOnChainId??'held')} soul={soul} sale onRead={setDirectRead}/>}
         {native && <section aria-label="Confirm selected sale" className="rounded-xl border border-border bg-card2 p-4 mb-5 space-y-2 text-xs">
           <p className="font-semibold">Sell this Soul with its wardrobe</p>
           <p className="break-all">Soul ID: {soul.onChainId}</p>
@@ -292,7 +295,7 @@ export default function AuthorizePage({ params }: { params: Promise<{ id: string
               if (native && !nativeCanList) return
               void listSoul(priceAtomic)
             }}
-            disabled={signing || !!native && !nativeCanList}
+            disabled={signing || !native && soul.provenanceKind==='native' && !directRead || !!native && !nativeCanList}
             className="flex-1 bg-gold text-white font-bold text-[15px] px-7 py-3 rounded-lg hover:bg-gold-light transition disabled:opacity-50"
           >
             {signing ? (signingLabel[status] ?? '⟳ Signing…') : '✓ Sign & List'}

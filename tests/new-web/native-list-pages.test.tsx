@@ -4,6 +4,9 @@ import {createRoot,type Root} from 'react-dom/client'
 import {beforeEach,afterEach,expect,it,vi} from 'vitest'
 import { animacraftSoulDeliveryCommitment, type AnimacraftSoulDeliveryContentsV1 } from '@soulidity/sdk'
 const m=vi.hoisted(()=>({soul:null as any,actions:null as any,status:'idle',query:'price=1',toast:vi.fn(),replace:vi.fn(),list:vi.fn(),sign:vi.fn()}))
+vi.mock('../../web/components/souls/direct-wardrobe',()=>({DirectWardrobeHistory:()=>null,DirectWardrobe:({onRead}:{onRead?:(ready:boolean)=>void})=>{
+  React.useEffect(()=>{onRead?.(true)},[onRead]);return <p>Verified uploaded Soul wardrobe</p>
+}}))
 vi.mock('../../web/components/providers/auth-provider',()=>({useAuth:()=>({user:{id:'viewer'},getAuthHeaders:vi.fn()})}))
 vi.mock('../../web/lib/hooks/use-souls',()=>({useSoulDetail:()=>({data:m.soul,isLoading:false,error:null})}))
 vi.mock('../../web/lib/hooks/use-native-market-scope',()=>({useNativeMarketScope:()=>({config:null,error:null,isPending:false})}))

@@ -11,6 +11,9 @@ import type { ChainSoulDetail } from '../../web/lib/soulidity/soul-detail-model'
 
 const f = vi.hoisted(() => ({ soul: null as ChainSoulDetail | null, error: null as Error | null,
   refetch: vi.fn(), actions: {} as any, auth: {} as any, append: {} as any, mutations: {} as any, access: {} as any, grants: {} as any }))
+vi.mock('../../web/components/souls/direct-wardrobe',()=>({DirectWardrobeHistory:()=>null,DirectWardrobe:({onRead}:{onRead?:(ready:boolean)=>void})=>{
+  React.useEffect(()=>{onRead?.(true)},[onRead]);return <p>Verified uploaded Soul wardrobe</p>
+}}))
 vi.mock('../../web/lib/hooks/use-souls', () => ({ useSoulDetail: () => ({ data: f.soul, isLoading: false, error: f.error, refetch: f.refetch }) }))
 vi.mock('../../web/components/providers/auth-provider', () => ({ useAuth: () => f.auth }))
 vi.mock('../../web/lib/hooks/use-require-auth', () => ({ useRequireAuth: () => ({ requireAuth: vi.fn() }) }))
@@ -482,7 +485,7 @@ it('retains the content workbench for a listed owner while Market evidence is un
   expect(host.textContent).toContain('Listed on chain')
   expect(host.textContent).toContain('Market verification is unavailable')
   expect(host.textContent).toContain('Market verification unavailable')
-  expect(host.textContent).toContain('This release requires an Animacraft Maker binding.')
+  expect(host.textContent).toContain('This origin uses its existing artwork.')
   expect(host.textContent).not.toContain('Observed total')
   expect(host.textContent).not.toContain('Update price')
   expect(host.textContent).not.toContain('Delist')

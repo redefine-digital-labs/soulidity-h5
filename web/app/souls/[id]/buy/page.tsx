@@ -1,6 +1,6 @@
 'use client'
 
-import { use, useEffect } from 'react'
+import { use, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useLogin } from '@/lib/hooks/use-login'
 import { useAuth } from '@/components/providers/auth-provider'
@@ -12,6 +12,7 @@ import { usePurchase } from '@/lib/hooks/use-purchase'
 import { useSoulDetail } from '@/lib/hooks/use-souls'
 import { formatAtomicAmountForDisplay, quoteAnimacraftV8SoulSale } from '@soulidity/sdk'
 import { NativePurchaseRecovery } from '@/components/souls/native-purchase-recovery'
+import { DirectWardrobe,DirectWardrobeHistory } from '@/components/souls/direct-wardrobe'
 import { NativeSoulDelivery } from '@/components/souls/native-soul-delivery'
 import { nativeSoulDelivery } from '@/lib/animacraft/native-soul-delivery-display'
 
@@ -22,6 +23,7 @@ function formatAddress(value: string | null | undefined) {
 
 export default function BuyPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
+  const [directRead,setDirectRead]=useState(false)
   const { user, loading, getAuthHeaders } = useAuth()
   const login = useLogin()
   const { data: soul, isLoading, error: loadError } = useSoulDetail(id)
@@ -129,6 +131,7 @@ export default function BuyPage({ params }: { params: Promise<{ id: string }> })
               <span className="text-muted">Transaction</span>
               <span className="font-mono text-xs text-teal">{formatAddress(txDigest)}</span>
             </div>
+            {!native && soul.provenanceKind==='native' && txDigest && <DirectWardrobeHistory soul={soul} digest={txDigest}/>}
           </div>
           {recovery}
 
@@ -252,6 +255,7 @@ export default function BuyPage({ params }: { params: Promise<{ id: string }> })
             ? 'The purchase is complete only after its transaction receipt and current chain state are verified.'
             : 'The route only marks the purchase complete after the transaction succeeds and the projection is synced.'}
         </div>
+        {!native && soul.provenanceKind==='native' && <DirectWardrobe key={soul.onChainId+'/'+(soul.listingObjectOnChainId??'held')} soul={soul} sale onRead={setDirectRead}/>}
         {native && <div className="mb-4"><NativeSoulDelivery manifest={delivery} soulId={soul.onChainId} stateId={soul.stateOnChainId} /></div>}
         {native?.snapshot && !native.snapshot.release.writesEnabled && <p className="mb-4 text-xs text-muted">
           Purchase signing is disabled until this release is accepted. Saved transaction checks remain available.
@@ -271,7 +275,7 @@ export default function BuyPage({ params }: { params: Promise<{ id: string }> })
             onClick={() => {
               void purchase()
             }}
-            disabled={signing || Boolean(native && (!native.canStart || !delivery))}
+            disabled={signing || !native && soul.provenanceKind==='native' && !directRead || Boolean(native && (!native.canStart || !delivery))}
             className="flex-1 bg-gold text-black font-bold text-[15px] px-7 py-3 rounded-lg hover:bg-gold-light transition disabled:opacity-50"
           >
             {signing ? (signingLabel[status] ?? '⟳ Signing…') : `Buy for ${formatAtomicAmountForDisplay(quote.totalAtomic)}`}
