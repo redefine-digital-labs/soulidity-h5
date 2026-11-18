@@ -31,7 +31,8 @@ export default function OriginalItemWorkshop(){
   const actor=suiWallet?.address||''
   const [input,setInput]=useState(params.get('slot')||''),[source,setSource]=useState(params.get('slot')||'')
   const [productId,setProductId]=useState(params.get('product')||''),[lookup,setLookup]=useState(params.get('product')||'')
-  const [item,setItem]=useState(''),[recipient,setRecipient]=useState(''),[style,setStyle]=useState(''),[cap,setCap]=useState('1')
+  const linkedItem=params.get('slot')===source&&params.get('product')===productId&&/^0x[0-9a-f]{64}$/.test(params.get('item')||'')?params.get('item')!:''
+  const [item,setItem]=useState(linkedItem),[recipient,setRecipient]=useState(''),[style,setStyle]=useState(''),[cap,setCap]=useState('1')
   const [file,setFile]=useState<File|null>(null),[asset,setAsset]=useState<{blob:string;sha:number[];owner:string;slot:string}|null>(null)
   const [preview,setPreview]=useState(''),[reference,setReference]=useState(''),[referenceError,setReferenceError]=useState('')
   const [price,setPrice]=useState(''),[result,setResult]=useState(''),[listing,setListing]=useState(''),[busy,setBusy]=useState(false)
@@ -40,7 +41,7 @@ export default function OriginalItemWorkshop(){
   const slot=useQuery({queryKey:['original-slot-publication',source,auth.data?.callable],enabled:!!auth.data&&!!source,queryFn:()=>readOriginalSlot(suiGrpcClient,auth.data!,source),retry:false})
   const product=useQuery({queryKey:['original-slot-design',source,productId,auth.data?.callable],enabled:!!auth.data&&!!slot.data&&!!productId,queryFn:()=>readOriginalProduct(suiGrpcClient,auth.data!,productId,source),retry:false})
   const spec=slot.data, design=product.data
-  useEffect(()=>{setAsset(null);setItem('');setListing('');setRecipient('')},[actor,source])
+  useEffect(()=>{setAsset(null);setItem(linkedItem);setListing('');setRecipient('')},[actor,source,linkedItem])
   useEffect(()=>{if(!file){setPreview('');return}const url=URL.createObjectURL(file);setPreview(url);return()=>URL.revokeObjectURL(url)},[file])
   useEffect(()=>{
     const abort=new AbortController();let url=''

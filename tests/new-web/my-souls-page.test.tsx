@@ -411,3 +411,13 @@ it('keeps the held workbench link while withholding unverified market actions', 
   expect([...host.querySelectorAll('a')].find(a => a.textContent === 'Manage')?.getAttribute('href')).toBe('/souls/' + base.onChainId)
   expect(host.textContent).not.toContain('Delist')
 })
+it('opens an original Item from Components in its own workshop with the precise wallet instance selected',async()=>{
+  const original={itemId:id(330),productId:id(331),publication:id(332),slotKey:'Hat',style:'Amber'}
+  h.ownedEquipment.mockImplementation(async({owner,kind}:any)=>({owner,kind,rows:[],originalItems:kind==='external'?[original]:[],cursor:null,hasNextPage:false,notAuthorization:true}))
+  await render();await click(button('Components'));await flushComponents()
+  await act(async()=>{const select=host.querySelector<HTMLSelectElement>('select[aria-label="Wallet component type"]')!;select.value='external';select.dispatchEvent(new Event('change',{bubbles:true}))})
+  await flushComponents();expect(host.textContent).toContain('Original OC equipment · Hat')
+  const href=[...host.querySelectorAll('a')].find(a=>a.textContent==='Manage this Item')?.getAttribute('href')
+  expect(href).toBe('/items/workshop?'+new URLSearchParams({slot:original.publication,product:original.productId,item:original.itemId}))
+  expect(h.batchCalls.mock.lastCall![0].selection).toEqual([]);expect(host.textContent).not.toContain('No External instances on this page.')
+})

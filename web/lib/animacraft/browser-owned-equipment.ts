@@ -2,6 +2,8 @@ import type {SuiGrpcClient} from '@mysten/sui/grpc'
 import {deriveDynamicFieldID,normalizeStructTag} from '@mysten/sui/utils'
 import {profileReadStep} from '@soulidity/sdk'
 import {EquipmentReadSet,EquipmentBaseItemBcs,EquipmentExternalItemBcs,EquipmentKeyBcs,EquipmentBindingFieldBcs,readNativeEquipment} from './native-equipment'
+import {OriginalProductBcs,PublicOriginalSlotBcs} from '../soulidity/original-item-workshop'
+import {equipmentBytesEqual} from './native-equipment-bytes'
 import {EquipmentExternalProductBcs} from './native-equipment-source-bcs'
 import {readNativeSourceAuthority} from './native-source-authority'
 import {createNativeReceiveClient,decodeNativeBcs,readNativeReceiveTarget,receiveId} from './native-receive'
@@ -15,6 +17,7 @@ import {MAINNET_GENESIS_DIGEST} from './mainnet-chain'
 export interface OwnedEquipmentPage {
   owner:string;kind:'base'|'external';cursor:string|null;hasNextPage:boolean;
   rows:Array<{request:EquipmentMarketReadRequest;snapshot:EquipmentMarketOperationSnapshot}>;
+  originalItems:Array<{itemId:string;productId:string;publication:string;slotKey:string;style:string}>
   notAuthorization:true
 }
 function check(value:unknown,message:string):asserts value{if(!value)throw new Error(`Wallet components: ${message}`)}
@@ -42,15 +45,37 @@ export async function readBrowserOwnedEquipmentPage(input:{owner:string;kind:'ba
   for(const row of page.objects){const id=receiveId(row.objectId)
     check(!seen.has(id),'duplicate inventory instance');seen.add(id)
     check(normalizeStructTag(row.type)===normalizeStructTag(type)&&row.owner.$kind==='AddressOwner'&&row.owner.AddressOwner===owner,'index owner or type mismatch')}
-  const rows:OwnedEquipmentPage['rows']=[];let position=0
+  const rows:OwnedEquipmentPage['rows']=[],originalItems:OwnedEquipmentPage['originalItems']=[]
+  const originalType=(name:string)=>{
+    const origin=authority.native.package?.typeOrigins.filter(row=>row.moduleName==='original_slot_v1'&&row.datatypeName===name)
+    return origin?.length===1?receiveId(origin[0].packageId)+'::original_slot_v1::'+name:null
+  }
+  let position=0
   await Promise.all(Array.from({length:Math.min(4,page.objects.length)},async()=>{
     while(position<page.objects.length){
       signal.throwIfAborted();const index=position++,itemId=page.objects[index].objectId
       const bytes=await profileReadStep(signal,()=>reads.read(itemId,type,1,owner))
       const item=kind==='base'?decodeNativeBcs(EquipmentBaseItemBcs,bytes):decodeNativeBcs(EquipmentExternalItemBcs,bytes)
       check(item.id===itemId&&item.version==='8'&&item.holder===owner,'current instance identity mismatch')
-      const rootId='root_id'in item?item.root_id:decodeNativeBcs(EquipmentExternalProductBcs,
-        await profileReadStep(signal,()=>reads.read(item.product_id,authority.rt('ExternalItemProductV8'),3))).root_id
+      let rootId:string
+      if('root_id' in item)rootId=item.root_id
+      else {
+        const productId=receiveId(item.product_id)
+        const object=(await profileReadStep(signal,()=>client.ledgerService.getObject({objectId:productId,
+          readMask:{paths:['object_id','version','digest','owner','object_type','contents']}}))).response.object
+        const nativeProduct=originalType('Product')
+        if(nativeProduct&&object?.objectType&&normalizeStructTag(object.objectType)===normalizeStructTag(nativeProduct)){
+          const p=decodeNativeBcs(OriginalProductBcs,reads.accept(object,productId,nativeProduct,3)),specType=originalType('DirectSlotPublicationV1')
+          check(specType&&p.id===productId&&p.protocol===target.protocolConfigId&&item.transferable&&!item.equip_lock&&
+            p.commitment.length===32&&p.asset_sha256.length===32&&equipmentBytesEqual(Uint8Array.from(item.product_content_commitment),Uint8Array.from(p.commitment))&&
+            equipmentBytesEqual(Uint8Array.from(item.asset_content_commitment),Uint8Array.from(p.asset_sha256)),'original Item/product mismatch')
+          const pub=decodeNativeBcs(PublicOriginalSlotBcs,await reads.read(receiveId(p.source),specType,4))
+          check(pub.id===p.source&&pub.authority.publication===p.source&&pub.protocol===p.protocol&&pub.authority.protocol===p.protocol,'original slot mismatch')
+          originalItems[index]={itemId,productId,publication:pub.id,slotKey:pub.key,style:p.style}
+          continue
+        }
+        rootId=decodeNativeBcs(EquipmentExternalProductBcs,reads.accept(object,productId,authority.rt('ExternalItemProductV8'),3)).root_id
+      }
       receiveId(rootId)
       let equipmentScope:EquipmentMarketReadRequest['equipmentScope']
       if(item.equip_lock){
@@ -80,5 +105,5 @@ export async function readBrowserOwnedEquipmentPage(input:{owner:string;kind:'ba
     }
   }))
   await profileReadStep(signal,()=>reads.verify());signal.throwIfAborted()
-  return {owner,kind,rows,cursor:page.hasNextPage?page.cursor!:null,hasNextPage:page.hasNextPage,notAuthorization:true}
+  return {owner,kind,rows:rows.filter(Boolean),cursor:page.hasNextPage?page.cursor!:null,hasNextPage:page.hasNextPage,originalItems:originalItems.filter(Boolean),notAuthorization:true}
 }

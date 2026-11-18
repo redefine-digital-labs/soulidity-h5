@@ -3,6 +3,7 @@ import {deriveDynamicFieldID} from '@mysten/sui/utils'
 import {readBrowserOwnedEquipmentPage} from '../../web/lib/animacraft/browser-owned-equipment'
 import {equipmentMarketOperationFixture,emid} from './fixtures/equipment-market-operation'
 import {EquipmentBaseItemBcs,EquipmentExternalItemBcs,EquipmentKeyBcs,EquipmentBindingFieldBcs,EquipmentPointerBcs} from '../../web/lib/animacraft/native-equipment'
+import {OriginalProductBcs,PublicOriginalSlotBcs} from '../../web/lib/soulidity/original-item-workshop'
 import {EquipmentExternalProductBcs} from '../../web/lib/animacraft/native-equipment-source-bcs'
 import type {BrowserNativeEquipmentMarketConfig} from '../../web/lib/animacraft/browser-native-equipment-market-read'
 import {MAINNET_GENESIS_DIGEST} from '../../web/lib/animacraft/mainnet-chain'
@@ -108,4 +109,20 @@ it('keeps valid nontransferable equipped items visible without blocking other sa
   expect(result.rows).toHaveLength(2)
   expect(result.rows[0].snapshot).toMatchObject({available:{list:false},lock:{equipmentId:emid(80)},removal:null})
   expect(result.rows[1].snapshot).toMatchObject({available:{list:true},lock:null,removal:null})
+})
+it('keeps Maker equipment visible next to an original-slot instance in the same wallet',async()=>{
+  const f=await fixture('external'),native=f.target.soulidityCallablePackageId,pkg=f.objects.get(native).package
+  pkg.modules.push({name:'original_slot_v1',contents:Uint8Array.from([1,2,3,4,5])})
+  pkg.typeOrigins.push(...['Product','DirectSlotPublicationV1'].map(datatypeName=>({moduleName:'original_slot_v1',datatypeName,packageId:native})))
+  const item=EquipmentExternalItemBcs.parse(f.objects.get(f.itemId).contents.value),productId=emid(311),slot=emid(312),other=emid(313),protocol=f.target.protocolConfigId
+  f.put(productId,native+'::original_slot_v1::Product',OriginalProductBcs,{id:productId,source:slot,protocol,author:f.owner,style:'Amber',asset_blob:'public',
+    asset_sha256:item.asset_content_commitment,commitment:item.product_content_commitment,cap:2,issued:1})
+  f.put(slot,native+'::original_slot_v1::DirectSlotPublicationV1',PublicOriginalSlotBcs,{id:slot,authority:{protocol,publication:slot},protocol,soul:emid(318),state:emid(317),
+    publisher:f.owner,epoch:0,key:'Bow',capacity:1,required:false,width:512,height:512,reference_blob:'public',reference_sha256:Array(32).fill(2)},4)
+  f.put(other,f.type,EquipmentExternalItemBcs,{...item,id:other,product_id:productId},1,f.owner)
+  f.page.objects.unshift({objectId:other,type:f.type,owner:{$kind:'AddressOwner',AddressOwner:f.owner}})
+  const result=await f.read()
+  expect(result.originalItems).toEqual([{itemId:other,productId,publication:slot,style:'Amber',slotKey:'Bow'}]);expect(result.rows.map(r=>r.snapshot.asset.itemId)).toEqual([f.itemId])
+  f.set(other,EquipmentExternalItemBcs,row=>{row.asset_content_commitment[0]^=1})
+  await expect(f.read()).rejects.toThrow(/original Item\/product mismatch/)
 })

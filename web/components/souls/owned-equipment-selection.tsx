@@ -31,7 +31,7 @@ export function OwnedEquipmentSelection({owner,identityKey,selection,onChange,on
     <p>Page {cursors.length+1}. Pages are read independently, not a complete atomic wallet snapshot. Signing rechecks every selected asset.</p>
     {source.isFetching&&<p role="status">Verifying wallet component ownership, source and equipment locks…</p>}
     {source.isError&&<p role="alert">{source.error.message} Retry this page; your sale selection is unchanged.</p>}
-    {page&&!page.rows.length&&<p>No {kind==='base'?'Base':'External'} instances on this page.</p>}
+    {page&&!page.rows.length&&!page.originalItems?.length&&<p>No {kind==='base'?'Base':'External'} instances on this page.</p>}
     <div className="grid gap-3 sm:grid-cols-2">{page?.rows.map(({request,snapshot:s})=>{
       const selected=selection.some(row=>batchSelectionId(row)===s.asset.itemId),full=selection.length>=MAX_MARKET_BATCH_LIST_ROWS
       const available=s.available.list
@@ -54,6 +54,10 @@ export function OwnedEquipmentSelection({owner,identityKey,selection,onChange,on
         {!s.release.marketWritesEnabled||!s.release.equipmentWritesEnabled?<p>Signing is disabled for this release. Existing recovery remains available.</p>:null}
       </article>
     })}</div>
+    {page?.originalItems?.map(item=><article key={item.itemId} className="space-y-2 rounded border border-border p-3">
+      <strong>{item.style}</strong><p>Original OC equipment · {item.slotKey}</p><p className="break-all font-mono text-xs">{item.itemId}</p>
+      <a className="text-primary underline" href={'/items/workshop?'+new URLSearchParams({slot:item.publication,product:item.productId,item:item.itemId}).toString()}>Manage this Item</a>
+    </article>)}
     {repeated&&<p role="alert">Component scan stopped before completion: the cursor repeated. Refresh from the first page.</p>}
     <div className="flex flex-wrap gap-3">
       <button type="button" disabled={!cursors.length||source.isFetching} onClick={()=>setCursors([])}>First component page</button>
