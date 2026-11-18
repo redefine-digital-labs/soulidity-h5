@@ -24,6 +24,20 @@
 
 **验收**　跨 OC 转装分别测试「卸下再取回」和「直接取回」两条路径，核对同一编号、同一款式、两个角色与钱包的互斥位置。Pack 转售分别测试「取回后挂牌」和「带装挂牌、撤单、取回、重挂」，核对买卖双方、赠品领取记录、锁定清单，以及买方不能二次领取。下方旧版截图保留作流程对照，最新 H5 实拍另行标记。
 
+## 谁公开规格，谁发行装备
+
+例如，自传 OC「A」的持有人公开背饰槽的画布、对齐参考及其摘要。插画师可以据此制作并发行一件有编号的蓝色背饰。另一只自传 OC「B」可在自己的槽上核对画布和容量、采用 A 的公开规格。玩家从 A 取回这件背饰后能把同一编号装到 B。两只 OC 各自的默认外观、原作者以及背饰的作者、发行总量都可分别核对。B 的采用记录显示规格来自 A。公开参考的授权范围只覆盖所选资料。
+
+| 遇到的情况 | 玩家或作者看到的结果 |
+| --- | --- |
+| B 的槽与 A 同名，画布或容量不同 | B 无法采用；取回的装备仍在钱包，原编号继续有效。 |
+| B 采用了 A 的个人槽或某个 Maker 的公开槽 | B 可以使用面向该规格的固定款。购买 Maker Pack 仍须持有来源、版本都符合的 Soul。 |
+| 所需槽是 Maker 预留给 Pack 的扩展槽 | 相应 Pack 页面列出它会在当前 Soul 上开启的槽。普通开槽和安装购物流程均不能绕过这项条件。 |
+| 卖家取回 Pack 赠品，再挂牌 Soul | 商品明细分别列出永久权益、已领取记录、本次随售的装备编号。买家得到已解锁的 Pack 和实际随售物，卖家留下已取回件。 |
+| 已穿戴的历史装备遇到原有准入撤销 | 保留现有穿戴和随 Soul 转售；卸下前说明该件无法再装，取回钱包后仍可转售。新公开规格市场使用直接发行流程。 |
+
+[原生用例与逐步结果](https://github.com/redefine-digital-labs/soulidity-h5/tree/codex/equipment-product-contract-review-20261118/integration/evidence/direct-upload) · [正式客户端候选](https://github.com/redefine-digital-labs/soulidity-h5/tree/codex/native-product-item-custody-20261118)
+
 ## 完整 H5 实拍
 
 | 路线 | 桌面 | 手机视口 |
@@ -32,7 +46,7 @@
 | 取走 Pack 赠品后卖 Soul | 买赠品、取回并单独转卖，Soul 最终清单列出原赠品已取走。[成交](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/pack/round-1/06-buyer-delivery.jpg) | 免费 Pack 同样绑定 Soul。带装挂牌、撤回调整后重挂；卖家留下赠品，买家使用随 Soul 的款式。[买方核对](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/pack/round-2/07-buyer-pass.jpg) |
 | 工坊与发售 | 同一设计的不同 Style 可分别发行；定向赠送、免费认领、定价销售共用发行数量。[创作者工作台](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/workshop/01-creator-studio.png) | [查看两轮与工坊的全部截图](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/) |
 
-完整操作记录归档于 [H5 验收版本](https://github.com/redefine-digital-labs/soulidity-h5/tree/74163dbf14ac2ec4a3ec3db887a1ba9f0137fd58/docs/item-custody)。这次 H5 使用演示钱包。真实前端、Move VM 验收及主网发布条件见[产品与合约候选](https://github.com/redefine-digital-labs/soulidity-h5/blob/codex/equipment-product-contract-review-20261118/integration/README.md)。
+完整操作记录归档于 [H5 验收版本](https://github.com/redefine-digital-labs/soulidity-h5/tree/fe386d2a9629b6459ea20d34213e5c67f9b8b8ea/docs/item-custody)。这次 H5 使用演示钱包。真实前端、Move VM 验收及主网发布条件见[产品与合约候选](https://github.com/redefine-digital-labs/soulidity-h5/blob/codex/equipment-product-contract-review-20261118/integration/README.md)。
 
 ## 从角色的目的开始
 
