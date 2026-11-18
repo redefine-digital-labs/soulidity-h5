@@ -1,0 +1,285 @@
+{
+  "graph": "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-sOhNnq/graph.json",
+  "addresses": {
+    "animacraft_v8_core": "0x100",
+    "animacraft_v8_seal": "0x101",
+    "animacraft_v8_runtime": "0x102",
+    "animacraft_v8_output": "0x103",
+    "animacraft_v8_physical": "0x104",
+    "animacraft_v8_market": "0x105",
+    "animacraft_v8_release": "0x106",
+    "soulidity": "0x107"
+  },
+  "files": 180,
+  "bytes": 2613961
+}
+
+INCLUDING DEPENDENCY MoveStdlib
+INCLUDING DEPENDENCY Sui
+INCLUDING DEPENDENCY WAL
+INCLUDING DEPENDENCY Walrus
+INCLUDING DEPENDENCY animacraft_v8_core
+INCLUDING DEPENDENCY animacraft_v8_seal
+BUILDING animacraft_v8_runtime
+Running Move unit tests
+[ PASS    ] animacraft_v8_runtime::runtime_v8::all_pack_complete_modes_validate
+[ PASS    ] animacraft_v8_runtime::runtime_v8::canonical_current_state_ignores_edit_history_and_revision
+[ PASS    ] animacraft_v8_runtime::runtime_v8::canonical_state_changes_for_exact_color_binding
+[ PASS    ] animacraft_v8_runtime::runtime_v8::complete_price_switches_exactly_after_quota
+[ PASS    ] animacraft_v8_runtime::runtime_v8::complete_total_cap_cannot_undercut_quota
+[ PASS    ] animacraft_v8_runtime::runtime_v8::completed_selection_copy_preserves_sparse_slots_after_loadout_mutation
+[ PASS    ] animacraft_v8_runtime::runtime_v8::composable_slot_profile_accepts_pack_styles
+[ PASS    ] animacraft_v8_runtime::runtime_v8::definition_layout_is_committed_and_does_not_reindex_on_profile_index_change
+[ PASS    ] animacraft_v8_runtime::runtime_v8::definition_layout_rejects_same_key_from_another_release
+[ PASS    ] animacraft_v8_runtime::runtime_v8::definition_slot_bcs_matches_client
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_all_clear_keeps_external_unlock_and_final_empty
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_all_clear_keeps_owned_base_unlock_and_final_empty
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_atomic_all_clear_allows_intermediate_invalid_and_empty_final
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_atomic_each_mutation_requires_adjacent_revision
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_atomic_removing_dependency_rejects_final_invalid_state
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_atomic_replacement_restores_identity_after_intermediate_invalid
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_failure_aborts_after_external_lock_and_revision_mutation
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_failure_aborts_after_owned_base_lock_and_revision_mutation
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_accepts_empty_despite_required_profile_and_false_program
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_accepts_sparse_selected_base_all_three_levels
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_base_name_cannot_satisfy_pack_selector
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_does_not_apply_unselected_base_style_to_pack_or_external
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_external_name_cannot_satisfy_base_selector
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_matches_any_pack_and_external_product
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_pack_name_cannot_satisfy_base_selector
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_rejects_false_item
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_rejects_false_part
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_final_visibility_rejects_false_style
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_finish_rejects_definition_root_drift
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_finish_rejects_definition_root_hash_drift
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_finish_rejects_definition_root_version_drift
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_finish_rejects_exact_but_unsealed_base_registry
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_finish_rejects_other_definitions_id
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_finish_rejects_unsealed_definitions
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_finish_rejects_wrong_base_id
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_finish_rejects_wrong_definitions_version
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_mutation_guard_rejects_other_loadout
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_public_remove_without_reselect_aborts_final_visibility
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_public_reselect_rejects_stale_revision_in_same_guard
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_public_reselect_repairs_intermediate_false_without_enforcing_complete_rules
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_single_slot_rejects_explicit_extra_position
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_single_slot_rejects_forged_multi_capacity_proof_layout
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_single_slot_rejects_second_item
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_single_slot_survives_guard_and_pack_proofs_without_changing_player
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipment_update_cannot_begin_twice
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipped_owned_base_item_cannot_transfer
+[ PASS    ] animacraft_v8_runtime::runtime_v8::equipped_owned_item_cannot_transfer
+[ PASS    ] animacraft_v8_runtime::runtime_v8::exclude_rule_rejects_any_one_target
+[ PASS    ] animacraft_v8_runtime::runtime_v8::explicit_target_slot_preserves_sparse_second_part_and_none_first_empty
+[ PASS    ] animacraft_v8_runtime::runtime_v8::explicit_target_slot_rejects_another_part
+[ PASS    ] animacraft_v8_runtime::runtime_v8::explicit_target_slot_rejects_occupied_slot
+[ PASS    ] animacraft_v8_runtime::runtime_v8::explicit_target_slot_rejects_outside_capacity
+[ PASS    ] animacraft_v8_runtime::runtime_v8::external_render_asset_descriptor_accepts_supported_image
+[ PASS    ] animacraft_v8_runtime::runtime_v8::external_render_asset_descriptor_rejects_non_image_media
+[ PASS    ] animacraft_v8_runtime::runtime_v8::external_render_asset_descriptor_rejects_zero_bytes
+[ PASS    ] animacraft_v8_runtime::runtime_v8::fixed_and_slot_are_distinct_commitment_inputs
+[ PASS    ] animacraft_v8_runtime::runtime_v8::fixed_profile_is_valid_and_keeps_capacity_one
+[ PASS    ] animacraft_v8_runtime::runtime_v8::fixed_profile_rejects_pack_styles
+[ PASS    ] animacraft_v8_runtime::runtime_v8::fixed_wardrobe_rejects_nonfixed_behavior
+[ PASS    ] animacraft_v8_runtime::runtime_v8::flattened_part_slots_allocate_every_capacity_position_exactly_once
+[ PASS    ] animacraft_v8_runtime::runtime_v8::free_quota_then_block_rejects_paid_tail
+[ PASS    ] animacraft_v8_runtime::runtime_v8::generic_clear_cannot_bypass_owned_base_item_lock
+[ PASS    ] animacraft_v8_runtime::runtime_v8::issued_style_rejects_switch_to_another_variant
+[ PASS    ] animacraft_v8_runtime::runtime_v8::issued_style_roundtrip_keeps_identity
+[ PASS    ] animacraft_v8_runtime::runtime_v8::loadout_commitment_binds_source_identity_and_epoch
+[ PASS    ] animacraft_v8_runtime::runtime_v8::loadout_revision_is_exact_cas
+[ PASS    ] animacraft_v8_runtime::runtime_v8::nonzero_protocol_fee_cannot_round_to_zero
+[ PASS    ] animacraft_v8_runtime::runtime_v8::only_open_and_hybrid_behaviors_accept_external_items
+[ PASS    ] animacraft_v8_runtime::runtime_v8::owned_base_item_transfer_rejects_duplicate_recipient_entitlement
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_access_distinct_holders_are_independent
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_access_rejects_duplicate_holder
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_attachment_bcs_matches_clients
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_attachment_without_parts_cannot_duplicate
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_attachment_without_parts_or_selections_changes_commitment
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_attachment_without_selected_styles_still_requires_proof
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_completion_empty_attachment_not_charged
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_completion_owned_part_traverses_selection
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_completion_requires_pack_rule
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_equipment_cannot_authorize_completion
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_equipment_empty_attachment_finishes
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_equipment_keeps_pending_complete_rule
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_equipment_owned_part_finishes
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_rejects_different_layout
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_rejects_duplicate_proof
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_rejects_other_loadout
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_rejects_stale_commitment
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_rejects_stale_revision
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_rejects_wrong_index
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_rejects_wrong_order_for_two_bindings
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_rejects_wrong_release
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_proof_requires_zero_part_attachment
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_public_producer_authorizes_real_entitlements
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_public_producer_rejects_paused_release
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definition_public_producer_rejects_revoked_admission
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_cannot_replace_attached_rows
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_cannot_seal_before_expected_styles
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_chunks_cannot_seal_partial_release
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_chunks_finalize_same_exact_rows
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_chunks_reject_atomic_replacement
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_chunks_reject_incomplete_content
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_chunks_reject_replayed_ordinal
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_block_outer_append
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_block_outer_finalize
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_block_seal
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_match_complete_rows
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_reject_cross_batch_duplicate
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_reject_other_author
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_reject_partial_finish
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_reject_rebased_swatch_offset
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_color_chunks_reject_replayed_chunk
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_commitment_matches_client
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_register_exact_immutable_release_rows
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_reject_active_release
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_reject_existing_styles
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_reject_other_author
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_reject_other_base_content
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_reject_other_semantic_pack
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_definitions_reject_wrong_commitment
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_empty_commitment_binds_release_content
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_inherited_visibility_any_matches_base_scope
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_inherited_visibility_any_rejects_foreign_same_named_scope
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_inherited_visibility_cannot_replace_base_item_program
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_inherited_visibility_cannot_shadow_base_style
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_pricing_binds_access_and_complete_economics
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_pricing_ignores_write_control_epoch
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_profile_commitment_matches_client
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_append_rejects_missing_color_source
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_append_resolves_owned_part_profile
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_attach_rejects_duplicate_release
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_attach_rejects_total_capacity_overflow
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_attach_second_pack_preserves_prior_ranges
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_authored_seal_after_exact_scoped_append
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_authored_seal_cannot_repeat
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_authored_seal_rejects_missing_style
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_authored_seal_rejects_other_author
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_authored_seal_rejects_wrong_style_commitment
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_exact_source_preserves_additive_keys
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_never_falls_back_to_other_scope
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_never_substitutes_default_swatch
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_profiles_attach_without_reindexing
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_profiles_preserve_closed_admission
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_profiles_preserve_fixed_parts
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_profiles_reject_unsealed_parent
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_selection_cannot_target_base_slot
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_selection_requires_attachment
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_selection_requires_exact_profile_hash
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_selection_stops_at_part_capacity
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_owned_selection_uses_exact_attached_range
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_protected_witness_rejects_source_substitution
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_protected_witness_resolves_owned_part
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_public_append_accepts_own_fixed_part
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_public_append_allows_independent_base_track_pack_color
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_public_append_persists_owned_track_color_sources
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_rejects_changed_release_content
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_rejects_foreign_definition
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_rejects_other_parent_content
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_scope_bcs_matches_clients
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_scope_rejects_any
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_reference_scope_rejects_external_color
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_any_retains_external_in_exact_part
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_any_target_keeps_foreign_pack
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_checks_without_pack_sourced_selection
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_exclude_reuses_core_semantics
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_explicit_pack_target_keeps_semantic_identity
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_external_is_not_local_base
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_foreign_pack_cannot_satisfy_local_base
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_local_base_matches_owned_addition
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_part_visibility_rejects_missing_dependency
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_rejects_different_attachment_commitment
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_require_any_retains_alternatives
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_require_missing_target_rejects
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_same_named_foreign_part_cannot_trigger
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_style_visibility_accepts_dependency
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_style_visibility_metadata_is_required
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_rule_context_style_visibility_rejects_missing_dependency
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_selection_attachment_accepts_exact_binding
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_selection_attachment_preserves_simple_release
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_selection_attachment_rejects_changed_commitment
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_selection_attachment_rejects_duplicate
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_selection_attachment_rejects_other_release
+[ PASS    ] animacraft_v8_runtime::runtime_v8::pack_selection_attachment_requires_zero_part_definitions
+[ PASS    ] animacraft_v8_runtime::runtime_v8::physical_selection_witness_rejects_loadout_mutation
+[ PASS    ] animacraft_v8_runtime::runtime_v8::physical_selection_witness_rejects_wrong_holder
+[ PASS    ] animacraft_v8_runtime::runtime_v8::physical_selection_witness_round_trips_exact_current_source
+[ PASS    ] animacraft_v8_runtime::runtime_v8::profile_rejects_capacity_above_product_limit
+[ PASS    ] animacraft_v8_runtime::runtime_v8::profile_rejects_unknown_behavior
+[ PASS    ] animacraft_v8_runtime::runtime_v8::profile_rejects_unknown_wardrobe_mode
+[ PASS    ] animacraft_v8_runtime::runtime_v8::protocol_share_uses_exact_floor_arithmetic
+[ PASS    ] animacraft_v8_runtime::runtime_v8::require_rule_all_rejects_one_missing_target
+[ PASS    ] animacraft_v8_runtime::runtime_v8::required_profile_rejects_open_behavior
+[ PASS    ] animacraft_v8_runtime::runtime_v8::rule_loadout_matches_any_and_inactive_trigger
+[ PASS    ] animacraft_v8_runtime::runtime_v8::rule_selection_preserves_source_item_and_style_identity
+[ PASS    ] animacraft_v8_runtime::runtime_v8::seal_binding_commits_runtime_revision_and_exact_ciphertext
+[ PASS    ] animacraft_v8_runtime::runtime_v8::semantic_key_components_cannot_smuggle_path_delimiters
+[ PASS    ] animacraft_v8_runtime::runtime_v8::slot_profile_accepts_all_three_composable_behaviors
+[ PASS    ] animacraft_v8_runtime::runtime_v8::slot_profile_accepts_multi_selection_capacity
+[ PASS    ] animacraft_v8_runtime::runtime_v8::slot_wardrobe_rejects_fixed_behavior
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_clear_cannot_strand_external_lock
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_clear_cannot_strand_owned_base_lock
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_clear_rejects_raw_player_mutation
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_clears_base_entitlement_without_source
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_clears_pack_entitlement_without_source
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_clears_protected_entitlement_without_decryption
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_empty_can_close
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_key_bcs_matches_client
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_nonempty_cannot_close_and_strand_items
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_owner_round_trip_restores_exact_binding
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_preserves_binding_and_allows_disabled_protocol
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_changed_epoch
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_player_loadout
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_same_bytes_wrong_witness_type
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_wrong_loadout_holder
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_wrong_protocol
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_wrong_sender
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_wrong_soul
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_wrong_state
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_wrong_version
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_read_rejects_wrong_witness_holder
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_changed_ownership_epoch
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_forged_type_with_identical_bytes
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_other_protocol_with_same_types
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_player_transfer
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_raw_player_mutation
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_restore_to_other_loadout
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_stale_revision
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_wrong_sender
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_wrong_soul
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_wrong_state
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_rejects_wrong_witness_holder
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_unequip_releases_actual_base_instance_lock
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_equipment_unequip_releases_actual_external_instance_lock
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_duplicate_target_is_rejected
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_explicit_migration_keeps_existing_selection_with_new_receipt
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_lifecycle_excludes_old_runtime_purchase_and_resume
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_pass_commitment_matches_sdk_fixture
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_pass_preserves_exact_soul_and_receipt
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_same_pass_survives_live_owner_rotation
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_same_wallet_second_soul_cannot_borrow_pass
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_stale_owner_epoch_is_rejected
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_wrong_maker_version_cannot_borrow_pass
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_wrong_state_cannot_borrow_pass
+[ PASS    ] animacraft_v8_runtime::runtime_v8::soul_pack_wrong_wallet_is_rejected
+[ PASS    ] animacraft_v8_runtime::runtime_v8::unlocked_owned_base_item_transfer_rotates_registry_and_epoch
+[ PASS    ] animacraft_v8_runtime::runtime_v8::unlocked_owned_item_transfer_increments_ownership_epoch
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_accepts_selected_base_part_item_and_style
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_base_same_name_does_not_satisfy_pack
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_does_not_apply_unselected_base_style_to_other_sources
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_external_same_name_does_not_satisfy_base
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_matches_exact_pack_and_external_sources
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_pack_same_name_does_not_satisfy_base
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_rejects_false_host_part
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_rejects_false_selected_item
+[ PASS    ] animacraft_v8_runtime::runtime_v8::visibility_authorization_rejects_false_selected_style
+Test result: OK. Total tests: 253; passed: 253; failed: 0
+[NOTE] Dependencies on Sui, MoveStdlib, Bridge, DeepBook, and SuiSystem are automatically added, but this feature is disabled for your package because you have explicitly included dependencies on Sui. Consider removing these dependencies from `Move.toml`.
+
+{
+  "exitCode": 0,
+  "evidence": "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-sOhNnq/package:animacraft_v8_runtime.json"
+}
+

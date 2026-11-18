@@ -1,0 +1,40 @@
+{"directory":"/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-kvYTMX","version":"sui 1.83.1-6a567faf6de1","args":["move","test","--path","/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-kvYTMX/full","native_wardrobe_pack_gift_v1"]}
+INCLUDING DEPENDENCY Kiosk
+INCLUDING DEPENDENCY MoveStdlib
+INCLUDING DEPENDENCY Sui
+INCLUDING DEPENDENCY WAL
+INCLUDING DEPENDENCY Walrus
+INCLUDING DEPENDENCY animacraft_v8_core
+INCLUDING DEPENDENCY animacraft_v8_market
+INCLUDING DEPENDENCY animacraft_v8_output
+INCLUDING DEPENDENCY animacraft_v8_physical
+INCLUDING DEPENDENCY animacraft_v8_release
+INCLUDING DEPENDENCY animacraft_v8_runtime
+INCLUDING DEPENDENCY animacraft_v8_seal
+INCLUDING DEPENDENCY soulidity
+INCLUDING DEPENDENCY stablecoin
+INCLUDING DEPENDENCY sui_extensions
+INCLUDING DEPENDENCY usdc
+BUILDING native_soul_v8_graph
+Running Move unit tests
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::changed_maker_offer_requires_fresh_quote
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::direct_issue_uses_the_same_edition_as_the_pack_gift
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::free_gift_in_wardrobe_follows_sale_and_buyer_withdraws_same_id
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::maker_can_end_future_bonus_and_restore_regular_mint
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::maker_gift_consumes_same_edition_as_direct_issuance
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::maker_mint_atomically_delivers_styled_item_into_new_soul
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::maker_mint_cannot_skip_promised_gift_with_previous_entry
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::otherwise_valid_portable_item_cannot_enter_reserved_slot_before_pack_claim
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::pack_cannot_bind_a_part_the_maker_did_not_reserve
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::paid_gift_taken_before_sale_stays_with_seller_while_buyer_receives_pass
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::public_free_offer_cancellation_returns_original_number_to_seller
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::public_free_offer_gives_original_number_to_claimant
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::purchase_for_first_soul_is_not_readable_on_second_soul
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::reserve_optional_back_slot_but_keep_pack_style_on_other_part_and_deliver_gift
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::same_soul_cannot_claim_a_second_gift
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::separate_souls_get_distinct_receipts_and_distinct_fixed_style_items_with_available_stock
+[ PASS    ] native_soul_v8_graph::native_wardrobe_pack_gift_v1::shared_edition_is_exhausted_for_another_soul
+Test result: OK. Total tests: 17; passed: 17; failed: 0
+
+[NOTE] Dependencies on Sui, MoveStdlib, Bridge, DeepBook, and SuiSystem are automatically added, but this feature is disabled for your package because you have explicitly included dependencies on MoveStdlib and Sui. Consider removing these dependencies from `Move.toml`.
+

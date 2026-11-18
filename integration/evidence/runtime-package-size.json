@@ -1,0 +1,35 @@
+{
+  "toolchain": "sui 1.80.1-671ba71e69c7",
+  "formula": "MovePackage::size",
+  "compilerMode": "production",
+  "typeAndLinkageInputs": "sui move summary --bytecode, exact compiled production package plus dependencies",
+  "moduleMapBytes": 102508,
+  "modules": [
+    {
+      "module": "runtime_binding_v8",
+      "bytecodeBytes": 2855,
+      "bytecodeSha256": "98dbd61c8c7571d67ccea39fabbeeeafb81049bcce549768db32de4f10f3670d",
+      "typeCount": 1,
+      "originBytes": 72
+    },
+    {
+      "module": "runtime_seal_v8",
+      "bytecodeBytes": 6510,
+      "bytecodeSha256": "8a00b0ec7be988200cc3ef889f3a820c9ded58f1ee6c145a4a587a1e5d3318ae",
+      "typeCount": 0,
+      "originBytes": 0
+    },
+    {
+      "module": "runtime_v8",
+      "bytecodeBytes": 93100,
+      "bytecodeSha256": "b739d967293230b4c00b4728307dbf0a71fdf2707b09e693d811cf71af8cf56d",
+      "typeCount": 113,
+      "originBytes": 7290
+    }
+  ],
+  "linkageBytes": 288,
+  "packageObjectBytes": 110166,
+  "repositoryHardMaxBytes": 102400,
+  "repositoryTargetBytes": 90000,
+  "withinRepositoryHardLimit": false
+}

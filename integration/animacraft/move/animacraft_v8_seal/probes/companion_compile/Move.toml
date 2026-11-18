@@ -1,0 +1,11 @@
+[package]
+name = "animacraft_v8_seal_companion_probe"
+edition = "2024.beta"
+
+[dependencies]
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "722ac4fcf4841346c91775f596c4ce23fb7fbd0f" }
+animacraft_v8_core = { local = "../../../animacraft_v8_core" }
+animacraft_v8_seal = { local = "../.." }
+
+[addresses]
+animacraft_v8_seal_companion_probe = "0x0"

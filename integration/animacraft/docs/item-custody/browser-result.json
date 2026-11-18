@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "mainnetMakerCount": 3,
+  "rootIds": [
+    "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+    "0x95db29bfc405bec2de55934c8ac60189f8ca0fe7bf4770c81cf38a8c34807e10",
+    "0xb1be8342c672d2d81314a20fd1ed35fcae30f727cd95556edd56fb2d82df8d72"
+  ],
+  "selectedRoot": "0x44bc74f617009dbab724f2f4f0853516e43319a95d6dece60b389df8beb33608",
+  "selectedSlot": "Gear",
+  "localStyleSaved": true,
+  "walletInventory": "No controlled external Products found.",
+  "errors": [],
+  "signedTransactions": 0
+}

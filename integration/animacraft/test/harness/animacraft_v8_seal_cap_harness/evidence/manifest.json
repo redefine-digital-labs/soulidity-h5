@@ -1,0 +1,284 @@
+{
+  "schema": "animacraft-v8-seal-cap-evidence.v2",
+  "approvedProtocolProfile": {
+    "file": "approved-protocol-profile.json",
+    "canonicalSha256": "bf6c019eae80bac3824e07fad65b2f983f5e74e69d0b6c46779078c752738fa7"
+  },
+  "production": {
+    "moveRootCount": 7,
+    "coreModuleCount": 9,
+    "corePackageObjectBytes": 97740,
+    "corePackageMaxBytes": 102400,
+    "corePackageHeadroomBytes": 4660,
+    "baseRegistrySourceBytes": 156562,
+    "baseRegistrySourceSha256": "3284624ef89e6c7939545d03c222a602819db9380915e5a21724319bfb431119",
+    "baseRegistryBytecodeBytes": 28492,
+    "baseRegistryBytecodeSha256": "14948901f5d3337e32492468d58e7fc945c271d37005788fcb05ab6f39ee07d2"
+  },
+  "fixtureMetadata": {
+    "Move.lock": "47bfb100ddbe0cdb9ac344d7962a126cb9ea158e7e29c10fc74ee1765aa9bbe2",
+    "Move.toml": "e898f248bb2b5a88e9c8e08528526b48c94a94594516f81ca63e55328fdcd5cb"
+  },
+  "fixtureSources": {
+    "activation_v8.move": "4ce066e54962a05a8ed9eba6171725ce6ce2ec7e286682b5e796f4c570d7173c",
+    "base_registry_v8.move": "3284624ef89e6c7939545d03c222a602819db9380915e5a21724319bfb431119",
+    "core_v8.move": "544aaab547c21aa775cd4e21ae57e31300a26147e93159c4670882196db7c1ea",
+    "maker_v8.move": "fb1296b1f20ea479bcc8b83949ab9daaa520c4615197e32947a811947e8ecb29",
+    "package_binding_v8.move": "479a174aeaf8ec8d8b2b78b4efaa830d3744f640f5bec34a25880e8b6329f416",
+    "protocol_config_v8.move": "b6646085d6fd42abe23943322a87c3a8c02b113920a0214f133ccf84e817afc4",
+    "treasury_v8.move": "9765253787bda09302b6de049c13fe89abcf71cb3978edb36eab6e132573a712"
+  },
+  "artifacts": {
+    "protocol-config-v137.rpc.json": {
+      "bytes": 61805,
+      "sha256": "3ea93b38ba6f3ca301f8af3a26f78fa6109e5726054ed2aa920ce7ff21088613"
+    },
+    "seal-199-distinct.rpc.json": {
+      "bytes": 19575,
+      "sha256": "04ebdf251e40765300b3ef390c95a4deab8147da0698ed7cc82df79bd78db7f2"
+    },
+    "seal-200-distinct.rpc.json": {
+      "bytes": 18693,
+      "sha256": "a8116981f32b80842a60cbf3a8d95e3f5f122a875b8468752dafb323cea1d1a7"
+    },
+    "seal-331-colored.rpc.json": {
+      "bytes": 19529,
+      "sha256": "76b1aa219d5389df2344f5d0de5e514d921eb321b674be4b22876f39848e8bd7"
+    },
+    "seal-332-colored.rpc.json": {
+      "bytes": 18669,
+      "sha256": "8026f5a14e3d7217a830fcc4a8308a041790810d0dd8b0b3b415480f3074891d"
+    },
+    "seal-497-colorless.rpc.json": {
+      "bytes": 19564,
+      "sha256": "913340950fbfe8dd311e0d11442e5e5ede2b612ba6fd53abedc8dd61f086d009"
+    },
+    "seal-498-colorless.rpc.json": {
+      "bytes": 18693,
+      "sha256": "32408b22ff256fa24c9de1bc95783977965361dceb3b87c210148b8523c8468a"
+    }
+  },
+  "scenarios": {
+    "331-colored": {
+      "artifact": "seal-331-colored.rpc.json",
+      "styles": 331,
+      "colors": 331,
+      "referencedColorChannels": 331,
+      "items": 1,
+      "parts": 1,
+      "referencedAssets": 1,
+      "cacheDemand": 998,
+      "status": "success",
+      "originalDigest": "4rPXGZi1yhzHHvR4LDdqaUfYQZnpXi8hZ5ENGkHBPmNZ",
+      "gasUsed": {
+        "computationCost": "118800000",
+        "storageCost": "15982800",
+        "storageRebate": "13588344",
+        "nonRefundableStorageFee": "137256"
+      },
+      "rawEffectsLength": 829,
+      "eventCount": 1,
+      "effectsShape": {
+        "messageVersion": "v1",
+        "created": 0,
+        "mutated": 4,
+        "deleted": 0,
+        "wrapped": 0,
+        "unwrapped": 0,
+        "eventCount": 1,
+        "objectChangeTypes": [
+          "mutated",
+          "mutated",
+          "mutated",
+          "mutated"
+        ]
+      }
+    },
+    "332-colored": {
+      "artifact": "seal-332-colored.rpc.json",
+      "styles": 332,
+      "colors": 332,
+      "referencedColorChannels": 332,
+      "items": 1,
+      "parts": 1,
+      "referencedAssets": 1,
+      "cacheDemand": 1001,
+      "status": "failure",
+      "originalDigest": "5vWc9cPX8q17LMfevf3Ycnp1yayj3tSTe8mqt3hUyShg",
+      "gasUsed": {
+        "computationCost": "90300000",
+        "storageCost": "13725600",
+        "storageRebate": "13588344",
+        "nonRefundableStorageFee": "137256"
+      },
+      "rawEffectsLength": 878,
+      "eventCount": 0,
+      "effectsShape": {
+        "messageVersion": "v1",
+        "created": 0,
+        "mutated": 4,
+        "deleted": 0,
+        "wrapped": 0,
+        "unwrapped": 0,
+        "eventCount": 0,
+        "objectChangeTypes": [
+          "mutated",
+          "mutated",
+          "mutated",
+          "mutated"
+        ]
+      },
+      "expectedError": "MovePrimitiveRuntimeError(MoveLocationOpt(Some(MoveLocation { module: ModuleId { address: 0000000000000000000000000000000000000000000000000000000000000002, name: Identifier(\"dynamic_field\") }, function: 14, instruction: 0, function_name: Some(\"borrow_child_object\") }))) in command 0"
+    },
+    "497-colorless": {
+      "artifact": "seal-497-colorless.rpc.json",
+      "styles": 497,
+      "colors": 0,
+      "referencedColorChannels": 0,
+      "items": 1,
+      "parts": 1,
+      "referencedAssets": 1,
+      "cacheDemand": 999,
+      "status": "success",
+      "originalDigest": "2CH91qSVsTKxDGKC1CpsA95BmZ6GFD66c6kHvTbvGVxP",
+      "gasUsed": {
+        "computationCost": "137900000",
+        "storageCost": "15982800",
+        "storageRebate": "13588344",
+        "nonRefundableStorageFee": "137256"
+      },
+      "rawEffectsLength": 829,
+      "eventCount": 1,
+      "effectsShape": {
+        "messageVersion": "v1",
+        "created": 0,
+        "mutated": 4,
+        "deleted": 0,
+        "wrapped": 0,
+        "unwrapped": 0,
+        "eventCount": 1,
+        "objectChangeTypes": [
+          "mutated",
+          "mutated",
+          "mutated",
+          "mutated"
+        ]
+      }
+    },
+    "498-colorless": {
+      "artifact": "seal-498-colorless.rpc.json",
+      "styles": 498,
+      "colors": 0,
+      "referencedColorChannels": 0,
+      "items": 1,
+      "parts": 1,
+      "referencedAssets": 1,
+      "cacheDemand": 1001,
+      "status": "failure",
+      "originalDigest": "AawGcodmkPTkFHQGSJmiBCGoyaLSvQtZL8EoiQAD4UPc",
+      "gasUsed": {
+        "computationCost": "95700000",
+        "storageCost": "13725600",
+        "storageRebate": "13588344",
+        "nonRefundableStorageFee": "137256"
+      },
+      "rawEffectsLength": 878,
+      "eventCount": 0,
+      "effectsShape": {
+        "messageVersion": "v1",
+        "created": 0,
+        "mutated": 4,
+        "deleted": 0,
+        "wrapped": 0,
+        "unwrapped": 0,
+        "eventCount": 0,
+        "objectChangeTypes": [
+          "mutated",
+          "mutated",
+          "mutated",
+          "mutated"
+        ]
+      },
+      "expectedError": "MovePrimitiveRuntimeError(MoveLocationOpt(Some(MoveLocation { module: ModuleId { address: 0000000000000000000000000000000000000000000000000000000000000002, name: Identifier(\"dynamic_field\") }, function: 14, instruction: 0, function_name: Some(\"borrow_child_object\") }))) in command 0"
+    },
+    "199-distinct": {
+      "artifact": "seal-199-distinct.rpc.json",
+      "styles": 199,
+      "colors": 0,
+      "referencedColorChannels": 0,
+      "items": 199,
+      "parts": 1,
+      "referencedAssets": 199,
+      "cacheDemand": 997,
+      "status": "success",
+      "originalDigest": "5zKc8iry2nHeLPF72NiwT8BSvTJ6DXgTrnszTMC8orxy",
+      "gasUsed": {
+        "computationCost": "81800000",
+        "storageCost": "15982800",
+        "storageRebate": "13588344",
+        "nonRefundableStorageFee": "137256"
+      },
+      "rawEffectsLength": 829,
+      "eventCount": 1,
+      "effectsShape": {
+        "messageVersion": "v1",
+        "created": 0,
+        "mutated": 4,
+        "deleted": 0,
+        "wrapped": 0,
+        "unwrapped": 0,
+        "eventCount": 1,
+        "objectChangeTypes": [
+          "mutated",
+          "mutated",
+          "mutated",
+          "mutated"
+        ]
+      }
+    },
+    "200-distinct": {
+      "artifact": "seal-200-distinct.rpc.json",
+      "styles": 200,
+      "colors": 0,
+      "referencedColorChannels": 0,
+      "items": 200,
+      "parts": 1,
+      "referencedAssets": 200,
+      "cacheDemand": 1002,
+      "status": "failure",
+      "originalDigest": "Ay8KTzh4uwGzKqAE8c6fidEDhjaFPP3FK3mMKyocqSn7",
+      "gasUsed": {
+        "computationCost": "49000000",
+        "storageCost": "13725600",
+        "storageRebate": "13588344",
+        "nonRefundableStorageFee": "137256"
+      },
+      "rawEffectsLength": 878,
+      "eventCount": 0,
+      "effectsShape": {
+        "messageVersion": "v1",
+        "created": 0,
+        "mutated": 4,
+        "deleted": 0,
+        "wrapped": 0,
+        "unwrapped": 0,
+        "eventCount": 0,
+        "objectChangeTypes": [
+          "mutated",
+          "mutated",
+          "mutated",
+          "mutated"
+        ]
+      },
+      "expectedError": "MovePrimitiveRuntimeError(MoveLocationOpt(Some(MoveLocation { module: ModuleId { address: 0000000000000000000000000000000000000000000000000000000000000002, name: Identifier(\"dynamic_field\") }, function: 14, instruction: 0, function_name: Some(\"borrow_child_object\") }))) in command 0"
+    }
+  },
+  "replayProvenance": {
+    "binaryTag": "mainnet-v1.80.1",
+    "commit": "671ba71e69c711ded76a11ef90297c4f2d5ac474",
+    "asset": "sui-mainnet-v1.80.1-macos-arm64.tgz",
+    "assetSha256": "4df39def26921abbffbc78902e7bd8a89fc8c99c99eb0c4fb254ebbcbf963c05",
+    "cliVersion": "sui 1.80.1-671ba71e69c7",
+    "protocolVersion": "137"
+  }
+}
