@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import { ArrowRight, Box, Layers, Package, Plus } from 'lucide-react'
 import { ART, activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
 import { definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
-import { readLayer } from './files'
+import { getFile, readLayer } from './files'
+import { canAuthorSlot, slotCatalogData, slotPath } from './slot-spec'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, useApp } from './ui'
 
 const partMode = part => part.wardrobeMode === 'SLOT' ? 'SLOT' : 'FIXED'
@@ -56,18 +57,34 @@ export function wayfinderLayers() {
     items:[simpleItem('teal','Teal signal',{asset:'./assets/wardrobe-demo/signal-teal.png',name:'signal-teal.png'}),simpleItem('amber','Amber signal',{asset:'./assets/wardrobe-demo/signal-amber.png',name:'signal-amber.png'})] })
   return data
 }
-export function LayerSetup({ value, onChange, allowSample = false }) {
+export function LayerSetup({ value, onChange, allowSample = false, originalCover }) {
   const d = value || emptyLayers()
   const [partKey,setPart] = useState('')
   const [styleName,setStyleName] = useState('')
+  const [baseError,setBaseError] = useState('')
+  const [usingCover,setUsingCover] = useState(false)
   const base = d.parts[0]
   const part = d.parts.find(p => p.key === partKey) || d.parts[1]
   const change = patch => onChange({ ...d,...patch })
+  async function useCover() {
+    setUsingCover(true);setBaseError('')
+    let decoded
+    try {
+      const file = await getFile(originalCover)
+      decoded = await createImageBitmap(file)
+      const {width,height} = decoded
+      if (width<16 || height<16 || width>2048 || height>2048) throw new Error('Use a base image between 16 and 2048 px on each edge.')
+      const image = {asset:originalCover,name:'Soul cover',width,height}
+      change({width,height,parts:[{...base,items:[simpleItem('base','Original base',image)]},...d.parts.slice(1)]})
+    } catch(e) {setBaseError(e.message)} finally {decoded?.close();setUsingCover(false)}
+  }
   return <div className="stack layer-setup">
     <Notice>Upload an unadorned base and separate full-canvas PNGs for the Parts you want to swap. All layers must share the same canvas size.</Notice>
     <Row><Badge color="teal">Uploaded layers</Badge>{d.width > 0 && <Badge>{d.width} × {d.height} px</Badge>}
       {allowSample && <Button size="sm" variant="outline" onClick={() => onChange(wayfinderLayers())}>Use Wayfinder layer example</Button>}</Row>
     {allowSample && <small className="muted">The example keeps the original Wayfinder artwork and adds two demo signal overlays as separate PNGs.</small>}
+    {originalCover && !base.items.length && <Button size="sm" variant="outline" disabled={usingCover} onClick={useCover}>Use current Soul cover as base</Button>}
+    {baseError && <Notice variant="warning">{baseError}</Notice>}
     <FileField label="Upload base PNG" accept="image/png" current={base.items[0]?.fileName} onFile={async f => {
       const image = await readLayer(f,d.parts.slice(1).some(p => p.items.length) ? d : undefined)
       change({ width:image.width,height:image.height,parts:[{ ...base,items:[simpleItem('base','Original base',image)] },...d.parts.slice(1)] })
@@ -121,7 +138,7 @@ export function WardrobeSetup({ id }) {
         <Notice>Enable a permanent wardrobe for this Soul using your aligned PNG layers. You can change its equipment afterwards.</Notice>
         <section className="panel stack">
           {pending && <Notice>Resume uses the reviewed setup. Stop the original request from Saved requests before editing it.</Notice>}
-          <fieldset disabled={!!pending}><LayerSetup value={value} allowSample={id === 'SOUL-WAYFINDER'} onChange={v => app.act(s => { s.drafts[draftKey] = v })} /></fieldset>
+          <fieldset disabled={!!pending}><LayerSetup value={value} originalCover={soul.cover} allowSample={id === 'SOUL-WAYFINDER'} onChange={v => app.act(s => { s.drafts[draftKey] = v })} /></fieldset>
           <FormActions onBack={() => app.nav('/so/soul/' + id)} back="Save and exit">
             {pending ? <Button to={'/request/' + pending.id}>Resume wardrobe setup</Button> : <Button disabled={!layeredReady(value)} onClick={() => setReview(true)}>Review wardrobe setup</Button>}
           </FormActions></section>
@@ -136,7 +153,7 @@ export function WardrobeSetup({ id }) {
 }
 
 const itemDraft = { type:'Base Item',slot:'',baseItem:'',name:'',description:'',styles:[],swatches:[] }
-export function ItemStudio({ id, pinned }) {
+export function ItemStudio({ id, pinned, slotKey }) {
   const app = useApp()
   const [makerId,setMaker] = useState(id || 'MAKER-TINY')
   const [version,setVersion] = useState(/^v\d+$/.test(pinned || '') ? pinned.slice(1) : '')
@@ -145,51 +162,65 @@ export function ItemStudio({ id, pinned }) {
   const [color,setColor] = useState('#55d9c8')
   const [review,setReview] = useState(null)
   const [onlyMine,setOnlyMine] = useState(true)
+  const [previewStyle,setPreviewStyle] = useState('')
   const s = app.state
-  const makers = s.makers.filter(m => m.status === 'Published' && m.versions.some(v => v.data.composable))
-  const target = makerRelease(s,makerId,version ? +version : undefined)
+  const visibleRelease = (m,v) => slotCatalogData(s,m,v.number)?.parts.some(p => canAuthorSlot(s,m,v.number,p.key))
+  const sources = s.makers.map(maker => ({maker,versions:maker.versions.filter(v => visibleRelease(maker,v))})).filter(source => source.versions.length)
+  const source = sources.find(source => source.maker.id === makerId)
+  const target = source && makerRelease(s,makerId,version ? +version : source.versions.at(-1).number)
   const release = target?.release.number
-  const data = target?.data
-  const owner = target?.maker.owner === s.role
-  const key = 'item-studio/' + s.role + '/' + makerId + '/' + release
+  const data = target && visibleRelease(target.maker,target.release) ? slotCatalogData(s,target.maker,release) : null
+  const owner = s.connected && target?.maker.owner === s.role
+  const pinnedPart = id === makerId && pinned === 'v' + release ? slotKey : ''
+  const key = 'item-studio/' + s.role + '/' + makerId + '/' + release + (pinnedPart ? '/' + pinnedPart : '')
   const pending = activeRequest(s,'publish-item/' + makerId + '/' + release)
-  const d = s.drafts[key] || { ...itemDraft,type:owner ? 'Base Item' : 'External Item' }
+  const pinnedExtension = !!data?.parts.find(part => part.key === pinnedPart)?.packId
+  const fresh = { ...itemDraft,type:owner && !pinnedExtension && data?.itemAssetization !== false ? 'Base Item' : 'External Item',slot:pinnedPart || '' }
+  const d = s.drafts[key] || fresh
   const change = patch => app.act(s => { s.drafts[key] = { ...d,...patch } })
-  const parts = data?.composable ? data.parts.filter(p => isSlot(p,data)) : []
-  const part = parts.find(p => p.key === d.slot) || parts[0]
+  const parts = data?.parts.filter(p => canAuthorSlot(s,target.maker,release,p.key)) || []
+  const part = pinnedPart ? parts.find(p => p.key === pinnedPart) : parts.find(p => p.key === d.slot) || parts[0]
   const base = d.type === 'Base Item'
   const baseItem = part?.items.find(i => i.id === d.baseItem)
   const styles = base ? baseItem?.styles.filter(publicStyle) || [] : d.styles
-  const valid = s.connected && target?.maker.status === 'Published' && part && d.name.trim() && styles.length
-    && (!base || owner && data.itemAssetization !== false)
+  const valid = s.connected && part && d.name.trim() && styles.length
+    && (!base || owner && !part.packId && data.itemAssetization !== false)
+  const preview = styles.find(style => style.id === previewStyle) || styles.at(-1)
+  const fullPreview = target?.maker.status === 'Published' || s.connected && s.souls.some(soul =>
+    soul.owner === s.role && soul.makerId === makerId && soul.makerVersion === release)
+  const previewParts = preview && part ? (fullPreview ? data.parts.filter(p => !p.packId || p.key === part.key) : [part]).map(p => p.key !== part.key ? p :
+    {...p,visible:true,items:[{id:'draft-equipment',styles:[preview]}]}) : []
   const changed = review && (review.key !== key || review.draft !== JSON.stringify(d) || !valid)
   function publishItem() {
     const latest = app.readState()
-    const draft = latest.drafts[key] || { ...itemDraft,type:owner ? 'Base Item' : 'External Item' }
+    const draft = latest.drafts[key] || fresh
     if (changed || review.draft !== JSON.stringify(draft)) return app.flash('The Item Product draft changed. Reopen the review.')
     app.request({ key:'publish-item/' + makerId + '/' + release,kind:'publishItemProduct',title:'Publish Item Product',
       payload:review.payload,
       phases:[phase('Register and store the PNG sources',.04),phase('Publish Product definition',.06,'publishItemProduct')],
     })
   }
-  const products = s.products.filter(p => p.makerId === makerId && p.makerVersion === release && (!onlyMine || p.author === s.role))
+  const products = s.products.filter(p => p.makerId === makerId && p.makerVersion === release && parts.some(part => part.key === p.slot)
+    && (!onlyMine || p.author === s.role))
   return <main className="wrap">
-    <Back to={id ? '/ac/maker/' + id + '/composable' : '/ac/studio'}>{id ? 'Composable Items' : 'Creator Studio'}</Back>
-    <PageTitle title="Item Studio" label="COMPOSABLE ITEMS" subtitle="Choose a published Wardrobe Slot, upload matching artwork and publish directly from your wallet." />
-    <section className="panel stack"><Row><Badge color="teal">1 · Compatibility</Badge><strong>Read published Maker targets</strong></Row>
+    <Back to={pinnedPart ? slotPath(makerId,release,pinnedPart) : id ? '/ac/maker/' + id + '/composable' : '/ac/studio'}>
+      {pinnedPart ? 'Equipment slot' : id ? 'Composable Items' : 'Creator Studio'}</Back>
+    <PageTitle title="Item Studio" label="COMPOSABLE ITEMS" subtitle="Choose a Wardrobe Slot, upload matching artwork and publish directly from your wallet." />
+    <section className="panel stack"><Row><Badge color="teal">1 · Compatibility</Badge><strong>Wardrobe source and release</strong></Row>
       <div className="fields two">
-        <Field label="Published Maker" value={makerId} options={[[ '', 'Choose a Maker' ],...makers.map(m => [m.id,m.versions.at(-1).data.name])]} onChange={v => {setMaker(v);setVersion('')}} />
-        <Field label="Maker release" value={String(release || '')} options={target?.maker.versions.map(v => [v.number,'V' + v.number + (v.data.composable ? ' · Composable' : ' · Fixed')]) || []} onChange={setVersion} />
+        <Field label="Wardrobe source" value={source ? makerId : ''} options={[[ '', 'Choose a source' ],...sources.map(({maker,versions}) => [maker.id,versions.at(-1).data.name])]} onChange={v => {setMaker(v);setVersion('')}} />
+        <Field label="Maker release" value={String(release || '')} options={source?.versions.map(v => [v.number,'V' + v.number]) || []} onChange={setVersion} />
       </div>
       {data && <Meta rows={[[ 'Source',makerId + ' · V' + release ],['Canvas',data.width + ' × ' + data.height],['Slot Parts',parts.map(p => p.name).join(', ') || 'None']]} />}
       {!s.connected && <Button onClick={app.wallet}>Connect demo wallet</Button>}
     </section>
-    {target && <div className="split align-start">
+    {(!data || (pinnedPart && !part)) && <Notice>This slot is unavailable to the current wallet. <Link to="/ac/slots">Browse equipment slots</Link></Notice>}
+    {data && (!pinnedPart || part) && <div className="split align-start">
       <section className="panel stack"><Row><Badge color="teal">2 · Artwork</Badge><h2>Prepare Item Product</h2></Row>
-        <Field label="Product type" value={d.type} options={[[ 'Base Item','Base Item · from published Maker Style' ],['External Item','External Item · upload your own PNG']]} onChange={type => change({type,styles:[],baseItem:''})} />
+        <Field label="Product type" value={d.type} options={[...(!part?.packId && (owner || target.maker.status === 'Published') ? [[ 'Base Item','Base Item · from Maker Style' ]] : []),['External Item','External Item · upload your own PNG']]} onChange={type => change({type,styles:[],baseItem:''})} />
         {base && (!owner || data.itemAssetization === false) && <Notice variant="warning">Base Item publication requires the Maker author and an enabled independent Item policy. <Link to={'/ac/maker/' + makerId + '/composable'}>Review Composable Items</Link></Notice>}
         {!parts.length && <Notice>Choose a published Maker release with a Wardrobe Slot.</Notice>}
-        <Field label="Target wardrobe Part" value={part?.key || ''} options={parts.map(p => [p.key,p.name])} onChange={slot => change({slot,baseItem:'',styles:[]})} />
+        <Field label="Target wardrobe Part" value={part?.key || ''} disabled={!!pinnedPart} options={parts.map(p => [p.key,p.name])} onChange={slot => change({slot,baseItem:'',styles:[],type:parts.find(p => p.key === slot)?.packId ? 'External Item' : d.type})} />
         {base ? <Field label="Published Maker Item" value={d.baseItem} options={[[ '', 'Choose an Item' ],...(part?.items || []).filter(i => i.styles.some(publicStyle)).map(i => [i.id,i.name])]} onChange={baseItem => change({ baseItem,name:part.items.find(i => i.id === baseItem)?.name || d.name })}/>
           : <><Field label="New Product style label" value={label} onChange={setLabel} placeholder="Example: Night signal" />
             <FileField label="Upload Component PNG" accept="image/png" hint="The full PNG canvas must match the published release." onFile={async f => {
@@ -212,6 +243,11 @@ export function ItemStudio({ id, pinned }) {
           payload:{ ...d,makerId,makerVersion:release,slot:part.key,styles,canvas:{width:data.width,height:data.height} } })}>Review Item Product</Button>}
       </section>
       <section className="panel stack">
+        {preview && part && <div className="stack"><h2>{fullPreview ? 'Try on this release' : 'Equipment layer preview'}</h2>
+          <div className="layer-preview"><Composition parts={previewParts} look={{...starterSelection(previewParts),[part.key]:'draft-equipment'}}
+            width={data.width} height={data.height} label="Equipment artwork preview"/></div>
+          {styles.length > 1 && <Field label="Preview style" value={preview.id} options={styles.map(style => [style.id,style.name])} onChange={setPreviewStyle}/>}
+        </div>}
         <Row><Badge color="teal">3 · Product and issuance</Badge><h2>Wallet Item Products</h2></Row>
         <p className="muted">A Product is a definition. Issue a separate Item to a wallet before listing or equipping it.</p>
         <CheckField label="Show my Products" checked={onlyMine} onChange={setOnlyMine} />
@@ -319,9 +355,11 @@ export function PackOffer({ id, market = false, targetId }) {
   const purchasePath = '/so/pack/' + id + (target ? '/' + target.id : '')
   const soulRequest = target && activeRequest(app.state,packAccessKey(pack,target.id))
   const wardrobeLink = soul => '/so/wardrobe/' + soul.id + '/' + pack.id
+  const packSlot = packStyles(pack).find(style => canAuthorSlot(app.state,maker?.maker,maker?.release.number,style.slot))?.slot
   return <main className="wrap">
     <Back to={market ? '/so/market/packs' : '/ac/packs/' + pack.makerId}>{market ? 'Pack market' : 'Packs'}</Back>
-    <PageTitle title={pack.name} label="PACK" subtitle={pack.description} />
+    <PageTitle title={pack.name} label="PACK" subtitle={pack.description}
+      action={packSlot && <Button variant="outline" to={slotPath(pack.makerId,maker.release.number,packSlot)}>Equipment slots</Button>}/>
     <section className="panel stack">
       <Row><Badge color="teal">{accessLabels[kind]}</Badge>{owned && <Badge color="success">Access held</Badge>}{pack.offerPaused && <Badge color="gold">New claims paused</Badge>}</Row>
       <Meta rows={[[ 'Maker',maker?.data.name + ' · V' + (pack.makerVersion || 1)],['Creator',roles[pack.creator].name],['One-time access',currency(pack.price)],

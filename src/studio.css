@@ -466,3 +466,5 @@
 .expansion-pack-workspace .v4-studio-title .field { min-width:min(230px,100%); }
 .expansion-pack-workspace .v4-studio-title .field > span { font-size:11px; }
 .expansion-pack-workspace .studio-center { padding:14px; }
+
+.slot-art { max-height: 400px; width: 100%; object-fit: contain; background: var(--ui-surface-muted); }

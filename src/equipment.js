@@ -75,14 +75,22 @@ export function externalPlacementIssue(state,item) {
   if (product.status === 'Archived') return 'External Product is archived.'
   return ''
 }
+function matchesAdoptedSpec(item,soul,key) {
+  const partKey=slotPart(key)
+  const spec=soul.adoptedSlots?.[partKey] || partOf(soul.wardrobeDefinition,partKey)?.adoptedSpec
+  return !!spec && item.makerId===spec.makerId && item.makerVersion===spec.version && item.slot===spec.partKey
+}
+export function slotItemPartMatches(item,soul,key) {
+  return !!key && (item.slot===slotPart(key) || matchesAdoptedSpec(item,soul,key))
+}
 export function itemCompatibility(state,item,soul,key = item.slot) {
-  if (item.slot !== slotPart(key)) return 'Different Part'
-  if (item.makerId && !sourceMatches(item,soul)) return 'Different Maker or release'
+  if (!slotItemPartMatches(item,soul,key)) return 'Different Part'
+  if (item.makerId && !sourceMatches(item,soul) && !matchesAdoptedSpec(item,soul,key)) return 'Different Maker or release'
   if (!item.makerId && soul.wardrobeSource === 'Uploaded layers') return 'Choose a Component published for this uploaded source'
   const definition = soul.wardrobeDefinition
   const part = definition && partOf(definition,key)
   if (definition && (!part || !isSlot(part,definition))) return 'This Part is fixed'
-  if (definition?.itemAssetization === false && item.type === 'Base Item') return 'Base item assets are disabled for this release'
+  if (!matchesAdoptedSpec(item,soul,key) && definition?.itemAssetization === false && item.type === 'Base Item') return 'Base item assets are disabled for this release'
   if (item.productId && !state.products?.some(p => p.id === item.productId)) return 'Product definition is unavailable.'
   return externalPlacementIssue(state,item)
 }
@@ -114,7 +122,7 @@ export function soulPackIssue(pack, soul) {
   const definition = soul.wardrobeDefinition || { parts:soul.tracks }
   const missing = pack.slots.filter(key => {
     const part = partOf(definition,key)
-    return !part || !isSlot(part,definition)
+    return part ? !isSlot(part,definition) : key !== pack.extensionPart?.key
   })
   return missing.length ? 'This wardrobe has no compatible ' + missing.join(', ') + ' slot.' : ''
 }

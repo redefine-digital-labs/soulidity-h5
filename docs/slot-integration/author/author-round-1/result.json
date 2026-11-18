@@ -1,0 +1,48 @@
+{
+  "round": 1,
+  "width": 1440,
+  "height": 960,
+  "entry": "/ac/maker/MAKER-TINY/composable",
+  "color": "teal",
+  "partKey": "gear",
+  "partName": "Gear",
+  "appRoot": "http://127.0.0.1:8979/",
+  "bundleSha": "3c0954a07c9c8abf46226d748f6fd9dbfb7e87c4ea5dace75f34ae7e73e03dbb",
+  "chrome": "157.0.8103.79",
+  "steps": [
+    {
+      "screen": "01-existing-entry",
+      "route": "#/ac/maker/MAKER-TINY/composable"
+    },
+    {
+      "screen": "02-slot-reference",
+      "route": "#/ac/slots/MAKER-TINY/v1/gear"
+    },
+    {
+      "screen": "03-author-artwork",
+      "route": "#/ac/items/MAKER-TINY/v1/gear"
+    },
+    {
+      "screen": "04-issue-to-recipient",
+      "route": "#/ac/product/PRODUCT-00102"
+    },
+    {
+      "screen": "05-issued-receipt",
+      "route": "#/request/REQ-00103"
+    },
+    {
+      "screen": "06-recipient-inventory",
+      "route": "#/so/item/ITEM-00104"
+    }
+  ],
+  "errors": [],
+  "endBundleSha": "3c0954a07c9c8abf46226d748f6fd9dbfb7e87c4ea5dace75f34ae7e73e03dbb",
+  "passed": true,
+  "source": "MAKER-TINY · V1",
+  "product": "PRODUCT-00102",
+  "item": "ITEM-00104",
+  "publicationRequest": "REQ-00101",
+  "issueRequest": "REQ-00103",
+  "controller": "buyer",
+  "recipient": "player"
+}

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { cp } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { buildJourneys } from './journeys/build.mjs'
 await build({
@@ -16,3 +17,7 @@ await build({
 execFileSync('node_modules/.bin/tailwindcss', ['-i','src/theme.css','-o','dist/theme.css','--minify'], { stdio:'inherit' })
 
 await buildJourneys()
+await cp('docs/slot-integration', 'dist/slot-audit', {
+  recursive: true,
+  filter: path => !/\.(?:mjs|cjs|md|json)$/.test(path),
+})

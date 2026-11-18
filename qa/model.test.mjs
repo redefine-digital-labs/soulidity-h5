@@ -456,3 +456,22 @@ test('Seller and buyer use the listing snapshot even after the excluded Item cha
   assert.deepEqual(state.requests.find(request => request.id === purchase.id).results.assetSnapshot,snapshot)
   assert.deepEqual(state.requests.find(request => request.id === listing.id).payload.assetSnapshot,snapshot)
 })
+
+test('Extension Pack grants one new slot only to the purchased Soul; the active Maker stays immutable', () => {
+  const s = initialState()
+  s.role = 'player'
+  const target = s.souls.find(row=>row.id==='SOUL-DEMO-TINY')
+  const pack = s.packs.find(p=>p.id==='PACK-SIGNAL')
+  const payload={packId:pack.id,makerId:pack.makerId,makerVersion:1,soulId:target.id,ownershipEpoch:target.epoch,
+    offerRev:0,split:splitPrice(pack,'pack')}
+  const key=pack.extensionPart.key
+  assert.equal(target.tracks.some(p=>p.key===key),false)
+  const request=review(s,'packAccess',payload,[phase('Purchase',5,'packAccess')])
+  advance(s,request.id,'confirm')
+  const received=s.souls.find(row=>row.id===target.id)
+  assert.equal(received.equipment[key],'none')
+  assert.equal(received.tracks.filter(p=>p.key===key).length,1)
+  assert.equal(received.packPasses[pack.id].soulId,target.id)
+  assert.equal(s.makers[0].versions[0].data.parts.some(p=>p.key===key),false)
+  assert.equal(packUsableOnSoul(s,'player',pack,received),true)
+})

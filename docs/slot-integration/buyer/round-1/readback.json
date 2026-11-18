@@ -1,0 +1,35 @@
+{
+  "origin": "http://127.0.0.1:8979/",
+  "round": 1,
+  "width": 1440,
+  "height": 940,
+  "entryRoutes": [
+    "/so/market/components",
+    "/so/item/ITEM-GEAR-C",
+    "/so/mine",
+    "/so/wardrobe/SOUL-DEMO-TINY",
+    "/so/pack/PACK-ARCHIVE",
+    "/ac/slots/MAKER-TINY/v1/gear"
+  ],
+  "collectWithoutSoul": true,
+  "chrome": "157.0.8103.79",
+  "fingerprints": {
+    "index.html": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+    "app.js": "3c0954a07c9c8abf46226d748f6fd9dbfb7e87c4ea5dace75f34ae7e73e03dbb",
+    "theme.css": "374bfb48628659e60f52d0bb67297662f6086ed185abbf50900d87b60753a4e8"
+  },
+  "receipts": {
+    "purchase": "REQ-00101",
+    "equip": "REQ-00102"
+  },
+  "sourceProduct": "",
+  "compositionHash": "787da0d12209763d7726153712df8b333a3eb7b1583b603312f7bf57801e4ec9",
+  "item": "ITEM-GEAR-C",
+  "soul": "SOUL-DEMO-TINY",
+  "seller": "creator",
+  "price": 2.5,
+  "holder": "player",
+  "worn": "ITEM-GEAR-C",
+  "wardrobe": "SOUL-DEMO-TINY",
+  "errors": []
+}

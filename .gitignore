@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 *.tar.gz
 qa/screens/
 .DS_Store
@@ -9,3 +9,4 @@ outputs/
 qa/.browser-profile-*/
 
 /dist/journeys/
+/dist/slot-audit/

@@ -1,0 +1,73 @@
+{
+  "chrome": "157.0.8103.79",
+  "appSha256": "3c0954a07c9c8abf46226d748f6fd9dbfb7e87c4ea5dace75f34ae7e73e03dbb",
+  "tested": "2026-11-18T16:35:31.434Z",
+  "origin": "http://127.0.0.1:8979/",
+  "records": [
+    {
+      "viewport": 1440,
+      "role": "OC Owner",
+      "start": "#/so/mine",
+      "appearance": "cover",
+      "soul": "SOUL-00102",
+      "source": "MAKER-00104",
+      "slot": "part-129c1e41",
+      "creation": "REQ-00101",
+      "setup": "REQ-00103",
+      "wear": "REQ-00105",
+      "buy": "REQ-00106",
+      "equipItem": "REQ-00107",
+      "checks": [
+        "real PNG and living content uploads",
+        "same Soul after wardrobe enablement",
+        "invalid PNG size blocks before commit",
+        "visible second style saved and reloaded",
+        "cancelled slot share leaves source private",
+        "adding another private slot retains the saved outfit",
+        "shared slot visible from another wallet",
+        "public Gear adoption retains OC source version",
+        "bought Gear reaches adopted slot, changes composed pixels, persists after reload"
+      ],
+      "screens": [
+        "cover-cover-reused.jpg",
+        "cover-setup.jpg",
+        "cover-wardrobe.jpg",
+        "cover-adopt.jpg",
+        "cover-equipped-adopted-item.jpg",
+        "cover-public-slot.jpg"
+      ]
+    },
+    {
+      "viewport": 390,
+      "role": "OC Owner",
+      "start": "#/so/mine",
+      "appearance": "layered",
+      "soul": "SOUL-00102",
+      "source": "MAKER-00103",
+      "slot": "part-1cdf3cde",
+      "creation": "REQ-00101",
+      "setup": "REQ-00101",
+      "wear": "REQ-00104",
+      "buy": "REQ-00105",
+      "equipItem": "REQ-00106",
+      "checks": [
+        "real PNG and living content uploads",
+        "same Soul after wardrobe enablement",
+        "invalid PNG size blocks before commit",
+        "visible second style saved and reloaded",
+        "cancelled slot share leaves source private",
+        "adding another private slot retains the saved outfit",
+        "shared slot visible from another wallet",
+        "public Gear adoption retains OC source version",
+        "bought Gear reaches adopted slot, changes composed pixels, persists after reload"
+      ],
+      "screens": [
+        "layered-setup.jpg",
+        "layered-wardrobe.jpg",
+        "layered-adopt.jpg",
+        "layered-equipped-adopted-item.jpg",
+        "layered-public-slot.jpg"
+      ]
+    }
+  ]
+}

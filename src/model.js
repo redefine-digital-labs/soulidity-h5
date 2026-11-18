@@ -1,3 +1,4 @@
+import { canAuthorSlot, slotCatalogData } from './slot-spec.js'
 import { soulSaleSnapshot } from './soul-sale-snapshot.js'
 import { definitionErrors, equipmentSlots, isSlot, isPaidPack, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, packUsableOnSoul, partOf, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
@@ -60,6 +61,15 @@ export function makerDraft(id, name, width = 800, height = 800, starter = 'TINY 
     memory: 'First expedition through the Neon Archive.', draftAt: null,
   }
 }
+const signalStyle={id:'amber',label:'Amber signal',slot:'back-signal',asset:'./assets/wardrobe-demo/signal-amber.png'}
+const signalPack={
+  id:'PACK-SIGNAL', name:'Signal Back Pack', makerId:'MAKER-TINY', makerVersion:1, creator:'creator',
+  price:5, accessKind:'PAID', status:'Published', slots:['back-signal'], styles:[signalStyle],
+  description:'Adds a Back slot and an amber signal layer to the selected TINY V1 Soul.',
+  extensionPart:{key:'back-signal',name:'Back signal',packId:'PACK-SIGNAL',wardrobeMode:'SLOT',capacity:1,visible:true,required:false,
+    items:[{id:'signal-reference',name:'Signal reference',styles:[{id:'default',visible:true,asset:signalStyle.asset}]}]},
+}
+
 export function initialState() {
   const starter = makerDraft('MAKER-TINY', 'TINY man')
   const sample = newSoul('SOUL-DEMO-TINY', {
@@ -77,7 +87,7 @@ export function initialState() {
   return {
     version: 1, seq: 100, role: 'creator', connected: true,
     makers: [{ id: starter.id, owner: 'creator', status: 'Published', draft: clone(starter), versions: [{ number: 1, data: starter, at: '2026-10-30T12:00:00Z' }], history: [] }],
-    packs: [{ id: 'PACK-ARCHIVE', name: 'Archive Expedition Pack', makerId: starter.id, makerVersion:1, creator: 'creator', price: 4, slots: ['gear'], edition: 'c', description: 'Expedition Gear C for the TINY wardrobe.', status: 'Published' }],
+    packs: [{ id: 'PACK-ARCHIVE', name: 'Archive Expedition Pack', makerId: starter.id, makerVersion:1, creator: 'creator', price: 4, slots: ['gear'], edition: 'c', description: 'Expedition Gear C for the TINY wardrobe.', status: 'Published' },clone(signalPack)],
     souls: [sample, other], items: clone(itemSeeds),
     collections: [{ id: 'COLL-ARCHIVE', name: 'TINY Archive Couriers', cover: ART.way, description: 'Archive couriers of the Neon Archive.', capacity: 6, floor: 4, royalty: 5,
       owner: 'creator', creator: 'creator', tradable: true, price: 18, marketRev: 1, members: [other.id] }],
@@ -95,6 +105,7 @@ export function newSoul(id, p, owner) {
   }
 }
 export function upgradeState(s) {
+  if (!s.packs.some(p=>p.id===signalPack.id)) s.packs.push(clone(signalPack))
   s.products ||= []
   s.packUsage ||= {}
   s.earnings ||= []
@@ -476,6 +487,13 @@ function commitPhase(s, r, step) {
       if (!soul && packOwned(s,actor,pack)) throw new Error('This wallet already has Pack access.')
       const pass = { id:idFor(s,'pass'), packId:pack.id, makerId:pack.makerId, makerVersion:pack.makerVersion ?? 1, paid:step.amount }
       if (soul) {
+        if (pack.extensionPart && !partOf(soul.wardrobeDefinition,pack.extensionPart.key)) {
+          const part={...clone(pack.extensionPart),items:[]}
+          soul.tracks=[...soul.tracks]
+          soul.tracks.splice(1,0,part)
+          soul.wardrobeDefinition={...soul.wardrobeDefinition,parts:clone(soul.tracks)}
+          soul.equipment[part.key]='none'
+        }
         soul.packPasses ||= {}
         soul.packPasses[pack.id] = { ...pass, soulId:soul.id, purchaseRequest:r.id }
         if (!soul.attachedPacks.includes(pack.id)) soul.attachedPacks.push(pack.id)
@@ -493,10 +511,10 @@ function commitPhase(s, r, step) {
     }
     case 'publishItemProduct': {
       const m = makerRelease(s,p.makerId,p.makerVersion)
-      const part = partOf(m?.data,p.slot)
-      if (!m || m.maker.status !== 'Published' || !m.data.composable || !part || !isSlot(part,m.data)) throw new Error('Choose a slot from a published composable Maker release.')
+      const part = partOf(slotCatalogData(s,m?.maker,p.makerVersion),p.slot)
+      if (!m || !canAuthorSlot(s,m.maker,p.makerVersion,p.slot)) throw new Error('Choose a visible slot specification on the exact Maker release.')
       const base = p.type === 'Base Item'
-      if (base && (m.maker.owner !== actor || m.data.itemAssetization === false)) throw new Error('The Maker author must enable independent Base Items.')
+      if (base && (part.packId || m.maker.owner !== actor || m.data.itemAssetization === false)) throw new Error('The Maker author must enable independent Base Items.')
       const item = part.items.find(i => i.id === p.baseItem)
       if (!p.name?.trim() || !p.styles?.length || p.styles.some(x => !publicStyle(x))
         || base && (!item || p.styles.some(x => !item.styles.some(style => style.id === x.id && style.asset === x.asset && publicStyle(style))))
@@ -711,7 +729,8 @@ function commitPhase(s, r, step) {
         if (a.revision !== p.revision || item.price !== null) throw new Error('The wardrobe or Item changed. Review this move again.')
         if (p.direction === 'store') {
           if (item.wardrobeSoulId) throw new Error('This Item is already in a wardrobe.')
-          const slot = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition).find(track => track.equipment && track.partKey === item.slot)
+          const slots = equipmentSlots(a.tracks || defaultParts(),a.wardrobeDefinition).filter(track => track.equipment)
+          const slot = slots.find(track => !itemCompatibility(s,item,a,track.key)) || slots.find(track=>track.partKey===item.slot)
           if (!slot) throw new Error('This Soul has no compatible wardrobe slot for this Item.')
           const issue = itemCompatibility(s,item,a,slot.key)
           if (issue) throw new Error(issue)

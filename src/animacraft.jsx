@@ -7,6 +7,7 @@ import { download, getFile, loadSample, readLayer, storeFile } from './files'
 import { completionLabels, CompositionPolicy, requestMakerAccess, requestPackAccess } from './equipment-ui'
 import { definitionErrors, isPaidPack, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
 import { MakerParts } from './maker-parts'
+import { canAuthorSlot, slotPath } from './slot-spec'
 import { renderMakerEditorShell } from './vendor/maker-editor-shell'
 
 export function MakerLibrary() {
@@ -125,6 +126,9 @@ export function MakerEditor({ id }) {
   if (!d) return <main className="wrap"><Notice>Maker unavailable to this wallet.</Notice><Row><Button to="/ac/studio">Creator Studio</Button><Button variant="outline" onClick={app.wallet}>Switch demo wallet</Button></Row></main>
   const wardrobeLocked = makerWardrobeLocked(m)
   const part = d.parts.find(p => p.key === partKey) || d.parts[0]
+  const released = m.versions.at(-1)
+  const sourceSlots = released?.data.parts.filter(p => canAuthorSlot(app.state,m,released.number,p.key)) || []
+  const sourceSlot = sourceSlots.find(p => p.key === part?.key) || sourceSlots[0]
   const item = part?.items.find(x => x.id === itemKey) || part?.items[0]
   const style = item?.styles.find(x => x.id === styleKey) || item?.styles[0]
   const look = { ...suggestedLook(d.parts), ...(part && item ? { [part.key]: item.id } : {}) }
@@ -245,7 +249,8 @@ export function MakerEditor({ id }) {
     persona: <><TextContent label="Default persona" value={d.persona} onChange={v => prop('persona',v)} name="soul.md" /><TextContent label="Default initial memory" value={d.memory} onChange={v => prop('memory',v)} name="memory.md" /></>,
   }
   return <main className="wrap wide studio-page">
-    <Back to="/ac/studio">Creator Studio</Back>
+    <Row><Back to="/ac/studio">Creator Studio</Back>{sourceSlot &&
+      <Button variant="outline" to={slotPath(id,released.number,sourceSlot.key)}>Equipment slots</Button>}</Row>
     {m.status === 'Private source' && <Notice>This Soul uses an exact private source. Publish the bound version from its Wardrobe before publishing later drafts.</Notice>}
     {!editable && <Notice><button className="text-button" onClick={app.wallet}>Switch to the Maker Creator</button> to edit. Published releases remain available in Player.</Notice>}
     <StudioShell tab={tab} change={setTab} title={<><h2>{d.name}</h2><Badge color={m.versions.length ? 'teal' : 'muted'}>{m.status} · V{m.versions.length}</Badge></>}
@@ -392,7 +397,8 @@ export function PackStudio({ id, pinned }) {
   }
   return <main className="wrap wide studio-page">
     <Back to={'/ac/maker/' + id}>Maker workspace</Back>
-    <PageTitle label="CREATOR STUDIO" title="Pack Studio" subtitle={(parent?.name || maker.id) + ' · ' + maker.id}/>
+    <PageTitle label="CREATOR STUDIO" title="Pack Studio" subtitle={(parent?.name || maker.id) + ' · ' + maker.id}
+      action={eligibleParts.length > 0 && <Button variant="outline" to={slotPath(id,version,compatible ? slot : eligibleParts[0].key)}>Equipment slots</Button>}/>
     {!parts.length && <Notice variant="warning">Choose a published Maker release with equipment Parts.</Notice>}
     {maker.owner !== app.state.role && <Notice>Publish this Pack for the selected Maker release and compatible Slots.</Notice>}
     <StudioShell pack tab={tab} change={setTab}
