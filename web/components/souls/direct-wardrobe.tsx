@@ -6,6 +6,7 @@ import {Button} from '@/components/ui/button'
 import {useWalletSign} from '@/lib/hooks/use-wallet-sign'
 import {directSaleReceipt,directPublishedSlots,directWalletItems,readDirectWardrobe} from '@/lib/soulidity/direct-wardrobe'
 import {getBrowserNativeReceiveTarget} from '@/lib/animacraft/browser-native-config'
+import {originalWorkshopScope,readOriginalSlot} from '@/lib/soulidity/original-item-workshop'
 import type {ChainSoulDetail} from '@/lib/soulidity/soul-detail-model'
 
 interface Proof {hash:number[];width:number;height:number}
@@ -32,11 +33,21 @@ export function DirectWardrobe({soul,sale=false,onRead}:{soul:ChainSoulDetail;sa
   const spec=slot?.adopted
   const owner=!sale && soul.isOwner && soul.chainListingStatus==='HELD' && suiWallet?.address===soul.currentOwnerAddress
   const catalog=useQuery({queryKey:['direct-maker-slots',root],queryFn:()=>directPublishedSlots(suiGrpcClient,root),enabled:!!root&&owner,retry:false})
-  const publication=slot?.publication
+  const publication=slot?.publication??slot?.adopted_original
   const [defaultAsset,setDefaultAsset]=useState<Proof|null>(null),[required,setRequired]=useState(false)
   const [blob,setBlob]=useState(''),[consent,setConsent]=useState(false)
   const wallet=useQuery({queryKey:['direct-wallet-items',identity,slot,cursor],enabled:owner&&!!(spec||publication),retry:false,
     queryFn:({signal})=>directWalletItems(suiGrpcClient,soul.currentOwnerAddress,slot!,cursor,signal)})
+  const [originalInput,setOriginalInput]=useState(''),[originalKey,setOriginalKey]=useState('')
+  const [localProof,setLocalProof]=useState<Proof|null>(null)
+  const original=useQuery({queryKey:['direct-adopt-original',originalKey],enabled:!!originalKey&&owner,retry:false,queryFn:async()=>{
+    const authority=await originalWorkshopScope(suiGrpcClient)
+    return readOriginalSlot(suiGrpcClient,authority,originalKey)
+  }})
+  const candidateOriginal=originalKey===originalInput?original.data:null
+  const matchesLocal=!!(slot&&localProof&&candidateOriginal&&candidateOriginal.state!==soul.stateOnChainId&&
+    candidateOriginal.capacity===slot.capacity&&localProof.hash.join(',')===slot.reference.join(',')&&
+    candidateOriginal.width===localProof.width&&candidateOriginal.height===localProof.height)
   async function preparePublic(){
     try{
       if(!slot||!consent||!/^[-_A-Za-z0-9]{43}$/.test(blob))throw Error('Enter a public Walrus Blob ID and confirm reference use.')
@@ -95,8 +106,8 @@ export function DirectWardrobe({soul,sale=false,onRead}:{soul:ChainSoulDetail;sa
     <h3 className="font-semibold">{title}</h3>
     {current?<><p>Permanent wardrobe · revision {current.revision} · {current.items.length} Item instances</p>
       {current.slots.map(s=><section key={s.key}><strong>{s.key}</strong> · {s.capacity} {s.capacity==='1'?'position':'positions'}
-        <p className="break-all text-xs text-muted">{s.adopted?'Adopted '+s.adopted.part+' · Maker '+s.adopted.root+' · V'+s.adopted.version:s.publication?'Published original slot · '+s.publication:'Private reference slot'}</p>
-        {s.publication&&<a className="text-primary underline" href={'/items/workshop?slot='+encodeURIComponent(s.publication)}>Open equipment workshop for {s.key}</a>}
+        <p className="break-all text-xs text-muted">{s.adopted?'Adopted '+s.adopted.part+' · Maker '+s.adopted.root+' · V'+s.adopted.version:s.publication?'Published original slot · '+s.publication:s.adopted_original?'Adopted original slot · '+s.adopted_original:'Private reference slot'}</p>
+        {(s.publication||s.adopted_original)&&<a className="text-primary underline" href={'/items/workshop?slot='+encodeURIComponent((s.publication||s.adopted_original)!)}>Open equipment workshop for {s.key}</a>}
         {s.required&&<p>{current.items.some(i=>i.slot===s.key&&i.worn==='0')?'Built-in default underneath position 1':'Position 1 · built-in default'} · stays with this Soul</p>}
         {current.items.filter(i=>i.slot===s.key).map(i=><p key={i.id} className="break-all">{i.style} · {i.worn===null?'Stored':'Worn in position '+(Number(i.worn)+1)} · {i.id}</p>)}</section>)}
       {sale&&<p>{scope.listing?'Original listing inventory.':'These stored and worn Items will transfer with this Soul.'}</p>}
@@ -106,7 +117,17 @@ export function DirectWardrobe({soul,sale=false,onRead}:{soul:ChainSoulDetail;sa
         <label>Public reference PNG · Walrus Blob ID <input value={blob} onChange={e=>setBlob(e.target.value)}/></label>
         <label><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> Allow anyone to use this reference to make compatible Items.</label>
         <Button disabled={!consent||!/^[-_A-Za-z0-9]{43}$/.test(blob)} onClick={()=>void preparePublic()}>Review publication</Button></div>}
-      {slot&&!spec&&!publication&&<div className="space-y-2"><h4>Use a published slot specification</h4>
+      {slot&&!spec&&!publication&&<div className="space-y-2"><h4>Adopt a published original OC specification</h4>
+        <label>Original publication ID <input value={originalInput} onChange={e=>setOriginalInput(e.target.value)} placeholder="0x…"/></label>
+        <Button disabled={!/^0x[0-9a-f]{64}$/.test(originalInput)} onClick={()=>setOriginalKey(originalInput)}>Read original slot</Button>
+        {original.isError&&<p role="alert">{original.error.message}</p>}
+        {candidateOriginal&&<><p>{candidateOriginal.key} · {candidateOriginal.width} × {candidateOriginal.height} px · {candidateOriginal.capacity} positions · Published by {candidateOriginal.publisher}</p>
+          <a href={'/items/workshop?slot='+candidateOriginal.id}>View original reference</a>
+          <label>Verify this Soul’s local slot PNG <input type="file" accept="image/png" onChange={e=>void upload(e.target.files?.[0],setLocalProof)}/></label>
+          {localProof&&!matchesLocal&&<p role="status">Local reference, dimensions, capacity or source does not match.</p>}
+          <Button disabled={!matchesLocal} onClick={()=>localProof&&matchesLocal&&prepare({kind:'adopt_original',key:slot.key,publication:candidateOriginal.id,width:localProof.width,height:localProof.height})}>Adopt original specification</Button>
+          <p>Your local artwork and built-in default stay with this Soul.</p></>}</div>}
+      {slot&&!spec&&!publication&&<div className="space-y-2"><h4>Use a published Maker specification</h4>
         <label>Maker root ID <input value={rootInput} onChange={e=>setRootInput(e.target.value)} placeholder="0x…"/></label> <Button disabled={!/^0x[0-9a-f]{64}$/.test(rootInput)} onClick={()=>{setRoot(rootInput);setPart('')}}>Read Maker slots</Button>
         {catalog.isError&&<p role="alert">{catalog.error.message}</p>}
         {catalog.data&&<><label>Published slot <select value={part} onChange={e=>setPart(e.target.value)}><option value="">Choose a matching slot</option>{catalog.data.slots.map(p=><option disabled={p.capacity!==slot.capacity} key={p.part_key} value={p.part_key}>{p.part_key} · {p.capacity} positions</option>)}</select></label>
@@ -139,8 +160,8 @@ export function DirectWardrobe({soul,sale=false,onRead}:{soul:ChainSoulDetail;sa
           else if(art&&soul.currentKioskCapOnChainId)prepare({kind:'enable',...params,layers:art.hash,kiosk:soul.currentKioskId,cap:soul.currentKioskCapOnChainId})
         }}>{current?'Review new slot':'Review permanent enablement'}</Button>
       </div></details>
-      {review&&<div role="group" aria-label="Wardrobe transaction review" className="space-y-2"><p>{({enable:'Permanently enable this wardrobe',publish_original_slot:'Publish the reference for anyone to make equipment',deposit_original:'Move this original-slot Item into Soul custody',wear_original:'Wear this original-slot Item',adopt:'Permanently adopt the selected specification',add_slot:'Add the selected slot',deposit:'Move this Item into Soul custody',withdraw:'Return this original instance to the wallet',wear:'Wear this instance at the selected position',unequip:'Remove this Item to Soul storage'})[review.kind]}</p>
-        <p className="break-all text-xs">{'item' in review?review.item:'key' in review?review.key:''} · Soul {soul.onChainId} · revision {reviewRevision}</p>
+      {review&&<div role="group" aria-label="Wardrobe transaction review" className="space-y-2"><p>{({enable:'Permanently enable this wardrobe',adopt_original:'Permanently adopt this published original OC specification',publish_original_slot:'Publish the reference for anyone to make equipment',deposit_original:'Move this original-slot Item into Soul custody',wear_original:'Wear this original-slot Item',adopt:'Permanently adopt the selected specification',add_slot:'Add the selected slot',deposit:'Move this Item into Soul custody',withdraw:'Return this original instance to the wallet',wear:'Wear this instance at the selected position',unequip:'Remove this Item to Soul storage'})[review.kind]}</p>
+        <p className="break-all text-xs">{'item' in review?review.item:'key' in review?review.key:''} {review.kind==='adopt_original'?' · '+review.publication+' · '+review.width+' × '+review.height+' px':''} · Soul {soul.onChainId} · revision {reviewRevision}</p>
         <Button disabled={busy} onClick={()=>void submit()}>Confirm with wallet</Button> <Button disabled={busy} onClick={()=>setReview(undefined)}>Cancel</Button></div>}
     </>}
     {note&&<p role="status" className="break-all">{note}</p>}

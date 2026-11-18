@@ -12,6 +12,7 @@ const h = vi.hoisted(() => ({ soul: {} as any, collection: {} as any, bookmarks:
 vi.mock('../../web/lib/hooks/use-souls', () => ({ useSoulsList: (params: unknown) => h.selectSouls(params) }))
 vi.mock('../../web/lib/hooks/use-collections', () => ({ useCollectionsList: (params: unknown) => h.selectCollections(params) }))
 vi.mock('../../web/lib/hooks/use-private-bookmarks', () => ({ usePrivateBookmarks: () => h.bookmarks }))
+vi.mock('../../web/components/souls/original-item-listing',()=>({OriginalItemListing:({listingId}:{listingId:string})=><section>Original listing {listingId}</section>}))
 vi.mock('../../web/components/souls/equipment-market-browser',()=>({EquipmentMarketBrowser:()=> <section aria-label="Component Market">Component discovery boundary</section>}))
 vi.mock('../../web/components/souls/soul-pack-market-browser', () => ({ SoulPackMarketBrowser: () => <section aria-label="Expansion Pack Market">Verified Pack discovery</section> }))
 vi.mock('../../web/node_modules/next/navigation.js', () => ({ useRouter: () => ({ replace: h.replace }), useSearchParams: () => new URLSearchParams(h.search) }))
@@ -162,4 +163,10 @@ it('Collection errors retain existing cards and pause/retry only their own sourc
   await render(); await click('Collections'); expect(host.textContent).toContain('Collection read failed')
   expect(host.querySelectorAll('.card.card-hover')).toHaveLength(12); await click('Continue / retry Collections')
   expect(h.collection.resume).toHaveBeenCalledOnce(); expect(h.soul.resume).not.toHaveBeenCalled()
+})
+
+it('opens a shared original equipment listing in the existing equipment market',async()=>{
+  h.search='view=equipment&originalListing='+id(19)
+  await render()
+  expect(host.textContent).toContain('Original listing '+id(19))
 })

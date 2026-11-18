@@ -15,6 +15,7 @@ import { Tag } from '@/components/ui/tag'
 import { buttonStyles } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { SoulCoverImage } from '@/components/souls/soul-cover-image'
+import { OriginalItemListing } from '@/components/souls/original-item-listing'
 import { EquipmentMarketBrowser } from '@/components/souls/equipment-market-browser'
 import { SoulPackMarketBrowser } from '@/components/souls/soul-pack-market-browser'
 import { formatAtomicAmountForDisplay, parseDisplayAmountToAtomic } from '@soulidity/sdk'
@@ -531,6 +532,7 @@ export default function MarketPage() {
         </>
       )}
 
+      {marketView === 'equipment' && searchParams.get('originalListing') && <OriginalItemListing key={searchParams.get('originalListing')} listingId={searchParams.get('originalListing')!}/>}
       {marketView === 'equipment' && <EquipmentMarketBrowser itemId={searchParams.get('item')} rootId={searchParams.get('maker')} kind={searchParams.get('kind')}/>}
       {marketView === 'packs' && <SoulPackMarketBrowser />}
       {marketView === 'collections' && (

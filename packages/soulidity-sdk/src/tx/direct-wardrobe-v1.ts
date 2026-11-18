@@ -5,7 +5,7 @@ const address=bcs.Address,string=bcs.string(),bytes=bcs.vector(bcs.u8()),u64=bcs
 export const DirectSlotSpecBcs=bcs.struct('PublicSlotSpecV1',{root:address,version:u64,content:bytes,registry:address,definitions:address,part:string,profile:bytes,capacity:u64})
 export const DirectWardrobeManifestBcs=bcs.struct('ManifestV1',{
   soul:address,state:address,revision:u64,original_layers:bytes,
-  slots:bcs.vector(bcs.struct('LocalSlotV1',{key:string,reference:bytes,capacity:u64,required:bcs.bool(),original:bcs.option(bytes),adopted:bcs.option(DirectSlotSpecBcs),publication:bcs.option(address)})),
+  slots:bcs.vector(bcs.struct('LocalSlotV1',{key:string,reference:bytes,capacity:u64,required:bcs.bool(),original:bcs.option(bytes),adopted:bcs.option(DirectSlotSpecBcs),publication:bcs.option(address),adopted_original:bcs.option(address)})),
   items:bcs.vector(bcs.struct('ItemV1',{id:address,product:address,slot:string,style:string,asset:bytes,worn:bcs.option(u64)})),
 })
 export type DirectManifest=ReturnType<typeof DirectWardrobeManifestBcs.parse>
@@ -16,6 +16,7 @@ export type DirectWardrobeAction =
   | {kind:'publish_original_slot';key:string;config:string;width:number;height:number;blob:string;reference:number[]}
   | {kind:'deposit_original';item:string;key:string;product:string}
   | {kind:'wear_original';item:string;position:number;product:string}
+  | {kind:'adopt_original';key:string;publication:string;width:number;height:number}
   | {kind:'adopt';key:string;root:string;definitions:string;registry:string;part:string;coinType:string}
   | {kind:'deposit';key:string;registry:string;product:string;item:string}
   | {kind:'wear';item:string;position:number;registry:string;product:string}
@@ -47,6 +48,9 @@ export function directWardrobeTransaction(scope:{callable:string;state:string;ep
     case 'wear_original':
       if(!Number.isInteger(action.position)||action.position<0||action.position>2)throw Error('Invalid position')
       args.push(p.id(action.item),p.u64(action.position),object(action.product));break
+    case 'adopt_original':
+      if(!Number.isInteger(action.width)||!Number.isInteger(action.height)||action.width<1||action.height<1)throw Error('Measured local PNG dimensions required')
+      args.push(key(action.key),object(action.publication),p.id(action.publication),p.u32(action.width),p.u32(action.height));break
     case 'adopt': args.push(key(action.key),object(action.root),object(action.definitions),object(action.registry),key(action.part));break
     case 'deposit': args.push(key(action.key),object(action.registry),object(action.product),object(action.item));break
     case 'wear':

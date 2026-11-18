@@ -66,10 +66,10 @@ export async function directPublishedSlots(client:SuiGrpcClient,rootId:string) {
 }
 
 const rawBytes=bcs.vector(bcs.u8())
-const originalProduct=bcs.struct('Product',{id:bcs.Address,source:bcs.Address,protocol:bcs.Address,author:bcs.Address,
+export const OriginalSlotProductBcs=bcs.struct('Product',{id:bcs.Address,source:bcs.Address,protocol:bcs.Address,author:bcs.Address,
   style:bcs.string(),asset_blob:bcs.string(),asset_sha256:rawBytes,commitment:rawBytes,cap:bcs.u64(),issued:bcs.u64()})
 const equalHash=(a:number[],b:number[])=>a.length===32&&b.length===32&&a.every((n,i)=>n===b[i])
-function nativeOrigin(pkg:Awaited<ReturnType<typeof readNativeSourceAuthority>>['native'],module:string,name:string){
+export function nativeOrigin(pkg:Awaited<ReturnType<typeof readNativeSourceAuthority>>['native'],module:string,name:string){
   const origins=pkg.package?.typeOrigins.filter(t=>t.moduleName===module&&t.datatypeName===name)
   if(origins?.length!==1)throw Error('Missing original slot release type.')
   return receiveId(origins[0].packageId)+'::'+module+'::'+name
@@ -85,11 +85,12 @@ export async function directWalletItems(client:SuiGrpcClient,owner:string,slot:D
     const productId=receiveId(item.product_id)
     const object=(await client.ledgerService.getObject({objectId:productId,readMask:{paths:['object_id','owner','version','digest','object_type','contents']}})).response.object
     if(!object?.objectType)throw Error('The Item product is unavailable.')
-    if(slot.publication){
+    const originalSource=slot.publication??slot.adopted_original
+    if(originalSource){
       const expected=nativeOrigin(authority.native,'original_slot_v1','Product')
       if(normalizeStructTag(object.objectType)!==normalizeStructTag(expected))return null
-      const p=decodeNativeBcs(originalProduct,reads.accept(object,productId,expected,3))
-      if(p.id!==productId||p.protocol!==target.protocolConfigId||p.source!==slot.publication||!equalHash(item.asset_content_commitment,p.asset_sha256)||!equalHash(item.product_content_commitment,p.commitment))return null
+      const p=decodeNativeBcs(OriginalSlotProductBcs,reads.accept(object,productId,expected,3))
+      if(p.id!==productId||p.protocol!==target.protocolConfigId||p.source!==originalSource||!equalHash(item.asset_content_commitment,p.asset_sha256)||!equalHash(item.product_content_commitment,p.commitment))return null
       return {id,product:productId,style:p.style}
     }
     if(!slot.adopted||normalizeStructTag(object.objectType)!==normalizeStructTag(authority.rt('ExternalItemProductV8')))return null
@@ -118,8 +119,8 @@ import {blake2b} from '@noble/hashes/blake2.js'
 const event=bcs.struct('Event',{package_id:bcs.Address,transaction_module:bcs.string(),sender:bcs.Address,type_:bcs.StructTag,contents:bcs.vector(bcs.u8())})
 const eventsBcs=bcs.struct('TransactionEvents',{data:bcs.vector(event)})
 const receipt=bcs.struct('DirectWardrobeDeliveredV1',{listing:bcs.Address,seller:bcs.Address,buyer:bcs.Address,contents:DirectWardrobeManifestBcs})
-export async function directSaleReceipt(client:SuiGrpcClient,input:{digest:string;original:string;soul:string;state:string}){
-  const digest=input.digest
+export async function nativeConfirmedEvents(client:SuiGrpcClient,digest:string){
+  if(!/^[1-9A-HJ-NP-Za-km-z]{42,45}$/.test(digest))throw Error('Invalid transaction digest.')
   const info=await client.ledgerService.getServiceInfo({})
   if(info.response.chainId!==MAINNET_GENESIS_DIGEST)throw Error('Mainnet receipt required.')
   const tx=(await client.ledgerService.getTransaction({digest,readMask:{paths:['digest','checkpoint','effects.bcs','events']}})).response.transaction
@@ -127,13 +128,16 @@ export async function directSaleReceipt(client:SuiGrpcClient,input:{digest:strin
   const effects=decodeNativeBcs(bcs.TransactionEffects,tx.effects.bcs.value)
   const result=effects.V2??effects.V1
   if(!result||result.transactionDigest!==digest||result.status.$kind!=='Success')throw Error('Original transaction did not succeed.')
-  if(!result.eventsDigest)return null
+  if(!result.eventsDigest)return []
   const bytes=tx.events?.bcs?.value
   if(!bytes)throw Error('Missing output events.')
   const hash=toBase58(blake2b(new Uint8Array([...new TextEncoder().encode('TransactionEvents::'),...bytes]),{dkLen:32}))
   if(result.eventsDigest!==hash||tx.events?.digest!==hash)throw Error('Historical event digest mismatch.')
+  return decodeNativeBcs(eventsBcs,bytes).data
+}
+export async function directSaleReceipt(client:SuiGrpcClient,input:{digest:string;original:string;soul:string;state:string}){
   const matches=[]
-  for(const e of decodeNativeBcs(eventsBcs,bytes).data){
+  for(const e of await nativeConfirmedEvents(client,input.digest)){
     if(e.transaction_module!=='market'||e.type_.module!=='market'||e.type_.name!=='DirectWardrobeDeliveredV1'||e.type_.typeParams.length)continue
     const origin=(await client.ledgerService.getObject({objectId:e.package_id,readMask:{paths:['owner','package']}})).response.object
     const origins=origin?.package?.typeOrigins.filter(t=>t.moduleName==='market'&&t.datatypeName==='DirectWardrobeDeliveredV1')

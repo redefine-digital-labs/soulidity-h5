@@ -30,6 +30,7 @@ vi.mock('../../web/components/collections/collection-listing-modals', () => ({ L
 vi.mock('../../web/components/souls/native-batch-listing-panel', () => ({ NativeBatchListingPanel: () => null,
   batchSelectionId: (row: any) => row.assetType === 'equipment' ? row.itemId : row.soulId }))
 vi.mock('../../web/components/souls/owned-equipment-selection', () => ({ OwnedEquipmentSelection: () => null }))
+vi.mock('../../web/components/souls/original-item-listing',()=>({OriginalItemListing:({listingId}:{listingId:string})=><section>Original listing {listingId}</section>}))
 vi.mock('../../web/components/souls/equipment-market-browser', () => ({ EquipmentMarketBrowser: () => null }))
 
 const owner = `0x${'a'.repeat(64)}`, soulId = `0x${'b'.repeat(64)}`, unavailableId = `0x${'c'.repeat(64)}`
