@@ -2993,9 +2993,10 @@ test('native Complete event binds its Soulidity mint entrypoint separately from 
     const result = { events: [event, giftEvent], objectChanges: observed, compilerEffectsOutputRefs:refs };
     const certify = () => certifyMakerV8PlayerFinalizedEventV8({ runtime, record:reviewed, outputs, response:result });
     assert.equal(certify().fields.soul_id, fields.soul_id);
-    refs[0].owner.value = signer;
+    const original = refs[0];
+    refs[0] = { ...original, owner: { kind: 'AddressOwner', value: signer } };
     assert.throws(certify, { code:'MAKER_V8_MINT_GIFT_RECEIPT_INVALID' });
-    refs[0].owner.value = gift.equipment;
+    refs[0] = original;
     reviewed.input.nativeSoul.mintOffer.revision = '3';
     assert.throws(certify, { code:'MAKER_V8_MINT_GIFT_RECEIPT_INVALID' });
   });

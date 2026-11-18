@@ -1,0 +1,49 @@
+{
+  "checkout": "animacraft-item-custody",
+  "pairedSoulidityCheckout": "contract-item-custody",
+  "date": "2026-11-18",
+  "command": "SOULIDITY_WORKSPACE=../contract-item-custody npm test",
+  "exitCode": 0,
+  "nativeRepositoryRegression": {
+    "tests": 4615,
+    "pass": 4605,
+    "fail": 0,
+    "skipped": 10,
+    "cancelled": 0
+  },
+  "skippedTests": [
+    "detail routes browse verified live state while disconnected and render every reconnect failure layer # SKIP Run with the integrated Maker v8 Market and Recovery modules.",
+    "owned Soul and Physical inventory renders every exact choice and never selects or refetches the first implicitly # SKIP Run with the integrated Maker v8 Market and Recovery modules.",
+    "all six cancel/recover controllers review frozen live listing economics without Move quote inspection # SKIP Run with the integrated Maker v8 Market and Recovery modules.",
+    "controller uses real builder, forces re-review on ref drift, and stays unsigned # SKIP Run with the integrated Maker v8 Market and Recovery modules.",
+    "fresh controller signs durable WAL, verifies Core V2 finality, and reloads its receipt tombstone # SKIP Run with the integrated Maker v8 Market and Recovery modules.",
+    "terminal listing reload discovers purchase/cancel/recover WAL by Root before live actions # SKIP Run with the integrated Maker v8 Market and Recovery modules.",
+    "web runtime bridge invokes the real Market Transaction builder # SKIP Set MAKER_V8_MARKET_MODULE to the integrated maker-v8-market.js (looked for /Users/naoernue/Documents/ChatGPT/soulidity%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1/animacraft-item-custody/maker-v8-market.js).",
+    "real Market quote rejects an unparsed caller record before creating a Transaction # SKIP Market module is integrated in the parent worktree.",
+    "legacy FINALIZED_RPC/postState readback is rejected for all fourteen typed actions # SKIP Market module is integrated in the parent worktree.",
+    "finalized verification rejects sender, event, counters, custody, Root, treasury, and revenue drift # SKIP Market module is integrated in the parent worktree."
+  ],
+  "workshopAndPlayerRegression": {
+    "tests": 828,
+    "pass": 828,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "build": "passed",
+  "sourceAndDistScan": "passed",
+  "publicMainnetWrites": 0,
+  "fullTapSha256": "e4ff643a391971ad8f27d97a038ce6c08a27ff4f5a075ad04b70ebeebffc100c",
+  "selectedBrowserSourceUnchangedThroughoutRun": true,
+  "sourceSha256": {
+    "app.js": "a4fe041e22db83f73f9aa2bd50ad01870f0101fc087f50e0e2521a752cc01153",
+    "original-product-app.js": "f6de20edbbe2dea508471ec7c10abe9a5334ee6ad89e75dd70bffe3be113e6ce",
+    "maker-v8-composable-controller.js": "4ebffb27d752c04618d05148fc7f484aba55688b7f41560a50a43dc956182260",
+    "maker-v8-styled-giveaway.js": "ce2519b97daafb4f1c7bd1a4b5dbd08171e630ab2625256bf8d56f4369931428",
+    "maker-v8-mint-gift.js": "bc450b2f2e05413eb9639bea514bbf75ba8caea47432722410a3aff6f1795ed2",
+    "maker-v8-native-completion.js": "92cf9c02dfcc01489732e474c1bda93128cf361dfb0b5784c5d7942b8d1141cf",
+    "maker-v8-player-adapters.js": "e140354e649e4e497db48b4048cb554f1f1312ef190063bde8a7b0d17329c236",
+    "maker-workspace-v8-view.js": "938b26438d7d92cb4a7e08afd7477a5e69743813d795b7f523e11c88fabb605e",
+    "maker-player-v8-view.js": "bc27e92ce5be2198bb60ec397ec8b24e366614e8a74e843e7c0935b4ef2ebcbc"
+  }
+}
