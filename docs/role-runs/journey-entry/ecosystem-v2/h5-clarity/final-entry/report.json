@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "scope": "Final entry status, current acceptance link, role and step navigation, viewport layout",
+  "completedAt": "2026-11-18T15:03:15.485777+00:00",
+  "freeze": {
+    "date": "2026-11-18",
+    "baseCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
+    "commit": "43bbb999297c6c7f1842e46353eb98b41fe9f2fd",
+    "branch": "codex/h5-clarity-20261117",
+    "scope": "Final entry acceptance label/link delta; business bytes from c3d332e unchanged",
+    "origin": "http://127.0.0.1:52923/",
+    "buildCommand": "npm run build:journeys",
+    "archivePath": "/Users/naoernue/Documents/ChatGPT/soulidity 合约/output/role-audit-worktrees/h5-clarity-integration/outputs/clarity-final-entry/preview.tar.gz",
+    "archiveSha256": "3f16cf7374199c97aecab7f42bf866a5b0ca35e477ece36f9e3e1fe4c4201057",
+    "files": 372,
+    "fingerprints": {
+      "app": "71a49c7f2528c03f2c6b46d10cf9dbd9b5403066e3f6e3b4dfc00cba36e784b3",
+      "theme": "013b8f8340bdd7e7fc0af2842bb044d9ac98040811db4c9278640417d044df85",
+      "entry": "3c4ef259dfb2a9754377bb3aac33bf429f6d4717baf0f1eda2781448ae30d735",
+      "catalog": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+      "manifest": "ef1992992f2cbb2e39314a7bc8b705624f543e4a02a73bb89604df38887ec920",
+      "index": "10d414dcb00bf8a1008474f53d15d5ef1d1f3ca96e672000d74e688d34d36020",
+      "guide": "df7f0edcc94aebfbb6e125eeb16d114678b64d09e8e8d5c8374335dbf12c1e68"
+    },
+    "legacyFixtureSha256": "cbd72300bba24f5cd4e9ea6f7b61bfed3ea958b6b3367ba1207cbe34aa4349f9",
+    "businessCommit": "c3d332edac88f84b0260119f76fe4c850c588214",
+    "businessArchiveSha256": "877042ce1081daa91b5f02164cd7048a5b6a84fff5b8a14052dfc8445298bdca"
+  },
+  "businessAcceptance": {
+    "commit": "c3d332edac88f84b0260119f76fe4c850c588214",
+    "archiveSha256": "877042ce1081daa91b5f02164cd7048a5b6a84fff5b8a14052dfc8445298bdca",
+    "caseCount": 22,
+    "status": "passed",
+    "evidence": "../candidates/candidate-2/round-2/report.json"
+  },
+  "delta": {
+    "changed": [
+      "journeys/index.html",
+      "journeys/manifest.json"
+    ],
+    "unchangedFiles": 370,
+    "evidence": "delta.json"
+  },
+  "viewports": [
+    1440,
+    390,
+    320
+  ],
+  "roleCount": 17,
+  "steps": 129,
+  "handoffs": 18,
+  "h5Routes": 47,
+  "catalogIdentical": true,
+  "roleAndStepOrderIdentical": true,
+  "pageErrors": [],
+  "currentAcceptance": {
+    "status": "第二轮复验通过",
+    "href": "https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1772026117",
+    "connectorReadback": "candidate-2/round-2/sheet-readback.json"
+  },
+  "visualInspection": [
+    "independent-entry/entry-desktop.png",
+    "independent-entry/entry-mobile-390.png",
+    "independent-entry/entry-mobile-320.png"
+  ],
+  "runnerFinalExitCode": 0,
+  "runnerHistory": "runner-attempts.json",
+  "production": "waiting-by-user-request-for-engineering-and-release-dependencies"
+}

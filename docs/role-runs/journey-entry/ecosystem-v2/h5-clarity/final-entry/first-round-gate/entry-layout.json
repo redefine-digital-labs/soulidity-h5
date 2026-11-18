@@ -1,0 +1,25 @@
+{
+  "origin": "http://127.0.0.1:52923/",
+  "entrySha256": "3c4ef259dfb2a9754377bb3aac33bf429f6d4717baf0f1eda2781448ae30d735",
+  "checks": [
+    {
+      "width": 1440,
+      "status": "passed",
+      "currentAcceptanceLink": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "status": "passed",
+      "currentAcceptanceLink": true,
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "status": "passed",
+      "currentAcceptanceLink": true,
+      "noOverflow": true
+    }
+  ],
+  "errors": []
+}

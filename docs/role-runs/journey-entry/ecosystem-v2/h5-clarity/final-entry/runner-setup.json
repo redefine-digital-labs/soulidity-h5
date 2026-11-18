@@ -1,0 +1,6 @@
+{
+  "initialAttempt": "stopped-before-UI-assertions-completed",
+  "cause": "Adapter edit command used an incorrect relative path, leaving the old introductory-text locator in the first launch.",
+  "correction": "Used the selected source working directory and updated the introductory-text locator.",
+  "productModified": false
+}

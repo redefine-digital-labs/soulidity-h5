@@ -1,0 +1,22 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "dd4f28",
+      "wall_time_seconds": 0.000015,
+      "exit_code": 1,
+      "original_token_count": 111,
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nlocator.waitFor: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByText('本轮：操作与信息清晰度', { exact: true }) to be visible\u001b[22m\n\n    at /Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-c3d332e-candidate2/source/qa/final-entry-independent.mjs:28:54\n\nNode.js v22.22.0\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "0a4671",
+      "wall_time_seconds": 0.000011917,
+      "exit_code": 1,
+      "original_token_count": 110,
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nlocator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('操作与信息清晰度', { exact: true }) to be visible\u001b[22m\n\n    at /Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/outputs/h5-clarity-c3d332e-candidate2/source/qa/final-entry-independent.mjs:28:51 {\n  name: 'TimeoutError'\n}\n\nNode.js v22.22.0\n"
+    }
+  }
+]

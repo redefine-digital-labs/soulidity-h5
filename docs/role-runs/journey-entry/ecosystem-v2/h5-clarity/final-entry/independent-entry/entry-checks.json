@@ -1,0 +1,1266 @@
+{
+  "mount": "/journeys/index.html",
+  "version": "1.0.0",
+  "appSha256": "71a49c7f2528c03f2c6b46d10cf9dbd9b5403066e3f6e3b4dfc00cba36e784b3",
+  "catalogSha256": "b7597093e021be944ca8508c8b3c1f64440937fd2b4184e015a1295294a8986d",
+  "sceneLaunches": 17,
+  "roleCount": 17,
+  "stepCount": 129,
+  "routes": [
+    {
+      "href": "/?journey=01-visitor#/so/market",
+      "title": "Digital Entity Marketplace"
+    },
+    {
+      "href": "/#/so/soul/SOUL-WAYFINDER",
+      "title": "TINY Wayfinder"
+    },
+    {
+      "href": "/#/requests",
+      "title": "Saved requests"
+    },
+    {
+      "href": "/#/so/wardrobe/SOUL-WAYFINDER",
+      "title": "Wardrobe"
+    },
+    {
+      "href": "/#/so/soul/SOUL-DEMO-PREVIEW",
+      "title": "TINY Trail Scout"
+    },
+    {
+      "href": "/#/so/soul/SOUL-DEMO-PREVIEW/wardrobe",
+      "title": "TINY Trail Scout"
+    },
+    {
+      "href": "/?journey=02-uploader#/so/create/create",
+      "title": "Step 1 · Basic Info"
+    },
+    {
+      "href": "/#/so/create/create",
+      "title": "Step 1 · Basic Info"
+    },
+    {
+      "href": "/#/so/mine",
+      "title": "My Souls"
+    },
+    {
+      "href": "/?journey=03-maker#/ac/studio",
+      "title": "Creator Studio"
+    },
+    {
+      "href": "/#/ac/studio",
+      "title": "Creator Studio"
+    },
+    {
+      "href": "/#/ac/maker/MAKER-TINY/composable",
+      "title": "TINY man"
+    },
+    {
+      "href": "/#/ac/templates/releases",
+      "title": "Published Maker releases"
+    },
+    {
+      "href": "/?journey=04-player#/ac/player/MAKER-TINY/v1",
+      "title": "TINY man"
+    },
+    {
+      "href": "/#/ac/player/MAKER-TINY/v1",
+      "title": "TINY man"
+    },
+    {
+      "href": "/#/so/pack/PACK-ARCHIVE",
+      "title": "Archive Expedition Pack"
+    },
+    {
+      "href": "/?journey=05-item-author#/ac/items/MAKER-TINY/v1",
+      "title": "Item Studio"
+    },
+    {
+      "href": "/#/ac/items/MAKER-TINY/v1",
+      "title": "Item Studio"
+    },
+    {
+      "href": "/#/so/mine/components",
+      "title": "My Souls"
+    },
+    {
+      "href": "/?journey=07-wearer#/so/wardrobe/SOUL-DEMO-TINY",
+      "title": "Wardrobe"
+    },
+    {
+      "href": "/#/so/soul/SOUL-DEMO-TINY/wardrobe",
+      "title": "TINY Starfarer"
+    },
+    {
+      "href": "/#/so/wardrobe/SOUL-DEMO-TINY",
+      "title": "Wardrobe"
+    },
+    {
+      "href": "/?journey=08-pack-author#/ac/packs/MAKER-TINY",
+      "title": "Pack Studio"
+    },
+    {
+      "href": "/#/ac/packs/MAKER-TINY/v1",
+      "title": "Pack Studio"
+    },
+    {
+      "href": "/#/ac/packs/MAKER-TINY",
+      "title": "Pack Studio"
+    },
+    {
+      "href": "/?journey=09-resale#/so/market",
+      "title": "Digital Entity Marketplace"
+    },
+    {
+      "href": "/?journey=10-oc-grow#/so/create/create",
+      "title": "Step 1 · Basic Info"
+    },
+    {
+      "href": "/#/so/soul/SOUL-WAYFINDER/access",
+      "title": "TINY Wayfinder"
+    },
+    {
+      "href": "/?journey=11-oc-import#/so/create/import",
+      "title": "Select an import source"
+    },
+    {
+      "href": "/#/so/create/import",
+      "title": "Select an import source"
+    },
+    {
+      "href": "/?journey=12-nft-join#/so/create/join",
+      "title": "Select your NFT"
+    },
+    {
+      "href": "/#/so/create/join",
+      "title": "Select your NFT"
+    },
+    {
+      "href": "/?journey=13-collection-author#/so/create/collection",
+      "title": "Collection Info"
+    },
+    {
+      "href": "/#/so/create/collection",
+      "title": "Collection Info"
+    },
+    {
+      "href": "/#/so/market/collections",
+      "title": "Digital Entity Marketplace"
+    },
+    {
+      "href": "/#/so/mine/collections",
+      "title": "My Souls"
+    },
+    {
+      "href": "/?journey=14-collection-right#/so/collection/COLL-ARCHIVE",
+      "title": "TINY Archive Couriers"
+    },
+    {
+      "href": "/#/so/collection/COLL-ARCHIVE",
+      "title": "TINY Archive Couriers"
+    },
+    {
+      "href": "/#/so/mine/activity",
+      "title": "My Souls"
+    },
+    {
+      "href": "/?journey=15-memory-collaborator#/so/soul/SOUL-WAYFINDER/access",
+      "title": "TINY Wayfinder"
+    },
+    {
+      "href": "/#/so/soul/SOUL-WAYFINDER/memory",
+      "title": "TINY Wayfinder"
+    },
+    {
+      "href": "/?journey=16-content-reader#/so/soul/SOUL-WAYFINDER/character",
+      "title": "TINY Wayfinder"
+    },
+    {
+      "href": "/#/so/soul/SOUL-WAYFINDER/character",
+      "title": "TINY Wayfinder"
+    },
+    {
+      "href": "/?journey=17-component-trader#/so/market/components",
+      "title": "Digital Entity Marketplace"
+    },
+    {
+      "href": "/#/so/market/components",
+      "title": "Digital Entity Marketplace"
+    },
+    {
+      "href": "/?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY",
+      "title": "TINY Starfarer"
+    },
+    {
+      "href": "/#/so/soul/SOUL-DEMO-TINY",
+      "title": "TINY Starfarer"
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "#01-visitor/setup",
+      "destination": "#07-wearer/setup?from=01-visitor/setup",
+      "wallet": "Market Buyer",
+      "href": "../#/so/soul/SOUL-WAYFINDER"
+    },
+    {
+      "from": "#02-uploader/equipped",
+      "destination": "#10-oc-grow/wardrobe?from=02-uploader/equipped",
+      "wallet": "OC Owner",
+      "href": "../#/so/mine"
+    },
+    {
+      "from": "#03-maker/receipt",
+      "destination": "#04-player/license?from=03-maker/receipt",
+      "wallet": "OC Owner",
+      "href": "../#/ac/templates/releases"
+    },
+    {
+      "from": "#04-player/wardrobe",
+      "destination": "#07-wearer/inventory?from=04-player/wardrobe",
+      "wallet": "OC Owner",
+      "href": "../#/so/mine"
+    },
+    {
+      "from": "#05-item-author/receipt",
+      "destination": "#07-wearer/receipt-wallet?from=05-item-author/receipt",
+      "wallet": "OC Owner（或发行回执所示收件钱包）",
+      "href": "../#/so/mine/components"
+    },
+    {
+      "from": "#08-pack-author/offer",
+      "destination": "#04-player/pack-locked?from=08-pack-author/offer",
+      "wallet": "Market Buyer",
+      "href": "../#/ac/player/MAKER-TINY/v1"
+    },
+    {
+      "from": "#09-resale/listing",
+      "destination": "#01-visitor/try-on?from=09-resale/listing",
+      "wallet": "Market Buyer",
+      "href": "../#/so/soul/SOUL-DEMO-PREVIEW"
+    },
+    {
+      "from": "#09-resale/wallets",
+      "destination": "#07-wearer/soul-entry?from=09-resale/wallets",
+      "wallet": "Market Buyer",
+      "href": "../#/so/mine"
+    },
+    {
+      "from": "#10-oc-grow/owner-gate",
+      "destination": "#15-memory-collaborator/grant?from=10-oc-grow/owner-gate",
+      "wallet": "Maker Creator",
+      "href": "../#/so/soul/SOUL-WAYFINDER/access"
+    },
+    {
+      "from": "#10-oc-grow/owner-gate",
+      "destination": "#16-content-reader/owner-grant?from=10-oc-grow/owner-gate",
+      "wallet": "Maker Creator",
+      "href": "../#/so/soul/SOUL-WAYFINDER/access"
+    },
+    {
+      "from": "#11-oc-import/readback",
+      "destination": "#10-oc-grow/wardrobe?from=11-oc-import/readback",
+      "wallet": "OC Owner",
+      "href": "../#/so/mine"
+    },
+    {
+      "from": "#12-nft-join/linked",
+      "destination": "#10-oc-grow/wardrobe?from=12-nft-join/linked",
+      "wallet": "NFT Holder",
+      "href": "../#/so/mine"
+    },
+    {
+      "from": "#13-collection-author/right",
+      "destination": "#14-collection-right/quote?from=13-collection-author/right",
+      "wallet": "Market Buyer",
+      "href": "../#/so/market/collections"
+    },
+    {
+      "from": "#15-memory-collaborator/handoff",
+      "destination": "#15-memory-collaborator/compose?from=15-memory-collaborator/handoff",
+      "wallet": "Market Buyer",
+      "href": "../#/so/soul/SOUL-WAYFINDER/memory"
+    },
+    {
+      "from": "#16-content-reader/owner-grant",
+      "destination": "#16-content-reader/read-grant?from=16-content-reader/owner-grant",
+      "wallet": "Market Buyer",
+      "href": "../#/so/soul/SOUL-WAYFINDER/memory"
+    },
+    {
+      "from": "#17-component-trader/inventory",
+      "destination": "#07-wearer/receipt-wallet?from=17-component-trader/inventory",
+      "wallet": "Market Buyer",
+      "href": "../#/so/mine/components"
+    },
+    {
+      "from": "#18-soul-seller/sign",
+      "destination": "#07-wearer/showcase?from=18-soul-seller/sign",
+      "wallet": "OC Owner → Market Buyer",
+      "href": "../#/so/soul/SOUL-DEMO-TINY/wardrobe"
+    },
+    {
+      "from": "#18-soul-seller/reprice",
+      "destination": "#09-resale/fresh-quote?from=18-soul-seller/reprice",
+      "wallet": "Market Buyer",
+      "href": "../#/so/soul/SOUL-DEMO-TINY"
+    }
+  ],
+  "roles": [
+    {
+      "id": "01-visitor",
+      "name": "已连接钱包的访客",
+      "report": "/journeys/evidence/docs/role-runs/01-visitor/current.md",
+      "scenes": [
+        {
+          "hash": "#01-visitor/market",
+          "title": "在市场比较 Wayfinder 与 Trail Scout",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-market.png",
+          "stepHref": "../?journey=01-visitor#/so/market"
+        },
+        {
+          "hash": "#01-visitor/listing",
+          "title": "只有封面 · 打开 Wayfinder",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-wardrobe-off-listed.jpg",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER"
+        },
+        {
+          "hash": "#01-visitor/quote",
+          "title": "只有封面 · 核对报价",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-wardrobe-off-quote.jpg",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER"
+        },
+        {
+          "hash": "#01-visitor/receipt",
+          "title": "只有封面 · 买入并查收",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-wardrobe-off-receipt.jpg",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#01-visitor/setup",
+          "title": "买入后 · 由持有人设置衣柜",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-wardrobe-off-owner.jpg",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER"
+        },
+        {
+          "hash": "#01-visitor/equipped",
+          "title": "设置后 · 持有人核对装扮",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-wardrobe-off-equipped.jpg",
+          "stepHref": "../#/so/wardrobe/SOUL-WAYFINDER"
+        },
+        {
+          "hash": "#01-visitor/try-on",
+          "title": "橱窗开启 · 试穿 Trail Scout",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-wardrobe-on-preview.jpg",
+          "stepHref": "../#/so/soul/SOUL-DEMO-PREVIEW"
+        },
+        {
+          "hash": "#01-visitor/open-existing",
+          "title": "买入后 · 打开原有衣柜",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-wardrobe-on-buyer.jpg",
+          "stepHref": "../#/so/soul/SOUL-DEMO-PREVIEW"
+        },
+        {
+          "hash": "#01-visitor/showcase-closed",
+          "title": "对照 · 有衣柜但橱窗关闭",
+          "image": "/journeys/evidence/docs/role-runs/01-visitor/round-3-screens/current-wardrobe-showcase-visitor-closed.jpg",
+          "stepHref": "../#/so/soul/SOUL-DEMO-PREVIEW/wardrobe"
+        }
+      ]
+    },
+    {
+      "id": "02-uploader",
+      "name": "上传者",
+      "report": "/journeys/evidence/docs/role-runs/02-uploader/round-3.md",
+      "scenes": [
+        {
+          "hash": "#02-uploader/cover",
+          "title": "上传和裁切原画封面",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/01-create-cover.jpg",
+          "stepHref": "../?journey=02-uploader#/so/create/create"
+        },
+        {
+          "hash": "#02-uploader/content",
+          "title": "填写角色与创始记忆",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/01b-living-content-scope.jpg",
+          "stepHref": "../#/so/create/create"
+        },
+        {
+          "hash": "#02-uploader/layers",
+          "title": "配置固定层与可换槽",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/02-layer-setup.jpg",
+          "stepHref": "../#/so/create/create"
+        },
+        {
+          "hash": "#02-uploader/preview",
+          "title": "复核预览和存储",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/02b-preview-and-storage.jpg",
+          "stepHref": "../#/so/create/create"
+        },
+        {
+          "hash": "#02-uploader/approval",
+          "title": "批准创建和永久衣柜",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/03-permanent-creation-review.jpg",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#02-uploader/receipt",
+          "title": "从回执打开同一衣柜",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/04-create-receipt-open-wardrobe.jpg",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#02-uploader/try-on",
+          "title": "试穿并比较当前外观",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/05-mobile-try-on.jpg",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#02-uploader/equipped",
+          "title": "替换、刷新和卸下",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/06-mobile-refreshed-amber.jpg",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#02-uploader/existing",
+          "title": "给已有 Soul 后补衣柜",
+          "image": "/journeys/evidence/docs/role-runs/02-uploader/round-3-prototypes/08-existing-unlisted-entry.jpg",
+          "stepHref": "../#/so/mine"
+        }
+      ]
+    },
+    {
+      "id": "03-maker",
+      "name": "Maker 作者",
+      "report": "/journeys/evidence/docs/role-runs/03-maker/current.md",
+      "scenes": [
+        {
+          "hash": "#03-maker/register",
+          "title": "在 Creator Studio 注册 Maker",
+          "image": "/journeys/evidence/docs/role-runs/03-maker/round-3-prototypes/01-studio-registration.jpg",
+          "stepHref": "../?journey=03-maker#/ac/studio"
+        },
+        {
+          "hash": "#03-maker/v1",
+          "title": "先发布 V1，再开 V2 草稿",
+          "image": "/journeys/evidence/docs/role-runs/03-maker/round-3-prototypes/01a-v1-published-v2-draft.jpg",
+          "stepHref": "../#/ac/studio"
+        },
+        {
+          "hash": "#03-maker/parts",
+          "title": "用原 Parts 工作区调整 V2",
+          "image": "/journeys/evidence/docs/role-runs/03-maker/round-3-prototypes/02-parts-workspace.jpg",
+          "stepHref": "../#/ac/studio"
+        },
+        {
+          "hash": "#03-maker/slots",
+          "title": "设定槽、容量和默认款",
+          "image": "/journeys/evidence/docs/role-runs/03-maker/round-3-screens/maker-open-slots.jpg",
+          "stepHref": "../#/ac/maker/MAKER-TINY/composable"
+        },
+        {
+          "hash": "#03-maker/review",
+          "title": "通过预检并复核发布",
+          "image": "/journeys/evidence/docs/role-runs/03-maker/round-3-prototypes/05-v2-ready-for-wallet.jpg",
+          "stepHref": "../#/ac/studio"
+        },
+        {
+          "hash": "#03-maker/receipt",
+          "title": "从 V2 回执交接公开版本",
+          "image": "/journeys/evidence/docs/role-runs/03-maker/round-3-prototypes/06-published-v2-receipt.jpg",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#03-maker/v1-readback",
+          "title": "回到旧 Soul 核对 V1",
+          "image": "/journeys/evidence/docs/role-runs/03-maker/round-3-prototypes/08-old-soul-v1-wardrobe.jpg",
+          "stepHref": "../#/so/mine"
+        }
+      ]
+    },
+    {
+      "id": "04-player",
+      "name": "Player",
+      "report": "/journeys/evidence/docs/role-runs/04-player/current.md",
+      "scenes": [
+        {
+          "hash": "#04-player/license",
+          "title": "确认 Maker 版本与许可",
+          "image": "/journeys/evidence/docs/role-runs/04-player/round-3-prototypes/02-v1-license.jpg",
+          "stepHref": "../?journey=04-player#/ac/player/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#04-player/base-style",
+          "title": "用 Maker 自带部件制作",
+          "image": "/journeys/evidence/docs/role-runs/04-player/round-3-screens/d-01b-picker-initial.jpg",
+          "stepHref": "../#/ac/player/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#04-player/identity",
+          "title": "填写身份与内容",
+          "image": "/journeys/evidence/docs/role-runs/04-player/round-3-prototypes/04b-identity-and-content.jpg",
+          "stepHref": "../#/ac/player/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#04-player/export",
+          "title": "导出与核对 Complete",
+          "image": "/journeys/evidence/docs/role-runs/04-player/round-3-screens/base-complete.png",
+          "stepHref": "../#/ac/player/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#04-player/receipt",
+          "title": "从原请求回执打开 OC",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/04-complete-return.jpg",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#04-player/wardrobe",
+          "title": "为同一 OC 实际换装",
+          "image": "/journeys/evidence/docs/role-runs/04-player/round-3-prototypes/07-same-oc-in-wardrobe.jpg",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#04-player/pack-locked",
+          "title": "在 Player 查看兼容 Pack",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/04-pack-player.jpg",
+          "stepHref": "../#/ac/player/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#04-player/pack-buy",
+          "title": "为已持有的 Soul 购买付费 Pack",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/04-pack-receipt.jpg",
+          "stepHref": "../#/so/pack/PACK-ARCHIVE"
+        },
+        {
+          "hash": "#04-player/pack-style",
+          "title": "在同一 Soul 的衣柜使用 Pack",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/04-pack-worn.jpg",
+          "stepHref": "../#/so/mine"
+        }
+      ]
+    },
+    {
+      "id": "05-item-author",
+      "name": "装备作者",
+      "report": "/journeys/evidence/docs/role-runs/05-item-author/current.md",
+      "scenes": [
+        {
+          "hash": "#05-item-author/entry",
+          "title": "选择发布版本和装备类型",
+          "image": "/journeys/evidence/docs/role-runs/05-item-author/round-3-screens/external-entry.jpg",
+          "stepHref": "../?journey=05-item-author#/ac/items/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#05-item-author/artwork",
+          "title": "选兼容槽位并上传 PNG",
+          "image": "/journeys/evidence/docs/role-runs/05-item-author/round-3-prototypes/P02B-external-artwork.jpg",
+          "stepHref": "../#/ac/items/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#05-item-author/publish",
+          "title": "签署并发布 Product",
+          "image": "/journeys/evidence/docs/role-runs/05-item-author/round-3-screens/external-published.jpg",
+          "stepHref": "../#/ac/items/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#05-item-author/issue",
+          "title": "由作者直接发行给收件人",
+          "image": "/journeys/evidence/docs/role-runs/05-item-author/round-3-screens/external-issuance.jpg",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#05-item-author/receipt",
+          "title": "核对独立 Item 与收件钱包",
+          "image": "/journeys/evidence/docs/role-runs/05-item-author/round-3-screens/external-receipt.jpg",
+          "stepHref": "../#/requests"
+        }
+      ]
+    },
+    {
+      "id": "07-wearer",
+      "name": "装备持有人",
+      "report": "/journeys/evidence/docs/role-runs/07-wearer/current.md",
+      "scenes": [
+        {
+          "hash": "#07-wearer/soul-entry",
+          "title": "从同一 Soul 打开衣柜",
+          "image": "/journeys/evidence/docs/role-runs/07-wearer/round-3-prototypes/01-soul-entry.png",
+          "stepHref": "../#/so/soul/SOUL-DEMO-TINY/wardrobe"
+        },
+        {
+          "hash": "#07-wearer/receipt-wallet",
+          "title": "从收件钱包找到独立 Item",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/07-wallet.jpg",
+          "stepHref": "../#/so/mine/components"
+        },
+        {
+          "hash": "#07-wearer/inventory",
+          "title": "选中目标槽与样式",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/07-wallet.jpg",
+          "stepHref": "../#/so/wardrobe/SOUL-DEMO-TINY"
+        },
+        {
+          "hash": "#07-wearer/try-on",
+          "title": "比较试穿前后",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/07-preview.jpg",
+          "stepHref": "../#/so/wardrobe/SOUL-DEMO-TINY"
+        },
+        {
+          "hash": "#07-wearer/review",
+          "title": "审核变更和费用",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/07-review.jpg",
+          "stepHref": "../#/so/wardrobe/SOUL-DEMO-TINY"
+        },
+        {
+          "hash": "#07-wearer/equipped",
+          "title": "读回立绘与装备回执",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/07-worn.jpg",
+          "stepHref": "../#/so/wardrobe/SOUL-DEMO-TINY"
+        },
+        {
+          "hash": "#07-wearer/replace",
+          "title": "替换成第二件装备",
+          "image": "/journeys/evidence/docs/role-runs/07-wearer/round-3-prototypes/07-replaced.png",
+          "stepHref": "../#/so/wardrobe/SOUL-DEMO-TINY"
+        },
+        {
+          "hash": "#07-wearer/empty",
+          "title": "卸下后刷新核对空槽",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/07-stored.jpg",
+          "stepHref": "../#/so/wardrobe/SOUL-DEMO-TINY"
+        },
+        {
+          "hash": "#07-wearer/setup",
+          "title": "只有封面 · 设置衣柜",
+          "image": "/journeys/evidence/docs/role-runs/07-wearer/round-3-screens/current-wardrobe-off-owner.jpg",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER"
+        },
+        {
+          "hash": "#07-wearer/showcase",
+          "title": "可选 · 管理橱窗",
+          "image": "/journeys/evidence/docs/role-runs/07-wearer/round-3-screens/current-wardrobe-showcase-owner-open.jpg",
+          "stepHref": "../#/so/soul/SOUL-DEMO-PREVIEW/wardrobe"
+        }
+      ]
+    },
+    {
+      "id": "08-pack-author",
+      "name": "Pack 作者",
+      "report": "/journeys/evidence/docs/role-runs/08-pack-author/current.md",
+      "scenes": [
+        {
+          "hash": "#08-pack-author/entry",
+          "title": "从已发布版本进入 Pack Studio",
+          "image": "/journeys/evidence/docs/role-runs/08-pack-author/round-3-prototypes/p01-maker-entry.jpg",
+          "stepHref": "../#/ac/packs/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#08-pack-author/project",
+          "title": "确认父版本并选项目",
+          "image": "/journeys/evidence/docs/role-runs/08-pack-author/round-3-prototypes/p02-parent-project.jpg",
+          "stepHref": "../#/ac/packs/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#08-pack-author/artwork",
+          "title": "向既有 Parts 添加样式",
+          "image": "/journeys/evidence/docs/role-runs/08-pack-author/round-3-prototypes/p03-artwork-preview.jpg",
+          "stepHref": "../#/ac/packs/MAKER-TINY/v1"
+        },
+        {
+          "hash": "#08-pack-author/terms",
+          "title": "设定 Pack 价格或免费规则",
+          "image": "/journeys/evidence/docs/role-runs/08-pack-author/round-3-prototypes/p04-commerce.jpg",
+          "stepHref": "../#/ac/packs/MAKER-TINY"
+        },
+        {
+          "hash": "#08-pack-author/publish",
+          "title": "审核并发布精确 release",
+          "image": "/journeys/evidence/docs/role-runs/08-pack-author/round-3-prototypes/p05-publication-review.jpg",
+          "stepHref": "../#/ac/packs/MAKER-TINY"
+        },
+        {
+          "hash": "#08-pack-author/offer",
+          "title": "作者查看发布结果",
+          "image": "/journeys/evidence/docs/role-runs/08-pack-author/round-3-screens/pack-published.jpg",
+          "stepHref": "../#/requests"
+        }
+      ]
+    },
+    {
+      "id": "09-resale",
+      "name": "Soul 买家",
+      "report": "/journeys/evidence/docs/role-runs/09-resale/current.md",
+      "scenes": [
+        {
+          "hash": "#09-resale/listing",
+          "title": "查看市场挂牌",
+          "image": "/journeys/evidence/docs/role-runs/09-resale/round-3-screens/current-buyer-market.jpg",
+          "stepHref": "../?journey=09-resale#/so/market"
+        },
+        {
+          "hash": "#09-resale/fresh-quote",
+          "title": "核对购买报价",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/09-review.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER"
+        },
+        {
+          "hash": "#09-resale/delivery",
+          "title": "确认购买",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/09-receipt.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#09-resale/wallets",
+          "title": "在 Owned 查收同一 Soul",
+          "image": "/journeys/evidence/docs/role-runs/09-resale/round-3-screens/current-buyer-owned.jpg",
+          "stepHref": "../#/so/mine"
+        }
+      ]
+    },
+    {
+      "id": "10-oc-grow",
+      "name": "自用 OC 养成者",
+      "report": "/journeys/evidence/docs/role-runs/10-oc-grow/journey.md",
+      "scenes": [
+        {
+          "hash": "#10-oc-grow/wardrobe",
+          "title": "从自己的 Soul 进入衣柜",
+          "image": "/journeys/evidence/docs/role-runs/10-oc-grow/prototypes/P01-wardrobe-entry.png",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#10-oc-grow/layers",
+          "title": "设置可换槽与固定底图",
+          "image": "/journeys/evidence/docs/role-runs/10-oc-grow/prototypes/P02-layer-policy.png",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#10-oc-grow/enable",
+          "title": "批准永久启用",
+          "image": "/journeys/evidence/docs/role-runs/10-oc-grow/prototypes/P03-permanent-approval.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#10-oc-grow/try-and-replace",
+          "title": "试穿并实际替换",
+          "image": "/journeys/evidence/docs/role-runs/10-oc-grow/prototypes/P04-try-on-and-loadouts.png",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#10-oc-grow/save",
+          "title": "保存自己的搭配",
+          "image": "/journeys/evidence/docs/role-runs/10-oc-grow/prototypes/P05-save-approval.png",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#10-oc-grow/refresh",
+          "title": "刷新后比较原图、当前与两套搭配",
+          "image": "/journeys/evidence/docs/role-runs/10-oc-grow/prototypes/P06-four-appearance-views.png",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#10-oc-grow/apply",
+          "title": "应用旧搭配并回看当前外观",
+          "image": "/journeys/evidence/docs/role-runs/10-oc-grow/prototypes/P07-apply-old-look.png",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#10-oc-grow/owner-gate",
+          "title": "查私有搭配与内容权限",
+          "image": "/journeys/evidence/docs/role-runs/10-oc-grow/prototypes/P08-owner-gate.png",
+          "stepHref": "../#/so/mine"
+        }
+      ]
+    },
+    {
+      "id": "11-oc-import",
+      "name": "已有 OC 迁移者",
+      "report": "/journeys/evidence/docs/role-runs/11-oc-import/journey.md",
+      "scenes": [
+        {
+          "hash": "#11-oc-import/source",
+          "title": "选择迁移来源",
+          "image": "/journeys/evidence/docs/role-runs/11-oc-import/prototypes/01-source-formats.png",
+          "stepHref": "../?journey=11-oc-import#/so/create/import"
+        },
+        {
+          "hash": "#11-oc-import/invalid",
+          "title": "检查坏替换文件提示",
+          "image": "/journeys/evidence/docs/role-runs/11-oc-import/prototypes/02-replacement-blocked.png",
+          "stepHref": "../#/so/create/import"
+        },
+        {
+          "hash": "#11-oc-import/map",
+          "title": "映射资料、封面和内容",
+          "image": "/journeys/evidence/docs/role-runs/11-oc-import/prototypes/03-map-cover-living.png",
+          "stepHref": "../#/so/create/import"
+        },
+        {
+          "hash": "#11-oc-import/preview",
+          "title": "预览将发行的 OC",
+          "image": "/journeys/evidence/docs/role-runs/11-oc-import/prototypes/04-preview-mapping.png",
+          "stepHref": "../#/so/create/import"
+        },
+        {
+          "hash": "#11-oc-import/resume",
+          "title": "查询同一笔待查发行",
+          "image": "/journeys/evidence/docs/role-runs/11-oc-import/prototypes/05-issue-unknown.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#11-oc-import/receipt",
+          "title": "核对成功回执与 My Souls",
+          "image": "/journeys/evidence/docs/role-runs/11-oc-import/prototypes/06-receipt-success.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#11-oc-import/holding",
+          "title": "从 My Souls 打开导入角色",
+          "image": "/journeys/evidence/docs/role-runs/11-oc-import/prototypes/07-my-souls.png",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#11-oc-import/readback",
+          "title": "在详情读回原始资料",
+          "image": "/journeys/evidence/docs/role-runs/11-oc-import/prototypes/08-overview-mapping.png",
+          "stepHref": "../#/so/mine"
+        }
+      ]
+    },
+    {
+      "id": "12-nft-join",
+      "name": "将现有 NFT 关联为 Soul 的持有人",
+      "report": "/journeys/evidence/docs/role-runs/12-nft-join/journey.md",
+      "scenes": [
+        {
+          "hash": "#12-nft-join/entry",
+          "title": "从 Personal Join 开始",
+          "image": "/journeys/evidence/docs/role-runs/12-nft-join/prototypes/01-entry.png",
+          "stepHref": "../?journey=12-nft-join#/so/create/join"
+        },
+        {
+          "hash": "#12-nft-join/select",
+          "title": "核对钱包和原 NFT",
+          "image": "/journeys/evidence/docs/role-runs/12-nft-join/prototypes/02-wallet-and-nft.png",
+          "stepHref": "../#/so/create/join"
+        },
+        {
+          "hash": "#12-nft-join/content",
+          "title": "填写关联的角色与记忆",
+          "image": "/journeys/evidence/docs/role-runs/12-nft-join/prototypes/03-living-content.png",
+          "stepHref": "../#/so/create/join"
+        },
+        {
+          "hash": "#12-nft-join/review",
+          "title": "核对关联对象和原持有人",
+          "image": "/journeys/evidence/docs/role-runs/12-nft-join/prototypes/04-review-relation.png",
+          "stepHref": "../#/so/create/join"
+        },
+        {
+          "hash": "#12-nft-join/approval",
+          "title": "分开核对存储与发行",
+          "image": "/journeys/evidence/docs/role-runs/12-nft-join/prototypes/05-two-phase-review.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#12-nft-join/recover",
+          "title": "签后待查用原钱包查询",
+          "image": "/journeys/evidence/docs/role-runs/12-nft-join/prototypes/06-query-original.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#12-nft-join/receipt",
+          "title": "确认关联回执",
+          "image": "/journeys/evidence/docs/role-runs/12-nft-join/prototypes/07-join-receipt.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#12-nft-join/linked",
+          "title": "核对同一 Soul 和原 NFT",
+          "image": "/journeys/evidence/docs/role-runs/12-nft-join/prototypes/08-linked-soul.png",
+          "stepHref": "../#/so/mine"
+        }
+      ]
+    },
+    {
+      "id": "13-collection-author",
+      "name": "Collection 系列发行者",
+      "report": "/journeys/evidence/docs/role-runs/13-collection-author/journey.md",
+      "scenes": [
+        {
+          "hash": "#13-collection-author/info",
+          "title": "填写系列、容量和 Right 条款",
+          "image": "/journeys/evidence/docs/role-runs/13-collection-author/prototypes/t01-collection-info.png",
+          "stepHref": "../?journey=13-collection-author#/so/create/collection"
+        },
+        {
+          "hash": "#13-collection-author/members",
+          "title": "导入目录中的成员",
+          "image": "/journeys/evidence/docs/role-runs/13-collection-author/prototypes/t02-upload-members.png",
+          "stepHref": "../#/so/create/collection"
+        },
+        {
+          "hash": "#13-collection-author/review",
+          "title": "审核系列和成员发行",
+          "image": "/journeys/evidence/docs/role-runs/13-collection-author/prototypes/t03-review-launch.png",
+          "stepHref": "../#/so/create/collection"
+        },
+        {
+          "hash": "#13-collection-author/resume",
+          "title": "保留已完成成员并恢复原批次",
+          "image": "/journeys/evidence/docs/role-runs/13-collection-author/prototypes/t04-resume-same-batch.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#13-collection-author/query",
+          "title": "查询已签但结果未知的成员",
+          "image": "/journeys/evidence/docs/role-runs/13-collection-author/prototypes/t05-query-signed-result.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#13-collection-author/receipt",
+          "title": "核对系列 ID 与成员 Soul ID",
+          "image": "/journeys/evidence/docs/role-runs/13-collection-author/prototypes/t06-issued-members.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#13-collection-author/right",
+          "title": "交接刚发行的 Collection Right",
+          "image": "/journeys/evidence/docs/role-runs/13-collection-author/prototypes/t07-right-purchase.png",
+          "stepHref": "../#/so/market/collections"
+        },
+        {
+          "hash": "#13-collection-author/add",
+          "title": "作者在 Right 交接后继续加成员",
+          "image": "/journeys/evidence/docs/role-runs/13-collection-author/prototypes/t08-collection-in-use.png",
+          "stepHref": "../#/so/mine/collections"
+        }
+      ]
+    },
+    {
+      "id": "14-collection-right",
+      "name": "Collection Right 经营者",
+      "report": "/journeys/evidence/docs/role-runs/14-collection-right/journey.md",
+      "scenes": [
+        {
+          "hash": "#14-collection-right/market",
+          "title": "从市场找到系列 Right",
+          "image": "/journeys/evidence/docs/role-runs/14-collection-right/prototypes/01-market.png",
+          "stepHref": "../#/so/market/collections"
+        },
+        {
+          "hash": "#14-collection-right/detail",
+          "title": "查看系列详情和分成条款",
+          "image": "/journeys/evidence/docs/role-runs/14-collection-right/prototypes/02-right-detail.png",
+          "stepHref": "../#/so/collection/COLL-ARCHIVE"
+        },
+        {
+          "hash": "#14-collection-right/quote",
+          "title": "复核 Right 交付范围和金额",
+          "image": "/journeys/evidence/docs/role-runs/14-collection-right/prototypes/03-right-quote.png",
+          "stepHref": "../#/so/collection/COLL-ARCHIVE"
+        },
+        {
+          "hash": "#14-collection-right/receipt",
+          "title": "确认 Right 回执",
+          "image": "/journeys/evidence/docs/role-runs/14-collection-right/prototypes/04-right-receipt.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#14-collection-right/wallet",
+          "title": "确认持有并查看作者权限边界",
+          "image": "/journeys/evidence/docs/role-runs/14-collection-right/prototypes/05-wallet-right.png",
+          "stepHref": "../#/so/mine/collections"
+        },
+        {
+          "hash": "#14-collection-right/member",
+          "title": "由另一钱包买入成员 Soul",
+          "image": "/journeys/evidence/docs/role-runs/14-collection-right/prototypes/06-member-quote.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER"
+        },
+        {
+          "hash": "#14-collection-right/earnings",
+          "title": "读回成员成交分成",
+          "image": "/journeys/evidence/docs/role-runs/14-collection-right/prototypes/07-earnings.png",
+          "stepHref": "../#/so/mine/activity"
+        },
+        {
+          "hash": "#14-collection-right/withdraw",
+          "title": "确认收益提取到账",
+          "image": "/journeys/evidence/docs/role-runs/14-collection-right/prototypes/08-withdraw-result.png",
+          "stepHref": "../#/so/mine/activity"
+        }
+      ]
+    },
+    {
+      "id": "15-memory-collaborator",
+      "name": "获邀追加记忆的人",
+      "report": "/journeys/evidence/docs/role-runs/15-memory-collaborator/journey.md",
+      "scenes": [
+        {
+          "hash": "#15-memory-collaborator/grant",
+          "title": "持有人准备 Append Memory 授权",
+          "image": "/journeys/evidence/docs/role-runs/15-memory-collaborator/prototypes/p01-owner-access.png",
+          "stepHref": "../?journey=15-memory-collaborator#/so/soul/SOUL-WAYFINDER/access"
+        },
+        {
+          "hash": "#15-memory-collaborator/grant-review",
+          "title": "核对收件钱包和有效期",
+          "image": "/journeys/evidence/docs/role-runs/15-memory-collaborator/prototypes/p02-grant-review.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/access"
+        },
+        {
+          "hash": "#15-memory-collaborator/handoff",
+          "title": "从授权回执交给受邀钱包",
+          "image": "/journeys/evidence/docs/role-runs/15-memory-collaborator/prototypes/p03-grant-receipt-and-handoff.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#15-memory-collaborator/compose",
+          "title": "受邀钱包填写一条记忆",
+          "image": "/journeys/evidence/docs/role-runs/15-memory-collaborator/prototypes/p04-buyer-compose.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/memory"
+        },
+        {
+          "hash": "#15-memory-collaborator/append",
+          "title": "受邀钱包签署追加请求",
+          "image": "/journeys/evidence/docs/role-runs/15-memory-collaborator/prototypes/p05-append-review.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#15-memory-collaborator/receipt",
+          "title": "确认追加已写入",
+          "image": "/journeys/evidence/docs/role-runs/15-memory-collaborator/prototypes/p06-append-receipt.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#15-memory-collaborator/readback",
+          "title": "持有人读回新增正文",
+          "image": "/journeys/evidence/docs/role-runs/15-memory-collaborator/prototypes/p07-owner-readback.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/memory"
+        }
+      ]
+    },
+    {
+      "id": "16-content-reader",
+      "name": "获权或付费的内容读者",
+      "report": "/journeys/evidence/docs/role-runs/16-content-reader/journey.md",
+      "scenes": [
+        {
+          "hash": "#16-content-reader/locked",
+          "title": "普通钱包打开受限 Character",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/prototypes/p01-locked-character-offer.png",
+          "stepHref": "../?journey=16-content-reader#/so/soul/SOUL-WAYFINDER/character"
+        },
+        {
+          "hash": "#16-content-reader/quote",
+          "title": "核对内容范围、费用和时长",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/prototypes/p02-review-reading-quote.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/character"
+        },
+        {
+          "hash": "#16-content-reader/sign",
+          "title": "用同一读者钱包签名",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/prototypes/p03-wallet-signature.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#16-content-reader/recover",
+          "title": "有待查签名时恢复原请求",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/prototypes/p04-recover-original-request.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#16-content-reader/receipt",
+          "title": "从回执回到购买的内容",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/prototypes/p05-receipt-to-content.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/character"
+        },
+        {
+          "hash": "#16-content-reader/read",
+          "title": "阅读并下载同一正文",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/prototypes/p06-read-and-download.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/character"
+        },
+        {
+          "hash": "#16-content-reader/owner-grant",
+          "title": "持有人直接授予 Memory 读取",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/prototypes/p07-holder-grants-memory.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/access"
+        },
+        {
+          "hash": "#16-content-reader/read-grant",
+          "title": "受邀钱包直接读回 Memory",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/screens/e07-memory-after-grant.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/memory"
+        },
+        {
+          "hash": "#16-content-reader/expiry",
+          "title": "过期或撤销后重新核对",
+          "image": "/journeys/evidence/docs/role-runs/16-content-reader/prototypes/p08-expired-access.png",
+          "stepHref": "../#/so/soul/SOUL-WAYFINDER/character"
+        }
+      ]
+    },
+    {
+      "id": "17-component-trader",
+      "name": "独立装备买家与转卖者",
+      "report": "/journeys/evidence/docs/role-runs/17-component-trader/journey.md",
+      "scenes": [
+        {
+          "hash": "#17-component-trader/market",
+          "title": "从 Components 找独立 Item",
+          "image": "/journeys/evidence/docs/role-runs/17-component-trader/prototypes/t01-market.png",
+          "stepHref": "../?journey=17-component-trader#/so/market/components"
+        },
+        {
+          "hash": "#17-component-trader/detail",
+          "title": "分辨 Item 实例、Product 与兼容范围",
+          "image": "/journeys/evidence/docs/role-runs/17-component-trader/prototypes/t02-detail.png",
+          "stepHref": "../#/so/market/components"
+        },
+        {
+          "hash": "#17-component-trader/buy",
+          "title": "由 Market Buyer 买入同一 Item",
+          "image": "/journeys/evidence/docs/role-runs/17-component-trader/prototypes/t03-purchase.png",
+          "stepHref": "../#/so/market/components"
+        },
+        {
+          "hash": "#17-component-trader/inventory",
+          "title": "从自己的 Components 查看到账",
+          "image": "/journeys/evidence/docs/role-runs/17-component-trader/prototypes/t04-wallet.png",
+          "stepHref": "../#/so/mine/components"
+        },
+        {
+          "hash": "#17-component-trader/style",
+          "title": "在匹配版本的 Gear 选样并穿戴",
+          "image": "/journeys/evidence/docs/role-runs/17-component-trader/prototypes/t05-style.png",
+          "stepHref": "../#/so/mine/components"
+        },
+        {
+          "hash": "#17-component-trader/equipped",
+          "title": "核对同一个 Item 的使用结果",
+          "image": "/journeys/evidence/docs/role-runs/17-component-trader/prototypes/t06-equipped.png",
+          "stepHref": "../#/so/mine/components"
+        },
+        {
+          "hash": "#17-component-trader/relist",
+          "title": "先取回钱包再挂牌",
+          "image": "/journeys/evidence/docs/role-runs/17-component-trader/prototypes/t07-list-review.png",
+          "stepHref": "../#/so/mine/components"
+        },
+        {
+          "hash": "#17-component-trader/resold",
+          "title": "新买家买入并核对两边资产",
+          "image": "/journeys/evidence/docs/role-runs/17-component-trader/prototypes/t08-delivered.png",
+          "stepHref": "../#/so/market/components"
+        }
+      ]
+    },
+    {
+      "id": "18-soul-seller",
+      "name": "Soul 卖家",
+      "report": "/journeys/evidence/docs/role-runs/18-soul-seller/current.md",
+      "scenes": [
+        {
+          "hash": "#18-soul-seller/manage",
+          "title": "检查准备出售的同一个 Soul",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/18-manage.png",
+          "stepHref": "../?journey=18-soul-seller#/so/soul/SOUL-DEMO-TINY"
+        },
+        {
+          "hash": "#18-soul-seller/listing",
+          "title": "挂牌前核对交付清单",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/18-listing.png",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#18-soul-seller/sign",
+          "title": "确认挂牌或取消审核",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/18-wallet.png",
+          "stepHref": "../#/requests"
+        },
+        {
+          "hash": "#18-soul-seller/delist",
+          "title": "验证撤单，再为成交重新挂牌",
+          "image": "/journeys/evidence/docs/role-runs/18-soul-seller/screens/seller-delist.jpg",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#18-soul-seller/reprice",
+          "title": "改价并交给买家重新核价",
+          "image": "/journeys/evidence/docs/role-runs/18-soul-seller/screens/seller-reprice.jpg",
+          "stepHref": "../#/so/mine"
+        },
+        {
+          "hash": "#18-soul-seller/settlement",
+          "title": "卖家核对成交收益",
+          "image": "/journeys/evidence/docs/role-runs/integration/clarity-20261117/public-screens/18-proceeds.png",
+          "stepHref": "../#/so/mine/activity"
+        }
+      ]
+    }
+  ],
+  "mobile": [
+    {
+      "width": 320,
+      "checked": [
+        "01-visitor",
+        "02-uploader",
+        "03-maker",
+        "04-player",
+        "05-item-author",
+        "07-wearer",
+        "08-pack-author",
+        "09-resale",
+        "10-oc-grow",
+        "11-oc-import",
+        "12-nft-join",
+        "13-collection-author",
+        "14-collection-right",
+        "15-memory-collaborator",
+        "16-content-reader",
+        "17-component-trader",
+        "18-soul-seller"
+      ],
+      "currentAcceptanceHref": "https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1772026117",
+      "screenshots": [
+        "entry-mobile-320.png"
+      ]
+    },
+    {
+      "width": 390,
+      "checked": [
+        "01-visitor",
+        "02-uploader",
+        "03-maker",
+        "04-player",
+        "05-item-author",
+        "07-wearer",
+        "08-pack-author",
+        "09-resale",
+        "10-oc-grow",
+        "11-oc-import",
+        "12-nft-join",
+        "13-collection-author",
+        "14-collection-right",
+        "15-memory-collaborator",
+        "16-content-reader",
+        "17-component-trader",
+        "18-soul-seller"
+      ],
+      "currentAcceptanceHref": "https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1772026117",
+      "screenshots": [
+        "entry-mobile-390.png"
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "currentAcceptance": {
+    "status": "第二轮复验通过",
+    "href": "https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1772026117",
+    "connectorReadback": "candidate-2/round-2/sheet-readback.json"
+  },
+  "catalogIdentical": true,
+  "roleAndStepOrderIdentical": true
+}

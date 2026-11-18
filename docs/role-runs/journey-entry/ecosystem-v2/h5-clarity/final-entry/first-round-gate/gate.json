@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "sourceCommit": "43bbb999297c6c7f1842e46353eb98b41fe9f2fd",
+  "explicitIntegrationGate": true,
+  "entryReportSha256": "a96fb694b6210ddf912af53a7b951273323ec94bf935ab635f10e07e7bab6514",
+  "scope": "entry status/link, mobile layout and navigation delta"
+}
