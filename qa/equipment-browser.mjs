@@ -186,7 +186,7 @@ try {
   })
   await check('Maker author uploads blank-canvas Layers, fixed/default/Slot policy, then publishes version',async()=>{
     await role('Maker Creator')
-    await go('/ac/studio'); await click('New OC Maker')
+    await go('/ac/studio'); await click('New Maker')
     await fill('OC Maker Name','Field Rig Maker'); await pick('Starting structure','Blank canvas')
     await click('Create OC Maker'); maker=req()
     await tab('Composable Items')

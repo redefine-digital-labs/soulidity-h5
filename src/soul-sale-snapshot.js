@@ -1,3 +1,4 @@
+import { packGiftReceipt } from './pack-contents.js'
 import { equipmentSlots, packIdFor, packStyles } from './equipment.js'
 
 // Capture display data with the order so later wardrobe edits do not rewrite its receipt.
@@ -46,7 +47,7 @@ export function soulSaleSnapshot(state, soul) {
     })),
     packs:Object.values(soul.packPasses || {}).map(pass => {
       const pack = state.packs.find(pack => pack.id === pass.packId)
-      return { id:pass.id,packId:pass.packId,name:pack?.name || pass.packId,cover:pack && packStyles(pack)[0]?.asset || null }
+      return { id:pass.id,packId:pass.packId,slot:pack?.extensionPart?.name,styles:pack ? packStyles(pack).map(s => s.label) : [],...(pass.giftItemId ? {gift:packGiftReceipt(state,soul,pass)} : {}),name:pack?.name || pass.packId,cover:pack && packStyles(pack)[0]?.asset || null }
     }),
     returnedItems:state.items.filter(item => returnedIds.has(item.id) && item.owner === soul.owner && !item.wardrobeSoulId).map(displayItem),
   }

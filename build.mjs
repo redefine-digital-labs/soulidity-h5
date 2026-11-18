@@ -21,3 +21,8 @@ await cp('docs/slot-integration', 'dist/slot-audit', {
   recursive: true,
   filter: path => !/\.(?:mjs|cjs|md|json)$/.test(path),
 })
+
+await cp('docs/item-custody', 'dist/item-custody', {
+  recursive: true,
+  filter: path => !/\.(?:mjs|cjs|md|json)$/.test(path),
+})

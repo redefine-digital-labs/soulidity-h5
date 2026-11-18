@@ -1,4 +1,6 @@
+import { issuanceIssue, remainingSupply, validSupplyCap } from './item-issuance'
 import React, { useState } from 'react'
+import { packGiftDetail, packGiftIssue, packGiftReceipt } from './pack-contents'
 import { ArrowRight, Box, Layers, Package, Plus } from 'lucide-react'
 import { ART, activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
 import { definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
@@ -13,7 +15,7 @@ export function CompositionPolicy({ data, onChange, locked = false, enablementLo
   const errors = definitionErrors(data)
   return <div className="stack" aria-label="Composable Items settings">
     <section className={'policy-toggle ' + (data.composable ? 'enabled' : '')}>
-      <div><Badge color={data.composable ? 'success' : 'muted'}>{data.composable ? 'Enabled' : 'Disabled'}</Badge><h3>Enable Soul wardrobe</h3><p className="muted">Choose which Parts stay fixed and which become equipment Slots.</p></div>
+      <div><Badge color={data.composable ? 'success' : 'muted'}>{data.composable ? 'Enabled' : 'Disabled'}</Badge><h3>Enable Soul wardrobe</h3><p className="muted">Choose the fixed artwork and the Parts that accept equipment. Confirming a release permanently enables its wardrobe.</p></div>
       <button type="button" role="switch" className="switch-control" aria-label="Enable Soul wardrobe" aria-checked={!!data.composable} disabled={locked || enablementLocked} onClick={() => {
         const on = !data.composable
         onChange({ composable:on, explicitEquipment:true, parts:data.parts.map(p => ({ ...p, wardrobeMode:p.wardrobeMode || 'FIXED', capacity:p.capacity || 1 })) })
@@ -22,7 +24,7 @@ export function CompositionPolicy({ data, onChange, locked = false, enablementLo
     {enablementLocked && <Notice variant="success">Wardrobe is permanently enabled for this Maker. Part changes apply to later releases.</Notice>}
     {data.composable && <>
       <CheckField label="Allow independently owned Item assets" checked={data.itemAssetization} onChange={v => onChange({ itemAssetization:v })} disabled={locked} />
-      <p className="muted">Fixed Parts stay in the original base. Published Slots accept compatible equipment from any author. Each required Slot needs a visible included default. Enable independent Item assets here if you plan to issue Base Items from this exact release. The preview supports up to three positions per Part.</p>
+      <p className="muted">Fixed Parts stay in the original base. Included Styles stay with this source. Matching Item assets can move between a wallet and compatible Souls. Each required Slot needs a visible included default. Enable independent Item assets here if you plan to issue Base Items from this exact release. The preview supports up to three positions per Part.</p>
       <div className="policy-parts">{data.parts.map(p => <article className="policy-part stack" key={p.key}>
         <Row><strong>{p.name}</strong><Badge>{p.required ? 'Required' : 'Optional'}</Badge></Row>
         <div className="policy-choices" role="group" aria-label={'Behavior for ' + p.name}>
@@ -135,7 +137,7 @@ export function WardrobeSetup({ id }) {
       : soul.original ? <Notice variant="success">This Soul has a wardrobe. <Link to={'/so/wardrobe/' + id}>{soul.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Link></Notice>
       : soul.price !== null ? <Notice variant="warning">Delist this Soul before setting up equipment. <Link to={'/so/soul/' + id}>Return to listing controls</Link></Notice>
       : <>
-        <Notice>Enable a permanent wardrobe for this Soul using your aligned PNG layers. You can change its equipment afterwards.</Notice>
+        <Notice>As the owner, choose which Parts accept Items. Confirming permanently opens this Soul’s wardrobe. The original cover stays available.</Notice>
         <section className="panel stack">
           {pending && <Notice>Resume uses the reviewed setup. Stop the original request from Saved requests before editing it.</Notice>}
           <fieldset disabled={!!pending}><LayerSetup value={value} originalCover={soul.cover} allowSample={id === 'SOUL-WAYFINDER'} onChange={v => app.act(s => { s.drafts[draftKey] = v })} /></fieldset>
@@ -183,7 +185,8 @@ export function ItemStudio({ id, pinned, slotKey }) {
   const base = d.type === 'Base Item'
   const baseItem = part?.items.find(i => i.id === d.baseItem)
   const styles = base ? baseItem?.styles.filter(publicStyle) || [] : d.styles
-  const valid = s.connected && part && d.name.trim() && styles.length
+  const supplyCap = Number(d.supplyCap ?? 0)
+  const valid = s.connected && part && d.name.trim() && styles.length && validSupplyCap(supplyCap)
     && (!base || owner && !part.packId && data.itemAssetization !== false)
   const preview = styles.find(style => style.id === previewStyle) || styles.at(-1)
   const fullPreview = target?.maker.status === 'Published' || s.connected && s.souls.some(soul =>
@@ -232,6 +235,7 @@ export function ItemStudio({ id, pinned, slotKey }) {
             }} /></>}
         <Field label="Product name" value={d.name} onChange={name => change({name})} maxLength={80} />
         <Field label="Description" value={d.description} onChange={description => change({description})} area rows={2} />
+        <Field label="Maximum instances (0 = unlimited)" type="number" min="0" step="1" value={d.supplyCap ?? 0} onChange={supplyCap => change({supplyCap})}/>
         {styles.map(style => <div className="select-asset" key={style.id}><Art src={style.asset} alt=""/><span><strong>{style.name}</strong><small>{style.fileName || 'Published Maker style'}</small></span>
           {!base && <Button size="sm" variant="outline" onClick={() => change({styles:d.styles.filter(x => x.id !== style.id)})}>Remove</Button>}</div>)}
         <details className="preview-detail"><summary>Optional color swatches</summary><div className="stack">
@@ -240,7 +244,7 @@ export function ItemStudio({ id, pinned, slotKey }) {
           <Button variant="outline" size="sm" disabled={!colorName.trim() || d.swatches.some(c => c.value === color)} onClick={() => {change({swatches:[...d.swatches,{name:colorName,value:color}]});setColorName('')}}>Add color swatch</Button>
         </div></details>
         {pending ? <Button to={'/request/' + pending.id}>Resume publication</Button> : <Button disabled={!valid} onClick={() => setReview({ key,draft:JSON.stringify(d),part:part.name,
-          payload:{ ...d,makerId,makerVersion:release,slot:part.key,styles,canvas:{width:data.width,height:data.height} } })}>Review Item Product</Button>}
+          payload:{ ...d,supplyCap,makerId,makerVersion:release,slot:part.key,styles,canvas:{width:data.width,height:data.height} } })}>Review Item Product</Button>}
       </section>
       <section className="panel stack">
         {preview && part && <div className="stack"><h2>{fullPreview ? 'Try on this release' : 'Equipment layer preview'}</h2>
@@ -257,7 +261,7 @@ export function ItemStudio({ id, pinned, slotKey }) {
       </section>
     </div>}
     {review && <Modal title="Review Item Product" label="CREATOR PUBLICATION" onClose={() => setReview(null)}>
-      <Meta rows={[[ 'Product',review.payload.name ],['Type',review.payload.type],['Maker release',review.payload.makerId + ' · V' + review.payload.makerVersion],['Part',review.part],['PNG styles',review.payload.styles.length],['Issue result','Product definition only']]} />
+      <Meta rows={[[ 'Product',review.payload.name ],['Type',review.payload.type],['Maker release',review.payload.makerId + ' · V' + review.payload.makerVersion],['Part',review.part],['PNG styles',review.payload.styles.length],['Maximum issuance',review.payload.supplyCap || 'Unlimited'],['Issue result','Product definition only']]} />
       {changed && <Notice variant="warning">The Item Product draft changed in another tab. Close and review the current draft.</Notice>}
       <FormActions onBack={() => setReview(null)} back="Edit"><Button disabled={changed} onClick={publishItem}>Prepare storage and publication</Button></FormActions>
     </Modal>}
@@ -267,13 +271,20 @@ export function ItemProduct({ id }) {
   const app = useApp()
   const p = app.state.products.find(p => p.id === id)
   const [recipient,setRecipient] = useState(app.state.role)
+  const [distribution,setDistribution] = useState('DIRECT')
+  const [price,setPrice] = useState('5')
+  const [selectedStyle,setSelectedStyle] = useState('')
   const [action,setAction] = useState(null)
   if (!p) return <main className="wrap"><Notice>Item Product unavailable.</Notice><Button to="/ac/items">Item Studio</Button></main>
   const controller = app.state.connected && p.controller === app.state.role
   const revocation = legacyRevocationIssue(p)
-  const external = p.type === 'External Item'
-  const issuanceImpact = external ? 'new issuance and new placements' : 'new issuance'
-  const issuable = controller && p.status === 'Active' && !revocation
+  const style = p.styles.find(style => style.id === selectedStyle) || (p.styles.length === 1 ? p.styles[0] : null)
+  const available = remainingSupply(p)
+  const quantity = p.supplyCap ? available + ' of ' + p.supplyCap + ' left' : 'Unlimited'
+  const issue = issuanceIssue(p,style?.id)
+  const fixedPrice = Number(price)
+  const validPrice = fixedPrice > 0 && fixedPrice <= 100 && Math.abs(fixedPrice*100-Math.round(fixedPrice*100)) < 1e-8
+  const issuable = controller && !issue && (distribution !== 'FIXED' || validPrice)
   const pending = activeRequest(app.state,'product/' + id)
   const issued = app.state.items.filter(i => i.productId === id)
   const changed = action && action.revision !== p.revision
@@ -287,26 +298,31 @@ export function ItemProduct({ id }) {
     <Back to={'/ac/items/' + p.makerId + '/v' + p.makerVersion}>Item Studio</Back>
     <PageTitle title={p.name} label="ITEM PRODUCT DEFINITION" subtitle={p.id} />
     <section className="panel stack"><Row><Badge color="teal">{p.type}</Badge><Badge>{p.status}</Badge></Row>
-      <Meta rows={[[ 'Exact Maker release',p.makerId + ' · V' + p.makerVersion ],['Target Part',p.slot],['Product controller',roles[p.controller].name],['Issued wallet Items',p.issued]]}/>
+      <Meta rows={[[ 'Exact Maker release',p.makerId + ' · V' + p.makerVersion ],['Target Part',p.slot],['Product controller',roles[p.controller].name],['Issued wallet Items',p.issued],['Edition supply',quantity]]}/>
       <p>{p.description}</p>
       {revocation && <Notice variant="warning">{revocation} Already equipped Items can stay in place or be removed.</Notice>}
-      {p.status === 'Paused' && <Notice>Pausing stops {issuanceImpact}. The Product controller can resume issuance.</Notice>}
-      {p.status === 'Archived' && <Notice>Archiving permanently stops {issuanceImpact}. Holders can still remove equipped Items and trade independently owned Items.</Notice>}
+      {p.status === 'Paused' && <Notice>New issuance is paused. The controller can resume it.</Notice>}
+      {p.status === 'Archived' && <Notice>This Product is archived. Existing Items keep their Style and can be equipped or traded.</Notice>}
       <div className="tiles">{p.styles.map(style => <Tile key={style.id} title={style.name} src={style.asset} badge="Published PNG" />)}</div>
       {pending ? <Button to={'/request/' + pending.id}>Resume Product request</Button> : <>
-        {controller && <div className="stack"><h3>Issue to a wallet</h3>
-          {p.status !== 'Active' && <Notice>Issuance requires an active Product.</Notice>}
-          <Field label="Recipient demo wallet" value={recipient} options={Object.entries(roles).map(([key,role]) => [key,role.name])} onChange={setRecipient}/>
-          <Button disabled={!issuable} onClick={() => setAction({revision:p.revision,kind:'issueItem',title:'Issue owned Item',data:{recipient}})}>Review issuance</Button>
+        {controller && <div className="stack"><h3>Issue an Item</h3>
+          <Field label="Instance Style" value={style?.id || ''} options={[...(p.styles.length > 1 ? [['','Choose a Style']] : []),...p.styles.map(s => [s.id,s.name || s.id])]} onChange={setSelectedStyle}/>
+          <small>This instance keeps its Style when claimed, equipped or resold.</small>
+          <Field label="Distribution" value={distribution} options={[[ 'DIRECT','Send to a wallet' ],['FREE','Free claim on the market'],['FIXED','Fixed-price market listing']]} onChange={setDistribution}/>
+          {distribution === 'DIRECT' && <Field label="Recipient demo wallet" value={recipient} options={Object.entries(roles).map(([key,role]) => [key,role.name])} onChange={setRecipient}/>}
+          {distribution === 'FIXED' && <Field label="Listing price (demo USDC)" type="number" min=".01" max="100" step=".01" value={price} onChange={setPrice}/>}
+          {issue && <Notice>{issue}</Notice>}
+          <Button disabled={!issuable} onClick={() => setAction({revision:p.revision,kind:'issueItem',title:'Issue owned Item',
+            data:{recipient:distribution === 'DIRECT' ? recipient : app.state.role,distribution,styleId:style.id,price:distribution === 'DIRECT' ? null : distribution === 'FREE' ? 0 : fixedPrice}})}>Review issuance</Button>
           {p.status !== 'Archived' && <Row><Button variant="outline" onClick={() => setAction({revision:p.revision,kind:'itemProductLifecycle',title:p.status === 'Active' ? 'Pause Product issuance' : 'Resume Product issuance',data:{status:p.status === 'Active' ? 'Paused' : 'Active'}})}>{p.status === 'Active' ? 'Pause issuance' : 'Resume issuance'}</Button>
             <Button variant="danger" onClick={() => setAction({revision:p.revision,kind:'itemProductLifecycle',title:'Archive Product',data:{status:'Archived'}})}>Archive Product</Button></Row>}
         </div>}
       </>}
     </section>
-    <section className="panel stack"><h2>Issued Items</h2>{issued.length ? issued.map(item => <Link className="request-row" key={item.id} to={'/so/item/' + item.id}><strong>{item.name} · {item.id}</strong><span>{roles[item.owner].name} <ArrowRight size={14}/></span></Link>) : <p className="muted">No independently owned Items issued yet.</p>}</section>
+    <section className="panel stack"><h2>Issued Items</h2>{issued.length ? issued.map(item => <Link className="request-row" key={item.id} to={'/so/item/' + item.id}><strong>{item.name} · {item.styleName || item.styles?.[0]?.name} · {item.id}</strong><span>{roles[item.owner].name} <ArrowRight size={14}/></span></Link>) : <p className="muted">No independently owned Items issued yet.</p>}</section>
     {action && <Modal title={action.title} onClose={() => setAction(null)}>
-      <Meta rows={[[ 'Product',p.id ],['Maker release',p.makerId + ' · V' + p.makerVersion],['Target Part',p.slot],...(action.data.recipient ? [['Recipient',roles[action.data.recipient].name]] : [])]}/>
-      {action.data.status === 'Archived' && <Notice variant="warning">Archiving permanently stops {issuanceImpact} for this Product.</Notice>}
+      <Meta rows={[[ 'Product',p.id ],['Maker release',p.makerId + ' · V' + p.makerVersion],['Target Part',p.slot],...(action.kind === 'issueItem' ? [['Style',p.styles.find(s => s.id === action.data.styleId)?.name],['Recipient',roles[action.data.recipient].name],['Delivery',action.data.distribution === 'DIRECT' ? 'Direct to wallet' : action.data.distribution === 'FREE' ? 'Free market claim' : currency(action.data.price) + ' · public listing']] : [])]}/>
+      {action.data.status === 'Archived' && <Notice variant="warning">Archiving permanently stops new issuance for this Product.</Notice>}
       {changed && <Notice variant="warning">The Product changed in another tab. Close and review its current revision.</Notice>}
       <FormActions onBack={() => setAction(null)} back="Cancel"><Button disabled={changed} onClick={start}>Continue to wallet review</Button></FormActions>
     </Modal>}
@@ -317,16 +333,16 @@ export function requestMakerAccess(app,makerId,version,fee) {
     payload:{ makerId,version }, phases:[phase('Approve Maker access',Number(fee),'makerAccess')] })
 }
 export function packAccessKey(pack,soulId) {
-  return 'pack-access/' + pack.id + (isPaidPack(pack) && soulId ? '/' + soulId : '')
+  return 'pack-access/' + pack.id + (soulId ? '/' + soulId : '')
 }
 
 export function requestPackAccess(app,pack,returnTo,soul) {
   const paid = isPaidPack(pack)
   return app.request({
-    key:packAccessKey(pack,soul?.id),kind:'packAccess',title:paid ? 'Purchase Paid Pack' : 'Claim Pack access',returnTo,
+    key:packAccessKey(pack,soul?.id),kind:'packAccess',title:paid ? 'Purchase Paid Pack' : soul ? 'Claim wardrobe Pack' : 'Claim Player production access',returnTo,
     payload:{ packId:pack.id,makerId:pack.makerId,makerVersion:pack.makerVersion ?? 1,name:pack.name,creator:pack.creator,
-      offerRev:pack.offerRev || 0,split:splitPrice(pack,'pack'),...(paid && soul ? { soulId:soul.id, soulName:soul.name, ownershipEpoch:soul.epoch } : {}) },
-    phases:[phase(paid ? 'Approve Pack purchase for this Soul' : 'Claim free Pack access',pack.price,'packAccess')],
+      offerRev:pack.offerRev || 0,split:splitPrice(pack,'pack'),purpose:soul ? 'wardrobe' : 'production',...(soul ? { soulId:soul.id, soulName:soul.name, ownershipEpoch:soul.epoch } : {}) },
+    phases:[phase(paid ? 'Approve Pack purchase for this Soul' : soul ? 'Claim free Pack for this Soul' : 'Claim Player production access',pack.price,'packAccess')],
   })
 }
 const accessLabels = { FREE:'Free claim', PAID:'Paid once', INCLUDED_WITH_MAKER:'Included with Maker access' }
@@ -339,12 +355,10 @@ export function PackOffer({ id, market = false, targetId }) {
   const owned = app.state.connected && packOwned(app.state,app.state.role,pack)
   const pass = app.state.connected && heldPackPass(app.state,app.state.role,pack.id)
   const owner = app.state.connected && pack.creator === app.state.role
-  const pending = !isPaidPack(pack) && activeRequest(app.state,packAccessKey(pack))
   const published = pack.status === 'Published'
   const completed = app.state.packUsage[id]?.[app.state.role] || 0
   const policy = pack.completion || { mode:'UNLIMITED_FREE' }
   const maker = makerRelease(app.state,pack.makerId,pack.makerVersion)
-  const compatible = app.state.souls.filter(s => s.owner === app.state.role && s.original && s.makerId === pack.makerId && (!pack.makerVersion || s.makerVersion === pack.makerVersion))
   const kind = pack.accessKind || (pack.price ? 'PAID' : 'FREE')
   const paid = isPaidPack(pack)
   const heldSouls = app.state.connected ? app.state.souls.filter(soul => soul.owner === app.state.role) : []
@@ -355,18 +369,24 @@ export function PackOffer({ id, market = false, targetId }) {
   const purchasePath = '/so/pack/' + id + (target ? '/' + target.id : '')
   const soulRequest = target && activeRequest(app.state,packAccessKey(pack,target.id))
   const wardrobeLink = soul => '/so/wardrobe/' + soul.id + '/' + pack.id
-  const packSlot = packStyles(pack).find(style => canAuthorSlot(app.state,maker?.maker,maker?.release.number,style.slot))?.slot
+  const packSlot = pack.slots.find(key => canAuthorSlot(app.state,maker?.maker,maker?.release.number,key))
+  const gift = packGiftDetail(app.state,pack)
+  const claimed = soulPass && packGiftReceipt(app.state,target,soulPass)
+  const giftError = packGiftIssue(app.state,pack.gift,pack.makerId,pack.makerVersion,pack.slots,pack.creator)
   return <main className="wrap">
     <Back to={market ? '/so/market/packs' : '/ac/packs/' + pack.makerId}>{market ? 'Pack market' : 'Packs'}</Back>
     <PageTitle title={pack.name} label="PACK" subtitle={pack.description}
       action={packSlot && <Button variant="outline" to={slotPath(pack.makerId,maker.release.number,packSlot)}>Equipment slots</Button>}/>
     <section className="panel stack">
-      <Row><Badge color="teal">{accessLabels[kind]}</Badge>{owned && <Badge color="success">Access held</Badge>}{pack.offerPaused && <Badge color="gold">New claims paused</Badge>}</Row>
+      <Row><Badge color="teal">{accessLabels[kind]}</Badge>{soulPass && <Badge color="success">Pack owned by this Soul</Badge>}{pack.offerPaused && <Badge color="gold">New claims paused</Badge>}</Row>
       <Meta rows={[[ 'Maker',maker?.data.name + ' · V' + (pack.makerVersion || 1)],['Creator',roles[pack.creator].name],['One-time access',currency(pack.price)],
-        ...(paid ? [['Purchase target','One existing Soul']] : [['Player Complete',completionLabels[policy.mode]]]),...(!paid && policy.price ? [['Per-Complete fee',currency(policy.price)]] : []),...(!paid && policy.freeQuota ? [['Free completions left',Math.max(0,policy.freeQuota-completed)]] : []),
+        ['Wardrobe access','One existing compatible Soul'],...(!paid ? [['Player Complete',completionLabels[policy.mode]]] : []),...(!paid && policy.price ? [['Per-Complete fee',currency(policy.price)]] : []),...(!paid && policy.freeQuota ? [['Free completions left',Math.max(0,policy.freeQuota-completed)]] : []),
         ...(!paid && policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])]}/>
-      {paid && <>
-        <Notice>Buy this Pack once for one compatible Soul you hold. It stays with that Soul when sold. Choose its styles in the wardrobe after purchase.</Notice>
+      <>
+        <Notice>{paid ? 'Buy' : 'Claim'} this Pack once for one compatible Soul you hold. Its styles and unlocked slots stay with that Soul when sold.</Notice>
+        {pack.extensionPart && <Meta rows={[[ 'Unlocks equipment slot',pack.extensionPart.name ]]}/>}
+        {gift && <div className="inline-item"><Art className="pack-gift-art" src={gift.asset} alt=""/><span><strong>Portable gift · {gift.name} · {gift.styleName}</strong>
+          <small>{claimed ? claimed.id+' · '+claimed.status+' · Already claimed' : soulPass ? 'This pass predates the gift offer.' : 'One Item issued to the Soul wardrobe. Its holder may return it to their wallet.'}</small></span></div>}
         {!app.state.connected ? <>
           <Notice>Connect your wallet to choose a Soul for this Pack.</Notice>
           <Button onClick={app.wallet}>Connect wallet</Button>
@@ -390,33 +410,26 @@ export function PackOffer({ id, market = false, targetId }) {
           </> : soulRequest ? <Button to={'/request/' + soulRequest.id}>{soulRequest.status === 'unknown' ? 'Query Pack purchase' : 'Review saved Pack request'}</Button>
             : !published ? <Notice>This Pack is unavailable for new purchases. You can still browse its contents.</Notice>
             : pack.offerPaused ? <Notice>New purchases are paused. Existing holders can use their Pack in the Soul's wardrobe.</Notice>
-            : <Button variant="gold" onClick={() => requestPackAccess(app,pack,purchasePath,target)}>Review Paid Pack purchase</Button>)}
+            : giftError ? <Notice variant="warning">{giftError} New claims are unavailable.</Notice>
+            : kind === 'INCLUDED_WITH_MAKER' && !owned ? <Button onClick={() => requestMakerAccess(app,pack.makerId,pack.makerVersion,maker?.data.accessFee)}>Get Maker access</Button>
+            : <Button variant="gold" onClick={() => requestPackAccess(app,pack,purchasePath,target)}>{paid ? 'Review Paid Pack purchase' : 'Claim Pack for this Soul'}</Button>)}
           {(!target || !!targetIssue) && <Row>
             {maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion ?? 1) + '/' + pack.id}>Create a compatible Soul</Button>}
             <Button variant="outline" to={'/so/market/souls/' + pack.id}>Find a compatible Soul</Button>
           </Row>}
-          {!!pass && <Notice>An earlier wallet purchase remains in Saved requests. Its pass has no confirmed Soul assignment.</Notice>}
+          {paid && !!pass && <Notice>An earlier wallet purchase remains in Saved requests. Its pass has no confirmed Soul assignment.</Notice>}
         </>}
-      </>}
-      {!paid && !owned && published && !compatible.length && <p className="muted">This wallet can use the Pack in Player for the pinned Maker. Equip on a Soul from that same release after acquiring access.</p>}
-      {!paid && <Notice>{kind === 'INCLUDED_WITH_MAKER'
-        ? 'This Pack is included with this wallet’s access to ' + maker?.data.name + ' V' + (pack.makerVersion ?? 1) + '. Get Maker access, then select styles in Player or a compatible wardrobe.'
-        : 'Claim this free Pack for the connected wallet. Then select its styles in Player or a compatible wardrobe.'} The shown Complete fees and quotas apply when you create a Soul using these styles.</Notice>}
+      </>
+      {!paid && <Notice>Player production access lets a wallet use reusable Pack styles while creating a Soul. Wardrobe claims and portable gifts are recorded separately per Soul.</Notice>}
       <Row>
-        {!paid && (!app.state.connected ? <Button onClick={app.wallet}>Connect wallet</Button>
-          : pending ? <Button to={'/request/' + pending.id}>Review saved Pack request</Button>
-          : published && !owned && !pack.offerPaused && (kind === 'INCLUDED_WITH_MAKER'
-            ? <Button onClick={() => requestMakerAccess(app,pack.makerId,pack.makerVersion ?? 1,maker?.data.accessFee)}>Get Maker access</Button>
-            : <Button variant="gold" onClick={() => requestPackAccess(app,pack)}>Claim free Pack</Button>))}
         {!paid && maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1) + '/' + pack.id}>Open compatible Player</Button>}
         {owner && published && <Button variant="outline" onClick={() => app.request({key:'pack-offer/' + id,kind:'packOffer',title:pack.offerPaused ? 'Resume Pack offer' : 'Pause Pack offer',
           payload:{packId:id,offerRev:pack.offerRev || 0,paused:!pack.offerPaused,name:pack.name},phases:[phase('Update access offer',.02,'packOffer')]})}>{pack.offerPaused ? 'Resume new purchases' : 'Pause new purchases'}</Button>}
       </Row>
-      {!paid && owned && compatible.map(s => <Button key={s.id} variant="outline" to={'/so/wardrobe/' + s.id + '/' + pack.id}>Open Wardrobe · {s.name}</Button>)}
       <details><summary>Pack and purchase details</summary><Meta rows={[[ 'Pack release',pack.id ],...(target ? [['Target Soul',target.id]] : []),...(soulPass ? [['Pack pass',soulPass.id]] : [])]}/></details>
     </section>
     <section className="panel stack"><h2>Pack contents</h2>
-      <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={published || owner ? style.asset : undefined} subtitle={paid && soulPass ? 'Available for this Soul' : owned || owner ? 'Available for this release' : 'Get Pack access to use this style'} />)}</div>
+      <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={published || owner ? style.asset : undefined} subtitle={soulPass ? 'Reusable style for this Soul' : 'Reusable with a claimed Pack'} />)}</div>
     </section>
   </main>
 }

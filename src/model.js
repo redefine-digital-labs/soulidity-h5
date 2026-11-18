@@ -1,4 +1,7 @@
+import { issueProductInstance, pinLegacyItemStyles, validSupplyCap } from './item-issuance.js'
+import { mintOffer, mintOfferIssue } from './mint-offer.js'
 import { canAuthorSlot, slotCatalogData } from './slot-spec.js'
+import { packGiftIssue, packGiftProduct, packGiftReceipt } from './pack-contents.js'
 import { soulSaleSnapshot } from './soul-sale-snapshot.js'
 import { definitionErrors, equipmentSlots, isSlot, isPaidPack, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, packUsableOnSoul, partOf, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
@@ -62,7 +65,10 @@ export function makerDraft(id, name, width = 800, height = 800, starter = 'TINY 
   }
 }
 const signalStyle={id:'amber',label:'Amber signal',slot:'back-signal',asset:'./assets/wardrobe-demo/signal-amber.png'}
+const signalProduct={id:'PRODUCT-SIGNAL',name:'Signal beacon',type:'External Item',author:'creator',controller:'creator',status:'Active',revision:1,issued:0,supplyCap:100,
+  makerId:'MAKER-TINY',makerVersion:1,slot:'back-signal',styles:[{id:'teal',name:'Teal signal',visible:true,asset:'./assets/wardrobe-demo/signal-teal.png'}]}
 const signalPack={
+  gift:{productId:signalProduct.id,styleId:'teal'},
   id:'PACK-SIGNAL', name:'Signal Back Pack', makerId:'MAKER-TINY', makerVersion:1, creator:'creator',
   price:5, accessKind:'PAID', status:'Published', slots:['back-signal'], styles:[signalStyle],
   description:'Adds a Back slot and an amber signal layer to the selected TINY V1 Soul.',
@@ -72,6 +78,7 @@ const signalPack={
 
 export function initialState() {
   const starter = makerDraft('MAKER-TINY', 'TINY man')
+  starter.packSlotReservations = [clone(signalPack.extensionPart)]
   const sample = newSoul('SOUL-DEMO-TINY', {
     name: 'TINY Starfarer', description: 'An archive courier from the Neon Archive.', cover: ART.a,
     origin: 'Animacraft', ocId: 'OC-DEMO-TINY', makerId: starter.id, makerVersion: 1, creator: 'player',
@@ -88,10 +95,10 @@ export function initialState() {
     version: 1, seq: 100, role: 'creator', connected: true,
     makers: [{ id: starter.id, owner: 'creator', status: 'Published', draft: clone(starter), versions: [{ number: 1, data: starter, at: '2026-10-30T12:00:00Z' }], history: [] }],
     packs: [{ id: 'PACK-ARCHIVE', name: 'Archive Expedition Pack', makerId: starter.id, makerVersion:1, creator: 'creator', price: 4, slots: ['gear'], edition: 'c', description: 'Expedition Gear C for the TINY wardrobe.', status: 'Published' },clone(signalPack)],
-    souls: [sample, other], items: clone(itemSeeds),
+    souls: [sample, other], items: itemSeeds.map(item => ({...item,styleId:'default',styleName:'Default',styles:[{id:'default',name:'Default',asset:item.cover}]})),
     collections: [{ id: 'COLL-ARCHIVE', name: 'TINY Archive Couriers', cover: ART.way, description: 'Archive couriers of the Neon Archive.', capacity: 6, floor: 4, royalty: 5,
       owner: 'creator', creator: 'creator', tradable: true, price: 18, marketRev: 1, members: [other.id] }],
-    products: [], packUsage: {}, requests: [], players: {}, drafts: {}, balances: { creator: 100, player: 100, nft: 100, buyer: 100 }, revenue: {}, activities: [], bookmarks: {}, entitlements: {}, withdrawals: {},
+    products: [clone(signalProduct)], packUsage: {}, requests: [], players: {}, drafts: {}, balances: { creator: 100, player: 100, nft: 100, buyer: 100 }, revenue: {}, activities: [], bookmarks: {}, entitlements: {}, withdrawals: {},
   }
 }
 export function newSoul(id, p, owner) {
@@ -107,6 +114,14 @@ export function newSoul(id, p, owner) {
 export function upgradeState(s) {
   if (!s.packs.some(p=>p.id===signalPack.id)) s.packs.push(clone(signalPack))
   s.products ||= []
+  pinLegacyItemStyles(s)
+  if (!s.products.some(p => p.id === signalProduct.id)) s.products.push(clone(signalProduct))
+  const seedPack = s.packs.find(p => p.id === signalPack.id)
+  seedPack.gift ||= clone(signalPack.gift)
+  const tiny = s.makers.find(m => m.id === 'MAKER-TINY')
+  const tinyV1 = tiny?.versions.find(v => v.number === 1)
+  if (tinyV1) tinyV1.data.packSlotReservations ??= [clone(signalPack.extensionPart)]
+  if (tiny && tiny.versions.length === 1) tiny.draft.packSlotReservations ??= [clone(signalPack.extensionPart)]
   s.packUsage ||= {}
   s.earnings ||= []
   for (const pack of s.packs) {
@@ -170,7 +185,7 @@ export function wardrobeDelivery(state, soul) {
       id:item.id, name:item.name, bound:!!item.soulBound, position:Object.keys(soul.equippedItems).find(key => soul.equippedItems[key] === item.id) || null,
     })),
     passes: Object.values(soul.packPasses || {}).map(pass => ({
-      id:pass.id, packId:pass.packId, name:state.packs.find(pack => pack.id === pass.packId)?.name || pass.packId,
+      id:pass.id, packId:pass.packId, ...(pass.giftItemId ? {gift:packGiftReceipt(state,soul,pass)} : {}), name:state.packs.find(pack => pack.id === pass.packId)?.name || pass.packId,
     })),
     worn: equipmentSlots(soul.tracks || defaultParts(),soul.wardrobeDefinition).filter(track =>
       track.equipment && soul.equipment[track.key] && soul.equipment[track.key] !== 'none').map(track => ({
@@ -189,13 +204,15 @@ function packQuoteIssue(state, p, actor) {
   if (!pack || pack.status !== 'Published' || pack.offerPaused
     || (isPaidPack(pack) || p.split?.price !== undefined) && p.split?.price !== pack.price
     || (isPaidPack(pack) || p.offerRev !== undefined) && p.offerRev !== (pack.offerRev || 0)) return 'Pack quote changed. Open a fresh Pack offer.'
-  if (!isPaidPack(pack)) return ''
+  if (pack.accessKind === 'INCLUDED_WITH_MAKER' && !makerAccess(state,actor,pack.makerId,pack.makerVersion))
+    return 'Acquire Maker access before claiming this included Pack for a Soul.'
+  if (!p.soulId && !isPaidPack(pack) && (p.purpose === 'production' || p.purpose == null)) return ''
   const soul = ownerAsset(state,'soul',p.soulId)
   if (!soul || soul.owner !== actor || soul.epoch !== p.ownershipEpoch) return 'Choose an eligible Soul held by the paying wallet. Ownership may have changed.'
   if (!soulPackCompatible(pack,soul) || p.makerId !== soul.makerId || p.makerVersion !== soul.makerVersion) return 'This Pack requires the exact compatible Maker release and wardrobe.'
   if (soul.price != null) return 'Delist this Soul before buying a Pack for it.'
   if (soulPackPass(soul,pack.id)) return 'This Soul already has this Pack. Open its wardrobe to use it.'
-  return ''
+  return packGiftIssue(state,pack.gift,pack.makerId,pack.makerVersion,pack.slots,pack.creator)
 }
 
 function tradeDeliveryIssue(state,asset,p) {
@@ -221,6 +238,11 @@ export function requestQuoteIssue(state, { kind,payload:p,actor }) {
   }
   if (kind === 'packAccess') return packQuoteIssue(state,p,actor)
   if (kind === 'complete' && includesPaidPack(state,p)) return 'Complete the Soul first, then buy a paid Pack for that exact Soul.'
+  if (kind === 'complete') {
+    const offer = mintOffer(state,p.makerId,p.makerVersion)
+    const issue = mintOfferIssue(offer,p)
+    if (issue) return issue
+  }
   if (kind === 'buyContent') {
     const a = ownerAsset(state,'soul',p.id)
     const offer = a?.accessPrices[p.scope]
@@ -266,8 +288,8 @@ export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) 
   if (retiredApproval(kind)) throw new Error(retiredApprovalMessage)
   const current = activeRequest(s, key)
   if (current) {
-    if (kind === 'issueItem' && current.payload.recipient !== payload.recipient) {
-      throw new Error('A request for a different recipient is already saved. Review or stop it before issuing to this wallet.')
+    if (kind === 'issueItem' && ['recipient','styleId','distribution','price'].some(field => current.payload[field] !== payload[field])) {
+      throw new Error('A different issuance is already saved. Review or stop it before changing the recipient, Style or price.')
     }
     return current
   }
@@ -385,8 +407,9 @@ export function verifyEquipmentTarget(s,a,p,actor = s.role) {
     if (id) used.add(id)
     if (unchanged) continue
     const pack = !id && packIdFor(value) && s.packs.find(pack => pack.id === packIdFor(value))
-    const paidAccess = isPaidPack(pack) && packUsableOnSoul(s,actor,pack,a)
-    if (value !== 'none' && !access && !paidAccess && !(track.required && value === track.defaultItem && !id && !styleKey && !p.tints?.[key])) {
+    const item = id && ownerAsset(s,'item',id)
+    const packAccess = pack && packUsableOnSoul(s,actor,pack,a) || item?.originSoulId === a.id && soulPackPass(a,item.originPackId)?.giftItemId === id
+    if (value !== 'none' && !access && !packAccess && !(track.required && value === track.defaultItem && !id && !styleKey && !p.tints?.[key])) {
       throw new Error('Acquire Maker access for this bound release before adding or changing equipment.')
     }
     if (id) {
@@ -458,15 +481,22 @@ function commitPhase(s, r, step) {
       if (!m || m.maker.status !== 'Published') throw new Error('Publish the source Maker before publishing its Pack.')
       if (!m.data.composable) throw new Error('This Maker release uses fixed appearance.')
       const eligibleSlots = m.data.parts.filter(part => isSlot(part,m.data)).map(part => part.key)
+      const reservation = p.reservationKey && m.data.packSlotReservations?.find(part => part.key === p.reservationKey)
+      if (p.extensionPart || p.reservationKey && !reservation) throw new Error('Choose a reserved expansion slot declared by this Maker release.')
+      if (reservation) eligibleSlots.push(reservation.key)
       if (p.styles) {
         const errors = packDraftErrors(p,eligibleSlots)
         if (errors.length) throw new Error(errors[0])
       } else if (!p.slots?.length || p.slots.some(slot => !eligibleSlots.includes(slot))) {
         throw new Error('Choose a compatible wardrobe Slot.')
       }
-      const slots = p.styles ? [...new Set(p.styles.map(style => style.slot))] : p.slots
+      const slots = p.styles ? [...new Set([...p.styles.map(style => style.slot),...(reservation ? [reservation.key] : []),
+        ...(p.gift ? [packGiftProduct(s,p.gift)?.slot] : [])])] : p.slots
+      if (slots.some(key => !eligibleSlots.includes(key))) throw new Error('The Pack targets an unavailable slot.')
+      const giftError = packGiftIssue(s,p.gift,p.makerId,m.release.number,slots,actor)
+      if (giftError) throw new Error(giftError)
       const id = idFor(s, 'pack')
-      s.packs.unshift({ ...p, id, slots, makerVersion:m.release.number, creator: actor, status: 'Published', offerRev: 1 })
+      s.packs.unshift({ ...p, id, slots,...(reservation ? { extensionPart:{...clone(reservation),packId:id} } : {}), makerVersion:m.release.number, creator: actor, status: 'Published', offerRev: 1 })
       r.results.packId = id
       return
     }
@@ -483,7 +513,7 @@ function commitPhase(s, r, step) {
       if (issue) throw new Error(issue)
       const pack = s.packs.find(x => x.id === p.packId)
       if (pack.price !== step.amount) throw new Error('Pack payment changed. Open a fresh Pack offer.')
-      const soul = isPaidPack(pack) && ownerAsset(s,'soul',p.soulId)
+      const soul = p.soulId && ownerAsset(s,'soul',p.soulId)
       if (!soul && packOwned(s,actor,pack)) throw new Error('This wallet already has Pack access.')
       const pass = { id:idFor(s,'pass'), packId:pack.id, makerId:pack.makerId, makerVersion:pack.makerVersion ?? 1, paid:step.amount }
       if (soul) {
@@ -493,6 +523,15 @@ function commitPhase(s, r, step) {
           soul.tracks.splice(1,0,part)
           soul.wardrobeDefinition={...soul.wardrobeDefinition,parts:clone(soul.tracks)}
           soul.equipment[part.key]='none'
+        }
+        if (pack.gift) {
+          const item = issueProductInstance(s,packGiftProduct(s,pack.gift),{id:idFor(s,'item'),styleId:pack.gift.styleId,
+            recipient:actor,wardrobeSoulId:soul.id,price:null,origin:'Pack'})
+          item.originPackId = pack.id
+          item.originSoulId = soul.id
+          Object.assign(pass,{giftItemId:item.id,giftName:item.name,giftStyleName:item.styleName,giftCover:item.cover})
+          r.results.giftItemId = item.id
+          r.results.giftStyle = item.styleName
         }
         soul.packPasses ||= {}
         soul.packPasses[pack.id] = { ...pass, soulId:soul.id, purchaseRequest:r.id }
@@ -519,8 +558,10 @@ function commitPhase(s, r, step) {
       if (!p.name?.trim() || !p.styles?.length || p.styles.some(x => !publicStyle(x))
         || base && (!item || p.styles.some(x => !item.styles.some(style => style.id === x.id && style.asset === x.asset && publicStyle(style))))
         || !base && p.styles.some(x => !x.asset.startsWith('local:') && !x.asset.startsWith('./assets/'))) throw new Error('The Item Product has no verified PNG styles.')
+      const supplyCap = p.supplyCap ?? 0
+      if (!validSupplyCap(supplyCap) || p.styles.some(style => !style.id) || new Set(p.styles.map(style => style.id)).size !== p.styles.length) throw Error('Choose a whole-number supply cap and uniquely identified Styles.')
       const id = idFor(s,'product')
-      s.products.unshift({ ...p,id,makerVersion:m.release.number,slot:part.key,author:actor,controller:actor,status:'Active',revision:1,issued:0 })
+      s.products.unshift({ ...p,id,supplyCap,makerVersion:m.release.number,slot:part.key,author:actor,controller:actor,status:'Active',revision:1,issued:0 })
       r.results.productId = id
       return
     }
@@ -533,18 +574,16 @@ function commitPhase(s, r, step) {
         if (p.status !== 'Archived' && (product.status === 'Active' ? p.status !== 'Paused' : p.status !== 'Active')) throw new Error('Product lifecycle changed. Review its current status.')
         product.status = p.status
       } else {
-        const revoked = legacyRevocationIssue(product)
-        if (revoked) throw new Error(revoked)
-        if (product.status !== 'Active' || !roles[p.recipient]) throw new Error('Issuance requires an active Product and a valid recipient.')
-        const id = idFor(s,'item')
-        s.items.unshift({ id, productId:product.id, type:product.type, makerId:product.makerId, makerVersion:product.makerVersion,
-          slot:product.slot, styles:clone(product.styles), cover:product.styles[0].asset, name:product.name, description:product.description,
-          swatches:clone(product.swatches || []), creator:product.author, owner:p.recipient, price:null, marketRev:0 })
-        product.issued++
-        r.results.assetId = id
-        r.results.delivery = 'item'
+        const mode = p.distribution || 'DIRECT'
+        if (!['DIRECT','FREE','FIXED'].includes(mode)) throw Error('Choose an issuance method.')
+        if (mode !== 'DIRECT' && p.recipient !== actor) throw Error('An offered Item must be issued to the listing wallet.')
+        if (mode === 'FIXED' && !(p.price > 0)) throw Error('Enter a positive fixed price.')
+        const price = mode === 'FREE' ? 0 : mode === 'FIXED' ? p.price : null
+        const styleId = p.styleId || (!Object.hasOwn(p,'distribution') && product.styles.length === 1 ? product.styles[0].id : null)
+        const item = issueProductInstance(s,product,{id:idFor(s,'item'),styleId,recipient:p.recipient,price})
+        Object.assign(r.results,{assetId:item.id,delivery:'item',styleId:item.styleId,distribution:mode,listingPrice:price})
       }
-      product.revision++
+      if (step.action === 'itemProductLifecycle') product.revision++
       r.results.productId = product.id
       return
     }
@@ -584,7 +623,17 @@ function commitPhase(s, r, step) {
         }
       }
       r.results.soulId = appendSoul(s, p, actor)
-      if (r.kind === 'complete') credit(s, p.sourceCreator, p.completeFee)
+      if (r.kind === 'complete') {
+        const offer = mintOffer(s,p.makerId,p.makerVersion)
+        const issue = mintOfferIssue(offer,p)
+        if (issue) throw Error(issue)
+        if (offer.gift) {
+          const gift = issueProductInstance(s,offer.product,{id:idFor(s,'item'),styleId:offer.gift.styleId,
+            recipient:actor,wardrobeSoulId:r.results.soulId,origin:'Maker mint'})
+          r.results.mintGiftId = gift.id
+        }
+        credit(s, p.sourceCreator, p.completeFee)
+      }
       if (s.drafts[actor + '/' + r.key]) s.drafts[actor + '/' + r.key].newDraft = false
       return
     }
@@ -613,7 +662,7 @@ function commitPhase(s, r, step) {
     case 'delist': {
       const a = ownerAsset(s, p.type, p.id)
       verifyOwner(a, actor, p.marketRev)
-      if (step.action !== 'delist' && (!Number.isFinite(p.price) || p.price <= 0)) throw new Error('Enter a valid positive listing price.')
+      if (step.action !== 'delist' && (!Number.isFinite(p.price) || p.price < 0 || (p.type !== 'item' && p.price === 0))) throw new Error('Enter a valid listing price.')
       if (p.type === 'soul' && step.action !== 'delist' && p.price < (ownerAsset(s,'collection',a.collectionId)?.floor || 0)) throw new Error('The price is below the Collection member floor.')
       if (step.action === 'list') {
         const issue = tradeDeliveryIssue(s,a,p)

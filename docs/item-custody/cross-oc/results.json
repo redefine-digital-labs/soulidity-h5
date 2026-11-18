@@ -1,0 +1,551 @@
+{
+  "base": "http://127.0.0.1:8979/",
+  "build": "f0d8c3987610e79f286c765bce6746c0c3b4693d702fec7d05a63cd8e60d6a1e",
+  "chrome": "157.0.8103.79",
+  "at": "2026-11-18T17:16:48.604Z",
+  "rounds": [
+    {
+      "tag": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "A": "SOUL-DEMO-TINY",
+      "B": "SOUL-00109",
+      "itemId": "ITEM-00104",
+      "productId": "PRODUCT-00102",
+      "localPosition": "part-f1726929",
+      "receipts": [
+        {
+          "title": "Publish Item Product",
+          "requestId": "REQ-00101",
+          "stages": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "creator",
+              "action": "Register and store the PNG sources",
+              "amount": 0.04,
+              "asset": "MAKER-TINY"
+            },
+            {
+              "ref": "REQ-00101/2/1",
+              "actor": "creator",
+              "action": "Publish Product definition",
+              "amount": 0.06,
+              "asset": "MAKER-TINY"
+            }
+          ]
+        },
+        {
+          "title": "Issue owned Item",
+          "requestId": "REQ-00103",
+          "stages": [
+            {
+              "ref": "REQ-00103/1/1",
+              "actor": "creator",
+              "action": "Issue owned Item",
+              "amount": 0.04,
+              "asset": "ITEM-00104"
+            }
+          ]
+        },
+        {
+          "title": "Pause Product issuance",
+          "requestId": "REQ-00105",
+          "stages": [
+            {
+              "ref": "REQ-00105/1/1",
+              "actor": "creator",
+              "action": "Pause Product issuance",
+              "amount": 0.04,
+              "asset": "—"
+            }
+          ]
+        },
+        {
+          "title": "Buy Component",
+          "requestId": "REQ-00106",
+          "stages": [
+            {
+              "ref": "REQ-00106/1/1",
+              "actor": "player",
+              "action": "Buy Component",
+              "amount": 2.5,
+              "asset": "ITEM-00104"
+            }
+          ]
+        },
+        {
+          "title": "Wear and save",
+          "requestId": "REQ-00107",
+          "stages": [
+            {
+              "ref": "REQ-00107/1/1",
+              "actor": "player",
+              "action": "Wear and save",
+              "amount": 0.02,
+              "asset": "SOUL-DEMO-TINY"
+            }
+          ]
+        },
+        {
+          "title": "Create Soul",
+          "requestId": "REQ-00108",
+          "stages": [
+            {
+              "ref": "REQ-00108/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "amount": 0.04,
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00108/2/1",
+              "actor": "player",
+              "action": "Create Soul",
+              "amount": 0.06,
+              "asset": "SOUL-00109"
+            }
+          ]
+        },
+        {
+          "title": "Return to wallet",
+          "requestId": "REQ-00111",
+          "stages": [
+            {
+              "ref": "REQ-00111/1/1",
+              "actor": "player",
+              "action": "Return to wallet",
+              "amount": 0,
+              "asset": "SOUL-DEMO-TINY"
+            }
+          ]
+        },
+        {
+          "title": "Wear and save",
+          "requestId": "REQ-00112",
+          "stages": [
+            {
+              "ref": "REQ-00112/1/1",
+              "actor": "player",
+              "action": "Wear and save",
+              "amount": 0.02,
+              "asset": "SOUL-00109"
+            }
+          ]
+        },
+        {
+          "title": "Return to wallet",
+          "requestId": "REQ-00113",
+          "stages": [
+            {
+              "ref": "REQ-00113/1/1",
+              "actor": "player",
+              "action": "Return to wallet",
+              "amount": 0,
+              "asset": "SOUL-00109"
+            }
+          ]
+        },
+        {
+          "title": "Wear and save",
+          "requestId": "REQ-00114",
+          "stages": [
+            {
+              "ref": "REQ-00114/1/1",
+              "actor": "player",
+              "action": "Wear and save",
+              "amount": 0.02,
+              "asset": "SOUL-00109"
+            }
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "stage": "received in wallet",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "wearing on A",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": "SOUL-DEMO-TINY",
+          "placements": [
+            {
+              "soul": "SOUL-DEMO-TINY",
+              "key": "gear",
+              "style": "94684f8a"
+            }
+          ]
+        },
+        {
+          "stage": "refresh A",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": "SOUL-DEMO-TINY",
+          "placements": [
+            {
+              "soul": "SOUL-DEMO-TINY",
+              "key": "gear",
+              "style": "94684f8a"
+            }
+          ]
+        },
+        {
+          "stage": "withdrew A",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "refresh wallet",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "incompatible B rejected",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "wearing on B",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": "SOUL-00109",
+          "placements": [
+            {
+              "soul": "SOUL-00109",
+              "key": "part-f1726929",
+              "style": "94684f8a"
+            }
+          ]
+        },
+        {
+          "stage": "refresh B",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": "SOUL-00109",
+          "placements": [
+            {
+              "soul": "SOUL-00109",
+              "key": "part-f1726929",
+              "style": "94684f8a"
+            }
+          ]
+        },
+        {
+          "stage": "withdrew B",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "re-equipped B after required fallback",
+          "id": "ITEM-00104",
+          "style": "Amber trail",
+          "styleId": "94684f8a",
+          "owner": "player",
+          "wardrobe": "SOUL-00109",
+          "placements": [
+            {
+              "soul": "SOUL-00109",
+              "key": "part-f1726929",
+              "style": "94684f8a"
+            }
+          ]
+        }
+      ],
+      "screens": [
+        "desktop-paused-supply.jpg",
+        "desktop-listed-preview.jpg",
+        "desktop-on-A.jpg",
+        "desktop-withdraw-A.jpg",
+        "desktop-incompatible-B.jpg",
+        "desktop-required-fallback.jpg",
+        "desktop-on-B.jpg"
+      ]
+    },
+    {
+      "tag": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "A": "SOUL-DEMO-TINY",
+      "B": "SOUL-00105",
+      "itemId": "ITEM-GEAR-C",
+      "localPosition": "part-b452e2cc",
+      "receipts": [
+        {
+          "title": "Update price Component",
+          "requestId": "REQ-00101",
+          "stages": [
+            {
+              "ref": "REQ-00101/1/1",
+              "actor": "creator",
+              "action": "Update price Component",
+              "amount": 0.02,
+              "asset": "ITEM-GEAR-C"
+            }
+          ]
+        },
+        {
+          "title": "Claim Item",
+          "requestId": "REQ-00102",
+          "stages": [
+            {
+              "ref": "REQ-00102/1/1",
+              "actor": "player",
+              "action": "Claim Item",
+              "amount": 0,
+              "asset": "ITEM-GEAR-C"
+            }
+          ]
+        },
+        {
+          "title": "Wear and save",
+          "requestId": "REQ-00103",
+          "stages": [
+            {
+              "ref": "REQ-00103/1/1",
+              "actor": "player",
+              "action": "Wear and save",
+              "amount": 0.02,
+              "asset": "SOUL-DEMO-TINY"
+            }
+          ]
+        },
+        {
+          "title": "Create Soul",
+          "requestId": "REQ-00104",
+          "stages": [
+            {
+              "ref": "REQ-00104/1/1",
+              "actor": "player",
+              "action": "Review storage cost",
+              "amount": 0.04,
+              "asset": "—"
+            },
+            {
+              "ref": "REQ-00104/2/1",
+              "actor": "player",
+              "action": "Create Soul",
+              "amount": 0.06,
+              "asset": "SOUL-00105"
+            }
+          ]
+        },
+        {
+          "title": "Return to wallet",
+          "requestId": "REQ-00107",
+          "stages": [
+            {
+              "ref": "REQ-00107/1/1",
+              "actor": "player",
+              "action": "Return to wallet",
+              "amount": 0,
+              "asset": "SOUL-DEMO-TINY"
+            }
+          ]
+        },
+        {
+          "title": "Wear and save",
+          "requestId": "REQ-00108",
+          "stages": [
+            {
+              "ref": "REQ-00108/1/1",
+              "actor": "player",
+              "action": "Wear and save",
+              "amount": 0.02,
+              "asset": "SOUL-00105"
+            }
+          ]
+        },
+        {
+          "title": "Return to wallet",
+          "requestId": "REQ-00109",
+          "stages": [
+            {
+              "ref": "REQ-00109/1/1",
+              "actor": "player",
+              "action": "Return to wallet",
+              "amount": 0,
+              "asset": "SOUL-00105"
+            }
+          ]
+        },
+        {
+          "title": "Wear and save",
+          "requestId": "REQ-00110",
+          "stages": [
+            {
+              "ref": "REQ-00110/1/1",
+              "actor": "player",
+              "action": "Wear and save",
+              "amount": 0.02,
+              "asset": "SOUL-00105"
+            }
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "stage": "received in wallet",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "wearing on A",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": "SOUL-DEMO-TINY",
+          "placements": [
+            {
+              "soul": "SOUL-DEMO-TINY",
+              "key": "gear",
+              "style": "default"
+            }
+          ]
+        },
+        {
+          "stage": "refresh A",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": "SOUL-DEMO-TINY",
+          "placements": [
+            {
+              "soul": "SOUL-DEMO-TINY",
+              "key": "gear",
+              "style": "default"
+            }
+          ]
+        },
+        {
+          "stage": "withdrew A",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "refresh wallet",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "incompatible B rejected",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "wearing on B",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": "SOUL-00105",
+          "placements": [
+            {
+              "soul": "SOUL-00105",
+              "key": "part-b452e2cc",
+              "style": "default"
+            }
+          ]
+        },
+        {
+          "stage": "refresh B",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": "SOUL-00105",
+          "placements": [
+            {
+              "soul": "SOUL-00105",
+              "key": "part-b452e2cc",
+              "style": "default"
+            }
+          ]
+        },
+        {
+          "stage": "withdrew B",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": null,
+          "placements": []
+        },
+        {
+          "stage": "re-equipped B after required fallback",
+          "id": "ITEM-GEAR-C",
+          "style": "Default",
+          "styleId": "default",
+          "owner": "player",
+          "wardrobe": "SOUL-00105",
+          "placements": [
+            {
+              "soul": "SOUL-00105",
+              "key": "part-b452e2cc",
+              "style": "default"
+            }
+          ]
+        }
+      ],
+      "screens": [
+        "mobile-listed-preview.jpg",
+        "mobile-on-A.jpg",
+        "mobile-withdraw-A.jpg",
+        "mobile-incompatible-B.jpg",
+        "mobile-required-fallback.jpg",
+        "mobile-on-B.jpg"
+      ]
+    }
+  ]
+}

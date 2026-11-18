@@ -232,7 +232,7 @@ export function Creation({ kind, target }) {
           <Row><h3>Appearance &amp; wardrobe</h3></Row>
           <Field label="Appearance mode" value={d.appearance || 'cover'} options={[[ 'cover','Use the uploaded cover' ],['layers','Set up wardrobe from PNG layers']]} onChange={appearance => set({appearance,list:false})}/>
           {layered ? <LayerSetup value={d.uploadedWardrobe} allowSample={kind === 'member'} onChange={uploadedWardrobe => set({uploadedWardrobe})} />
-            : <p className="muted">A cover shows one finished image. You can add a structured wardrobe with separate PNG layers during setup or later from the Soul detail.</p>}
+            : <p className="muted">Create with a cover now, or open equipment slots from aligned PNG layers. As owner, you can also open them later from Manage. Confirming permanently enables this Soul’s wardrobe.</p>}
         </section>}
         {current === 1 && isCollection && <section className="panel stack">
           <Field label="Add members" value={d.batchMode} onChange={v => setField('batchMode',v)} options={[[ 'later','Launch empty · add members later' ],['bulk','Bulk create from a folder']]} />

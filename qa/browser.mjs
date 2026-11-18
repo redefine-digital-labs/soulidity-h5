@@ -54,7 +54,7 @@ try {
   let maker, soul, coll
   await check('Creator draft, original editor, history, preflight and publishing',async () => {
     await goto('/ac/studio')
-    await click('New OC Maker')
+    await click('New Maker')
     await fill('OC Maker Name','TINY Journey QA')
     await click('Create OC Maker')
     maker = page.url().split('/').at(-1)

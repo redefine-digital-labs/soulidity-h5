@@ -1,0 +1,435 @@
+{
+  "appSha256": "f0d8c3987610e79f286c765bce6746c0c3b4693d702fec7d05a63cd8e60d6a1e",
+  "origin": "http://127.0.0.1:8979/",
+  "width": 1440,
+  "pack": "PACK-SIGNAL",
+  "pass": {
+    "id": "PASS-00102",
+    "packId": "PACK-SIGNAL",
+    "makerId": "MAKER-TINY",
+    "makerVersion": 1,
+    "paid": 5,
+    "giftItemId": "ITEM-00103",
+    "giftName": "Signal beacon",
+    "giftStyleName": "Teal signal",
+    "giftCover": "./assets/wardrobe-demo/signal-teal.png",
+    "soulId": "SOUL-DEMO-TINY",
+    "purchaseRequest": "REQ-00101"
+  },
+  "gift": "ITEM-00103",
+  "style": "teal",
+  "issued": 1,
+  "finalGiftCustody": "buyer wallet (separate Item purchase)",
+  "snapshot": [
+    {
+      "id": "PASS-00102",
+      "packId": "PACK-SIGNAL",
+      "slot": "Back signal",
+      "styles": [
+        "Amber signal"
+      ],
+      "gift": {
+        "id": "ITEM-00103",
+        "name": "Signal beacon",
+        "styleName": "Teal signal",
+        "cover": "./assets/wardrobe-demo/signal-teal.png",
+        "included": false,
+        "status": "Taken out · excluded"
+      },
+      "name": "Signal Back Pack",
+      "cover": "./assets/wardrobe-demo/signal-amber.png"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "REQ-00101",
+      "action": "Purchase Paid Pack",
+      "actor": "player",
+      "paid": [
+        5
+      ],
+      "results": {
+        "giftItemId": "ITEM-00103",
+        "giftStyle": "Teal signal",
+        "soulId": "SOUL-DEMO-TINY",
+        "passId": "PASS-00102",
+        "heldPackId": "PACK-SIGNAL"
+      }
+    },
+    {
+      "id": "REQ-00104",
+      "action": "Wear and save",
+      "actor": "player",
+      "paid": [
+        0.02
+      ],
+      "results": {
+        "soulId": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "REQ-00105",
+      "action": "List Soul",
+      "actor": "player",
+      "paid": [
+        0.02
+      ],
+      "results": {
+        "assetId": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "REQ-00106",
+      "action": "Delist Soul",
+      "actor": "player",
+      "paid": [
+        0.02
+      ],
+      "results": {
+        "assetId": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "REQ-00107",
+      "action": "Return to wallet",
+      "actor": "player",
+      "paid": [
+        0
+      ],
+      "results": {
+        "soulId": "SOUL-DEMO-TINY",
+        "movedItemId": "ITEM-00103"
+      }
+    },
+    {
+      "id": "REQ-00108",
+      "action": "List Component",
+      "actor": "player",
+      "paid": [
+        0.02
+      ],
+      "results": {
+        "assetId": "ITEM-00103"
+      }
+    },
+    {
+      "id": "REQ-00109",
+      "action": "Buy Component",
+      "actor": "buyer",
+      "paid": [
+        2
+      ],
+      "results": {
+        "assetId": "ITEM-00103",
+        "delivery": "item"
+      }
+    },
+    {
+      "id": "REQ-00110",
+      "action": "List Soul",
+      "actor": "player",
+      "paid": [
+        0.02
+      ],
+      "results": {
+        "assetId": "SOUL-DEMO-TINY"
+      }
+    },
+    {
+      "id": "REQ-00111",
+      "action": "Buy Soul",
+      "actor": "buyer",
+      "paid": [
+        14
+      ],
+      "results": {
+        "wardrobeDelivery": {
+          "revision": 4,
+          "epoch": 0,
+          "items": [],
+          "passes": [
+            {
+              "id": "PASS-00102",
+              "packId": "PACK-SIGNAL",
+              "gift": {
+                "id": "ITEM-00103",
+                "name": "Signal beacon",
+                "styleName": "Teal signal",
+                "cover": "./assets/wardrobe-demo/signal-teal.png",
+                "included": false,
+                "status": "Taken out · excluded"
+              },
+              "name": "Signal Back Pack"
+            }
+          ],
+          "worn": [
+            {
+              "id": "body",
+              "part": "Body",
+              "selection": "a"
+            },
+            {
+              "id": "gear",
+              "part": "Gear",
+              "selection": "a"
+            }
+          ]
+        },
+        "assetSnapshot": {
+          "id": "SOUL-DEMO-TINY",
+          "name": "TINY Starfarer",
+          "cover": "./assets/oc/oc-look-a.png",
+          "ocId": "OC-DEMO-TINY",
+          "makerId": "MAKER-TINY",
+          "makerVersion": 1,
+          "appearance": {
+            "look": {
+              "background": "default",
+              "body": "a",
+              "face": "default",
+              "mouth": "default",
+              "eye": "default",
+              "hair": "default",
+              "gear": "a",
+              "back-signal": "none"
+            },
+            "styles": {},
+            "parts": [
+              {
+                "key": "background",
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-background.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "back-signal",
+                "partKey": "back-signal",
+                "visible": true,
+                "items": []
+              },
+              {
+                "key": "body",
+                "partKey": "body",
+                "visible": true,
+                "items": [
+                  {
+                    "id": "a",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/body-a.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "face",
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-face.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "mouth",
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-mouth.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "eye",
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-eye.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "hair",
+                "visible": true,
+                "items": [
+                  {
+                    "id": "default",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/base-hair.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "key": "gear",
+                "partKey": "gear",
+                "visible": true,
+                "items": [
+                  {
+                    "id": "a",
+                    "styles": [
+                      {
+                        "id": "default",
+                        "name": "Default",
+                        "asset": "./assets/layers/gear-a.png",
+                        "x": 0,
+                        "y": 0,
+                        "scale": 1,
+                        "rotation": 0,
+                        "opacity": 100,
+                        "blend": "source-over",
+                        "visible": true,
+                        "condition": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "width": 800,
+            "height": 800,
+            "tints": {}
+          },
+          "worn": [
+            {
+              "slot": "body",
+              "part": "Body",
+              "id": "a",
+              "name": "Archive Courier A",
+              "cover": "./assets/layers/body-a.png"
+            },
+            {
+              "slot": "gear",
+              "part": "Gear",
+              "id": "a",
+              "name": "Archive Visor A",
+              "cover": "./assets/layers/gear-a.png"
+            }
+          ],
+          "items": [],
+          "packs": [
+            {
+              "id": "PASS-00102",
+              "packId": "PACK-SIGNAL",
+              "slot": "Back signal",
+              "styles": [
+                "Amber signal"
+              ],
+              "gift": {
+                "id": "ITEM-00103",
+                "name": "Signal beacon",
+                "styleName": "Teal signal",
+                "cover": "./assets/wardrobe-demo/signal-teal.png",
+                "included": false,
+                "status": "Taken out · excluded"
+              },
+              "name": "Signal Back Pack",
+              "cover": "./assets/wardrobe-demo/signal-amber.png"
+            }
+          ],
+          "returnedItems": []
+        },
+        "assetId": "SOUL-DEMO-TINY",
+        "delivery": "soul"
+      }
+    },
+    {
+      "id": "REQ-00112",
+      "action": "Wear and save",
+      "actor": "buyer",
+      "paid": [
+        0.02
+      ],
+      "results": {
+        "soulId": "SOUL-DEMO-TINY"
+      }
+    }
+  ],
+  "errors": []
+}

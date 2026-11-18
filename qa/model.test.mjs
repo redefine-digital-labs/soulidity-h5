@@ -362,7 +362,7 @@ test('The seeded Maker draft is independent of the published wardrobe release on
   assert.equal(maker.versions[0].data.parts[1].wardrobeMode,'SLOT')
 })
 
-test('Only the Product controller can change lifecycle and archived Items can trade', () => {
+test('Only the controller changes supply; issued Items remain transferable and wearable', () => {
   const state = initialState()
   const item = state.items.find(row => row.id === 'ITEM-GEAR-C')
   const product = { id:'PRODUCT-TERMINAL',type:'External Item',controller:'creator',revision:1,status:'Active' }
@@ -380,7 +380,7 @@ test('Only the Product controller can change lifecycle and archived Items can tr
   assert.match(update('Paused').error,/Product controller/)
   state.role = 'creator'
   assert.equal(update('Paused').status,'complete')
-  assert.match(itemCompatibility(state,item,state.souls[0]),/paused/)
+  assert.equal(itemCompatibility(state,item,state.souls[0]),'')
   assert.equal(update('Active').status,'complete')
   assert.equal(update('Archived').status,'complete')
   assert.match(update('Active').error,/Product controller/)
@@ -390,7 +390,7 @@ test('Only the Product controller can change lifecycle and archived Items can tr
   assert.equal(advance(state,trade.id,'confirm').status,'complete')
   const delivered = state.items.find(row => row.id === item.id)
   assert.equal(delivered.owner,'buyer')
-  assert.match(itemCompatibility(state,delivered,state.souls[0]),/archived/)
+  assert.equal(itemCompatibility(state,delivered,state.souls[0]),'')
 })
 
 test('Maker access belongs to a wallet and the release in the quote',async()=>{

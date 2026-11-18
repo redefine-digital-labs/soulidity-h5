@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "origin": "http://127.0.0.1:8979/",
+  "bundleSha": "f0d8c3987610e79f286c765bce6746c0c3b4693d702fec7d05a63cd8e60d6a1e",
+  "chrome": "157.0.8103.79",
+  "productId": "PRODUCT-00102",
+  "directId": "ITEM-00104",
+  "freeId": "ITEM-00106",
+  "fixedId": "ITEM-00108",
+  "supplyCap": 3,
+  "issued": 3,
+  "mintGift": {
+    "productId": "PRODUCT-00102",
+    "styleId": "2c1b51cf"
+  },
+  "fixedStyle": "347aff07",
+  "freeClaimPrice": 0,
+  "firstSale": 6,
+  "resale": 4,
+  "holder": "player",
+  "screens": [
+    {
+      "name": "01-creator-studio",
+      "route": "#/ac/studio"
+    },
+    {
+      "name": "02-product-styles",
+      "route": "#/ac/items"
+    },
+    {
+      "name": "03-maker-bonus",
+      "route": "#/ac/maker/MAKER-TINY/composable"
+    },
+    {
+      "name": "04-fixed-listing-review",
+      "route": "#/ac/product/PRODUCT-00102"
+    },
+    {
+      "name": "05-edition-complete",
+      "route": "#/ac/product/PRODUCT-00102"
+    },
+    {
+      "name": "06-resold-instance",
+      "route": "#/so/item/ITEM-00108"
+    }
+  ],
+  "errors": []
+}

@@ -25,7 +25,8 @@ export function DeliveryInventory({ delivery, presentation, historical = false, 
   return <section className="sale-delivery" aria-label="Soul delivery">
     <h3>{historical ? 'What you received' : 'Included with this Soul'}</h3>
     <p className="sale-wardrobe-status">Permanently enabled wardrobe</p>
-    <InventoryList title="Paid Packs" rows={packs.map(pack => ({...pack,note:'Ready to use with this Soul'}))} empty="No paid Packs"/>
+    <InventoryList title="Soul-bound Packs" rows={packs.map(pack => ({...pack,note:<>{pack.slot && <span>Unlocked slot · {pack.slot}<br/></span>}{pack.styles?.length > 0 && <span>Reusable styles · {pack.styles.join(', ')}<br/></span>}
+      {pack.gift ? <span>Portable gift · {pack.gift.name} · {pack.gift.styleName} · {pack.gift.id} · {pack.gift.status}</span> : 'Ready to use with this Soul'}</>}))} empty="No Packs bound to this Soul"/>
     <InventoryList title="Currently worn" rows={worn.map(slot => ({...slot,note:slot.part}))} empty="Base appearance"/>
     <InventoryList title="Stored in the wardrobe" rows={items.filter(item => !item.position).map(item => ({
       ...item,note:item.bound ? 'Permanently bound' : 'Available from this Soul’s wardrobe',

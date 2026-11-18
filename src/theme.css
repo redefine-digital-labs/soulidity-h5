@@ -2,3 +2,5 @@
 @import "./studio.css";
 @import "./journey.css";
 @import "./soul-sale-seller.css";
+
+.inline-item .pack-gift-art { width:56px; height:56px; object-fit:contain; background:var(--panel); border-radius:8px; }

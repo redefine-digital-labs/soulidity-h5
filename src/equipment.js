@@ -69,11 +69,7 @@ export function externalPlacementIssue(state,item) {
   if (item.type !== 'External Item' || !item.productId) return ''
   const product = state.products?.find(p => p.id === item.productId)
   if (!product) return 'Product definition is unavailable.'
-  const revoked = legacyRevocationIssue(product)
-  if (revoked) return revoked
-  if (product.status === 'Paused') return 'External Product is paused.'
-  if (product.status === 'Archived') return 'External Product is archived.'
-  return ''
+  return legacyRevocationIssue(product)
 }
 function matchesAdoptedSpec(item,soul,key) {
   const partKey=slotPart(key)
@@ -95,7 +91,7 @@ export function itemCompatibility(state,item,soul,key = item.slot) {
   return externalPlacementIssue(state,item)
 }
 export function packStyles(pack) {
-  return pack.styles?.length ? pack.styles : pack.slots.map(slot => ({
+  return Array.isArray(pack.styles) ? pack.styles : pack.slots.map(slot => ({
     id:'legacy-' + slot, slot, label:pack.styleName || pack.name, asset:pack.asset || './assets/layers/' + slot + '-' + pack.edition + '.png',
   }))
 }
@@ -134,7 +130,6 @@ export function soulPackPass(soul, packId) {
 }
 
 export function packUsableOnSoul(state, role, pack, soul) {
-  if (!isPaidPack(pack)) return packOwned(state,role,pack)
   return soul.owner === role && soulPackCompatible(pack,soul) && !!soulPackPass(soul,pack.id)
 }
 
@@ -161,7 +156,8 @@ export function packCompletionQuote(state,role,ids) {
 export function packDraftErrors(d, validSlots) {
   const errors = []
   if (!d.name.trim()) errors.push('Enter a Pack name.')
-  if (!d.styles?.length || d.styles.some(s => !s.label.trim() || !s.asset || !validSlots.includes(s.slot))) errors.push('Add at least one PNG style for a compatible Part.')
+  if (!d.styles?.length && !d.gift && !d.reservationKey) errors.push('Add a reusable style, reserve an expansion slot, or choose a portable gift.')
+  if (d.styles?.some(s => !s.label?.trim() || !s.asset || !validSlots.includes(s.slot))) errors.push('Each reusable style needs a PNG, label and compatible slot.')
   if (d.accessKind === 'PAID' && (!Number.isFinite(+d.price) || +d.price <= 0 || +d.price > 100)) errors.push('Set a positive access price up to 100 demo USDC.')
   if (isPaidPack(d)) return errors
   const policy = d.completion

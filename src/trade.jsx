@@ -25,13 +25,15 @@ export function TradeActions({ asset, type, prepareListing = false }) {
   const app = useApp()
   const own = app.state.connected && asset.owner === app.state.role
   const label = typeLabel[type]
-  const listed = asset.price !== null
+  const listed = asset.price != null
+  const freeItem = type === 'item' && asset.price === 0
+  const purchaseTitle = freeItem ? 'Claim Item' : 'Buy ' + label
   const pending = activeRequest(app.state, 'market/' + asset.id)
   const wardrobeItem = type === 'item' && asset.wardrobeSoulId
   const delivery = type === 'soul' && wardrobeDelivery(app.state,asset)
   const presentation = type === 'soul' && (asset.listingPresentation || soulSaleSnapshot(app.state,asset))
   const placementIssue = type === 'item' && externalPlacementIssue(app.state,asset)
-  const baseFloor = type === 'soul' && asset.collectionId ? app.state.collections.find(c => c.id === asset.collectionId)?.floor || .01 : .01
+  const baseFloor = type === 'soul' && asset.collectionId ? app.state.collections.find(c => c.id === asset.collectionId)?.floor || .01 : type === 'item' ? 0 : .01
   const askingPrice = asset.price ?? Math.max(baseFloor,10)
   const [reviewed,setReviewed] = useState(() => prepareListing && own && !listed && !pending ? snapshot('list') : null)
   const [price, setPrice] = useState(askingPrice)
@@ -59,8 +61,9 @@ export function TradeActions({ asset, type, prepareListing = false }) {
     const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, marketRev: target.marketRev, split,
       ...(type === 'soul' ? {sellerEarnings:sellerEarnings(app.state,target,split),assetSnapshot:reviewed.assetSnapshot} : {}),
       ...(reviewed.delivery ? { wardrobeDelivery:reviewed.delivery } : {}) }
-    app.request({ key: 'market/' + asset.id, kind: op, title: verbs[op] + ' ' + label, payload: quote, onError:setError,
-      phases: [phase(verbs[op] + ' ' + label, op === 'buy' ? target.price : .02, op)] })
+    const title = op === 'buy' ? purchaseTitle : verbs[op] + ' ' + label
+    app.request({ key: 'market/' + asset.id, kind: op, title, payload: quote, onError:setError,
+      phases: [phase(title, op === 'buy' ? target.price : .02, op)] })
   }
   if (wardrobeItem) return own
     ? <Notice>This Item belongs to a Soul wardrobe. Return it to your wallet before listing it separately.</Notice>
@@ -72,9 +75,9 @@ export function TradeActions({ asset, type, prepareListing = false }) {
       {!pending && ((type === 'collection' && !asset.tradable) ? <small className="muted">Permanently bound right</small>
         : own ? <Row>{listed ? <><Button variant="gold" onClick={() => choose('reprice')}>Change price</Button><Button variant="outline" onClick={() => choose('delist')}>Delist</Button></>
         : <Button variant="gold" onClick={() => choose('list')}><PriceIcon size={15}/> List {label}</Button>}</Row>
-        : listed && <Button variant="gold" onClick={() => app.state.connected ? choose('buy') : app.wallet()}>Buy {label} <ArrowRight size={15}/></Button>)}
+        : listed && <Button variant="gold" onClick={() => app.state.connected ? choose('buy') : app.wallet()}>{purchaseTitle} <ArrowRight size={15}/></Button>)}
     </div>
-    {op && !pending && <Modal title={op === 'buy' ? 'Review purchase' : op === 'delist' ? 'Review delisting' : op === 'reprice' ? 'Update listing price' : 'List ' + label} label={type === 'soul' ? undefined : 'DIGITAL ENTITY MARKETPLACE'} onClose={() => setReviewed(null)}>
+    {op && !pending && <Modal title={op === 'buy' ? freeItem ? 'Review free claim' : 'Review purchase' : op === 'delist' ? 'Review delisting' : op === 'reprice' ? 'Update listing price' : 'List ' + label} label={type === 'soul' ? undefined : 'DIGITAL ENTITY MARKETPLACE'} onClose={() => setReviewed(null)}>
       <form className="stack" onSubmit={review}>
         {type === 'soul' ? op === 'buy' ? <SoulSaleSummary
           presentation={reviewed.assetSnapshot} name={target.name} price={target.price}
@@ -84,7 +87,7 @@ export function TradeActions({ asset, type, prepareListing = false }) {
             <SoulSellerCosts split={split} earnings={sellerEarnings(app.state,target,split)} action={op}/>
           </SoulSellerSummary>
           : <>
-            <Meta rows={[[ 'Asset',asset.name ],['Object ID',asset.id],['Asset type',label],['Seller',roles[target.owner].name],['Payment','Demo USDC'],
+            <Meta rows={[[ 'Asset',asset.name ],['Object ID',asset.id],['Asset type',label],...(type==='item'&&target.styleName?[['Issued Style',target.styleName]]:[]),['Seller',roles[target.owner].name],['Payment','Demo USDC'],
               ...(target.makerId ? [['Maker release',target.makerId + ' · V' + target.makerVersion]] : []),
               ...(target.productId ? [['Item Product',target.productId],['Part',target.slot]] : [])]} />
             {['list','reprice'].includes(op) && <Field label="Listing price (demo USDC)" type="number" step=".01" min={baseFloor} max="100" required value={price} onChange={setPrice}/>}
@@ -97,7 +100,7 @@ export function TradeActions({ asset, type, prepareListing = false }) {
         {op === 'buy' && placementIssue && <Notice variant="warning">{placementIssue} You can hold or trade this Item. New equipment placements are blocked.</Notice>}
         {changed && <Notice variant="warning">The asset or equipment changed while this review was open. Close it and open a current review.</Notice>}
         {error && <Notice variant="warning">{error}</Notice>}
-        <FormActions onBack={() => setReviewed(null)} back="Cancel"><Button type="submit" disabled={changed}>{op === 'buy' ? 'Prepare purchase request' : 'Continue to wallet review'}</Button></FormActions>
+        <FormActions onBack={() => setReviewed(null)} back="Cancel"><Button type="submit" disabled={changed}>{op === 'buy' ? freeItem ? 'Prepare claim request' : 'Prepare purchase request' : 'Continue to wallet review'}</Button></FormActions>
       </form>
     </Modal>}
   </>

@@ -1,3 +1,4 @@
+import { mintOffer } from './mint-offer.js'
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowDown, ArrowRight, ArrowUp, Boxes, Check, ChevronRight, Download, Layers, Plus, RotateCcw, Sparkles } from 'lucide-react'
@@ -6,6 +7,8 @@ import { Art, Badge, Back, Button, CheckField, Composition, Field, FileField, Fo
 import { download, getFile, loadSample, readLayer, storeFile } from './files'
 import { completionLabels, CompositionPolicy, requestMakerAccess, requestPackAccess } from './equipment-ui'
 import { definitionErrors, isPaidPack, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
+import { packGiftIssue, packGiftDetail } from './pack-contents'
+import { MakerGift } from './maker-gift'
 import { MakerParts } from './maker-parts'
 import { canAuthorSlot, slotPath } from './slot-spec'
 import { renderMakerEditorShell } from './vendor/maker-editor-shell'
@@ -28,8 +31,8 @@ export function MakerLibrary() {
     if (id) app.nav('/ac/maker/' + id)
   }
   return <main className="wrap ac-library">
-    <PageTitle label="CREATOR WORKSPACE" title="Creator Studio" subtitle="Create, test, and publish Character Makers from your wallet-owned workspace."
-      action={<Row><Button variant="outline" to="/ac/items">Item Studio</Button><Button variant="outline" onClick={() => app.state.connected ? setDialog('recovery') : app.wallet()}>Draft Recovery</Button><Button onClick={() => app.state.connected ? setDialog('new') : app.wallet()}><Plus size={16}/> New OC Maker</Button></Row>} />
+    <PageTitle label="CREATOR WORKSPACE" title="Creator Studio" subtitle="Create character Makers and equipment Items for published slots."
+      action={<Row><Button variant="outline" onClick={() => app.state.connected ? setDialog('recovery') : app.wallet()}>Draft Recovery</Button><Button onClick={() => app.state.connected ? setDialog('new') : app.wallet()}><Plus size={16}/> New Maker</Button><Button to="/ac/items"><Plus size={16}/> New Item</Button></Row>} />
     <section className="panel stack library"><div><span className="eyebrow">LIBRARY</span><h2>OC Maker Library</h2></div>
       <div className="tiles">{makers.map(m => <Tile key={m.id} title={m.draft.name} subtitle={m.draft.description} src={m.draft.cover || ART.a} badge={m.status}>
         <Button size="sm" variant="outline" to={m.versions.length ? '/ac/player/' + m.id : '/ac/maker/' + m.id}>Preview</Button>
@@ -243,14 +246,29 @@ export function MakerEditor({ id }) {
           defaultItem:p.defaultItem || p.items.find(i => i.styles.some(publicStyle))?.id || '' }))
       })}>Configure fixed Parts and Slots</Button>}
       <Button variant="outline" to={'/ac/items/' + id} disabled={m.status !== 'Published'}>Open Item Studio</Button>
-      {m.status !== 'Published' && <p className="muted">Publish a compatible Maker release to create Item Products for it.</p>}</>,
-    pack: <><Notice>Packs are independent projects bound to a published parent Maker release.</Notice><Button to={'/ac/packs/' + id} disabled={!m.versions.length}>Open Pack Studio</Button>{!m.versions.length && <p className="muted">Publish this Maker to establish an eligible version.</p>}</>,
+      {m.status !== 'Published' && <p className="muted">Publish a compatible Maker release to create Item Products for it.</p>}
+      </>,
+    pack: <>{d.composable && <fieldset className="stack" disabled={!editable}>
+      <h3>Reserved Pack slots</h3>
+      <p className="muted">Reserve a slot and its aligned reference for this release. A Pack can unlock it on one Soul.</p>
+      {(d.packSlotReservations || []).map(reserved => <div className="inline-item" key={reserved.key}>
+        <strong>{reserved.name}</strong><small>{reserved.key}</small><Button size="sm" variant="outline" onClick={() => prop('packSlotReservations',d.packSlotReservations.filter(p => p.key !== reserved.key))}>Remove reservation</Button></div>)}
+      <FileField label="Reserve a Pack slot with a reference PNG" accept="image/png" onFile={async file => {
+        const image = await readLayer(file)
+        if (image.width !== d.width || image.height !== d.height) throw new Error('Use a reference PNG matching the Maker canvas.')
+        const name = file.name.replace(/\.png$/i,'').trim() || 'Expansion slot'
+        const reserved = {key:'extension-'+crypto.randomUUID().slice(0,8),name,capacity:1,visible:true,required:false,wardrobeMode:'SLOT',
+          items:[{id:'reference',name,styles:[{id:'reference',name,asset:image.asset,visible:true}]}]}
+        prop('packSlotReservations',[...(d.packSlotReservations || []),reserved])
+      }}/>
+    </fieldset>}<Notice>Packs are independent projects bound to a published parent Maker release.</Notice><Button to={'/ac/packs/' + id} disabled={!m.versions.length}>Open Pack Studio</Button>{!m.versions.length && <p className="muted">Publish this Maker to establish an eligible version.</p>}</>,
     commerce: <>{[['Access fee','accessFee'],['Player Complete fee','completeFee'],['Soul creator royalty (%)','royalty'],['Source Maker royalty (%)','sourceRoyalty'],['Maker resale royalty (%)','resaleRoyalty']].map(([label,key]) => <React.Fragment key={key}>{field(label,key,{ type: 'number', min: 0, step: .01, max: key.toLowerCase().includes('royalty') ? 25 : MAX_MAKER_FEE })}</React.Fragment>)}</>,
     persona: <><TextContent label="Default persona" value={d.persona} onChange={v => prop('persona',v)} name="soul.md" /><TextContent label="Default initial memory" value={d.memory} onChange={v => prop('memory',v)} name="memory.md" /></>,
   }
   return <main className="wrap wide studio-page">
     <Row><Back to="/ac/studio">Creator Studio</Back>{sourceSlot &&
-      <Button variant="outline" to={slotPath(id,released.number,sourceSlot.key)}>Equipment slots</Button>}</Row>
+      <Button variant="outline" to={slotPath(id,released.number,sourceSlot.key)}>Equipment slots</Button>}
+      {editable && m.status === 'Published' && m.versions.some(v => v.data.composable) && <Button variant="outline" onClick={() => setDialog('mintGift')}>Mint bonus</Button>}</Row>
     {m.status === 'Private source' && <Notice>This Soul uses an exact private source. Publish the bound version from its Wardrobe before publishing later drafts.</Notice>}
     {!editable && <Notice><button className="text-button" onClick={app.wallet}>Switch to the Maker Creator</button> to edit. Published releases remain available in Player.</Notice>}
     <StudioShell tab={tab} change={setTab} title={<><h2>{d.name}</h2><Badge color={m.versions.length ? 'teal' : 'muted'}>{m.status} · V{m.versions.length}</Badge></>}
@@ -282,6 +300,7 @@ export function MakerEditor({ id }) {
         }}><Plus size={13}/> Add Style</Button></Row><Row>{item.styles.map(s => <Button size="sm" variant="outline" className={s.id === style?.id ? 'active' : ''} key={s.id} onClick={() => setStyleKey(s.id)}>{s.name}</Button>)}</Row></>}</fieldset>}
       </div>}
       right={<fieldset className="stack studio-fieldset" disabled={!editable && tab !== 'pack'}><span className="eyebrow">{toolTabMap[tab]}</span>{tools[tab]}</fieldset>} />
+    {dialog === 'mintGift' && editable && <Modal title="Mint bonus" onClose={() => setDialog('')}><MakerGift maker={m}/></Modal>}
     {pendingDelete && <Modal title="Delete Part" onClose={() => setPendingDelete(null)}>
       <p>Remove {pendingDelete.name} and its Items from this draft?</p>
       <FormActions onBack={() => setPendingDelete(null)} back="Cancel"><Button variant="danger" onClick={() => {
@@ -346,12 +365,20 @@ export function PackStudio({ id, pinned }) {
   const saved = app.state.drafts[draftKey] || (!project && legacy?.version === chosenVersion ? legacy : null)
   const d = { ...fresh,...saved }
   const parent = release?.data
-  const parts = parent?.parts || []
+  const reservations = parent?.packSlotReservations || []
+  const reservation = reservations.find(part => part.key === d.reservationKey)
+  const parts = [...(parent?.parts || [])]
+  if (reservation) parts.splice(1,0,reservation)
   const eligibleParts = parent?.composable ? parts.filter(p => isSlot(p,parent)) : []
   const selectedPart = parts.find(p => p.key === part) || eligibleParts.find(p => p.key === 'gear') || eligibleParts[0] || parts[0]
   const slot = selectedPart?.key
   const compatible = eligibleParts.some(p => p.key === slot)
   const errors = packDraftErrors(d,eligibleParts.map(p => p.key))
+  const giftProducts = app.state.products.filter(p => p.controller === app.state.role && p.status === 'Active' &&
+    p.makerId === id && p.makerVersion === version && eligibleParts.some(part => part.key === p.slot))
+  const giftProduct = giftProducts.find(p => p.id === d.gift?.productId)
+  const giftError = packGiftIssue(app.state,d.gift,id,version,eligibleParts.map(p => p.key),app.state.role)
+  if (giftError) errors.push(giftError)
   const editable = app.state.connected && maker.status === 'Published' && parent?.composable
   const packChanged = review && (!editable || review.key !== draftKey || JSON.stringify(review.draft) !== JSON.stringify(d))
   function publishPack() {
@@ -442,7 +469,14 @@ export function PackStudio({ id, pinned }) {
           ...projects.filter(([key]) => key !== prefix + '/' + chosenVersion).map(([key,row]) => [key.split('/').at(-1),row.name])
         ]} onChange={v => {app.act(s => rememberProject(s,chosenVersion,v));setStyleId('')}}/>}
         {tab === 'artwork' ? <>
-          <h3>Pack artwork</h3>
+          <h3>Pack contents</h3>
+          <Field label="Reserved expansion slot" value={d.reservationKey || ''} options={[[ '', 'Use existing slots only' ],...reservations.map(part => [part.key,part.name])]}
+            onChange={reservationKey => change({reservationKey,gift:null,styles:d.styles.filter(s => !reservations.some(p => p.key === s.slot))})}/>
+          <Field label="Portable Item gift" value={d.gift?.productId || ''} options={[[ '', 'No portable gift' ],...giftProducts.map(p => [p.id,p.name+' · '+p.slot])]}
+            onChange={productId => change({gift:productId ? {productId,styleId:giftProducts.find(p => p.id === productId).styles[0].id} : null})}/>
+          {giftProduct && <><Field label="Gift Style" value={d.gift.styleId} options={giftProduct.styles.filter(publicStyle).map(s => [s.id,s.name || s.id])}
+            onChange={styleId => change({gift:{...d.gift,styleId}})}/><p className="muted">One instance of this Style is issued into each claiming Soul’s wardrobe from the Product’s remaining supply.</p></>}
+          <h3>Reusable Pack styles</h3>
           {selectedPart && <p className="muted">{selectedPart.name} · {compatible ? 'Add a Pack Style' : 'Inherited artwork'}</p>}
           {compatible && editable && <>
             <Field label="Style label" value={styleLabel} onChange={setStyleLabel}/>
@@ -480,6 +514,7 @@ export function PackStudio({ id, pinned }) {
     </section>
     {review && <Modal title="Review Pack" onClose={() => setReview(null)}>
       <Meta rows={[[ 'Pack',review.draft.name ],['Maker',id + ' · V' + review.version],['Styles',review.draft.styles.map(s => s.label + ' (' + s.slot + ')').join(', ')],
+        ['Expansion slot',reservation?.name || 'Existing slots'],['Portable gift',giftProduct ? giftProduct.name+' · '+packGiftDetail(app.state,review.draft)?.styleName : 'None'],
         ['Access price',currency(review.draft.price)],...(isPaidPack(review.draft) ? [['Purchase target','One existing compatible Soul']]
           : [['Completion policy',completionLabels[review.draft.completion.mode]],['Completion fee',currency(review.draft.completion.mode.includes('PAID') ? review.draft.completion.price : 0)]]),
         ...(!isPaidPack(review.draft) && review.draft.completion.mode.startsWith('FREE_QUOTA') ? [['Free completions per wallet',review.draft.completion.freeQuota]] : []),
@@ -560,17 +595,18 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
     {packs.map(p => {
       const owned = packAllowed(app.state,p)
       const styles = packStyles(p)
+      const gift = packGiftDetail(app.state,p)
       return <section className="panel stack compact" key={p.id}>
         <div className="player-pack-summary">
-          <Art className="player-pack-cover" src={styles[0]?.asset} alt="" />
+          <Art className="player-pack-cover" src={styles[0]?.asset || gift?.asset} alt="" />
           <div className="stack compact"><Row><strong>{p.name}</strong>{owned && <Badge color="success">Owned</Badge>}
             {Object.values(look).some(item => packIdFor(item) === p.id) && <Badge color="teal">In use</Badge>}</Row>
-            <p className="muted">{styles.length} {styles.length === 1 ? 'style' : 'styles'} · {p.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included with Maker' : p.price ? currency(p.price) + ' once' : 'Free'}</p>
+            <p className="muted">{[styles.length ? styles.length+' reusable styles' : '',p.gift ? '1 portable gift' : '',p.extensionPart?.name].filter(Boolean).join(' · ')} · {p.accessKind === 'INCLUDED_WITH_MAKER' ? 'Included with Maker' : p.price ? currency(p.price) + ' once' : 'Free'}</p>
           </div>
         </div>
         <p>{p.description}</p>
         <Row><Button size="sm" variant="outline" onClick={() => open(p.id)}>Pack details</Button>
-          {owned && <Button size="sm" variant="outline" onClick={() => open(p.id,true)}>Show Pack Styles</Button>}</Row>
+          {owned && styles.some(s=>parts.some(part=>part.key===s.slot)) && <Button size="sm" variant="outline" onClick={() => open(p.id,true)}>Show Pack Styles</Button>}</Row>
       </section>
     })}
     {!packs.length && <Notice>No Packs match this Maker version.</Notice>}
@@ -580,6 +616,8 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
   const paid = isPaidPack(pack)
   const choosing = owned && view.choosing
   const styles = packStyles(pack)
+  const gift = packGiftDetail(app.state,pack)
+  const hasMintStyles = styles.some(s=>parts.some(part=>part.key===s.slot))
   const pending = activeRequest(app.state,'pack-access/' + pack.id)
   const included = pack.accessKind === 'INCLUDED_WITH_MAKER'
   const policy = pack.completion || { mode:'UNLIMITED_FREE' }
@@ -591,9 +629,10 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
       <Meta rows={[[ 'Maker release', 'V' + version ],['One-time access',included ? 'Included with Maker' : currency(pack.price)],
         ...(paid ? [['Use after Complete','Purchase for an existing compatible Soul']] : [['Player Complete',completionLabels[policy.mode]]]),...(!paid && policy.price ? [['Applicable per-Complete fee',currency(policy.price)]] : []),
         ...(!paid && policy.freeQuota ? [['Free completions per wallet',policy.freeQuota]] : []),...(!paid && policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])]} />
-      <p className="muted">{paid ? 'Preview these styles. Complete a Soul first, then buy and use this Pack in its wardrobe.' : 'Available Pack styles can be selected here. Complete fees apply to Packs used in the final selection.'}</p>
+      <p className="muted">{paid ? 'Preview these styles. Complete a Soul first, then buy and use this Pack in its wardrobe.' : 'Player access lets this wallet use reusable styles during creation. Claim the wardrobe Pack on the completed Soul to receive its slot and portable gift.'}</p>
     </>}
     <h3>{choosing ? 'Pack styles' : 'Pack contents'}</h3>
+    {!choosing && gift && <div className="inline-item"><Art className="pack-gift-art" src={gift.asset} alt=""/><span><strong>{gift.name} · {gift.styleName}</strong><small>Portable Item gift · delivered to the wardrobe after claiming for an existing Soul</small></span></div>}
     {choosing && <p className="muted">Choosing a style replaces the item in its listed part. All other selections stay in place.</p>}
     <div className="item-grid">{styles.map(style => {
       const item = packItemKey(pack,style)
@@ -606,7 +645,7 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
         : <div key={style.id} className="item-choice player-pack-preview">{content}</div>
     })}</div>
     {!choosing && <Row>
-      {paid ? <Button to={'/so/pack/' + pack.id}>View Paid Pack offer</Button> : owned ? <Button onClick={() => open(pack.id,true)}>Show Pack Styles</Button>
+      {!paid && <Button variant="outline" to={'/so/pack/' + pack.id}>Claim for an existing Soul</Button>}{paid ? <Button to={'/so/pack/' + pack.id}>View Paid Pack offer</Button> : !hasMintStyles ? null : owned ? <Button onClick={() => open(pack.id,true)}>Show Pack Styles</Button>
         : pending ? <Button to={'/request/' + pending.id}>Open Pack access request</Button>
         : pack.offerPaused ? <Badge color="gold">New claims paused</Badge>
         : included ? <Badge>Requires Maker access</Badge>
@@ -631,6 +670,7 @@ export function Player({ id, pinned, initialPack }) {
   const [modal, setModal] = useState('')
   const [busy, setBusy] = useState(false)
   if (!d || m.status !== 'Published') return <main className="wrap narrow"><Notice>This Maker is unavailable in Player. Open a published Maker.</Notice><Button to="/ac/templates">Templates</Button></main>
+  const offer = mintOffer(app.state,id,version.number)
   const empty = { version: version.number, licensed: false, run: 1, look: suggestedLook(d.parts), styles: {}, swatch: 'default', profile: { name: 'TINY Starfarer', description: d.description, world: d.world, tags: d.tags }, persona: d.persona, memory: d.memory, history: [], transparent: false, exportSize: 'Original size' }
   const session = saved || empty
   const completeKey = 'player-complete/' + id + (key === baseKey ? '' : '/v' + session.version) + '/' + session.run
@@ -679,7 +719,7 @@ export function Player({ id, pinned, initialPack }) {
   const exportOpts = session.exportSize === 'Standard size' ? { ...renderOpts, width: Math.min(d.width,800), height: Math.round(d.height * Math.min(d.width,800) / d.width) } : renderOpts
   async function complete() {
     if (!app.state.connected) { app.wallet(); return }
-    if (excluded || packIssue) return
+    if (excluded || packIssue || offer.issue) return
     setBusy(true)
     try {
       const canvas = document.createElement('canvas')
@@ -688,7 +728,7 @@ export function Player({ id, pinned, initialPack }) {
       if (!art) throw new Error('Preview is unavailable. Try exporting again.')
       const cover = await storeFile(art)
       const draft = {
-        ...session.profile, origin: 'Animacraft', makerId: id, makerVersion: session.version, cover,
+        ...session.profile, mintOfferRev:offer.revision, mintGift:offer.gift, origin: 'Animacraft', makerId: id, makerVersion: session.version, cover,
         creator: app.state.role, sourceCreator: m.owner, royalty: d.royalty, sourceRoyalty: d.sourceRoyalty,
         look: d.composable ? look : null, selections:look, styleRefs: session.styles, tint, tracks:d.parts, wardrobeDefinition:wardrobeDefinition(d), attachedPacks:[...new Set(usedPacks)], packQuote, packFee, persona: session.persona, memory: session.memory,
         completeFee: +d.completeFee, exportMode: session.exportSize,
@@ -749,6 +789,9 @@ export function Player({ id, pinned, initialPack }) {
     {modal === 'export' && app.state.connected && <Modal title="Final OC preview" label="PLAYER EXPORT" wide onClose={() => setModal('')}>
       <div className="split export-preview"><Composition look={look} {...renderOpts} /><div className="stack">
         <h3>{session.profile.name || 'Untitled OC'}</h3><Meta rows={[[ 'Maker',id ],['License',d.license],['Maker completion fee',currency(d.completeFee)],...(packQuote.length ? [['Pack completion fees',currency(packFee)]] : []),['Format','PNG + recipe JSON']]} />
+        <p>Your selected Maker appearance stays with this Soul. Included styles can be changed in its wardrobe.</p>
+        {offer.gift && <Notice>Mint includes one transferable Item with Style: {offer.product?.name} · {offer.style?.name}. It starts in this Soul’s wardrobe and can be returned to your wallet.</Notice>}
+        {offer.issue && <Notice variant="warning">{offer.issue}</Notice>}
         <Field label="Export size" value={session.exportSize} options={['Standard size','Original size']} onChange={v => set(s => { s.exportSize = v })} />
         <CheckField label="Transparent background" checked={session.transparent} onChange={v => set(s => { s.transparent = v })} />
         {changedSinceReview && <Notice>The editing preview differs from the saved request. Resume to see and sign the original OC, or stop that request to review these edits.</Notice>}
@@ -761,7 +804,7 @@ export function Player({ id, pinned, initialPack }) {
         <Button variant="outline" onClick={async () => { try { await exportPNG(session.profile.name || 'OC',look,exportOpts) } catch(e) { app.flash(e.message) } }}>Download PNG</Button>
         {done ? <><Button to={'/request/' + done.id}>Open completed Soul</Button><Button variant="outline" onClick={() => { set(s => { s.run++ }); setModal('') }}>Start another OC</Button></>
           : pending ? <Button to={'/request/' + pending.id}>Resume Player Complete</Button>
-          : <Button disabled={busy || excluded || !!packIssue || !session.profile.name.trim() || !session.persona.trim()} onClick={complete}>{busy ? 'Preparing…' : 'Player Complete'}</Button>}
+          : <Button disabled={busy || excluded || !!offer.issue || !!packIssue || !session.profile.name.trim() || !session.persona.trim()} onClick={complete}>{busy ? 'Preparing…' : 'Player Complete'}</Button>}
       </FormActions>
     </Modal>}
   </main>

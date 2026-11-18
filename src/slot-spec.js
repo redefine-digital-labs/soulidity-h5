@@ -7,7 +7,8 @@ export function slotPath(makerId, version, partKey) {
 export function slotCatalogData(state,maker,version) {
   const data=maker?.versions.find(v=>v.number===version)?.data
   if (!data) return null
-  const extensions=state.packs.filter(p=>p.makerId===maker.id && p.makerVersion===version && p.status==='Published' && p.extensionPart)
+  const reservations=(data.packSlotReservations || []).map(part => ({extensionPart:{...part,packId:part.packId || 'Reserved Pack slot'}}))
+  const extensions=reservations.concat(state.packs.filter(p=>p.makerId===maker.id && p.makerVersion===version && p.status==='Published' && p.extensionPart))
   if (!extensions.length) return data
   const parts=[...data.parts]
   for (const pack of extensions) {
