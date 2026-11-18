@@ -24,6 +24,16 @@
 
 **验收**　跨 OC 转装分别测试「卸下再取回」和「直接取回」两条路径，核对同一编号、同一款式、两个角色与钱包的互斥位置。Pack 转售分别测试「取回后挂牌」和「带装挂牌、撤单、取回、重挂」，核对买卖双方、赠品领取记录、锁定清单，以及买方不能二次领取。下方旧版截图保留作流程对照，最新 H5 实拍另行标记。
 
+## 完整 H5 实拍
+
+| 路线 | 桌面 | 手机视口 |
+| --- | --- | --- |
+| 同一件 Item 从 A 到 B | 付费取得停发后的固定款式，从 A 取回后装给 B。[实装](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/cross-oc/desktop-on-B.jpg) | 领取零价挂牌的装备，先验证不兼容，再采用规格穿上同一件。[实装](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/cross-oc/mobile-on-B.jpg) |
+| 取走 Pack 赠品后卖 Soul | 买赠品、取回并单独转卖，Soul 最终清单列出原赠品已取走。[成交](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/pack/round-1/06-buyer-delivery.jpg) | 免费 Pack 同样绑定 Soul。带装挂牌、撤回调整后重挂；卖家留下赠品，买家使用随 Soul 的款式。[买方核对](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/pack/round-2/07-buyer-pass.jpg) |
+| 工坊与发售 | 同一设计的不同 Style 可分别发行；定向赠送、免费认领、定价销售共用发行数量。[创作者工作台](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/workshop/01-creator-studio.png) | [查看两轮与工坊的全部截图](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/) |
+
+完整操作记录归档于 [H5 验收版本](https://github.com/redefine-digital-labs/soulidity-h5/tree/f2d3cccddea87576dbfb7ecf4925ac4f2c03b880/docs/item-custody)。链上模拟和主网状态单独记录。
+
 ## 从角色的目的开始
 
 | 我是谁／要做什么 | 从哪里开始 | 怎么操作与验收 |
