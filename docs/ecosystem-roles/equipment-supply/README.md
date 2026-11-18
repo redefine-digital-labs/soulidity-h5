@@ -32,7 +32,7 @@
 | 取走 Pack 赠品后卖 Soul | 买赠品、取回并单独转卖，Soul 最终清单列出原赠品已取走。[成交](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/pack/round-1/06-buyer-delivery.jpg) | 免费 Pack 同样绑定 Soul。带装挂牌、撤回调整后重挂；卖家留下赠品，买家使用随 Soul 的款式。[买方核对](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/pack/round-2/07-buyer-pass.jpg) |
 | 工坊与发售 | 同一设计的不同 Style 可分别发行；定向赠送、免费认领、定价销售共用发行数量。[创作者工作台](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/workshop/01-creator-studio.png) | [查看两轮与工坊的全部截图](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/item-custody/) |
 
-完整操作记录归档于 [H5 验收版本](https://github.com/redefine-digital-labs/soulidity-h5/tree/f2d3cccddea87576dbfb7ecf4925ac4f2c03b880/docs/item-custody)。链上模拟和主网状态单独记录。
+完整操作记录归档于 [H5 验收版本](https://github.com/redefine-digital-labs/soulidity-h5/tree/74163dbf14ac2ec4a3ec3db887a1ba9f0137fd58/docs/item-custody)。这次 H5 使用演示钱包。真实前端、Move VM 验收及主网发布条件见[产品与合约候选](https://github.com/redefine-digital-labs/soulidity-h5/blob/codex/equipment-product-contract-review-20261118/integration/README.md)。
 
 ## 从角色的目的开始
 
