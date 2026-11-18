@@ -54,14 +54,20 @@ export function defaultParts() {
     })),
   }))
 }
-export function makerDraft(id, name, width = 800, height = 800, starter = 'TINY layers') {
+export function makerDraft(id, name, width = 800, height = 800, starter = 'Character starter') {
+  const tiny = starter === 'TINY example'
+  const skeleton = [['background','Background'],['back-hair','Back Hair'],['skin-base','Skin & Base'],['outfit','Outfit'],['eyes','Eyes'],['mouth','Mouth'],['front-hair','Front Hair'],['accessory','Accessory']]
+  const parts = starter === 'Blank canvas' ? [] : skeleton.map(([key,name]) => ({
+    key,name,required:['skin-base','eyes'].includes(key),visible:true,wardrobeMode:'FIXED',capacity:1,defaultItem:key+'-default',
+    items:[{id:key+'-default',name:'Default',description:'',styles:[{id:'default',name:'Default',asset:'',visible:true}]}]
+  }))
   return {
-    id, name, width, height, description: 'Make your own archive courier in the Neon Archive.', world: 'Neon Archive', tags: 'oc, archive',
-    license: 'Personal use', parts: starter === 'Blank canvas' ? [] : defaultParts().map(part => ({...part,wardrobeMode:['body','gear'].includes(part.key) ? 'SLOT' : 'FIXED',capacity:1,defaultItem:part.items[0]?.id})),
+    id, name, width, height, description: tiny ? 'Make your own archive courier in the Neon Archive.' : '', world: tiny ? 'Neon Archive' : '', tags: tiny ? 'oc, archive' : '',
+    license: 'Personal use', parts: !tiny ? parts : defaultParts().map(part => ({...part,wardrobeMode:['body','gear'].includes(part.key) ? 'SLOT' : 'FIXED',capacity:1,defaultItem:part.items[0]?.id})),
     colors: [{ id: 'default', name: 'Original', value: '#77c7c2' }], rules: [],
-    composable: starter !== 'Blank canvas', explicitEquipment: true, itemAssetization: starter !== 'Blank canvas', accessFee: 0, completeFee: 0, royalty: 5, sourceRoyalty: 2, resaleRoyalty: 5,
-    persona: 'Curious, composed and warm. Preserve the authorship and context of every story.',
-    memory: 'First expedition through the Neon Archive.', draftAt: null,
+    composable: tiny, explicitEquipment: true, itemAssetization: tiny, accessFee: 0, completeFee: 0, royalty: 5, sourceRoyalty: 2, resaleRoyalty: 5,
+    persona: tiny ? 'Curious, composed and warm. Preserve the authorship and context of every story.' : '',
+    memory: tiny ? 'First expedition through the Neon Archive.' : '', draftAt: null,
   }
 }
 const signalStyle={id:'amber',label:'Amber signal',slot:'back-signal',asset:'./assets/wardrobe-demo/signal-amber.png'}
@@ -77,7 +83,7 @@ const signalPack={
 }
 
 export function initialState() {
-  const starter = makerDraft('MAKER-TINY', 'TINY man')
+  const starter = makerDraft('MAKER-TINY', 'TINY man', 800, 800, 'TINY example')
   starter.packSlotReservations = [clone(signalPack.extensionPart)]
   const sample = newSoul('SOUL-DEMO-TINY', {
     name: 'TINY Starfarer', description: 'An archive courier from the Neon Archive.', cover: ART.a,

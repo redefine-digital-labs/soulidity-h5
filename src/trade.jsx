@@ -21,7 +21,7 @@ export function BookmarkButton({ id, type }) {
 export function WardrobeDeliveryDetails({ delivery,presentation,historical = false }) {
   return <DeliveryInventory delivery={delivery} presentation={presentation} historical={historical}/>
 }
-export function TradeActions({ asset, type, prepareListing = false }) {
+export function TradeActions({ asset, type, prepareListing = false, wardrobeIntent = false }) {
   const app = useApp()
   const own = app.state.connected && asset.owner === app.state.role
   const label = typeLabel[type]
@@ -58,7 +58,7 @@ export function TradeActions({ asset, type, prepareListing = false }) {
     setError('')
     if (changed || pending || wardrobeItem) return
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
-    const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, marketRev: target.marketRev, split,
+    const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, ...(wardrobeIntent ? {wardrobeIntent:true} : {}), marketRev: target.marketRev, split,
       ...(type === 'soul' ? {sellerEarnings:sellerEarnings(app.state,target,split),assetSnapshot:reviewed.assetSnapshot} : {}),
       ...(reviewed.delivery ? { wardrobeDelivery:reviewed.delivery } : {}) }
     const title = op === 'buy' ? purchaseTitle : verbs[op] + ' ' + label
@@ -70,10 +70,10 @@ export function TradeActions({ asset, type, prepareListing = false }) {
     : null
   return <>
     <div className="stack trade-controls">
-      {listed && <Row><Badge color="gold">Listed</Badge><strong>{currency(asset.price)}</strong></Row>}
+      {listed && !wardrobeIntent && <Row><Badge color="gold">Listed</Badge><strong>{currency(asset.price)}</strong></Row>}
       {pending && <Button to={'/request/' + pending.id}>Resume market request</Button>}
       {!pending && ((type === 'collection' && !asset.tradable) ? <small className="muted">Permanently bound right</small>
-        : own ? <Row>{listed ? <><Button variant="gold" onClick={() => choose('reprice')}>Change price</Button><Button variant="outline" onClick={() => choose('delist')}>Delist</Button></>
+        : own ? <Row>{listed ? wardrobeIntent ? <Button onClick={() => choose('delist')}>{asset.original ? 'Delist to change outfit' : 'Delist and continue setup'}</Button> : <><Button variant="gold" onClick={() => choose('reprice')}>Change price</Button><Button variant="outline" onClick={() => choose('delist')}>Delist</Button></>
         : <Button variant="gold" onClick={() => choose('list')}><PriceIcon size={15}/> List {label}</Button>}</Row>
         : listed && <Button variant="gold" onClick={() => app.state.connected ? choose('buy') : app.wallet()}>{purchaseTitle} <ArrowRight size={15}/></Button>)}
     </div>

@@ -13,6 +13,7 @@ import { Creation, CollectionDetail, stages } from './creation'
 import { MySouls, SoulDetail, Wardrobe, Market, ItemDetail } from './soulidity'
 import { Navbar } from './vendor/soulidity-navbar'
 import { FlowBar } from './vendor/flow-bar'
+import { ItemStart } from './item-start'
 import { ItemProduct, ItemStudio, PackOffer, WardrobeSetup } from './equipment-ui'
 
 import { equipmentSlots, isPaidPack, soulPackCompatible, soulPackPass } from './equipment'
@@ -136,7 +137,7 @@ function App() {
   const app = { state, route, nav, update, act, flash, request, readState, wallet: () => setModal('wallet') }
   const ac = {
     templates: id === 'releases' ? <PublishedReleases /> : <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra + '/' + state.role} id={id} pinned={extra} />,
-    player: <Player key={id + '/' + extra + '/' + detail} id={id} pinned={extra} initialPack={detail} />, slots:<SlotDirectory key={route} id={id} version={extra} partKey={detail}/>, items:<ItemStudio key={route} id={id} pinned={extra} slotKey={detail} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} targetId={extra} />, docs: <Resource page="ac-docs" />,
+    player: <Player key={id + '/' + extra + '/' + detail} id={id} pinned={extra} initialPack={detail} />, slots:<SlotDirectory key={route} id={id} version={extra} partKey={detail}/>, items:(!id || ['public','character'].includes(id)) ? <ItemStart key={route} mode={id}/> : <ItemStudio key={route} id={id} pinned={extra} slotKey={detail} characterId={route.split('/')[6]} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} targetId={extra} />, docs: <Resource page="ac-docs" />,
   }
   const so = {
     home: <Home />, market: <Market section={id} packId={extra} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} packId={detail} />,
@@ -335,6 +336,12 @@ function resultLinks(record, state) {
       ]
     }
     return [['View Soul','/so/soul/' + r.soulId],...(record.payload.uploadedWardrobe ? [['Open Wardrobe','/so/wardrobe/' + r.soulId]] : []),['My Souls','/so/mine'],['Return to original page',record.returnTo]]
+  }
+  if (record.payload.wardrobeIntent && ['delist','buy'].includes(record.kind) && r.assetId) {
+    const soul = state.souls.find(s => s.id === r.assetId)
+    if (soul && soul.owner === record.actor && soul.price == null) return [
+      [soul.original ? 'Open Wardrobe' : 'Continue wardrobe setup',(soul.original ? '/so/wardrobe/' : '/so/wardrobe-setup/') + soul.id],
+      ['Manage Soul','/so/soul/' + soul.id],['My Souls','/so/mine']]
   }
   if (record.kind === 'buy' && r.delivery === 'soul') return [...packLinks,['Manage Soul','/so/soul/' + r.assetId],['My Souls','/so/mine'],...(r.wardrobeDelivery ? [['Open Wardrobe','/so/wardrobe/' + r.assetId]] : [])]
   if (r.assetId) return [...packLinks,['View ' + (r.delivery === 'collection' ? 'Collection Right' : 'asset'), '/so/' + (record.payload.type === 'collection' ? 'collection' : record.payload.type) + '/' + r.assetId], ['My Souls','/so/mine']]

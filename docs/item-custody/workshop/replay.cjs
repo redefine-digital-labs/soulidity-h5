@@ -51,7 +51,9 @@ async function main() {
     await button('New Maker').waitFor()
     await shot('01-creator-studio')
     await button('New Item').click()
-    await field('Target wardrobe Part').selectOption('gear')
+    await button('Browse public slots').click()
+    await button('Create Item for this slot').click()
+    assert.equal(await field('Target wardrobe Part').inputValue(),'gear')
     await field('Product type').selectOption('External Item')
     for(const [key,label] of [['b','Phantom scope'],['c','Expedition visor']]) {
       await field('New Product style label').fill(label)

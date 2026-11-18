@@ -1,10 +1,13 @@
+import { matchingSlot, visibleCharacters } from './item-start'
+import { referenceStyle } from './slot-spec'
+import { TradeActions } from './trade'
 import { issuanceIssue, remainingSupply, validSupplyCap } from './item-issuance'
 import React, { useState } from 'react'
 import { packGiftDetail, packGiftIssue, packGiftReceipt } from './pack-contents'
 import { ArrowRight, Box, Layers, Package, Plus } from 'lucide-react'
 import { ART, activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
-import { definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
-import { getFile, readLayer } from './files'
+import { equipmentSlots, definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
+import { download, getFile, readLayer } from './files'
 import { canAuthorSlot, slotCatalogData, slotPath } from './slot-spec'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, useApp } from './ui'
 
@@ -126,7 +129,7 @@ export function WardrobeSetup({ id }) {
   const can = soul && app.state.connected && soul.owner === app.state.role
   const key = 'wardrobe-setup/' + id
   const draftKey = app.state.role + '/' + key
-  const value = app.state.drafts[draftKey]
+  const value = app.state.drafts[draftKey] || (id === 'SOUL-WAYFINDER' ? wayfinderLayers() : undefined)
   const pending = activeRequest(app.state,key)
   const [review,setReview] = useState(false)
   if (!soul) return <main className="wrap narrow"><Notice>Soul unavailable.</Notice><Button to="/so/mine">My Souls</Button></main>
@@ -135,17 +138,17 @@ export function WardrobeSetup({ id }) {
     <PageTitle title="Set up wardrobe" label="SOULIDITY · UPLOADED ARTWORK" subtitle={soul.name + ' · ' + soul.id} />
     {!can ? <Notice>Connect the current owner's wallet to configure the wardrobe. <button className="text-button" onClick={app.wallet}>Switch demo wallet</button></Notice>
       : soul.original ? <Notice variant="success">This Soul has a wardrobe. <Link to={'/so/wardrobe/' + id}>{soul.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Link></Notice>
-      : soul.price !== null ? <Notice variant="warning">Delist this Soul before setting up equipment. <Link to={'/so/soul/' + id}>Return to listing controls</Link></Notice>
+
       : <>
-        <Notice>As the owner, choose which Parts accept Items. Confirming permanently opens this Soul’s wardrobe. The original cover stays available.</Notice>
+        <Notice>{soul.price != null ? 'Prepare your layers while listed. Your listing stays exactly as offered until you delist and confirm setup.' : 'Choose the Parts that accept Items. Confirming permanently opens this Soul’s wardrobe.'}</Notice>
         <section className="panel stack">
           {pending && <Notice>Resume uses the reviewed setup. Stop the original request from Saved requests before editing it.</Notice>}
           <fieldset disabled={!!pending}><LayerSetup value={value} originalCover={soul.cover} allowSample={id === 'SOUL-WAYFINDER'} onChange={v => app.act(s => { s.drafts[draftKey] = v })} /></fieldset>
           <FormActions onBack={() => app.nav('/so/soul/' + id)} back="Save and exit">
-            {pending ? <Button to={'/request/' + pending.id}>Resume wardrobe setup</Button> : <Button disabled={!layeredReady(value)} onClick={() => setReview(true)}>Review wardrobe setup</Button>}
+            {soul.price != null ? <TradeActions type="soul" asset={soul} wardrobeIntent/> : pending ? <Button to={'/request/' + pending.id}>Resume wardrobe setup</Button> : <Button disabled={!layeredReady(value)} onClick={() => setReview(true)}>Review wardrobe setup</Button>}
           </FormActions></section>
       </>}
-    {review && <Modal title="Review uploaded wardrobe" label="SAME SOUL" onClose={() => setReview(false)}>
+    {review && can && soul.price == null && !soul.original && <Modal title="Review uploaded wardrobe" label="SAME SOUL" onClose={() => setReview(false)}>
       <Notice variant="warning">Once confirmed, Wardrobe stays enabled for this Soul. The owner can change or remove equipment at any time while it is unlisted.</Notice>
       <Meta rows={[[ 'Soul ID',soul.id ],['Original cover','Retained'],['Canvas',value.width + ' × ' + value.height],['Equipment Parts',value.parts.filter(p => isSlot(p,value)).map(p => p.name).join(', ')] ]}/>
       <FormActions onBack={() => setReview(false)}><Button onClick={() => app.request({key,kind:'enableWardrobe',title:'Set up wardrobe',
@@ -155,7 +158,7 @@ export function WardrobeSetup({ id }) {
 }
 
 const itemDraft = { type:'Base Item',slot:'',baseItem:'',name:'',description:'',styles:[],swatches:[] }
-export function ItemStudio({ id, pinned, slotKey }) {
+export function ItemStudio({ id, pinned, slotKey, characterId }) {
   const app = useApp()
   const [makerId,setMaker] = useState(id || 'MAKER-TINY')
   const [version,setVersion] = useState(/^v\d+$/.test(pinned || '') ? pinned.slice(1) : '')
@@ -191,8 +194,18 @@ export function ItemStudio({ id, pinned, slotKey }) {
   const preview = styles.find(style => style.id === previewStyle) || styles.at(-1)
   const fullPreview = target?.maker.status === 'Published' || s.connected && s.souls.some(soul =>
     soul.owner === s.role && soul.makerId === makerId && soul.makerVersion === release)
-  const previewParts = preview && part ? (fullPreview ? data.parts.filter(p => !p.packId || p.key === part.key) : [part]).map(p => p.key !== part.key ? p :
-    {...p,visible:true,items:[{id:'draft-equipment',styles:[preview]}]}) : []
+  const character = part && visibleCharacters(s).find(soul=>soul.id===characterId && matchingSlot(soul,{makerId,version:release,part}))
+  const localKey = character ? matchingSlot(character,{makerId,version:release,part}) : part?.key
+  const reference = referenceStyle(part)
+  const artwork = preview || reference
+  const ownedCharacter = character && s.connected && character.owner === s.role
+  const portraitData = character && makerRelease(s,character.makerId,character.makerVersion)?.data
+  const displayParts = ownedCharacter ? equipmentSlots(character.tracks || character.wardrobeDefinition.parts,character.wardrobeDefinition)
+    : portraitData ? portraitData.parts.filter(p=>p.visible!==false).map(p=>({...p,items:p.items.map(i=>({...i,styles:i.styles.filter(publicStyle)}))}))
+    : fullPreview && data ? data.parts : part ? [part] : []
+  if (ownedCharacter && part?.packId && !displayParts.some(p=>p.key===localKey)) displayParts.push(part)
+  const previewParts = artwork && part ? displayParts.filter(p=>!p.packId || p.key===localKey).map(p=>p.key!==localKey ? p :
+    {...p,visible:true,items:[{id:'draft-equipment',styles:[artwork]}]}) : []
   const changed = review && (review.key !== key || review.draft !== JSON.stringify(d) || !valid)
   function publishItem() {
     const latest = app.readState()
@@ -211,8 +224,8 @@ export function ItemStudio({ id, pinned, slotKey }) {
     <PageTitle title="Item Studio" label="COMPOSABLE ITEMS" subtitle="Choose a Wardrobe Slot, upload matching artwork and publish directly from your wallet." />
     <section className="panel stack"><Row><Badge color="teal">1 · Compatibility</Badge><strong>Wardrobe source and release</strong></Row>
       <div className="fields two">
-        <Field label="Wardrobe source" value={source ? makerId : ''} options={[[ '', 'Choose a source' ],...sources.map(({maker,versions}) => [maker.id,versions.at(-1).data.name])]} onChange={v => {setMaker(v);setVersion('')}} />
-        <Field label="Maker release" value={String(release || '')} options={source?.versions.map(v => [v.number,'V' + v.number]) || []} onChange={setVersion} />
+        <Field label="Wardrobe source" disabled={!!pinnedPart} value={source ? makerId : ''} options={[[ '', 'Choose a source' ],...sources.map(({maker,versions}) => [maker.id,versions.at(-1).data.name])]} onChange={v => {setMaker(v);setVersion('')}} />
+        <Field label="Maker release" disabled={!!pinnedPart} value={String(release || '')} options={source?.versions.map(v => [v.number,'V' + v.number]) || []} onChange={setVersion} />
       </div>
       {data && <Meta rows={[[ 'Source',makerId + ' · V' + release ],['Canvas',data.width + ' × ' + data.height],['Slot Parts',parts.map(p => p.name).join(', ') || 'None']]} />}
       {!s.connected && <Button onClick={app.wallet}>Connect demo wallet</Button>}
@@ -247,8 +260,9 @@ export function ItemStudio({ id, pinned, slotKey }) {
           payload:{ ...d,supplyCap,makerId,makerVersion:release,slot:part.key,styles,canvas:{width:data.width,height:data.height} } })}>Review Item Product</Button>}
       </section>
       <section className="panel stack">
-        {preview && part && <div className="stack"><h2>{fullPreview ? 'Try on this release' : 'Equipment layer preview'}</h2>
-          <div className="layer-preview"><Composition parts={previewParts} look={{...starterSelection(previewParts),[part.key]:'draft-equipment'}}
+        {artwork && part && <div className="stack"><h2>{character ? 'Try on '+character.name : fullPreview ? 'Try on this release' : 'Equipment layer preview'}</h2>
+          {reference && <button type="button" className="text-button" onClick={async()=>{try{download(part.key+'-reference.png',await getFile(reference.asset))}catch(e){app.flash(e.message)}}}>Download reference PNG</button>}
+          <div className="layer-preview"><Composition parts={previewParts} look={{...starterSelection(previewParts),...(ownedCharacter ? character.equipment : {}),[localKey]:'draft-equipment'}} styles={{...(ownedCharacter ? character.equippedStyles : {}),[localKey]:artwork.id}}
             width={data.width} height={data.height} label="Equipment artwork preview"/></div>
           {styles.length > 1 && <Field label="Preview style" value={preview.id} options={styles.map(style => [style.id,style.name])} onChange={setPreviewStyle}/>}
         </div>}

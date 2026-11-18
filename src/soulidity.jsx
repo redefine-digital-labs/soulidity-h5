@@ -11,9 +11,10 @@ import { validatePersonaSpriteDraft } from './vendor/persona-sprite'
 import { assetRoute, BookmarkButton, TradeActions, typeLabel } from './trade'
 import { LoadoutContext } from './loadout-adapter'
 import { EquipmentBoard } from './equipment-board'
+import { workshopPath } from './item-start'
 import { adoptSlot, publicSlotSpecs, referenceStyle, shareSlot, slotPath } from './slot-spec'
 import { RecoveryBackup } from './main'
-import { requestMakerAccess } from './equipment-ui'
+import { requestMakerAccess, wayfinderLayers } from './equipment-ui'
 import { packGiftReceipt } from './pack-contents'
 import { equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, slotItemPartMatches, packStyles, packUsableOnSoul, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches } from './equipment'
 
@@ -337,7 +338,7 @@ export function SoulDetail({ id, section, packId }) {
         <div className="panel compact stack"><Row><Layers size={17}/><h3>Wardrobe &amp; equipment</h3><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Wardrobe not enabled'}</Badge></Row>
           {s.original ? <><p className="muted">{s.wardrobeSource==='Uploaded layers'?'The owner enabled these equipment slots for this uploaded Soul.':'Its Maker release defines the equipment slots.'} Wardrobe stays enabled for the life of this Soul.</p><Link to={wardrobePath}>{owner ? 'Manage Showcase' : 'View Wardrobe status'}</Link></>
             : <><p className="muted">The owner can open this Soul’s wardrobe by adding an aligned base and at least one equipment slot. Activation is permanent.</p>
-              {owner ? s.price !== null ? <Notice>Delist this Soul above to enable wardrobe setup.</Notice> : <Button variant="outline" to={'/so/wardrobe-setup/' + s.id}>Set up equipment layers</Button>
+              {owner ? s.price !== null ? <Button variant="outline" to={wardrobePath}>Preview wardrobe setup</Button> : <Button variant="outline" to={'/so/wardrobe-setup/' + s.id}>Set up equipment layers</Button>
                 : s.price !== null ? <p className="muted">This Soul has no wardrobe. Its new holder can set one up after purchase.</p> : <Button variant="outline" onClick={app.wallet}>Connect current owner</Button>}</>}
         </div>
       </>}
@@ -348,12 +349,14 @@ export function SoulDetail({ id, section, packId }) {
           <Meta rows={[[ 'Bound Maker release',s.makerId + ' · V' + s.makerVersion ],['Equipment revision',s.revision],['Status',s.price === null ? 'Held by current owner' : 'Listed · equipment read-only']]} />
           <p>Wardrobe, the original artwork and the bound release stay with this Soul. The current owner can change or remove individual selections and keep private saved looks.</p>
           {latestVersion > s.makerVersion && <p>The Maker has published V{latestVersion}. This Soul continues using its V{s.makerVersion} Parts, compatible equipment and access rules.</p>}
-        </> : <p>Add aligned PNGs for fixed layers and at least one equipment slot to enable Wardrobe for this same Soul. Confirmed enablement is permanent.</p>}
-        {owner ? s.original ? <Button to={'/so/wardrobe/' + s.id}>{s.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Button>
-          : s.price === null ? <Button to={'/so/wardrobe-setup/' + s.id}>Set up wardrobe</Button>
-          : <Notice>Use Delist above to enable setup.</Notice>
-          : <><Notice>{s.price === null ? 'The current owner can set up or use this Wardrobe.' : 'Buy this Soul to become its current holder and manage its Wardrobe.'}</Notice>
-            <Button variant="outline" onClick={app.wallet}>Switch demo wallet</Button></>}
+        </> : <>
+          {s.id === 'SOUL-WAYFINDER' && <ListedWardrobePreview data={wayfinderLayers()} example />}
+          <p>{s.price != null ? 'The current listing includes the original artwork. Wardrobe can be enabled permanently after the sale or after the owner delists.' : 'Keep the original artwork and add equipment slots to this Soul.'}</p>
+        </>}
+        {owner && (s.original ? <Button to={'/so/wardrobe/' + s.id}>{s.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Button>
+          : <Button to={'/so/wardrobe-setup/' + s.id}>{s.price == null ? 'Set up wardrobe' : 'Prepare wardrobe setup'}</Button>)}
+        {s.price != null && (!owner || !s.original) && <TradeActions asset={s} type="soul" wardrobeIntent/>}
+        {!owner && s.price == null && <Button variant="outline" onClick={app.wallet}>Connect current owner</Button>}
         {s.original && (owner || s.price != null) && <section className="panel compact stack" aria-label="Public Showcase">
           <Row><h3>Public Showcase</h3>{showcaseBadge}</Row>
           {owner ? <>
@@ -374,7 +377,7 @@ export function SoulDetail({ id, section, packId }) {
     </section>
   </main>
 }
-function ListedWardrobePreview({ data }) {
+function ListedWardrobePreview({ data, example = false }) {
   const parts = data.parts.filter(part => part.visible !== false).map(part => ({
     ...part, items: part.items.map(item => ({ ...item, styles: item.styles.filter(publicStyle) })).filter(item => item.styles.length),
   }))
@@ -393,23 +396,23 @@ function ListedWardrobePreview({ data }) {
   const styles = {}
   for (const track of tracks) {
     const pick = picks[track.key]
-    look[track.key] = pick?.item || (track.key === track.partKey || !track.equipment
+    look[track.key] = example && track.equipment && !pick ? 'none' : pick?.item || (track.key === track.partKey || !track.equipment
       ? track.items.find(item => item.id === track.defaultItem)?.id || track.items[0]?.id || 'none' : 'none')
     if (pick) styles[track.key] = pick.style
   }
   return <div className="split align-start">
     <Composition look={look} parts={tracks} styles={styles} width={data.width} height={data.height} label="Public Showcase try-on" />
     <div className="stack">
-      <h3>Try on published styles</h3>
-      <p className="muted">This preview uses styles from the bound Maker release. Your choices stay here and do not change the Soul or its owner’s equipment.</p>
-      <Field label="Preview slot" value={slot.key} options={slots.map(part => [part.key,part.name])} onChange={setSlotKey} />
+      <h3>{example ? 'Try a signal on Wayfinder' : 'Try on published styles'}</h3>
+      <p className="muted">{example ? 'Try the sample overlays on the original cover. These examples are not included in the listing.' : 'This preview uses styles from the bound Maker release. Your choices stay here and do not change the Soul or its owner’s equipment.'}</p>
+      {example ? <Row>{[{label:'Original cover'},...options].map(option => <Button key={option.label} size="sm" aria-pressed={selected?.key===option.key} variant={selected?.key===option.key?'primary':'outline'} onClick={()=>setPicks({...picks,[slot.key]:option.key ? option : null})}>{option.label}</Button>)}</Row> : <><Field label="Preview slot" value={slot.key} options={slots.map(part => [part.key,part.name])} onChange={setSlotKey} />
       <Field label="Preview style" value={selected?.key || ''} options={[[ '', 'Maker default' ],...options.map(option => [option.key,option.label])]}
         onChange={key => {
           const next = options.find(option => option.key === key)
           if (next && selectionExcluded(data,{ ...look,[slot.key]:next.item })) return
           setPicks({ ...picks,[slot.key]:next })
-        }} />
-      <p aria-live="polite">{selected ? 'Try-on · ' + selected.label : 'Preview · Maker default'}</p>
+        }} /></>}
+      <p aria-live="polite">{selected ? 'Try-on · ' + selected.label : (example ? 'Preview · Original cover' : 'Preview · Maker default')}</p>
     </div>
   </div>
 }
@@ -600,7 +603,7 @@ export function Wardrobe({ id, initialPack }) {
   if (!owner || !s.original) return <main className="wrap narrow">
     <Back to={detail}>Soul details</Back><PageTitle title="Wardrobe" subtitle={s.name}/>
     {!owner ? <><Notice>Connect the current owner to view or change equipped appearance.</Notice><Button onClick={app.wallet}>Switch demo wallet</Button></>
-      : s.price != null ? <Notice>Delist this Soul before setting up equipment. <Link to={detail}>Return to listing controls</Link></Notice>
+      : s.price != null ? <Button to={detail+'/wardrobe'}>Preview wardrobe setup</Button>
       : <><Notice>Add aligned source PNGs and choose equipment Slots for this Soul.</Notice><Button to={'/so/wardrobe-setup/' + id}>Set up wardrobe</Button></>}
   </main>
   return <WardrobeControls key={s.id + '/' + s.epoch + '/' + initialPack} soul={s} initialPack={initialPack}/>
@@ -631,7 +634,7 @@ function WardrobeSlotSpecification({soul,track,tracks,locked}) {
     setReview('')
   }
   return <section className="stack slot-specification" aria-label="Selected slot specification">
-    <Row><Button size="sm" variant="outline" to={slotPath(soul.makerId,soul.makerVersion,localKey)}>View slot specification</Button>
+    <Row><Button size="sm" to={workshopPath(adopted?.makerId || soul.makerId,adopted?.version || soul.makerVersion,adopted?.partKey || localKey,soul.id)}>Create Item for this slot</Button><Button size="sm" variant="outline" to={slotPath(soul.makerId,soul.makerVersion,localKey)}>View slot specification</Button>
       {adopted && <Button size="sm" variant="outline" to={slotPath(adopted.makerId,adopted.version,adopted.partKey)}>View adopted specification</Button>}
       {isPrivate && !shared && <Button size="sm" variant="outline" disabled={locked} onClick={()=>setReview('share')}>Share slot specification</Button>}
       {isPrivate && !adopted && <Button size="sm" variant="outline" disabled={locked} onClick={()=>setReview('adopt')}>Adopt a public specification</Button>}</Row>
@@ -919,7 +922,7 @@ function WardrobeControls({ soul, initialPack }) {
                   aria-label={'Try on ' + item.name + (item.styles.length > 1 ? ' · ' + style.name : '')}
                   onClick={() => select(track.key,item.id,null,style.id)}>
                   <Art src={style.asset} alt=""/><span>{item.name}{item.styles.length > 1 ? ' · ' + style.name : ''}</span>
-                  <small>{item.pack ? 'Pack' : 'Maker'} · Included Style</small>
+                  <small>{item.pack ? 'Pack' : soul.wardrobeSource === 'Uploaded layers' ? 'Soul' : 'Maker'} · Included Style</small>
                 </button>))}</div>
             {visibleSelection && !visibleSelection.instance && makerColors.length > 0 &&
               <Field label="Preview color" value={selection.tints[track.key] || ''} options={[[ '','Original' ],...makerColors.map(c => [c.value,c.name])]}

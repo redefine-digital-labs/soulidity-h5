@@ -18,7 +18,7 @@ export function MakerLibrary() {
   const [dialog, setDialog] = useState('')
   const [name, setName] = useState('')
   const [canvas, setCanvas] = useState('800 × 800')
-  const [starter, setStarter] = useState('TINY layers')
+  const [starter, setStarter] = useState('Character starter')
   const makers = app.state.connected ? app.state.makers.filter(m => m.owner === app.state.role) : []
   function create(e) {
     e.preventDefault()
@@ -34,16 +34,16 @@ export function MakerLibrary() {
     <PageTitle label="CREATOR WORKSPACE" title="Creator Studio" subtitle="Create character Makers and equipment Items for published slots."
       action={<Row><Button variant="outline" onClick={() => app.state.connected ? setDialog('recovery') : app.wallet()}>Draft Recovery</Button><Button onClick={() => app.state.connected ? setDialog('new') : app.wallet()}><Plus size={16}/> New Maker</Button><Button to="/ac/items"><Plus size={16}/> New Item</Button></Row>} />
     <section className="panel stack library"><div><span className="eyebrow">LIBRARY</span><h2>OC Maker Library</h2></div>
-      <div className="tiles">{makers.map(m => <Tile key={m.id} title={m.draft.name} subtitle={m.draft.description} src={m.draft.cover || ART.a} badge={m.status}>
+      <div className="tiles">{makers.map(m => <Tile key={m.id} title={m.draft.name} subtitle={m.draft.description} src={m.draft.cover || (m.id === 'MAKER-TINY' ? ART.a : undefined)} badge={m.status}>
         <Button size="sm" variant="outline" to={m.versions.length ? '/ac/player/' + m.id : '/ac/maker/' + m.id}>Preview</Button>
         <Button size="sm" variant="outline" to={'/ac/maker/' + m.id + '/manage'}>Manage</Button>
         <Button size="sm" variant="teal" to={'/ac/maker/' + m.id}>Edit</Button></Tile>)}</div>
       {!makers.length && <Notice>There are no Makers in this wallet. Start a Maker or switch to Maker Creator to open the TINY source.</Notice>}
     </section>
     {dialog === 'new' && <Modal title="OC Maker Registration" onClose={() => setDialog('')}>
-      <form className="stack" onSubmit={create}><Field label="OC Maker Name" value={name} onChange={setName} required maxLength={72} placeholder="Example: TINY Archive Maker"/>
+      <form className="stack" onSubmit={create}><Field label="OC Maker Name" value={name} onChange={setName} required maxLength={72} placeholder="Example: Starlit Daily OC"/>
         <Field label="Canvas size" value={canvas} onChange={setCanvas} options={['800 × 800','1024 × 1024','800 × 1000']} />
-        <Field label="Starting structure" value={starter} onChange={setStarter} options={['TINY layers','Blank canvas']} />
+        <Field label="Maker template" hint={starter === 'Blank canvas' ? 'Start with no parts and add your own artwork.' : 'Eight editable character parts in layer order. Add your own artwork, then choose which parts accept equipment.'} value={starter} onChange={setStarter} options={['Character starter','Blank canvas']} />
         <FormActions onBack={() => setDialog('')} back="Cancel"><Button type="submit" disabled={!name.trim()}>Create OC Maker</Button></FormActions></form>
     </Modal>}
     {dialog === 'recovery' && <Modal title="Draft Recovery" label="THIS BROWSER" onClose={() => setDialog('')}>
@@ -570,7 +570,7 @@ export function PlayerBrowser() {
     <section className="panel stack"><PageTitle title="OC Maker Library" label="TEMPLATES" subtitle="Browse the published Makers and check their licenses in Player." action={<Button to="/ac/studio">Creator Studio <ArrowRight size={15}/></Button>} />
       <div className="tiles">{published.map(m => {
         const data = m.versions.at(-1).data
-        return <Tile key={m.id} title={data.name} subtitle={data.description} src={data.cover || ART.a} badge={'Published · V' + m.versions.length}
+        return <Tile key={m.id} title={data.name} subtitle={data.description} src={data.cover || (m.id === 'MAKER-TINY' ? ART.a : undefined)} badge={'Published · V' + m.versions.length}
           to={'/ac/player/' + m.id}><span className="muted">{data.license}</span><Button size="sm" to={'/ac/player/' + m.id}>Open Player <ArrowRight size={14}/></Button></Tile>
       })}</div>{!published.length && <Notice>No published Makers match this search.</Notice>}</section>
     <section className="panel stack"><Row><div><span className="eyebrow">DEMO RUNTIME</span><h3>Animacraft and Soulidity</h3></div><span className="spacer"/><Button variant="outline" to="/so/home">Explore Soulidity <ArrowRight size={15}/></Button></Row>
@@ -671,7 +671,7 @@ export function Player({ id, pinned, initialPack }) {
   const [busy, setBusy] = useState(false)
   if (!d || m.status !== 'Published') return <main className="wrap narrow"><Notice>This Maker is unavailable in Player. Open a published Maker.</Notice><Button to="/ac/templates">Templates</Button></main>
   const offer = mintOffer(app.state,id,version.number)
-  const empty = { version: version.number, licensed: false, run: 1, look: suggestedLook(d.parts), styles: {}, swatch: 'default', profile: { name: 'TINY Starfarer', description: d.description, world: d.world, tags: d.tags }, persona: d.persona, memory: d.memory, history: [], transparent: false, exportSize: 'Original size' }
+  const empty = { version: version.number, licensed: false, run: 1, look: suggestedLook(d.parts), styles: {}, swatch: 'default', profile: { name: id === 'MAKER-TINY' ? 'TINY Starfarer' : d.name, description: d.description, world: d.world, tags: d.tags }, persona: d.persona, memory: d.memory, history: [], transparent: false, exportSize: 'Original size' }
   const session = saved || empty
   const completeKey = 'player-complete/' + id + (key === baseKey ? '' : '/v' + session.version) + '/' + session.run
   const pending = activeRequest(app.state,completeKey)
@@ -746,6 +746,7 @@ export function Player({ id, pinned, initialPack }) {
       <div className="player-grid">
         <div className="player-canvas stack"><Row><Badge color="teal">Live OC preview</Badge><small>{d.width} × {d.height}</small></Row>
           <Composition look={look} {...renderOpts} label="Player character preview" />
+          {track && canAuthorSlot(app.state,m,version.number,track.key) && <Button variant="outline" to={'/ac/items/'+id+'/v'+version.number+'/'+track.key}>Create Item for this slot</Button>}
           {excluded && <Notice variant="warning">The selection conflicts with a Maker rule. Change one of the selected items before completing.</Notice>}
           <Row><Button size="sm" variant="outline" disabled={!session.history.length} onClick={() => set(s => Object.assign(s,s.history.pop()))}><RotateCcw size={14}/> Undo</Button>
             <Button size="sm" variant="outline" disabled={!app.state.connected || !session.licensed || defaultExcluded} onClick={() => set(s => Object.assign(s, { look: suggestedLook(d.parts), styles: {}, history: [] }))}>Reset selection</Button>

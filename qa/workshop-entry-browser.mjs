@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
+import {chromium} from 'playwright'
+const origin=process.argv[2] || 'http://127.0.0.1:8979/'
+const out=process.argv[3] || '/tmp/wardrobe-workshop-entry'
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
+try {
+  for (const mobile of [false,true]) {
+    const context=await browser.newContext({viewport:{width:mobile?390:1440,height:mobile?844:960}})
+    const page=await context.newPage()
+    page.setDefaultTimeout(5000)
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    const go=route=>page.goto(origin+'#'+route)
+    const b=(name,scope=page)=>scope.getByRole('button',{name,exact:true}).first()
+    const click=(name,scope)=>b(name,scope).click()
+    const role=async name=>{await page.locator('.wallet-button').click(); await page.getByRole('dialog').getByRole('button',{name:new RegExp(name)}).click()}
+    const ledger=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ac-so-journey-v1')))
+    const way=async()=>(await ledger()).souls.find(s=>s.id==='SOUL-WAYFINDER')
+    const shot=async name=>{assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-'+name+'.jpg',type:'jpeg',quality:84})}
+    const settle=async(label,n=1)=>{await page.waitForURL('**/#/request/**');for(let i=0;i<n;i++)await click('Approve and continue');await page.getByRole('heading',{name:label+' · Success',exact:true}).waitFor()}
+    await go('/ac/studio'); await role('Maker Creator'); await click('New Maker')
+    await page.getByLabel('OC Maker Name').fill('My own character')
+    await page.getByLabel('Maker template').selectOption(mobile?'Blank canvas':'Character starter')
+    await click('Create OC Maker')
+    await page.waitForURL('**/#/ac/maker/**')
+    const draft=(await ledger()).makers[0].draft
+    assert.equal(draft.parts.length,mobile?0:8);assert.equal(draft.world,'');assert.equal(draft.composable,false)
+    await go('/so/soul/SOUL-WAYFINDER/wardrobe')
+    if(mobile)await role('Market Buyer')
+    await click('Amber signal');await page.getByText('Try-on · Amber signal',{exact:true}).waitFor()
+    assert.equal((await way()).price,12);assert(!(await way()).original)
+    await b('Amber signal').scrollIntoViewIfNeeded(); await shot('try-on')
+    if(mobile){
+      await click('Buy Soul',page.locator('section').filter({has:page.getByRole('heading',{name:'Try a signal on Wayfinder'})}).last())
+      await click('Prepare purchase request');await settle('Buy Soul')
+    }else{
+      await click('Prepare wardrobe setup');await b('Delist and continue setup').waitFor()
+      assert.equal(await b('Review wardrobe setup').count(),0)
+      await click('Delist and continue setup');await click('Cancel')
+      assert.equal((await way()).price,12)
+      await click('Delist and continue setup');await click('Continue to wallet review');await settle('Delist Soul')
+    }
+    await click('Continue wardrobe setup'); await click('Review wardrobe setup');await click('Create Soul equipment');await settle('Set up wardrobe',2)
+    await click('Open Wardrobe');await page.waitForURL('**/#/so/wardrobe/**');await page.getByRole('button',{name:/^(Try on )?Amber signal/}).first().click();await click('Wear and save')
+    await click('Continue to wallet review')
+    await page.waitForURL('**/#/request/**');await click('Approve and continue')
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ac-so-journey-v1')).souls.find(s=>s.id==='SOUL-WAYFINDER').equipment.signal==='amber')
+    assert.equal((await way()).owner,mobile?'buyer':'creator')
+    await go('/so/wardrobe/SOUL-WAYFINDER');await click('Create Item for this slot')
+    await page.getByRole('heading',{name:'Try on TINY Wayfinder'}).waitFor();assert.equal(await page.getByLabel('Target wardrobe Part').inputValue(),'signal')
+    await go('/ac/items'); await shot('new-item');await click('Choose a character')
+    await page.getByLabel('Character',{exact:true}).selectOption('SOUL-WAYFINDER')
+    await click('Create Item for this slot');await page.getByRole('heading',{name:'Try on TINY Wayfinder'}).waitFor()
+    await go('/ac/items');await click('Browse public slots');await click('Create Item for this slot')
+    assert(await page.getByLabel('Target wardrobe Part').isDisabled())
+    await go('/ac/player/MAKER-TINY/v1');await click('Start making');await click('Create Item for this slot')
+    assert.equal(await page.getByLabel('Target wardrobe Part').inputValue(),'body')
+    assert.deepEqual(errors,[])
+    console.log(mobile?'Mobile buyer and blank Maker passed':'Desktop seller and character Maker passed')
+    await context.close()
+  }
+}finally{await browser.close()}
