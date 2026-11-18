@@ -1,6 +1,6 @@
 # Pack 赠品与 Soul 转售验收
 
-浏览器端在两个全新 Chrome 会话完成。两轮开头和结束均核对完整 H5 的 app.js 指纹 `f0d8c3987610e79f286c765bce6746c0c3b4693d702fec7d05a63cd8e60d6a1e`。每轮使用两个演示钱包。账本读取仅用于确认，作者发布、领取、存入、取回、穿戴与交易全部经过 H5 控件。
+浏览器端在两个全新 Chrome 会话完成。两轮开头和结束均核对完整 H5 的 app.js 指纹 `d5ffba56b3848fd469149c7dd9878082afc4e17ee112074161ca9bec6abc79c3`。每轮使用两个演示钱包。账本读取仅用于确认，作者发布、领取、存入、取回、穿戴与交易全部经过 H5 控件。
 
 | 验收步骤 | 桌面，1440 × 940 | 手机，390 × 844 |
 | --- | --- | --- |
@@ -15,3 +15,7 @@
 **手机截图**　[作者配置](round-2/01-author-fixed-gift.jpg) · [免费 Pack](round-2/02-pack-offer.jpg) · [原始领取回执](round-2/03-gift-receipt.jpg) · [穿戴中挂牌](round-2/04-list-worn.jpg) · [放回衣柜的交付清单](round-2/05a-stored-included.jpg) · [再次取回后的清单](round-2/05-final-listing.jpg) · [买家交割](round-2/06-buyer-delivery.jpg) · [接手后的 Pack](round-2/07-buyer-pass.jpg) · [十三笔交易记录](round-2/readback.json)
 
 本地复跑可从仓库根目录运行 `node docs/item-custody/pack/replay.mjs <H5 地址> <证据目录>`。可通过 `SLOT_CHROME` 指定浏览器。
+
+## Move VM 独立核对
+
+用配对的 Animacraft Runtime 与 Soulidity Adapter 在 Sui 1.83.1 测试 VM 跑过十项，包含真实发布、原生 Soul 完成、Pack 领取、使用 Kiosk 挂牌和跨地址交割。免费 Pack 的赠品留在衣柜时买家可取出原 Item，付费 Pack 的赠品预先取回时原卖家继续持有同一 Item，买家仍可读取已购买的 Pass。另行验证了不能跨 Soul 借用 Pass、不能重复领、直接发行与赠品消耗同一份额度；额度充足时第二个 Soul 可独立领取新 ID。另有三项专门验证 Maker 的预留槽。Pack 在另一部位提供永久款式时，赠品仍可交付到已预留的 Back 槽；Pack 不能绑定 Maker 未预留的部位，在购买前也不能把独立物品存入保留槽。运行使用测试币。匹配的合约、测试和 CLI 指纹见[运行记录](move-vm/result.json)与[完整测试输出](move-vm/gift.log)。

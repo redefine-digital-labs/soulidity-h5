@@ -1,8 +1,8 @@
 {
   "base": "http://127.0.0.1:8979/",
-  "build": "f0d8c3987610e79f286c765bce6746c0c3b4693d702fec7d05a63cd8e60d6a1e",
+  "build": "d5ffba56b3848fd469149c7dd9878082afc4e17ee112074161ca9bec6abc79c3",
   "chrome": "157.0.8103.79",
-  "at": "2026-11-18T17:16:48.604Z",
+  "at": "2026-11-18T17:23:57.391Z",
   "rounds": [
     {
       "tag": "desktop",
@@ -14,7 +14,7 @@
       "B": "SOUL-00109",
       "itemId": "ITEM-00104",
       "productId": "PRODUCT-00102",
-      "localPosition": "part-f1726929",
+      "localPosition": "part-7d90c40c",
       "receipts": [
         {
           "title": "Publish Item Product",
@@ -166,7 +166,7 @@
           "stage": "received in wallet",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": null,
           "placements": []
@@ -175,14 +175,14 @@
           "stage": "wearing on A",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": "SOUL-DEMO-TINY",
           "placements": [
             {
               "soul": "SOUL-DEMO-TINY",
               "key": "gear",
-              "style": "94684f8a"
+              "style": "56a3e1cd"
             }
           ]
         },
@@ -190,14 +190,14 @@
           "stage": "refresh A",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": "SOUL-DEMO-TINY",
           "placements": [
             {
               "soul": "SOUL-DEMO-TINY",
               "key": "gear",
-              "style": "94684f8a"
+              "style": "56a3e1cd"
             }
           ]
         },
@@ -205,7 +205,7 @@
           "stage": "withdrew A",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": null,
           "placements": []
@@ -214,7 +214,7 @@
           "stage": "refresh wallet",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": null,
           "placements": []
@@ -223,7 +223,7 @@
           "stage": "incompatible B rejected",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": null,
           "placements": []
@@ -232,14 +232,14 @@
           "stage": "wearing on B",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": "SOUL-00109",
           "placements": [
             {
               "soul": "SOUL-00109",
-              "key": "part-f1726929",
-              "style": "94684f8a"
+              "key": "part-7d90c40c",
+              "style": "56a3e1cd"
             }
           ]
         },
@@ -247,14 +247,14 @@
           "stage": "refresh B",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": "SOUL-00109",
           "placements": [
             {
               "soul": "SOUL-00109",
-              "key": "part-f1726929",
-              "style": "94684f8a"
+              "key": "part-7d90c40c",
+              "style": "56a3e1cd"
             }
           ]
         },
@@ -262,7 +262,7 @@
           "stage": "withdrew B",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": null,
           "placements": []
@@ -271,14 +271,14 @@
           "stage": "re-equipped B after required fallback",
           "id": "ITEM-00104",
           "style": "Amber trail",
-          "styleId": "94684f8a",
+          "styleId": "56a3e1cd",
           "owner": "player",
           "wardrobe": "SOUL-00109",
           "placements": [
             {
               "soul": "SOUL-00109",
-              "key": "part-f1726929",
-              "style": "94684f8a"
+              "key": "part-7d90c40c",
+              "style": "56a3e1cd"
             }
           ]
         }
@@ -302,7 +302,7 @@
       "A": "SOUL-DEMO-TINY",
       "B": "SOUL-00105",
       "itemId": "ITEM-GEAR-C",
-      "localPosition": "part-b452e2cc",
+      "localPosition": "part-a61cc82a",
       "receipts": [
         {
           "title": "Update price Component",
@@ -493,7 +493,7 @@
           "placements": [
             {
               "soul": "SOUL-00105",
-              "key": "part-b452e2cc",
+              "key": "part-a61cc82a",
               "style": "default"
             }
           ]
@@ -508,7 +508,7 @@
           "placements": [
             {
               "soul": "SOUL-00105",
-              "key": "part-b452e2cc",
+              "key": "part-a61cc82a",
               "style": "default"
             }
           ]
@@ -532,7 +532,7 @@
           "placements": [
             {
               "soul": "SOUL-00105",
-              "key": "part-b452e2cc",
+              "key": "part-a61cc82a",
               "style": "default"
             }
           ]

@@ -461,7 +461,11 @@ function commitPhase(s, r, step) {
     }
     case 'activateWardrobeMaker': {
       const m = makerRelease(s,p.makerId,p.version)
-      if (!m || m.maker.owner !== actor || m.maker.status !== 'Private source') throw new Error('This private source is no longer available for activation.')
+      const soul = ownerAsset(s,'soul',p.soulId)
+      if (!m || m.maker.owner !== actor || m.maker.status !== 'Private source' || soul?.owner !== actor
+        || soul.price !== null || soul.makerId !== p.makerId || soul.makerVersion !== p.version
+        || (p.epoch != null && p.epoch !== soul.epoch))
+        throw new Error('Publishing requires the original source author to hold this unlisted Soul. Review its current ownership.')
       m.maker.status = 'Published'
       r.results.makerId = m.maker.id
       r.results.version = m.release.number

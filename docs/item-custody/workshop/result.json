@@ -1,7 +1,7 @@
 {
   "passed": true,
   "origin": "http://127.0.0.1:8979/",
-  "bundleSha": "f0d8c3987610e79f286c765bce6746c0c3b4693d702fec7d05a63cd8e60d6a1e",
+  "bundleSha": "d5ffba56b3848fd469149c7dd9878082afc4e17ee112074161ca9bec6abc79c3",
   "chrome": "157.0.8103.79",
   "productId": "PRODUCT-00102",
   "directId": "ITEM-00104",
@@ -11,9 +11,9 @@
   "issued": 3,
   "mintGift": {
     "productId": "PRODUCT-00102",
-    "styleId": "2c1b51cf"
+    "styleId": "ee970da8"
   },
-  "fixedStyle": "347aff07",
+  "fixedStyle": "fb7ee0f9",
   "freeClaimPrice": 0,
   "firstSale": 6,
   "resale": 4,

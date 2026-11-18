@@ -958,7 +958,7 @@ function WardrobeControls({ soul, initialPack }) {
     {source?.maker.status === 'Private source' && <section className="panel stack">
       <Row><Badge>Private source</Badge><h3>Publish a reusable Maker version</h3></Row><p className="muted">Keep this wardrobe private or publish the exact bound release so other players can use the Maker. New drafts do not change this Soul's version.</p>
       {source.maker.owner === app.state.role && <Row>{sourcePending ? <Button to={'/request/' + sourcePending.id}>Resume source publication</Button> : <Button variant="outline" onClick={() => app.request({
-        key:'activate-source/' + soul.makerId,kind:'activateWardrobeMaker',title:'Publish exact wardrobe source',payload:{makerId:soul.makerId,version:soul.makerVersion,soulId:soul.id,name:soul.name},
+        key:'activate-source/' + soul.makerId,kind:'activateWardrobeMaker',title:'Publish exact wardrobe source',payload:{epoch:soul.epoch,makerId:soul.makerId,version:soul.makerVersion,soulId:soul.id,name:soul.name},
         phases:[phase('Review uploaded artwork release',.04),phase('Activate bound Maker version',.06,'activateWardrobeMaker')],
       })}>Publish wardrobe source</Button>}<Button variant="outline" to={'/ac/maker/' + soul.makerId + '/composable'}>Open in Creator Studio</Button></Row>}
     </section>}

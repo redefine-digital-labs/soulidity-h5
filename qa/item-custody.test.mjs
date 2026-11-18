@@ -74,3 +74,19 @@ test('pausing or archiving supply blocks new issuance while an existing Item rem
     assert.doesNotThrow(()=>verifyEquipmentTarget(state,a,placement(a,item,'gear')))
   }
 })
+
+test('source publication prepared before a resale cannot expose the new holder’s wardrobe', () => {
+  const state = initialState()
+  const soul = state.souls[0], maker = state.makers.find(m=>m.id===soul.makerId)
+  maker.status='Private source'
+  maker.owner=soul.owner
+  state.role=soul.owner
+  const req=makeRequest(state,{key:'private-source',kind:'activateWardrobeMaker',title:'Publish source',
+    payload:{makerId:maker.id,version:soul.makerVersion,soulId:soul.id,epoch:soul.epoch},
+    phases:[phase('Publish',0,'activateWardrobeMaker')]})
+  soul.owner='buyer'
+  soul.epoch++
+  const result=advance(state,req.id,'confirm')
+  assert.match(result.error,/original source author/)
+  assert.equal(state.makers.find(m=>m.id===maker.id).status,'Private source')
+})
