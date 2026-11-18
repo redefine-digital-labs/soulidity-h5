@@ -1,5 +1,5 @@
 {
-  "graph": "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-sOhNnq/graph.json",
+  "graph": "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-TcKvKe/graph.json",
   "addresses": {
     "animacraft_v8_core": "0x100",
     "animacraft_v8_seal": "0x101",
@@ -11,7 +11,7 @@
     "soulidity": "0x107"
   },
   "files": 180,
-  "bytes": 2613961
+  "bytes": 2615283
 }
 
 INCLUDING DEPENDENCY MoveStdlib
@@ -280,6 +280,6 @@ Test result: OK. Total tests: 253; passed: 253; failed: 0
 
 {
   "exitCode": 0,
-  "evidence": "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-sOhNnq/package:animacraft_v8_runtime.json"
+  "evidence": "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-TcKvKe/package:animacraft_v8_runtime.json"
 }
 

@@ -5,11 +5,11 @@
     "move",
     "test",
     "--path",
-    "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-pn6lca/full",
+    "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-Wch7PI/full",
     "direct_uploaded_wardrobe_v1"
   ],
   "exitCode": 0,
-  "outputSha256": "98f63410f68e91649105d28b00795d96599b23e792d2c1331b0838801c6e9ac3",
+  "outputSha256": "a8035d12750a754764b43d370fccf3ed2043eff7e473262c15810145a6593184",
   "verifiedSources": true,
   "frameworkRevision": "722ac4fcf4841346c91775f596c4ce23fb7fbd0f",
   "sources": {
@@ -20,12 +20,12 @@
     "soulidity/sources/animacraft_pack_adapter_v1.move": "3ab38445cb12387a4fe80705c8fbee3fa86ca5530164f2edcd11dc3fb6ad67fc",
     "soulidity/sources/soul.move": "908d1cbeefa3c4f37885097f6415e13d85215600f1d341d6b4ccdba217f66670",
     "soulidity/sources/market.move": "9ce9f7596d0de449a2e137fca91af8c03f749f1e1d3b81f550d00e0d368240c8",
-    "soulidity/sources/direct_wardrobe_v1.move": "b677806cd603286907208ddadad4692ea70e6ea38b841f82411819d6e87161b6",
+    "soulidity/sources/direct_wardrobe_v1.move": "e6956ef636f1b61bc2bbe8998edc7cd38401ca1ac46065f8ccb610abf60a7fe5",
     "soulidity/sources/original_slot_v1.move": "365ccd35886a66993e367c848c8b76fad3a5272f8c90d7a1468d1c5a34e14e72",
     "sources/active_maker.move": "6deea5ef2744b132aea5ad176b8099289e104828fd37c1e0ebce43e268951352",
     "sources/native_completion.move": "38a71745fade620d1f154571822bbd4175dff52e5a492a1ca754cbb55bca5d81",
     "sources/pack_player.move": "891dfba30b811aea48f6d3c042ffe47632e4ddc9888a3ef962750c462ea67332",
-    "tests/direct_uploaded_wardrobe_v1.move": "3b59cd47a8b4411430be2fae5d56780a51ce9db6d9d875df83ed8b590b9935d1"
+    "tests/direct_uploaded_wardrobe_v1.move": "eddee87fcd9fdb84ffeae99459624d359200583823185f3f8a7a713952c7b78b"
   },
-  "summary": "27 tests passed, 0 failed"
+  "summary": "36 tests passed, 0 failed"
 }

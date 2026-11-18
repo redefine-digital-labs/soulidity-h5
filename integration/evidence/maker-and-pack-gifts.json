@@ -1,0 +1,31 @@
+{
+  "version": "sui 1.83.1-6a567faf6de1",
+  "suiSha256": "4010e6dad09115bf2562bbb9626c538462a33c11adbc61d4ce0351d562045b31",
+  "args": [
+    "move",
+    "test",
+    "--path",
+    "/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-eZipnD/full",
+    "native_wardrobe_pack_gift_v1"
+  ],
+  "exitCode": 0,
+  "outputSha256": "7bd2043cb06591f0d1c8ba4e90ab17ceb53b9df654eb106f7d746f344b1ccc5b",
+  "verifiedSources": true,
+  "frameworkRevision": "722ac4fcf4841346c91775f596c4ce23fb7fbd0f",
+  "sources": {
+    "animacraft_v8_runtime/sources/runtime_v8.move": "c535c3ce40a09f97b643102e8f74d7bb6e7055fd63920fbba2f174bb398deaa7",
+    "animacraft_v8_core/sources/soulidity_binding_v8.move": "a91f6ceb2b88431287d156a901dd82fb3dfb33de65eb69d409cf24c9d286044b",
+    "animacraft_v8_core/sources/protocol_config_v8.move": "a706ab0acc5c1f101e2b10540aae89f39584b634146a9a824356a3e1f3968afe",
+    "animacraft_v8_market/sources/market_v8.move": "c24eabb01fd59e21a8c76af53a22df0ca35f0d6fa24562ad5cb075a4b9ba4ce1",
+    "soulidity/sources/animacraft_pack_adapter_v1.move": "3ab38445cb12387a4fe80705c8fbee3fa86ca5530164f2edcd11dc3fb6ad67fc",
+    "soulidity/sources/soul.move": "908d1cbeefa3c4f37885097f6415e13d85215600f1d341d6b4ccdba217f66670",
+    "soulidity/sources/market.move": "9ce9f7596d0de449a2e137fca91af8c03f749f1e1d3b81f550d00e0d368240c8",
+    "soulidity/sources/direct_wardrobe_v1.move": "e6956ef636f1b61bc2bbe8998edc7cd38401ca1ac46065f8ccb610abf60a7fe5",
+    "soulidity/sources/original_slot_v1.move": "365ccd35886a66993e367c848c8b76fad3a5272f8c90d7a1468d1c5a34e14e72",
+    "sources/active_maker.move": "6deea5ef2744b132aea5ad176b8099289e104828fd37c1e0ebce43e268951352",
+    "sources/native_completion.move": "38a71745fade620d1f154571822bbd4175dff52e5a492a1ca754cbb55bca5d81",
+    "sources/pack_player.move": "891dfba30b811aea48f6d3c042ffe47632e4ddc9888a3ef962750c462ea67332",
+    "tests/native_wardrobe_pack_gift_v1.move": "1208875dd2881a1d55af9b92b4f4689448e5933adea28dd70f27fa8830e88c19"
+  },
+  "summary": "17 tests passed, 0 failed"
+}

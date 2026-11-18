@@ -2978,6 +2978,27 @@ test('native Complete event binds its Soulidity mint entrypoint separately from 
     { type: `${runtime.roles.output.typeOriginPackageId}::output_v8::CompleteReceiptV8`, objectId: fields.receipt_id },
   ];
   const run = events => certifyMakerV8PlayerFinalizedEventV8({ runtime, record, outputs, response: { events } });
+  await t.test('gift receipt binds the exact created Item to the new shared wardrobe and reviewed revision', () => {
+    const giftType = id(880) + '::output_v8::MintGiftIssuedV1';
+    const gift = { soul: fields.soul_id, product: id(811), equipment: id(812), item: id(813), revision: '2' };
+    const giftSchema = bcs.struct('MintGiftIssuedV1', { soul: bcs.Address, equipment: bcs.Address, product: bcs.Address, item: bcs.Address, revision: bcs.u64() });
+    const giftEvent = { ...event, type: giftType, parsedJson: gift, bcs: giftSchema.serialize(gift).toBase64() };
+    const observed = ['OwnedExternalItemV8', 'MakerLoadoutV8'].map((type, index) => ({
+      objectType: [runtime.roles.runtime.typeOriginPackageId, 'runtime_v8', type].join('::'),
+      objectId: index ? gift.equipment : gift.item, type: 'created', version: '7', digest: id(34 + index),
+    }));
+    const refs = observed.map((row, index) => ({ ...row, owner: index ? { kind: 'Shared', value: { initialSharedVersion:'7' } }
+      : { kind: 'AddressOwner', value: gift.equipment } }));
+    const reviewed = { ...record, input: { nativeSoul: { mintOffer: { eventType: giftType, productId: gift.product, revision: '2', styleKey: 'neon' } } } };
+    const result = { events: [event, giftEvent], objectChanges: observed, compilerEffectsOutputRefs:refs };
+    const certify = () => certifyMakerV8PlayerFinalizedEventV8({ runtime, record:reviewed, outputs, response:result });
+    assert.equal(certify().fields.soul_id, fields.soul_id);
+    refs[0].owner.value = signer;
+    assert.throws(certify, { code:'MAKER_V8_MINT_GIFT_RECEIPT_INVALID' });
+    refs[0].owner.value = gift.equipment;
+    reviewed.input.nativeSoul.mintOffer.revision = '3';
+    assert.throws(certify, { code:'MAKER_V8_MINT_GIFT_RECEIPT_INVALID' });
+  });
   const certificate = run([event]);
   assert.equal(certificate.type, type);
   assert.equal(certificate.fields.authorization_commitment, '0b'.repeat(32));

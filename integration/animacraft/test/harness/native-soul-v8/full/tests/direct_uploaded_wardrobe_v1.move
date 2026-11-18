@@ -24,11 +24,16 @@ public struct OriginalAsset has key, store { id: UID }
 fun hash(value: u8): vector<u8> { vector::tabulate!(32, |_| value) }
 
 fun mint_upload(s: &mut Scenario, ids: complete::MarketIds, system: &mut walrus::system::System, case: u8): (ID, ID, ID) {
-    let (config, _, registry, kinds, policy) = complete::market_ids(ids);
+    let (config, _, registry, _, _) = complete::market_ids(ids);
     let cfg = s.take_shared_by_id<MarketConfigV2>(config);
     let mut reg = s.take_shared_by_id<KioskRegistry>(registry);
     let kiosk = market::init_personal_kiosk_v2(&cfg, &mut reg, s.ctx());
     ts::return_shared(cfg); ts::return_shared(reg); s.next_tx(HOLDER);
+    mint_in_kiosk(s, ids, system, case, kiosk, HOLDER, 0xD0C)
+}
+fun mint_in_kiosk(s: &mut Scenario, ids: complete::MarketIds, system: &mut walrus::system::System,
+    case: u8, kiosk: ID, holder: address, blob_seed: u256): (ID, ID, ID) {
+    let (config, _, registry, kinds, policy) = complete::market_ids(ids);
     let cfg = s.take_shared_by_id<MarketConfigV2>(config);
     let mut reg = s.take_shared_by_id<KioskRegistry>(registry);
     let kinds = s.take_shared_by_id<KindRegistry>(kinds);
@@ -37,12 +42,12 @@ fun mint_upload(s: &mut Scenario, ids: complete::MarketIds, system: &mut walrus:
     let cap = s.take_from_sender<PersonalKioskCap>();
     let initial = vector[
         market::new_initial_content_entry(kinds::kind_soul_doc(), b"soul".to_string(), kinds::read_owner() | kinds::read_grant(),
-            content::download_policy_public(), false, complete::content_blob(system, 0xD0C, s.ctx()), 0, b"upload-envelope"),
+            content::download_policy_public(), false, complete::content_blob(system, blob_seed, s.ctx()), 0, b"upload-envelope"),
         market::new_initial_content_entry(kinds::kind_memory(), b"default".to_string(), kinds::read_owner() | kinds::read_grant(),
-            content::download_policy_public(), false, complete::content_blob(system, 0xD0D, s.ctx()), 0, b"memory-envelope"),
+            content::download_policy_public(), false, complete::content_blob(system, blob_seed + 1, s.ctx()), 0, b"memory-envelope"),
     ];
     let nonce = vector::tabulate!(16, |i| (i as u8));
-    let cid = market::derive_mint_content_id(&reg, HOLDER, nonce);
+    let cid = market::derive_mint_content_id(&reg, holder, nonce);
     let clock = clock::create_for_testing(s.ctx());
     let state = if (case == 9) market::mint_imported_in_personal_kiosk_v2(&cfg, &kinds, &mut reg, &policy, &mut seller, &cap,
         b"Imported OC".to_string(), b"Imported".to_string(), b"walrus:external".to_string(), initial, vector[],
@@ -63,7 +68,7 @@ fun mint_upload(s: &mut Scenario, ids: complete::MarketIds, system: &mut walrus:
     market::finalize_soul_state(state);
     clock.destroy_for_testing(); ts::return_shared(cfg); ts::return_shared(reg); ts::return_shared(kinds);
     ts::return_shared(policy); ts::return_shared(seller); s.return_to_sender(cap);
-    s.next_tx(HOLDER);
+    s.next_tx(holder);
     (soul_id, state_id, kiosk)
 }
 
@@ -322,7 +327,60 @@ fun original_case(case: u8) {
     let spec = s.take_immutable_by_id<DirectSlotPublicationV1>(published);
     let (_,_,publisher,_) = original::origin(&spec);
     assert!(rt::owned_item_holder_v8(&item) == BUYER && publisher == HOLDER,212);
-    s.return_to_sender(item); ts::return_immutable(spec); std::unit_test::destroy(system); s.end();
+    s.return_to_sender(item); ts::return_immutable(spec);
+    if (case >= 15) {
+        s.next_tx(BUYER);
+        let (b_soul, b_state, _) = mint_in_kiosk(&mut s, market, &mut system, 0, buyer_kiosk, BUYER, 0xE00);
+        let b_key = b"B original cape".to_string();
+        let mut b = s.take_shared_by_id<SoulState>(b_state);
+        let mut kiosk = s.take_shared_by_id<Kiosk>(buyer_kiosk);
+        let cap = s.take_from_sender<PersonalKioskCap>();
+        direct::enable_with_required_default(&mut b, &kiosk, &cap, hash(11), b_key, hash(12), if (case == 16) 2 else 1, hash(13), 0, s.ctx());
+        if (case == 23) {
+            let (config, _, registry, _, _) = complete::market_ids(market);
+            let cfg = s.take_shared_by_id<MarketConfigV2>(config);
+            let reg = s.take_shared_by_id<KioskRegistry>(registry);
+            let _listing = market::list_soul_fixed_price_v2(&cfg,&reg,&mut kiosk,&cap,&mut b,1000000,s.ctx());
+            market::finalize_soul_listing(_listing);
+            ts::return_shared(cfg); ts::return_shared(reg);
+        };
+        ts::return_shared(b); ts::return_shared(kiosk); s.return_to_sender(cap);
+        s.next_tx(if (case == 19) HOLDER else BUYER);
+        let mut b = s.take_shared_by_id<SoulState>(b_state);
+        let spec = s.take_immutable_by_id<DirectSlotPublicationV1>(published);
+        assert!(direct::appearance(&b,b_key,0) == option::some(hash(13)) && b_soul != soul_id && b_state != state_id,214);
+        direct::adopt_original(&mut b,b_key,&spec,if (case == 17) other_public else published,
+            if (case == 18) 512 else 128,256,0,if (case == 20) 0 else 1,s.ctx());
+        if (case == 21) {
+            let another = s.take_immutable_by_id<DirectSlotPublicationV1>(other_public);
+            direct::adopt_original(&mut b,b_key,&another,other_public,128,256,0,2,s.ctx());
+            abort 233
+        };
+        if (case == 22) {
+            let config = s.take_shared_by_id<ProtocolConfigV8>(protocol_id);
+            direct::publish_original_slot(&mut b,&config,b_key,128,256,b"B cannot republish".to_string(),hash(12),true,0,2,s.ctx());
+            abort 233
+        };
+        let (source, origin_state, registered_holder, _) = original::origin(&spec);
+        assert!(source == soul_id && origin_state == state_id && registered_holder == HOLDER
+            && soul::soul_id(&b) == b_soul && soul::current_owner(&b) == BUYER && soul::state_creator(&b) == BUYER
+            && !soul::has_animacraft_provenance(&b)
+            && direct::original_slot_publication(&b,b_key).is_none() && direct::adopted_original_publication(&b,b_key) == option::some(published),215);
+        let a = s.take_shared_by_id<SoulState>(state_id);
+        assert!(soul::state_creator(&a) == HOLDER && direct::item_ids(&a).is_empty() && direct::appearance(&a,key,0) == option::some(hash(3)),216);
+        let product = s.take_shared_by_id<Product>(product_id);
+        let (edition_source, artist, _, _, _, limit, issued) = original::product_details(&product);
+        assert!(edition_source == published && artist == AUTHOR && limit == 1 && issued == 1,219);
+        let item = s.take_from_sender_by_id<OwnedExternalItemV8>(id);
+        direct::deposit_original(&mut b,b_key,&product,item,0,2,s.ctx());
+        direct::wear_original(&mut b,id,0,&product,0,3,s.ctx());
+        assert!(direct::item_ids(&b) == vector[id] && direct::fixed_item_style(&b,id) == b"Blue Comet".to_string()
+            && direct::appearance(&b,b_key,0) == option::some(hash(5)),217);
+        direct::unequip(&mut b,id,0,4,s.ctx());
+        assert!(direct::appearance(&b,b_key,0) == option::some(hash(13)),218);
+        ts::return_shared(b); ts::return_shared(a); ts::return_shared(product); ts::return_immutable(spec);
+    };
+    std::unit_test::destroy(system); s.end();
 }
 
 #[test] fun independent_public_oc_slot_third_party_edition_market_sale_kiosk_resale_and_default_restore() { original_case(0) }
@@ -341,3 +399,13 @@ fun original_case(case: u8) {
 #[test, expected_failure(abort_code=4, location=original)] fun price_below_minimum_protocol_fee_is_rejected() { original_case(12) }
 #[test] fun minimum_price_of_40_charges_one_and_pays_39_to_seller() { original_case(13) }
 #[test, expected_failure(abort_code=1, location=soul)] fun a_third_party_cannot_publish_someone_elses_private_reference() { original_case(14) }
+
+#[test] fun same_item_from_original_A_can_be_worn_by_separately_uploaded_B_with_its_own_default() { original_case(15) }
+#[test, expected_failure(abort_code=3, location=direct)] fun original_adoption_rejects_capacity_mismatch() { original_case(16) }
+#[test, expected_failure(abort_code=3, location=direct)] fun original_adoption_rejects_changed_publication_quote() { original_case(17) }
+#[test, expected_failure(abort_code=3, location=direct)] fun original_adoption_rejects_wrong_canvas() { original_case(18) }
+#[test, expected_failure(abort_code=0, location=direct)] fun only_B_holder_can_adopt_original_A() { original_case(19) }
+#[test, expected_failure(abort_code=4, location=direct)] fun original_adoption_requires_current_wardrobe_revision() { original_case(20) }
+#[test, expected_failure(abort_code=3, location=direct)] fun original_adoption_cannot_be_replaced_by_another_original() { original_case(21) }
+#[test, expected_failure(abort_code=3, location=direct)] fun only_the_origin_can_publish_an_adopted_slot() { original_case(22) }
+#[test, expected_failure(abort_code=1, location=direct)] fun a_listed_B_cannot_adopt_original_A() { original_case(23) }

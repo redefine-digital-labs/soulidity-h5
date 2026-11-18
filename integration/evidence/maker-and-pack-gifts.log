@@ -1,4 +1,3 @@
-{"directory":"/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-kvYTMX","version":"sui 1.83.1-6a567faf6de1","args":["move","test","--path","/private/var/folders/lp/3fqfk6s130b700vkp35ysndh0000gn/T/native-soul-v8-graph-kvYTMX/full","native_wardrobe_pack_gift_v1"]}
 INCLUDING DEPENDENCY Kiosk
 INCLUDING DEPENDENCY MoveStdlib
 INCLUDING DEPENDENCY Sui
@@ -37,4 +36,3 @@ Running Move unit tests
 Test result: OK. Total tests: 17; passed: 17; failed: 0
 
 [NOTE] Dependencies on Sui, MoveStdlib, Bridge, DeepBook, and SuiSystem are automatically added, but this feature is disabled for your package because you have explicitly included dependencies on MoveStdlib and Sui. Consider removing these dependencies from `Move.toml`.
-

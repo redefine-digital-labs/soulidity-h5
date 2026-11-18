@@ -3,7 +3,7 @@
   "formula": "MovePackage::size",
   "compilerMode": "production",
   "typeAndLinkageInputs": "sui move summary --bytecode, exact compiled production package plus dependencies",
-  "moduleMapBytes": 105175,
+  "moduleMapBytes": 105685,
   "modules": [
     {
       "module": "animacraft_equipment_adapter_v8",
@@ -56,8 +56,8 @@
     },
     {
       "module": "direct_wardrobe_v1",
-      "bytecodeBytes": 5717,
-      "bytecodeSha256": "5892c9de8b22e15847097452d4552babb3d937b35a74d6c8846679efce898b58",
+      "bytecodeBytes": 6227,
+      "bytecodeSha256": "0b47532826630f8760e41d16c568ae6042e3ce06f19a3c681674fde8f4e7492b",
       "typeCount": 4,
       "originBytes": 246
     },
@@ -140,8 +140,7 @@
     }
   ],
   "linkageBytes": 648,
-  "packageObjectBytes": 114753,
+  "packageObjectBytes": 115263,
   "repositoryHardMaxBytes": 102400,
-  "repositoryTargetBytes": 90000,
   "withinRepositoryHardLimit": false
 }

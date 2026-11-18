@@ -3,7 +3,7 @@ import test from 'node:test';
 import { bcs } from '@mysten/sui/bcs';
 import { ObjectError } from '@mysten/sui/client';
 import { deriveDynamicFieldID, normalizeStructTag } from '@mysten/sui/utils';
-import { mintGiftTypesFromPackages, readMintGiftOfferV1, certifyMintGiftConfigurationEffectsV1 } from '../maker-v8-mint-gift.js';
+import { mintGiftTypesFromPackages, readMintGiftOfferV1, readRemainingMintGiftV1, certifyMintGiftConfigurationEffectsV1 } from '../maker-v8-mint-gift.js';
 
 const id = n => '0x' + n.toString(16).padStart(64, '0');
 const outputRows = ['MintOfferKeyV1', 'MintOfferRevisionKeyV1', 'MintGiftIssuedV1']
@@ -66,4 +66,12 @@ test('Creator readback requires immutable transaction effects for both fields, i
   assert.deepEqual(await certifyMintGiftConfigurationEffectsV1(client,
     { ...result, objectChanges: [rows[0], { ...rows[1], type: 'deleted' }] }, clear, types, digest),
     { revision: '7', productId: null, styleKey: null });
+});
+
+test('editioned Mint gifts check available stock and reject empty editions before further purchases', async () => {
+  const edition = id(2) + '::runtime_v8::ItemEditionKeyV1';
+  const field = row(edition, 'u64', bcs.u64().serialize('10').toBase64());
+  assert.equal(await readRemainingMintGiftV1(queued(field), { edition }, registry, '4'), '6');
+  await assert.rejects(readRemainingMintGiftV1(queued(field), { edition }, registry, '10'), /sold out/);
+  assert.equal(await readRemainingMintGiftV1(queued(null), { edition }, registry, '99'), null);
 });

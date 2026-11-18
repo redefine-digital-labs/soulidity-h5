@@ -9167,8 +9167,7 @@ test('Wallet Items reviews public giveaway creation, inspects a shared offer, an
     assert.match(mount.innerHTML, /data-offer-action="OFFER_ITEM_FREE"/);
     h.fire('review-public-item-offer', null, { offerAction:'OFFER_ITEM_FREE', itemId:id }); await settle();
     assert.equal(reviews[0].itemId, id);
-    const offerField = new FakeTarget(h.harness.doc, { dataset: { action:'public-item-offer-id' } });
-    offerField.parent = mount; offerField.value = offer; mount.fire('input', { target:offerField }); await settle();
+    h.change('public-item-offer-id', offer); await settle();
     h.fire('review-public-item-offer', null, { offerAction:'READ' }); await settle();
     assert.match(mount.innerHTML, /data-offer-action="CLAIM_ITEM_FREE"/);
     assert.doesNotMatch(mount.innerHTML, /data-offer-action="CANCEL_ITEM_FREE"/);

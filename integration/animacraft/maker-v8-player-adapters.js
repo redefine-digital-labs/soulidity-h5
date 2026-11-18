@@ -5321,10 +5321,12 @@ function certifyPlayerEvent(runtime, record, response, outputs, types) {
     const soul = byType(types.nativeSoul);
     if (record.input?.nativeSoul?.mintOffer) {
       const gift = certifyMintGiftEvent(response, record.input.nativeSoul.mintOffer, soul.objectId, record.plan.signer, emitterPackageId);
-      const changed = (id, type) => response.objectChanges.filter(row => row.objectId === id && row.type === 'created'
-        && normalizeStructTag(row.objectType) === normalizeStructTag(type));
-      if (changed(gift.item, types.ownedExternalItem).length !== 1 || changed(gift.equipment, types.makerLoadout).length !== 1) {
-        fail('MAKER_V8_MINT_GIFT_RECEIPT_INVALID', 'Gift receipt lacks exactly one created Item and Wardrobe.');
+      const item = finalizedChange(response, types.ownedExternalItem, 'Mint gift Item');
+      const equipment = finalizedChange(response, types.makerLoadout, 'Mint gift wardrobe');
+      if (item.change.type !== 'created' || item.change.objectId !== gift.item || item.ref.owner?.kind !== 'AddressOwner'
+        || item.ref.owner.value !== gift.equipment || equipment.change.type !== 'created' || equipment.change.objectId !== gift.equipment
+        || equipment.ref.owner?.kind !== 'Shared') {
+        fail('MAKER_V8_MINT_GIFT_RECEIPT_INVALID', 'Gift receipt lacks the exact created Item held by its new wardrobe.');
       }
     }
     const soulState = byType(types.nativeSoulState);
