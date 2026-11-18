@@ -14,3 +14,5 @@ Animacraft 冻结候选使用配套 Soulidity 运行全套客户端回归，结�
 ```
 
 候选的原工作台、发售与铸造流程保留[浏览器实拍](../animacraft/docs/item-custody/)。打包版另外单独通过了免费装备收取和持续集成配置两条回归。
+
+Soulidity 前端回归覆盖 23 套、480 个用例，全部通过，TypeScript 与生产构建通过。My Souls → Components → External 同时列出 Maker 与个人槽的装备，个人槽实例可从卡片按其编号进入工坊挂牌。[对应的私有客户端版本](https://github.com/redefine-digital-labs/soulidity-h5/commit/b05187b9d216ab01a9e9e217adf08dcfb40d27e5)。
