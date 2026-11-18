@@ -77,7 +77,7 @@ it('checks current protocol only for create, not ordinary equip', async () => {
   s.source!.currentProtocol = true
   expect(equipmentEligibility(s).allowed).toBe(true)
 })
-it.each(['valid','mode','behavior','lifecycle','admission','revoked','compatibility','product-content','asset','root','holder'])
+it.each(['valid','mode','behavior','paused','archived','unknown-lifecycle','admission','revoked','compatibility','product-content','asset','root','holder'])
   ('matches external %s rules without inventing attestation/ceiling checks', async problem => {
     const f = nativeEquipmentSourceFixture(); const e = f.addExternal()
     f.editLoadout(v => { v.selections = [null]; v.selection_count = '0' })
@@ -85,7 +85,9 @@ it.each(['valid','mode','behavior','lifecycle','admission','revoked','compatibil
     source.slots[0].admission_ceiling = 0; entry.admission!.attestation_commitment = null
     if (problem === 'mode') source.slots[0].wardrobe_mode = 0
     if (problem === 'behavior') source.slots[0].behavior = 1
-    if (problem === 'lifecycle') entry.product.lifecycle = 1
+    if (problem === 'paused') entry.product.lifecycle = 1
+    if (problem === 'archived') entry.product.lifecycle = 2
+    if (problem === 'unknown-lifecycle') entry.product.lifecycle = 99
     if (problem === 'admission') entry.admission = null
     if (problem === 'revoked') entry.admission!.admission_state = 1
     if (problem === 'compatibility') entry.admission!.compatibility_commitment = Array(32).fill(99)
@@ -93,5 +95,5 @@ it.each(['valid','mode','behavior','lifecycle','admission','revoked','compatibil
     if (problem === 'asset') entry.product.asset_content_commitment = Array(32).fill(99)
     if (problem === 'root') entry.product.root_id = id(999)
     if (problem === 'holder') s.inventory!.objects[0].item.holder = id(999)
-    expect(equipmentEligibility(s,{ item: { kind: 'external', itemId: e.itemId, productId: e.productId } }).allowed).toBe(problem === 'valid')
+    expect(equipmentEligibility(s,{ item: { kind: 'external', itemId: e.itemId, productId: e.productId } }).allowed).toBe(['valid','paused','archived'].includes(problem))
   })

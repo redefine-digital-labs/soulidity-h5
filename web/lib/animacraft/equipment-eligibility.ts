@@ -114,7 +114,7 @@ export function equipmentEligibility(snapshot: Snapshot, choice?: EquipmentChoic
     const entry = source.external.find(row => row.product.id === item.product_id)
     if (!entry || choice.item.productId !== item.product_id) return no('The external product could not be verified.')
     const { product, admission } = entry
-    if (product.lifecycle !== 0) return no('This external product is not active.')
+    if (![0,1,2].includes(product.lifecycle)) return no('Unknown external Item lifecycle.')
     if (product.root_id !== source.root.id || product.root_version !== source.root.maker_version
       || !eq(product.root_content_commitment, source.root.content.content_commitment)) return no('This external product belongs to a different Maker source.')
     if (!admission || admission.admission_state !== 0 || admission.product_id !== product.id
@@ -178,7 +178,7 @@ export function packSelectionEligibility(snapshot: Snapshot, choice: EquipmentPa
     || pass.root_id !== release.root_id || pass.root_version !== release.root_version
     || !eq(pass.root_content_commitment,release.root_content_commitment)
     || !eq(pass.release_content_commitment,release.content_commitment)) return no('This Pack belongs to a different Maker source.')
-  if (pack.soulBinding ? release.lifecycle !== 5 || release.access_kind !== 1 : release.lifecycle !== 2) return no('The Pack is not active.')
+  if (pack.soulBinding ? release.lifecycle !== 5 || ![0,1].includes(release.access_kind) : release.lifecycle !== 2) return no('The Pack is not active.')
   if (!admission || admission.admission_state !== 0 || admission.release_id !== release.id
     || admission.semantic_pack_id !== release.semantic_pack_id || pack.semanticReleaseId !== release.id
     || !eq(admission.release_content_commitment,release.content_commitment)) return no('This Pack is not admitted to this Maker.')

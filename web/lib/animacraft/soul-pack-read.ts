@@ -1,3 +1,4 @@
+import { readPackGiftOffer } from './native-pack-gift'
 import { bcs } from '@mysten/sui/bcs'
 import type { SuiGrpcClient } from '@mysten/sui/grpc'
 import { deriveDynamicFieldID, normalizeStructTag, parseStructTag } from '@mysten/sui/utils'
@@ -56,9 +57,10 @@ export async function readSoulPackRelease(client: SuiGrpcClient, target: NativeR
   check(admission === null || admission.id === fieldId && admission.name === releaseId
     && admission.value.release_id === releaseId && admission.value.semantic_pack_id === release.semantic_pack_id
     && bytesEqual(admission.value.release_content_commitment, release.content_commitment), 'Pack admission binding changed.')
+  const gift=await readPackGiftOffer(reads,authority,releaseId)
   await reads.verify()
-  return { release, root, registry, paymentCoinType, admission: admission?.value ?? null,
-    policy: release.access_kind === 1 && [5, 6].includes(release.lifecycle) ? 'soul-bound' as const : 'legacy' as const,
+  return { ...(gift?{gift}:{}),release, root, registry, paymentCoinType, admission: admission?.value ?? null,
+    policy: (release.access_kind === 1 || release.access_kind === 0 && !!gift) && [5, 6].includes(release.lifecycle) ? 'soul-bound' as const : 'legacy' as const,
     active: registry.version === '9' && release.lifecycle === 5 && admission?.value.admission_state === 0,
     target: structuredClone(target) }
 }
@@ -70,7 +72,8 @@ export async function readSoulPackTarget(client: SuiGrpcClient, pack: SoulPackRe
   const equipment = await readNativeEquipment(client, pack.target, { soulId: input.soulId, stateId: input.stateId, source: {} }, reads)
   check(equipment.owner === input.wallet, 'Connect the current holder of this Soul.')
   const source = equipment.source
-  const compatible = !!source && source.root.id === pack.root.id && source.root.maker_version === pack.release.root_version
+  const wardrobeReady = !pack.gift || equipment.wardrobe?.status==='ACTIVE'
+  const compatible = wardrobeReady && !!source && source.root.id === pack.root.id && source.root.maker_version === pack.release.root_version
     && bytesEqual(source.root.content.content_commitment, pack.release.root_content_commitment)
   const authority = await readNativeSourceAuthority(client, pack.target)
   const pass = compatible && pack.policy === 'soul-bound' ? await readSoulPackPass(reads, {
@@ -81,6 +84,6 @@ export async function readSoulPackTarget(client: SuiGrpcClient, pack: SoulPackRe
   return { soulId: equipment.soulId, stateId: equipment.stateId, owner: equipment.owner, ownershipEpoch: equipment.ownershipEpoch,
     listed: equipment.listed, equipmentId: equipment.equipment?.loadout.id ?? null,
     revision: equipment.equipment?.loadout.revision ?? null, compatible, pass,
-    compatibilityReason: compatible ? null : 'This Soul uses a different Maker, Release version or content commitment.',
+    compatibilityReason: compatible ? null : !wardrobeReady ? 'Open this Soul’s permanent wardrobe to receive its gift Item.' : 'This Soul uses a different Maker, Release version or content commitment.',
     sourceCurrent: source?.currentProtocol === true }
 }

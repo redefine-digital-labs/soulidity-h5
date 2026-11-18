@@ -1,5 +1,6 @@
 'use client'
 
+import { NativeSoulDelivery } from './native-soul-delivery'
 import type { MarketBuyPurchaseFunds } from '@/lib/animacraft/market-buy-purchase-funds'
 import { Button } from '@/components/ui/button'
 import type { useNativeMarketBuyActions } from '@/lib/hooks/use-native-market-buy-actions'
@@ -30,6 +31,8 @@ export function NativePurchaseRecovery({ actions }: { actions: ReturnType<typeof
         Archiving requires a confirmed chain checkpoint after the transaction expiry. It preserves the record and does not mean the purchase failed.
       </p>}
     </div>}
+    {record?.snapshot?.delivery && record.phase==='SUCCEEDED' && actions.confirmedResult?.digest===record.digest &&
+      <NativeSoulDelivery historical manifest={record.snapshot.delivery} soulId={record.snapshot.soulId} stateId={record.snapshot.stateId}/>}
     {record && record.phase !== 'PREPARED' && record.phase !== 'CANCELLED' &&
       <PurchaseFunds actions={actions} digest={record.digest} />}
     {actions.history.length > 0 && <details className="rounded-xl border border-border bg-card2 px-4 py-3">
@@ -41,6 +44,8 @@ export function NativePurchaseRecovery({ actions }: { actions: ReturnType<typeof
           <p role="status" className="mt-1 text-xs text-muted">{historyMessage(actions.historyResults[value.digest])}</p>
           <Button variant="outline" disabled={actions.busy} aria-label={`Check archived purchase ${value.digest}`}
             onClick={() => void actions.checkHistory(value.digest)}>Check archived purchase</Button>
+          {value.snapshot?.delivery && actions.historyResults[value.digest]==='SUCCEEDED' &&
+            <NativeSoulDelivery historical manifest={value.snapshot.delivery} soulId={value.snapshot.soulId} stateId={value.snapshot.stateId}/>}
           {record?.digest !== value.digest && value.phase !== 'PREPARED' && value.phase !== 'CANCELLED' &&
             <PurchaseFunds actions={actions} digest={value.digest} />}
         </li>)}

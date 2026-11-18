@@ -224,6 +224,9 @@ export function NativeWardrobePanel({ soulObjectId, stateObjectId, target, expec
                 activeWardrobe ? 'This original instance stays in this Soul’s wardrobe and follows the Soul when sold. Equipping it again requires current admission.'
                   : 'This component stays in its current wallet. Equipping it again requires current admission.') : void actions.start({
                     kind: instance.kind === 'base' ? 'unequip-base' : 'unequip-external', itemId: instance.item.id })}>{activeWardrobe ? 'Store component' : 'Unequip component'}</Button>
+                {activeWardrobe && instance.item.transferable && <Button className="mt-2" disabled={!actions.canStart}
+                  onClick={()=>reviewAction({kind:'withdraw',itemId:instance.item.id,itemKind:instance.kind,fromEquipped:true},
+                    'Unequip and return to wallet','One transaction removes this instance from its position and returns it to your wallet. It will be excluded from this Soul’s next sale.')}>Return to wallet</Button>}
                 {showMarket && !activeWardrobe && <Button className="mt-2" onClick={()=>selectSale(snapshot,instance.item.id,instance.kind,true)}>Review component sale</Button>}</div>)}
               {row && clearableEquipmentSelection(snapshot,index) && <Button className="mt-2" disabled={!actions.canStart}
                 onClick={() => activeWardrobe ? reviewAction({ kind: 'clear-selection', selectionIndex: String(index) }, 'Remove selected style',
@@ -234,7 +237,7 @@ export function NativeWardrobePanel({ soulObjectId, stateObjectId, target, expec
           {snapshot.equipment.loadout.selection_count === '0' && !activeWardrobe && <Button className="mt-3" disabled={!actions.canStart}
             onClick={() => void actions.start({ kind: 'close' })}>Close empty equipment binding</Button>}
           <p className="mt-2 text-xs text-muted">{snapshot.release?.writesEnabled
-            ? activeWardrobe ? 'Stored components remain with this Soul. Network gas may apply.' : 'Removal keeps the component in its wallet. Network gas may apply.'
+            ? activeWardrobe ? 'Stored components remain with this Soul. Network gas may apply.' : 'Legacy equipment uses wallet-held instances. Open a permanent wardrobe below to store them on the Soul.'
             : 'Signing is disabled until the complete release is accepted. Saved transactions can still be checked.'}</p>
         </div>}
       {snapshot.wardrobe && snapshot.equipment && <section aria-label="Wardrobe inventory"

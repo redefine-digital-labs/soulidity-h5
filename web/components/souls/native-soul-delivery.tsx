@@ -7,7 +7,8 @@ type Admission = { itemId: string; state: 'active' | 'revoked' | 'unavailable' }
 
 /** Both confirmation pages consume the same verified chain manifest. Wallet
  * inventory and preview choices never contribute to this delivery list. */
-export function NativeSoulDelivery({ manifest, soulId, stateId, admissions = [] }: {
+export function NativeSoulDelivery({ manifest, soulId, stateId, admissions = [],historical=false }: {
+  historical?:boolean
   manifest: AnimacraftSoulDeliveryManifestV1 | null
   soulId: string
   stateId: string
@@ -15,7 +16,7 @@ export function NativeSoulDelivery({ manifest, soulId, stateId, admissions = [] 
 }) {
   if (!manifest || manifest.soulId !== soulId || manifest.stateId !== stateId) {
     return <section aria-label="Soul delivery" className="rounded-xl border border-border bg-card2 p-4 text-sm">
-      <h3 className="font-semibold">Delivery with this Soul</h3>
+      <h3 className="font-semibold">{historical?'Original sale delivery':'Delivery with this Soul'}</h3>
       <p className="mt-2 text-muted" role="status">Refresh to verify this Soul’s wardrobe, Pack passes and current equipment before continuing.</p>
     </section>
   }
@@ -38,6 +39,11 @@ export function NativeSoulDelivery({ manifest, soulId, stateId, admissions = [] 
         : <ul className="mt-2 space-y-2">{manifest.passes.map(pass => <li key={pass.passId} className="min-w-0 text-xs">
           <Link className="break-all text-tech-text underline" href={`/packs/${encodeURIComponent(pass.releaseId)}?soul=${encodeURIComponent(soulId)}`}>Pack {pass.releaseId}</Link>
           <p className="break-all font-mono text-muted">Pass {pass.passId}</p>
+          {pass.gift && <p className="mt-1 break-all">Original gift · {pass.gift.styleKey} · {pass.gift.itemId}<br/>{(() => {
+            const item=manifest.items.find(i=>i.itemId===pass.gift!.itemId)
+            return item ? item.state==='stored'?'Included in wardrobe storage':'Included in the worn outfit'
+              :'Outside this wardrobe · excluded from this delivery'
+          })()}</p>}
         </li>)}</ul>}
     </div>
     <div>
@@ -65,6 +71,6 @@ export function NativeSoulDelivery({ manifest, soulId, stateId, admissions = [] 
     <details className="text-xs"><summary className="cursor-pointer text-muted">Delivery commitment</summary>
       <p className="mt-2 break-all font-mono">{manifest.deliveryCommitment}</p>
     </details>
-    <p className="text-xs text-muted">To keep a returnable item, take it back to your wallet before listing. Cancel an existing listing before changing its wardrobe.</p>
+    {!historical && <p className="text-xs text-muted">To keep a returnable item, take it back to your wallet before listing. Cancel an existing listing before changing its wardrobe.</p>}
   </section>
 }

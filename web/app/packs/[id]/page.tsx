@@ -34,6 +34,7 @@ export default function PackPage({ params }: { params: Promise<{ id: string }> }
           <div><dt className="text-muted">Pack price · atomic units</dt><dd className="font-mono">{snapshot.release.access_price_atomic}</dd></div>
           <div><dt className="text-muted">Payment type</dt><dd className="break-all font-mono text-xs">{snapshot.paymentCoinType}</dd></div>
         </dl>
+        {snapshot.gift && <p className="break-all text-sm">Includes a transferable Item · {snapshot.gift.style_key}. Product {snapshot.gift.product}. It arrives in the selected Soul’s wardrobe.</p>}
         {snapshot.policy === 'legacy' && <p className="text-sm text-muted">This release uses its existing Pack access policy. A Soul-bound purchase requires the producer’s verified new release.</p>}
         {snapshot.policy === 'soul-bound' && !snapshot.active && <p className="text-sm text-muted">This Pack is currently unavailable for new purchases.</p>}
       </>}
@@ -67,6 +68,8 @@ export default function PackPage({ params }: { params: Promise<{ id: string }> }
         {record.phase === 'SUCCEEDED' && <Link className={buttonStyles({ variant: 'primary' })}
           href={`/souls/${encodeURIComponent(record.plan.soulId)}?tab=wardrobe`}>Open Soul wardrobe</Link>}
       </div>
+      {record.plan.gift && <p className="break-all text-sm">Included Item · {record.plan.gift.style_key} · Product {record.plan.gift.product}</p>}
+      {record.giftReceipt && <p className="break-all text-sm">Originally issued Item {record.giftReceipt.item} · {record.giftReceipt.style_key}</p>}
       {record.passId && <p className="break-all font-mono text-xs">Pass {record.passId}</p>}
       <details className="text-xs text-muted"><summary className="cursor-pointer">Exact unsigned transaction bytes</summary><p className="mt-2 break-all font-mono">{record.bytes}</p></details>
     </section>}

@@ -93,7 +93,7 @@ export function useSoulPackPurchase(releaseId: string, selectedSoulId: string | 
         if (!saved || saved.digest !== record?.digest) throw new Error('The saved Pack packet changed. Refresh before continuing.')
         const original = await adapter.query(saved)
         if (original.status === 'SUCCEEDED') {
-          save({ ...saved, phase: 'SUCCEEDED', passId: original.passId })
+          save({ ...saved, phase: 'SUCCEEDED', passId: original.passId,...(original.giftReceipt?{giftReceipt:original.giftReceipt}:{}) })
           if (lease.matches()) {
             setNotice('Pack purchase verified for this Soul.')
             void queries.invalidateQueries({ queryKey: ['soul-pack-target'] })
@@ -131,7 +131,7 @@ export function useSoulPackPurchase(releaseId: string, selectedSoulId: string | 
         await adapter.submit(saved)
         const confirmed = await adapter.query(saved)
         if (confirmed.status === 'SUCCEEDED') {
-          save({ ...saved, phase: 'SUCCEEDED', passId: confirmed.passId })
+          save({ ...saved, phase: 'SUCCEEDED', passId: confirmed.passId,...(confirmed.giftReceipt?{giftReceipt:confirmed.giftReceipt}:{}) })
           if (lease.matches()) void queries.invalidateQueries({ queryKey: ['soul-pack-target'] })
         } else if (lease.matches()) setNotice('Submission returned. Check the original transaction for its finalized result.')
       })

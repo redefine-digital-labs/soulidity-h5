@@ -1,3 +1,4 @@
+import { readPackGiftReceipt,packGiftIssuedBcs,type NativePackGift,type NativeGiftReceipt } from './native-pack-gift'
 import { bcs } from '@mysten/sui/bcs'
 import type { SuiGrpcClient } from '@mysten/sui/grpc'
 import { Transaction, TransactionDataBuilder } from '@mysten/sui/transactions'
@@ -36,6 +37,7 @@ export interface SoulPackPurchasePlan {
   protocolTreasuryId: string
   paymentCoinType: string
   priceAtomic: string
+  gift?:NativePackGift
   expiresAtMs: string
 }
 export interface SoulPackPurchaseRecord {
@@ -50,6 +52,7 @@ export interface SoulPackPurchaseRecord {
   phase: 'PREPARED' | 'SIGNING' | 'SIGNED' | 'SUCCEEDED' | 'FAILED' | 'RETIRED'
   signature: string | null
   passId: string | null
+  giftReceipt?:NativeGiftReceipt
   retirement?: MarketCancelCheckpoint
 }
 function check(value: unknown, message: string): asserts value { if (!value) throw new Error(message) }
@@ -60,15 +63,20 @@ export const soulPackPurchaseKey = (wallet: string, releaseId: string, soulId: s
   `soulidity.soul-pack-purchase:mainnet:${receiveId(wallet)}:${receiveId(releaseId)}:${receiveId(soulId)}`
 
 export function buildSoulPackPurchaseTransaction(plan: SoulPackPurchasePlan, coins: MarketBuyPaymentCoin[]) {
-  check(coins.length > 0, 'Verified Pack payment coins required.')
+  const free = !!plan.gift && plan.priceAtomic==='0'
+  check(free ? !coins.length : coins.length>0,'Verified Pack payment coins required.')
   const tx = new Transaction()
-  const payment = tx.object(coins[0].objectId)
-  if (coins.length > 1) tx.mergeCoins(payment, coins.slice(1).map(coin => tx.object(coin.objectId)))
-  const [exactPayment] = tx.splitCoins(payment, [tx.pure.u64(plan.priceAtomic)])
-  tx.moveCall({ target: `${plan.target.soulidityCallablePackageId}::animacraft_pack_adapter_v1::purchase_soul_pack_v1`,
-    typeArguments: [plan.paymentCoinType], arguments: [...[plan.stateId, plan.equipmentId, plan.releaseId, plan.registryId,
-      plan.packTreasuryId, plan.rootId, plan.target.protocolConfigId, plan.protocolTreasuryId].map(id => tx.object(id)),
-      exactPayment, tx.pure.u64(plan.priceAtomic), tx.pure.u64(plan.expiresAtMs), tx.object(clockId)] })
+  function payment() {
+    if (free) return tx.moveCall({target:'0x2::coin::zero',typeArguments:[plan.paymentCoinType]})
+    const first = tx.object(coins[0].objectId)
+    if (coins.length>1) tx.mergeCoins(first,coins.slice(1).map(c=>tx.object(c.objectId)))
+    return tx.splitCoins(first,[tx.pure.u64(plan.priceAtomic)])[0]
+  }
+  const exactPayment=payment()
+  tx.moveCall({target:`${plan.target.soulidityCallablePackageId}::animacraft_pack_adapter_v1::${plan.gift?'purchase_soul_pack_with_gift_v1':'purchase_soul_pack_v1'}`,
+    typeArguments:[plan.paymentCoinType],arguments:[...[plan.stateId,plan.equipmentId,plan.releaseId,plan.registryId,plan.packTreasuryId,
+      plan.rootId,plan.target.protocolConfigId,plan.protocolTreasuryId,...(plan.gift?[plan.gift.product]:[])].map(id=>tx.object(id)),
+      exactPayment,tx.pure.u64(plan.priceAtomic),tx.pure.u64(plan.expiresAtMs),tx.object(clockId)]})
   return tx
 }
 
@@ -83,11 +91,17 @@ export function validateSoulPackPurchase(value: unknown): SoulPackPurchaseRecord
     plan.registryId, plan.packTreasuryId, plan.protocolTreasuryId]) receiveId(id)
   for (const n of [plan.ownershipEpoch, plan.equipmentRevision, plan.rootVersion, plan.priceAtomic, plan.expiresAtMs,
     record.expirationEpoch, record.gasBudgetMist]) check(marketBuyUint64(n), 'Invalid Pack integer.')
-  check(BigInt(plan.priceAtomic) > 0n && BigInt(plan.priceAtomic) <= 1_000_000_000_000n
+  if (plan.gift) {
+    receiveId(plan.gift.product)
+    check(marketBuyUint64(plan.gift.product_epoch) && marketBuyUint64(plan.gift.pack_epoch)
+      && typeof plan.gift.style_key==='string' && plan.gift.style_key.length>0,'Invalid fixed gift Style')
+  }
+  const free = !!plan.gift && plan.priceAtomic === '0'
+  check((free || BigInt(plan.priceAtomic) > 0n) && BigInt(plan.priceAtomic) <= 1_000_000_000_000n
     && BigInt(record.gasBudgetMist) > 0n && /^-?(0|[1-9][0-9]*)$/.test(record.simulatedNetGasMist), 'Invalid Pack payment or Gas.')
   for (const hash of [plan.rootCommitment, plan.releaseCommitment]) check(Array.isArray(hash) && hash.length === 32
     && hash.every(byte => Number.isInteger(byte) && byte >= 0 && byte <= 255), 'Invalid Pack content commitment.')
-  check(Array.isArray(record.paymentCoins) && record.paymentCoins.length > 0 && record.paymentCoins.length <= 32
+  check(Array.isArray(record.paymentCoins) && (free ? record.paymentCoins.length===0 : record.paymentCoins.length>0) && record.paymentCoins.length <= 32
     && new Set(record.paymentCoins.map(coin => coin.objectId)).size === record.paymentCoins.length, 'Invalid Pack payment references.')
   for (const coin of record.paymentCoins) {
     receiveId(coin.objectId)
@@ -102,12 +116,18 @@ export function validateSoulPackPurchase(value: unknown): SoulPackPurchaseRecord
     && (!['PREPARED', 'SIGNING'].includes(record.phase) || record.signature === null), 'Invalid Pack recovery phase.')
   check(record.passId === null || typeof record.passId === 'string' && !!receiveId(record.passId), 'Invalid Pack receipt ID.')
   check(record.phase !== 'SUCCEEDED' || record.passId !== null, 'Verified Pack receipt required.')
+  if (record.giftReceipt) {
+    receiveId(record.giftReceipt.item)
+    check(record.phase==='SUCCEEDED' && record.passId===record.giftReceipt.pass && plan.gift
+      && record.giftReceipt.product===plan.gift.product && record.giftReceipt.style_key===plan.gift.style_key,'Saved Pack gift receipt mismatch')
+  }
+  if (plan.gift && record.phase==='SUCCEEDED') check(record.giftReceipt,'Verified gift receipt required')
   check((record.phase === 'RETIRED') === Boolean(record.retirement), 'Pack retirement checkpoint required.')
   if (record.retirement) validateMarketCancelCheckpoint(record.retirement, record.expirationEpoch)
   const owned = new Set(record.paymentCoins.map(coin => coin.objectId))
   validateListingTransactionBytes(record, { owner: plan.wallet,
     expected: buildSoulPackPurchaseTransaction(plan, record.paymentCoins), owned,
-    mutable: new Set([plan.equipmentId, plan.releaseId, plan.packTreasuryId, plan.protocolTreasuryId]), forbidden: [plan.soulId] })
+    mutable: new Set([plan.equipmentId, plan.releaseId, plan.packTreasuryId, plan.protocolTreasuryId,...(plan.gift?[plan.gift.product]:[])]), forbidden: [plan.soulId] })
   const data = Transaction.from(fromBase64(record.bytes)).getData()
   check(data.gasData.budget === record.gasBudgetMist, 'Reviewed Pack Gas budget changed.')
   for (const coin of record.paymentCoins) {
@@ -171,8 +191,8 @@ export function createSoulPackPurchaseAdapter(params: {
       releaseId: pack.release.id, releaseCommitment: [...pack.release.content_commitment], registryId: pack.registry.id,
       packTreasuryId: pack.release.treasury_id, protocolTreasuryId: protocol.treasury_id,
       paymentCoinType: pack.paymentCoinType, priceAtomic: pack.release.access_price_atomic,
-      expiresAtMs: String(BigInt(clock.timestamp_ms) + 15n * 60n * 1000n) }
-    const coins = await selectMarketPaymentCoins(client, { owner: plan.wallet, paymentCoinType: plan.paymentCoinType, priceAtomic: plan.priceAtomic })
+      ...(pack.gift?{gift:pack.gift}:{}), expiresAtMs: String(BigInt(clock.timestamp_ms) + 15n * 60n * 1000n) }
+    const coins = plan.gift && plan.priceAtomic==='0' ? [] : await selectMarketPaymentCoins(client, { owner: plan.wallet, paymentCoinType: plan.paymentCoinType, priceAtomic: plan.priceAtomic })
     const tx = buildSoulPackPurchaseTransaction(plan, coins)
     const data = tx.getData()
     const pinned = Transaction.from(JSON.stringify({ ...data, inputs: data.inputs.map(input => {
@@ -217,6 +237,7 @@ export function createSoulPackPurchaseAdapter(params: {
       && pack.root.id === record.plan.rootId && pack.release.root_version === record.plan.rootVersion
       && pack.registry.id === record.plan.registryId && pack.release.treasury_id === record.plan.packTreasuryId
       && pack.paymentCoinType === record.plan.paymentCoinType
+      && same(pack.gift??null,record.plan.gift??null)
       && same(pack.release.root_content_commitment, record.plan.rootCommitment)
       && same(pack.release.content_commitment, record.plan.releaseCommitment), 'The Soul, Pack or exact quote changed. Query the original transaction.')
     await recheckMarketPaymentCoins(client, { owner: record.plan.wallet, paymentCoinType: record.plan.paymentCoinType }, record.paymentCoins)
@@ -246,7 +267,7 @@ const EventsBcs = bcs.struct('TransactionEvents', { data: bcs.vector(EventBcs) }
 const IssuedBcs = bcs.struct('SoulPackPassIssuedV1', { pass_id: bcs.Address, soul_id: bcs.Address, soul_state_id: bcs.Address,
   release_id: bcs.Address, buyer: bcs.Address, paid_atomic: bcs.u64(), legacy_pass_id: bcs.option(bcs.Address), commitment: bcs.vector(bcs.u8()) })
 export async function querySoulPackPurchase(client: SuiGrpcClient, value: SoulPackPurchaseRecord): Promise<
-  { status: 'MISSING' | 'PENDING' | 'FAILED' } | { status: 'SUCCEEDED'; passId: string; checkpoint: string }> {
+  { status: 'MISSING' | 'PENDING' | 'FAILED' } | { status: 'SUCCEEDED'; passId: string; checkpoint: string; giftReceipt?:NativeGiftReceipt }> {
   const record = validateSoulPackPurchase(value), plan = record.plan
   const signal = AbortSignal.timeout(45000)
   const { response: service } = await profileReadStep(signal, () => client.ledgerService.getServiceInfo({}))
@@ -282,7 +303,16 @@ export async function querySoulPackPurchase(client: SuiGrpcClient, value: SoulPa
     soulId: plan.soulId, stateId: plan.stateId, release })
   check(pass && pass.id === receipt.pass_id && pass.buyer === plan.wallet && pass.paid_atomic === plan.priceAtomic
     && same(pass.commitment, receipt.commitment), 'Original Pack receipt and current Soul entitlement disagree.')
+  const giftReceipt=await readPackGiftReceipt(reads,authority,plan.releaseId,plan.soulId,pass.id)
+  if (plan.gift) {
+    const giftOrigin=parseEventOrigin(authority.rt('PackGiftIssuedV1'))
+    const gifts=events.data.filter(e=>e.type_.module==='runtime_v8' && e.type_.address===giftOrigin && e.type_.name==='PackGiftIssuedV1' && !e.type_.typeParams.length)
+    check(gifts.length===1 && gifts[0].package_id===plan.target.runtime?.callablePackageId && gifts[0].transaction_module==='runtime_v8' && gifts[0].sender===plan.wallet,'Original gift issuance event unavailable')
+    const issued=decodeNativeBcs(packGiftIssuedBcs,Uint8Array.from(gifts[0].contents))
+    check(issued.soul_id===plan.soulId && issued.release===plan.releaseId && giftReceipt && same(issued.receipt,giftReceipt)
+      && giftReceipt.product===plan.gift.product && giftReceipt.style_key===plan.gift.style_key,'Original gift event and receipt disagree')
+  } else check(!giftReceipt,'Unexpected Pack gift receipt')
   await reads.verify()
-  return { status: 'SUCCEEDED', passId: pass.id, checkpoint: String(found.checkpoint) }
+  return { status: 'SUCCEEDED',...(giftReceipt?{giftReceipt}:{}), passId: pass.id, checkpoint: String(found.checkpoint) }
 }
 const parseEventOrigin = (type: string) => type.split('::')[0]

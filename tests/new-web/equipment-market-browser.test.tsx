@@ -44,3 +44,15 @@ it('removes the previous wallet’s transaction panel after switching accounts',
   await render();await act(async()=>button('Review component purchase').click());m.source.viewerAddress=emid(999);await render()
   expect(host.textContent).not.toContain('Selected transaction review')
 })
+
+it('hands a newly issued, unlisted Item to the real listing reader and requires a wallet',async()=>{
+  m.source.viewerAddress=null
+  const itemId=emid(11),rootId=emid(12)
+  const show=()=>act(async()=>root.render(<EquipmentMarketBrowser rootId={rootId} itemId={itemId} kind="external"/>))
+  await show()
+  expect(host.textContent).toContain('Connect the wallet holding this Item')
+  expect(m.selected).toBeNull()
+  m.source.viewerAddress=emid(19)
+  await show()
+  expect(m.selected.request).toEqual({kind:'external',itemId,rootId,actor:emid(19)})
+})

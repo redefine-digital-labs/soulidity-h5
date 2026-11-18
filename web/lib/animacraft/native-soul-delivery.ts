@@ -1,3 +1,4 @@
+import { readPackGiftReceipt } from './native-pack-gift'
 import { bcs } from '@mysten/sui/bcs'
 import type { SuiGrpcClient } from '@mysten/sui/grpc'
 import { deriveDynamicFieldID, normalizeStructTag, parseStructTag, toHex } from '@mysten/sui/utils'
@@ -98,7 +99,8 @@ export async function readSoulDeliveryPasses(client:SuiGrpcClient,target:NativeR
       && equal(pass.root_content_commitment, release.root_content_commitment)
       && equal(pass.release_content_commitment, release.content_commitment)
       && equal(pass.commitment, soulPackPassCommitment(pass)), 'Pack Pass delivery binding mismatch')
-    passes.push({passId,releaseId})
+    const gift=await readPackGiftReceipt(reads,authority,releaseId,scope.soulId,passId)
+    passes.push({passId,releaseId,...(gift?{gift:{itemId:gift.item,productId:gift.product,styleKey:gift.style_key}}:{})})
   }
   return passes
 }

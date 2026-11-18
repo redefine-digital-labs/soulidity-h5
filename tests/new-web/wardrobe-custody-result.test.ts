@@ -11,7 +11,7 @@ import { equipmentReadOwnedPricing } from '../../web/lib/animacraft/native-equip
 import { verifyEquipmentResult } from '../../web/lib/animacraft/equipment-loadout-result'
 import type { EquipmentOperation } from '../../web/lib/animacraft/equipment-operation'
 
-type Action = 'deposit' | 'store' | 'withdraw' | 'migrate' | 'showcase'
+type Action = 'deposit' | 'store' | 'withdraw' | 'take-worn' | 'migrate' | 'showcase'
 async function fixture(action: Action, problem?: string) {
   const source = await wardrobeCustodyFixture(action !== 'withdraw').read()
   const before = structuredClone(source.equipment!.loadout)
@@ -25,10 +25,10 @@ async function fixture(action: Action, problem?: string) {
   before.commitment = [...fromHex(equipmentCommitment(before))]
   const after = structuredClone(before)
   const itemAfter = structuredClone(itemBefore)
-  after.revision = action === 'showcase' ? '1' : '2'
-  if (action === 'store') { after.selections = [null]; after.selection_count = '0'; itemAfter.equip_lock = null }
+  after.revision = action === 'take-worn' ? '3' : action === 'showcase' ? '1' : '2'
+  if (action === 'store' || action==='take-worn') { after.selections = [null]; after.selection_count = '0'; itemAfter.equip_lock = null }
   if (deposit) { itemAfter.holder = itemAfter.id; itemAfter.ownership_epoch = '1' }
-  if (action === 'withdraw') { itemAfter.holder = signer.toSuiAddress(); itemAfter.ownership_epoch = '2' }
+  if (action === 'withdraw' || action==='take-worn') { itemAfter.holder = signer.toSuiAddress(); itemAfter.ownership_epoch = '2' }
   if (action === 'migrate') {
     after.selections[0]!.source_epoch = '1'
     after.selections[0]!.pricing_commitment = equipmentReadOwnedPricing(itemAfter)
@@ -65,13 +65,13 @@ async function fixture(action: Action, problem?: string) {
   const operation: EquipmentOperation = action === 'showcase' ? { kind: 'showcase', enabled: true } : action === 'deposit' ? { kind: 'deposit', item: depositItem }
     : action === 'migrate' ? { kind: 'migrate-wardrobe', deposits: [depositItem] }
       : action === 'store' ? { kind: 'unequip-base', itemId: itemBefore.id }
-        : { kind: 'withdraw', itemId: itemBefore.id, itemKind: 'base' }
+        : { kind: 'withdraw', itemId: itemBefore.id, itemKind: 'base',...(action==='take-worn'?{fromEquipped:true as const}:{}) }
   const { record } = await wardrobeOperationFixture(operation, { runtimeDigest,
     references: new Map([[itemBefore.id, { version: '2', digest: originalItem.digest }]]),
     ...(action === 'deposit' ? { custody: { revision: '3', packRegistryId: eid(82), assets: [] } } : {}) })
   const previous = raw(before.id, type('MakerLoadoutV8'), EquipmentLoadoutBcs.serialize(before).toBytes(), shared, '4', runtimeDigest)
   const next = raw(after.id, type('MakerLoadoutV8'), EquipmentLoadoutBcs.serialize(after).toBytes(), shared, '7', record.digest)
-  const nextItemOwner = problem === 'wallet custody' ? wallet : action === 'withdraw' ? wallet : wardrobe
+  const nextItemOwner = problem === 'wallet custody' ? wallet : (action === 'withdraw' || action==='take-worn') ? wallet : wardrobe
   const nextItem = raw(itemAfter.id, type('OwnedBaseItemV8'), EquipmentBaseItemBcs.serialize(itemAfter).toBytes(), nextItemOwner, '7', record.digest)
   const bindingId = deriveDynamicFieldID(before.id, type('SoulEquipmentKeyV8'), new Uint8Array([0]))
   const binding = raw(bindingId, `0x2::dynamic_field::Field<${type('SoulEquipmentKeyV8')},${type('SoulEquipmentBindingV8')}>`,
@@ -84,7 +84,7 @@ async function fixture(action: Action, problem?: string) {
   const oldInventory = { version: '1', revision: '3', assets: action === 'deposit' ? []
     : [{ item_id: itemBefore.id, asset_class: 1, equipped: Boolean(itemBefore.equip_lock), withdrawable: true }],
     listing_commitment: null, showcase_owner: null, showcase_epoch: '0' }
-  const newInventory = { ...oldInventory, revision: action === 'migrate' ? '1' : action === 'showcase' ? '3' : '4', assets: action === 'withdraw' ? []
+  const newInventory = { ...oldInventory, revision: action === 'migrate' ? '1' : action === 'showcase' ? '3' : '4', assets: (action === 'withdraw' || action==='take-worn') ? []
     : [{ item_id: itemAfter.id, asset_class: 1, equipped: Boolean(itemAfter.equip_lock), withdrawable: true }] }
   if (action === 'showcase') (newInventory as typeof oldInventory & { showcase_owner: string | null }).showcase_owner = record.owner
   if (problem === 'inventory revision') newInventory.revision = '8'
@@ -112,7 +112,7 @@ async function fixture(action: Action, problem?: string) {
   return { record, effects, client }
 }
 
-it.each<Action>(['deposit', 'store', 'withdraw', 'migrate', 'showcase'])('authenticates the original %s inventory and child custody from effects', async action => {
+it.each<Action>(['deposit', 'store', 'withdraw', 'take-worn', 'migrate', 'showcase'])('authenticates the original %s inventory and child custody from effects', async action => {
   const value = await fixture(action)
   await expect(verifyEquipmentResult(value.client as never, value.record, value.effects)).resolves.toBeUndefined()
 })

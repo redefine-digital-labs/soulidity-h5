@@ -25,7 +25,7 @@ export type EquipmentOperation = { kind: 'unequip-base' | 'unequip-external'; it
   | { kind: 'refresh-access' }
   | { kind: 'showcase'; enabled: boolean }
   | { kind: 'deposit'; item: WardrobeDepositItem }
-  | { kind: 'withdraw'; itemId: string; itemKind: 'base' | 'external' }
+  | { kind: 'withdraw'; itemId: string; itemKind: 'base' | 'external'; fromEquipped?: true }
   | { kind: 'migrate-wardrobe'; deposits: WardrobeDepositItem[] }
   | { kind: 'apply-loadout'; content: NamedLoadoutContent; plan?: NamedLoadoutPlan; previousContent?: NamedLoadoutContent }
 export class EquipmentNoChangeError extends Error {
@@ -198,7 +198,10 @@ export function buildEquipmentOperationTransaction(r: Pick<EquipmentOperationRec
     operationCheck(r.custody && stored(r.operation.itemId)?.kind === r.operation.itemKind, 'Wardrobe withdrawal membership missing')
     const handle = appendReceiveAnimacraftWardrobeItemV1(tx, { ...mutationScope, inventoryRevision,
       itemId: r.operation.itemId, kind: r.operation.itemKind })
-    appendReturnAnimacraftWardrobeItemV1(tx, { ...mutationScope, wardrobeItem: handle,
+    if (r.operation.fromEquipped) {
+      appendUnequipAnimacraftItemV8(tx,{...mutationScope,itemId:r.operation.itemId,kind:r.operation.itemKind,wardrobeItem:handle})
+    }
+    appendReturnAnimacraftWardrobeItemV1(tx, { ...mutationScope, expectedRevision:BigInt(r.revision)+(r.operation.fromEquipped?1n:0n), wardrobeItem: handle,
       withdraw: r.operation.itemKind === 'base' ? { kind: 'base', packRegistryId: r.custody.packRegistryId,
         definitionRegistryId: r.updateSource.definitionRegistryId } : { kind: 'external' } })
     return finish()
@@ -295,7 +298,7 @@ export function validateEquipmentOperationRecord(value: unknown): EquipmentOpera
   }
   if (r.operation.kind === 'withdraw') {
     const withdrawal = r.operation
-    operationCheck(r.custody && canonicalId(withdrawal.itemId)
+    operationCheck((withdrawal.fromEquipped === undefined || withdrawal.fromEquipped === true) && r.custody && canonicalId(withdrawal.itemId)
       && r.custody.assets.some(item => item.itemId === withdrawal.itemId && item.kind === withdrawal.itemKind), 'Invalid wardrobe withdrawal')
   }
   if (r.operation.kind === 'showcase') operationCheck(r.custody && typeof r.operation.enabled === 'boolean', 'Invalid wardrobe showcase intent')

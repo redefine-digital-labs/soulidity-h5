@@ -95,7 +95,7 @@ export function createEquipmentOperationAdapter(params: {
     if (operation.kind === 'withdraw') {
       const asset = snapshot.wardrobe?.inventory?.assets.find(row => row.item_id === operation.itemId)
       operationCheck(asset && asset.asset_class === (operation.itemKind === 'base' ? 1 : 2)
-        && asset.withdrawable && !asset.equipped, 'Store a withdrawable wardrobe item before taking it back to your wallet')
+        && asset.withdrawable && asset.equipped === Boolean(operation.fromEquipped), 'Refresh this Item’s location and transferable status before returning it')
       return
     }
     if (operation.kind === 'attach-pack') {

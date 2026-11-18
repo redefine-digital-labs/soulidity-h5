@@ -7,7 +7,7 @@ import { buildSoulPackPurchaseTransaction, validateSoulPackPurchase, createSoulP
   soulPackPurchaseKey, type SoulPackPurchasePlan, type SoulPackPurchaseRecord } from '../../web/lib/animacraft/soul-pack-purchase'
 
 const id = (n: number) => '0x' + n.toString(16).padStart(64, '0')
-async function fixture() {
+async function fixture(gift?:SoulPackPurchasePlan['gift'],free=false) {
   const target = nativeEquipmentFixture().target
   const plan: SoulPackPurchasePlan = { target: { ...target, soulPackWritesEnabled: true }, wallet: id(11), soulId: id(12),
     stateId: id(14), ownershipEpoch: '0', equipmentId: id(80), equipmentRevision: '3', releaseId: id(202),
@@ -16,8 +16,10 @@ async function fixture() {
     priceAtomic: '1000', expiresAtMs: '1800000000000' }
   const digest = toBase58(new Uint8Array(32).fill(4))
   const coins = [300, 301].map(n => ({ objectId: id(n), version: '2', digest, balanceAtomic: '600' }))
+  if(gift) plan.gift=gift
+  if(free){plan.priceAtomic='0';coins.splice(0)}
   const data = buildSoulPackPurchaseTransaction(plan, coins).getData()
-  const mutable = new Set([plan.equipmentId, plan.releaseId, plan.packTreasuryId, plan.protocolTreasuryId])
+  const mutable = new Set([plan.equipmentId, plan.releaseId, plan.packTreasuryId, plan.protocolTreasuryId,...(gift?[gift.product]:[])])
   const tx = Transaction.from(JSON.stringify({ ...data, inputs: data.inputs.map(input => {
     if (!input.UnresolvedObject) return input
     const objectId = input.UnresolvedObject.objectId, coin = coins.find(coin => coin.objectId === objectId)
@@ -73,4 +75,16 @@ it('saves exact recovery under wallet, release and Soul and refuses archival of 
   expect(() => store.archive(key, record)).toThrow()
   store.archive(key, { ...record, phase: 'FAILED' })
   expect(JSON.parse(values.get(`${key}:history:${record.digest}`)!)).toMatchObject({ bytes: record.bytes, phase: 'FAILED' })
+})
+
+it.each([false,true])('uses the reviewed shared Product and exact gift adapter with free=%s',async free=>{
+  const gift={product:id(777),product_epoch:'2',pack_epoch:'3',style_key:'amber'}
+  const {record,tx}=await fixture(gift,free)
+  expect(validateSoulPackPurchase(record)).toEqual(record)
+  const calls=tx.getData().commands.filter(c=>c.MoveCall).map(c=>c.MoveCall!.function)
+  expect(calls.at(-1)).toBe('purchase_soul_pack_with_gift_v1')
+  if(free) expect(calls[0]).toBe('zero')
+  const changed=structuredClone(record)
+  changed.plan.gift!.product=id(888)
+  expect(()=>validateSoulPackPurchase(changed)).toThrow()
 })

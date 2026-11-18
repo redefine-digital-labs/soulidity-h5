@@ -13,7 +13,7 @@ export interface AnimacraftSoulDeliveryManifestV1 {
   wardrobeRevision: string
   equipmentRevision: string
   equipmentCommitment: string
-  passes: { passId: string; releaseId: string }[]
+  passes: { passId: string; releaseId: string; gift?: { itemId:string; productId:string; styleKey:string } }[]
   items: { itemId: string; kind: 'base' | 'external'; state: 'stored' | 'equipped'; selectionIndex: string | null; withdrawable: boolean }[]
   selections: { selectionIndex: string; sourceClass: number; accessSubject: string; definitionCommitment: string }[]
   deliveryCommitment: string
@@ -57,10 +57,16 @@ export function encodeAnimacraftSoulDelivery(input: AnimacraftSoulDeliveryConten
   check(Array.isArray(value.passes) && Array.isArray(value.items) && Array.isArray(value.selections), 'complete custody arrays required')
   const assets = new Set<string>([value.soulId, value.stateId, value.wardrobeId, value.makerAccessPassId])
   const releases = new Set<string>()
+  const giftIds = new Set<string>()
   for (const pass of value.passes) {
     id(pass.passId)
     id(pass.releaseId)
     check(!assets.has(pass.passId) && !releases.has(pass.releaseId), 'duplicate Pass or Pack release')
+    if(pass.gift) {
+      id(pass.gift.itemId); id(pass.gift.productId)
+      check(!giftIds.has(pass.gift.itemId) && typeof pass.gift.styleKey==='string' && pass.gift.styleKey.length>0,'invalid original gift identity or Style')
+      giftIds.add(pass.gift.itemId)
+    }
     assets.add(pass.passId)
     releases.add(pass.releaseId)
   }

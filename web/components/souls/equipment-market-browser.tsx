@@ -9,7 +9,9 @@ import {equipmentMarketReadRequest} from '@/lib/animacraft/equipment-market-oper
 import type {EquipmentMarketReadRequest} from '@/lib/animacraft/equipment-market-operation-snapshot'
 import type {EquipmentMarketAction} from '@/lib/animacraft/equipment-market-operation'
 
-export function EquipmentMarketBrowser(){
+const objectId = (value: string | null | undefined) => !!value && /^0x[0-9a-f]{64}$/.test(value) && !/^0x0+$/.test(value)
+
+export function EquipmentMarketBrowser({itemId,rootId,kind}:{itemId?:string|null;rootId?:string|null;kind?:string|null}={}){
   const source=usePublicEquipmentMarketSource(),[own,setOwn]=useState(false),[query,setQuery]=useState(''),[page,setPage]=useState(1)
   const [selected,setSelected]=useState<{request:EquipmentMarketReadRequest;action:EquipmentMarketAction}|null>(null)
   const rows=(source.page?.listings??[]).filter(row=>(!own||row.listing.custody.holder===source.viewerAddress)
@@ -17,6 +19,10 @@ export function EquipmentMarketBrowser(){
   const pages=Math.max(1,Math.ceil(rows.length/12)),current=Math.min(page,pages),visible=rows.slice((current-1)*12,current*12)
   return <section aria-label="Component Market" className="space-y-4">
     <h2>Components</h2><p>Independent Base and External instances. Buying a component does not buy its Soul or Pack access.</p>
+    {itemId && (objectId(itemId) && objectId(rootId) && (kind==='external'||kind==='base')
+      ? source.viewerAddress ? <EquipmentMarketPanel request={{actor:source.viewerAddress,rootId:rootId!,itemId,kind}} identityKey={source.identityKey} />
+        : <p role="status">Connect the wallet holding this Item to review its listing.</p>
+      : <p role="alert">This component link needs a valid Item, Maker and asset kind.</p>)}
     <div className="flex flex-wrap gap-3">
       <label>Search item, Maker, listing or seller <input aria-label="Search component Market" value={query}
         className="rounded border border-border bg-card p-2" onChange={e=>{setQuery(e.target.value);setPage(1)}}/></label>

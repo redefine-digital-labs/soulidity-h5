@@ -531,7 +531,7 @@ export default function MarketPage() {
         </>
       )}
 
-      {marketView === 'equipment' && <EquipmentMarketBrowser/>}
+      {marketView === 'equipment' && <EquipmentMarketBrowser itemId={searchParams.get('item')} rootId={searchParams.get('maker')} kind={searchParams.get('kind')}/>}
       {marketView === 'packs' && <SoulPackMarketBrowser />}
       {marketView === 'collections' && (
         <>

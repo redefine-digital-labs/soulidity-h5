@@ -22,7 +22,7 @@ export function packAttachmentEligibility(snapshot: Snapshot, choice: EquipmentP
     || pack.pass.root_id !== source.root.id || pack.pass.root_version !== source.root.maker_version
     || !eq(pack.pass.root_content_commitment, source.root.content.content_commitment)
     || !eq(pack.pass.release_content_commitment, pack.release.content_commitment)) return no('This Pack belongs to a different Maker source.')
-  if ((pack.soulBinding ? pack.release.lifecycle !== 5 || pack.release.access_kind !== 1 : pack.release.lifecycle !== 2) || !pack.admission || pack.admission.admission_state !== 0
+  if ((pack.soulBinding ? pack.release.lifecycle !== 5 || ![0,1].includes(pack.release.access_kind) : pack.release.lifecycle !== 2) || !pack.admission || pack.admission.admission_state !== 0
     || pack.admission.release_id !== pack.release.id || pack.admission.semantic_pack_id !== pack.release.semantic_pack_id
     || pack.semanticReleaseId !== pack.release.id || !eq(pack.admission.release_content_commitment, pack.release.content_commitment)) return no('This Pack is not active and admitted to this Maker.')
   if (!pack.definitionCommitment || pack.definitionCommitment.length !== 32) return no('This Pack has no authored definitions to attach.')

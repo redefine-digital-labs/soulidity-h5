@@ -89,9 +89,15 @@ export async function verifyHistoricalSoulWardrobeDelivery(input:{
       'Historical wardrobe owner rotation mismatch')
   }
   const passReads=new EquipmentReadSet(client)
-  await readSoulDeliveryPasses(client,target,passReads,authority,
+  const verifiedPasses=await readSoulDeliveryPasses(client,target,passReads,authority,
     {soulId:delivery.soulId,stateId:delivery.stateId,loadout},
     delivery.passes.map(pass=>({release_id:pass.releaseId,pass_id:pass.passId})))
+  for (const [index,pass] of delivery.passes.entries()) {
+    const original=verifiedPasses[index].gift
+    if(!pass.gift){check(!original,'Saved delivery is missing its verified Pack gift');continue}
+    check(original && original.itemId===pass.gift.itemId && original.productId===pass.gift.productId && original.styleKey===pass.gift.styleKey,
+      'Historical Pack gift receipt mismatch')
+  }
   await passReads.verify()
   return {loadout,version:ref.version,digest:ref.digest}
 }

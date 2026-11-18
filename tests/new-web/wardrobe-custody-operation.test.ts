@@ -109,3 +109,14 @@ it('keeps a wardrobe receive handle bound to its exact Runtime callable version'
   expect(() => appendReceiveAnimacraftWardrobeItemV1(tx, { ...scope, update,
     target: { ...scope.target, runtimeCallablePackageId: eid(999) }, inventoryRevision: '3', itemId: eid(84), kind: 'base' })).toThrow('exact Soul scope')
 })
+
+it('takes an equipped original back to its wallet in one reviewed transaction',async()=>{
+  const {record,tx}=await fixture({kind:'withdraw',itemKind:'base',itemId:eid(84),fromEquipped:true})
+  expect(validateEquipmentOperationRecord(record)).toBe(record)
+  expect(tx.getData().commands.map(c=>c.MoveCall?.function ?? c.$kind)).toEqual([
+    'begin_update_v8','receive_soul_wardrobe_base_v1','unequip_base_v8','withdraw_soul_wardrobe_base_v1','MakeMoveVec','finish_update_v8',
+  ])
+  expect(tx.getData().inputs.filter(i=>i.Object?.Receiving)).toHaveLength(1)
+  delete (record.operation as {fromEquipped?:true}).fromEquipped
+  expect(()=>validateEquipmentOperationRecord(record)).toThrow()
+})

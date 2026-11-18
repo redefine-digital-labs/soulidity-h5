@@ -30,9 +30,16 @@ export function verifyWardrobeEquipmentSlots(record: EquipmentOperationRecord, b
     })
     expected.revision = String(BigInt(record.revision) + 1n)
   } else if (operation.kind === 'withdraw') {
-    operationCheck(!before.selections.some(row => row?.access_subject === operation.itemId), 'Wardrobe withdrawal removed an equipped item')
+    const positions = before.selections.flatMap((row,index)=>row?.access_subject===operation.itemId?[index]:[])
+    operationCheck(positions.length === (operation.fromEquipped ? 1 : 0),'Wardrobe withdrawal source position mismatch')
+    if (operation.fromEquipped) {
+      const index = positions[0]
+      operationCheck(before.selections[index]?.source_class === (operation.itemKind==='external'?2:0),'Wardrobe withdrawal source kind mismatch')
+      expected.selections[index] = null
+      expected.selection_count = String(BigInt(before.selection_count)-1n)
+    }
     changed.set(operation.itemId, { kind: operation.itemKind, lockRevision: null, custodyAction: 'withdraw' })
-    expected.revision = String(BigInt(record.revision) + 1n)
+    expected.revision = String(BigInt(record.revision) + (operation.fromEquipped ? 2n : 1n))
   } else {
     operationCheck(operation.kind === 'deposit' || operation.kind === 'migrate-wardrobe', 'Unsupported wardrobe result')
     const deposits = operation.kind === 'deposit' ? [operation.item] : operation.deposits
