@@ -1,0 +1,19 @@
+{
+  "businessCommit": "c3d332edac88f84b0260119f76fe4c850c588214",
+  "finalCommit": "43bbb999297c6c7f1842e46353eb98b41fe9f2fd",
+  "changed": [
+    {
+      "path": "journeys/index.html",
+      "before": "a0b79014ab406670b7cd99d0f71b9bdfce03c4988fafdd5580df63e3ef3a74de",
+      "after": "3c4ef259dfb2a9754377bb3aac33bf429f6d4717baf0f1eda2781448ae30d735"
+    },
+    {
+      "path": "journeys/manifest.json",
+      "before": "c6bc07c6b2d9f12b7ebe4cf8a336c45c742bab83df862aa379b3bac1423a0bdd",
+      "after": "ef1992992f2cbb2e39314a7bc8b705624f543e4a02a73bb89604df38887ec920"
+    }
+  ],
+  "unchangedFiles": 370,
+  "added": [],
+  "removed": []
+}
