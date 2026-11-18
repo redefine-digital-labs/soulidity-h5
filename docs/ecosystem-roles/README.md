@@ -6,7 +6,7 @@
 
 [Soulidity DSR · 付费 Pack、衣柜与交割](Soulidity%20DSR.md)
 
-[装备卡槽与供货权限 · 产品设计和交互原型](equipment-supply/README.md)
+[打开装备工坊交互原型](equipment-supply/index.html) · [角色旅程、截图与验收](equipment-supply/README.md)
 
 一个钱包可以同时是 Maker 控制者、Pack 购买者、Soul 卖家和其他 Soul 的受邀读者。每次判断固定六项：**行动主体、目标对象、对象版本/代际、权利来源、当前状态、欲执行动作**。只在操作、费用、权限、交付、画面或恢复结果变化时切分原型。混合状态按先核对象与身份、再核资格、最后核报价与动作判断；多个资产逐件核验。
 
@@ -17,7 +17,7 @@
 │  ├─ 作者与控制者             A · Maker、发布、版本和控制权
 │  ├─ Player                   P · 许可、配方、Pack、Item、Complete
 │  ├─ Pack 发布与准入          B · 母版、资格、额度、生命周期
-│  └─ 装备商品与收件           I · Base、External、审批、实例
+│  └─ 装备商品与收件           I · 公开规格、装备创作、发行与收件
 ├─ Soulidity
 │  ├─ 创建、迁入、接收与控制    S · 原生、导入、NFT、托管、买入
 │  ├─ 衣柜与展示               W · 附加、样式、装备、搭配、Showcase

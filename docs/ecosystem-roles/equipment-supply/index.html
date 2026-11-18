@@ -1,34 +1,43 @@
 <!doctype html>
 <html lang="zh-CN" data-theme="animacraft">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>装备接入 · Animacraft × Soulidity</title>
-  <link rel="stylesheet" href="../../../dist/theme.css">
-  <link rel="stylesheet" href="./prototype.css">
-  <script src="./prototype.js" defer></script>
-</head>
-<body>
-  <header class="prototype-header">
-    <div class="prototype-wrap header-row">
-      <a class="brand" href="#settings">Animacraft</a>
-      <span class="studio-name">Creator Studio</span>
-      <span class="pill">交互原型</span>
-    </div>
-  </header>
-  <main class="prototype-wrap workspace">
-    <nav class="paths" aria-label="装备供给路径">
-      <a href="#settings">接入设置</a>
-      <a href="#included">Maker 自带</a>
-      <a href="#pack">Pack</a>
-      <a href="#creator">创作者追加</a>
-      <a href="#external">第三方供货</a>
-      <a href="#sale">发行与上架</a>
-    </nav>
-    <div id="screen"></div>
-    <p class="prototype-foot">所有发布、发行与挂牌均为本页演示，刷新可重置。示例使用已有的 TINY Starfarer 与装备素材。</p>
-  </main>
-  <dialog id="review" aria-labelledby="review-title"></dialog>
-  <p id="announcement" role="status" class="visually-hidden"></p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>装备工坊 · Animacraft × Soulidity</title>
+    <link rel="stylesheet" href="../../../dist/theme.css" />
+    <link rel="stylesheet" href="./prototype.css" />
+    <script src="./prototype.js" defer></script>
+  </head>
+  <body>
+    <header class="prototype-header">
+      <div class="prototype-wrap header-row">
+        <a class="brand" href="#slots">Animacraft</a>
+        <span class="studio-name">装备工坊</span
+        ><label class="wallet"
+          >演示钱包
+          <select id="wallet">
+            <option>OC Owner</option>
+            <option>Item Artist</option>
+            <option>Market Buyer</option>
+          </select></label
+        >
+        <span class="pill">交互原型</span>
+      </div>
+    </header>
+    <main class="prototype-wrap workspace">
+      <nav class="paths" aria-label="装备供给路径">
+        <a href="#slots">装备槽</a><a href="#souls">My Souls</a
+        ><a href="#maker">Maker</a><a href="#studio">Item Studio</a
+        ><a href="#market">Components</a><a href="#pack">Pack</a>
+      </nav>
+      <div id="screen"></div>
+      <p class="prototype-foot">
+        本机演示账本 · 使用 TINY 原版图层。<button data-do="reset">
+          重置演示
+        </button>
+      </p>
+    </main>
+    <dialog id="review" aria-labelledby="review-title"></dialog>
+    <p id="announcement" role="status" class="visually-hidden"></p>
+  </body>
 </html>
