@@ -4,7 +4,7 @@
   "branch": "codex/h5-clarity-20261117",
   "baseline": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
   "productionHandoffPreservedAt": "fdc4495489b0bd82d3381a4b98f4610662b9a63c",
-  "status": "business-two-round-passed-final-entry-review",
+  "status": "final-artifact-approved-awaiting-private-publication",
   "freeze": {
     "date": "2026-11-17",
     "baseCommit": "0d5e420d8bfe4ea8b9a0705c27c4e17405c82a69",
@@ -42,7 +42,7 @@
     "acceptanceLedger": "https://docs.google.com/spreadsheets/d/1ul4bwOFgcwEU5rnDq1Ayd5FIpKSHDsXXF3FWCCn-OHs/edit#gid=1772026117"
   },
   "publication": {
-    "status": "awaiting-final-entry-review",
+    "status": "authorized-final-entry-package",
     "responsibleChat": "01a1c0dc-6642-7c71-899c-2b12c919a245",
     "privateSite": "appgprj_6af1fbd9ecac8191b700c5cf045996ab",
     "preservedOriginalSite": "appgprj_6af135775d548191bbc1cfe47e361d58",
@@ -120,7 +120,10 @@
     ],
     "unchangedBusinessFiles": 370,
     "firstRound": "passed",
-    "independentRound": "pending",
-    "evidence": "final-entry/README.md"
+    "independentRound": "passed",
+    "evidence": "final-entry/README.md",
+    "independentEvidenceCommit": "382d423734123d058c5fc9631022ac6f394df755",
+    "independentReport": "/Users/naoernue/Documents/ChatGPT/soulidity产品设计/ecosystem-acceptance-worktree/docs/role-runs/journey-entry/ecosystem-v2/h5-clarity/final-entry/README.md",
+    "independentOrigin": "http://127.0.0.1:8983/"
   }
 }
