@@ -4,6 +4,12 @@
 
 本页是产品设计原型。Animacraft 负责可复用的 Maker 版本和创作工具，Soulidity 负责持有人、衣柜及交易。槽位规格是两端的共同依据。一个公开规格可以被多个角色采用，任何作者都可按该规格制作、直接发布和发行装备。一次发行生成带唯一编号和一种确定款式的 Item with Style。上架时以实例为出售对象。
 
+## 2026-11-19 衣柜存取与最终外观
+
+在 [Wayfinder 衣柜](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/soul/SOUL-WAYFINDER/wardrobe) 选款后，Review outfit 会并排展示当前肖像和确认后的效果。试穿不改挂牌。持有人确认后，详情主图、My Souls、Collection 成员和市场卡片均读取同一套已穿装扮；历史成交回执保留交易时的外观。开启前可以查看个人钱包和衣柜状态，开启后可存入或取回独立 Item。存入不改变穿戴，卸下回到衣柜，直接从身上取回则同时移回钱包。
+
+Maker 作者可在 Components 的 Item thumbnail PNG 区域设置或还原单独的 Item 图标。Player 使用 Part、Item、Style 缩略图选择。已发布版本按各自的图标和实际穿戴图层渲染。[桌面与手机验收和截图](https://github.com/redefine-digital-labs/soulidity-h5/tree/e5b57f8/docs/item-custody/wardrobe-appearance)
+
 ## 2026-11-19 H5 入口与状态验收
 
 | 场景 | 入口和玩家可执行的动作 |
