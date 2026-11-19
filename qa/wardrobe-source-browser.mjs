@@ -7,7 +7,7 @@ const [origin='http://127.0.0.1:8987/',out='/tmp/wardrobe-source-policy']=proces
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
 try{
-  for(const mobile of [false,true]){
+  for(const mobile of (process.argv[4]==='mobile' ? [true] : [false,true])){
     const device=mobile?'mobile':'desktop'
     const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:960}})
     const token=process.env.SITE_QA_BEARER
@@ -15,7 +15,7 @@ try{
       assert.equal(new URL(origin).origin,'https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site')
       await context.route(new URL(origin).origin+'/**',async route=>{
         try{
-          const response=await route.fetch({headers:{...route.request().headers(),'OAI-Sites-Authorization':'Bearer '+token},maxRedirects:0})
+          const response=await route.fetch({headers:{...route.request().headers(),'OAI-Sites-Authorization':'Bearer '+token},maxRedirects:0,timeout:25000})
           try{await route.fulfill({response})}finally{await response.dispose()}
         }catch{await route.abort().catch(()=>{})}
       })
@@ -33,9 +33,10 @@ try{
     seed.souls.push(legacy)
     seed.souls.push({...structuredClone(legacy),id:'SOUL-UNVERIFIED',makerVersion:99})
     const page=await context.newPage(),errors=[]
+    page.setDefaultTimeout(25000)
     page.on('pageerror',e=>errors.push(e.message))
     await page.addInitScript(({seed,key})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(seed))},{seed,key:STORAGE_KEY})
-    const go=route=>page.goto(origin+'#'+route)
+    const go=route=>page.goto(origin+'#'+route,{waitUntil:'domcontentloaded'})
     const button=name=>page.getByRole('button',{name,exact:true}).first()
     const click=name=>button(name).click()
     const ledger=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),STORAGE_KEY)
@@ -85,9 +86,13 @@ try{
     const way=(await ledger()).souls.find(s=>s.id==='SOUL-WAYFINDER')
     assert.equal(way.owner,mobile?'buyer':'creator');assert.equal(way.wardrobeSource,'Uploaded layers')
     assert(way.original);assert.equal(way.ocId,'OC-WAYFINDER')
+    await page.waitForFunction(()=>{
+      const painting=document.querySelector('.equipment-board canvas')
+      return painting?.width===800 && painting.getContext('2d').getImageData(400,400,1,1).data[3]===255
+    })
     await shot('uploaded-soul',page.locator('.equipment-board'));assert.deepEqual(errors,[])
     await writeFile(out+'/'+device+'.json',JSON.stringify({origin,device,fixed,slotted,soldTo:sold.owner,boundV1:sold.makerVersion,boundV2:allowed.makerVersion,restored:restored.id,missingVersion:'blocked',uploaded:way.id,uploadedOwner:way.owner},null,2))
     console.log(device+' passed')
-    await context.unrouteAll({behavior:'wait'});await context.close()
+    await context.unrouteAll({behavior:'ignoreErrors'});await context.close()
   }
 }finally{await browser.close()}
