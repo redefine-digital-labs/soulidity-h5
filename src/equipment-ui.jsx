@@ -7,7 +7,7 @@ import { packGiftDetail, packGiftIssue, packGiftReceipt } from './pack-contents'
 import { ArrowRight, Box, Layers, Package, Plus } from 'lucide-react'
 import wayfinderRecipe from './wayfinder-recipe.json'
 import { activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
-import { equipmentSlots, definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
+import { equipmentSlots, definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packPlayerPath, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
 import { download, getFile, readLayer } from './files'
 import { canAuthorSlot, slotCatalogData, slotPath } from './slot-spec'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, useApp } from './ui'
@@ -389,7 +389,7 @@ export function PackOffer({ id, market = false, targetId, playerPath, onCreateSo
   const claimed = soulPass && packGiftReceipt(app.state,target,soulPass)
   const giftError = packGiftIssue(app.state,pack.gift,pack.makerId,pack.makerVersion,pack.slots,pack.creator)
   const Container=playerPath ? 'div' : 'main'
-  const unlocked=!paid || !!soulPass && !targetIssue
+  const unlocked=!paid || !!soulPass
   return <Container className={playerPath?'stack':'wrap'}>
     {!playerPath && <Back to={market ? '/so/market/packs' : '/ac/packs/' + pack.makerId}>{market ? 'Pack market' : 'Packs'}</Back>}
     {playerPath ? <div><h2>{pack.name}</h2><p>{pack.description}</p></div> : <PageTitle title={pack.name} label="PACK" subtitle={pack.description}
@@ -400,7 +400,8 @@ export function PackOffer({ id, market = false, targetId, playerPath, onCreateSo
         ['Wardrobe access','One existing compatible Soul'],...(!paid ? [['Player Complete',completionLabels[policy.mode]]] : []),...(!paid && policy.price ? [['Per-Complete fee',currency(policy.price)]] : []),...(!paid && policy.freeQuota ? [['Free completions left',Math.max(0,policy.freeQuota-completed)]] : []),
         ...(!paid && policy.totalCap ? [['Total completion cap',policy.totalCap]] : [])]}/>
       <>
-        <Notice>{paid ? 'Buy' : 'Claim'} this Pack once for one compatible Soul you hold. Its styles and unlocked slots stay with that Soul when sold.</Notice>
+        {soulPass ? <Notice variant="success">{target.name} has unlocked this Pack. You can return any time. Access follows this Soul when sold.</Notice> :
+          <Notice>{paid ? 'Buy' : 'Claim'} this Pack once for one compatible Soul you hold. Its styles and unlocked slots stay with that Soul when sold.</Notice>}
         {pack.extensionPart && <Meta rows={[[ 'Unlocks equipment slot',pack.extensionPart.name ]]}/>}
         {gift && <div className="inline-item">{unlocked && <Art className="pack-gift-art" src={gift.asset} alt=""/>}<span><strong>Portable gift · {gift.name} · {gift.styleName}</strong>
           <small>{claimed ? claimed.id+' · '+claimed.status+' · Already claimed' : soulPass ? 'This pass predates the gift offer.' : 'One Item issued to the Soul wardrobe. Its holder may return it to their wallet.'}</small></span></div>}
@@ -419,10 +420,9 @@ export function PackOffer({ id, market = false, targetId, playerPath, onCreateSo
             <Notice variant="warning">{targetIssue}</Notice>
           </div>}
           {target && !targetIssue && (target.price != null ? <>
-            <Notice>This Soul is listed for sale. Delist it before buying or wearing Pack styles.</Notice>
+            <Notice>{soulPass ? 'This Soul is listed. You can preview styles now and save outfit changes after delisting.' : 'This Soul is listed for sale. Delist it before buying a Pack.'}</Notice>
             <Button variant="outline" to={'/so/soul/' + target.id + '/listing/' + pack.id}>Manage listing</Button>
           </> : soulPass ? <>
-            <Notice variant="success">This Soul already owns this Pack. Open its wardrobe to use the styles.</Notice>
             <Button to={wardrobeLink(target)}>Open Soul wardrobe</Button>
           </> : soulRequest ? <Button to={'/request/' + soulRequest.id}>{soulRequest.status === 'unknown' ? 'Query Pack purchase' : 'Review saved Pack request'}</Button>
             : !published ? <Notice>This Pack is unavailable for new purchases.</Notice>
@@ -439,6 +439,7 @@ export function PackOffer({ id, market = false, targetId, playerPath, onCreateSo
       </>
       {!paid && <Notice>Player production access lets a wallet use reusable Pack styles while creating a Soul. Wardrobe claims and portable gifts are recorded separately per Soul.</Notice>}
       <Row>
+        {!playerPath && paid && soulPass && <Button to={packPlayerPath(pack,target.id)}>Open Pack Maker</Button>}
         {!paid && maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1) + '/' + pack.id}>Open compatible Player</Button>}
         {!playerPath && owner && published && <Button variant="outline" onClick={() => app.request({key:'pack-offer/' + id,kind:'packOffer',title:pack.offerPaused ? 'Resume Pack offer' : 'Pause Pack offer',
           payload:{packId:id,offerRev:pack.offerRev || 0,paused:!pack.offerPaused,name:pack.name},phases:[phase('Update access offer',.02,'packOffer')]})}>{pack.offerPaused ? 'Resume new purchases' : 'Pause new purchases'}</Button>}

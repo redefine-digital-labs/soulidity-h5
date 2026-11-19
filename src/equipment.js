@@ -129,6 +129,11 @@ export function soulPackPass(soul, packId) {
   return soul?.packPasses?.[packId]
 }
 
+export function packPlayerPath(pack, soulId) {
+  const path='/ac/player/'+pack.makerId+'/v'+(pack.makerVersion ?? 1)+'/'+pack.id
+  return soulId ? path+'/'+soulId : path
+}
+
 export function packUsableOnSoul(state, role, pack, soul) {
   return soul.owner === role && soulPackCompatible(pack,soul) && !!soulPackPass(soul,pack.id)
 }

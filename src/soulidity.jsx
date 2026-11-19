@@ -15,8 +15,9 @@ import { workshopPath } from './item-start'
 import { adoptSlot, publicSlotSpecs, referenceStyle, shareSlot, slotPath } from './slot-spec'
 import { RecoveryBackup } from './main'
 import { requestMakerAccess, wayfinderLayers } from './equipment-ui'
+import { releaseStatus } from './maker-lifecycle'
 import { packGiftReceipt } from './pack-contents'
-import { isSlot, starterSelection, equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, slotItemPartMatches, packStyles, packUsableOnSoul, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches } from './equipment'
+import { isSlot, starterSelection, equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, packPlayerPath, slotItemPartMatches, packStyles, packUsableOnSoul, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches } from './equipment'
 
 function Tabs({ values, active, onChange }) {
   return <TabStrip className="product-tabs" tabs={values.map(([id,label]) => ({ id,label }))} activeId={active} onChange={onChange} />
@@ -160,7 +161,7 @@ export function MySouls({ section }) {
         {!items.length && <Notice>Standalone Components are delivered here after a confirmed purchase.</Notice>}</>}
       {tab === 'packs' && <section className="stack">
         <div className="section-line"><h2>Pack access</h2><Button variant="outline" size="sm" to="/so/market/packs">Browse Packs</Button></div>
-        {!!soulPacks.length && <div className="tiles">{soulPacks.map(({soul,pass,pack}) => <Tile key={pass.id} title={pack?.name || pass.packId} badge="Soul-bound Pack" subtitle={soul.name + ' · ' + soul.id + ' · ' + pass.id} to={'/so/wardrobe/' + soul.id + '/' + pass.packId} />)}</div>}
+        {!!soulPacks.length && <div className="tiles">{soulPacks.map(({soul,pass,pack}) => <Tile key={pass.id} title={pack?.name || pass.packId} badge="Soul-bound Pack" subtitle={soul.name + ' · ' + soul.id + ' · ' + pass.id} to={isPaidPack(pack) ? packPlayerPath(pack,soul.id) : '/so/wardrobe/' + soul.id + '/' + pass.packId} />)}</div>}
         {!!packs.length && <div className="tiles">{packs.map(p => <Tile key={p.id} title={p.name} badge="Player production access" subtitle={heldPackPass(app.state,role,p.id)?.id || (p.creator === role ? 'Author access' : 'Included with Maker access')} to={'/so/pack/' + p.id} />)}</div>}
         {!soulPacks.length && !packs.length && <Notice>Paid Pack appears here for Souls you hold. Choose an existing compatible Soul on the offer page.</Notice>}
         {!!historicalPaidPacks.length && <div className="panel stack"><h3>Earlier wallet purchases</h3><p>These receipts have no confirmed Soul assignment.</p>
@@ -260,7 +261,7 @@ export function ItemDetail({ id }) {
       </section>
   </main>
 }
-const soulTabs = [['info','Overview'],['wardrobe','Wardrobe'],['character','Soul Character'],['memory','Memory'],['skills','Skills'],['sprite','Sprite'],['access','Access']]
+const soulTabs = [['info','Overview'],['wardrobe','Wardrobe'],['packs','Packs'],['character','Soul Character'],['memory','Memory'],['skills','Skills'],['sprite','Sprite'],['access','Access']]
 const scopes = [['character','Soul Character'],['memory','Memory'],['append-memory','Append Memory'],['skills','Skills'],['sprite','Sprite'],['audio','Audio']]
 const soulMutation = (app, soul, kind, title, payload = {}, amount = .02, onError) => app.request({ onError, key: kind + '/' + soul.id, kind, title,
   payload: { id: soul.id, name: soul.name, epoch: soul.epoch, ...payload }, phases: [phase(title,amount,kind)] })
@@ -286,7 +287,7 @@ export function SoulDetail({ id, section, packId }) {
     && (!Number(showcase.accessFee) || app.state.connected && makerAccess(app.state,app.state.role,s.makerId,s.makerVersion))
   const preview = canTry ? showcase : null
   useEffect(() => {
-    if (section === 'wardrobe') previewPanel.current?.scrollIntoView({block:'start'})
+    if (section === 'wardrobe' || section === 'packs') previewPanel.current?.scrollIntoView({block:'start'})
   },[id,section])
   useEffect(() => {
     const panel = tradePanel.current
@@ -295,7 +296,10 @@ export function SoulDetail({ id, section, packId }) {
     if (!panel.querySelector('dialog[open]')) panel.focus({preventScroll:true})
   },[id,section,tradeEntry,owner])
   if (!s) return <main className="wrap"><Notice>Soul unavailable. Check the original receipt or open My Souls.</Notice><Button to="/so/mine">My Souls</Button></main>
-  const tab = soulTabs.some(([id]) => id === section) ? section : 'info'
+  const passes=Object.values(s.packPasses || {})
+  const canBrowsePacks=owner || s.price!=null
+  const tabs=soulTabs.filter(([key])=>key!=='packs' || (canBrowsePacks && (bound || passes.length)))
+  const tab = tabs.some(([id]) => id === section) ? section : 'info'
   const wardrobePath = '/so/soul/' + s.id + '/wardrobe'
   const latestVersion = bound?.maker.versions.at(-1)?.number
   const showcaseBadge = <Badge color={showcaseOpen ? 'teal' : 'muted'}>{showcaseOpen ? 'Showcase open' : 'Showcase closed'}</Badge>
@@ -323,7 +327,7 @@ export function SoulDetail({ id, section, packId }) {
         </div>
       </div>
     </section>
-    <Tabs values={soulTabs} active={tab} onChange={t => app.nav('/so/soul/' + s.id + '/' + t + (returnPack ? '/' + returnPack.id : ''))} />
+    <Tabs values={tabs} active={tab} onChange={t => app.nav('/so/soul/' + s.id + '/' + t + (returnPack ? '/' + returnPack.id : ''))} />
     <section ref={previewPanel} className={'panel stack' + (preview && tab === 'wardrobe' ? ' wardrobe-preview-panel' : '')} key={s.id + '/' + app.state.role + '/' + s.epoch + '/' + tab}>
       {tab === 'info' && <>
         <h2>Origin and identity</h2>
@@ -341,6 +345,20 @@ export function SoulDetail({ id, section, packId }) {
               {owner ? s.price !== null ? <Button variant="outline" to={wardrobePath}>Preview wardrobe setup</Button> : <Button variant="outline" to={'/so/wardrobe-setup/' + s.id}>Set up equipment layers</Button>
                 : s.price !== null ? <p className="muted">This Soul has no wardrobe. Its new holder can set one up after purchase.</p> : <Button variant="outline" onClick={app.wallet}>Connect current owner</Button>}</>}
         </div>
+      </>}
+      {tab === 'packs' && <>
+        <h2>Unlocked Packs</h2>
+        {passes.length ? <><p className="muted">{owner ? 'Reopen a Pack any time with this Soul. Pack access stays with it when sold.' : 'These Packs are included with this Soul.'}</p>
+          {passes.map(pass=>{
+            const pack=app.state.packs.find(p=>p.id===pass.packId)
+            const receipt=owner && app.state.requests.find(r=>r.id===pass.purchaseRequest && r.actor===app.state.role && r.status==='complete')
+            return <div key={pass.packId} className="panel compact stack"><Row><strong>{pack?.name || pass.packId}</strong><Badge color="success">Unlocked</Badge></Row>
+              <small>{bound?.data.name || pass.makerId} · V{pass.makerVersion ?? s.makerVersion}</small>
+              {owner && pack && <Row>{isPaidPack(pack) && <Button to={packPlayerPath(pack,s.id)}>Open Pack Maker</Button>}
+                <Button variant="outline" to={'/so/wardrobe/'+s.id+'/'+pack.id}>Open Soul wardrobe</Button></Row>}{receipt && <Link className="small-link" to={'/request/'+receipt.id}>View original receipt</Link>}</div>
+          })}</> : <Notice>This Soul has no unlocked Packs yet.</Notice>}
+        {owner && bound && releaseStatus(bound.maker,s.makerVersion)==='Active' && app.state.packs.some(p=>p.status==='Published' && !p.offerPaused && soulPackCompatible(p,s) && !soulPackPass(s,p.id)) &&
+          <Button variant="outline" to={'/ac/player/'+s.makerId+'/v'+s.makerVersion+'/packs/'+s.id}>Browse compatible Packs</Button>}
       </>}
       {tab === 'wardrobe' && <>
         <Row><Layers size={19}/><h2>Wardrobe &amp; equipment</h2><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Permanently enabled' : 'Wardrobe not enabled'}</Badge></Row>

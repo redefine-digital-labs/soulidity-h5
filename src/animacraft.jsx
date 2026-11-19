@@ -8,7 +8,7 @@ import { ART, activeRequest, basicLook, currency, defaultParts, idFor, MAKER_FEE
 import { Art, Badge, Back, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, TextContent, Tile, exportPNG, paint, useApp } from './ui'
 import { download, getFile, loadSample, readLayer, storeFile } from './files'
 import { completionLabels, CompositionPolicy, PackOffer, requestMakerAccess, requestPackAccess } from './equipment-ui'
-import { definitionErrors, isPaidPack, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, soulPackPass, soulPackCompatible, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
+import { definitionErrors, isPaidPack, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packPlayerPath, soulPackPass, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
 import { packGiftIssue, packGiftDetail } from './pack-contents'
 import { MakerGift } from './maker-gift'
 import { MakerParts } from './maker-parts'
@@ -592,7 +592,7 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
     <p className="muted">Choose a Pack for a compatible V{version} Soul you own.</p>
     {packs.map(p => {
       const paid=isPaidPack(p)
-      const held=paid && app.state.connected && app.state.souls.find(s=>s.owner===app.state.role && soulPackCompatible(p,s) && soulPackPass(s,p.id))
+      const held=paid && app.state.connected && app.state.souls.find(s=>s.owner===app.state.role && (!targetId || s.id===targetId) && soulPackPass(s,p.id))
       const owned = paid ? !!held : packAllowed(app.state,p)
       const styles = packStyles(p)
       const gift = packGiftDetail(app.state,p)
@@ -607,7 +607,7 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
         <p>{p.description}</p>
         {paid && <details><summary>Pack info</summary><p>{p.extensionPart ? 'Unlocks '+p.extensionPart.name+'. ' : ''}{gift ? 'Includes one portable Item. ' : ''}For one Soul from {makerId} V{version}.</p></details>}
         <Row>{paid && !held && styles[0]?.asset && <Button size="sm" variant="outline" onClick={()=>onTrial(trial?.pack.id===p.id?null:{pack:p,style:styles[0]})}>{trial?.pack.id===p.id?'End free trial':'Free trial'}</Button>}
-          {paid ? <Button size="sm" to={'/ac/player/'+makerId+'/v'+version+'/'+p.id+(held?'/'+held.id:'')}>{held?'Load Pack':'Buy Pack · '+currency(p.price)}</Button>
+          {paid ? <Button size="sm" to={packPlayerPath(p,held?.id || targetId)}>{held?'Load Pack':'Buy Pack · '+currency(p.price)}</Button>
           : <Button size="sm" variant="outline" onClick={() => open(p.id,owned)}>{owned?'Load Pack':'Get free Pack'}</Button>}
           {!paid && owned && styles.some(s=>parts.some(part=>part.key===s.slot)) && <Button size="sm" variant="outline" onClick={() => open(p.id,true)}>Show Pack Styles</Button>}</Row>
       </section>
@@ -617,7 +617,7 @@ function PlayerPacks({ packs, parts, look, version, makerId, view, setView, canE
 
   const owned = packAllowed(app.state,pack)
   const paid = isPaidPack(pack)
-  if (paid) return <><Row><Button size="sm" variant="outline" onClick={()=>setView(null)}>All Packs</Button></Row>
+  if (paid) return <><Row><Button size="sm" variant="outline" to={'/ac/player/'+makerId+'/v'+version+'/packs'+(targetId?'/'+targetId:'')}>All Packs</Button></Row>
     <PackOffer id={pack.id} playerPath={'/ac/player/'+makerId+'/v'+version+'/'+pack.id} targetId={targetId} onCreateSoul={onCreateSoul} onPreviewStyle={style=>onTrial({pack,style,owned:true})}/></>
   const choosing = owned && view.choosing
   const styles = packStyles(pack)
@@ -669,20 +669,22 @@ export function Player({ id, pinned, initialPack, targetId }) {
   const saved = app.state.players[key]
   const version = pinnedNumber ? m?.versions.find(v => v.number === pinnedNumber) : m?.versions.find(v => v.number === saved?.version) || latest
   const d = version?.data
-  const [tab, setTab] = useState(initialPack ? 'packs' : 'components')
+  const inactive=d && releaseStatus(m,version.number)!=='Active'
+  const heldPasses=app.state.connected ? app.state.souls.filter(s=>s.owner===app.state.role && (!targetId || s.id===targetId) && s.makerId===id && s.makerVersion===version?.number).flatMap(s=>Object.keys(s.packPasses || {})) : []
+  const [tab, setTab] = useState(initialPack || inactive ? 'packs' : 'components')
   const [packTrial,setPackTrial]=useState(null)
   const [partKey, setPart] = useState('body')
   const [packView,setPackView] = useState(initialPack ? { id:initialPack } : null)
   const [modal, setModal] = useState('')
   const [busy, setBusy] = useState(false)
-  if (!d || releaseStatus(m,version.number)!=='Active' && !(initialPack && app.state.connected && app.state.souls.some(s=>s.owner===app.state.role && s.makerId===id && s.makerVersion===version.number && soulPackPass(s,initialPack)))) return <main className="wrap narrow"><Notice>This Maker is unavailable in Player. Open a published Maker.</Notice><Button to="/ac/templates">Templates</Button></main>
+  if (!d || inactive && (!heldPasses.length || !!initialPack && initialPack!=='packs' && !heldPasses.includes(initialPack))) return <main className="wrap narrow"><Notice>This Maker is unavailable in Player. Open a published Maker.</Notice><Button to="/ac/templates">Templates</Button></main>
   const offer = mintOffer(app.state,id,version.number)
   const empty = { version: version.number, licensed: false, run: 1, look: suggestedLook(d.parts), styles: {}, swatch: 'default', profile: { name: id === 'MAKER-TINY' ? 'TINY Starfarer' : d.name, description: d.description, world: d.world, tags: d.tags }, persona: d.persona, memory: d.memory, history: [], transparent: false, exportSize: 'Original size' }
   const session = saved || empty
   const completeKey = 'player-complete/' + id + (key === baseKey ? '' : '/v' + session.version) + '/' + session.run
   const pending = activeRequest(app.state,completeKey)
   const done = app.state.requests.find(r => r.actor === app.state.role && r.key === completeKey && r.status === 'complete')
-  const packs = app.state.packs.filter(p => (p.status==='Published' || app.state.connected && app.state.souls.some(s=>s.owner===app.state.role && soulPackPass(s,p.id))) && p.makerId===id && (!p.makerVersion || p.makerVersion===session.version))
+  const packs = app.state.packs.filter(p => (!inactive || heldPasses.includes(p.id)) && (p.status==='Published' || app.state.connected && app.state.souls.some(s=>s.owner===app.state.role && soulPackPass(s,p.id))) && p.makerId===id && (!p.makerVersion || p.makerVersion===session.version))
   const tracks = playerParts(d.parts,packs.filter(p => packAllowed(app.state,p)))
   const blockedPaidSelections = Object.values(session.look).some(value => isPaidPack(packs.find(pack => pack.id === packIdFor(value))))
   const look = blockedPaidSelections ? Object.fromEntries(Object.entries(session.look).map(([part,value]) =>
@@ -722,7 +724,7 @@ export function Player({ id, pinned, initialPack, targetId }) {
   }
   const setStyle = id => set(s => { s.history.push({ look: { ...s.look }, styles: { ...s.styles } }); s.styles[track.key] = id })
   const renderOpts = { parts: tracks, styles: session.styles, width: d.width, height: d.height, tint, transparent: session.transparent }
-  const trial=tab==='packs' ? packTrial : null
+  const trial=tab==='packs' && (!packTrial?.owned || heldPasses.includes(packTrial.pack.id)) ? packTrial : null
   const trialParts=trial ? [...tracks] : []
   if(trial && !trialParts.some(p=>p.key===trial.style.slot) && trial.pack.extensionPart?.key===trial.style.slot)
     trialParts.splice(1,0,trial.pack.extensionPart)
@@ -753,7 +755,7 @@ export function Player({ id, pinned, initialPack, targetId }) {
     <section className="v4-player-shell">
       <header className="v4-player-header"><div><span className="v4-eyebrow">PLAYER</span><h1>{d.name}</h1><Badge color="teal">V{session.version}</Badge><p>{d.description}</p>{latest.number > session.version && <Link to={'/ac/player/' + id + '/v' + latest.number}>Open V{latest.number} Player</Link>}</div>
         <Row><Button size="sm" variant="outline" onClick={() => setModal('license')}>Maker license</Button><Button size="sm" variant="outline" to={'/ac/maker/' + id}>Return to Maker</Button></Row></header>
-      <nav className="player-tabs" aria-label="Player tools">{[['components','Components'],['identity','Identity'],['soul','Soul Content'],['packs','Packs']].map(([key,label]) => <Button size="sm" className={tab === key ? 'active' : ''} variant="outline" key={key} onClick={() => {setPackTrial(null);setTab(key)}}>{label}</Button>)}</nav>
+      <nav className="player-tabs" aria-label="Player tools">{[['components','Components'],['identity','Identity'],['soul','Soul Content'],['packs','Packs']].map(([key,label]) => <Button size="sm" className={tab === key ? 'active' : ''} variant="outline" key={key} disabled={inactive && key!=='packs'} onClick={() => {setPackTrial(null);setTab(key)}}>{label}</Button>)}</nav>
       <div className="player-grid">
         <div className="player-canvas stack"><Row><Badge color="teal">Live OC preview</Badge><small>{d.width} × {d.height}</small></Row>
           <Composition {...renderOpts} parts={previewTracks} look={trial ? {...look,[trial.style.slot]:'pack-try-on'} : look} label="Player character preview" />
@@ -762,7 +764,7 @@ export function Player({ id, pinned, initialPack, targetId }) {
           {excluded && <Notice variant="warning">The selection conflicts with a Maker rule. Change one of the selected items before completing.</Notice>}
           <Row><Button size="sm" variant="outline" disabled={!session.history.length} onClick={() => set(s => Object.assign(s,s.history.pop()))}><RotateCcw size={14}/> Undo</Button>
             <Button size="sm" variant="outline" disabled={!app.state.connected || !session.licensed || defaultExcluded} onClick={() => set(s => Object.assign(s, { look: suggestedLook(d.parts), styles: {}, history: [] }))}>Reset selection</Button>
-            <span className="spacer"/><Button className="primary" disabled={!session.licensed || !access} onClick={() => app.state.connected ? setModal('export') : app.wallet()}>Export &amp; Complete <ArrowRight size={15}/></Button></Row>
+            <span className="spacer"/><Button className="primary" disabled={inactive || !session.licensed || !access} onClick={() => app.state.connected ? setModal('export') : app.wallet()}>Export &amp; Complete <ArrowRight size={15}/></Button></Row>
         </div>
         <div className="player-inspector stack">
           {tab === 'components' && <><div><span className="eyebrow">PLAYER PICKER</span><h2>Parts &amp; Styles</h2></div>

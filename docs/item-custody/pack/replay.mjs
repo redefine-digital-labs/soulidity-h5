@@ -142,6 +142,21 @@ async function run(round) {
     assert.equal(item.styleId,'teal')
     assert.equal(item.styles.length,1)
     assert.equal(soul.tracks.filter(t=>t.key==='back-signal').length,1)
+    await go('/so/soul/'+sid+'/packs')
+    await page.getByRole('heading',{name:'Unlocked Packs'}).waitFor()
+    assert.equal(await page.getByRole('link',{name:'View original receipt'}).count(),0)
+    if(!mobile) {
+      await click('Open Pack Maker');await page.getByRole('heading',{name:'Pack Maker',exact:true}).waitFor()
+      await go('/so/soul/'+sid+'/packs');await click('Open Pack Maker')
+      await page.getByRole('heading',{name:'Pack Maker',exact:true}).waitFor()
+      assert.deepEqual((await db()).balances,current.balances)
+      assert.deepEqual((await db()).items,current.items)
+      assert.equal((await db()).requests.length,current.requests.length)
+      await role(owner);await go('/ac/player/MAKER-TINY/v1/'+pack+'/'+sid)
+      assert.equal(await page.getByRole('heading',{name:'Pack Maker',exact:true}).count(),0)
+    } else {
+      await click('Open Soul wardrobe');await page.getByText('Pack owned',{exact:true}).waitFor()
+    }
     assert.equal(await fingerprint(),hash)
     assert.deepEqual(errors,[])
     await writeFile(dir+'/readback.json',JSON.stringify({appSha256:hash,origin,width:page.viewportSize().width,pack,pass:soul.packPasses[pack],gift,style:item.styleId,issued:product.issued,finalGiftCustody:mobile ? 'seller wallet' : 'buyer wallet (separate Item purchase)',snapshot:sale.results.assetSnapshot.packs,receipts,errors},null,2))
