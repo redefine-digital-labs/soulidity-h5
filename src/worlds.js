@@ -4,10 +4,19 @@ import { soulPackPass } from './equipment.js'
 export const modes = {open:'Open entry', all:'Match all conditions', any:'Match any condition'}
 export const types = {maker:'Maker release', collection:'Collection membership', pack:'Soul Pack unlock'}
 const seeds = [
-  {id:'NEON-ARCHIVE',name:'Neon Archive',story:'An open meeting place for the couriers, archivists and visitors who keep the Archive alive. Bring your Soul and leave a field note from your travels.',mode:'open',conditions:[]},
+  {id:'NEON-ARCHIVE',name:'Neon Archive',story:'In the Neon Archive, memories travel by night train inside sealed letters. Couriers meet at North Station to carry the last deliveries into the city.',mode:'open',conditions:[]},
   {id:'COURIER-GUILD',name:'Archive Courier Guild',story:'A dispatch room for Archive Couriers. Enter with a Soul from the founding Maker release or a member of the Archive collection.',mode:'any',conditions:[{type:'maker',target:'MAKER-TINY/v1'},{type:'collection',target:'COLL-ARCHIVE'}]},
   {id:'NEON-EXPEDITION',name:'Neon Expedition',story:'Expedition crews record their journeys beyond the city grid. Bring your Archive courier and its expedition kit.',mode:'all',conditions:[{type:'maker',target:'MAKER-TINY/v1'},{type:'pack',target:'PACK-ARCHIVE'}]},
 ].map(w=>({...w,planner:'creator',revision:1,entries:[],notes:[]}))
+const archiveScene = {
+  image:'./assets/worlds/north-station.jpg',caption:'North Station · The last train',
+  prompt:'The last train has brought a letter with no address. Who would your Soul deliver it to, and why?',
+  topicImage:'./assets/worlds/memory-letter.jpg',topicId:'NEON-FIRST-LETTER',
+}
+export function worldContent(world){
+  return world?.content ?? (world?.id==='NEON-ARCHIVE'?archiveScene:{image:'',caption:'',prompt:'',topicImage:'',topicId:null})
+}
+const ruleKeys=conditions=>conditions.map(c=>JSON.stringify([c.type,c.target])).sort().join('|')
 export const worldsOf = state => state.worlds ?? seeds
 export const worldById = (state,id) => worldsOf(state).find(w=>w.id===id)
 function writable(state){return state.worlds ??= structuredClone(seeds)}
@@ -43,20 +52,12 @@ export function evaluate(state,world,soul){
   })
   return {rows,eligible:!!soul && (world.mode==='open' || (rows.length>0 && (world.mode==='all'?rows.every(r=>r.match):rows.some(r=>r.match))))}
 }
-export function saveWorld(state,actor,form,id,revision){
-  wallet(state,actor)
-  const existing=id && worldById(state,id)
-  if (id && (!existing || existing.planner!==actor || existing.revision!==revision)) throw Error('World or planner changed. Reopen the editor.')
-  const name=form.name.trim(), story=form.story.trim()
-  if (!name || !story) throw Error('Give your world a name and an introduction.')
-  if (name.length>80 || story.length>2000) throw Error('Shorten the world name or introduction.')
-  if (!Object.hasOwn(modes,form.mode)) throw Error('Choose an admission policy.')
-  const conditions=form.mode==='open'?[]:form.conditions.map(({type,target})=>({type,target}))
+function validateRules(state,mode,conditions){
   const options=catalog(state)
-  if (form.mode!=='open' && !conditions.length) throw Error('Add at least one condition.')
+  if (mode!=='open' && !conditions.length) throw Error('Add at least one condition.')
   if (conditions.some(c=>!options[c.type]?.some(v=>v.id===c.target))) throw Error('Select an available target for every condition.')
   if (new Set(conditions.map(c=>JSON.stringify(c))).size!==conditions.length) throw Error('Each condition must have a different target or type.')
-  if (form.mode==='all'){
+  if (mode==='all'){
     const releases=new Set(), collections=new Set()
     for (const c of conditions){
       if(c.type==='maker') releases.add(c.target)
@@ -68,9 +69,31 @@ export function saveWorld(state,actor,form,id,revision){
     }
     if (releases.size>1 || collections.size>1) throw Error('One Soul cannot belong to multiple Maker releases or collections. Change the targets or use Match any condition.')
   }
-  const world={...existing,name,story,mode:form.mode,conditions,revision:(existing?.revision??0)+1,planner:actor}
-  const prior=existing?policyVersions(existing):[]
-  world.policies=[...prior,{revision:world.revision,mode:world.mode,conditions:structuredClone(conditions),actor,at:new Date().toISOString()}]
+}
+export function saveWorld(state,actor,form,id,revision,editRevision){
+  wallet(state,actor)
+  const existing=id && worldById(state,id)
+  if (id && (!existing || existing.planner!==actor || existing.revision!==revision)) throw Error('World or planner changed. Reopen the editor.')
+  if (existing && editRevision!==undefined && (existing.editRevision||0)!==editRevision) throw Error('The world content changed. Reopen the editor before saving.')
+  const name=form.name.trim(), story=form.story.trim()
+  if (!name || !story) throw Error('Give your world a name and an introduction.')
+  if (name.length>80 || story.length>2000) throw Error('Shorten the world name or introduction.')
+  if (!Object.hasOwn(modes,form.mode)) throw Error('Choose an admission policy.')
+  const conditions=form.mode==='open'?[]:form.conditions.map(({type,target})=>({type,target}))
+  const changed=!existing || existing.mode!==form.mode || ruleKeys(existing.conditions)!==ruleKeys(conditions)
+  if(changed) validateRules(state,form.mode,conditions)
+  const old=worldContent(existing)
+  const input=form.content || old
+  const prompt=input.prompt.trim(), caption=input.image?input.caption.trim():''
+  if (prompt.length>600 || caption.length>140) throw Error('Shorten the topic or scene caption.')
+  const content={image:input.image,caption,prompt,topicImage:prompt?input.topicImage:'',topicId:null}
+  if (prompt) content.topicId=old.prompt===prompt?old.topicId:idFor(state,'topic')
+  const world={...existing,name,story,mode:form.mode,conditions:changed?conditions:existing.conditions,content,editRevision:(existing?.editRevision||0)+1,
+    revision:(existing?.revision??0)+(changed?1:0),planner:actor}
+  if(changed){
+    const prior=existing?policyVersions(existing):[]
+    world.policies=[...prior,{revision:world.revision,mode:world.mode,conditions:structuredClone(conditions),actor,at:new Date().toISOString()}]
+  }
   const list=writable(state)
   if (id) list[list.findIndex(w=>w.id===id)]=world
   else list.unshift(Object.assign(world,{id:idFor(state,'world'),entries:[],notes:[]}))
@@ -109,6 +132,10 @@ export function enterWorld(state,selection){
 export function addNote(state,selection,body){
   const {world,soul}=context(state,selection)
   const text=body.trim()
-  if (!activeEntry(world,soul) || !text || text.length>500) throw Error('Enter with your Soul and write a note of up to 500 characters.')
-  writable(state).find(w=>w.id===world.id).notes.unshift({id:idFor(state,'note'),text,soulId:soul.id,name:soul.name,owner:soul.owner})
+  const entry=activeEntry(world,soul)
+  if (!entry || (selection.entryId && selection.entryId!==entryKey(entry)) || !text || text.length>500) throw Error('Enter with your Soul and write a note of up to 500 characters.')
+  const current=worldContent(world)
+  if (selection.topicId && current.topicId!==selection.topicId) throw Error('The pinned topic changed. Review it before replying.')
+  const topic=selection.topicId?{topicId:current.topicId,topicText:current.prompt}:{}
+  writable(state).find(w=>w.id===world.id).notes.unshift({...topic,id:idFor(state,'note'),text,soulId:soul.id,name:soul.name,owner:soul.owner})
 }

@@ -129,7 +129,7 @@ try{
       const conditional=result.find(w=>w.id===dest.split('/').at(-1))
       assert.deepEqual(conditional.entries.map(e=>e.revision),[1,3]);assert.equal(conditional.exits.length,1)
       assert.deepEqual(conditional.policies.map(p=>p.revision),[1,2,3])
-      assert.equal(result.find(w=>w.id===url.split('/').at(-1)).revision,2)
+      assert.equal(result.find(w=>w.id===url.split('/').at(-1)).revision,1)
       assert.deepEqual(errors,[]);record.notesPersist=true
       await writeFile(path.join(folder,'result.json'),JSON.stringify(record,null,2));console.log(device+' passed')
     }finally{await ctx.unrouteAll({behavior:'ignoreErrors'});await ctx.close()}

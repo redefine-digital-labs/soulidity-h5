@@ -36,7 +36,7 @@ test('Publishing requires the planner, current revision and a usable rule',()=>{
   }
   state.collections.push({id:'COLL-B',name:'Second',members:[]})
   assert.throws(()=>saveWorld(state,'creator',{...form,mode:'all',conditions:[{type:'collection',target:'COLL-ARCHIVE'},{type:'collection',target:'COLL-B'}]},id,1))
-  saveWorld(state,'creator',form,id,1)
+  saveWorld(state,'creator',{...form,mode:'all',conditions:[maker]},id,1)
   assert.throws(()=>saveWorld(state,'creator',form,id,1))
 })
 test('Entry rechecks rules, wallet, ownership epoch and duplicate submissions',()=>{
@@ -73,4 +73,28 @@ test('Voluntary exit is specific to the visit, keeps custody, and re-entry check
   soul.packPasses['PACK-ARCHIVE']={};enterWorld(state,{...selection,revision:2})
   assert.throws(()=>leaveWorld(state,{...selection,entryId:entryKey(old)}))
   assert.deepEqual(policyVersions(w).map(p=>p.mode),['open','all'])
+})
+test('Editing content preserves entry policy, old replies and the holder roster',async()=>{
+  const {worldContent,policyVersions,leaveWorld,entryKey}=await import('../src/worlds.js')
+  const {state,id,selection,soul}=setup()
+  const post={...worldContent(),prompt:'First letter?'}
+  state.role='creator'
+  saveWorld(state,'creator',{...form,content:post},id,1,1)
+  assert.throws(()=>saveWorld(state,'creator',{...form,content:post},id,1,1),/content changed/)
+  state.role='player';enterWorld(state,selection)
+  let w=worldById(state,id)
+  const selectionA={...selection,topicId:w.content.topicId,entryId:entryKey(activeEntry(w,soul))}
+  addNote(state,selectionA,'North Station.')
+  state.role='creator'
+  saveWorld(state,'creator',{...form,content:{...post,prompt:'Next station?'}},id,1,2)
+  w=worldById(state,id)
+  assert.deepEqual(policyVersions(w).map(p=>p.revision),[1])
+  state.role='player';assert.throws(()=>addNote(state,selectionA,'old draft'),/topic changed/)
+  assert.equal(w.notes[0].topicText,post.prompt)
+  leaveWorld(state,selectionA)
+  assert.equal(activeEntry(w,soul),undefined)
+  assert.throws(()=>addNote(state,{...selection,topicId:w.content.topicId},'outside'))
+  enterWorld(state,selection)
+  assert.throws(()=>addNote(state,{...selectionA,topicId:w.content.topicId},'earlier visit'))
+  soul.owner='buyer';soul.epoch++;assert.equal(activeEntry(w,soul),undefined)
 })
