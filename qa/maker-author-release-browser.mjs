@@ -139,6 +139,8 @@ try{
       const fresh=await contextFor(viewport)
       const restored=await fresh.newPage();restored.setDefaultTimeout(22000)
       await restored.goto(origin+'#/requests',{waitUntil:'domcontentloaded'})
+      await restored.locator('.wallet-button').click()
+      await restored.getByRole('dialog').getByRole('button',{name:/Maker Creator/}).click()
       await restored.getByText('Encrypted backup and recovery',{exact:true}).click()
       await restored.getByLabel('Backup passphrase',{exact:true}).fill('ArchiveSignalDemo')
       await restored.getByLabel('Select encrypted recovery',{exact:true}).setInputFiles(backup)

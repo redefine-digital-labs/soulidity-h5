@@ -1,0 +1,19 @@
+{
+  "origin": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/",
+  "device": "mobile",
+  "id": "MAKER-00101",
+  "versions": [
+    {
+      "v": 1,
+      "publish": "REQ-00102",
+      "mint": "REQ-00103",
+      "soul": "SOUL-00104"
+    },
+    {
+      "v": 2,
+      "publish": "REQ-00106",
+      "mint": "REQ-00107",
+      "soul": "SOUL-00108"
+    }
+  ]
+}
