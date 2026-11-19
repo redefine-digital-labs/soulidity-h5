@@ -1,3 +1,5 @@
+import {AccountMenu,AccountPage,PersonalProfile} from './account.jsx'
+import { Community } from './community'
 import { WorldProjects } from './world-projects'
 import { wardrobeSetupPolicy } from './equipment'
 import { SlotDirectory } from './slot-directory'
@@ -135,17 +137,17 @@ function App() {
   const [, brand, view, id, extra, detail] = route.split('/')
   const requestRecord = brand === 'request' ? state.requests.find(r => r.id === view) : null
   const isAC = brand === 'ac' || requestRecord?.returnTo?.startsWith('/ac')
-  useEffect(() => { document.documentElement.dataset.theme = isAC ? 'animacraft' : 'soulidity' }, [isAC])
+  useEffect(() => { document.documentElement.dataset.theme = !isAC && state.visualTheme && state.visualTheme!=='auto' ? state.visualTheme : isAC ? 'animacraft' : 'soulidity' }, [isAC,state.visualTheme])
   const app = { state, route, nav, update, act, flash, request, readState, wallet: () => setModal('wallet') }
   const ac = {
     templates: id === 'releases' ? <PublishedReleases /> : <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra + '/' + state.role} id={id} pinned={extra} />,
     player: <Player key={route} id={id} pinned={extra} initialPack={detail} targetId={route.split('/')[6]} />, slots:<SlotDirectory key={route} id={id} version={extra} partKey={detail}/>, items:(!id || ['public','character'].includes(id)) ? <ItemStart key={route} mode={id}/> : <ItemStudio key={route} id={id} pinned={extra} slotKey={detail} characterId={route.split('/')[6]} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} targetId={extra} />, docs: <Resource page="ac-docs" />,
   }
   const so = {
-    home: <Home />, market: <Market section={id} packId={extra} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} packId={detail} />,
+    home: <Home />, person:<PersonalProfile id={id}/>, account:<AccountPage key={id+state.role+state.connected} tab={id}/>, market: <Market section={id} packId={extra} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} packId={detail} />,
     wardrobe: <Wardrobe id={id} initialPack={extra} />, 'wardrobe-setup': <WardrobeSetup key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} market targetId={extra} />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
-    collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: id === 'worlds' ? <WorldProjects key={route + state.role} worldId={extra} action={detail}/> : <Resource page="community" />,
-    docs: <Resource page="so-docs" />, linked: <Resource page={id} />,
+    collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: id === 'worlds' ? <WorldProjects key={route + state.role} worldId={extra} action={detail}/> : <Community resources={resources.community[2]} />,
+    docs: <Resource page="so-docs" />, linked: id==='profile' ? (state.connected?<PersonalProfile id={state.role}/>:<AccountPage tab="profile"/>) : <Resource page={id} />,
   }
   let content = brand === 'ac' ? ac[view] : brand === 'so' ? so[view] : brand === 'request' ? <RequestPage key={view} record={requestRecord} /> : brand === 'requests' ? <Recovery /> : null
   if (!content) content = <main className="wrap narrow"><PageTitle title="Page unavailable" subtitle="Open a journey entry to continue." /><Button to={defaultPath}>Go to Templates</Button></main>
@@ -181,7 +183,7 @@ function Header({ ac, onSettings }) {
   const { route, state, wallet } = React.useContext(Context)
   const menu = useRef(null)
   useEffect(() => { if (menu.current) menu.current.open = false }, [route])
-  const walletControl = <button type="button" className="wallet-button" onClick={wallet}><Wallet size={15} />{state.connected ? roles[state.role].name : 'Connect demo wallet'}</button>
+  const walletControl = <button type="button" className={"wallet-button"+(!ac && state.connected?" wallet-compact":"")} title={state.connected?"Switch demo wallet":undefined} onClick={wallet}><Wallet size={15} /><span>{state.connected ? roles[state.role].name : 'Connect demo wallet'}</span></button>
   return <>
     {ac ? <header className="site-header"><div className="header-inner">
       <Link to="/ac/templates" className="brand"><span className="brand-mark" /><span><strong>Animacraft</strong><small>The Fully Onchain Character Maker &amp; Creator</small></span></Link>
@@ -198,7 +200,7 @@ function Header({ ac, onSettings }) {
       </Row>
     </div></header> : <Navbar connected={state.connected} onConnectClick={wallet} actions={<>
       <Link className="brand-switch so-switch" to="/ac/templates">Animacraft <ArrowRight size={13}/></Link>
-      {walletControl}
+      {walletControl}<AccountMenu/>
     </>} />}
     <div className="demo-bar"><div><ShieldCheck size={14} /><strong>Interactive prototype</strong><span className="demo-caption">Simulated wallet · Browser-local state</span><Link to="/requests">Saved requests</Link><button type="button" onClick={onSettings}>Demo controls</button></div></div>
   </>
@@ -246,8 +248,7 @@ const resources = {
     ['Desktop & integrations','Use external desktop and integrations entry points.','/so/linked/desktop'],['Journey guide','Walk the local demo paths.','/so/linked/guide'],
   ]],
   community: ['Community','Discover the characters and their creators', [
-    ['World projects','Explore worlds, publish entry rules and join with your Soul.','/so/community/worlds'],
-    ['Neon Archive','Browse the TINY Archive Couriers and open a member.','/so/collection/COLL-ARCHIVE'],
+    ['TINY Archive Couriers · Collection','Browse the TINY Archive Couriers and open a member.','/so/collection/COLL-ARCHIVE'],
     ['Explore Souls','Browse Souls, Collections and Components.','/so/market'],['Social Profile','Read the profile handoff.','/so/linked/profile'],
   ]],
   guide: ['Journey guide','Run each branch in the same browser with the relevant wallet role.', [
@@ -379,7 +380,7 @@ export function RecoveryBackup({ record }) {
       const same = r => r.id === request.id && r.actor === request.actor && r.createdAt === request.createdAt
       const saved = app.state.requests.find(same)
       if (saved) return app.nav('/request/' + saved.id)
-      const fresh = !app.state.worlds && app.state.seq === 100 && !Object.keys(app.state.drafts).length && !Object.keys(app.state.players).length
+      const fresh = !app.state.people && !app.state.worlds && app.state.seq === 100 && !Object.keys(app.state.drafts).length && !Object.keys(app.state.players).length
       if (!fresh || state?.version !== 1 || !Array.isArray(state.requests) || !state.requests.some(same)) throw new Error('Open this backup on the original ledger or include the demo ledger and open it in a fresh browser.')
       setRestoring(data)
     })}>Restore original request</Button>
@@ -388,7 +389,7 @@ export function RecoveryBackup({ record }) {
       <FormActions onBack={() => setRestoring(null)} back="Cancel"><Button disabled={busy} onClick={() => run(async () => {
         await restoreDemoFiles(restoring.files)
         app.update(s => {
-          if (s.worlds || s.seq !== 100 || Object.keys(s.drafts).length || Object.keys(s.players).length) throw new Error('This browser now has demo work. Use a fresh browser profile.')
+          if (s.people || s.worlds || s.seq !== 100 || Object.keys(s.drafts).length || Object.keys(s.players).length) throw new Error('This browser now has demo work. Use a fresh browser profile.')
           Object.assign(s,restoring.state,{ role:s.role, connected:true })
         })
         app.nav('/request/' + restoring.request.id)

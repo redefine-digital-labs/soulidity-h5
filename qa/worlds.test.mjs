@@ -98,3 +98,44 @@ test('Editing content preserves entry policy, old replies and the holder roster'
   assert.throws(()=>addNote(state,{...selectionA,topicId:w.content.topicId},'earlier visit'))
   soul.owner='buyer';soul.epoch++;assert.equal(activeEntry(w,soul),undefined)
 })
+test('Restricted topics and archived replies follow entry, ownership and original audience',async()=>{
+  const {topicView,worldContent}=await import('../src/worlds.js')
+  const {state,id,soul,selection}=setup()
+  const publish=(prompt,topicVisibility)=>{
+    state.role='creator'
+    const w=worldById(state,id)
+    saveWorld(state,'creator',{...form,content:{...worldContent(w),prompt,topicVisibility,topicImage:'local:picture'}},id,w.revision)
+    return worldById(state,id)
+  }
+  let w=publish('Inside topic','members')
+  const privateTopic=w.content.topicId
+  state.role='player';assert.equal(topicView(state,w).prompt,'')
+  assert.equal(topicView(state,w).image,'')
+  enterWorld(state,selection);addNote(state,{...selection,topicId:privateTopic},'Resident reply')
+  assert.equal(topicView(state,w).replies.length,1)
+  soul.owner='buyer';soul.epoch++
+  assert.equal(topicView(state,w).locked,true)
+  state.role='buyer';assert.deepEqual(topicView(state,w).replies,[])
+  w=publish('Inside topic','public')
+  assert.notEqual(w.content.topicId,privateTopic)
+  assert.equal(topicView(state,w).archives.length,1)
+  state.connected=false
+  assert.deepEqual(topicView(state,w).archives,[])
+  assert.equal(topicView(state,w).prompt,'Inside topic');assert.equal(w.revision,1)
+})
+test('Wallet and speaking identity stay distinct across wallet switches, sale and reacquisition',async()=>{
+  const {person,savePerson,selectSpeaker,speaker}=await import('../src/account.js')
+  const {state,id,soul,selection}=setup()
+  savePerson(state,'player',0,'Night courier','Letters');assert.equal(person(state,'player').name,'Night courier')
+  selectSpeaker(state,'player',soul.id,soul.epoch)
+  assert.equal(state.role,'player');assert.equal(activeEntry(worldById(state,id),soul),undefined)
+  assert.throws(()=>addNote(state,selection,'Not admitted'))
+  enterWorld(state,selection);selectSpeaker(state,'player','')
+  assert.throws(()=>addNote(state,selection,'Wrong identity'),/identity/)
+  selectSpeaker(state,'player',soul.id,soul.epoch);addNote(state,selection,'First dispatch')
+  assert.equal(worldById(state,id).notes[0].ownerName,'Night courier')
+  state.role='buyer';assert.equal(speaker(state),null);assert.throws(()=>selectSpeaker(state,'buyer',soul.id,soul.epoch))
+  state.role='player';assert.equal(speaker(state).id,soul.id);soul.owner='buyer';soul.epoch++;assert.equal(speaker(state),null)
+  soul.owner='player';soul.epoch++;assert.equal(speaker(state),null)
+  assert.throws(()=>savePerson(state,'buyer',0,'Other',''))
+})

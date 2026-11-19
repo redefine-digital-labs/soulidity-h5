@@ -1,3 +1,4 @@
+import {person,selectSpeaker,speaker} from './account.js'
 import { idFor } from './model.js'
 import { soulPackPass } from './equipment.js'
 
@@ -15,6 +16,24 @@ const archiveScene = {
 }
 export function worldContent(world){
   return world?.content ?? (world?.id==='NEON-ARCHIVE'?archiveScene:{image:'',caption:'',prompt:'',topicImage:'',topicId:null})
+}
+export const forumHome='https://www.soulidity.ai/community'
+export const seededWorld=id=>seeds.some(w=>w.id===id)
+function forumReference(value){
+  if (!value?.trim()) return ''
+  let url
+  try{url=new URL(value.trim())}catch{}
+  if(!url || url.protocol!=='https:' || !['www.soulidity.ai','soulidity.ai'].includes(url.hostname) || url.port || url.username || url.password || !/^\/community(?:\/|$)/.test(url.pathname))
+    throw Error('Use a Soulidity Community channel or post URL.')
+  return forumHome+url.pathname.slice('/community'.length)+url.search+url.hash
+}
+export function topicView(state,w){
+  const c=worldContent(w), scope=c.topicVisibility || 'public'
+  const member=state.connected && (state.role===w.planner || state.souls.some(s=>s.owner===state.role && activeEntry(w,s)))
+  const readable=scope==='public' || member
+  const archives=w.notes.filter(n=>n.topicId && n.topicId!==c.topicId && (member || (w.topicScopes?.[n.topicId] || n.topicVisibility || 'public')==='public'))
+  return {locked:!!c.prompt && !readable,scope,prompt:readable?c.prompt:'',image:readable?c.topicImage:'',
+    replies:readable?w.notes.filter(n=>n.topicId && n.topicId===c.topicId):[],archives}
 }
 const ruleKeys=conditions=>conditions.map(c=>JSON.stringify([c.type,c.target])).sort().join('|')
 export const worldsOf = state => state.worlds ?? seeds
@@ -86,10 +105,14 @@ export function saveWorld(state,actor,form,id,revision,editRevision){
   const input=form.content || old
   const prompt=input.prompt.trim(), caption=input.image?input.caption.trim():''
   if (prompt.length>600 || caption.length>140) throw Error('Shorten the topic or scene caption.')
-  const content={image:input.image,caption,prompt,topicImage:prompt?input.topicImage:'',topicId:null}
-  if (prompt) content.topicId=old.prompt===prompt?old.topicId:idFor(state,'topic')
+  const scope=input.topicVisibility || 'public'
+  if (!['members','public'].includes(scope)) throw Error('Choose a topic audience.')
+  const broader=old.topicVisibility==='members' && scope==='public'
+  const content={topicVisibility:scope,forumUrl:forumReference(input.forumUrl),image:input.image,caption,prompt,topicImage:prompt?input.topicImage:'',topicId:null}
+  if (prompt) content.topicId=old.prompt===prompt && !broader?old.topicId:idFor(state,'topic')
   const world={...existing,name,story,mode:form.mode,conditions:changed?conditions:existing.conditions,content,editRevision:(existing?.editRevision||0)+1,
     revision:(existing?.revision??0)+(changed?1:0),planner:actor}
+  if(old.topicId && old.topicId!==content.topicId) world.topicScopes={...world.topicScopes,[old.topicId]:old.topicVisibility||'public'}
   if(changed){
     const prior=existing?policyVersions(existing):[]
     world.policies=[...prior,{revision:world.revision,mode:world.mode,conditions:structuredClone(conditions),actor,at:new Date().toISOString()}]
@@ -124,9 +147,10 @@ function context(state,{id,actor,soulId,epoch}){
 }
 export function enterWorld(state,selection){
   const {world,soul}=context(state,selection)
-  if (activeEntry(world,soul)) return
+  if (activeEntry(world,soul)) return selectSpeaker(state,selection.actor,soul.id,soul.epoch)
   if (world.revision!==selection.revision) throw Error('Admission rules changed. Review the current conditions.')
   if (!evaluate(state,world,soul).eligible) throw Error('This Soul does not meet the entry conditions.')
+  selectSpeaker(state,selection.actor,soul.id,soul.epoch)
   writable(state).find(w=>w.id===world.id).entries.push({id:idFor(state,'visit'),soulId:soul.id,owner:soul.owner,epoch:soul.epoch,revision:world.revision,at:new Date().toISOString()})
 }
 export function addNote(state,selection,body){
@@ -134,8 +158,9 @@ export function addNote(state,selection,body){
   const text=body.trim()
   const entry=activeEntry(world,soul)
   if (!entry || (selection.entryId && selection.entryId!==entryKey(entry)) || !text || text.length>500) throw Error('Enter with your Soul and write a note of up to 500 characters.')
+  if(speaker(state)?.id!==soul.id) throw Error('Choose this Soul as your current identity before posting.')
   const current=worldContent(world)
   if (selection.topicId && current.topicId!==selection.topicId) throw Error('The pinned topic changed. Review it before replying.')
-  const topic=selection.topicId?{topicId:current.topicId,topicText:current.prompt}:{}
-  writable(state).find(w=>w.id===world.id).notes.unshift({...topic,id:idFor(state,'note'),text,soulId:soul.id,name:soul.name,owner:soul.owner})
+  const topic=selection.topicId?{topicId:current.topicId,topicText:current.prompt,topicVisibility:current.topicVisibility||'public'}:{}
+  writable(state).find(w=>w.id===world.id).notes.unshift({...topic,id:idFor(state,'note'),text,soulId:soul.id,name:soul.name,owner:soul.owner,ownerName:person(state,soul.owner).name})
 }

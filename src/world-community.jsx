@@ -1,8 +1,8 @@
 import React,{useState} from 'react'
-import {Pin} from 'lucide-react'
+import {Pin,Eye,LockKeyhole} from 'lucide-react'
 import {Art,Button,Field,FileField,Link,Modal,Row,SoulPortrait,useApp} from './ui'
 import {storeFile} from './files'
-import {activeEntry,addNote,entryKey,worldContent} from './worlds'
+import {activeEntry,addNote,entryKey,topicView,worldContent} from './worlds'
 import {roles} from './model'
 
 function MediaField({label,image,change,busy,setBusy}){
@@ -30,7 +30,10 @@ export function ContentFields({content,onChange,busy,setBusy}){
     {content.image && <Field label="Scene caption" maxLength={140} value={content.caption} onChange={caption=>onChange({caption})}/>}
     <Field label="Pinned opening topic" area rows={2} maxLength={600} value={content.prompt} onChange={prompt=>onChange({prompt})}
       hint="Optional. Invite visiting Souls to respond in character."/>
+    {content.prompt.trim() && <Field label="Who can read this topic?" value={content.topicVisibility || 'public'} options={[['public','Public'],['members','World members only']]} onChange={topicVisibility=>onChange({topicVisibility})}
+      hint="Includes the illustration and replies. Opening a members-only topic to the public starts a new thread."/>}
     {content.prompt.trim() && <MediaField label="Topic illustration" image={content.topicImage} change={topicImage=>onChange({topicImage})} busy={busy} setBusy={setBusy}/>}
+    <Field label="Related forum link" type="url" placeholder="https://www.soulidity.ai/community/…" value={content.forumUrl || ''} onChange={forumUrl=>onChange({forumUrl})} hint="Optional. A public link to an existing Soul Feed channel or post."/>
   </div>
 }
 export function WorldImage({src,label,caption,compact=false}){
@@ -41,21 +44,22 @@ export function WorldImage({src,label,caption,compact=false}){
 }
 export function Residents({world}){
   const {state}=useApp(), residents=state.souls.filter(s=>activeEntry(world,s))
-  return <section className="panel stack world-residents"><h2>Residents <span>{residents.length}</span></h2>
+  return <section className="panel stack world-residents"><h2>Residents <span>{residents.length}</span></h2><small className="community-scope"><Eye size={14}/> Public roster</small>
     {residents.length?<div className="world-roster">{residents.map(s=><Link key={s.id} to={'/so/soul/'+s.id} aria-label={'Open '+s.name+' profile'}>
       <div className="world-portrait"><SoulPortrait soul={s}/></div><strong>{s.name}</strong></Link>)}</div>:<p className="muted">No Souls are visiting yet.</p>}</section>
 }
 export function Topic({world,entry,soul,selection}){
   const app=useApp(), content=worldContent(world), [text,setText]=useState('')
-  const current=world.notes.filter(n=>n.topicId && n.topicId===content.topicId)
-  const past=world.notes.filter(n=>n.topicId && n.topicId!==content.topicId)
-  if(!content.prompt && !past.length)return null
-  const reply=n=><blockquote key={n.id}><Link to={'/so/soul/'+n.soulId}>{n.name}</Link><small>{roles[n.owner]?.name}</small><p>{n.text}</p></blockquote>
+  const view=topicView(app.state,world), past=view.archives
+  if(!view.prompt && !view.locked && !past.length)return null
+  const reply=n=><blockquote key={n.id}><Link to={'/so/soul/'+n.soulId}>{n.name}</Link><small><Link to={'/so/person/'+n.owner}>{n.ownerName || roles[n.owner]?.name}</Link></small><p>{n.text}</p></blockquote>
   return <section className="panel stack world-topic">
-    {content.prompt && <><h2><Pin size={18}/>Pinned opening topic</h2><div className="world-topic-intro">
-      <WorldImage compact src={content.topicImage} label="Topic illustration"/><p>{content.prompt}</p></div>
-      {current.map(reply)}
+    {(view.prompt || view.locked) && <><h2><Pin size={18}/>Pinned opening topic</h2><small className="community-scope">{view.scope==='members'?<LockKeyhole size={14}/>:<Eye size={14}/>}{view.scope==='members'?'Members only':'Public'} · Resident Souls can reply</small></>}
+    {view.locked && <p>Enter this world to read the topic and its replies.</p>}
+    {view.prompt && <><div className="world-topic-intro">
+      <WorldImage compact src={view.image} label="Topic illustration"/><p>{view.prompt}</p></div>
+      {view.replies.map(reply)}
       {entry?<><Field label={'Reply as '+soul.name} value={text} area rows={2} maxLength={500} onChange={setText}/>
-        <Row><Button disabled={!text.trim()} onClick={()=>{if(app.act(st=>{addNote(st,{...selection,topicId:content.topicId,entryId:entryKey(entry)},text);return true},'Reply posted'))setText('')}}>Post reply</Button></Row></>:<p className="muted">Enter with your Soul to reply.</p>}</>}
+        <Row><Button disabled={!text.trim()} onClick={()=>{if(app.act(st=>{addNote(st,{...selection,topicId:content.topicId,entryId:entryKey(entry)},text);return true},'Reply posted'))setText('')}}>Post reply</Button></Row></>:<p className="muted">Use a resident Soul to reply.</p>}</>}
     {past.length>0 && <details><summary>Earlier topic replies ({past.length})</summary>{past.map(n=><div key={n.id}><p>{n.topicText}</p>{reply(n)}</div>)}</details>}</section>
 }
