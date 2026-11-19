@@ -1,5 +1,5 @@
 import {AccountMenu,AccountPage,PersonalProfile} from './account.jsx'
-import { Community } from './community'
+import { CommunityFeed, ForumPost } from './forum.jsx'
 import { WorldProjects } from './world-projects'
 import { wardrobeSetupPolicy } from './equipment'
 import { SlotDirectory } from './slot-directory'
@@ -146,7 +146,7 @@ function App() {
   const so = {
     home: <Home />, person:<PersonalProfile id={id}/>, account:<AccountPage key={id+state.role+state.connected} tab={id}/>, market: <Market section={id} packId={extra} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} packId={detail} />,
     wardrobe: <Wardrobe id={id} initialPack={extra} />, 'wardrobe-setup': <WardrobeSetup key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} market targetId={extra} />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
-    collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: id === 'worlds' ? <WorldProjects key={route + state.role} worldId={extra} action={detail}/> : <Community resources={resources.community[2]} />,
+    collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: id === 'worlds' ? <WorldProjects key={route + state.role} worldId={extra} action={detail}/> : id==='forum' && extra==='posts' ? <ForumPost key={route+state.role+state.connected} id={detail}/> : <CommunityFeed key={route} section={id==='forum'?(extra||''):undefined} resources={resources.community[2]} />,
     docs: <Resource page="so-docs" />, linked: id==='profile' ? (state.connected?<PersonalProfile id={state.role}/>:<AccountPage tab="profile"/>) : <Resource page={id} />,
   }
   let content = brand === 'ac' ? ac[view] : brand === 'so' ? so[view] : brand === 'request' ? <RequestPage key={view} record={requestRecord} /> : brand === 'requests' ? <Recovery /> : null
@@ -299,8 +299,8 @@ function Resource({ page }) {
         ['Component buyer','An independently owned Item can change wallets. Use the fixed Style on a compatible enabled slot.'],
       ]}/>
     </section>}
-    <section className="panel stack"><h3>Official product handoff</h3><p className="muted">These links open the product in a new tab. Preview wallet state stays here. Community feeds, social identities and desktop installation use the product service.</p>
-      <Row>{ac ? <External to="https://animacraft.soulidity.ai/#docs">Animacraft Docs</External> : <><External to="https://soulidity.ai/resources">Soulidity Resources</External><External to="https://soulidity.ai/community">Community</External><External to="https://soulidity.ai/download">Desktop download</External></>}</Row></section>
+    <section className="panel stack"><h3>Official product handoff</h3><p className="muted">These links open the product in a new tab. Preview wallet state stays here. Desktop installation uses the product service.</p>
+      <Row>{ac ? <External to="https://animacraft.soulidity.ai/#docs">Animacraft Docs</External> : <><External to="https://soulidity.ai/resources">Soulidity Resources</External><Link to="/so/community">Community</Link><External to="https://soulidity.ai/download">Desktop download</External></>}</Row></section>
   </main>
 }
 function resultLinks(record, state) {
@@ -380,7 +380,7 @@ export function RecoveryBackup({ record }) {
       const same = r => r.id === request.id && r.actor === request.actor && r.createdAt === request.createdAt
       const saved = app.state.requests.find(same)
       if (saved) return app.nav('/request/' + saved.id)
-      const fresh = !app.state.people && !app.state.worlds && app.state.seq === 100 && !Object.keys(app.state.drafts).length && !Object.keys(app.state.players).length
+      const fresh = !app.state.people && !app.state.worlds && !app.state.forumProfiles && app.state.seq === 100 && !Object.keys(app.state.drafts).length && !Object.keys(app.state.players).length
       if (!fresh || state?.version !== 1 || !Array.isArray(state.requests) || !state.requests.some(same)) throw new Error('Open this backup on the original ledger or include the demo ledger and open it in a fresh browser.')
       setRestoring(data)
     })}>Restore original request</Button>
@@ -389,7 +389,7 @@ export function RecoveryBackup({ record }) {
       <FormActions onBack={() => setRestoring(null)} back="Cancel"><Button disabled={busy} onClick={() => run(async () => {
         await restoreDemoFiles(restoring.files)
         app.update(s => {
-          if (s.people || s.worlds || s.seq !== 100 || Object.keys(s.drafts).length || Object.keys(s.players).length) throw new Error('This browser now has demo work. Use a fresh browser profile.')
+          if (s.people || s.worlds || s.forumProfiles || s.seq !== 100 || Object.keys(s.drafts).length || Object.keys(s.players).length) throw new Error('This browser now has demo work. Use a fresh browser profile.')
           Object.assign(s,restoring.state,{ role:s.role, connected:true })
         })
         app.nav('/request/' + restoring.request.id)

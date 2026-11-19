@@ -1,4 +1,5 @@
 import {person,selectSpeaker,speaker} from './account.js'
+import {forumDestination} from './forum.js'
 import { idFor } from './model.js'
 import { soulPackPass } from './equipment.js'
 
@@ -17,15 +18,12 @@ const archiveScene = {
 export function worldContent(world){
   return world?.content ?? (world?.id==='NEON-ARCHIVE'?archiveScene:{image:'',caption:'',prompt:'',topicImage:'',topicId:null})
 }
-export const forumHome='https://www.soulidity.ai/community'
 export const seededWorld=id=>seeds.some(w=>w.id===id)
 function forumReference(value){
   if (!value?.trim()) return ''
-  let url
-  try{url=new URL(value.trim())}catch{}
-  if(!url || url.protocol!=='https:' || !['www.soulidity.ai','soulidity.ai'].includes(url.hostname) || url.port || url.username || url.password || !/^\/community(?:\/|$)/.test(url.pathname))
-    throw Error('Use a Soulidity Community channel or post URL.')
-  return forumHome+url.pathname.slice('/community'.length)+url.search+url.hash
+  const route=forumDestination(value)
+  if(!route) throw Error('Use a Soulidity Community channel or post URL.')
+  return route
 }
 export function topicView(state,w){
   const c=worldContent(w), scope=c.topicVisibility || 'public'
@@ -110,7 +108,7 @@ export function saveWorld(state,actor,form,id,revision,editRevision){
   const broader=old.topicVisibility==='members' && scope==='public'
   const content={topicVisibility:scope,forumUrl:forumReference(input.forumUrl),image:input.image,caption,prompt,topicImage:prompt?input.topicImage:'',topicId:null}
   if (prompt) content.topicId=old.prompt===prompt && !broader?old.topicId:idFor(state,'topic')
-  const world={...existing,name,story,mode:form.mode,conditions:changed?conditions:existing.conditions,content,editRevision:(existing?.editRevision||0)+1,
+  const world={...existing,name,story,mode:form.mode,conditions:changed?conditions:existing.conditions,content,updatedAt:new Date().toISOString(),editRevision:(existing?.editRevision||0)+1,
     revision:(existing?.revision??0)+(changed?1:0),planner:actor}
   if(old.topicId && old.topicId!==content.topicId) world.topicScopes={...world.topicScopes,[old.topicId]:old.topicVisibility||'public'}
   if(changed){
@@ -162,5 +160,5 @@ export function addNote(state,selection,body){
   const current=worldContent(world)
   if (selection.topicId && current.topicId!==selection.topicId) throw Error('The pinned topic changed. Review it before replying.')
   const topic=selection.topicId?{topicId:current.topicId,topicText:current.prompt,topicVisibility:current.topicVisibility||'public'}:{}
-  writable(state).find(w=>w.id===world.id).notes.unshift({...topic,id:idFor(state,'note'),text,soulId:soul.id,name:soul.name,owner:soul.owner,ownerName:person(state,soul.owner).name})
+  writable(state).find(w=>w.id===world.id).notes.unshift({...topic,at:new Date().toISOString(),id:idFor(state,'note'),text,soulId:soul.id,name:soul.name,owner:soul.owner,ownerName:person(state,soul.owner).name})
 }

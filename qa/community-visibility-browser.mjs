@@ -52,7 +52,7 @@ try{
     }
     try{
       await go(hub);await title('Community')
-      assert.equal(await page.getByRole('link',{name:'Open forum'}).getAttribute('href'),'https://www.soulidity.ai/community')
+      assert.equal(await page.getByRole('link',{name:'Open forum'}).getAttribute('href'),'#/so/community/forum')
       await shot('01-community',page.locator('main'))
       await page.getByRole('link',{name:'World projects',exact:true}).click()
       await page.getByRole('link',{name:/Neon Archive/}).click()
@@ -62,7 +62,7 @@ try{
       await field('Who can read this topic?').selectOption('members')
       await field('Related forum link').fill('https://www.soulidity.ai/community/general')
       await click('Publish changes');await check(secret)
-      assert.equal(await page.getByRole('link',{name:'Forum discussion'}).getAttribute('href'),'https://www.soulidity.ai/community/general')
+      assert.equal(await page.getByRole('link',{name:'Forum discussion'}).getAttribute('href'),'#/so/community/forum/general')
       await page.locator('.wallet-button').click();await click('Disconnect')
       await go(route);await isLocked();await shot('02-guest',pinned)
       await go(hub);assert.equal(await page.getByText(secret,{exact:true}).count(),0)

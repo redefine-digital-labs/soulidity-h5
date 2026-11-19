@@ -33,7 +33,7 @@ export function ContentFields({content,onChange,busy,setBusy}){
     {content.prompt.trim() && <Field label="Who can read this topic?" value={content.topicVisibility || 'public'} options={[['public','Public'],['members','World members only']]} onChange={topicVisibility=>onChange({topicVisibility})}
       hint="Includes the illustration and replies. Opening a members-only topic to the public starts a new thread."/>}
     {content.prompt.trim() && <MediaField label="Topic illustration" image={content.topicImage} change={topicImage=>onChange({topicImage})} busy={busy} setBusy={setBusy}/>}
-    <Field label="Related forum link" type="url" placeholder="https://www.soulidity.ai/community/…" value={content.forumUrl || ''} onChange={forumUrl=>onChange({forumUrl})} hint="Optional. A public link to an existing Soul Feed channel or post."/>
+    <Field label="Related forum link" placeholder="#/so/community/forum/posts/…" value={content.forumUrl || ''} onChange={forumUrl=>onChange({forumUrl})} hint="Optional. A public link to an existing Soul Feed channel or post."/>
   </div>
 }
 export function WorldImage({src,label,caption,compact=false}){

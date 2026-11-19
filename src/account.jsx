@@ -3,6 +3,7 @@ import {Bell,ChevronDown,UserRound,Palette,Wallet} from 'lucide-react'
 import {Back,Button,External,Field,Link,Notice,PageTitle,Row,SoulPortrait,useApp} from './ui'
 import {roles,currency} from './model'
 import {person,savePerson,selectSpeaker,speaker} from './account.js'
+import {postsOf,postPath} from './forum.js'
 import {topicView,worldsOf} from './worlds'
 
 export function AccountMenu(){
@@ -41,9 +42,11 @@ export function PersonalProfile({id}){
     const view=topicView({...s,connected:false},w)
     return [...view.replies,...view.archives].filter(n=>n.owner===id).map(n=>({w,n}))
   })
+  const discussions=postsOf(s).filter(p=>p.author===id||p.replies.some(r=>r.author===id))
   const creations=s.souls.filter(v=>v.creator===id && (v.showcaseOpen || v.price!=null))
   return <main className="wrap"><Back to="/so/community">Community</Back><PageTitle label="PUBLIC PERSONAL PROFILE" title={p.name} subtitle={p.bio} action={s.connected && s.role===id?<Button variant="outline" to="/so/account/settings">Profile settings</Button>:undefined}/>
     <div className="world-layout"><section className="panel stack"><h2>Public Souls</h2>{creations.length?creations.map(v=><Link key={v.id} className="profile-soul" to={'/so/soul/'+v.id}><span className="world-portrait"><SoulPortrait soul={v}/></span>{v.name}</Link>):<p className="muted">No listed or showcased creations.</p>}</section>
+    <section className="panel stack"><h2>Forum activity</h2>{discussions.length?discussions.map(v=><article key={v.id}><small>{v.author===id?'Posted':'Replied'}</small><br/><Link to={postPath(v.id)}>{v.title}</Link></article>):<p className="muted">No forum contributions yet.</p>}</section>
     <section className="panel stack"><h2>Public world replies</h2>{notes.length?notes.map(({w,n})=><article key={w.id+n.id}><Link to={'/so/community/worlds/'+w.id}>{w.name}</Link><p><strong>{n.name}</strong> · {n.text}</p></article>):<p className="muted">No public world replies yet.</p>}</section></div></main>
 }
 export function AccountPage({tab}){

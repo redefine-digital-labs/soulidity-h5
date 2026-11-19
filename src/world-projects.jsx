@@ -5,7 +5,7 @@ import { RegistryTags, WorldRecords } from './world-records'
 import React,{useState} from 'react'
 import {Compass, Globe2, Plus} from 'lucide-react'
 import {roles} from './model'
-import {Back,Badge,Button,Field,Modal,Notice,PageTitle,Row,SoulPortrait,Tile,useApp} from './ui'
+import {Back,Badge,Button,Field,Link,Modal,Notice,PageTitle,Row,SoulPortrait,Tile,useApp} from './ui'
 import {activeEntry,addNote,catalog,enterWorld,entryKey,entryState,leaveWorld,evaluate,modes,ruleLabel,saveWorld,types,worldById,worldContent,worldsOf} from './worlds'
 
 const base='/so/community/worlds'
@@ -82,7 +82,7 @@ function Detail({world:w}){
         {entry?<><Notice variant="success">{soul.name} has entered · Rules v{entry.revision}</Notice><Row>{!currentSpeaker && <Button onClick={()=>choose(soul.id)}>Use {soul.name} to reply</Button>}<Button variant="outline" onClick={()=>setLeaving({...selection,entryId:entryKey(entry)})}>Leave world</Button></Row><details className="world-notebook" open={!content.prompt}><summary>Field notes · Residents only</summary>
           <Field disabled={!currentSpeaker} label="Write as your Soul" area rows={2} maxLength={500} value={note} onChange={setNote}/>
           <Row><Button disabled={!currentSpeaker || !note.trim()} onClick={()=>{if(app.act(st=>{addNote(st,selection,note);return true},'Field note posted'))setNote('')}}>Post field note</Button></Row>
-          {notes.length?notes.map(n=><blockquote key={n.id}><strong>{n.name}</strong> <small>{n.ownerName || roles[n.owner]?.name}</small><p>{n.text}</p></blockquote>):<p className="muted">No field notes yet.</p>}</details></>
+          {notes.length?notes.map(n=><blockquote key={n.id}><Link to={'/so/soul/'+n.soulId}>{n.name}</Link> <small><Link to={'/so/person/'+n.owner}>{n.ownerName || roles[n.owner]?.name}</Link></small><p>{n.text}</p></blockquote>):<p className="muted">No field notes yet.</p>}</details></>
         :<>{lastState==='Left' && <Notice>You left this world. Re-entry uses the current rules.</Notice>}{lastState==='Ownership changed' && <Notice>This Soul changed holders. Enter under your own wallet.</Notice>}<div className="world-checks">{result.rows.map(c=><div key={c.type+c.target}><div><small>{types[c.type]}</small><strong>{c.label}</strong><span>{c.actual}</span></div>
           <Badge color={c.match?'success':'gold'}>{c.match?'Meets':'Missing'}</Badge></div>)}</div>
           <strong className="world-verdict" role="status">{result.eligible?'Ready to enter':'Entry unavailable'}</strong>
