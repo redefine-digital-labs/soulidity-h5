@@ -4,6 +4,7 @@ import { Button as ProductButton } from './vendor/button'
 import { Alert } from './vendor/alert'
 import { Tag } from './vendor/tag'
 import { SectionHeader } from './vendor/section-header'
+import { soulAppearance } from './soul-sale-snapshot'
 import { CoverImagePicker } from './vendor/cover-image-picker'
 import { getFile, storeFile, download } from './files'
 import { layerSpec, defaultParts, roles } from './model'
@@ -179,10 +180,17 @@ export async function exportPNG(name, look, options) {
   if (!blob) throw new Error('PNG export is unavailable.')
   download(name + '.png', blob)
 }
-export function Tile({ title, to, subtitle, src, badge, children, icon: Icon }) {
-  const content = <>{src && <div className="tile-art"><Art src={src} alt={title} /></div>}{Icon && <span className="tile-icon"><Icon size={21} /></span>}
+export function SoulPortrait({soul}) {
+  const {state}=useApp()
+  const listed=soul.price!=null && soul.listingPresentation
+  const appearance=listed ? listed.appearance : soulAppearance(state,soul)
+  return appearance ? <div className="soul-portrait"><Composition {...appearance} label={soul.name+' current outfit'}/></div> :
+    <Art src={listed?.cover || soul.cover} alt={soul.name}/>
+}
+export function Tile({ title, to, subtitle, src, artwork, badge, children, icon: Icon }) {
+  const content = <>{(src || artwork) && <div className="tile-art">{artwork || <Art src={src} alt={title} />}</div>}{Icon && <span className="tile-icon"><Icon size={21} /></span>}
     <div className="tile-copy">{badge && <Badge color="teal">{badge}</Badge>}<h3>{title}</h3>{subtitle && <p>{subtitle}</p>}</div></>
-  return <article className={'tile' + (src ? ' art-tile' : '')}>{to ? <Link to={to} className="tile-link">{content}<ChevronRight className="tile-arrow" size={17} /></Link> : content}
+  return <article className={'tile' + ((src || artwork) ? ' art-tile' : '')}>{to ? <Link to={to} className="tile-link">{content}<ChevronRight className="tile-arrow" size={17} /></Link> : content}
     {children && <div className="tile-actions">{children}</div>}</article>
 }
 export function WalletIdentity({ role }) {

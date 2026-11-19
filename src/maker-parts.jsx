@@ -1,12 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createMakerPartListModel, renderMakerPartList } from './vendor/maker-definition-editor'
+import { Art } from './ui'
 import { getFile } from './files'
+
+export function itemThumbnail(item, styleId) {
+  const styles=item?.styles || []
+  return item?.thumbnailAssetId || styles.find(s=>s.id===styleId)?.asset ||
+    styles.find(s=>s.id===item?.defaultStyleId)?.asset || styles.find(s=>s.asset)?.asset
+}
+export function partThumbnail(part,itemId,styleId) {
+  const selected=part.items.find(i=>i.id===itemId)
+  return part.iconAssetId || itemThumbnail(selected,styleId) || itemThumbnail(part.items.find(i=>itemThumbnail(i)))
+}
+export function ThumbnailChoice({name,src,active,onClick,disabled}) {
+  return <button type="button" className={'item-choice'+(active?' active':'')} aria-label={name}
+    aria-pressed={!!active} disabled={disabled} onClick={onClick}><Art src={src} alt=""/><span>{name}</span></button>
+}
 
 export function MakerParts({ parts, selected, previewHidden, editable, composable, explicitEquipment, onAction, onMove }) {
   const [images,setImages] = useState({})
   const urls = useRef(new Map())
   const drag = useRef('')
-  const thumbnails = parts.map(p => p.items.flatMap(i => i.styles).find(s => s.asset)?.asset || '')
+  const thumbnails = parts.map(p => partThumbnail(p,p.defaultItem) || '')
   const localRefs = JSON.stringify([...new Set(thumbnails.filter(src => src.startsWith('local:')))].sort())
   useEffect(() => {
     let active = true

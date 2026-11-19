@@ -1,6 +1,30 @@
 import { packGiftReceipt } from './pack-contents.js'
 import { equipmentSlots, packIdFor, packStyles } from './equipment.js'
 
+export function soulAppearance(state,soul,outfit) {
+  const look=outfit?.look || soul.equipment
+  if(!look) return null
+  const definition=soul.wardrobeDefinition || {}
+  const slots=equipmentSlots(soul.tracks || definition.parts || [],definition)
+  const refs=outfit?.itemRefs || soul.equippedItems || {}
+  const stylesBySlot=outfit?.styles || soul.equippedStyles || soul.styleRefs || {}
+  const renderParts = slots.map(slot => {
+    const selection = look[slot.key]
+    const item = state.items.find(item => item.id === refs[slot.key])
+    const pack = state.packs.find(pack => pack.id === packIdFor(selection))
+    const packStyle = pack && packStyles(pack).find(style =>
+      style.slot === slot.partKey && (selection === pack.id || selection === pack.id + '/' + style.id))
+    const sourceItem = slot.items.find(item => item.id === selection)
+    const styles = item?.styles?.length ? item.styles : sourceItem?.styles || []
+    const chosen = styles.find(style => style.id === stylesBySlot[slot.key]) || styles[0]
+    const cover = chosen?.asset || item?.cover || packStyle?.asset
+    return { key:slot.key,partKey:slot.partKey,visible:slot.visible !== false,
+      items:cover ? [{ id:selection,styles:[structuredClone(chosen || { id:'default',asset:cover })] }] : [] }
+  })
+  return {look:structuredClone(look),styles:structuredClone(stylesBySlot),parts:renderParts,
+    width:definition.width || 800,height:definition.height || 800,tint:soul.tint,tints:structuredClone(outfit?.tints || soul.equippedTints || {})}
+}
+
 // Capture display data with the order so later wardrobe edits do not rewrite its receipt.
 export function soulSaleSnapshot(state, soul) {
   if (!soul) return null
@@ -24,23 +48,9 @@ export function soulSaleSnapshot(state, soul) {
     && request.kind === 'moveWardrobeItem' && request.payload.id === soul.id && request.payload.direction === 'return')
     .map(request => request.results.movedItemId || request.payload.itemId))
   const displayItem = item => ({ id:item.id,name:item.name,cover:item.cover || item.styles?.[0]?.asset || null })
-  const renderParts = slots.map(slot => {
-    const selection = soul.equipment?.[slot.key]
-    const item = state.items.find(item => item.id === soul.equippedItems?.[slot.key])
-    const pack = state.packs.find(pack => pack.id === packIdFor(selection))
-    const packStyle = pack && packStyles(pack).find(style =>
-      style.slot === slot.partKey && (selection === pack.id || selection === pack.id + '/' + style.id))
-    const sourceItem = slot.items.find(item => item.id === selection)
-    const styles = item?.styles?.length ? item.styles : sourceItem?.styles || []
-    const chosen = styles.find(style => style.id === soul.equippedStyles?.[slot.key]) || styles[0]
-    const cover = chosen?.asset || item?.cover || packStyle?.asset
-    return { key:slot.key,partKey:slot.partKey,visible:slot.visible !== false,
-      items:cover ? [{ id:selection,styles:[structuredClone(chosen || { id:'default',asset:cover })] }] : [] }
-  })
   return {
     id:soul.id,name:soul.name,cover:soul.cover,ocId:soul.ocId,makerId:soul.makerId,makerVersion:soul.makerVersion,
-    appearance:soul.equipment ? { look:structuredClone(soul.equipment),styles:structuredClone(soul.equippedStyles || {}),
-      parts:renderParts,width:definition.width || 800,height:definition.height || 800,tint:soul.tint,tints:structuredClone(soul.equippedTints || {}) } : null,
+    appearance:soulAppearance(state,soul),
     worn,
     items:state.items.filter(item => item.wardrobeSoulId === soul.id).map(item => ({
       ...displayItem(item),bound:!!item.soulBound,position:worn.find(slot => slot.id === item.id)?.part || null,

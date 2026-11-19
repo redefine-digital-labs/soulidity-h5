@@ -318,8 +318,8 @@ function resultLinks(record, state) {
     return [[playerPurchase ? 'Return to V' + record.payload.makerVersion + ' Player' : 'Return to original page',record.returnTo],
       ['Open Pack release','/so/pack/' + (r.heldPackId || r.managedPackId)],['My Pack access','/so/mine/packs']]
   }
-  if (record.kind === 'moveWardrobeItem' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId + '/' + r.movedItemId],['Wallet Components','/so/mine/components']]
-  if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/soul/' + r.soulId + '/wardrobe'],['View same Soul','/so/soul/' + r.soulId]]
+  if (record.kind === 'moveWardrobeItem' && r.soulId) return [['Open Wardrobe',(record.returnTo?.startsWith('/so/soul/') ? '/so/soul/'+r.soulId+'/wardrobe/' : '/so/wardrobe/'+r.soulId+'/')+r.movedItemId],['Wallet Components','/so/mine/components']]
+  if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/soul/' + r.soulId + '/wardrobe'+(['wallet','stored'].includes(record.payload.inventoryView)?'/'+record.payload.inventoryView:'')],['View same Soul','/so/soul/' + r.soulId]]
   if (record.kind === 'activateWardrobeMaker' && r.makerId) return [['Open Item Studio','/ac/items/' + r.makerId + '/v' + r.version],['View same Soul','/so/soul/' + r.soulId],['Return to Wardrobe',record.returnTo]]
   if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
   if (record.kind==='makerLifecycle') return [['Manage Maker','/ac/maker/'+r.makerId+'/manage'],['Creator Studio','/ac/studio']]

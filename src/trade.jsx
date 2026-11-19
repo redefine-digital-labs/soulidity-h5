@@ -21,7 +21,7 @@ export function BookmarkButton({ id, type }) {
 export function WardrobeDeliveryDetails({ delivery,presentation,historical = false }) {
   return <DeliveryInventory delivery={delivery} presentation={presentation} historical={historical}/>
 }
-export function TradeActions({ asset, type, prepareListing = false, wardrobeIntent = false, fitting }) {
+export function TradeActions({ asset, type, prepareListing = false, wardrobeIntent = false, fitting, inventoryView }) {
   const app = useApp()
   const own = app.state.connected && asset.owner === app.state.role
   const label = typeLabel[type]
@@ -46,7 +46,7 @@ export function TradeActions({ asset, type, prepareListing = false, wardrobeInte
     || JSON.stringify(delivery) !== JSON.stringify(reviewed.delivery))
   const split = op === 'buy' ? splitPrice(target,type) : op && op !== 'delist' && Number(price) > 0 ? splitPrice(target,type,Number(price)) : null
   function snapshot(action) {
-    return { action, fitting, asset:structuredClone(asset), delivery, actor:app.state.role,
+    return { action, fitting, inventoryView, asset:structuredClone(asset), delivery, actor:app.state.role,
       assetSnapshot:presentation || null }
   }
   function choose(action) {
@@ -58,7 +58,7 @@ export function TradeActions({ asset, type, prepareListing = false, wardrobeInte
     setError('')
     if (changed || pending || wardrobeItem) return
     const verbs = { list: 'List', reprice: 'Update price', delist: 'Delist', buy: 'Buy' }
-    const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, ...(wardrobeIntent ? {wardrobeIntent:true,...(reviewed.fitting ? {fitting:reviewed.fitting} : {})} : {}), marketRev: target.marketRev, split,
+    const quote = { id: target.id, type, name: target.name, price: op === 'buy' ? target.price : Number(price), seller: target.owner, ...(wardrobeIntent ? {wardrobeIntent:true,...(reviewed.inventoryView ? {inventoryView:reviewed.inventoryView} : {}),...(reviewed.fitting ? {fitting:reviewed.fitting} : {})} : {}), marketRev: target.marketRev, split,
       ...(type === 'soul' ? {sellerEarnings:sellerEarnings(app.state,target,split),assetSnapshot:reviewed.assetSnapshot} : {}),
       ...(reviewed.delivery ? { wardrobeDelivery:reviewed.delivery } : {}) }
     const title = op === 'buy' ? purchaseTitle : verbs[op] + ' ' + label

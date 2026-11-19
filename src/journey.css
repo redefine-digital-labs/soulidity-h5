@@ -480,3 +480,21 @@ details > summary { font-weight: 750; padding-block: 5px; }
   .sale-hero p { font-size: 12px; }
   .sale-total { margin-top: 9px; }
 }
+
+.picker-tiles { grid-template-columns: repeat(auto-fill,minmax(90px,1fr)); }
+.picker-tiles .item-choice img,.picker-tiles .item-choice .blank-art { height:54px; aspect-ratio:auto; }
+.item-thumbnail-editor { display:grid; grid-template-columns:72px minmax(0,1fr); align-items:center; gap:12px; }
+.item-thumbnail-editor > img,.item-thumbnail-editor > .blank-art { width:72px; height:72px; object-fit:contain; background:var(--ui-surface-muted); border:1px solid var(--ui-border); border-radius:7px; }
+
+.soul-portrait .composition { background:transparent; border:0; border-radius:inherit; }
+.asset-head > .soul-portrait { width:100%; min-width:0; border-radius:9px; background:var(--ui-surface-muted); }
+.asset-head .soul-portrait canvas { object-fit:contain; max-height:420px; }
+.tile-art .soul-portrait,.portfolio-thumb .soul-portrait,.tile-art .soul-portrait .composition,.portfolio-thumb .soul-portrait .composition { width:100%; height:100%; }
+.tile-art .soul-portrait canvas,.portfolio-thumb .soul-portrait canvas { height:100%; object-fit:contain; }
+.portfolio-thumb .soul-portrait canvas { object-fit:cover; }
+@media(max-width:700px) { .asset-head .soul-portrait canvas { max-height:255px; } }
+
+.outfit-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.outfit-comparison figure { margin:0; min-width:0; }
+.outfit-comparison figure > img { width:100%; border-radius:9px; }
+.outfit-comparison figcaption { margin-top:4px; font-size:13px; }

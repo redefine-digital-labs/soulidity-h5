@@ -3,7 +3,7 @@ import { ArrowRight, Check, FileJson, Files, Image, Plus } from 'lucide-react'
 import { activeRequest, ART, creationPhases, currency, originalNft, ownerAsset, pathNames, roles } from './model'
 import { download, getFile, loadSample, storeFile } from './files'
 import { FlowBar } from './vendor/flow-bar'
-import { Art, Back, Badge, Button, CheckField, CoverPicker, Field, FileField, FormActions, Link, Meta, Notice, PageTitle, Row, TextContent, Tile, useApp } from './ui'
+import { Art, Back, Badge, Button, CheckField, CoverPicker, Field, FileField, FormActions, Link, Meta, Notice, PageTitle, Row, SoulPortrait, TextContent, Tile, useApp } from './ui'
 import { TradeActions } from './trade'
 import { LayerSetup, layeredReady } from './equipment-ui'
 import { isSlot, starterSelection } from './equipment'
@@ -292,7 +292,7 @@ export function CollectionDetail({ id }) {
       <Meta rows={[[ 'Right holder',roles[c.owner].name ],['Creator',roles[c.creator].name],['Members',c.members.length + ' / ' + c.capacity],['Member floor',currency(c.floor)],['Collection royalty',c.royalty + '%']]} />
       <Notice>A Collection Right receives the Collection royalty. Member Souls keep their own holders. Adding members requires the Collection creator wallet.</Notice></section>
     <section className="stack"><PageTitle title="Souls in this Collection" subtitle={c.members.length + ' issued members'} />
-      <div className="tiles">{c.members.map(id => ownerAsset(app.state,'soul',id)).filter(Boolean).map(soul => <Tile key={soul.id} to={'/so/soul/' + soul.id} src={soul.cover} title={soul.name} subtitle={soul.id} badge="Member Soul" />)}</div>
+      <div className="tiles">{c.members.map(id => ownerAsset(app.state,'soul',id)).filter(Boolean).map(soul => <Tile key={soul.id} to={'/so/soul/' + soul.id} artwork={<SoulPortrait soul={soul}/>} title={soul.name} subtitle={soul.id} badge="Member Soul" />)}</div>
       {!c.members.length && <Notice>This Collection is empty. Its creator can add members later.</Notice>}</section>
   </main>
 }

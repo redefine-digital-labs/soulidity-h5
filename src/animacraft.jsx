@@ -11,7 +11,7 @@ import { completionLabels, CompositionPolicy, PackOffer, requestMakerAccess, req
 import { definitionErrors, isPaidPack, isSlot, makerAccess, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packPlayerPath, soulPackPass, packStyles, publicStyle, selectionExcluded, starterSelection, wardrobeDefinition } from './equipment'
 import { packGiftIssue, packGiftDetail } from './pack-contents'
 import { MakerGift } from './maker-gift'
-import { MakerParts } from './maker-parts'
+import { MakerParts, ThumbnailChoice, itemThumbnail, partThumbnail } from './maker-parts'
 import { canAuthorSlot, slotPath } from './slot-spec'
 import { renderMakerEditorShell } from './vendor/maker-editor-shell'
 
@@ -213,7 +213,14 @@ export function MakerEditor({ id }) {
       <Field label="Part name" value={part.name} onChange={v => editPart(p => { p.name = v })} />
       <Row><CheckField label="Required" checked={part.required} onChange={v => editPart(p => { p.required = v })} /><CheckField label="Visible" checked={part.visible} onChange={v => editPart(p => { p.visible = v })} /></Row>
       <div className="divider"/>
-      {item && <><Field label="Item name" value={item.name} onChange={v => editItem(i => { i.name = v })} /><Field label="Item description" value={item.description} onChange={v => editItem(i => { i.description = v })} area rows={2} /></>}
+      {item && <><Field label="Item name" value={item.name} onChange={v => editItem(i => { i.name = v })} /><section className="item-thumbnail-editor" aria-label="Item thumbnail">
+        <Art src={itemThumbnail(item,style?.id)} alt={item.name+' thumbnail'}/>
+        <div className="stack compact"><FileField key={part.key+'/'+item.id} label="Item thumbnail PNG" accept="image/png" onFile={async file=>{
+          const upload=await readLayer(file)
+          editItem(i=>{i.thumbnailAssetId=upload.asset})
+        }} hint="Shown on Item cards in Maker and Player."/>
+        {item.thumbnailAssetId && <Button size="sm" variant="outline" onClick={()=>editItem(i=>{delete i.thumbnailAssetId})}>Use style thumbnail</Button>}</div>
+      </section><Field label="Item description" value={item.description} onChange={v => editItem(i => { i.description = v })} area rows={2} /></>}
       {style && <>
         <Field label="Style name" value={style.name} onChange={v => editStyle(s => { s.name = v })} disabled={style.locked} />
         <FileField label="Style PNG" accept="image/png" current={style.asset ? 'PNG assigned' : ''} onFile={async f => {
@@ -295,12 +302,12 @@ export function MakerEditor({ id }) {
           const id = addKey(part.items,'item')
           editPart(p => p.items.push({ id, name: 'New item', styles: [newStyle('default','Default')] }))
           setItemKey(id); setStyleKey('')
-        }}><Plus size={13}/> Add Item</Button></Row><Row>{part.items.map(i => <Button size="sm" variant="outline" className={i.id === item?.id ? 'active' : ''} key={i.id} onClick={() => { setItemKey(i.id); setStyleKey('') }}>{i.name}</Button>)}</Row>
+        }}><Plus size={13}/> Add Item</Button></Row><div className="item-grid picker-tiles" aria-label="Items">{part.items.map(i=><ThumbnailChoice key={i.id} name={i.name} src={itemThumbnail(i,i.id===item?.id?style?.id:undefined)} active={i.id===item?.id} onClick={()=>{setItemKey(i.id);setStyleKey('')}}/>)}</div>
         {item && <><Row><strong>Styles</strong><Button size="sm" variant="outline" onClick={() => {
           const id = addKey(item.styles,'style')
           editItem(i => i.styles.push({ ...newStyle(id,'New style'), asset: style?.asset }))
           setStyleKey(id)
-        }}><Plus size={13}/> Add Style</Button></Row><Row>{item.styles.map(s => <Button size="sm" variant="outline" className={s.id === style?.id ? 'active' : ''} key={s.id} onClick={() => setStyleKey(s.id)}>{s.name}</Button>)}</Row></>}</fieldset>}
+        }}><Plus size={13}/> Add Style</Button></Row><div className="item-grid picker-tiles" aria-label="Styles">{item.styles.map(s=><ThumbnailChoice key={s.id} name={s.name} src={s.asset} active={s.id===style?.id} onClick={()=>setStyleKey(s.id)}/>)}</div></>}</fieldset>}
       </div>}
       right={<fieldset className="stack studio-fieldset" disabled={!editable && tab !== 'pack'}><span className="eyebrow">{toolTabMap[tab]}</span>{tools[tab]}</fieldset>} />
     {dialog === 'mintGift' && editable && <Modal title="Mint bonus" onClose={() => setDialog('')}><MakerGift maker={m}/></Modal>}
@@ -768,17 +775,14 @@ export function Player({ id, pinned, initialPack, targetId }) {
         </div>
         <div className="player-inspector stack">
           {tab === 'components' && <><div><span className="eyebrow">PLAYER PICKER</span><h2>Parts &amp; Styles</h2></div>
-            <Field label="Part" value={track?.key || ''} options={d.parts.map(p => [p.key,p.name])} onChange={setPart} />
+            <h3>Parts</h3><div className="item-grid picker-tiles" role="group" aria-label="Parts">{d.parts.map(p=><ThumbnailChoice key={p.key} name={p.name} active={p.key===track?.key} src={partThumbnail(p,look[p.key],session.styles[p.key])} onClick={()=>setPart(p.key)}/>)}</div>
             {equippedStyle && <Notice><strong>{equippedStyle.label}</strong> is equipped from {equippedPack.name}. <Button size="sm" variant="outline" onClick={() => {
               setPackView({ id:equippedPack.id, choosing:true }); setTab('packs')
             }}>View equipped Pack</Button></Notice>}
-            {track && <div className="item-grid">{[...track.items,...(track.required ? [] : [{ id: 'none', name: 'None', styles: [] }])].map(item => {
-              const active = look[track.key] === item.id
-              return <button key={item.id} type="button" aria-label={item.name} aria-pressed={active} disabled={!session.licensed || !access}
-                className={'item-choice' + (active ? ' active' : '')} onClick={() => itemSelect(track.key,item.id)}>
-                <Art src={item.styles[0]?.asset} alt="" /><span>{item.name}</span></button>
-            })}</div>}
-            {selected?.styles.length > 0 && <Field label="Style" value={session.styles[track.key] || selected.styles[0].id} options={selected.styles.map(s => [s.id,s.name])} disabled={!session.licensed || !access} onChange={setStyle} />}
+            {track && <><h3>{track.name} Items</h3><div className="item-grid picker-tiles" role="group" aria-label="Items">{[...track.items,...(track.required ? [] : [{id:'none',name:'None',styles:[]}])].map(i=>
+              <ThumbnailChoice key={i.id} name={i.name} active={look[track.key]===i.id} src={itemThumbnail(i,look[track.key]===i.id?session.styles[track.key]:undefined)} disabled={!session.licensed || !access} onClick={()=>itemSelect(track.key,i.id)}/>)}</div></>}
+            {selected?.styles.length>0 && <><h3>Styles</h3><div className="item-grid picker-tiles" role="group" aria-label="Styles">{selected.styles.map(s=>
+              <ThumbnailChoice key={s.id} name={s.name} src={s.asset} active={s.id===(session.styles[track.key]||selected.styles[0].id)} disabled={!session.licensed || !access} onClick={()=>setStyle(s.id)}/>)}</div></>}
             <Field label="Smart Color" value={session.swatch} options={d.colors.map(c => [c.id,c.name])} disabled={!session.licensed || !access} onChange={v => set(s => { s.swatch = v })} />
           </>}
           {tab === 'identity' && <><h2>OC Identity</h2>{[['OC Name','name'],['Description','description'],['World','world'],['Tags','tags']].map(([label,key]) => <Field key={key} label={label} area={key === 'description'} value={session.profile[key]} onChange={v => profile(key,v)} />)}</>}
