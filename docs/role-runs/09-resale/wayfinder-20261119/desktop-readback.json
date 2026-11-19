@@ -1,0 +1,36 @@
+{
+  "origin": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/",
+  "host": "SOUL-WAYFINDER",
+  "seller": "Maker Creator",
+  "buyer": "Market Buyer",
+  "price": 14,
+  "list": "REQ-00115",
+  "buy": "REQ-00116",
+  "styles": {
+    "body": "Chrome Paladin",
+    "hair": "Sakura Flare",
+    "gear": "Crimson Visor"
+  },
+  "surfaces": {
+    "seller": "ca2f514d10bd10f29d83ff2bd1846c0d1cca0b953ef9c7aa9469958ec945e6cf",
+    "market": "ca2f514d10bd10f29d83ff2bd1846c0d1cca0b953ef9c7aa9469958ec945e6cf",
+    "purchase": "ca2f514d10bd10f29d83ff2bd1846c0d1cca0b953ef9c7aa9469958ec945e6cf",
+    "mine": "ca2f514d10bd10f29d83ff2bd1846c0d1cca0b953ef9c7aa9469958ec945e6cf",
+    "wardrobe": "ca2f514d10bd10f29d83ff2bd1846c0d1cca0b953ef9c7aa9469958ec945e6cf"
+  },
+  "wardrobe": {
+    "base": "background-0",
+    "body": "body-1",
+    "face": "face-0",
+    "mouth": "mouth-1",
+    "eye": "eye-2",
+    "hair": "hair-5",
+    "gear": "gear-0"
+  },
+  "excludedItem": {
+    "id": "ITEM-GEAR-C",
+    "owner": "creator",
+    "location": "wallet"
+  },
+  "captured": "2026-11-19T15:01:42.304Z"
+}

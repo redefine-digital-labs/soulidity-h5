@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import {mkdir} from 'node:fs/promises'
+import {mkdir,writeFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
 import {chromium} from 'playwright'
 const origin=process.argv[2] || 'http://127.0.0.1:8979/'
 const out=process.argv[3] || '/tmp/wardrobe-workshop-entry'
@@ -8,8 +9,21 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '
 try {
   for (const mobile of [false,true]) {
     const context=await browser.newContext({viewport:{width:mobile?390:1440,height:mobile?844:960}})
+    const token=process.env.SITE_QA_BEARER
+    if(token){
+      const site=new URL(origin)
+      assert.equal(site.origin,'https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site')
+      await context.route(site.origin+'/**',async route=>{
+        try {
+          const response=await route.fetch({headers:{...route.request().headers(),'OAI-Sites-Authorization':'Bearer '+token},maxRedirects:0})
+          try {await route.fulfill({response})} finally {await response.dispose()}
+        } catch {
+          await route.abort().catch(()=>{})
+        }
+      })
+    }
     const page=await context.newPage()
-    page.setDefaultTimeout(5000)
+    page.setDefaultTimeout(20000)
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     const go=route=>page.goto(origin+'#'+route)
@@ -46,9 +60,10 @@ try {
     })
     console.log('Original cover mean channel delta',mean)
     assert(mean<2)
-    await click('Try on Crimson Visor');await click('Body slot');await click('Try on Chrome Paladin')
-    await click('Hair slot');await click('Try on Sakura Flare')
-    await page.getByRole('button',{name:'Hair slot'}).filter({hasText:'Sakura Flare'}).waitFor()
+    const gear=mobile?'Siren Lens':'Crimson Visor', hair=mobile?'Golden Flame':'Sakura Flare',body=mobile?'Solar Monarch':'Chrome Paladin'
+    await click('Try on '+gear);await click('Body slot');await click('Try on '+body)
+    await click('Hair slot');await click('Try on '+hair)
+    await page.getByRole('button',{name:'Hair slot'}).filter({hasText:hair}).waitFor()
     await page.waitForFunction(old=>document.querySelector('.equipment-board canvas').toDataURL()!==old,initialPixels)
     const preview=await canvas.evaluate(c=>c.toDataURL())
     const original=await page.locator('.asset-head > img').getAttribute('src')
@@ -85,8 +100,8 @@ try {
       for(let i=0;i<100;i++){if(c.toDataURL()===p)return true;await new Promise(r=>requestAnimationFrame(r))}return false
     },preview))
     await go('/so/soul/SOUL-WAYFINDER/wardrobe');await page.reload();await assertPortrait(hero,preview)
-    assert.equal((await way()).equipment.body,'body-1');assert.equal((await way()).original.body,'body-4')
-    assert.equal((await way()).equipment.gear,'gear-0')
+    assert.equal((await way()).equipment.body,mobile?'body-5':'body-1');assert.equal((await way()).original.body,'body-4')
+    assert.equal((await way()).equipment.gear,mobile?'gear-5':'gear-0')
     await click('Styles');await click('Gear slot');await click('Try on Ember Crest Helm');await click('Wear and save');await click('Continue to wallet review');await settle('Wear and save')
     await go('/so/soul/SOUL-WAYFINDER/wardrobe');await page.reload();assert.equal((await way()).equipment.gear,'gear-2')
     assert.equal((await way()).owner,mobile?'buyer':'creator')
@@ -139,15 +154,76 @@ try {
     await page.reload();assert(!(await itemState()).wardrobeSoulId);assert(!(await way()).equippedItems.gear)
     assert.equal(await walletTab.getAttribute('aria-pressed'),'true')
     await page.waitForFunction(({hero,wornPortrait})=>{const c=document.querySelector(hero);return c && c.getContext('2d').getImageData(10,10,1,1).data[3]>0 && c.toDataURL()!==wornPortrait},{hero,wornPortrait})
-    const finalPortrait=await page.locator(hero).evaluate(c=>c.toDataURL())
-    await go('/so/mine/souls');await click('Sell',page.locator('.portfolio-row').filter({hasText:host}))
-    await page.getByLabel('Listing price (demo USDC)').fill('14');await click('Continue to wallet review');await settle('List Soul')
-    await go('/so/market');const listing=page.locator('.tile').filter({hasText:'TINY Wayfinder'}).first()
+    await click('Styles');await click('Gear slot');await click('Try on '+gear)
+    await click('Wear and save');await click('Continue to wallet review');await settle('Wear and save')
+    await go(wardrobe);await assertPortrait(hero,preview)
+    const screenshot=async(locator,name)=>{
+      await locator.scrollIntoViewIfNeeded()
+      await locator.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-'+name+'.png',animations:'disabled'})
+    }
+    const compare=async(locator)=>{
+      const handle=await locator.elementHandle()
+      assert(handle)
+      await page.waitForFunction(([c,target])=>c.toDataURL()===target,[handle,preview],{timeout:25000})
+      return createHash('sha256').update(Buffer.from((await locator.evaluate(c=>c.toDataURL())).split(',')[1],'base64')).digest('hex')
+    }
+    const seller=mobile?'Market Buyer':'Maker Creator',buyer=mobile?'OC Owner':'Market Buyer'
+    const sellerId=mobile?'buyer':'creator',buyerId=mobile?'player':'buyer',price=mobile?18:14
+    const surfaces={seller:await compare(page.locator(hero))}
+    await screenshot(board,'seller-outfit')
+    const before=await way()
+    const portfolio=page.locator('.portfolio-row').filter({hasText:host})
+    await go('/so/mine/souls');await click('Sell',portfolio)
+    const listingReview=page.getByRole('region',{name:'Soul listing summary'})
+    const exclusion=(scope,title)=>scope.locator('.sale-inventory-section').filter({has:page.getByRole('heading',{name:title,exact:true})})
+    assert.match(await exclusion(listingReview,'You keep in your wallet').innerText(),/Expedition Gear C/)
+    await screenshot(listingReview,'seller-listing')
+    await page.getByLabel('Listing price (demo USDC)').fill(String(price));await click('Continue to wallet review');await settle('List Soul')
+    const currentRequest=async()=>(await ledger()).requests.find(r=>r.id===page.url().split('/').at(-1))
+    const listed=await currentRequest()
+    const snapshot=listed.payload.assetSnapshot
+    assert(snapshot.returnedItems.some(i=>i.id===item))
+    assert(![...snapshot.items,...snapshot.worn].some(i=>i.id===item))
+    await role(buyer);await go('/so/market')
+    const listing=page.locator('.tile').filter({has:page.getByRole('heading',{name:'TINY Wayfinder',exact:true})})
     await listing.locator('canvas').waitFor()
-    await page.waitForFunction(data=>Array.from(document.querySelectorAll('.tile-art canvas')).some(c=>c.toDataURL()===data),finalPortrait)
-    await listing.scrollIntoViewIfNeeded();await shot('listed-portrait')
+    surfaces.market=await compare(listing.locator('canvas'))
+    await screenshot(listing,'buyer-market')
+    if(await listing.evaluate(el=>el.tagName)==='A')await listing.click();else await listing.locator('a').first().click()
+    await click('Buy Soul')
+    const summary=page.getByRole('region',{name:'Soul purchase summary'})
+    surfaces.purchase=await compare(summary.locator('.sale-hero canvas'))
+    assert.match(await exclusion(summary,'Stays with the seller').innerText(),/Expedition Gear C/)
+    await click('Prepare purchase request');await settle('Buy Soul')
+    const purchased=await currentRequest()
+    assert.deepEqual(purchased.results.assetSnapshot,snapshot)
+    const receipt=page.getByRole('region',{name:'Soul purchase receipt'})
+    await compare(receipt.locator('.sale-hero canvas'));await screenshot(receipt,'buyer-receipt')
+    const after=await way()
+    assert.equal(after.owner,buyerId);assert.equal(after.price,null);assert.equal(after.epoch,before.epoch+1)
+    for(const field of ['equipment','equippedItems','equippedStyles','equippedTints'])assert.deepEqual(after[field],before[field])
+    await go('/so/mine/souls');await portfolio.waitFor()
+    surfaces.mine=await compare(portfolio.locator('canvas'));await screenshot(portfolio,'buyer-mine')
+    await click('Manage',portfolio);await page.locator('.product-tabs').getByText('Wardrobe',{exact:true}).click()
+    await page.reload()
+    const figure=page.locator('.wardrobe-figure').first()
+    surfaces.wardrobe=await compare(figure.locator('canvas'))
+    await screenshot(board,'buyer-wardrobe')
+    await page.getByRole('button',{name:/^Wardrobe storage/}).click()
+    assert.equal(await row.count(),0)
+    await walletTab.click();assert.equal(await row.count(),0)
+    const finalItem=await itemState()
+    assert.equal(finalItem.owner,sellerId);assert(!finalItem.wardrobeSoulId)
+    assert(!(await ledger()).souls.some(s=>Object.values(s.equippedItems||{}).includes(item)))
+    await role(seller);await go('/so/item/'+item)
+    await page.getByText(seller+' · Wallet',{exact:true}).waitFor()
+    await screenshot(page.locator('.asset-head'),'seller-wallet')
+    assert.equal(new Set(Object.values(surfaces)).size,1)
+    const report={origin,host,seller,buyer,price,list:listed.id,buy:purchased.id,styles:{body,hair,gear},surfaces,
+      wardrobe:after.equipment,excludedItem:{id:item,owner:finalItem.owner,location:'wallet'},captured:new Date().toISOString()}
+    await writeFile(out+'/'+(mobile?'mobile':'desktop')+'-readback.json',JSON.stringify(report,null,2))
     assert.deepEqual(errors,[])
     console.log(mobile?'Mobile buyer and blank Maker passed':'Desktop seller and character Maker passed')
-    await context.close()
+    await context.unrouteAll({behavior:'wait'});await context.close()
   }
 }finally{await browser.close()}

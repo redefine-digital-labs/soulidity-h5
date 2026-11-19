@@ -1,0 +1,36 @@
+{
+  "origin": "https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/",
+  "host": "SOUL-WAYFINDER",
+  "seller": "Market Buyer",
+  "buyer": "OC Owner",
+  "price": 18,
+  "list": "REQ-00115",
+  "buy": "REQ-00116",
+  "styles": {
+    "body": "Solar Monarch",
+    "hair": "Golden Flame",
+    "gear": "Siren Lens"
+  },
+  "surfaces": {
+    "seller": "541d5103b75f02e3c4b3cd0078c1bdb363f2f0b14103a0cd03964f672f24bcc7",
+    "market": "541d5103b75f02e3c4b3cd0078c1bdb363f2f0b14103a0cd03964f672f24bcc7",
+    "purchase": "541d5103b75f02e3c4b3cd0078c1bdb363f2f0b14103a0cd03964f672f24bcc7",
+    "mine": "541d5103b75f02e3c4b3cd0078c1bdb363f2f0b14103a0cd03964f672f24bcc7",
+    "wardrobe": "541d5103b75f02e3c4b3cd0078c1bdb363f2f0b14103a0cd03964f672f24bcc7"
+  },
+  "wardrobe": {
+    "base": "background-0",
+    "body": "body-5",
+    "face": "face-0",
+    "mouth": "mouth-1",
+    "eye": "eye-2",
+    "hair": "hair-1",
+    "gear": "gear-5"
+  },
+  "excludedItem": {
+    "id": "ITEM-GEAR-C",
+    "owner": "buyer",
+    "location": "wallet"
+  },
+  "captured": "2026-11-19T15:01:57.432Z"
+}
