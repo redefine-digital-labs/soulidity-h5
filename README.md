@@ -1,5 +1,7 @@
 # Animacraft 与 Soulidity 全旅程 H5
 
+当前确认基线为 **h5-v1.5.0 · 核心产品体系成型**。[里程碑索引与历次版本](H5-MILESTONES.md)
+
 ## 打开与本地运行
 
 - 私有 Sites 的可访问地址、版本与验收记录见 [delivery.json](delivery.json)。
