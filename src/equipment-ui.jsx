@@ -5,7 +5,8 @@ import { issuanceIssue, remainingSupply, validSupplyCap } from './item-issuance'
 import React, { useState } from 'react'
 import { packGiftDetail, packGiftIssue, packGiftReceipt } from './pack-contents'
 import { ArrowRight, Box, Layers, Package, Plus } from 'lucide-react'
-import { ART, activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
+import wayfinderRecipe from './wayfinder-recipe.json'
+import { activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
 import { equipmentSlots, definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
 import { download, getFile, readLayer } from './files'
 import { canAuthorSlot, slotCatalogData, slotPath } from './slot-spec'
@@ -53,14 +54,12 @@ export function layeredReady(data) {
   return data?.composable && !!data.parts[0]?.items[0]?.styles[0]?.asset && !definitionErrors(data).length
 }
 export function wayfinderLayers() {
-  const data = emptyLayers()
-  data.width = data.height = 800
-  data.composable = true
-  data.itemAssetization = true
-  data.parts[0].items = [simpleItem('base','Wayfinder original',{asset:ART.way,name:'oc-wayfinder.png'})]
-  data.parts.push({ key:'signal',name:'Signal overlay',visible:true,required:false,wardrobeMode:'SLOT',capacity:1,defaultItem:'teal',
-    items:[simpleItem('teal','Teal signal',{asset:'./assets/wardrobe-demo/signal-teal.png',name:'signal-teal.png'}),simpleItem('amber','Amber signal',{asset:'./assets/wardrobe-demo/signal-amber.png',name:'signal-amber.png'})] })
-  return data
+  return {...emptyLayers(),width:800,height:800,composable:true,itemAssetization:true,
+    parts:wayfinderRecipe.map(({key,name,slot,defaultItem,items})=>({
+      key,name,defaultItem,visible:true,required:key!=='gear',capacity:1,wardrobeMode:slot?'SLOT':'FIXED',
+      items:items.map(([id,label])=>simpleItem(id,label,{asset:'./assets/wayfinder/'+id+'.png',name:label+'.png'}))
+    }))}
+
 }
 export function LayerSetup({ value, onChange, allowSample = false, originalCover }) {
   const d = value || emptyLayers()
@@ -86,8 +85,8 @@ export function LayerSetup({ value, onChange, allowSample = false, originalCover
   return <div className="stack layer-setup">
     <Notice>Upload an unadorned base and separate full-canvas PNGs for the Parts you want to swap. All layers must share the same canvas size.</Notice>
     <Row><Badge color="teal">Uploaded layers</Badge>{d.width > 0 && <Badge>{d.width} × {d.height} px</Badge>}
-      {allowSample && <Button size="sm" variant="outline" onClick={() => onChange(wayfinderLayers())}>Use Wayfinder layer example</Button>}</Row>
-    {allowSample && <small className="muted">The example keeps the original Wayfinder artwork and adds two demo signal overlays as separate PNGs.</small>}
+      {allowSample && <Button size="sm" variant="outline" onClick={() => onChange(wayfinderLayers())}>Use original Wayfinder layers</Button>}</Row>
+    {allowSample && <small className="muted">Uses the original TINY woman parts and the saved Wayfinder outfit.</small>}
     {originalCover && !base.items.length && <Button size="sm" variant="outline" disabled={usingCover} onClick={useCover}>Use current Soul cover as base</Button>}
     {baseError && <Notice variant="warning">{baseError}</Notice>}
     <FileField label="Upload base PNG" accept="image/png" current={base.items[0]?.fileName} onFile={async f => {
@@ -361,9 +360,8 @@ export function requestPackAccess(app,pack,returnTo,soul) {
 }
 const accessLabels = { FREE:'Free claim', PAID:'Paid once', INCLUDED_WITH_MAKER:'Included with Maker access' }
 export const completionLabels = { UNLIMITED_FREE:'Unlimited free', PAID_EVERY_TIME:'Paid every time', FREE_QUOTA_THEN_PAID:'Free quota then paid', FREE_QUOTA_THEN_BLOCK:'Free quota then stop' }
-export function PackOffer({ id, market = false, targetId }) {
+export function PackOffer({ id, market = false, targetId, playerPath, onCreateSoul, onPreviewStyle }) {
   const app = useApp()
-  const selection = targetId || ''
   const pack = app.state.packs.find(p => p.id === id)
   if (!pack) return <main className="wrap"><Notice>Pack release unavailable.</Notice><Button to="/so/market/packs">Browse Packs</Button></main>
   const owned = app.state.connected && packOwned(app.state,app.state.role,pack)
@@ -376,21 +374,26 @@ export function PackOffer({ id, market = false, targetId }) {
   const kind = pack.accessKind || (pack.price ? 'PAID' : 'FREE')
   const paid = isPaidPack(pack)
   const heldSouls = app.state.connected ? app.state.souls.filter(soul => soul.owner === app.state.role) : []
+  const compatible=heldSouls.filter(s=>!soulPackIssue(pack,s))
+  const selection=targetId || (playerPath ? (compatible.find(s=>soulPackPass(s,id)) || compatible.find(s=>s.price==null) || compatible[0])?.id : '') || ''
   const target = heldSouls.find(soul => soul.id === selection)
   const specified = app.state.souls.find(soul => soul.id === selection)
   const targetIssue = target && soulPackIssue(pack,target)
   const soulPass = soulPackPass(target,id)
-  const purchasePath = '/so/pack/' + id + (target ? '/' + target.id : '')
+  const offerPath=playerPath || '/so/pack/'+id
+  const purchasePath=offerPath+(target?'/'+target.id:'')
   const soulRequest = target && activeRequest(app.state,packAccessKey(pack,target.id))
   const wardrobeLink = soul => '/so/wardrobe/' + soul.id + '/' + pack.id
   const packSlot = pack.slots.find(key => canAuthorSlot(app.state,maker?.maker,maker?.release.number,key))
   const gift = packGiftDetail(app.state,pack)
   const claimed = soulPass && packGiftReceipt(app.state,target,soulPass)
   const giftError = packGiftIssue(app.state,pack.gift,pack.makerId,pack.makerVersion,pack.slots,pack.creator)
-  return <main className="wrap">
-    <Back to={market ? '/so/market/packs' : '/ac/packs/' + pack.makerId}>{market ? 'Pack market' : 'Packs'}</Back>
-    <PageTitle title={pack.name} label="PACK" subtitle={pack.description}
-      action={packSlot && <Button variant="outline" to={slotPath(pack.makerId,maker.release.number,packSlot)}>Equipment slots</Button>}/>
+  const Container=playerPath ? 'div' : 'main'
+  const unlocked=!paid || !!soulPass && !targetIssue
+  return <Container className={playerPath?'stack':'wrap'}>
+    {!playerPath && <Back to={market ? '/so/market/packs' : '/ac/packs/' + pack.makerId}>{market ? 'Pack market' : 'Packs'}</Back>}
+    {playerPath ? <div><h2>{pack.name}</h2><p>{pack.description}</p></div> : <PageTitle title={pack.name} label="PACK" subtitle={pack.description}
+      action={unlocked && packSlot && <Button variant="outline" to={slotPath(pack.makerId,maker.release.number,packSlot)}>Equipment slots</Button>}/>}
     <section className="panel stack">
       <Row><Badge color="teal">{accessLabels[kind]}</Badge>{soulPass && <Badge color="success">Pack owned by this Soul</Badge>}{pack.offerPaused && <Badge color="gold">New claims paused</Badge>}</Row>
       <Meta rows={[[ 'Maker',maker?.data.name + ' · V' + (pack.makerVersion || 1)],['Creator',roles[pack.creator].name],['One-time access',currency(pack.price)],
@@ -399,7 +402,7 @@ export function PackOffer({ id, market = false, targetId }) {
       <>
         <Notice>{paid ? 'Buy' : 'Claim'} this Pack once for one compatible Soul you hold. Its styles and unlocked slots stay with that Soul when sold.</Notice>
         {pack.extensionPart && <Meta rows={[[ 'Unlocks equipment slot',pack.extensionPart.name ]]}/>}
-        {gift && <div className="inline-item"><Art className="pack-gift-art" src={gift.asset} alt=""/><span><strong>Portable gift · {gift.name} · {gift.styleName}</strong>
+        {gift && <div className="inline-item">{unlocked && <Art className="pack-gift-art" src={gift.asset} alt=""/>}<span><strong>Portable gift · {gift.name} · {gift.styleName}</strong>
           <small>{claimed ? claimed.id+' · '+claimed.status+' · Already claimed' : soulPass ? 'This pass predates the gift offer.' : 'One Item issued to the Soul wardrobe. Its holder may return it to their wallet.'}</small></span></div>}
         {!app.state.connected ? <>
           <Notice>Connect your wallet to choose a Soul for this Pack.</Notice>
@@ -410,8 +413,8 @@ export function PackOffer({ id, market = false, targetId }) {
             <Button variant="outline" onClick={app.wallet}>Switch wallet</Button>
           </div>}
           {!heldSouls.length ? <Notice>You have no Souls in this wallet. Create or buy a compatible Soul before purchasing this Pack.</Notice>
-            : <Field label="Target Soul" options={[[ '', 'Choose a Soul you hold' ],...heldSouls.map(soul =>
-              [soul.id,soul.name + ' · V' + (soul.makerVersion || '—') + (soulPackPass(soul,id) ? ' · Pack owned' : '')])]} value={target?.id || ''} onChange={value => app.nav('/so/pack/' + id + (value ? '/' + value : ''))}/>}
+            : <Field label="Target Soul" options={[[ '', 'Choose a Soul you hold' ],...(playerPath ? compatible : heldSouls).map(soul =>
+              [soul.id,soul.name + ' · V' + (soul.makerVersion || '—') + (soulPackPass(soul,id) ? ' · Pack owned' : '')])]} value={target?.id || ''} onChange={value => app.nav(offerPath+(value?'/'+value:''))}/>}
           {targetIssue && <div className="stack compact">
             <Notice variant="warning">{targetIssue}</Notice>
           </div>}
@@ -422,13 +425,13 @@ export function PackOffer({ id, market = false, targetId }) {
             <Notice variant="success">This Soul already owns this Pack. Open its wardrobe to use the styles.</Notice>
             <Button to={wardrobeLink(target)}>Open Soul wardrobe</Button>
           </> : soulRequest ? <Button to={'/request/' + soulRequest.id}>{soulRequest.status === 'unknown' ? 'Query Pack purchase' : 'Review saved Pack request'}</Button>
-            : !published ? <Notice>This Pack is unavailable for new purchases. You can still browse its contents.</Notice>
+            : !published ? <Notice>This Pack is unavailable for new purchases.</Notice>
             : pack.offerPaused ? <Notice>New purchases are paused. Existing holders can use their Pack in the Soul's wardrobe.</Notice>
             : giftError ? <Notice variant="warning">{giftError} New claims are unavailable.</Notice>
             : kind === 'INCLUDED_WITH_MAKER' && !owned ? <Button onClick={() => requestMakerAccess(app,pack.makerId,pack.makerVersion,maker?.data.accessFee)}>Get Maker access</Button>
             : <Button variant="gold" onClick={() => requestPackAccess(app,pack,purchasePath,target)}>{paid ? 'Review Paid Pack purchase' : 'Claim Pack for this Soul'}</Button>)}
           {(!target || !!targetIssue) && <Row>
-            {maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion ?? 1) + '/' + pack.id}>Create a compatible Soul</Button>}
+            {onCreateSoul ? <Button variant="outline" onClick={onCreateSoul}>Create a compatible Soul</Button> : maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion ?? 1) + '/' + pack.id}>Create a compatible Soul</Button>}
             <Button variant="outline" to={'/so/market/souls/' + pack.id}>Find a compatible Soul</Button>
           </Row>}
           {paid && !!pass && <Notice>An earlier wallet purchase remains in Saved requests. Its pass has no confirmed Soul assignment.</Notice>}
@@ -437,13 +440,13 @@ export function PackOffer({ id, market = false, targetId }) {
       {!paid && <Notice>Player production access lets a wallet use reusable Pack styles while creating a Soul. Wardrobe claims and portable gifts are recorded separately per Soul.</Notice>}
       <Row>
         {!paid && maker?.maker.status === 'Published' && <Button variant="outline" to={'/ac/player/' + pack.makerId + '/v' + (pack.makerVersion || 1) + '/' + pack.id}>Open compatible Player</Button>}
-        {owner && published && <Button variant="outline" onClick={() => app.request({key:'pack-offer/' + id,kind:'packOffer',title:pack.offerPaused ? 'Resume Pack offer' : 'Pause Pack offer',
+        {!playerPath && owner && published && <Button variant="outline" onClick={() => app.request({key:'pack-offer/' + id,kind:'packOffer',title:pack.offerPaused ? 'Resume Pack offer' : 'Pause Pack offer',
           payload:{packId:id,offerRev:pack.offerRev || 0,paused:!pack.offerPaused,name:pack.name},phases:[phase('Update access offer',.02,'packOffer')]})}>{pack.offerPaused ? 'Resume new purchases' : 'Pause new purchases'}</Button>}
       </Row>
       <details><summary>Pack and purchase details</summary><Meta rows={[[ 'Pack release',pack.id ],...(target ? [['Target Soul',target.id]] : []),...(soulPass ? [['Pack pass',soulPass.id]] : [])]}/></details>
     </section>
-    <section className="panel stack"><h2>Pack contents</h2>
-      <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={published || owner ? style.asset : undefined} subtitle={soulPass ? 'Reusable style for this Soul' : 'Reusable with a claimed Pack'} />)}</div>
-    </section>
-  </main>
+    {unlocked && <section className="panel stack"><h2>{paid && playerPath ? 'Pack Maker' : 'Pack contents'}</h2>
+      <div className="tiles">{packStyles(pack).map(style => <Tile key={style.id} title={style.label} badge={style.slot} src={published || owner || soulPass ? style.asset : undefined} subtitle={soulPass ? 'Reusable style for '+target.name : 'Reusable with a claimed Pack'}>{onPreviewStyle && <Button variant="outline" onClick={()=>onPreviewStyle(style)}>Try on {style.label}</Button>}</Tile>)}</div>
+    </section>}
+  </Container>
 }

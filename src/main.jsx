@@ -137,7 +137,7 @@ function App() {
   const app = { state, route, nav, update, act, flash, request, readState, wallet: () => setModal('wallet') }
   const ac = {
     templates: id === 'releases' ? <PublishedReleases /> : <PlayerBrowser />, studio: <MakerLibrary />, maker: <MakerEditor key={id + extra} id={id} />, packs: <PackStudio key={id + '/' + extra + '/' + state.role} id={id} pinned={extra} />,
-    player: <Player key={id + '/' + extra + '/' + detail} id={id} pinned={extra} initialPack={detail} />, slots:<SlotDirectory key={route} id={id} version={extra} partKey={detail}/>, items:(!id || ['public','character'].includes(id)) ? <ItemStart key={route} mode={id}/> : <ItemStudio key={route} id={id} pinned={extra} slotKey={detail} characterId={route.split('/')[6]} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} targetId={extra} />, docs: <Resource page="ac-docs" />,
+    player: <Player key={route} id={id} pinned={extra} initialPack={detail} targetId={route.split('/')[6]} />, slots:<SlotDirectory key={route} id={id} version={extra} partKey={detail}/>, items:(!id || ['public','character'].includes(id)) ? <ItemStart key={route} mode={id}/> : <ItemStudio key={route} id={id} pinned={extra} slotKey={detail} characterId={route.split('/')[6]} />, product:<ItemProduct key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} targetId={extra} />, docs: <Resource page="ac-docs" />,
   }
   const so = {
     home: <Home />, market: <Market section={id} packId={extra} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} packId={detail} />,
@@ -311,7 +311,7 @@ function resultLinks(record, state) {
   if (r.productId) return [...(r.assetId ? [['Open issued Item','/so/item/' + r.assetId],['Wallet Components','/so/mine/components']] : []),
     ['Open Item Product','/ac/product/' + r.productId],['Return to original page',record.returnTo]]
   if (record.kind === 'packAccess' && r.soulId) {
-    return [['Open Soul wardrobe','/so/wardrobe/' + r.soulId + '/' + r.heldPackId],['View Pack offer','/so/pack/' + r.heldPackId + '/' + r.soulId]]
+    return [...(isPaidPack(state.packs.find(p=>p.id===r.heldPackId)) ? [['Open Pack Maker','/ac/player/'+record.payload.makerId+'/v'+record.payload.makerVersion+'/'+r.heldPackId+'/'+r.soulId]] : []),['Open Soul wardrobe','/so/wardrobe/' + r.soulId + '/' + r.heldPackId],['View Pack offer','/so/pack/' + r.heldPackId + '/' + r.soulId]]
   }
   if (r.heldPackId || r.managedPackId) {
     const playerPurchase = record.kind === 'packAccess' && record.returnTo?.startsWith('/ac/player/')
@@ -319,9 +319,10 @@ function resultLinks(record, state) {
       ['Open Pack release','/so/pack/' + (r.heldPackId || r.managedPackId)],['My Pack access','/so/mine/packs']]
   }
   if (record.kind === 'moveWardrobeItem' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId + '/' + r.movedItemId],['Wallet Components','/so/mine/components']]
-  if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/wardrobe/' + r.soulId],['View same Soul','/so/soul/' + r.soulId]]
+  if (record.kind === 'enableWardrobe' && r.soulId) return [['Open Wardrobe','/so/soul/' + r.soulId + '/wardrobe'],['View same Soul','/so/soul/' + r.soulId]]
   if (record.kind === 'activateWardrobeMaker' && r.makerId) return [['Open Item Studio','/ac/items/' + r.makerId + '/v' + r.version],['View same Soul','/so/soul/' + r.soulId],['Return to Wardrobe',record.returnTo]]
   if (r.packId) return [['Open Pack release','/ac/pack/' + r.packId],['Open Packs','/ac/packs/' + record.payload.makerId],['Creator Studio','/ac/studio']]
+  if (record.kind==='makerLifecycle') return [['Manage Maker','/ac/maker/'+r.makerId+'/manage'],['Creator Studio','/ac/studio']]
   if (r.makerId) return [['Open in Player','/ac/player/' + r.makerId + (r.version ? '/v' + r.version : '')],['Manage Maker','/ac/maker/' + r.makerId]]
   if (r.collectionId) return [['View Collection','/so/collection/' + r.collectionId],['My Souls','/so/mine/collections'], ...(r.soulId ? [['View member Soul','/so/soul/' + r.soulId]] : [])]
   if (r.soulId) {
@@ -340,7 +341,7 @@ function resultLinks(record, state) {
   if (record.payload.wardrobeIntent && ['delist','buy'].includes(record.kind) && r.assetId) {
     const soul = state.souls.find(s => s.id === r.assetId)
     if (soul && soul.owner === record.actor && soul.price == null) return [
-      [soul.original ? 'Open Wardrobe' : 'Continue wardrobe setup',(soul.original ? '/so/wardrobe/' : '/so/wardrobe-setup/') + soul.id],
+      [soul.original ? 'Open Wardrobe' : 'Continue wardrobe setup',record.payload.fitting ? '/so/soul/'+soul.id+'/wardrobe/'+record.id : (soul.original ? '/so/wardrobe/' : '/so/wardrobe-setup/') + soul.id],
       ['Manage Soul','/so/soul/' + soul.id],['My Souls','/so/mine']]
   }
   if (record.kind === 'buy' && r.delivery === 'soul') return [...packLinks,['Manage Soul','/so/soul/' + r.assetId],['My Souls','/so/mine'],...(r.wardrobeDelivery ? [['Open Wardrobe','/so/wardrobe/' + r.assetId]] : [])]

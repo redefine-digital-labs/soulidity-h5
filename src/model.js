@@ -1,3 +1,4 @@
+import { releaseStatus,transitionMaker } from './maker-lifecycle.js'
 import { issueProductInstance, pinLegacyItemStyles, validSupplyCap } from './item-issuance.js'
 import { mintOffer, mintOfferIssue } from './mint-offer.js'
 import { canAuthorSlot, slotCatalogData } from './slot-spec.js'
@@ -450,6 +451,9 @@ function commitPhase(s, r, step) {
   spend(s, actor, step.amount)
   switch (step.action) {
     case 'fee': return
+    case 'makerLifecycle': {
+      transitionMaker(s,p,actor);r.results.makerId=p.makerId;r.results.version=p.version;return
+    }
     case 'publishMaker': {
       const m = s.makers.find(x => x.id === p.makerId && x.owner === actor)
       if (!m || m.versions.length !== p.priorVersion) throw new Error('The Maker version changed.')
@@ -458,7 +462,10 @@ function commitPhase(s, r, step) {
       const errors = definitionErrors(p.data)
       if (selectionExcluded(p.data,starterSelection(p.data.parts))) throw new Error('The default selection conflicts with a Maker exclusion rule.')
       if (errors.length) throw new Error(errors[0])
-      m.versions.push({ number: m.versions.length + 1, data: p.data, at: new Date().toISOString() })
+      const predecessor=m.versions.at(-1)
+      if(predecessor && (releaseStatus(m,predecessor.number)!=='Archived' || m.successorOf!==predecessor.number))throw Error('Archive the predecessor and create a next version draft before publishing.')
+      delete m.successorOf
+      m.versions.push({ number: m.versions.length + 1, lifecycle:'Active', data: p.data, at: new Date().toISOString() })
       m.status = 'Published'
       syncMakerWardrobeDraft(m)
       r.results.makerId = m.id
@@ -482,13 +489,21 @@ function commitPhase(s, r, step) {
       const soul = ownerAsset(s,'soul',p.id)
       verifyOwner(soul,actor)
       if (soul.epoch !== p.epoch || soul.price !== null || soul.original) throw new Error('This Soul is listed, transferred or already has a wardrobe.')
+      const outfit = starterSelection(p.data.parts)
+      for (const [key,item] of Object.entries(p.initialOutfit || {})) {
+        const part = p.data.parts.find(p=>p.key===key)
+        if (!part || !isSlot(part,p.data) || !part.items.some(i=>i.id===item && i.styles.some(publicStyle))) throw Error('Choose an included style for this slot.')
+        outfit[key]=item
+      }
+      if (selectionExcluded(p.data,outfit)) throw Error('This outfit conflicts with a wardrobe rule.')
       bindWardrobe(s,soul,p.data,actor)
+      soul.equipment=outfit
       r.results.soulId = soul.id
       return
     }
     case 'publishPack': {
       const m = makerRelease(s,p.makerId,p.makerVersion)
-      if (!m || m.maker.status !== 'Published') throw new Error('Publish the source Maker before publishing its Pack.')
+      if (!m || releaseStatus(m.maker,p.makerVersion)!=='Active') throw new Error('Publish an active Maker release before publishing its Pack.')
       if (!m.data.composable) throw new Error('This Maker release uses fixed appearance.')
       const eligibleSlots = m.data.parts.filter(part => isSlot(part,m.data)).map(part => part.key)
       const reservation = p.reservationKey && m.data.packSlotReservations?.find(part => part.key === p.reservationKey)
@@ -599,8 +614,7 @@ function commitPhase(s, r, step) {
     }
     case 'makerAccess': {
       const target = makerRelease(s,p.makerId,p.version)
-      const heldSoul = s.souls.some(soul => soul.owner === actor && sourceMatches({makerId:p.makerId,makerVersion:p.version},soul))
-      if (!target || target.maker.status !== 'Published' && !(target.maker.status === 'Unlisted' && heldSoul)
+      if (!target || releaseStatus(target.maker,p.version)!=='Active'
         || Number(target.data.accessFee) !== step.amount || step.amount <= 0) throw new Error('The Maker release or access quote changed.')
       const key = actor + '/' + p.makerId + '/' + p.version
       if (s.entitlements[key]) throw new Error('This wallet already has Maker access.')
@@ -609,12 +623,13 @@ function commitPhase(s, r, step) {
       return
     }
     case 'createSoul': {
+      if (r.kind==='complete' && releaseStatus(s.makers.find(m=>m.id===p.makerId),p.makerVersion)!=='Active') throw Error('The exact Maker release is unavailable for Complete.')
       if (r.kind === 'complete' && includesPaidPack(s,p)) {
         throw new Error('Complete the Soul first, then buy a paid Pack for that exact Soul.')
       }
       if (r.kind === 'complete' && p.packQuote) {
         const target = makerRelease(s,p.makerId,p.makerVersion)
-        if (!target || target.maker.status !== 'Published') throw new Error('The exact Maker release is unavailable for Complete.')
+        if (!target || releaseStatus(target.maker,p.makerVersion)!=='Active') throw new Error('The exact Maker release is unavailable for Complete.')
         if (!makerAccess(s,actor,p.makerId,p.makerVersion)) throw new Error('Acquire access to this exact Maker release before completing.')
         const selections = p.selections || p.look
         if (selectionExcluded(target.data,selections)) throw new Error('The selection conflicts with a Maker exclusion rule.')

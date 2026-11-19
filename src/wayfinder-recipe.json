@@ -1,0 +1,186 @@
+[
+  {
+    "key": "base",
+    "name": "Background",
+    "slot": false,
+    "defaultItem": "background-0",
+    "items": [
+      [
+        "background-0",
+        "Common(Emerald Matrix)"
+      ]
+    ]
+  },
+  {
+    "key": "body",
+    "name": "Body",
+    "slot": true,
+    "defaultItem": "body-4",
+    "items": [
+      [
+        "body-0",
+        "Abyss Empress"
+      ],
+      [
+        "body-1",
+        "Chrome Paladin"
+      ],
+      [
+        "body-2",
+        "Crimson Circuit"
+      ],
+      [
+        "body-3",
+        "Ember Operative"
+      ],
+      [
+        "body-4",
+        "Frost Valkyrie"
+      ],
+      [
+        "body-5",
+        "Solar Monarch"
+      ]
+    ]
+  },
+  {
+    "key": "face",
+    "name": "Face",
+    "slot": false,
+    "defaultItem": "face-0",
+    "items": [
+      [
+        "face-0",
+        "Nova Charm"
+      ]
+    ]
+  },
+  {
+    "key": "mouth",
+    "name": "Mouth",
+    "slot": true,
+    "defaultItem": "mouth-1",
+    "items": [
+      [
+        "mouth-0",
+        "Blush Lips"
+      ],
+      [
+        "mouth-1",
+        "Gentle Smile"
+      ],
+      [
+        "mouth-2",
+        "Joyful Laugh"
+      ],
+      [
+        "mouth-3",
+        "Playful Pout"
+      ],
+      [
+        "mouth-4",
+        "Rosy Lips"
+      ],
+      [
+        "mouth-5",
+        "Sweet Cheer"
+      ]
+    ]
+  },
+  {
+    "key": "eye",
+    "name": "Eyes",
+    "slot": true,
+    "defaultItem": "eye-2",
+    "items": [
+      [
+        "eye-0",
+        "Amber Shine"
+      ],
+      [
+        "eye-1",
+        "Amethyst Blink"
+      ],
+      [
+        "eye-2",
+        "Azure Whisper"
+      ],
+      [
+        "eye-3",
+        "Forest Glint"
+      ],
+      [
+        "eye-4",
+        "Rose Gleam"
+      ],
+      [
+        "eye-5",
+        "Scarlet Bloom"
+      ]
+    ]
+  },
+  {
+    "key": "hair",
+    "name": "Hair",
+    "slot": true,
+    "defaultItem": "hair-0",
+    "items": [
+      [
+        "hair-0",
+        "Candy Split"
+      ],
+      [
+        "hair-1",
+        "Golden Flame"
+      ],
+      [
+        "hair-2",
+        "Ice Feather"
+      ],
+      [
+        "hair-3",
+        "Lime Aurora"
+      ],
+      [
+        "hair-4",
+        "Mystic Curls"
+      ],
+      [
+        "hair-5",
+        "Sakura Flare"
+      ]
+    ]
+  },
+  {
+    "key": "gear",
+    "name": "Gear",
+    "slot": true,
+    "defaultItem": "gear-4",
+    "items": [
+      [
+        "gear-0",
+        "Crimson Visor"
+      ],
+      [
+        "gear-1",
+        "Echo Spiral"
+      ],
+      [
+        "gear-2",
+        "Ember Crest Helm"
+      ],
+      [
+        "gear-3",
+        "Nova Shell Armor"
+      ],
+      [
+        "gear-4",
+        "Shadow Veil"
+      ],
+      [
+        "gear-5",
+        "Siren Lens"
+      ]
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import { releaseStatus } from './maker-lifecycle.js'
 import { capacityOf, isSlot, makerRelease, partOf, publicStyle } from './equipment.js'
 
 export function slotPath(makerId, version, partKey) {
@@ -20,7 +21,7 @@ export function canAuthorSlot(state, maker, version, partKey) {
   const data = slotCatalogData(state,maker,version)
   const part = data && partOf(data, partKey)
   if (!data?.composable || !part || !isSlot(part,data)) return false
-  if (maker.status === 'Published') return true
+  if (releaseStatus(maker,version) === 'Active') return true
   if (maker.status !== 'Private source') return false
   return maker.sharedSlots?.[version]?.includes(partKey) || state.connected && state.souls.some(s =>
     s.owner === state.role && s.makerId === maker.id && s.makerVersion === version)
