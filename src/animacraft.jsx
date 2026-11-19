@@ -16,6 +16,17 @@ import { MakerParts, ThumbnailChoice, itemThumbnail, partThumbnail } from './mak
 import { canAuthorSlot, slotPath } from './slot-spec'
 import { renderMakerEditorShell } from './vendor/maker-editor-shell'
 
+function ReleaseWardrobeSummary({data,version}) {
+  const slots=hasDeclaredSlots(data) ? data.parts.filter(part=>part.wardrobeMode==='SLOT') : []
+  const fixed=data.parts.filter(part=>!slots.includes(part))
+  const rows=[['Fixed artwork',fixed.map(part=>part.name).join(', ') || 'None'],
+    ['Equipment slots',slots.map(part=>part.name+(part.capacity>1 ? ' × '+part.capacity : '')).join(', ') || 'None']]
+  return <section className="stack compact" aria-label="Release wardrobe declaration">
+    <h3>Wardrobe · V{version}</h3><Meta rows={rows}/>
+    <p className="muted">{slots.length ? 'Souls minted from this version can change equipment in the listed slots.' :
+      'This version issues fixed-appearance Souls. Their holders cannot enable slots later.'}</p>
+  </section>
+}
 export function MakerLibrary() {
   const app = useApp()
   const [dialog, setDialog] = useState('')
@@ -328,6 +339,7 @@ export function MakerEditor({ id }) {
       }}>Delete Part</Button></FormActions>
     </Modal>}
     {dialog === 'preflight' && <Modal title="Publish preflight" label="CREATOR STUDIO" onClose={() => setDialog('')}>
+      <ReleaseWardrobeSummary data={d} version={m.versions.length+1}/>
       {d.composable && !wardrobeLocked && <Notice variant="warning">Publishing this composable version permanently enables Wardrobe for the Maker. Later releases can change the configuration for new Souls.</Notice>}
       <div className="list">{preflight.map(([label,ok]) => <div className="inline-item" key={label}><span>{label}</span><Badge color={ok ? 'success' : 'danger'}>{ok ? 'Ready' : 'Needs attention'}</Badge></div>)}</div>
       {makerChanged && <Notice variant="warning">The Maker draft changed in another tab. Close and review the current draft.</Notice>}
@@ -810,7 +822,7 @@ export function Player({ id, pinned, initialPack, targetId }) {
     {modal === 'export' && app.state.connected && <Modal title="Final OC preview" label="PLAYER EXPORT" wide onClose={() => setModal('')}>
       <div className="split export-preview"><Composition look={look} {...renderOpts} /><div className="stack">
         <h3>{session.profile.name || 'Untitled OC'}</h3><Meta rows={[[ 'Maker',id ],['License',d.license],['Maker completion fee',currency(d.completeFee)],...(packQuote.length ? [['Pack completion fees',currency(packFee)]] : []),['Format','PNG + recipe JSON']]} />
-        <p>{hasDeclaredSlots(d) ? 'This Soul inherits the equipment slots declared in this Maker release.' : 'This Maker release has fixed artwork. The Soul cannot open equipment slots later.'}</p>
+        <ReleaseWardrobeSummary data={d} version={version.number}/>
         {offer.gift && <Notice>Mint includes one transferable Item with Style: {offer.product?.name} · {offer.style?.name}. It starts in this Soul’s wardrobe and can be returned to your wallet.</Notice>}
         {offer.issue && <Notice variant="warning">{offer.issue}</Notice>}
         <Field label="Export size" value={session.exportSize} options={['Standard size','Original size']} onChange={v => set(s => { s.exportSize = v })} />
