@@ -4,7 +4,7 @@ import { mintOffer, mintOfferIssue } from './mint-offer.js'
 import { canAuthorSlot, slotCatalogData } from './slot-spec.js'
 import { packGiftIssue, packGiftProduct, packGiftReceipt } from './pack-contents.js'
 import { soulSaleSnapshot } from './soul-sale-snapshot.js'
-import { definitionErrors, equipmentSlots, isSlot, isPaidPack, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, packUsableOnSoul, partOf, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeDefinition } from './equipment.js'
+import { hasDeclaredSlots, definitionErrors, equipmentSlots, isSlot, isPaidPack, itemCompatibility, legacyRevocationIssue, makerAccess, makerRelease, makerWardrobeLocked, packCompletionQuote, packDraftErrors, packIdFor, packItemKey, packOwned, packStyles, packUsableOnSoul, partOf, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches, starterSelection, syncMakerWardrobeDraft, wardrobeSetupPolicy, wardrobeDefinition } from './equipment.js'
 import { ocSamples } from './samples.js'
 
 export const STORAGE_KEY = 'ac-so-journey-v1'
@@ -232,6 +232,15 @@ function tradeDeliveryIssue(state,asset,p) {
 
 export function requestQuoteIssue(state, { kind,payload:p,actor }) {
   if (retiredApproval(kind)) return retiredApprovalMessage
+  if (kind === 'enableWardrobe') {
+    const soul = ownerAsset(state,'soul',p.id)
+    if (!soul || soul.owner !== actor || soul.epoch !== p.epoch || soul.price != null || soul.original)
+      return 'Wardrobe setup requires the current holder and an unlisted Soul without a wardrobe.'
+    const policy = wardrobeSetupPolicy(state,soul)
+    if (policy.mode === 'release' && (!p.useRelease || p.data || p.initialOutfit)) return policy.message
+    if (policy.mode === 'upload' && (!p.data || p.useRelease)) return 'Supply aligned artwork for this uploaded Soul.'
+    if (!['release','upload'].includes(policy.mode)) return policy.message
+  }
   if (kind === 'buy') {
     const a = ownerAsset(state,p.type,p.id)
     if (!a || a.owner === actor || a.owner !== p.seller || a.price == null || a.price !== p.price || a.marketRev !== p.marketRev) return 'Listing changed. Open a fresh quote.'
@@ -302,7 +311,7 @@ export function makeRequest(s, { key, kind, title, payload, phases, returnTo }) 
   }
   assertNoUnknownEquipmentConflict(s,{ kind,payload })
   if (kind === 'publishMaker') verifyMakerFees(payload.data)
-  if (kind === 'packAccess' || kind === 'complete') {
+  if (['packAccess','complete','enableWardrobe'].includes(kind)) {
     const issue = requestQuoteIssue(s,{ kind,payload,actor:s.role })
     if (issue) throw new Error(issue)
   }
@@ -447,6 +456,10 @@ function commitPhase(s, r, step) {
   upgradeState(s)
   const p = r.payload
   const actor = r.actor
+  if (r.kind === 'enableWardrobe' || step.action === 'enableWardrobe') {
+    const issue = requestQuoteIssue(s,{kind:'enableWardrobe',payload:p,actor})
+    if (issue) throw Error(issue)
+  }
   if (r.kind === 'publishMaker') verifyMakerFees(p.data)
   spend(s, actor, step.amount)
   switch (step.action) {
@@ -489,6 +502,16 @@ function commitPhase(s, r, step) {
       const soul = ownerAsset(s,'soul',p.id)
       verifyOwner(soul,actor)
       if (soul.epoch !== p.epoch || soul.price !== null || soul.original) throw new Error('This Soul is listed, transferred or already has a wardrobe.')
+      if (p.useRelease) {
+        const data = makerRelease(s,soul.makerId,soul.makerVersion).data
+        const definition = {...wardrobeDefinition(data),explicitEquipment:true}
+        const look = {...starterSelection(data.parts),...soul.selections}
+        if (selectionExcluded(data,look)) throw Error('The saved outfit conflicts with its Maker release.')
+        Object.assign(soul,{original:clone(look),equipment:look,tracks:clone(data.parts),wardrobeDefinition:clone(definition)})
+        soul.revision++
+        r.results.soulId = soul.id
+        return
+      }
       const outfit = starterSelection(p.data.parts)
       for (const [key,item] of Object.entries(p.initialOutfit || {})) {
         const part = p.data.parts.find(p=>p.key===key)
@@ -647,7 +670,14 @@ function commitPhase(s, r, step) {
           credit(s,'protocol',split.protocol)
         }
       }
-      r.results.soulId = appendSoul(s, p, actor)
+      let issuance = p
+      if (r.kind === 'complete') {
+        const data = p.makerVersion && makerRelease(s,p.makerId,p.makerVersion)?.data
+        if (!data || p.uploadedWardrobe) throw Error('Mint requires the bound Maker release definition.')
+        issuance = {...p,origin:'Animacraft',wardrobeSource:null,look:hasDeclaredSlots(data) ? p.look : null,
+          tracks:data.parts,wardrobeDefinition:{...wardrobeDefinition(data),explicitEquipment:true}}
+      }
+      r.results.soulId = appendSoul(s,issuance,actor)
       if (r.kind === 'complete') {
         const offer = mintOffer(s,p.makerId,p.makerVersion)
         const issue = mintOfferIssue(offer,p)

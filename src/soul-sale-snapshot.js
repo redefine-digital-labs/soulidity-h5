@@ -1,5 +1,5 @@
 import { packGiftReceipt } from './pack-contents.js'
-import { equipmentSlots, packIdFor, packStyles } from './equipment.js'
+import { wardrobeSetupPolicy, equipmentSlots, packIdFor, packStyles } from './equipment.js'
 
 export function soulAppearance(state,soul,outfit) {
   const look=outfit?.look || soul.equipment
@@ -50,6 +50,7 @@ export function soulSaleSnapshot(state, soul) {
   const displayItem = item => ({ id:item.id,name:item.name,cover:item.cover || item.styles?.[0]?.asset || null })
   return {
     id:soul.id,name:soul.name,cover:soul.cover,ocId:soul.ocId,makerId:soul.makerId,makerVersion:soul.makerVersion,
+    ...(!soul.original ? {slotPolicy:wardrobeSetupPolicy(state,soul).message} : {}),
     appearance:soulAppearance(state,soul),
     worn,
     items:state.items.filter(item => item.wardrobeSoulId === soul.id).map(item => ({

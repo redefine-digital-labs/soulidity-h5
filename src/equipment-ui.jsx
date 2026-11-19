@@ -7,7 +7,7 @@ import { packGiftDetail, packGiftIssue, packGiftReceipt } from './pack-contents'
 import { ArrowRight, Box, Layers, Package, Plus } from 'lucide-react'
 import wayfinderRecipe from './wayfinder-recipe.json'
 import { activeRequest, currency, ownerAsset, phase, roles, splitPrice } from './model'
-import { equipmentSlots, definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packPlayerPath, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
+import { wardrobeSetupPolicy, equipmentSlots, definitionErrors, heldPackPass, isPaidPack, isSlot, legacyRevocationIssue, makerRelease, packOwned, packPlayerPath, packStyles, soulPackIssue, soulPackPass, publicStyle, starterSelection } from './equipment'
 import { download, getFile, readLayer } from './files'
 import { canAuthorSlot, slotCatalogData, slotPath } from './slot-spec'
 import { Art, Back, Badge, Button, CheckField, Composition, Field, FileField, FormActions, Link, Meta, Modal, Notice, PageTitle, Row, Tile, useApp } from './ui'
@@ -122,9 +122,13 @@ export function LayerSetup({ value, onChange, allowSample = false, originalCover
     </>}
   </div>
 }
+export function WardrobePolicyNotice({policy}) {
+  return <section className="stack"><p>{policy.message}</p><Row><Button variant="outline" to="/ac/studio">Create a new Soul in Animacraft</Button></Row></section>
+}
 export function WardrobeSetup({ id }) {
   const app = useApp()
   const soul = ownerAsset(app.state,'soul',id)
+  const policy = wardrobeSetupPolicy(app.state,soul)
   const can = soul && app.state.connected && soul.owner === app.state.role
   const key = 'wardrobe-setup/' + id
   const draftKey = app.state.role + '/' + key
@@ -134,10 +138,14 @@ export function WardrobeSetup({ id }) {
   if (!soul) return <main className="wrap narrow"><Notice>Soul unavailable.</Notice><Button to="/so/mine">My Souls</Button></main>
   return <main className="wrap narrow">
     <Back to={'/so/soul/' + id}>Soul details</Back>
-    <PageTitle title="Set up wardrobe" label="SOULIDITY · UPLOADED ARTWORK" subtitle={soul.name + ' · ' + soul.id} />
-    {!can ? <Notice>Connect the current owner's wallet to configure the wardrobe. <button className="text-button" onClick={app.wallet}>Switch demo wallet</button></Notice>
+    <PageTitle title={policy.mode==='fixed' ? 'Fixed appearance' : policy.mode==='unknown' ? 'Slot declaration unavailable' : 'Set up wardrobe'} label={policy.mode==='upload' ? 'SOULIDITY · UPLOADED ARTWORK' : 'SOULIDITY · SLOT DECLARATION'} subtitle={soul.name + ' · ' + soul.id} />
+    {['fixed','unknown'].includes(policy.mode) ? <WardrobePolicyNotice policy={policy}/> : !can ? <Notice>Connect the current owner's wallet to configure the wardrobe. <button className="text-button" onClick={app.wallet}>Switch demo wallet</button></Notice>
       : soul.original ? <Notice variant="success">This Soul has a wardrobe. <Link to={'/so/wardrobe/' + id}>{soul.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Link></Notice>
 
+      : policy.mode==='release' ? <section className="panel stack"><p>{policy.message}</p>
+        <Meta rows={[[ 'Equipment slots',makerRelease(app.state,soul.makerId,soul.makerVersion).data.parts.filter(p=>p.wardrobeMode==='SLOT').map(p=>p.name).join(', ') ]]}/>
+        {soul.price!=null ? <TradeActions type="soul" asset={soul} wardrobeIntent/> : pending ? <Button to={'/request/'+pending.id}>Resume wardrobe setup</Button>
+          : <Button onClick={()=>app.request({key,kind:'enableWardrobe',title:'Enable declared slots',payload:{id,epoch:soul.epoch,useRelease:true},phases:[phase('Permanently enable declared slots',.06,'enableWardrobe')]})}>Review declared slots</Button>}</section>
       : <>
         <Notice>{soul.price != null ? 'Prepare your layers while listed. Your listing stays exactly as offered until you delist and confirm setup.' : 'Choose the Parts that accept Items. Confirming permanently opens this Soul’s wardrobe.'}</Notice>
         <section className="panel stack">
@@ -147,7 +155,7 @@ export function WardrobeSetup({ id }) {
             {soul.price != null ? <TradeActions type="soul" asset={soul} wardrobeIntent/> : pending ? <Button to={'/request/' + pending.id}>Resume wardrobe setup</Button> : <Button disabled={!layeredReady(value)} onClick={() => setReview(true)}>Review wardrobe setup</Button>}
           </FormActions></section>
       </>}
-    {review && can && soul.price == null && !soul.original && <Modal title="Review uploaded wardrobe" label="SAME SOUL" onClose={() => setReview(false)}>
+    {review && can && policy.mode==='upload' && soul.price == null && !soul.original && <Modal title="Review uploaded wardrobe" label="SAME SOUL" onClose={() => setReview(false)}>
       <Notice variant="warning">Once confirmed, Wardrobe stays enabled for this Soul. The owner can change or remove equipment at any time while it is unlisted.</Notice>
       <Meta rows={[[ 'Soul ID',soul.id ],['Original cover','Retained'],['Canvas',value.width + ' × ' + value.height],['Equipment Parts',value.parts.filter(p => isSlot(p,value)).map(p => p.name).join(', ')] ]}/>
       <FormActions onBack={() => setReview(false)}><Button onClick={() => app.request({key,kind:'enableWardrobe',title:'Set up wardrobe',

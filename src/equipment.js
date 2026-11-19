@@ -45,6 +45,24 @@ export function makerRelease(state,id,version) {
   const release = version ? maker?.versions.find(v => v.number === version) : maker?.versions.at(-1)
   return release && { maker,release,data:release.data }
 }
+export function hasDeclaredSlots(data) {
+  return data?.composable === true && data.parts?.some(part => part.wardrobeMode === 'SLOT')
+}
+// A mint is bound to one release. A missing version must never resolve to the latest draft.
+export function wardrobeSetupPolicy(state,soul) {
+  if (soul?.original) return {mode:'enabled',message:'Wardrobe is permanently enabled.'}
+  if (!soul?.makerId && ['Direct create','Import','Collection member','Personal Join'].includes(soul?.origin))
+    return {mode:'upload',message:'The current holder can permanently enable slots on this Soul using aligned artwork.'}
+  const data = soul?.makerId && Number.isInteger(soul.makerVersion) && soul.makerVersion > 0
+    && makerRelease(state,soul.makerId,soul.makerVersion)?.data
+  if (!data || typeof data.composable !== 'boolean' || !Array.isArray(data.parts)
+    || data.composable && !data.parts.some(part => ['FIXED','SLOT'].includes(part.wardrobeMode)))
+    return {mode:'unknown',message:'No verified slot declaration is available for this Soul. You can create a separate Soul in Animacraft.'}
+  const release = soul.makerId + ' · V' + soul.makerVersion
+  if (!hasDeclaredSlots(data))
+    return {mode:'fixed',message:release + ' declares no equipment slots for this Soul. To dress a new version, create a separate Soul in Animacraft.'}
+  return {mode:'release',message:'This Soul can use only the slots declared by ' + release + '.'}
+}
 export const makerWardrobeLocked = maker => !!maker.versions.some(v => v.data.composable)
 export function syncMakerWardrobeDraft(maker) {
   if (maker.draft.composable || !makerWardrobeLocked(maker)) return

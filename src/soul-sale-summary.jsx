@@ -64,7 +64,7 @@ export function SoulSaleSummary({ presentation, name, price, split, seller, deli
       </div>
     </div>
     {delivery ? <DeliveryInventory delivery={delivery} presentation={presentation} historical={historical}/>
-      : <><p>This Soul keeps its original portrait. Open Manage to set up a wardrobe after purchase.</p>
+      : <><p>{presentation?.slotPolicy || 'This sale includes the Soul with its original portrait. View Soul details for its slot policy.'}</p>
         {presentation && <details className="preview-detail sale-object-details"><summary>Object details</summary>
           <Meta rows={[[ 'Soul ID',presentation.id ],['OC ID',presentation.ocId],['Wardrobe','Not enabled']]}/>
         </details>}</>}

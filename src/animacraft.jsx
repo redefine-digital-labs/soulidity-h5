@@ -1,3 +1,4 @@
+import { hasDeclaredSlots } from './equipment'
 import { MakerManage } from './maker-manage'
 import { releaseStatus } from './maker-lifecycle'
 import { mintOffer } from './mint-offer.js'
@@ -750,7 +751,7 @@ export function Player({ id, pinned, initialPack, targetId }) {
       const draft = {
         ...session.profile, mintOfferRev:offer.revision, mintGift:offer.gift, origin: 'Animacraft', makerId: id, makerVersion: session.version, cover,
         creator: app.state.role, sourceCreator: m.owner, royalty: d.royalty, sourceRoyalty: d.sourceRoyalty,
-        look: d.composable ? look : null, selections:look, styleRefs: session.styles, tint, tracks:d.parts, wardrobeDefinition:wardrobeDefinition(d), attachedPacks:[...new Set(usedPacks)], packQuote, packFee, persona: session.persona, memory: session.memory,
+        look: hasDeclaredSlots(d) ? look : null, selections:look, styleRefs: session.styles, tint, tracks:d.parts, wardrobeDefinition:wardrobeDefinition(d), attachedPacks:[...new Set(usedPacks)], packQuote, packFee, persona: session.persona, memory: session.memory,
         completeFee: +d.completeFee, exportMode: session.exportSize,
       }
       app.request({ key: completeKey, kind: 'complete', title: 'Player Complete', payload: draft,
@@ -809,7 +810,7 @@ export function Player({ id, pinned, initialPack, targetId }) {
     {modal === 'export' && app.state.connected && <Modal title="Final OC preview" label="PLAYER EXPORT" wide onClose={() => setModal('')}>
       <div className="split export-preview"><Composition look={look} {...renderOpts} /><div className="stack">
         <h3>{session.profile.name || 'Untitled OC'}</h3><Meta rows={[[ 'Maker',id ],['License',d.license],['Maker completion fee',currency(d.completeFee)],...(packQuote.length ? [['Pack completion fees',currency(packFee)]] : []),['Format','PNG + recipe JSON']]} />
-        <p>Your selected Maker appearance stays with this Soul. Included styles can be changed in its wardrobe.</p>
+        <p>{hasDeclaredSlots(d) ? 'This Soul inherits the equipment slots declared in this Maker release.' : 'This Maker release has fixed artwork. The Soul cannot open equipment slots later.'}</p>
         {offer.gift && <Notice>Mint includes one transferable Item with Style: {offer.product?.name} · {offer.style?.name}. It starts in this Soul’s wardrobe and can be returned to your wallet.</Notice>}
         {offer.issue && <Notice variant="warning">{offer.issue}</Notice>}
         <Field label="Export size" value={session.exportSize} options={['Standard size','Original size']} onChange={v => set(s => { s.exportSize = v })} />

@@ -33,7 +33,7 @@ export function SoulSellerSummary({ presentation, delivery, name, seller, histor
         <p className="muted">Seller · {roles[seller]?.name || seller}</p></div>
     </div>
     {delivery ? <DeliveryInventory delivery={delivery} presentation={presentation} seller>{children}</DeliveryInventory>
-      : <>{children}<p>The Soul and its original portrait are included. Its new holder can set up a wardrobe after purchase.</p>
+      : <>{children}<p>{presentation?.slotPolicy || 'This sale includes the Soul with its original portrait. View Soul details for its slot policy.'}</p>
         {presentation && <details className="preview-detail"><summary>Object details</summary><Meta rows={[
           ['Soul ID',presentation.id], ['OC ID',presentation.ocId], ['Wardrobe','Not enabled'],
         ]}/></details>}</>}

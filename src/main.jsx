@@ -1,3 +1,4 @@
+import { wardrobeSetupPolicy } from './equipment'
 import { SlotDirectory } from './slot-directory'
 import { SoulSaleSummary } from './soul-sale-summary'
 import { SoulSellerSummary, SoulSellerCosts } from './soul-sale-seller'
@@ -340,7 +341,7 @@ function resultLinks(record, state) {
   }
   if (record.payload.wardrobeIntent && ['delist','buy'].includes(record.kind) && r.assetId) {
     const soul = state.souls.find(s => s.id === r.assetId)
-    if (soul && soul.owner === record.actor && soul.price == null) return [
+    if (soul && soul.owner === record.actor && soul.price == null && ['enabled','upload','release'].includes(wardrobeSetupPolicy(state,soul).mode)) return [
       [soul.original ? 'Open Wardrobe' : 'Continue wardrobe setup',record.payload.fitting ? '/so/soul/'+soul.id+'/wardrobe/'+record.id : (soul.original ? '/so/wardrobe/' : '/so/wardrobe-setup/') + soul.id],
       ['Manage Soul','/so/soul/' + soul.id],['My Souls','/so/mine']]
   }

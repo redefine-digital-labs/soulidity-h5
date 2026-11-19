@@ -14,11 +14,11 @@ import { EquipmentBoard } from './equipment-board'
 import { workshopPath } from './item-start'
 import { adoptSlot, publicSlotSpecs, referenceStyle, shareSlot, slotPath } from './slot-spec'
 import { RecoveryBackup } from './main'
-import { requestMakerAccess, wayfinderLayers } from './equipment-ui'
+import { requestMakerAccess, WardrobePolicyNotice, wayfinderLayers } from './equipment-ui'
 import { soulAppearance } from './soul-sale-snapshot'
 import { releaseStatus } from './maker-lifecycle'
 import { packGiftReceipt } from './pack-contents'
-import { isSlot, starterSelection, equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, packPlayerPath, slotItemPartMatches, packStyles, packUsableOnSoul, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches } from './equipment'
+import { wardrobeSetupPolicy, isSlot, starterSelection, equipmentSlots, externalPlacementIssue, heldPackPass, isPaidPack, itemCompatibility, makerAccess, makerRelease, packIdFor, packItemKey, packOwned, packPlayerPath, slotItemPartMatches, packStyles, packUsableOnSoul, publicStyle, selectionExcluded, soulPackCompatible, soulPackPass, sourceMatches } from './equipment'
 
 function Tabs({ values, active, onChange }) {
   return <TabStrip className="product-tabs" tabs={values.map(([id,label]) => ({ id,label }))} activeId={active} onChange={onChange} />
@@ -88,6 +88,7 @@ function PortfolioRow({ asset, artwork, summary, status, actions, note }) {
 }
 
 function SoulHolding({ soul }) {
+  const policy = wardrobeSetupPolicy(useApp().state,soul)
   const listed = soul.price != null
   const detail = assetRoute('soul',soul.id)
   return <PortfolioRow asset={soul} artwork={<SoulPortrait soul={soul}/>} summary={soul.origin}
@@ -96,7 +97,7 @@ function SoulHolding({ soul }) {
       <Button size="sm" variant="outline" to={detail}>Manage</Button>
       <Button size="sm" variant="outline" to={detail + (listed ? '/listing' : '/sell')}>{listed ? 'Manage listing' : 'Sell'}</Button>
     </>}
-    note={listed && (soul.original ? 'Equipment is read-only while listed. Delist in Manage listing to edit.' : 'Delist in Manage listing to set up Wardrobe.')}/>
+    note={listed && (soul.original ? 'Equipment is read-only while listed. Delist in Manage listing to edit.' : ['fixed','unknown'].includes(policy.mode) ? policy.message : 'Delist in Manage listing to set up Wardrobe.')}/>
 }
 
 function CollectionHoldings({ collections, role }) {
@@ -297,6 +298,10 @@ export function SoulDetail({ id, section, packId }) {
     if (!panel.querySelector('dialog[open]')) panel.focus({preventScroll:true})
   },[id,section,tradeEntry,owner])
   if (!s) return <main className="wrap"><Notice>Soul unavailable. Check the original receipt or open My Souls.</Notice><Button to="/so/mine">My Souls</Button></main>
+  const policy=wardrobeSetupPolicy(app.state,s)
+  const setupAllowed=['release','upload'].includes(policy.mode)
+  const closed=['fixed','unknown'].includes(policy.mode)
+  const wardrobeStatus=closed ? (policy.mode==='fixed' ? 'Fixed appearance' : 'Slots unverified') : 'Wardrobe not enabled'
   const passes=Object.values(s.packPasses || {})
   const canBrowsePacks=owner || s.price!=null
   const tabs=soulTabs.filter(([key])=>key!=='packs' || (canBrowsePacks && (bound || passes.length)))
@@ -308,13 +313,13 @@ export function SoulDetail({ id, section, packId }) {
     <Back to={returnPack ? '/so/market/souls/' + returnPack.id : owner ? '/so/mine' : '/so/market'}>{owner ? 'My Souls' : 'Market'}</Back>
     {returnPack && <Notice>This Soul supports {returnPack.name}. After purchase, continue from the receipt to choose this Soul for the Pack. <Link to={'/so/pack/' + returnPack.id}>Return to Pack</Link></Notice>}
     <section className="panel asset-head"><SoulPortrait soul={s}/>
-      <div className="stack"><Row><Badge color="teal">{s.origin}</Badge><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Wardrobe not enabled'}</Badge>{tab !== 'wardrobe' && s.original && (owner || s.price != null) && showcaseBadge}{s.activeSprite && <Badge color="success">Active Sprite</Badge>}{s.collectionId && <Link className="small-link" to={'/so/collection/' + s.collectionId}>Collection member <ChevronRight size={13}/></Link>}</Row>
+      <div className="stack"><Row><Badge color="teal">{s.origin}</Badge><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : wardrobeStatus}</Badge>{tab !== 'wardrobe' && s.original && (owner || s.price != null) && showcaseBadge}{s.activeSprite && <Badge color="success">Active Sprite</Badge>}{s.collectionId && <Link className="small-link" to={'/so/collection/' + s.collectionId}>Collection member <ChevronRight size={13}/></Link>}</Row>
         <h1>{s.name}</h1><p>{s.description}</p><Meta rows={[[ 'Soul ID',<code data-testid="detail-soul">{s.id}</code> ],['OC ID',s.ocId],['Current owner',roles[s.owner].name]]} />
         <Row>{tab !== 'wardrobe' && s.original && owner && <Button to={'/so/wardrobe/' + s.id}><Layers size={16}/> {s.price == null ? 'Open Wardrobe' : 'View Wardrobe'}</Button>}
-          {tab !== 'wardrobe' && !s.original && owner && s.price === null && <Button to={'/so/wardrobe-setup/' + s.id}><Layers size={16}/> Set up wardrobe</Button>}
+          {tab !== 'wardrobe' && setupAllowed && owner && s.price === null && <Button to={'/so/wardrobe-setup/' + s.id}><Layers size={16}/> Set up wardrobe</Button>}
           {tab !== 'wardrobe' && preview && !owner && <Button variant="outline" to={wardrobePath}><Layers size={16}/> Try on styles</Button>}
           <BookmarkButton id={s.id} type="soul" /></Row>
-        {owner && s.price != null && <p className="muted">{s.original ? 'Equipment is read-only while listed. Delist to edit.' : 'Delist to set up Wardrobe.'}</p>}
+        {owner && s.price != null && <p className="muted">{s.original ? 'Equipment is read-only while listed. Delist to edit.' : closed ? policy.message : 'Delist to set up Wardrobe.'}</p>}
         <div id="soul-trade" ref={tradePanel} tabIndex={tradeEntry ? -1 : undefined} role={tradeEntry ? 'region' : undefined}
           aria-label={tradeEntry ? 'Soul trading' : undefined}>
           {tradeEntry && !owner ? <div className="stack">
@@ -340,9 +345,9 @@ export function SoulDetail({ id, section, packId }) {
         <Row><Button variant="outline" onClick={async () => {
           try { await navigator.clipboard.writeText(s.id); app.flash('Soul ID copied') } catch { app.flash(s.id) }
         }}><Copy size={14}/> Copy Soul ID</Button><Button variant="outline" to="/requests">Content recovery</Button></Row>
-        <div className="panel compact stack"><Row><Layers size={17}/><h3>Wardrobe &amp; equipment</h3><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : 'Wardrobe not enabled'}</Badge></Row>
+        <div className="panel compact stack"><Row><Layers size={17}/><h3>Wardrobe &amp; equipment</h3><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Wardrobe enabled' : wardrobeStatus}</Badge></Row>
           {s.original ? <><p className="muted">{s.wardrobeSource==='Uploaded layers'?'The owner enabled these equipment slots for this uploaded Soul.':'Its Maker release defines the equipment slots.'} Wardrobe stays enabled for the life of this Soul.</p><Link to={wardrobePath}>{owner ? 'Open Wardrobe' : 'View Wardrobe status'}</Link></>
-            : <><p className="muted">The owner can open this Soul’s wardrobe by adding an aligned base and at least one equipment slot. Activation is permanent.</p>
+            : closed ? <WardrobePolicyNotice policy={policy}/> : <><p className="muted">{policy.message}</p>
               {owner ? s.price !== null ? <Button variant="outline" to={wardrobePath}>Preview wardrobe setup</Button> : <Button variant="outline" to={'/so/wardrobe-setup/' + s.id}>Set up equipment layers</Button>
                 : s.price !== null ? <p className="muted">This Soul has no wardrobe. Its new holder can set one up after purchase.</p> : <Button variant="outline" onClick={app.wallet}>Connect current owner</Button>}</>}
         </div>
@@ -362,10 +367,11 @@ export function SoulDetail({ id, section, packId }) {
           <Button variant="outline" to={'/ac/player/'+s.makerId+'/v'+s.makerVersion+'/packs/'+s.id}>Browse compatible Packs</Button>}
       </>}
       {tab === 'wardrobe' && <>
-        <Row><Layers size={19}/><h2>Wardrobe &amp; equipment</h2><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Permanently enabled' : 'Wardrobe not enabled'}</Badge></Row>
-        {s.original && owner ? <WardrobeControls embedded soul={s} initialPack={packId} /> : !s.original && s.id==='SOUL-WAYFINDER'
+        <Row><Layers size={19}/><h2>Wardrobe &amp; equipment</h2><Badge color={s.original ? 'success' : 'muted'}>{s.original ? 'Permanently enabled' : wardrobeStatus}</Badge></Row>
+        {s.original && owner ? <WardrobeControls embedded soul={s} initialPack={packId} /> : !s.original && s.id==='SOUL-WAYFINDER' && policy.mode==='upload'
           ? <WayfinderDressingRoom soul={s} receiptId={packId} />
-          : <>
+          : closed ? <WardrobePolicyNotice policy={policy}/> : <>
+            {setupAllowed && <p>{policy.message}</p>}
             {preview && <ListedWardrobePreview data={preview}/>}
             {s.original && latestVersion > s.makerVersion && <p>This Soul uses its original V{s.makerVersion} equipment slots.</p>}
             {owner && !s.original && <Button to={'/so/wardrobe-setup/'+s.id}>Set up wardrobe</Button>}
@@ -424,6 +430,7 @@ function WayfinderDressingRoom({soul,receiptId}) {
         : <Button onClick={()=>setReview(true)}>Enable wardrobe and wear</Button>
       : <Button onClick={app.wallet}>Connect current owner</Button>
   return <div className="wardrobe-page stack">
+  <p className="muted">Direct upload · The current holder can permanently enable equipment slots on this Soul.</p>
   <InventoryTabs value={inventory} onChange={setInventory} stored={0} wallet={walletItems.length}/>
   {inventory!=='styles' && <section className="panel compact stack" aria-label="Inventory before setup">
     <h3>{inventory==='wallet'?'Your wallet':'Wardrobe storage'}</h3>
@@ -685,11 +692,12 @@ export function Wardrobe({ id, initialPack }) {
   if (!s) return <main className="wrap narrow"><Back to="/so/mine">My Souls</Back><Notice>Soul unavailable.</Notice></main>
   const detail = '/so/soul/' + id
   const owner = app.state.connected && app.state.role === s.owner
+  const policy = wardrobeSetupPolicy(app.state,s)
   if (!owner || !s.original) return <main className="wrap narrow">
     <Back to={detail}>Soul details</Back><PageTitle title="Wardrobe" subtitle={s.name}/>
-    {!owner ? <><Notice>Connect the current owner to view or change equipped appearance.</Notice><Button onClick={app.wallet}>Switch demo wallet</Button></>
+    {['fixed','unknown'].includes(policy.mode) ? <WardrobePolicyNotice policy={policy}/> : !owner ? <><Notice>Connect the current owner to view or change equipped appearance.</Notice><Button onClick={app.wallet}>Switch demo wallet</Button></>
       : s.price != null ? <Button to={detail+'/wardrobe'}>Preview wardrobe setup</Button>
-      : <><Notice>Add aligned source PNGs and choose equipment Slots for this Soul.</Notice><Button to={'/so/wardrobe-setup/' + id}>Set up wardrobe</Button></>}
+      : <><Notice>{policy.message}</Notice><Button to={'/so/wardrobe-setup/' + id}>Set up wardrobe</Button></>}
   </main>
   return <WardrobeControls key={s.id + '/' + s.epoch + '/' + initialPack} soul={s} initialPack={initialPack}/>
 }
