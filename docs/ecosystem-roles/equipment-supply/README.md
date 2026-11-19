@@ -12,6 +12,7 @@
 | 管理已发布 Maker | [TINY V1 管理](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/ac/maker/MAKER-TINY/manage)。选具体版本，Active 可暂停或归档，Paused 可恢复或归档。归档不可逆，停止该版本的新授权和 Mint。已有 Soul 和已解锁资产保留；作者可以用当前工作副本起草下一版，或单独删除本地修改。 |
 | 在 Soul 上直接换装 | [Wayfinder 衣柜](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/soul/SOUL-WAYFINDER/wardrobe)。选身体、嘴、眼睛、头发或装备槽，在原角色上试穿。挂牌暂时锁住保存；撤单或接手后可将所选款式保存到该 Soul。 |
 | 在 Maker 中加载 Pack | [TINY Player 的 Packs](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/ac/player/MAKER-TINY/v1/packs)。选 OC Owner 钱包，可看 Pack 简介、免费试看一个样款，再为持有的兼容 Soul 付款；回执中的 Open Pack Maker、卡片上的 Load Pack 均能打开完整款式与衣柜入口。[Soulidity 市场入口](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/market/packs)沿用同一份 Soul 权益。 |
+| 再玩已买的 Pack | [Soul → Packs](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/soul/SOUL-DEMO-TINY/packs) → Open Pack Maker。一次解锁后可重复进入原版本。挂牌期间可看、可试穿，撤单后才能保存改装。Soul 换手后，新持有人从同一个入口打开；原钱包的付款回执保留，已售 Soul 的权益随之转走。[桌面与手机实测](https://github.com/redefine-digital-labs/soulidity-h5/tree/005f996/docs/item-custody/dressing-room) |
 
 桌面和手机分别使用独立模拟钱包状态重放，包含草稿删除确认、历史版本、试穿还原、付费后的可见性，以及取出赠品后转卖 Soul。[实际截图与重放说明](https://github.com/redefine-digital-labs/soulidity-h5/tree/722f9bc/docs/item-custody/dressing-room)
 
