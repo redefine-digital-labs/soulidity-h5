@@ -1,0 +1,60 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {initialState} from '../src/model.js'
+import {activeEntry,addNote,enterWorld,evaluate,saveWorld,worldById,worldsOf} from '../src/worlds.js'
+
+const form={name:'Archive',story:'Dispatches.',mode:'open',conditions:[]}
+const maker={type:'maker',target:'MAKER-TINY/v1'}, pack={type:'pack',target:'PACK-ARCHIVE'}
+const setup=()=>{
+  const state=initialState(), id=saveWorld(state,'creator',form)
+  state.role='player'
+  const soul=state.souls[0]
+  const selection={id,actor:'player',soulId:soul.id,epoch:0,revision:1}
+  return {state,id,soul,selection}
+}
+test('Existing browser ledgers see all public worlds without mutating state',()=>{
+  const state=initialState()
+  assert.deepEqual(worldsOf(state).map(w=>w.mode),['open','any','all'])
+  assert.equal(state.worlds,undefined)
+})
+test('Maker, collection and Pack attestations are scoped to the selected Soul',()=>{
+  const {state,soul}=setup(), other=state.souls[1]
+  other.packPasses['PACK-ARCHIVE']={};state.entitlements['player/PACK-ARCHIVE']={}
+  assert.deepEqual(evaluate(state,{mode:'all',conditions:[maker,pack]},soul).rows.map(r=>r.match),[true,false])
+  assert.equal(evaluate(state,{mode:'any',conditions:[maker,pack]},soul).eligible,true)
+  assert.equal(evaluate(state,{mode:'all',conditions:[maker,pack]},soul).eligible,false)
+  const privateSource={...soul,origin:'Direct create'}
+  assert.equal(evaluate(state,{mode:'all',conditions:[maker]},privateSource).eligible,false)
+  assert.equal(evaluate(state,{mode:'all',conditions:[{type:'collection',target:'COLL-ARCHIVE'}]},other).eligible,true)
+})
+test('Publishing requires the planner, current revision and a usable rule',()=>{
+  const {state,id}=setup()
+  assert.throws(()=>saveWorld(state,'player',form,id,1))
+  state.role='creator'
+  for(const conditions of [[],[maker,maker],[{type:'pack',target:'UNKNOWN'}]]){
+    assert.throws(()=>saveWorld(state,'creator',{...form,mode:'all',conditions},id,1))
+  }
+  state.collections.push({id:'COLL-B',name:'Second',members:[]})
+  assert.throws(()=>saveWorld(state,'creator',{...form,mode:'all',conditions:[{type:'collection',target:'COLL-ARCHIVE'},{type:'collection',target:'COLL-B'}]},id,1))
+  saveWorld(state,'creator',form,id,1)
+  assert.throws(()=>saveWorld(state,'creator',form,id,1))
+})
+test('Entry rechecks rules, wallet, ownership epoch and duplicate submissions',()=>{
+  const {state,id,soul,selection}=setup()
+  state.role='creator';saveWorld(state,'creator',{...form,mode:'all',conditions:[maker,pack]},id,1)
+  assert.throws(()=>enterWorld(state,selection))
+  state.role='player'
+  assert.throws(()=>enterWorld(state,selection),/rules changed/)
+  selection.revision=2;assert.throws(()=>enterWorld(state,selection),/does not meet/)
+  soul.packPasses['PACK-ARCHIVE']={};enterWorld(state,selection);enterWorld(state,selection)
+  assert.equal(worldById(state,id).entries.length,1)
+  state.role='creator';saveWorld(state,'creator',form,id,2)
+  const w=worldById(state,id);assert.equal(activeEntry(w,soul).revision,2)
+  state.role='buyer';soul.owner='buyer';soul.epoch++
+  assert.equal(activeEntry(w,soul),undefined)
+  assert.throws(()=>addNote(state,{...selection,actor:'buyer'},'stale'))
+  const newSelection={...selection,actor:'buyer',epoch:1,revision:3}
+  assert.throws(()=>addNote(state,newSelection,'before entry'))
+  enterWorld(state,newSelection);addNote(state,newSelection,'Arrived')
+  assert.equal(w.entries.length,2);assert.equal(w.notes[0].owner,'buyer')
+})

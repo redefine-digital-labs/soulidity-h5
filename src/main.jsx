@@ -1,3 +1,4 @@
+import { WorldProjects } from './world-projects'
 import { wardrobeSetupPolicy } from './equipment'
 import { SlotDirectory } from './slot-directory'
 import { SoulSaleSummary } from './soul-sale-summary'
@@ -143,7 +144,7 @@ function App() {
   const so = {
     home: <Home />, market: <Market section={id} packId={extra} />, mine: <MySouls section={id} />, soul: <SoulDetail id={id} section={extra} packId={detail} />,
     wardrobe: <Wardrobe id={id} initialPack={extra} />, 'wardrobe-setup': <WardrobeSetup key={id + '/' + state.role} id={id} />, pack:<PackOffer key={id + extra} id={id} market targetId={extra} />, create: <Creation key={id + '/' + extra} kind={id} target={extra} />,
-    collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: <Resource page="community" />,
+    collection: <CollectionDetail id={id} />, item: <ItemDetail id={id} />, community: id === 'worlds' ? <WorldProjects key={route + state.role} worldId={extra} action={detail}/> : <Resource page="community" />,
     docs: <Resource page="so-docs" />, linked: <Resource page={id} />,
   }
   let content = brand === 'ac' ? ac[view] : brand === 'so' ? so[view] : brand === 'request' ? <RequestPage key={view} record={requestRecord} /> : brand === 'requests' ? <Recovery /> : null
@@ -245,6 +246,7 @@ const resources = {
     ['Desktop & integrations','Use external desktop and integrations entry points.','/so/linked/desktop'],['Journey guide','Walk the local demo paths.','/so/linked/guide'],
   ]],
   community: ['Community','Discover the characters and their creators', [
+    ['World projects','Explore worlds, publish entry rules and join with your Soul.','/so/community/worlds'],
     ['Neon Archive','Browse the TINY Archive Couriers and open a member.','/so/collection/COLL-ARCHIVE'],
     ['Explore Souls','Browse Souls, Collections and Components.','/so/market'],['Social Profile','Read the profile handoff.','/so/linked/profile'],
   ]],
@@ -377,7 +379,7 @@ export function RecoveryBackup({ record }) {
       const same = r => r.id === request.id && r.actor === request.actor && r.createdAt === request.createdAt
       const saved = app.state.requests.find(same)
       if (saved) return app.nav('/request/' + saved.id)
-      const fresh = app.state.seq === 100 && !Object.keys(app.state.drafts).length && !Object.keys(app.state.players).length
+      const fresh = !app.state.worlds && app.state.seq === 100 && !Object.keys(app.state.drafts).length && !Object.keys(app.state.players).length
       if (!fresh || state?.version !== 1 || !Array.isArray(state.requests) || !state.requests.some(same)) throw new Error('Open this backup on the original ledger or include the demo ledger and open it in a fresh browser.')
       setRestoring(data)
     })}>Restore original request</Button>
@@ -386,7 +388,7 @@ export function RecoveryBackup({ record }) {
       <FormActions onBack={() => setRestoring(null)} back="Cancel"><Button disabled={busy} onClick={() => run(async () => {
         await restoreDemoFiles(restoring.files)
         app.update(s => {
-          if (s.seq !== 100 || Object.keys(s.drafts).length || Object.keys(s.players).length) throw new Error('This browser now has demo work. Use a fresh browser profile.')
+          if (s.worlds || s.seq !== 100 || Object.keys(s.drafts).length || Object.keys(s.players).length) throw new Error('This browser now has demo work. Use a fresh browser profile.')
           Object.assign(s,restoring.state,{ role:s.role, connected:true })
         })
         app.nav('/request/' + restoring.request.id)

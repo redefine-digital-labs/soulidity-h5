@@ -1,0 +1,96 @@
+import { idFor } from './model.js'
+import { soulPackPass } from './equipment.js'
+
+export const modes = {open:'Open entry', all:'Match all conditions', any:'Match any condition'}
+export const types = {maker:'Maker release', collection:'Collection membership', pack:'Soul Pack unlock'}
+const seeds = [
+  {id:'NEON-ARCHIVE',name:'Neon Archive',story:'An open meeting place for the couriers, archivists and visitors who keep the Archive alive. Bring your Soul and leave a field note from your travels.',mode:'open',conditions:[]},
+  {id:'COURIER-GUILD',name:'Archive Courier Guild',story:'A dispatch room for Archive Couriers. Enter with a Soul from the founding Maker release or a member of the Archive collection.',mode:'any',conditions:[{type:'maker',target:'MAKER-TINY/v1'},{type:'collection',target:'COLL-ARCHIVE'}]},
+  {id:'NEON-EXPEDITION',name:'Neon Expedition',story:'Expedition crews record their journeys beyond the city grid. Bring your Archive courier and its expedition kit.',mode:'all',conditions:[{type:'maker',target:'MAKER-TINY/v1'},{type:'pack',target:'PACK-ARCHIVE'}]},
+].map(w=>({...w,planner:'creator',revision:1,entries:[],notes:[]}))
+export const worldsOf = state => state.worlds ?? seeds
+export const worldById = (state,id) => worldsOf(state).find(w=>w.id===id)
+function writable(state){return state.worlds ??= structuredClone(seeds)}
+function wallet(state,actor){
+  if (!state.connected || state.role!==actor) throw Error('Reconnect your wallet and review this action.')
+}
+export function catalog(state){
+  return {
+    maker:state.makers.filter(m=>m.status!=='Private source').flatMap(m=>m.versions.map(v=>({id:m.id+'/v'+v.number,name:v.data.name+' · V'+v.number}))),
+    collection:state.collections.map(c=>({id:c.id,name:c.name})),
+    pack:state.packs.map(p=>({id:p.id,name:p.name})),
+  }
+}
+export function ruleLabel(options,c){return options[c.type]?.find(v=>v.id===c.target)?.name || c.target}
+export function evaluate(state,world,soul){
+  const options=catalog(state)
+  const rows=world.conditions.map(c=>{
+    let match=false, actual=''
+    if (soul && c.type==='maker'){
+      const release=soul.makerId+'/v'+soul.makerVersion
+      match=soul.origin==='Animacraft' && c.target===release
+      actual=soul.origin==='Animacraft' ? ruleLabel(options,{type:'maker',target:release}) : soul.origin
+    }
+    if (soul && c.type==='collection'){
+      match=soul.collectionId===c.target
+      actual=soul.collectionId ? ruleLabel(options,{type:'collection',target:soul.collectionId}) : 'No collection'
+    }
+    if (soul && c.type==='pack'){
+      match=!!soulPackPass(soul,c.target)
+      actual=match?'Unlocked on this Soul':'Locked on this Soul'
+    }
+    return {...c,label:ruleLabel(options,c),match,actual}
+  })
+  return {rows,eligible:!!soul && (world.mode==='open' || (rows.length>0 && (world.mode==='all'?rows.every(r=>r.match):rows.some(r=>r.match))))}
+}
+export function saveWorld(state,actor,form,id,revision){
+  wallet(state,actor)
+  const existing=id && worldById(state,id)
+  if (id && (!existing || existing.planner!==actor || existing.revision!==revision)) throw Error('World or planner changed. Reopen the editor.')
+  const name=form.name.trim(), story=form.story.trim()
+  if (!name || !story) throw Error('Give your world a name and an introduction.')
+  if (name.length>80 || story.length>2000) throw Error('Shorten the world name or introduction.')
+  if (!Object.hasOwn(modes,form.mode)) throw Error('Choose an admission policy.')
+  const conditions=form.mode==='open'?[]:form.conditions.map(({type,target})=>({type,target}))
+  const options=catalog(state)
+  if (form.mode!=='open' && !conditions.length) throw Error('Add at least one condition.')
+  if (conditions.some(c=>!options[c.type]?.some(v=>v.id===c.target))) throw Error('Select an available target for every condition.')
+  if (new Set(conditions.map(c=>JSON.stringify(c))).size!==conditions.length) throw Error('Each condition must have a different target or type.')
+  if (form.mode==='all'){
+    const releases=new Set(), collections=new Set()
+    for (const c of conditions){
+      if(c.type==='maker') releases.add(c.target)
+      if(c.type==='collection') collections.add(c.target)
+      if(c.type==='pack'){
+        const pack=state.packs.find(p=>p.id===c.target)
+        releases.add(pack.makerId+'/v'+(pack.makerVersion??1))
+      }
+    }
+    if (releases.size>1 || collections.size>1) throw Error('One Soul cannot belong to multiple Maker releases or collections. Change the targets or use Match any condition.')
+  }
+  const world={...existing,name,story,mode:form.mode,conditions,revision:(existing?.revision??0)+1,planner:actor}
+  const list=writable(state)
+  if (id) list[list.findIndex(w=>w.id===id)]=world
+  else list.unshift(Object.assign(world,{id:idFor(state,'world'),entries:[],notes:[]}))
+  return world.id
+}
+export const activeEntry=(world,soul)=>soul && world.entries.find(e=>e.soulId===soul.id && e.owner===soul.owner && e.epoch===soul.epoch)
+function context(state,{id,actor,soulId,epoch}){
+  wallet(state,actor)
+  const world=worldById(state,id), soul=state.souls.find(s=>s.id===soulId)
+  if (!world || !soul || soul.owner!==actor || soul.epoch!==epoch) throw Error('Ownership changed. Select a Soul held by this wallet.')
+  return {world,soul}
+}
+export function enterWorld(state,selection){
+  const {world,soul}=context(state,selection)
+  if (activeEntry(world,soul)) return
+  if (world.revision!==selection.revision) throw Error('Admission rules changed. Review the current conditions.')
+  if (!evaluate(state,world,soul).eligible) throw Error('This Soul does not meet the entry conditions.')
+  writable(state).find(w=>w.id===world.id).entries.push({soulId:soul.id,owner:soul.owner,epoch:soul.epoch,revision:world.revision,at:new Date().toISOString()})
+}
+export function addNote(state,selection,body){
+  const {world,soul}=context(state,selection)
+  const text=body.trim()
+  if (!activeEntry(world,soul) || !text || text.length>500) throw Error('Enter with your Soul and write a note of up to 500 characters.')
+  writable(state).find(w=>w.id===world.id).notes.unshift({id:idFor(state,'note'),text,soulId:soul.id,name:soul.name,owner:soul.owner})
+}
