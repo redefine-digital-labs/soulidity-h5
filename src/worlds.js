@@ -18,7 +18,7 @@ export function catalog(state){
   return {
     maker:state.makers.filter(m=>m.status!=='Private source').flatMap(m=>m.versions.map(v=>({id:m.id+'/v'+v.number,name:v.data.name+' · V'+v.number}))),
     collection:state.collections.map(c=>({id:c.id,name:c.name})),
-    pack:state.packs.map(p=>({id:p.id,name:p.name})),
+    pack:state.packs.filter(p=>p.status==='Published' || p.status==='Archived' || p.status==='Paused').map(p=>({id:p.id,name:p.name})),
   }
 }
 export function ruleLabel(options,c){return options[c.type]?.find(v=>v.id===c.target)?.name || c.target}
@@ -69,12 +69,30 @@ export function saveWorld(state,actor,form,id,revision){
     if (releases.size>1 || collections.size>1) throw Error('One Soul cannot belong to multiple Maker releases or collections. Change the targets or use Match any condition.')
   }
   const world={...existing,name,story,mode:form.mode,conditions,revision:(existing?.revision??0)+1,planner:actor}
+  const prior=existing?policyVersions(existing):[]
+  world.policies=[...prior,{revision:world.revision,mode:world.mode,conditions:structuredClone(conditions),actor,at:new Date().toISOString()}]
   const list=writable(state)
   if (id) list[list.findIndex(w=>w.id===id)]=world
   else list.unshift(Object.assign(world,{id:idFor(state,'world'),entries:[],notes:[]}))
   return world.id
 }
-export const activeEntry=(world,soul)=>soul && world.entries.find(e=>e.soulId===soul.id && e.owner===soul.owner && e.epoch===soul.epoch)
+export function policyVersions(world){
+  return world.policies || [{revision:world.revision,mode:world.mode,conditions:world.conditions,actor:world.planner}]
+}
+export const entryKey=e=>e.id || [e.soulId,e.owner,e.epoch,e.at].join('/')
+export const entryState=(world,e,soul)=>{
+  if(world.exits?.some(exit=>exit.entryId===entryKey(e))) return 'Left'
+  return soul && soul.owner===e.owner && soul.epoch===e.epoch?'Inside':'Ownership changed'
+}
+export const activeEntry=(world,soul)=>soul && world.entries.find(e=>e.soulId===soul.id && entryState(world,e,soul)==='Inside')
+export function leaveWorld(state,selection){
+  const {world,soul}=context(state,selection)
+  const entry=activeEntry(world,soul)
+  if (!entry || entryKey(entry)!==selection.entryId) throw Error('This visit has changed. Review the current visit before leaving.')
+  const current=writable(state).find(w=>w.id===world.id)
+  current.exits??=[]
+  current.exits.push({id:idFor(state,'exit'),entryId:selection.entryId,soulId:soul.id,owner:soul.owner,epoch:soul.epoch,revision:entry.revision,at:new Date().toISOString()})
+}
 function context(state,{id,actor,soulId,epoch}){
   wallet(state,actor)
   const world=worldById(state,id), soul=state.souls.find(s=>s.id===soulId)
@@ -86,7 +104,7 @@ export function enterWorld(state,selection){
   if (activeEntry(world,soul)) return
   if (world.revision!==selection.revision) throw Error('Admission rules changed. Review the current conditions.')
   if (!evaluate(state,world,soul).eligible) throw Error('This Soul does not meet the entry conditions.')
-  writable(state).find(w=>w.id===world.id).entries.push({soulId:soul.id,owner:soul.owner,epoch:soul.epoch,revision:world.revision,at:new Date().toISOString()})
+  writable(state).find(w=>w.id===world.id).entries.push({id:idFor(state,'visit'),soulId:soul.id,owner:soul.owner,epoch:soul.epoch,revision:world.revision,at:new Date().toISOString()})
 }
 export function addNote(state,selection,body){
   const {world,soul}=context(state,selection)

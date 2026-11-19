@@ -58,3 +58,19 @@ test('Entry rechecks rules, wallet, ownership epoch and duplicate submissions',(
   enterWorld(state,newSelection);addNote(state,newSelection,'Arrived')
   assert.equal(w.entries.length,2);assert.equal(w.notes[0].owner,'buyer')
 })
+test('Voluntary exit is specific to the visit, keeps custody, and re-entry checks the latest policy',async()=>{
+  const {entryKey,entryState,leaveWorld,policyVersions}=await import('../src/worlds.js')
+  const {state,id,soul,selection}=setup()
+  enterWorld(state,selection)
+  const old=worldById(state,id).entries[0]
+  const ledgerBefore=structuredClone([soul,state.items,state.balances])
+  state.role='creator';saveWorld(state,'creator',{...form,conditions:[pack],mode:'all'},id,1);state.role='player'
+  const w=worldById(state,id)
+  leaveWorld(state,{...selection,entryId:entryKey(old)})
+  assert.equal(entryState(w,old,soul),'Left');assert.equal(activeEntry(w,soul),undefined)
+  assert.deepEqual([soul,state.items,state.balances],ledgerBefore)
+  assert.throws(()=>enterWorld(state,{...selection,revision:2}),/does not meet/)
+  soul.packPasses['PACK-ARCHIVE']={};enterWorld(state,{...selection,revision:2})
+  assert.throws(()=>leaveWorld(state,{...selection,entryId:entryKey(old)}))
+  assert.deepEqual(policyVersions(w).map(p=>p.mode),['open','all'])
+})
