@@ -66,6 +66,6 @@ Wayfinder 的 Wardrobe 页签直接展示原封面与可切换的示例叠层。
 
 - [九个独立角色的旅程与截图](docs/role-runs/README.md)
 - [装备和 Pack Studio 的两轮审计](docs/equipment-audit/README.md)
-- [私有 GitHub 仓库](https://github.com/redefine-digital-labs/soulidity-h5)
+- [GitHub 源码仓库](https://github.com/redefine-digital-labs/soulidity-h5)
 
 在 Wayfinder 的 Wardrobe 页签可以练习穿戴、替换和卸下；切到 OC Owner，打开 TINY Starfarer 的衣柜即可保存实际装备。Pack 作者进入 Expansion Pack Studio，通过原编辑器的 Parts 和合并预览编辑独立草稿，再配置访问与 Complete 条款。
