@@ -1,0 +1,10 @@
+{
+  "name": "TINY Starfarer",
+  "description": "An archive courier from the Neon Archive. Gear changes; identity stays continuous.",
+  "personality": "Curious, composed, consent-aware",
+  "memory": "First expedition through the Neon Archive.",
+  "skills": [
+    "archive-courier"
+  ],
+  "world": "Neon Archive"
+}
