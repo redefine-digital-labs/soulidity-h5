@@ -18,6 +18,6 @@
 | 08 · Pack 作者 | [H5](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/ac/packs/MAKER-TINY) · [独立分支](https://github.com/redefine-digital-labs/soulidity-h5/tree/codex/role-08-pack-author) | [操作与截图](08-pack-author/round-1.md) | [独立复验](08-pack-author/round-2.md) · 父版 Parts、合并预览、独立草稿、费用和额度、精确版本发布。 [实测](../equipment-audit/round-2.json) |
 | 09 · 二手 Soul 买家 | [H5](https://animacraft-soulidity-full-journey-h5.hixiaopai.chatgpt.site/#/so/pack/PACK-ARCHIVE) · [独立分支](https://github.com/redefine-digital-labs/soulidity-h5/tree/codex/role-09-resale) | [操作与截图](09-resale/round-1.md) | [独立复验](09-resale/round-2.md) · 同一 Soul 的买卖双方分别核对 Pack 凭证、私有搭配与 Collection Right。 [实测](../../qa/conflict-round-4.json) |
 
-[版本与审计对照](../equipment-audit/README.md) · [私有源库](https://github.com/redefine-digital-labs/soulidity-h5)
+[版本与审计对照](../equipment-audit/README.md) · [源码仓库](https://github.com/redefine-digital-labs/soulidity-h5)
 
 访客复验须先从默认的 Maker Creator 演示角色断开钱包。Pack 作者复验中，无效母版本已拦截发布，禁用的版本选择器仍可能显示列表第一项。详见各自报告。
